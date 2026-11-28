@@ -1,0 +1,23 @@
+✔ grid and block-width stride agree with independent modular arithmetic for every thread and element (54.208433ms)
+✔ a simulator array comparison cannot hide a repeated visit or certify another cell (8.009103ms)
+✔ the visit map, preview, shared kernel, prediction and undo agree with the open editor (12287.125247ms)
+ℹ Browser: 156.0.8078.79
+✔ logical owners agree with an independent enumeration of every block, local thread and cell (60.459982ms)
+✔ a selected observation cannot certify another cell or conceal a disagreement (0.541389ms)
+✔ the mapper protects source identity, host-only ownership and scoped predictions (8980.10257ms)
+ℹ Browser: 156.0.8078.79
+✔ the retired player leaves the first lesson, its complete worked program and every other recording available (4805.075555ms)
+ℹ Browser: 156.0.8078.79
+✔ each supported complete program models three separate arrays at each source line (6.312298ms)
+✔ the phone walkthrough follows the complete starter without jumping or altering a draft (12266.172047ms)
+ℹ Browser: 156.0.8078.79
+✔ portrait lessons present one task and prediction before the full-width editor (4127.228196ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18119.888098
