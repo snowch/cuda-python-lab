@@ -58,7 +58,7 @@
   },
   {
     "afterOfflineRestart": {
-      "bothTabs": "7902dfcd69569219bd48621452e431fa904bc919732ff536be839a8db5d0d0d1",
+      "bothTabs": "4dc6d23e16d7b45eaf94e2ff1f357602601e3659173b67e8584f9406c7a43337",
       "firstStdout": "out = [73.0]",
       "freshVectorStdout": "out = [3.0, 6.0, 9.0, 12.0, 15.0, 18.0, 21.0, 24.0, 27.0, 30.0, 33.0, 36.0, 39.0, 42.0, 45.0, 48.0, 51.0, 54.0, 57.0, 60.0, 63.0, 66.0, 69.0, 72.0, 75.0, 78.0, 81.0, 84.0, 87.0, 90.0, 93.0, 96.0, -1.0]",
       "retainedMovie": {
@@ -126,7 +126,7 @@
   },
   {
     "cleanInstall": {
-      "release": "7902dfcd69569219bd48621452e431fa904bc919732ff536be839a8db5d0d0d1",
+      "release": "4dc6d23e16d7b45eaf94e2ff1f357602601e3659173b67e8584f9406c7a43337",
       "cachedMedia": 48,
       "retiredMediaRequests": 0
     }

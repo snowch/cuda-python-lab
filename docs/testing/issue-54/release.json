@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "id": "7902dfcd69569219bd48621452e431fa904bc919732ff536be839a8db5d0d0d1",
- "commit": "55552e88d4c848eaf2f9b37f30fd41786ecbe5a7",
+ "id": "4dc6d23e16d7b45eaf94e2ff1f357602601e3659173b67e8584f9406c7a43337",
+ "commit": "4fd09d592348dd0ee689a97342f057391f2549a3",
  "date": "2026-11-28",
- "bytes": 60311756,
+ "bytes": 60314315,
  "files": [
   {
    "path": "app-status.css",
@@ -12,8 +12,8 @@
   },
   {
    "path": "app.mjs",
-   "bytes": 50638,
-   "sha256": "b2d0ec09e9723e315abbd7ffbc76ca7bc333c639d1a2d39b6536293f04f98e91"
+   "bytes": 50722,
+   "sha256": "ee715c7a360ee7844301257a3addf8633a6bc7e5fb4d514a825ef7227e162578"
   },
   {
    "path": "browser-runner.mjs",
@@ -77,18 +77,18 @@
   },
   {
    "path": "first-value-model.mjs",
-   "bytes": 5189,
-   "sha256": "338c5c1e8545a69f58296d82a5fb956adc108411e14d54a7c7ae7fea4da31879"
+   "bytes": 5243,
+   "sha256": "a0b86a0c5bbc4d9020cd3250c37535416061222ef82c5b57065d7a1a8227c964"
   },
   {
    "path": "first-value-trace.mjs",
-   "bytes": 10420,
-   "sha256": "5784509b190eaafeab40b793be2a8e246bc0951c2ee2b17dace96bacd049c8b3"
+   "bytes": 12808,
+   "sha256": "a4dad10d6a6fb76e5a9cae32f2fc5d52a84348d4d90be66b1fc40a06cb8ab1d4"
   },
   {
    "path": "first-value.css",
-   "bytes": 7912,
-   "sha256": "f6817ac12d81ff4eade84378b26e8c076d7c525d10cea32715bc54951d31066e"
+   "bytes": 7945,
+   "sha256": "cf43a57b7b308c363025df1652cfea358f089651db7bf0338275bce5682cf632"
   },
   {
    "path": "fonts/README.txt",
@@ -233,7 +233,7 @@
   {
    "path": "index.html",
    "bytes": 6414,
-   "sha256": "16f205a2087f82ffa2c59b262084b88da749748f52c6e516ba65f8391cd228e6"
+   "sha256": "a8d65aa6e4b45dd1ead4c1fe2fe4bf5ce1b7137b6190597aa3b692fc36e3f1af"
   },
   {
    "path": "learner-work.mjs",
