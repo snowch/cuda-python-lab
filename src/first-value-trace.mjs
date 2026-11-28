@@ -40,7 +40,7 @@ export const firstValueExercises = `<ol class="first-value-exercises">
 export const firstValueInterpretation = `<section class="first-value-interpretation" aria-labelledby="first-interpret">
   <h2 id="first-interpret">Understand your result</h2>
   <p id="first-run-interpretation" hidden></p>
-  <p>With the store of 73 and both prints, compare your output with these expected values.</p>
+  <p>For step 3, the host array starts at zero. With the store of 73 and both prints, expect these two lines.</p>
   <dl class="first-value-compare">
     <div><dt>Copied CPU array</dt><dd><code>out = [73.0]</code></dd></div>
     <div><dt>Original CPU array</dt><dd><code>[0.0]</code></dd></div>
@@ -52,7 +52,7 @@ export const firstValueInterpretation = `<section class="first-value-interpretat
   </details>
   <fieldset class="first-value-check">
     <legend>Check your understanding <span>(optional)</span></legend>
-    <p>Why does the original CPU array still contain zero after the GPU writes 73?</p>
+    <p>In step 3, why does the original CPU array still contain zero after the GPU writes 73?</p>
     <label><input type="radio" name="first-value-check" value="host"> The kernel writes to the original CPU array.</label>
     <label><input type="radio" name="first-value-check" value="device"> The kernel writes to the separate device array.</label>
     <label><input type="radio" name="first-value-check" value="copy"> Copying the result resets the original CPU array.</label>
