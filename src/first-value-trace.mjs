@@ -114,7 +114,7 @@ function phoneArchitecture(step,index,arrow) {
   const activity = hostActivity(index);
   const descriptions = {'Define program':'Define','Compile kernel':'Compile','Print result':'Print'};
   const instructions = (y,action) => box(17,y,100,47,'instructions')+
-    label(67,y+19,action,'instruction-label')+label(67,y+37,'kernel','instruction-label');
+    label(67,y+18,action,'instruction-label')+label(67,y+39,'kernel','instruction-label');
   const components =
     box(2,2,284,148)+box(2,237,284,151)+label(144,22,'CPU / Host','heading')+label(144,257,'GPU / Device','heading')+
     box(16,31,101,52,activity?'active':'frame')+box(16,266,101,52,step.thread?'active':'frame')+
