@@ -104,7 +104,8 @@ test("every case exports a CUDA notebook containing its complete program", async
       const kernel = await readFile(new URL(`../src/kernels/${slug}.py`, import.meta.url), "utf8");
       const starter = standaloneProgram(kernel, lesson.cases[0]);
       const excerpts = await page.locator(".lesson-excerpt code").allTextContents();
-      assert.ok(excerpts.length > 0, slug);
+      if (slug === "first-value") assert.equal(await page.locator("#worked-python").textContent(),starter.trimEnd());
+      else assert.ok(excerpts.length > 0, slug);
       for (const excerpt of excerpts) {
         const lines = excerpt.split("\n");
         const firstLine = starter.split("\n").find((line) => line.trimStart() === lines[0]);
@@ -142,7 +143,7 @@ test("the full first program is keyboard accessible and edits reach both exports
     const edited = starter.replace("out[0] = 42", "out[0] = 73")
       .replace("    return result", "    print(out_host.tolist())\n    return result");
     await replaceSource(page, editor, edited);
-    assert.match(await page.locator(".lesson-excerpt code").nth(1).textContent(), /out\[0\] = 42/);
+    assert.match(await page.locator("#worked-python").textContent(), /out\[0\] = 42/);
     await editor.press("Escape");
     await page.keyboard.press("Tab");
     assert.equal(await page.locator("#run").evaluate((button) => button === document.activeElement), true);

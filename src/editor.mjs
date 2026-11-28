@@ -1,5 +1,6 @@
 import { indentWithTab } from "@codemirror/commands";
-import { python } from "@codemirror/lang-python";
+import { classHighlighter, highlightCode } from "@lezer/highlight";
+import { python, pythonLanguage } from "@codemirror/lang-python";
 import { indentUnit } from "@codemirror/language";
 import { EditorState } from "@codemirror/state";
 import { oneDark } from "@codemirror/theme-one-dark";
@@ -58,4 +59,38 @@ export function mountProgramEditor(parent, source, onEdit, onRun) {
       view.destroy();
     },
   };
+}
+
+
+// Keep the worked example on the same Python parser as the editable program.
+export function renderPythonLines(program, parent) {
+  const lines = [];
+  function nextLine() {
+    const line = document.createElement("span");
+    line.className = "worked-line";
+    const gutter = document.createElement("span");
+    gutter.className = "worked-line-number";
+    gutter.setAttribute("aria-hidden", "true");
+    gutter.dataset.line = String(lines.length + 1);
+    line.append(gutter);
+    lines.push(line);
+    parent.append(line);
+  }
+  nextLine();
+  const source = program.replace(/\n$/, "");
+  highlightCode(source, pythonLanguage.parser.parse(source), classHighlighter, (text, classes) => {
+    const line = lines.at(-1);
+    if (!classes) {
+      line.append(text);
+      return;
+    }
+    const token = document.createElement("span");
+    token.className = classes;
+    token.textContent = text;
+    line.append(token);
+  }, () => {
+    parent.append("\n");
+    nextLine();
+  });
+  return lines;
 }

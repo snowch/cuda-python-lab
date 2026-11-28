@@ -1,35 +1,3 @@
-// Retained narration for the retired first-value recording.
-export const firstValueTranscript = [
-  [
-    "Create the CPU array",
-    "This line creates out_host, a CPU array containing one zero."
-  ],
-  [
-    "Copy the array to GPU memory",
-    "cuda.to_device copies the array into GPU memory. The original stays on the CPU."
-  ],
-  [
-    "Compile on the CPU, load onto the GPU",
-    "Numba compiles this Python kernel on the CPU. CUDA loads the compiled code onto the GPU when needed."
-  ],
-  [
-    "Launch one GPU thread",
-    "One GPU thread runs the kernel. Its argument, out, is the array we just copied into GPU memory."
-  ],
-  [
-    "Which array will change?",
-    "Both arrays contain zero. Which array will change when this line runs?"
-  ],
-  [
-    "Write to the GPU array",
-    "The GPU thread writes 42 to the GPU array. The CPU array still holds zero."
-  ],
-  [
-    "Copy the result to CPU memory",
-    "Copy to host waits for the kernel to finish. It returns the value in a new CPU array called result."
-  ]
-];
-
 export const walkthroughs = {
   "vector-add": {
     title: "Follow two threads through vector addition",

@@ -1,112 +1,203 @@
-import {firstValuePrediction, firstValuePrograms, firstValueStep, stages} from './first-value-model.mjs';
-import {mountSteps} from './step-controller.mjs';
+import {firstValueStages, firstValueStep} from './first-value-model.mjs';
+import {renderPythonLines} from './editor.mjs';
 
-export const traceMarkup = `<section class="value-trace" aria-labelledby="trace-title">
-  <header><p class="trace-context">One element · source-level model</p>
-    <h2 id="trace-title" tabindex="-1">Follow the value</h2>
-    <p>Step through the open program, then compare the three arrays with what your code prints in GPGPU-Sim.</p></header>
-  <p id="trace-unavailable" hidden>The open code is outside this model. You can still edit and run it. To reopen a known version, use the preparation or restore controls.</p>
-  <div id="trace-stages">
-    <p id="trace-identity"></p>
-    <label for="trace-step">Program step</label><select data-step-select id="trace-step"></select>
-    <p id="buffer-label">Select an array to inspect element 0.</p><div class="trace-buffers" role="group" aria-labelledby="buffer-label">${[['Original host','out_host'],['Device','out'],['Copied host','result']].map(([label,name],i)=>`<button type="button" data-buffer="${i}" aria-pressed="${i===0}"><span>${label}</span><code>${name}</code><strong data-value></strong><small data-role></small></button>`).join('')}</div>
-    <p id="trace-inspection"></p>
-    <div id="trace-narrative" aria-live="polite" aria-atomic="true"></div>
-    <button class="button trace-line" id="trace-line" type="button"></button>
-    <div class="actions"><button class="button" data-prev type="button">Previous step</button><button class="button primary" data-next type="button">Next step</button><button class="button" data-restart type="button">Restart steps</button></div>
-    <button class="trace-link" id="trace-predict" type="button">Write a prediction</button>
-    <details id="trace-inputs"><summary>Change the program inputs</summary>
-      <div class="trace-options"><label>Original host value<select id="trace-host"><option>0</option><option>5</option></select></label>
-      <label>Device store<select id="trace-store"><option>42</option><option>73</option></select></label>
-      <label>Host output<select id="trace-print"><option value="result">Copied result</option><option value="both">Result and original</option></select></label></div>
-      <p id="trace-diff"></p><button class="button" id="trace-apply" type="button">Apply edits to Python</button>
-      <p>Applying changes the open program and saves its previous version in Undo preparation.</p><button type="button" class="trace-link" id="trace-undo" hidden>Review undo scope</button>
-    </details>
-    <details id="trace-memory"><summary>Where can these arrays live?</summary>
-      <p>In a discrete GPU system, host RAM and GPU memory are physically separate. An integrated GPU such as Jetson can share physical DRAM with the CPU. In both systems this code creates distinct logical arrays. Copy time requires a hardware measurement.</p></details>
+export const traceMarkup = `<section class="first-value-walkthrough" id="walkthrough" aria-labelledby="trace-title">
+  <h2 id="trace-title">Follow the program</h2>
+  <p>Step through the starter. The highlight shows the Python line or group of lines for each step.</p>
+  <div class="worked-example">
+    <div class="worked-toolbar">
+      <strong id="worked-stage">Before execution</strong>
+      <div class="worked-controls" role="group" aria-label="Worked example">
+        <button class="button" data-prev type="button" aria-label="Previous walkthrough step">Previous</button>
+        <span id="worked-count" aria-hidden="true"></span>
+        <button class="button primary" data-next type="button" aria-label="Next walkthrough step">Next</button>
+      </div>
+    </div>
+    <pre class="worked-source" tabindex="0" aria-label="Complete worked Python program"><code id="worked-python"></code></pre>
+    <div class="worked-body">
+      <div class="worked-explanations">${firstValueStages.map(({what,why})=>`
+        <div class="worked-explanation" aria-hidden="true">
+          <p><strong>What happens?</strong> ${what}</p>
+          <p><strong>Why?</strong> ${why}</p>
+        </div>`).join('')}
+      </div>
+      <figure class="worked-architecture">
+        <div id="worked-architecture"></div>
+        <figcaption>Simplified discrete-GPU model. It shows where work and data belong. On a GPU that shares physical memory with the CPU, these arrays are still separate allocations.</figcaption>
+      </figure>
+      <p id="worked-expected"></p>
+    </div>
+    <p id="worked-announcement" class="worked-sr" role="status" aria-atomic="true"></p>
   </div>
-  <div class="trace-observed"><strong>Execution evidence</strong><p id="trace-evidence"></p><button class="trace-link" id="trace-console" type="button">Inspect Console</button></div>
 </section>`;
 
-export function mountFirstValueTrace({root,starter,source,fixture,runState,canApply,apply,undoControl,reviewUndo,reveal,predict,consoleFocus,onPredictionContext}) {
-  const programs=firstValuePrograms(starter()), el=id=>root.querySelector('#'+id);
-  let current, observedSource, step, inspected=0;
-  const buffers = [...root.querySelectorAll('[data-buffer]')];
-  const descriptions = [
-    'out_host is the original CPU array. Copying from it leaves its element intact.',
-    'out is the device allocation. The kernel receives this allocation as its argument.',
-    'result is a second CPU array. The copy from out creates it. The host then prints and returns it.',
-  ];
-  function inspectBuffer(index) {
-    inspected=index;
-    buffers.forEach((button,i)=>{
-      button.setAttribute('aria-pressed',String(i===index));
-      if(i===index)button.setAttribute('aria-describedby','trace-inspection');
-      else button.removeAttribute('aria-describedby');
-    });
-    const value=step.values[index];
-    el('trace-inspection').textContent=descriptions[index]+' '+(value===null?'It does not exist at this step.':'Its element at index 0 is '+value+'.');
-  }
-  for(const [i,button] of buffers.entries()) button.onclick=()=>inspectBuffer(i);
-  const host=el('trace-host'), store=el('trace-store'), printed=el('trace-print');
-  const proposal=()=>[...programs.values()].find(p=>p.host===Number(host.value)&&p.store===Number(store.value)&&p.printed===(printed.value==='both'));
-  function preview() {
-    const p=proposal();
-    const changes=p&&current ? [
-      ...(p.host!==current.host?[firstValueStep(p,1).anchor]:[]),
-      ...(p.store!==current.store?[firstValueStep(p,5).anchor]:[]),
-      ...(p.printed!==current.printed?[(p.printed?'Add ':'Remove ')+'print(out_host.tolist()) before return result']:[]),
-    ]:[];
-    el('trace-diff').textContent=changes.length?changes.join('\n'):'The controls match the open program.';
-    const ready=canApply();
-    if(changes.length && !ready) el('trace-diff').textContent+='\nWait for the current save, or review save and recovery options in the workbench.';
-    el('trace-apply').disabled=!changes.length || !ready;
-    el('trace-undo').hidden=undoControl.hidden;
-  }
-  function render(i) {
-    if(!current)return;
-    step=firstValueStep(current,i);
-    root.querySelectorAll('[data-value]').forEach((node,k)=>{
-      node.textContent=step.values[k]===null?'Not created':'['+step.values[k]+']';
-      node.classList.toggle('allocated',step.values[k]!==null);
-      buffers[k].querySelector('[data-role]').textContent=step.roles[k] ?? '';
-      buffers[k].classList.toggle('participates',Boolean(step.roles[k]));
-    });
-    inspectBuffer(inspected);
-    el('trace-narrative').textContent=step.context+' · '+step.explanation;
-    el('trace-line').textContent='Show line '+step.line+' · '+step.anchor;
-  }
-  const controller=mountSteps(root,stages,render);
-  function update() {
-    const text=source(), state=runState(), r=state?.result;
-    if(text!==observedSource){
-      observedSource=text;current=fixture().id==='one'?programs.get(text):undefined;
-      if(current){el('trace-identity').textContent='Open code · One element · host '+current.host+' · store '+current.store;host.value=String(current.host);store.value=String(current.store);printed.value=current.printed?'both':'result';}
-      onPredictionContext(firstValuePrediction(current));
-      controller.reset();
-    }
-    el('trace-stages').hidden=!current; el('trace-unavailable').hidden=Boolean(current);
-    preview();
-    const evidence=state?.busy?'Run in progress.':state?.failure?'Runner files could not load. See Console for recovery.':
-      !r?'Run the open program to collect its printed output.':r.source!==text || r.caseId!==fixture().id?'The saved output is from an earlier program or case. Run again for current evidence.':
-      r.error?'This execution failed. Inspect the diagnostic in the Console.':
-      r.status!=='Ran in GPGPU-Sim.'?'This run has no completed simulator launch. See Console.':
-      !current?'The Console shows the saved output for this custom program. Its intermediate values are outside the model.':
-      'Saved GPGPU-Sim output for this program:\n'+r.output;
-    const evidenceNode=el('trace-evidence');
-    if(evidenceNode.textContent!==evidence)evidenceNode.textContent=evidence;
-  }
-  [host,store,printed].forEach(control=>control.oninput=preview);
-  el('trace-apply').onclick=async()=>{
-    const p=proposal();
-    if(!current || !p || source()!==current.source || !canApply())return;
-    if(await apply(p.source) && root.isConnected && [document.body,el('trace-apply')].includes(document.activeElement)) {
-      el('trace-step').focus();
-    }
+export const firstValueExercises = `<ol class="first-value-exercises">
+  <li><strong>Run the starter program.</strong> Find <code>cuda.to_device(out_host)</code>, then click Run and look for <code>out = [42.0]</code>. If a saved edit is open, use Prepare starting program below to run the starter.</li>
+  <li><strong>Change the value written by the GPU.</strong> Predict what will change. Replace <code>out[0] = 42</code> with <code>out[0] = 73</code>, then run again.</li>
+  <li><strong>Check the original CPU array.</strong> Keep the store of 73. Predict the two printed values. Add <code>print(out_host.tolist())</code> just above <code>return result</code>, with the same indent. Run again.</li>
+</ol>`;
+
+export const firstValueInterpretation = `<section class="first-value-interpretation" aria-labelledby="first-interpret">
+  <h2 id="first-interpret">Understand your result</h2>
+  <p id="first-run-interpretation" hidden></p>
+  <p>The third experiment starts the host array at zero, stores 73 on the GPU and prints both CPU arrays.</p>
+  <h3 id="expected-third-experiment">Expected values for the third experiment</h3>
+  <dl class="first-value-compare" aria-labelledby="expected-third-experiment">
+    <div><dt>Copied CPU array</dt><dd><code>out = [73.0]</code></dd></div>
+    <div><dt>Original CPU array</dt><dd><code>[0.0]</code></dd></div>
+  </dl>
+  <p>The first line reads <code>result</code>, the CPU copy. The second reads <code>out_host</code>, which still holds its starting value. The diagram models the intermediate contents of <code>out</code> on the GPU. Neither print reads directly from device memory.</p>
+  <details>
+    <summary>Optional experiment · Start the host array at 5</summary>
+    <p>Keep the store of 73 and both prints. Replace <code>np.zeros(1, dtype=np.float32)</code> with <code>np.array([5], dtype=np.float32)</code>. Predict which printed value will change, then run again.</p>
+  </details>
+  <fieldset class="first-value-check">
+    <legend>Check your understanding <span>(optional)</span></legend>
+    <p>In the third experiment, why does the original CPU array still contain zero after the GPU writes 73?</p>
+    <label><input type="radio" name="first-value-check" value="host"> The kernel writes to the original CPU array.</label>
+    <label><input type="radio" name="first-value-check" value="device"> The kernel writes to the separate device array.</label>
+    <label><input type="radio" name="first-value-check" value="copy"> Copying the result resets the original CPU array.</label>
+    <p id="first-check-feedback" role="status"></p>
+  </fieldset>
+</section>`;
+
+const box = (x,y,width,height,kind='frame')=>`<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="5" class="${kind}"/>`;
+const label = (x,y,value,kind='label')=>`<text x="${x}" y="${y}" class="${kind}" text-anchor="middle">${value}</text>`;
+
+function diagram(size, viewBox, drawing) {
+  const arrow = (path,kind='data')=>`<path d="${path}" class="flow ${kind}" marker-end="url(#worked-${size}-${kind})"/>`;
+  const markers = ['data','code','launch'].map(kind=>`<marker id="worked-${size}-${kind}" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path class="arrow ${kind}" d="M0 0L6 3L0 6Z"/></marker>`).join('');
+  return `<svg class="diagram-${size}" viewBox="${viewBox}" aria-hidden="true" focusable="false"><defs>${markers}</defs>${drawing(arrow)}</svg>`;
+}
+
+function hostActivity(index) {
+  return ['', 'Define program', 'main()', 'main()', 'main()', 'Compile kernel', 'main()', 'main()', '', 'main()', 'Print result'][index];
+}
+
+function array(x,y,width,name,value,active) {
+  return value === null ? '' : box(x-width/2,y,width,28,active?'active':'object') + label(x,y+20,`${name} [${value}]`,'value');
+}
+
+function wideArchitecture(step,index,arrow) {
+  const activity = hostActivity(index);
+  const gpuActive = step.thread ? 'active' : 'frame';
+  const instructions = (x,y,name)=>box(x-80,y,160,27,'instructions')+label(x,y+19,name,'instruction-label');
+
+  // Keep the instruction objects in their own row, outside the array memory boxes.
+  const components =
+    box(4,4,212,269)+box(304,4,212,269)+label(110,26,'CPU / Host','heading')+label(410,26,'GPU / Device','heading')+
+    box(14,38,192,54,activity?'active':'frame')+box(314,38,192,54,gpuActive)+
+    label(110,58,'CPU cores')+label(410,58,'GPU compute')+
+    (activity?label(110,80,activity,'activity'):'')+
+    (step.thread?label(410,80,index===7?'1 thread submitted':'Thread 0','activity'):'')+
+    (step.compiled?instructions(110,103,'Compiled kernel'):'')+
+    (step.loaded?instructions(410,103,'Loaded kernel'):'')+
+    box(14,145,192,118,index===3||index===9?'active':'frame')+
+    box(314,145,192,118,index===4||index===8?'active':'frame')+
+    label(110,165,'Host memory')+label(410,165,'Device memory')+
+    array(110,177,160,'out_host',step.host,index===3)+array(410,177,160,'out',step.device,index===4||index===8)+
+    array(110,220,160,'result',step.result,index>=9);
+  const connections = {
+    3:()=>arrow('M22 93 V191 H28'),
+    4:()=>arrow('M191 191 H328')+label(260,181,'Copy data','flow-label'),
+    5:()=>arrow('M110 92 V101','code'),
+    6:()=>arrow('M191 116 H328','code')+label(260,105,'Load code','flow-label'),
+    7:()=>arrow('M207 70 H312','launch')+label(260,55,'Launch','flow-label'),
+    8:()=>arrow('M491 116 H501 V76 H493','code')+arrow('M490 83 H503 V192 H492'),
+    9:()=>arrow('M328 191 H260 V234 H192')+label(260,254,'Copy back','flow-label'),
+    10:()=>arrow('M29 234 H21 V93'),
   };
-  el('trace-undo').onclick=reviewUndo;
-  el('trace-line').onclick=()=>{if(current)reveal(step.anchor);};
-  el('trace-predict').onclick=predict; el('trace-console').onclick=consoleFocus;
-  update();
-  return {update};
+  return components+(connections[index]?.() ?? '');
+}
+
+function phoneArchitecture(step,index,arrow) {
+  const activity = hostActivity(index);
+  const descriptions = {'Define program':'Define','Compile kernel':'Compile','Print result':'Print'};
+  const instructions = (y,action) => box(17,y,100,47,'instructions')+
+    label(67,y+18,action,'instruction-label')+label(67,y+39,'kernel','instruction-label');
+  const components =
+    box(2,2,284,148)+box(2,237,284,151)+label(144,22,'CPU / Host','heading')+label(144,257,'GPU / Device','heading')+
+    box(16,31,101,52,activity?'active':'frame')+box(16,266,101,52,step.thread?'active':'frame')+
+    label(67,51,'CPU cores')+label(67,286,'GPU compute')+
+    (activity?label(67,74,descriptions[activity] ?? activity,'activity'):'')+
+    (step.thread?label(67,309,index===7?'1 thread':'Thread 0','activity'):'')+
+    (step.compiled?instructions(94,'Compiled'):'')+(step.loaded?instructions(329,'Loaded'):'')+
+    box(126,31,147,110,index===3||index===9?'active':'frame')+
+    box(126,266,147,110,index===4||index===8?'active':'frame')+
+    label(199,51,'Host memory')+label(199,286,'Device memory')+
+    array(199,58,132,'out_host',step.host,index===3)+array(199,293,132,'out',step.device,index===4||index===8)+
+    array(199,101,132,'result',step.result,index>=9);
+  const connections = {
+    3:()=>arrow('M117 72 H132'),
+    4:()=>arrow('M266 72 H279 V307 H266')+label(221,197,'Copy data','flow-label'),
+    5:()=>arrow('M67 83 V93','code'),
+    6:()=>arrow('M67 141 V178 H8 V354 H16','code')+label(55,199,'Load code','flow-label'),
+    7:()=>arrow('M16 69 H8 V213 H67 V265','launch')+label(45,199,'Launch','flow-label'),
+    8:()=>arrow('M67 329 V319','code')+arrow('M117 306 H132'),
+    9:()=>arrow('M266 307 H279 V115 H266')+label(220,197,'Copy back','flow-label'),
+    10:()=>arrow('M132 115 H121 V66 H117'),
+  };
+  return components+(connections[index]?.() ?? '');
+}
+
+function architecture(step,index) {
+  return diagram('wide','0 0 520 277',arrow=>wideArchitecture(step,index,arrow))+
+    diagram('phone','0 0 288 390',arrow=>phoneArchitecture(step,index,arrow));
+}
+
+export function mountFirstValueTrace(root, starter) {
+  const find = id=>root.querySelector('#'+id);
+  const lines = renderPythonLines(starter, find('worked-python'));
+  const lineText = starter.trimEnd().split('\n');
+  const explanations = root.querySelectorAll('.worked-explanation');
+  const previous = root.querySelector('[data-prev]');
+  const next = root.querySelector('[data-next]');
+  let index = 0;
+
+  function render(announce=false) {
+    const stage = firstValueStages[index];
+    const state = firstValueStep({host:0, store:42},index);
+    const count = `${index+1} / ${firstValueStages.length}`;
+    const display = find('worked-architecture');
+    const arrays = [['Original CPU array',state.host],['Device array',state.device],['Copied CPU array',state.result]]
+      .filter(([,value])=>value!==null).map(([name,value])=>`${name} [${value}].`).join(' ');
+    find('worked-stage').textContent = stage.title;
+    find('worked-count').textContent = count;
+    for (const [i,line] of lines.entries()) line.classList.toggle('current-line',stage.lines.includes(lineText[i]));
+    explanations.forEach((el,i)=>el.setAttribute('aria-hidden',String(i!==index)));
+    display.innerHTML = architecture(state,index);
+    display.setAttribute('role','img');
+    display.setAttribute('aria-label',`CPU cores and host memory. GPU compute and device memory. ${stage.what} ${arrays}`.trim());
+    find('worked-expected').textContent = index===firstValueStages.length-1?'Expected from the starter · out = [42.0]':'';
+    previous.setAttribute('aria-disabled',String(index===0));
+    next.setAttribute('aria-disabled',String(index===firstValueStages.length-1));
+    if (announce) find('worked-announcement').textContent = `Step ${count}. ${stage.title}. ${stage.what} ${stage.why}`;
+  }
+  previous.onclick = ()=>{ if (index>0) { index--; render(true); } };
+  next.onclick = ()=>{ if (index<firstValueStages.length-1) { index++; render(true); } };
+  render();
+}
+
+export function mountFirstValueInterpretation(root) {
+  const feedback = root.querySelector('#first-check-feedback');
+  root.querySelector('.first-value-check').onchange = ({target}) => {
+    feedback.textContent = target.value === 'device'
+      ? 'Correct. The kernel receives out. The copy back creates a new CPU array called result.'
+      : 'Look at the argument to kernel[1, 1]. Which allocation does out refer to?';
+  };
+}
+
+export function firstValueRunNote(program, result) {
+  if (result.error || result.status !== 'Ran in GPGPU-Sim.') return '';
+  if (!program) return 'For your edited program, read the Console in the order of your print statements.';
+  const [copy, original] = result.output.split('\n');
+  const observed = row => /^\[(\s*[-+]?\d+(?:\.\d+)?\s*)\]$/.exec(row)?.[1];
+  const copied = observed(copy?.replace(/^out = /,''));
+  const host = observed(original);
+  if (copied === undefined || Number(copied)!==program.store || (program.printed && (host===undefined || Number(host)!==program.host))) {
+    return 'The output differs from the walkthrough’s prediction for this source. Check the lines printed in the Console.';
+  }
+  return program.printed
+    ? `The copied CPU array contains ${Number(copied)}. The original CPU array still contains ${Number(host)}.`
+    : `This run printed ${Number(copied)} from the copied CPU array. Add a print of out_host to observe the original.`;
 }
