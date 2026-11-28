@@ -92,8 +92,10 @@ test('the mapper protects source identity, host-only ownership and scoped predic
 
 test('the retired player leaves the first lesson, its complete worked program and every other recording available',async t=>{
   const release=JSON.parse(await readFile(new URL('../dist/release.json',import.meta.url),'utf8'));
-  assert.equal(release.files.filter(f=>f.path.startsWith('media/first-value/')).length,0);
-  for(const lesson of Object.keys(lessons).filter(s=>s!=='first-value'))
+  for (const retired of ['first-value','vector-add'])
+    assert.equal(release.files.filter(f=>f.path.startsWith('media/'+retired+'/')).length,0);
+
+  for(const lesson of Object.keys(lessons).filter(s=>s!=='first-value' && s!=='vector-add'))
     for(const name of ['walkthrough.mp4','poster.webp','captions.vtt'])assert.ok(release.files.some(f=>f.path==='media/'+lesson+'/'+name));
   const url=await serveBuild(t), browser=await launchChromium(t), page=await browser.newPage();
   await page.goto(url+'#lesson/first-value');await page.locator('#worked-architecture').waitFor();
@@ -101,4 +103,9 @@ test('the retired player leaves the first lesson, its complete worked program an
   assert.equal(await page.locator('#worked-architecture .value:visible').count(),0);
   for (let i=0;i<10;i++) await page.locator('#walkthrough [data-next]').press('Enter');
   assert.deepEqual(await page.locator('#worked-architecture .value:visible').allTextContents(),['out_host [0]','out [42]','result [42]']);
+  await page.goto(url+'#lesson/vector-add');
+  await page.locator('#walkthrough > summary').press('Enter');
+  assert.equal(await page.locator('video').count(),0);
+  assert.equal(await page.locator('#walkthrough-transcript h3:visible').count(),4);
+  assert.match(await page.locator('#walkthrough-transcript').innerText(),/writes ninety-nine at index thirty-two/);
 });

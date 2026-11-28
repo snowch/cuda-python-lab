@@ -2,7 +2,6 @@
 export function mountSteps(root, titles, render) {
   const select=root.querySelector('[data-step-select]');
   const prev=root.querySelector('[data-prev]'), next=root.querySelector('[data-next]');
-  titles.forEach((title,i)=>select.add(new Option((i+1)+' / '+titles.length+' · '+title,String(i))));
   let index=0;
   function show(value) {
     index=Math.max(0,Math.min(titles.length-1,value));
@@ -15,7 +14,12 @@ export function mountSteps(root, titles, render) {
   select.oninput=()=>show(select.selectedIndex);
   prev.onclick=()=>{if(index>0)show(index-1);};
   next.onclick=()=>{if(index<titles.length-1)show(index+1);};
-  root.querySelector('[data-restart]').onclick=()=>show(0);
-  show(0);
-  return {reset:()=>show(0)};
+  root.querySelector('[data-restart]')?.addEventListener('click',()=>show(0));
+  function setSteps(steps) {
+    titles=steps;
+    select.replaceChildren(...steps.map((title,i)=>new Option((i+1)+' / '+steps.length+' · '+title,String(i))));
+    if (steps.length) show(0);
+  }
+  setSteps(titles);
+  return {reset:()=>show(0),setSteps};
 }

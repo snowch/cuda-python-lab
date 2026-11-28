@@ -1,3 +1,4 @@
+import {strideMarkup,mountGridStride} from './grid-stride-map.mjs';
 import {mapperMarkup,mountThreadMapper} from './thread-mapper.mjs';
 import {traceMarkup, firstValueExercises, firstValueInterpretation, firstValueRunNote, mountFirstValueTrace, mountFirstValueInterpretation} from './first-value-trace.mjs';
 import {firstValuePrograms, firstValuePrediction} from './first-value-model.mjs';
@@ -18,7 +19,7 @@ import { mountProgramEditor } from "./editor.mjs";
 import { joinProgram, programExcerpt, splitProgram, standaloneProgram } from "./host-program.mjs";
 import notebookRuntime from "./notebook-support.mjs";
 import { makeNotebook } from "./notebook.mjs";
-import { walkthroughs } from "./walkthroughs.mjs";
+import { vectorAddTranscript, walkthroughs } from "./walkthroughs.mjs";
 import { attachRunner } from "./browser-runner.mjs";
 
 const order = modules.flatMap((module) => module.lessons);
@@ -371,7 +372,9 @@ function showLesson(slug) {
   const walkthrough = walkthroughs[slug];
   const firstValue = slug === 'first-value';
   const vectorAdd = slug === 'vector-add';
-  const modeled = firstValue || vectorAdd;
+  const gridStride = slug === 'grid-stride';
+  const mapped = vectorAdd || gridStride;
+  const modeled = firstValue || mapped;
   const defaultProgram = standaloneProgram(starters[slug], lesson.cases[0]);
   main.innerHTML = `<article${firstValue ? ' class="first-value-lesson"' : ''}>
     <header class="lesson-heading">
@@ -382,12 +385,12 @@ function showLesson(slug) {
           <p>NumPy creates the arrays. Numba defines and compiles the kernel. The course runs the compiled instructions in GPGPU-Sim, a GPU simulator in your browser.</p>` : `
           ${formatLessonIntro(lesson.intro.slice(0,1), defaultProgram)}
           ${vectorAdd?'<button type="button" id="skip-to-task" class="trace-link">Go to the experiment</button>':''}
-          <details id="starter-notes"><summary>Read the starter program</summary>
-            ${formatLessonIntro(lesson.intro.slice(1), defaultProgram)}</details>`}
+          ${gridStride ? '' : `<details id="starter-notes"><summary>Read the starter program</summary>
+            ${formatLessonIntro(lesson.intro.slice(1), defaultProgram)}</details>`}`}
       </div>
     </header>
 
-    ${firstValue?traceMarkup:vectorAdd?mapperMarkup:''}
+    ${firstValue?traceMarkup:vectorAdd?mapperMarkup:gridStride?strideMarkup:''}
     <div class="lab-layout">
     <section class="reading experiment guided" aria-labelledby="guided-title">
       <h2 id="guided-title">${firstValue ? "Try it yourself" : "Run the experiment"}</h2>
@@ -403,8 +406,8 @@ function showLesson(slug) {
     <section class="prediction">
       <label for="prediction" id="prediction-label">Predict before you run</label>
       <p id="prediction-prompt"></p>
-      ${vectorAdd ? '<p id="prediction-evidence"></p>' : ''}
-      <textarea id="prediction" rows="3" aria-describedby="prediction-prompt${vectorAdd ? ' prediction-evidence notes-scope' : firstValue ? ' notes-scope' : ''}"></textarea>
+      ${mapped ? '<p id="prediction-evidence"></p>' : ''}
+      <textarea id="prediction" rows="3" aria-describedby="prediction-prompt${mapped ? ' prediction-evidence notes-scope' : firstValue ? ' notes-scope' : ''}"></textarea>
       ${modeled ? `<p id="notes-scope">${firstValue ? 'Your prediction is saved here, including after edits.' : 'Notes stay with this case and may include earlier runs.'}</p>` : ''}
       <details id="earlier-prediction" hidden><summary>Earlier lesson prediction</summary>
         <p>This answer was saved for the whole lesson. Copy any part you want to use for this case.</p>
@@ -455,7 +458,7 @@ function showLesson(slug) {
         ${firstValue ? "" : `<div class="result-links" role="group" aria-label="Experiment context">
           <button type="button" class="trace-link" id="compare-prediction" aria-controls="prediction">Review prediction</button>
           <button type="button" class="trace-link" id="change-task" aria-controls="guided-task">Task · <span id="brief-title"></span></button>
-          ${vectorAdd?'<button type="button" class="trace-link" id="brief-trace" aria-controls="trace-title">Revisit the thread map</button>':''}
+          ${mapped?`<button type="button" class="trace-link" id="brief-trace" aria-controls="trace-title">${gridStride?'Revisit the visit map':'Revisit the thread map'}</button>`:''}
         </div>`}
         <details id="ptx-panel" hidden><summary>Inspect compiled PTX</summary><pre id="ptx-output" tabindex="0" role="region" aria-label="Compiled PTX instructions"></pre></details>
       </section>
@@ -469,10 +472,14 @@ function showLesson(slug) {
       </section>` : `<section class="reading lesson-explanation">
         <h2>Explain the authored examples</h2>
         <p>${escape(lesson.explain)}</p>
-        ${diagrams[slug] ? '<p class="editor-note">Illustration of the starter program.</p>' + diagrams[slug] : ""}
+        ${diagrams[slug] && !gridStride ? '<p class="editor-note">Illustration of the starter program.</p>' + diagrams[slug] : ""}
         ${hardwareLocation(slug)}
       </section>`}
     <section class="lesson-resources" aria-label="Optional lesson resources">
+      ${vectorAdd ? `<details id="walkthrough" class="resource-details resource-row">
+        ${resourceSummary("menu_book",vectorAddTranscript.title,"Read the original walkthrough")}
+        <div id="walkthrough-transcript" class="resource-body">${vectorAddTranscript.stages.map(({title,narration})=>`<h3>${escape(title)}</h3><p>${escape(narration)}</p>`).join('')}</div>
+      </details>` : ''}
       ${walkthrough ? `<details id="walkthrough" class="walkthrough resource-details resource-row">
         ${resourceSummary("smart_display",walkthrough.title,`${durationLabel(mediaDurations[slug])} · Starter walkthrough, captions and transcript`)}<div class="resource-body">
         <video data-walkthrough="${slug}" controls playsinline preload="none" width="960" height="540" aria-label="${escape(walkthrough.title)}" poster="${new URL(`./media/${slug}/poster.webp`,import.meta.url).href}">
@@ -577,7 +584,7 @@ function showLesson(slug) {
     prediction.value = caseAnswer(state);
     syncPrediction();
     find('prediction-label').textContent = firstValue ? 'Predict before you run (optional)'
-      : (vectorAdd?'Your prediction · ':'Your prediction · Starter case: ')+fixture.label;
+      : (mapped?'Your prediction · ':'Your prediction · Starter case: ')+fixture.label;
     if (!modeled) find('prediction-prompt').textContent = caseQuestion(slug,lesson,fixture);
     const earlier = state.predictions[slug];
     find('earlier-prediction').hidden = !earlier || (lesson.cases.length === 1 && !Object.hasOwn(state.caseAnswers?.[slug] ?? {},fixture.id));
@@ -719,9 +726,10 @@ function showLesson(slug) {
       if (interpretation.textContent !== note) interpretation.textContent = note;
     };
     updateFirstValue();
-  } else if (vectorAdd) {
-    find('skip-to-task').onclick=()=>find('guided-task').focus();
-    viewTrace=mountThreadMapper({root:find('trace-title').closest('section'),starter:()=>starter,
+  } else if (mapped) {
+    find('skip-to-task')?.addEventListener('click',()=>find('guided-task').focus());
+    const mountMap = gridStride ? mountGridStride : mountThreadMapper;
+    viewTrace=mountMap({root:find('trace-title').closest('section'),starter:()=>starter,
       source:()=>editor.source,fixture:()=>fixture,runState:runner.read,
       canApply:view.guide.canApply,apply:view.guide.applyProgram,undoControl:find('undo-prepare'),
       reviewUndo:()=>{find('program-options').open=true;find('undo-prepare').focus();},
