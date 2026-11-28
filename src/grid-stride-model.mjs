@@ -80,7 +80,7 @@ export function stridePrediction(p) {
   return {
     question:`${context}, which indices does global thread 3 visit? ${p.rule==='block'?`Which of those indices does global thread ${p.width+3} also visit?`:'What values will it write?'}`,
     evidence:p.rule==='block'
-      ?'Threads can write the same value to the same element. The multiplication output alone cannot establish who wrote each element. Try Count visits for direct evidence.'
+      ?'Overlapping stores form a data race. Threads can write the same value, so the multiplication output cannot establish unique ownership. Try Count visits for direct evidence.'
       :'The loop adds the stride after each visit and stops before the array length. Check the values in the Console.',
   };
 }

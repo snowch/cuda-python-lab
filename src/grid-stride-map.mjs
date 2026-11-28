@@ -115,7 +115,7 @@ export function mountGridStride({root,starter,fixture,source,runState,canApply,a
     find('stride-trail').textContent=soFar.length?`Visits so far: ${soFar.join(', ')}.`:'No visits yet.';
     const activeLine=phase===0 ? (trail.length?0:2) : last?2:3;
     lines.forEach((line,l)=>line.classList.toggle('current-line',l===activeLine || (phase===0 && trail.length>0 && l===1)));
-    find('stride-line').onclick=()=>reveal(lines[activeLine].textContent.trim());
+    find('stride-line').onclick=()=>reveal(lines[activeLine].textContent.trim(),{after:p.kind==='count'?'def count_visits(':'def kernel('});
     cells.forEach((cell,c)=>cell.classList.toggle('stride-current',phase>0 && !last && i===c));
   }
 

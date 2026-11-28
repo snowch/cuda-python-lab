@@ -737,7 +737,7 @@ function showLesson(slug) {
         find('prediction-prompt').textContent = question;
         find('prediction-evidence').textContent = evidence;
       },
-      reveal:line=>editor.reveal(line),predict:focusPrediction,consoleFocus:()=>find('console-title').focus()});
+      reveal:(line,options)=>editor.reveal(line,options),predict:focusPrediction,consoleFocus:()=>find('console-title').focus()});
     view.trace=viewTrace;
     find('brief-trace').onclick=()=>{find('trace-title').focus();find('trace-title').scrollIntoView({block:'start'});};
   }

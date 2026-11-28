@@ -115,6 +115,14 @@ test('the visit map, preview, shared kernel, prediction and undo agree with the 
   await id('stride-apply').click();
   await id('prediction-prompt').filter({hasText:'visit counter'}).waitFor();
   assert.match(await id('prediction-evidence').textContent(),/atomic update/);
+  await id('stride-line').press('Enter');
+  assert.equal(await page.evaluate(()=>{
+    const selection=getSelection(), line=selection.anchorNode.parentElement.closest('.cm-line');
+    const diagnostic=[...document.querySelectorAll('.cm-line')].find(el=>el.textContent.startsWith('def count_visits'));
+    return selection.toString()==='first = cuda.grid(1)' &&
+      !!(diagnostic?.compareDocumentPosition(line) & Node.DOCUMENT_POSITION_FOLLOWING);
+  }),true,'A matching line in the inactive multiplication kernel must not steal focus.');
+
   await saved();
   await reviewPreparation(page);
   await id('undo-prepare').click();
