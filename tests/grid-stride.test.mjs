@@ -114,6 +114,8 @@ test('the visit map, preview, shared kernel, prediction and undo agree with the 
   assert.match(await id('stride-scope').textContent(),/only the open case/);
   await id('stride-apply').click();
   await id('prediction-prompt').filter({hasText:'visit counter'}).waitFor();
+  assert.equal(await id('guided-task').inputValue(),'explore');
+  assert.equal(await id('prediction-label').textContent(),'Your prediction');
   assert.match(await id('prediction-evidence').textContent(),/atomic update/);
   await id('stride-line').press('Enter');
   assert.equal(await page.evaluate(()=>{

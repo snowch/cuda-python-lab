@@ -55,7 +55,7 @@ export const strideMarkup = `<section class="value-trace stride-map" aria-labell
   </div>
 </section>`;
 
-export function mountGridStride({root,starter,fixture,source,runState,canApply,apply,reveal,onPredictionContext}) {
+export function mountGridStride({root,starter,fixture,source,runState,canApply,apply,onApplied,reveal,onPredictionContext}) {
   const find=id=>root.querySelector('#'+id);
   const threadMenu=find('stride-thread'), elementMenu=find('stride-element');
   const widthMenu=find('stride-width'), ruleMenu=find('stride-rule'), kindMenu=find('stride-kind');
@@ -164,8 +164,10 @@ export function mountGridStride({root,starter,fixture,source,runState,canApply,a
     const next=proposal();
     if (!current || !next || current.source!==source() || !canApply()) return;
     const hostOnly=splitProgram(next.source).kernel===splitProgram(current.source).kernel;
-    if (await apply(next.source,hostOnly) && root.isConnected &&
-        [document.body,applyButton].includes(document.activeElement)) find('stride-preview').focus({preventScroll:true});
+    if (await apply(next.source,hostOnly) && root.isConnected) {
+      onApplied();
+      if ([document.body,applyButton].includes(document.activeElement)) find('stride-preview').focus({preventScroll:true});
+    }
   };
 
   function draw(p) {

@@ -584,6 +584,7 @@ function showLesson(slug) {
     prediction.value = caseAnswer(state);
     syncPrediction();
     find('prediction-label').textContent = firstValue ? 'Predict before you run (optional)'
+      : gridStride ? 'Your prediction'
       : (mapped?'Your prediction · ':'Your prediction · Starter case: ')+fixture.label;
     if (!modeled) find('prediction-prompt').textContent = caseQuestion(slug,lesson,fixture);
     const earlier = state.predictions[slug];
@@ -732,6 +733,7 @@ function showLesson(slug) {
     viewTrace=mountMap({root:find('trace-title').closest('section'),starter:()=>starter,
       source:()=>editor.source,fixture:()=>fixture,runState:runner.read,
       canApply:view.guide.canApply,apply:view.guide.applyProgram,undoControl:find('undo-prepare'),
+      onApplied:()=>view.guide.forCase('explore'),
       reviewUndo:()=>{find('program-options').open=true;find('undo-prepare').focus();},
       onPredictionContext({question,evidence}) {
         find('prediction-prompt').textContent = question;

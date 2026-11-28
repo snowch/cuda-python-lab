@@ -59,7 +59,9 @@ try{
   }
 
   await page.setViewportSize({width:390,height:844});
-  await page.locator('#stride-proposal > summary').click();
+  await page.locator('#stride-proposal').evaluate(details=>{
+    if(!details.open)details.querySelector('summary').click();
+  });
   await id('stride-rule').selectOption('grid');
   await page.evaluate(()=>{
     const set=Storage.prototype.setItem;
