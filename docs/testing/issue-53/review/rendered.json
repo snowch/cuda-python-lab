@@ -1,0 +1,109 @@
+{
+  "commit": "e860a0d4a78447a1e06c9e57ae62f57f223021e9",
+  "checks": [
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "height": 1366,
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "height": 1366,
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "height": 960,
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "violations": []
+    }
+  ],
+  "zoom": [
+    {
+      "theme": "light",
+      "width": 720,
+      "content": 720,
+      "scale": 2
+    },
+    {
+      "theme": "dark",
+      "width": 720,
+      "content": 720,
+      "scale": 2
+    }
+  ],
+  "comparisonRuns": [
+    {
+      "kind": "multiply",
+      "rule": "grid",
+      "stride": 8,
+      "output": "out = [2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0, 18.0, 20.0, 22.0, 24.0, 26.0, 28.0, 30.0, 32.0, 34.0, 36.0, 38.0, 40.0, 42.0, 44.0, 46.0, 48.0, 50.0, 52.0, 54.0, 56.0, 58.0, 60.0, 62.0, 64.0, 66.0, 68.0, 70.0]",
+      "interpretation": "2 × 4 launch, stride 8. GPGPU-Sim printed out[7] = 16. Twice the input is 16. The source maps this element to one thread."
+    },
+    {
+      "kind": "multiply",
+      "rule": "block",
+      "stride": 4,
+      "output": "out = [2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0, 18.0, 20.0, 22.0, 24.0, 26.0, 28.0, 30.0, 32.0, 34.0, 36.0, 38.0, 40.0, 42.0, 44.0, 46.0, 48.0, 50.0, 52.0, 54.0, 56.0, 58.0, 60.0, 62.0, 64.0, 66.0, 68.0, 70.0]",
+      "interpretation": "2 × 4 launch, stride 4. GPGPU-Sim printed out[7] = 16. Twice the input is 16. The source allows 2 threads to write here. These competing stores form a data race. Use the atomic counter to measure visits."
+    },
+    {
+      "kind": "count",
+      "rule": "grid",
+      "stride": 8,
+      "output": "out = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]",
+      "interpretation": "2 × 4 launch, stride 8. GPGPU-Sim printed 1 for the visit counter at index 7. The source model also counts 1 here."
+    },
+    {
+      "kind": "count",
+      "rule": "block",
+      "stride": 4,
+      "output": "out = [1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",
+      "interpretation": "2 × 4 launch, stride 4. GPGPU-Sim printed 2 for the visit counter at index 7. The source model also counts 2 here. The separate counter shows repeated visits even when multiplication prints the expected value."
+    }
+  ]
+}

@@ -16,6 +16,7 @@ try {
       await page.goto(base+'#lesson/first-value');
       const architecture=page.locator('#worked-architecture');
       const next=page.locator('#walkthrough [data-next]');
+      await architecture.waitFor();
       assert.equal(await page.locator('#walkthrough .worked-source + .worked-toolbar').count(),1);
       await page.evaluate(()=>document.fonts.ready);
       for(let stage=1;stage<=11;stage++){

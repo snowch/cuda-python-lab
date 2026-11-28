@@ -1,0 +1,2 @@
+Browser: 156.0.8078.79
+Verified both themes at all five sizes, actual result, stale and failed results, and native 200% zoom.

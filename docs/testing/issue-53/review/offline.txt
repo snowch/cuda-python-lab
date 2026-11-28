@@ -1,0 +1,2 @@
+Browser: 156.0.8078.79
+Verified both old tabs, the offline restart, byte-exact work, the offline atomic run, retained captions and clean media inventory.

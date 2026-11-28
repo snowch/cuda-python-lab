@@ -1,0 +1,23 @@
+✔ first-value connectors clear one another, arrowheads, labels and unrelated objects at every stage (38172.810689ms)
+ℹ Browser: 156.0.8078.79
+ℹ 320 light [{"between":["code","data"],"gap":77.26122381202629}]
+ℹ 320 dark [{"between":["code","data"],"gap":77.26122381202629}]
+ℹ 390 light [{"between":["code","data"],"gap":83.8999411071645}]
+ℹ 390 dark [{"between":["code","data"],"gap":83.8999411071645}]
+ℹ 820 light [{"between":["code","data"],"gap":134.64938307367538}]
+ℹ Prior wide route [{"between":["code","data"],"gap":-1.9076037906137184}]
+ℹ 820 dark [{"between":["code","data"],"gap":134.64938307367538}]
+ℹ 1440 light [{"between":["code","data"],"gap":134.64938307367538}]
+ℹ 1440 dark [{"between":["code","data"],"gap":134.64938307367538}]
+✔ grid and block-width stride agree with independent modular arithmetic for every thread and element (26.110318ms)
+✔ a simulator array comparison cannot hide a repeated visit or certify another cell (0.882234ms)
+✔ the visit map, preview, shared kernel, prediction and undo agree with the open editor (16634.841069ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 39449.10325

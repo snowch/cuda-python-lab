@@ -1,5 +1,7 @@
 # Grid-stride visits and overlapping stores
 
+The [round 1 review evidence](review/README.md) covers the revised required experiment path, narrow code layout and Lesson 1 connector geometry. The measurements on this page are for the initial review build.
+
 The loop excerpt, Back/Next controls and explanation stay together above the visit grid. Selecting a thread shows its start and successive loop checks. Selecting an element shows every reaching thread and the first index that those threads share. The workbench below contains the complete editable Python, one case prediction and the simulator Console. The source link selects the line in the kernel actually being launched. [Issue #53](https://github.com/snowch/cuda-python-lab/issues/53) · [Audit lesson decisions](../../course-audit/lessons.md)
 
 ## Run the counterexample
