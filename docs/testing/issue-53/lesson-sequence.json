@@ -1,0 +1,18 @@
+[
+  {
+    "route": "#course",
+    "heading": "CUDA Python Lab"
+  },
+  {
+    "route": "#lesson/vector-add",
+    "heading": "One thread, one element"
+  },
+  {
+    "route": "#lesson/grid-stride",
+    "heading": "Let each thread do more work"
+  },
+  {
+    "route": "#lesson/transfers",
+    "heading": "Count bytes moved between host and GPU"
+  }
+]

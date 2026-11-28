@@ -1,5 +1,4 @@
-export const walkthroughs = {
-  "vector-add": {
+export const vectorAddTranscript = {
     title: "Follow two threads through vector addition",
     stages: [
       {
@@ -38,8 +37,9 @@ export const walkthroughs = {
         narration: "Thread zero writes ninety-nine at index thirty-two. Thread one skips the assignment because index thirty-three is outside the arrays.",
         hold: 4,
       },
-    ],
-  },
+    ],};
+
+export const walkthroughs = {
   "grid-stride": {
     title: "Follow one thread through a grid-stride loop",
     stages: [

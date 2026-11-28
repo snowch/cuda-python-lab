@@ -19,6 +19,14 @@ Assume the learner can read Python functions, loops, and array indices. Teach CU
 
 Look for inputs flowing through a process, dependent steps or branches, thresholds that change an outcome, and summaries that combine individual results. Name the question the visual helps the learner answer. In the review, quote the original passage, specify parts, connections, concrete values, units or thresholds, and name where the visual belongs and what sentences it can replace. Keep essential assumptions and caveats visible. Use a short wording change when it answers the question cleanly.
 
+For every new or revised instructional diagram with connectors, verify rendered
+stroke and arrowhead clearance, crossings, label and object clearances, and
+marker clipping. Document the explicit source, destination or shared junction
+for each intended contact. Require a deterministic geometry regression and
+human inspection of screenshots in the PR evidence. Check both themes, stacked
+and wide layouts, and all relevant states at 320, 390, 820 and 1440 CSS pixels.
+Use the [diagram verification guide](docs/course-design-guide.md#connector-verification).
+
 ## Review design and learning
 
 For every new or revised learner-facing page, exercise, diagram, or recording, use a relevant design/UX skill and a learning/instructional-design skill when available. The recording workflow uses [Frontend Design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md) for hierarchy, typography, spacing, and readable diagrams, and [Instructional Design](https://github.com/joelrkohlman/instructional-design/blob/main/SKILL.md) for sequencing and prediction before comparison. Record the skills and concrete findings in the PR. If a skill is unavailable, document that and complete the corresponding review directly.

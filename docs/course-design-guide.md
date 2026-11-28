@@ -355,6 +355,27 @@ focused local diagram for the operation itself. Add architectural detail as it
 becomes necessary; avoid repeating a full glossary or every component on each
 page. Other subjects can use a comparable overview of their process or system.
 
+### Connector verification
+
+Route unrelated connectors so the rendered strokes and arrowheads stay
+visibly distinct. Give each arrow a clear endpoint. Keep heads inside the SVG
+and their marker viewports. Keep connectors away from labels and unrelated
+objects. Document intended source and destination contact and shared junctions.
+Inspect actual screenshots of all relevant states, including simultaneous
+arrows, in light and dark at 320, 390, 820 and 1440 CSS pixels.
+
+Include deterministic geometry checks for new or revised connector diagrams in
+`npm test` and in the PR evidence. The [Lesson 1 test](../tests/first-value-connectors.test.mjs)
+checks rendered CSS-pixel geometry after stroke widths and marker footprints
+are accounted for, with explicit endpoint allowances. It exercises both
+layouts and all stages, and rejects the prior crowded tablet route.
+Reuse [the geometry helper](../tests/diagram-geometry.mjs) for orthogonal
+untransformed paths and triangular markers. Extend the measurement for other
+route shapes before adopting them. For this test alone, run
+`npm run build && node --test tests/first-value-connectors.test.mjs`.
+
+### Recordings
+
 A recording should add a trace, comparison, system connection or explanation
 that helps answer the lesson question. Reading the existing code and output aloud
 is insufficient by itself. Keep recordings optional when the essential teaching

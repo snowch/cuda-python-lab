@@ -1,0 +1,11 @@
+{
+  "applicationCommit": "e860a0d4a78447a1e06c9e57ae62f57f223021e9",
+  "stampedRelease": "aefb2ebeb932f60ba7a1e0fe4339cc3ddb3fe048874275ce00c81941257c156a",
+  "offlineUpgradeTestRelease": "2f63be8994ed982099a723024abb8b5c6b725eb17e342d1fe34a9106d6d7b882",
+  "offlineBuildMetadata": "Built from the same commit in a detached worktree with a local dependency symlink. Only the stamp in index.html differs.",
+  "courseReplaySHA256": "75afe1df75b14f7115c9b5e99924c94780c0d879ec216fa87166d196b31afc4f",
+  "experimentRecordsSHA256": "1f0cca296d2fc94ad24d7c30a8fea2c1b0ca48b6fd68c629cb9788f09cd2637b",
+  "offlinePackageBytes": 58883083,
+  "grossRemovedBytes": 1454994,
+  "netReductionBytes": 1416035
+}

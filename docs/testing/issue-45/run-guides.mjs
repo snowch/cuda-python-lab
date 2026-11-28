@@ -83,13 +83,15 @@ try{
      const prompt=await page.locator('#prediction-prompt').innerText();
      if(slug==='first-value') assert.match(prompt,/host starts at 0.*kernel stores 42.*out_host.*out.*result/);
      else if(slug==='vector-add') assert.ok(prompt.includes(fixture.scalars.n+' elements, '+fixture.blocks[0]+' '+(fixture.blocks[0]===1?'block':'blocks')+' × '+fixture.threads[0]+' threads'));
-     else assert.equal(prompt,caseQuestion(slug,l,fixture));
+     else if(slug==='grid-stride'){
+       assert.ok(prompt.includes(fixture.scalars.n+' elements, 2 blocks × '+fixture.threads[0]+' threads and stride '+2*fixture.threads[0]));
+     } else assert.equal(prompt,caseQuestion(slug,l,fixture));
      const starter=standaloneProgram(kernel,fixture);
      const r=await run(starter,fixture,slug,'pristine');
      checks.push({slug,fixture:fixture.id,task:'pristine',...r});
    }
    for(const task of tasks){
-     if(slug==='first-value') await reviewPreparation(page);
+     if(slug==='first-value' || slug==='grid-stride') await reviewPreparation(page);
      await page.locator('#guided-task').selectOption(task.id);
      const index=l.cases.findIndex(c=>c.id===task.fixture),fixture=l.cases[index];
      assert.equal(await page.locator('#case').inputValue(),String(index));
@@ -123,9 +125,10 @@ try{
          await page.locator('#prediction').focus();
          assert.equal(await page.locator(':focus').getAttribute('id'),'prediction');
          assert.equal(await page.getByText(prompt,{exact:true}).count(),1);
-       } else if(slug==='vector-add'){
+       } else if(['vector-add','grid-stride'].includes(slug)){
          const [,blocks,width]=intended.match(/kernel\[(\d+), (\d+)\]/);
          assert.ok(prompt.includes(blocks+' '+(blocks==='1'?'block':'blocks')+' × '+width+' threads'));
+         if(slug==='grid-stride')assert.ok(prompt.includes('stride '+Number(blocks)*Number(width)));
          await page.locator('#compare-prediction').press('Enter');
          assert.equal(await page.locator(':focus').getAttribute('id'),'prediction');
          assert.equal(await page.getByText(prompt,{exact:true}).count(),1);

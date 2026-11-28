@@ -1,0 +1,74 @@
+[
+  {
+    "beforeRestart": {
+      "bothTabs": "c6ef594237b5e989134557612dae90408326927952bbdaec2f34206812cdfdd4",
+      "beforeVector": "out = [3.0, 6.0, 9.0, 12.0, 15.0, 18.0, 21.0, 24.0, 27.0, 30.0, 33.0, 36.0, 39.0, 42.0, 45.0, 48.0, 51.0, 54.0, 57.0, 60.0, 63.0, 66.0, 69.0, 72.0, 75.0, 78.0, 81.0, 84.0, 87.0, 90.0, 93.0, 96.0, 0.0]",
+      "beforeStride": "out = [2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0, 18.0, 20.0, 22.0, 24.0, 26.0, 28.0, 30.0, 32.0, 34.0, 36.0, 38.0, 40.0, 42.0, 44.0, 46.0, 48.0, 50.0, 52.0, 54.0, 56.0, 58.0, 60.0, 62.0, 64.0, 66.0, 68.0, 70.0]",
+      "caption": "Thread zero writes ninety-nine at index"
+    }
+  },
+  {
+    "afterRestart": {
+      "bothTabs": "2f63be8994ed982099a723024abb8b5c6b725eb17e342d1fe34a9106d6d7b882",
+      "counter": "out = [1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]",
+      "gridCaption": "The thread visits indices three and",
+      "sourcePreserved": true,
+      "notesPreserved": true,
+      "completed": true,
+      "retained": [
+        "coalescing/captions.vtt",
+        "coalescing/poster.webp",
+        "coalescing/walkthrough.mp4",
+        "divergence/captions.vtt",
+        "divergence/poster.webp",
+        "divergence/walkthrough.mp4",
+        "fusion/captions.vtt",
+        "fusion/poster.webp",
+        "fusion/walkthrough.mp4",
+        "gather/captions.vtt",
+        "gather/poster.webp",
+        "gather/walkthrough.mp4",
+        "grid-stride/captions.vtt",
+        "grid-stride/poster.webp",
+        "grid-stride/walkthrough.mp4",
+        "histogram/captions.vtt",
+        "histogram/poster.webp",
+        "histogram/walkthrough.mp4",
+        "matmul/captions.vtt",
+        "matmul/poster.webp",
+        "matmul/walkthrough.mp4",
+        "precision/captions.vtt",
+        "precision/poster.webp",
+        "precision/walkthrough.mp4",
+        "reduction/captions.vtt",
+        "reduction/poster.webp",
+        "reduction/walkthrough.mp4",
+        "scan/captions.vtt",
+        "scan/poster.webp",
+        "scan/walkthrough.mp4",
+        "softmax/captions.vtt",
+        "softmax/poster.webp",
+        "softmax/walkthrough.mp4",
+        "stencil/captions.vtt",
+        "stencil/poster.webp",
+        "stencil/walkthrough.mp4",
+        "sync-debug/captions.vtt",
+        "sync-debug/poster.webp",
+        "sync-debug/walkthrough.mp4",
+        "tiled-transpose/captions.vtt",
+        "tiled-transpose/poster.webp",
+        "tiled-transpose/walkthrough.mp4",
+        "transfers/captions.vtt",
+        "transfers/poster.webp",
+        "transfers/walkthrough.mp4"
+      ]
+    }
+  },
+  {
+    "cleanInstall": {
+      "release": "2f63be8994ed982099a723024abb8b5c6b725eb17e342d1fe34a9106d6d7b882",
+      "media": 45,
+      "vectorMediaRequests": 0
+    }
+  }
+]

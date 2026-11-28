@@ -37,8 +37,11 @@ export function mountProgramEditor(parent, source, onEdit, onRun) {
     get source() {
       return view.state.doc.toString();
     },
-    reveal(source, { align = "nearest" } = {}) {
-      const index = view.state.doc.toString().indexOf(source);
+    reveal(source, { align = "nearest", after } = {}) {
+      const program = view.state.doc.toString();
+      const start = after === undefined ? 0 : program.indexOf(after);
+      if (start === -1) return false;
+      const index = program.indexOf(source, start);
       if (index === -1) return false;
       view.dispatch({
         selection: { anchor: index, head: index + source.length },

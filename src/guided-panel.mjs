@@ -55,7 +55,7 @@ function matches(view, target) {
   return view.source === target.program && sameOwnership(view,target);
 }
 
-export function mountGuide({slug, lesson, work, find, snapshot, selectCase, replace, reveal, active, readingTask, inline = false}) {
+export function mountGuide({slug, lesson, work, find, snapshot, selectCase, replace, reveal, active, readingTask, inline = false, choicesLabel}) {
   const tasks = guides[slug], select = find('guided-task');
   select.add(new Option('Free exploration','explore'));
   for (const t of tasks) {
@@ -115,7 +115,7 @@ export function mountGuide({slug, lesson, work, find, snapshot, selectCase, repl
     undo.disabled = blocked;
     find('program-options-title').textContent = !prepare.hidden && !undo.hidden ? 'Prepare starting program or undo'
       : !prepare.hidden ? 'Prepare starting program' : !undo.hidden ? 'Review undo preparation'
-      : inline ? 'Starting program options' : 'About the starting program';
+      : choicesLabel ?? (inline ? 'Starting program options' : 'About the starting program');
     find('setup-status').hidden = !task && undo.hidden;
     const previousTask = task?.before.length && tasks.find(t => t.fixture === task.fixture && t.after.length &&
       [...t.before,...t.after].join() === task.before.join());
