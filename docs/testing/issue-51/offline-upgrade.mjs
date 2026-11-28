@@ -8,6 +8,7 @@ import {launchChromium,serveBuild} from '../../../tests/browser-support.mjs';
 const [oldBuild,newBuild,out]=process.argv.slice(2);
 await mkdir(out,{recursive:true});
 const old=JSON.parse(await readFile(join(oldBuild,'release.json'))),next=JSON.parse(await readFile(join(newBuild,'release.json')));
+const redesigned=next.files.some(file=>file.path==='first-value.css');
 const oldHasFirstValueVideo=old.files.some(file=>file.path==='media/first-value/walkthrough.mp4');
 const clean=[],events=[],t={after:f=>clean.unshift(f),diagnostic:console.log};
 let directory=pathToFileURL(resolve(oldBuild)+'/');
@@ -75,7 +76,10 @@ try{
  console.log('Update downloaded, original tabs still open');
  await ctx.setOffline(true);
  if(oldHasFirstValueVideo)assert.match((await play(p,'first-value',60)).caption,/writes 42/);
- else assert.equal(await run(p),'out = [73.0]');
+ else {
+  assert.equal(await p.locator('#trace-title').textContent(),'Follow the value');
+  assert.equal(await p.locator('#run-output').textContent(),'out = [73.0]');
+ }
  const oldVector=await run(v);assert.equal(JSON.parse(oldVector.slice(6)).at(-1),0);
  events.push({beforeRestart:{bothTabs:old.id,oldOfflineMedia:inventory,firstStdout:'out = [73.0]',vectorStdout:oldVector,originalMovie}});
  await p.locator('#restart-update').click();
@@ -83,9 +87,17 @@ try{
  await editor(v).waitFor();await editor(p).waitFor();
  assert.equal(await download(p),firstProgram);assert.ok(await p.locator('#complete').isChecked());
  assert.equal(await p.locator('#prediction').inputValue(),'Host 0, store 73. Keep this note through the update.');
- assert.equal(await p.locator('video').count(),0);await p.locator('#walkthrough').evaluate(d=>d.open=true);
- assert.equal(await p.locator('#walkthrough-transcript h3:visible').count(),7);
- await p.locator('#trace-step').selectOption('6');assert.deepEqual(await p.locator('[data-value]').allTextContents(),['[0]','[73]','[73]']);
+ assert.equal(await p.locator('video').count(),0);
+ if(redesigned){
+  const forward=p.locator('#walkthrough [data-next]');
+  for(let i=0;i<10;i++)await forward.press('Enter');
+  assert.deepEqual(await p.locator('#worked-architecture .value').allTextContents(),['out_host [0]','out [42]','result [42]']);
+  assert.match(await p.locator('#prediction-prompt').textContent(),/kernel stores 73/);
+ }else{
+  await p.locator('#walkthrough').evaluate(d=>d.open=true);
+  assert.equal(await p.locator('#walkthrough-transcript h3:visible').count(),7);
+  await p.locator('#trace-step').selectOption('6');assert.deepEqual(await p.locator('[data-value]').allTextContents(),['[0]','[73]','[73]']);
+ }
  assert.equal(await run(p),'out = [73.0]');
  assert.equal(await v.locator('#case').inputValue(),'1');assert.equal(await download(v),vectorProgram);
  assert.match(await v.locator('#prediction-prompt').innerText(),/1 block × 32/);
@@ -98,7 +110,7 @@ try{
  const fresh=await run(v);assert.equal(JSON.parse(fresh.slice(6)).at(-1),-1);
  await v.locator('#walkthrough').evaluate(d=>d.open=true);const retainedMovie=await play(v,'vector-add',40);assert.match(retainedMovie.caption,/writes ninety-nine/);
  let updatedLesson;
- if(!oldHasFirstValueVideo){
+ if(redesigned){
   await p.locator('#worked-python').waitFor();
   assert.match(await p.locator('#worked-python').textContent(),/out\[0\] = 42/);
   const originalPrint=firstProgram.replace('    return result','    print(out_host.tolist())\n    return result');

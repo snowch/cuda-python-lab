@@ -1,0 +1,6 @@
+Browser: 156.0.8078.79
+Baseline installed
+Baseline ran offline
+Update downloaded, original tabs still open
+Both tabs restarted offline; checking sentinel and retained video
+Verified clean installation, both old tabs before restart, offline restart, byte-exact drafts, answers and completion, actual new simulator execution and retained video playback.

@@ -1,0 +1,50 @@
+[
+  {
+    "theme": "light",
+    "factor": 1,
+    "width": 1440,
+    "content": 1440,
+    "text": "15px",
+    "dpr": 1
+  },
+  {
+    "theme": "light",
+    "factor": 1.5,
+    "width": 960,
+    "content": 960,
+    "text": "15px",
+    "dpr": 1.5
+  },
+  {
+    "theme": "light",
+    "factor": 2,
+    "width": 720,
+    "content": 720,
+    "text": "15px",
+    "dpr": 2
+  },
+  {
+    "theme": "dark",
+    "factor": 1,
+    "width": 1440,
+    "content": 1440,
+    "text": "15px",
+    "dpr": 1
+  },
+  {
+    "theme": "dark",
+    "factor": 1.5,
+    "width": 960,
+    "content": 960,
+    "text": "15px",
+    "dpr": 1.5
+  },
+  {
+    "theme": "dark",
+    "factor": 2,
+    "width": 720,
+    "content": 720,
+    "text": "15px",
+    "dpr": 2
+  }
+]

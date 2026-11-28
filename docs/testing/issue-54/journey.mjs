@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-import {join} from 'node:path';
+import {join, resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
 import {serveBuild, launchChromium} from '../../../tests/browser-support.mjs';
 import {standaloneProgram} from '../../../src/host-program.mjs';
 import {lessons} from '../../../src/course.mjs';
 
-const [out, axe] = process.argv.slice(2);
+const [out, axe, dist = 'dist'] = process.argv.slice(2);
 await mkdir(out, {recursive:true});
 const cleanup = [], evidence = [];
 const t = {after: action=>cleanup.unshift(action), diagnostic:console.log};
@@ -24,7 +25,7 @@ for (const [name,source] of Object.entries({starter,written,hostPrint,transfer})
 }
 
 try {
-  const url = await serveBuild(t), browser = await launchChromium(t);
+  const url = await serveBuild(t,{directory:pathToFileURL(resolve(dist)+'/')}), browser = await launchChromium(t);
   const sizes = [[320,740],[390,844],[768,1024],[820,1180],[900,1200],[1440,960]];
   for (const [width,height] of sizes) for (const theme of ['light','dark']) {
     const context = await browser.newContext({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce',hasTouch:width<=390,isMobile:width<=390});
@@ -46,10 +47,11 @@ try {
     await show('.worked-explanations');
     const next = page.locator('#walkthrough [data-next]');
     const prev = page.locator('#walkthrough [data-prev]');
+    if (width>390) await next.focus();
     for (let n=2;n<=11;n++) {
       const anchor = await page.evaluate(()=>scrollY);
       if (width<=390) await next.tap();
-      else await next.press('Enter');
+      else await page.keyboard.press('Enter');
       const same = await page.evaluate(()=>scrollY);
       assert.equal(same,anchor);
       record.steps.push({index:n,title:await id('worked-stage').textContent(),scrollBefore:anchor,scrollAfter:same,

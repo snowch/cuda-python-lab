@@ -1,0 +1,8 @@
+{
+  "warning": "Learner work could not be saved. Browser storage is full. Keep this tab open. Export your work or retry.",
+  "recoveryFocus": "work-status",
+  "backupContainsExactCodeAndNote": true,
+  "reopenedExactNote": true,
+  "notebookContainsExactCode": true,
+  "navigation": "Course → First value → One thread, one element"
+}
