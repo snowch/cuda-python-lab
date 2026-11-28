@@ -5,6 +5,7 @@ export const traceMarkup = `<section class="first-value-walkthrough" id="walkthr
   <h2 id="trace-title">Follow the program</h2>
   <p>Step through the starter. The highlight shows the Python line or group of lines for each step.</p>
   <div class="worked-example">
+    <pre class="worked-source" tabindex="0" aria-label="Complete worked Python program"><code id="worked-python"></code></pre>
     <div class="worked-toolbar">
       <strong id="worked-stage">Before execution</strong>
       <div class="worked-controls" role="group" aria-label="Worked example">
@@ -13,7 +14,6 @@ export const traceMarkup = `<section class="first-value-walkthrough" id="walkthr
         <button class="button primary" data-next type="button" aria-label="Next walkthrough step">Next</button>
       </div>
     </div>
-    <pre class="worked-source" tabindex="0" aria-label="Complete worked Python program"><code id="worked-python"></code></pre>
     <div class="worked-body">
       <div class="worked-explanations">${firstValueStages.map(({what,why})=>`
         <div class="worked-explanation" aria-hidden="true">
