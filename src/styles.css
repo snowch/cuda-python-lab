@@ -417,6 +417,8 @@ html:has(.lab-layout) { scroll-padding-top:12px; }
 .transfer-trace .worked-source { max-height: 21rem; }
 .transfer-trace .worked-source code { position: relative; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .transfer-trace .worked-line { max-width: 100%; }
+.transfer-trace .worked-body > p { margin: 0 0 .55rem; }
+.transfer-trace .worked-body strong { color: var(--accent); }
 .transfer-trace .stride-controls select { width: 100%; }
 .transfer-memory { display: grid; gap: .65rem; margin-block: .8rem; }
 .transfer-memory section { padding: .6rem .75rem; border: 1px solid var(--line); border-radius: 6px; }
@@ -427,3 +429,7 @@ html:has(.lab-layout) { scroll-padding-top:12px; }
 #transfer-preview { padding: .65rem; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--soft); }
 #transfer-observed { border-left: 2px solid var(--accent); padding-inline-start: .65rem; }
 @media (min-width: 600px) { .transfer-memory { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) {
+  .transfer-trace .worked-line-number { display: none; }
+  .transfer-trace .worked-line { padding-inline-start: calc(.6rem + 2ch); text-indent: -2ch; }
+}

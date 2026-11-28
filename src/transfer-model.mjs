@@ -53,5 +53,5 @@ export function transferObservation(program, stdout, fixture) {
   }
   const counts = program.format==='counts' ? 'The program counted' : program.format==='sizes' ?
     'The printed array sizes account for' : 'The source requests';
-  return `The final array matches the affine calculation. ${counts} ${upload} bytes host to device and ${download} bytes device to host (${total} total). The ${program.launches===1?'launch requests':program.launches+' launches request'} ${reads} source-level reads and ${writes} writes.`;
+  return `The final array matches the affine calculation. ${counts} ${upload} logical bytes host to device and ${download} device to host (${total} total). ${program.launches===1?'One launch requests':program.launches+' launches request'} ${reads} source-level reads and ${writes} writes.`;
 }
