@@ -403,7 +403,7 @@ function showLesson(slug) {
       </div>
       ${gridStride ? stridePractical : ""}
       ${guidedMarkup(firstValue ? '<label for="guided-task">Starting point<select id="guided-task"></select></label>' :
-        gridStride ? '<label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' : "")}
+        gridStride ? '<p id="case-note">Cases share kernel edits and keep separate host code and predictions.</p><label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' : "")}
     </section>
     <section class="prediction">
       <label for="prediction" id="prediction-label">Predict before you run</label>
