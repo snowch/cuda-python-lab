@@ -36,6 +36,13 @@ test('the phone walkthrough follows the complete starter without jumping or alte
   await page.goto(url+'#lesson/first-value');
   const source=page.locator('#worked-python');
   await source.waitFor();
+  const toolbar = page.locator('.worked-toolbar');
+  assert.equal(await toolbar.count(),1);
+  assert.equal(await page.locator('#walkthrough [data-next]').count(),1);
+  assert.equal(await page.locator('#walkthrough [data-prev]').count(),1);
+  assert.equal(await toolbar.evaluate(el =>
+    el.previousElementSibling?.classList.contains('worked-source') &&
+    el.nextElementSibling?.classList.contains('worked-body')),true);
   assert.equal(await source.textContent(),starter.trimEnd());
   assert.ok(await source.locator('.tok-keyword').count()>0);
   assert.equal(await source.locator('.current-line').count(),0);

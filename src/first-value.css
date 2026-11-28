@@ -40,8 +40,7 @@
   justify-content: space-between;
   gap: .5rem;
   padding: .5rem .75rem;
-  border-radius: 8px 8px 0 0;
-  border-bottom: 1px solid var(--line);
+  border-block: 1px solid var(--line);
   background: var(--paper);
 }
 
@@ -53,6 +52,7 @@
 
 .worked-source {
   margin: 0;
+  border-radius: 8px 8px 0 0;
   padding-block: .65rem;
   overflow-x: auto;
   scroll-margin-top: 4.5rem;
