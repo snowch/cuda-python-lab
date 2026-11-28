@@ -1,0 +1,17 @@
+✔ logical owners agree with an independent enumeration of every block, local thread and cell (22.442668ms)
+✔ a selected observation cannot certify another cell or conceal a disagreement (0.659083ms)
+✔ the mapper protects source identity, host-only ownership and scoped predictions (6950.654289ms)
+ℹ Browser: 156.0.8078.79
+✔ the retired player leaves the first lesson, its complete worked program and every other recording available (3315.528864ms)
+ℹ Browser: 156.0.8078.79
+✔ prepared affine programs keep allocations and accesses separate from copy payload (10.2564ms)
+✔ walkthrough and preparation track current case and preserve edited program and prediction (8010.273574ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11114.969973
