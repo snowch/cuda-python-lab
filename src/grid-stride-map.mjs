@@ -19,7 +19,7 @@ export const strideMarkup = `<section class="value-trace stride-map" aria-labell
     <div class="stride-worked">
       <pre class="worked-source" tabindex="0" aria-label="Loop in the open Python"><code id="stride-code"></code></pre>
       <div class="stride-controls">
-        <button class="button" data-prev type="button" aria-label="Previous visit">Back</button>
+        <button class="button" data-prev type="button" aria-label="Back one visit">Back</button>
         <label>Loop step<select id="stride-step" data-step-select></select></label>
         <button class="button primary" data-next type="button" aria-label="Next visit">Next</button>
       </div>
@@ -109,12 +109,12 @@ export function mountGridStride({root,starter,fixture,source,runState,canApply,a
     const operation=p.kind==='count'?`Add one to out[${i}].`:`Write 2 × ${p.inputs[i]} = ${p.inputs[i]*2} to out[${i}].`;
     find('stride-guard').textContent=i>=p.n
       ? `${i} < ${p.n} is false. This thread stops without accessing index ${i}.`
-      : phase===0 ? `Start with stride ${p.stride}. Advance to check ${i} < ${p.n}.`
+      : phase===0 ? `Stride ${p.stride} is the ${p.rule==='grid'?`number of launched threads (${p.blocks} × ${p.width})`:`width of one block (${p.width})`}. Advance to check ${i} < ${p.n}.`
       : `${i} < ${p.n} is true. ${operation}`;
     const soFar=trail.slice(0,phase);
     find('stride-trail').textContent=soFar.length?`Visits so far: ${soFar.join(', ')}.`:'No visits yet.';
     const activeLine=phase===0 ? (trail.length?0:2) : last?2:3;
-    lines.forEach((line,l)=>line.classList.toggle('current-line',l===activeLine));
+    lines.forEach((line,l)=>line.classList.toggle('current-line',l===activeLine || (phase===0 && trail.length>0 && l===1)));
     find('stride-line').onclick=()=>reveal(lines[activeLine].textContent.trim());
     cells.forEach((cell,c)=>cell.classList.toggle('stride-current',phase>0 && !last && i===c));
   }

@@ -92,6 +92,24 @@ test('the visit map, preview, shared kernel, prediction and undo agree with the 
     'Block 0, thread 3 (global 3) visits 3, 7, 11, 15, 19, 23, 27, 31.',
     'Block 1, thread 3 (global 7) visits 7, 11, 15, 19, 23, 27, 31.',
   ]);
+  // The faulty multiplication changes the shared kernel. Confirm another
+  // case inherits it, then confirm undo restores the former shared source.
+  await id('case').selectOption('2');
+  await id('stride-context').filter({hasText:'stride 8.'}).waitFor();
+  await id('case').selectOption('0');
+  await saved();
+  await reviewPreparation(page);
+  await id('undo-prepare').click();
+  await id('stride-context').filter({hasText:'stride 16.'}).waitFor();
+  await id('case').selectOption('2');
+  await id('stride-context').filter({hasText:'stride 16.'}).waitFor();
+  await id('case').selectOption('0');
+  await saved();
+  await id('stride-width').selectOption('4');
+  await id('stride-rule').selectOption('block');
+  await id('stride-apply').click();
+  await id('prediction-prompt').filter({hasText:'stride 4'}).waitFor();
+  await saved();
   await id('stride-kind').selectOption('count');
   assert.match(await id('stride-scope').textContent(),/only the open case/);
   await id('stride-apply').click();
