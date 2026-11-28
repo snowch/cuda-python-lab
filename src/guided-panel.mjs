@@ -1,14 +1,18 @@
 import {guides, variant} from './guided-experiments.mjs';
 import {splitProgram} from './host-program.mjs';
 
-export const guidedMarkup = `
+export const guidedMarkup = (optionalChoices = "") => {
+  const task = `
   <p id="task-action"></p><p id="task-evidence"></p>
   <div class="actions">
     <button class="button" id="task-line" type="button">Show editable line</button>
-    <a href="#console-title" id="task-console">Go to Console</a>
+    ${optionalChoices ? "" : '<a href="#console-title" id="task-console">Go to Console</a>'}
   </div>
+  `;
+  return `${optionalChoices ? "" : task}
   <details class="work-help" id="program-options"><summary id="program-options-title">About the starting program</summary>
-    <p id="case-note">Choosing a task opens its case and saved Python. Cases share kernel edits and keep separate host code and predictions.</p>
+    ${optionalChoices || '<p id="case-note">Choosing a task opens its case and saved Python. Cases share kernel edits and keep separate host code and predictions.</p>'}
+    ${optionalChoices ? task : ""}
     <p id="setup-status"></p>
     <div class="actions">
       <button class="button" id="prepare-task" type="button" aria-describedby="setup-status" hidden>Prepare starting program</button>
@@ -16,6 +20,7 @@ export const guidedMarkup = `
     </div>
   </details>
   <p id="setup-feedback" role="status" hidden></p>`;
+};
 
 // Older undo slots contained only the visible text. A markerless legacy slot
 // has no historical shared kernel, so reopening it leaves today's kernel alone.
@@ -50,7 +55,7 @@ function matches(view, target) {
   return view.source === target.program && sameOwnership(view,target);
 }
 
-export function mountGuide({slug, lesson, work, find, snapshot, selectCase, replace, reveal, active, readingTask}) {
+export function mountGuide({slug, lesson, work, find, snapshot, selectCase, replace, reveal, active, readingTask, inline = false}) {
   const tasks = guides[slug], select = find('guided-task');
   select.add(new Option('Free exploration','explore'));
   for (const t of tasks) {
@@ -72,7 +77,8 @@ export function mountGuide({slug, lesson, work, find, snapshot, selectCase, repl
     find('task-action').textContent = task ? task.instruction ?? lesson.exercise[task.step - 1]
       : 'Edit and run freely. Switching cases keeps your kernel and opens that case’s host draft.';
     find('task-evidence').textContent = task?.evidence ?? '';
-    find('brief-title').textContent = task?.title ?? 'Free exploration';
+    const brief = find('brief-title');
+    if (brief) brief.textContent = task?.title ?? 'Free exploration';
 
     // The original no-edit run instruction already names what to read.
     find('task-evidence').hidden = !task?.evidence || (task.kind==='run' && !task.instruction && !task.after.length);
@@ -108,17 +114,18 @@ export function mountGuide({slug, lesson, work, find, snapshot, selectCase, repl
     undo.hidden = !savedUndo || matches(v,savedUndo);
     undo.disabled = blocked;
     find('program-options-title').textContent = !prepare.hidden && !undo.hidden ? 'Prepare starting program or undo'
-      : !prepare.hidden ? 'Prepare starting program' : !undo.hidden ? 'Review undo preparation' : 'About the starting program';
+      : !prepare.hidden ? 'Prepare starting program' : !undo.hidden ? 'Review undo preparation'
+      : inline ? 'Starting program options' : 'About the starting program';
     find('setup-status').hidden = !task && undo.hidden;
     const previousTask = task?.before.length && tasks.find(t => t.fixture === task.fixture && t.after.length &&
       [...t.before,...t.after].join() === task.before.join());
-    const where = previousTask ? 'the program from “' + previousTask.title + '”' : 'the case starter';
+    const where = previousTask ? 'the program from “' + previousTask.title + '”' : inline ? 'the starter' : 'the case starter';
     let note = !task ? '' : v.source === start ? 'The editor matches ' + where + '.'
       : v.source === end ? 'The editor contains the edit for this task.'
       : 'The open program differs from ' + where + '.';
-    if (!prepare.hidden) note += ' Prepare replaces ' + (affected(v,replacement(v,start)) || 'the open program') + '. Undo keeps your current version.';
+    if (!prepare.hidden) note += ' Prepare replaces ' + ((inline ? 'the open program' : affected(v,replacement(v,start))) || 'the open program') + '. Undo keeps your current version.';
     if (!undo.hidden) {
-      note += ' Undo restores ' + (affected(v,savedUndo) || 'the earlier program') + '.';
+      note += ' Undo restores ' + ((inline ? 'the earlier program' : affected(v,savedUndo)) || 'the earlier program') + '.';
       if (changedSharedKernel(v,savedUndo,slot)) {
         if (v.sharedKernel === null) note += ' There is currently no shared draft. Undo again to return to that state.';
         else {
@@ -166,7 +173,7 @@ export function mountGuide({slug, lesson, work, find, snapshot, selectCase, repl
         installedKernel:target.sharedKernel,
       },{retainPrevious:!undo});
       const intervening = undo && changedSharedKernel(before,target,previous);
-      replace(target,intervening,{focus:proposed === undefined});
+      replace(target,intervening,{focus:!inline && proposed === undefined});
       operationSource = target.program;
       awaitingSave = undo ? 'Previous program reopened. Undo again to return to the program you just left.'
         : proposed !== undefined ? 'Program edits applied. Your previous program is available in Undo preparation.'
@@ -183,10 +190,10 @@ export function mountGuide({slug, lesson, work, find, snapshot, selectCase, repl
   find('prepare-task').onclick = () => exchange(false);
   find('undo-prepare').onclick = () => exchange(true);
   find('task-line').onclick = () => reveal(task?.anchor ?? lesson.sourceTarget);
-  find('task-console').onclick = event => {
+  find('task-console')?.addEventListener('click', event => {
     event.preventDefault();
     find('console-title').focus();
-  };
+  });
   forCase(readingTask);
   return {update,forCase, applyProgram:(program,hostOnly)=>exchange(false,program,hostOnly),
     canApply:()=>!checking && !work.dirty && !work.saving && !work.error && snapshot().source===snapshot().saved};

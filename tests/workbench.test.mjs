@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFile} from 'node:fs/promises';
-import {firstValuePrograms,firstValueStep,stages} from '../src/first-value-model.mjs';
+import {firstValuePrograms,firstValueStep,firstValueStages} from '../src/first-value-model.mjs';
 import {lessons} from '../src/course.mjs';
 import {standaloneProgram} from '../src/host-program.mjs';
 import {launchChromium,reviewPreparation,serveBuild} from './browser-support.mjs';
@@ -15,84 +15,81 @@ test('each supported complete program models three separate arrays at each sourc
     assert.ok(source.includes(host===0?'np.zeros(1, dtype=np.float32)':'np.array([5], dtype=np.float32)'));
     assert.ok(source.includes('out[0] = '+store));
     assert.equal(source.includes('print(out_host.tolist())'),printed);
-    const expected=[[null,null,null],[host,null,null],[host,host,null],[host,host,null],[host,host,null],
-      [host,store,null],[host,store,store],[host,store,store]];
-    assert.equal(stages.length,expected.length);
+    const expected=[[null,null,null],[null,null,null],[null,null,null],[host,null,null],
+      [host,host,null],[host,host,null],[host,host,null],[host,host,null],[host,store,null],[host,store,store],[host,store,store]];
+    assert.equal(firstValueStages.length,expected.length);
     expected.forEach((values,i)=>{
-      const step=firstValueStep(programs.get(source),i);
-      assert.deepEqual(step.values,values);
-      assert.equal(source.split('\n')[step.line-1].trim(),step.anchor);
+      const state=firstValueStep(programs.get(source),i);
+      assert.deepEqual([state.host,state.device,state.result],values);
+      assert.equal(state.compiled, i>=5 && i<=8);
+      assert.equal(state.loaded, i>=6 && i<=8);
+      assert.equal(state.thread, i===7 || i===8);
     });
   }
   assert.equal(programs.has(starter+'# custom\n'),false);
   assert.equal(programs.has(starter.replace('kernel[1, 1]','kernel[2, 1]')),false);
 });
 
-test('the task, source, prediction, patch and undo stay connected on a phone',async t=>{
+test('the phone walkthrough follows the complete starter without jumping or altering a draft',async t=>{
   const url=await serveBuild(t), browser=await launchChromium(t);
-  const page=await browser.newPage({viewport:{width:320,height:850},reducedMotion:'reduce'});
+  const page=await browser.newPage({viewport:{width:320,height:740},reducedMotion:'reduce',hasTouch:true});
   await page.goto(url+'#lesson/first-value');
-  const select=page.locator('#guided-task');
-  await select.selectOption('host');
-  const action=await page.locator('#task-action').innerText();
-  assert.equal(await page.getByText(action,{exact:true}).count(),1);
-  await page.locator('#change-task').click();
-  assert.equal(await page.locator(':focus').getAttribute('id'),'guided-task');
-  await page.locator('#trace-predict').press('Enter');
-  const note='Host 0, store 42, print result only: original 0, device 42, copy 42.';
-  const question=page.locator('#prediction-prompt');
-  async function checkComparisonLink() {
-    assert.equal(await page.getByText(await question.innerText(),{exact:true}).count(),1);
-    await page.locator('#compare-prediction').press('Enter');
-    assert.equal(await page.locator(':focus').getAttribute('id'),'prediction');
-    assert.ok((await page.locator('#prediction').getAttribute('aria-describedby')).split(' ').includes('prediction-prompt'));
+  const source=page.locator('#worked-python');
+  await source.waitFor();
+  assert.equal(await source.textContent(),starter.trimEnd());
+  assert.ok(await source.locator('.tok-keyword').count()>0);
+  assert.equal(await source.locator('.current-line').count(),0);
+  assert.equal(await page.locator('#worked-architecture .value').count(),0);
+  assert.equal(await page.locator('#worked-expected').textContent(),'');
+  const next=page.locator('#walkthrough [data-next]'), previous=page.locator('#walkthrough [data-prev]');
+  await page.locator('.worked-explanations').evaluate(e=>e.scrollIntoView({block:'center'}));
+  await next.focus();
+  const y=await page.evaluate(()=>scrollY);
+  const geometry=async()=>page.locator('#worked-architecture').evaluate(e=>e.getBoundingClientRect().top+scrollY);
+  const diagramTop=await geometry();
+  for(let step=1;step<firstValueStages.length;step++){
+    await next.press('Enter');
+    assert.equal(await page.evaluate(()=>scrollY),y);
+    assert.ok(Math.abs(await geometry()-diagramTop)<=1);
+    assert.equal(await page.locator('#worked-stage').textContent(),firstValueStages[step].title);
+    assert.deepEqual(new Set(await source.locator('.current-line').allTextContents()),new Set(firstValueStages[step].lines));
+    assert.match(await page.locator('#worked-announcement').textContent(),new RegExp('Step '+(step+1)+' / 11'));
+    assert.equal(await page.locator('.worked-explanation[aria-hidden=false]').count(),1);
   }
-  assert.match(await question.innerText(),/host starts at 0.*kernel stores 42.*out_host.*out.*result/);
-  await checkComparisonLink();
-  assert.match(await page.locator('#prediction-evidence').innerText(),/prints only result.*print\(out_host/);
-  await page.keyboard.type(note);
-  await checkComparisonLink();
-  assert.equal(await page.locator('#prediction').inputValue(),note);
-  await page.locator('#trace-inputs summary').click();
-  await page.locator('#trace-host').selectOption('5');
-  await page.locator('#trace-store').selectOption('73');
-  await page.locator('#trace-print').selectOption('both');
-  const preview=await page.locator('#trace-diff').innerText();
-  assert.match(preview,/np.array\(\[5\]/);assert.match(preview,/out\[0\] = 73/);
-  assert.match(await question.innerText(),/host starts at 0.*kernel stores 42/);
-  await page.locator('#trace-apply').click();
-  await page.locator('#trace-identity').filter({hasText:'host 5 · store 73'}).waitFor();
-  assert.match(await question.innerText(),/host starts at 5.*kernel stores 73/);
-  await checkComparisonLink();
-  assert.match(await page.locator('#trace-narrative').innerText(),/5 on the host and store 73 on the device/);
-  assert.match(await page.locator('#prediction-evidence').innerText(),/prints result, then out_host.*device value/);
-  assert.match(await page.locator('#notes-scope').innerText(),/earlier runs/);
-  assert.equal(await page.locator('#prediction').inputValue(),note);
-  await page.locator('#trace-step').selectOption('6');
-  assert.deepEqual(await page.locator('[data-value]').allTextContents(),['[5]','[73]','[73]']);
-  await page.locator('[data-buffer="2"]').press('Enter');
-  assert.match(await page.locator('#trace-inspection').innerText(),/second CPU array.*index 0 is 73/);
-  assert.equal(await page.locator('[data-buffer="2"] [data-role]').innerText(),'Created');
-  await page.locator('[data-prev]').press('Enter');
-  assert.match(await page.locator('#trace-inspection').innerText(),/does not exist/);
-  await page.locator('[data-next]').press('Enter');
-  await page.locator('#trace-line').press('Enter');
-  assert.equal(await page.evaluate(()=>getSelection().toString()),'result = out.copy_to_host()');
-  await page.keyboard.press('Escape');await page.keyboard.press('Tab');
-  assert.equal(await page.locator(':focus').getAttribute('id'),'run');
-  await reviewPreparation(page);await page.locator('#undo-prepare').click();
-  await page.locator('#trace-identity').filter({hasText:'host 0 · store 42'}).waitFor();
-  assert.match(await question.innerText(),/host starts at 0.*kernel stores 42/);
+  assert.equal(await next.getAttribute('aria-disabled'),'true');
+  assert.equal(await page.locator('#worked-expected').textContent(),'Expected from the starter · out = [42.0]');
+  await previous.press('Enter');await previous.press('Enter');
+  assert.deepEqual(await page.locator('#worked-architecture .value').allTextContents(),['out_host [0]','out [42]']);
+  assert.equal(await source.locator('.current-line').textContent(),'    out[0] = 42');
+  assert.equal(await page.evaluate(()=>scrollY),y);
+
+  const prediction=page.locator('#prediction'), prompt=page.locator('#prediction-prompt');
   const editor=page.getByRole('textbox',{name:'Python program source'});
-  await editor.press('Control+a');await page.keyboard.insertText(starter+'# independent draft\n');
-  await page.locator('#trace-unavailable').waitFor();
-  assert.equal(await page.locator('#trace-stages').isVisible(),false);
-  await page.locator('#work-status').filter({hasText:'Learner work saved'}).waitFor();
-  await page.reload();await page.locator('#trace-unavailable').waitFor();
-  assert.match(await question.innerText(),/open program to print/);
-  await checkComparisonLink();
-  assert.match(await page.locator('#prediction-evidence').innerText(),/outside the array model/);
-  assert.equal(await page.locator('#prediction').inputValue(),note);
+  const note='The original CPU array should stay at its initial value.';
+  const edited=starter.replace('out[0] = 42','out[0] = 73').replace('np.zeros(1, dtype=np.float32)','np.array([5], dtype=np.float32)');
+  await prediction.fill(note);
+  async function replace(text){
+    await editor.press('Control+a');await page.keyboard.insertText(text);
+    await page.locator('#work-status').filter({hasText:'Learner work saved'}).waitFor();
+  }
+  await replace(edited);
+  assert.match(await prompt.textContent(),/host starts at 5 and the kernel stores 73/);
+  assert.equal(await source.textContent(),starter.trimEnd());
+  await reviewPreparation(page);
+  const preparation=page.locator('#guided-task');
+  await preparation.selectOption('host');
+  assert.match(await page.locator('#setup-status').textContent(),/Prepare replaces the open program/);
+  await page.locator('#prepare-task').click();
+  await prompt.filter({hasText:'host starts at 0 and the kernel stores 73'}).waitFor();
+  await page.locator('#undo-prepare').click();
+  await prompt.filter({hasText:'host starts at 5 and the kernel stores 73'}).waitFor();
+  assert.equal(await prediction.inputValue(),note);
+
+  await replace(starter+'# independent draft\n');
+  await page.reload();
+  await prompt.filter({hasText:'What do you expect your program to print?'}).waitFor();
+  assert.equal(await prediction.inputValue(),note);
+  assert.equal(await source.textContent(),starter.trimEnd());
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
 });
 
@@ -102,13 +99,13 @@ test('portrait lessons present one task and prediction before the full-width edi
   for(const slug of ['first-value','vector-add','softmax']){
     await page.goto(url+'#lesson/'+slug);
     await page.locator('.cm-content').waitFor();
-    const task=page.locator('#task-action'),question=page.locator('#prediction-prompt');
+    const task=page.locator(slug==='first-value'?'.first-value-exercises li:first-child':'#task-action'),question=page.locator('#prediction-prompt');
     assert.equal(await page.getByText(await task.innerText(),{exact:true}).count(),1);
     assert.equal(await page.getByText(await question.innerText(),{exact:true}).count(),1);
     const flow=await page.evaluate(()=>{
       const pos=id=>document.querySelector(id).getBoundingClientRect().top;
       return {
-        model:document.querySelector('.value-trace')?pos('.value-trace'):null,
+        model:document.querySelector('.value-trace, #worked-python')?pos('.value-trace, #worked-python'):null,
         task:pos('#task-action'),prediction:pos('#prediction'),code:pos('#source'),console:pos('#console-title'),
         codeWidth:document.querySelector('.cm-scroller').clientWidth,
         lessonWidth:document.querySelector('.lab-layout').clientWidth
@@ -117,12 +114,14 @@ test('portrait lessons present one task and prediction before the full-width edi
     if(slug!=='softmax')assert.ok(flow.model<flow.task);
     assert.ok(flow.task<flow.prediction && flow.prediction<flow.code && flow.code<flow.console);
     assert.ok(flow.codeWidth>=flow.lessonWidth*.95);
-    await page.locator('#compare-prediction').press('Enter');
+    if (slug==='first-value') await page.locator('#prediction').focus();
+    else await page.locator('#compare-prediction').press('Enter');
     assert.equal(await page.locator(':focus').getAttribute('id'),'prediction');
     const notes=page.locator('#prediction');
     await notes.fill('For the original inputs I expect the two largest probabilities to tie. After changing the exponentials I expect the finiteness check to fail. I will compare both rows and their sums.');
     assert.ok(await notes.evaluate(e=>e.scrollHeight<=e.clientHeight+1),'A short paragraph should remain readable in the answer field.');
     assert.equal(await page.locator('#program-options').evaluate(el=>el.open),false);
+    if (slug==='first-value') continue;
     await page.setViewportSize({width:320,height:340});
     await page.locator('#compare-prediction').press('Enter');
     const visible=await page.evaluate(()=>{

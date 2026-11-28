@@ -8,6 +8,7 @@ import {launchChromium,serveBuild} from '../../../tests/browser-support.mjs';
 const [oldBuild,newBuild,out]=process.argv.slice(2);
 await mkdir(out,{recursive:true});
 const old=JSON.parse(await readFile(join(oldBuild,'release.json'))),next=JSON.parse(await readFile(join(newBuild,'release.json')));
+const oldHasFirstValueVideo=old.files.some(file=>file.path==='media/first-value/walkthrough.mp4');
 const clean=[],events=[],t={after:f=>clean.unshift(f),diagnostic:console.log};
 let directory=pathToFileURL(resolve(oldBuild)+'/');
 try{
@@ -46,9 +47,11 @@ try{
  await v.locator('#prediction').fill('Earlier 2 by 32 prediction');await saved(v);await v.locator('#case').selectOption('1');
  const vectorProgram=(await download(v)).replace('kernel[3, 16]','kernel[1, 32]');await replace(v,vectorProgram);
  await v.locator('#prediction').fill('In my one-block edit I expect the final zero.');await saved(v);
- const inventory=await cacheInventory(p,old.id);assert.ok(inventory.includes('first-value/walkthrough.mp4'));
+ const inventory=await cacheInventory(p,old.id);assert.equal(inventory.includes('first-value/walkthrough.mp4'),oldHasFirstValueVideo);
+ if(!oldHasFirstValueVideo)assert.equal(inventory.length,48);
  await ctx.setOffline(true);await p.reload();await editor(p).waitFor();
- assert.equal(await run(p),'out = [73.0]');await p.locator('#walkthrough > summary').click();
+ assert.equal(await run(p),'out = [73.0]');
+ if(oldHasFirstValueVideo)await p.locator('#walkthrough > summary').click();
  async function play(p,slug,seek){
   const video=p.locator('video[data-walkthrough="'+slug+'"]');
   await video.evaluate(async el=>{el.muted=true;el.textTracks[0].mode='showing';await el.play();el.pause();});
@@ -60,7 +63,10 @@ try{
   return video.evaluate(el=>({duration:el.duration,caption:el.textTracks[0].activeCues[0].text}));
  }
  console.log('Baseline ran offline');
- const originalMovie=await play(p,'first-value',60);assert.match(originalMovie.caption,/writes 42/);
+ let originalMovie;
+ if(oldHasFirstValueVideo){
+  originalMovie=await play(p,'first-value',60);assert.match(originalMovie.caption,/writes 42/);
+ }else await p.getByRole('heading',{name:'Follow the value'}).waitFor();
  await ctx.setOffline(false);directory=pathToFileURL(resolve(newBuild)+'/');
  await p.locator('#app-status-open').click();await p.locator('#app-status-details').evaluate(d=>d.open=true);
  await p.locator('#check-update').click();await p.locator('#version-status').filter({hasText:'Update available'}).waitFor({timeout:90000});
@@ -68,7 +74,8 @@ try{
  assert.equal(await release(p),old.id);assert.equal(await release(v),old.id);
  console.log('Update downloaded, original tabs still open');
  await ctx.setOffline(true);
- assert.match((await play(p,'first-value',60)).caption,/writes 42/);
+ if(oldHasFirstValueVideo)assert.match((await play(p,'first-value',60)).caption,/writes 42/);
+ else assert.equal(await run(p),'out = [73.0]');
  const oldVector=await run(v);assert.equal(JSON.parse(oldVector.slice(6)).at(-1),0);
  events.push({beforeRestart:{bothTabs:old.id,oldOfflineMedia:inventory,firstStdout:'out = [73.0]',vectorStdout:oldVector,originalMovie}});
  await p.locator('#restart-update').click();
@@ -90,9 +97,18 @@ try{
  console.log('Both tabs restarted offline; checking sentinel and retained video');
  const fresh=await run(v);assert.equal(JSON.parse(fresh.slice(6)).at(-1),-1);
  await v.locator('#walkthrough').evaluate(d=>d.open=true);const retainedMovie=await play(v,'vector-add',40);assert.match(retainedMovie.caption,/writes ninety-nine/);
+ let updatedLesson;
+ if(!oldHasFirstValueVideo){
+  await p.locator('#worked-python').waitFor();
+  assert.match(await p.locator('#worked-python').textContent(),/out\[0\] = 42/);
+  const originalPrint=firstProgram.replace('    return result','    print(out_host.tolist())\n    return result');
+  await replace(p,originalPrint);
+  const stdout=await run(p);assert.equal(stdout,'out = [73.0]\n[0.0]');
+  updatedLesson={stdout, source:originalPrint};
+ }
  const newFiles=await cacheInventory(v,next.id);assert.equal(newFiles.length,48);
  assert.ok(newFiles.every(f=>!f.startsWith('first-value/')));
- events.push({afterOfflineRestart:{bothTabs:next.id,firstStdout:'out = [73.0]',freshVectorStdout:fresh,retainedMovie,newMedia:newFiles,caseAnswersPreserved:true,programsByteIdentical:true,completion:true}});
+ events.push({afterOfflineRestart:{bothTabs:next.id,firstStdout:'out = [73.0]',freshVectorStdout:fresh,retainedMovie,updatedLesson,newMedia:newFiles,caseAnswersPreserved:true,programsByteIdentical:true,completion:true}});
  // A fresh profile has no old media or learner work. Count requests during a clean install.
  await ctx.setOffline(false);
  const cleanCtx=await browser.newContext(),cleanPage=await cleanCtx.newPage(),requests=[];

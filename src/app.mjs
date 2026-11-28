@@ -1,5 +1,6 @@
 import {mapperMarkup,mountThreadMapper} from './thread-mapper.mjs';
-import {traceMarkup,mountFirstValueTrace} from './first-value-trace.mjs';
+import {traceMarkup, firstValueExercises, firstValueInterpretation, firstValueRunNote, mountFirstValueTrace, mountFirstValueInterpretation} from './first-value-trace.mjs';
+import {firstValuePrograms, firstValuePrediction} from './first-value-model.mjs';
 import {mountGuide, guidedMarkup} from './guided-panel.mjs';
 import {caseQuestion} from './guided-experiments.mjs';
 import {materialSymbol} from "./material-symbols.mjs";
@@ -17,7 +18,7 @@ import { mountProgramEditor } from "./editor.mjs";
 import { joinProgram, programExcerpt, splitProgram, standaloneProgram } from "./host-program.mjs";
 import notebookRuntime from "./notebook-support.mjs";
 import { makeNotebook } from "./notebook.mjs";
-import { firstValueTranscript, walkthroughs } from "./walkthroughs.mjs";
+import { walkthroughs } from "./walkthroughs.mjs";
 import { attachRunner } from "./browser-runner.mjs";
 
 const order = modules.flatMap((module) => module.lessons);
@@ -372,36 +373,39 @@ function showLesson(slug) {
   const vectorAdd = slug === 'vector-add';
   const modeled = firstValue || vectorAdd;
   const defaultProgram = standaloneProgram(starters[slug], lesson.cases[0]);
-  main.innerHTML = `<article>
+  main.innerHTML = `<article${firstValue ? ' class="first-value-lesson"' : ''}>
     <header class="lesson-heading">
       <h1>${escape(lesson.title)}</h1>
       <p class="lead">${escape(lesson.summary)}</p>
       <div class="reading lesson-context">
-        ${formatLessonIntro(lesson.intro.slice(0,1), defaultProgram)}
-        ${modeled?'<button type="button" id="skip-to-task" class="trace-link">Go to the experiment</button>':''}
-        <details id="starter-notes"><summary>Read the starter program</summary>
-          ${formatLessonIntro(lesson.intro.slice(1), defaultProgram)}</details>
+        ${firstValue ? `<p>The CPU runs Python. We call it the <strong>host</strong>. The GPU is the <strong>device</strong>. A function that runs on the GPU is called a <strong>kernel</strong>. Each thread runs one instance of that function. Here you can follow a single thread from launch to result.</p>
+          <p>NumPy creates the arrays. Numba defines and compiles the kernel. The course runs the compiled instructions in GPGPU-Sim, a GPU simulator in your browser.</p>` : `
+          ${formatLessonIntro(lesson.intro.slice(0,1), defaultProgram)}
+          ${vectorAdd?'<button type="button" id="skip-to-task" class="trace-link">Go to the experiment</button>':''}
+          <details id="starter-notes"><summary>Read the starter program</summary>
+            ${formatLessonIntro(lesson.intro.slice(1), defaultProgram)}</details>`}
       </div>
     </header>
 
     ${firstValue?traceMarkup:vectorAdd?mapperMarkup:''}
     <div class="lab-layout">
     <section class="reading experiment guided" aria-labelledby="guided-title">
-      <h2 id="guided-title">Run the experiment</h2>
+      <h2 id="guided-title">${firstValue ? "Try it yourself" : "Run the experiment"}</h2>
+      ${firstValue ? firstValueExercises : ""}
       <div class="experiment-choices">
         <label class="case-control" for="case" ${lesson.cases.length === 1 ? "hidden" : ""}>Starter case
             <select id="case" ${lesson.cases.length > 1 ? 'aria-describedby="case-note"' : ""}>${lesson.cases.map(({ label }, i) => `<option value="${i}">${escape(label)}</option>`).join("")}</select>
         </label>
-        <label for="guided-task">Guided task<select id="guided-task"></select></label>
+        ${firstValue ? "" : '<label for="guided-task">Guided task<select id="guided-task"></select></label>'}
       </div>
-      ${guidedMarkup}
+      ${guidedMarkup(firstValue ? '<label for="guided-task">Starting point<select id="guided-task"></select></label>' : "")}
     </section>
     <section class="prediction">
       <label for="prediction" id="prediction-label">Predict before you run</label>
       <p id="prediction-prompt"></p>
-      ${modeled ? '<p id="prediction-evidence"></p>' : ''}
-      <textarea id="prediction" rows="3" aria-describedby="prediction-prompt${modeled ? ' prediction-evidence notes-scope' : ''}"></textarea>
-      ${modeled ? '<p id="notes-scope">Notes stay with this case and may include earlier runs.</p>' : ''}
+      ${vectorAdd ? '<p id="prediction-evidence"></p>' : ''}
+      <textarea id="prediction" rows="3" aria-describedby="prediction-prompt${vectorAdd ? ' prediction-evidence notes-scope' : firstValue ? ' notes-scope' : ''}"></textarea>
+      ${modeled ? `<p id="notes-scope">${firstValue ? 'Your prediction is saved here, including after edits.' : 'Notes stay with this case and may include earlier runs.'}</p>` : ''}
       <details id="earlier-prediction" hidden><summary>Earlier lesson prediction</summary>
         <p>This answer was saved for the whole lesson. Copy any part you want to use for this case.</p>
         <label>Earlier answer<textarea id="legacy-answer" readonly rows="2"></textarea></label>
@@ -444,30 +448,31 @@ function showLesson(slug) {
       <section class="workbench-card run-console" aria-labelledby="console-title">
         <h2 id="console-title" tabindex="-1">Console <span>GPGPU-Sim</span></h2>
         <p class="editor-note" id="run-status" role="status"></p>
+        ${firstValue ? '<p id="first-run-empty" class="editor-note">Run your program to see what it prints here.</p>' : ""}
         <p class="editor-note" id="runtime-previous-note" hidden>Previous program output is shown. The current program has not run.</p>
         <pre id="run-output" tabindex="0" aria-label="Program output" hidden></pre>
         <div id="runtime-recovery" hidden><p class="editor-note" id="runtime-recovery-note">Choose Reload lesson while online to load the current runner files. The page saves your code and prediction first. After the lesson reloads, click Run.</p><button class="button primary" id="reload-runner-files" type="button">Reload lesson</button><details id="runtime-error-details"><summary>File download details</summary><pre id="runtime-error" tabindex="0" role="region" aria-label="Runner file error"></pre></details></div>
-        <div class="result-links" role="group" aria-label="Experiment context">
+        ${firstValue ? "" : `<div class="result-links" role="group" aria-label="Experiment context">
           <button type="button" class="trace-link" id="compare-prediction" aria-controls="prediction">Review prediction</button>
           <button type="button" class="trace-link" id="change-task" aria-controls="guided-task">Task · <span id="brief-title"></span></button>
-          ${modeled?'<button type="button" class="trace-link" id="brief-trace" aria-controls="trace-title">'+(firstValue?'Revisit the arrays':'Revisit the thread map')+'</button>':''}
-        </div>
+          ${vectorAdd?'<button type="button" class="trace-link" id="brief-trace" aria-controls="trace-title">Revisit the thread map</button>':''}
+        </div>`}
         <details id="ptx-panel" hidden><summary>Inspect compiled PTX</summary><pre id="ptx-output" tabindex="0" role="region" aria-label="Compiled PTX instructions"></pre></details>
       </section>
     </section>
 
     </div>
-    <section class="reading lesson-explanation">
-      <h2>Explain the authored examples</h2>
-      <p>${escape(lesson.explain)}</p>
-      ${diagrams[slug] && !firstValue ? '<p class="editor-note">Illustration of the starter program.</p>' + diagrams[slug] : ""}
-      ${hardwareLocation(slug)}
-    </section>
+    ${firstValue ? `${firstValueInterpretation}
+      <section class="reading lesson-explanation">
+        <h2>What you have learnt</h2>
+        <p>The host prepares data, launches the kernel and retrieves the result. The device runs the kernel using its own array. In the next lesson, several threads will share the work by writing to different elements.</p>
+      </section>` : `<section class="reading lesson-explanation">
+        <h2>Explain the authored examples</h2>
+        <p>${escape(lesson.explain)}</p>
+        ${diagrams[slug] ? '<p class="editor-note">Illustration of the starter program.</p>' + diagrams[slug] : ""}
+        ${hardwareLocation(slug)}
+      </section>`}
     <section class="lesson-resources" aria-label="Optional lesson resources">
-      ${firstValue ? `<details id="walkthrough" class="resource-details resource-row">
-        ${resourceSummary("menu_book","Follow one value from CPU to GPU and back","Read the starter walkthrough")}
-        <div id="walkthrough-transcript" class="resource-body">${firstValueTranscript.map(([title,text])=>`<h3>${escape(title)}</h3><p>${escape(text)}</p>`).join('')}</div>
-      </details>` : ''}
       ${walkthrough ? `<details id="walkthrough" class="walkthrough resource-details resource-row">
         ${resourceSummary("smart_display",walkthrough.title,`${durationLabel(mediaDurations[slug])} · Starter walkthrough, captions and transcript`)}<div class="resource-body">
         <video data-walkthrough="${slug}" controls playsinline preload="none" width="960" height="540" aria-label="${escape(walkthrough.title)}" poster="${new URL(`./media/${slug}/poster.webp`,import.meta.url).href}">
@@ -546,9 +551,10 @@ function showLesson(slug) {
   }
 
   let viewTrace;
+  let updateFirstValue;
   const editor = mountProgramEditor(find("source"), caseSource(), () => saveEditor(), () => runner.start());
   const runner = attachRunner(main, {
-    onDisplay: () => viewTrace?.update(),
+    onDisplay: () => { viewTrace?.update(); updateFirstValue?.(); },
     getSource: () => editor.source,
     getCase: () => fixture.id,
     filename: `${slug}.py`,
@@ -564,12 +570,14 @@ function showLesson(slug) {
     return record.caseAnswers?.[slug]?.[fixture.id] ?? (lesson.cases.length === 1 ? record.predictions[slug] : '') ?? '';
   }
   function syncPrediction() {
-    find('compare-prediction').textContent = prediction.value ? 'Compare with my case notes' : 'Review prediction';
+    const compare = find('compare-prediction');
+    if (compare) compare.textContent = prediction.value ? 'Compare with my case notes' : 'Review prediction';
   }
   function openPrediction() {
     prediction.value = caseAnswer(state);
     syncPrediction();
-    find('prediction-label').textContent = (modeled?'Your prediction · ':'Your prediction · Starter case: ')+fixture.label;
+    find('prediction-label').textContent = firstValue ? 'Predict before you run (optional)'
+      : (vectorAdd?'Your prediction · ':'Your prediction · Starter case: ')+fixture.label;
     if (!modeled) find('prediction-prompt').textContent = caseQuestion(slug,lesson,fixture);
     const earlier = state.predictions[slug];
     find('earlier-prediction').hidden = !earlier || (lesson.cases.length === 1 && !Object.hasOwn(state.caseAnswers?.[slug] ?? {},fixture.id));
@@ -666,10 +674,11 @@ function showLesson(slug) {
       runner.reset();
     },
     reveal:line=>{if(!editor.reveal(line)) {find('editor-tools').open=true;showLine(line);}},
+    inline:firstValue,
     readingTask:savedReadingState()?.controls.find(([id])=>id==='guided-task')?.[1],
   });
 
-  find('change-task').onclick=()=>find('guided-task').focus();
+  find('change-task')?.addEventListener('click',()=>find('guided-task').focus());
   // Keep the question and its evidence in view if a soft keyboard shrinks the viewport.
   function alignPrediction() {
     if(document.activeElement!==prediction)return;
@@ -686,14 +695,33 @@ function showLesson(slug) {
     window.visualViewport?.addEventListener('resize',alignPrediction);
   }
   const releasePrediction=()=>window.visualViewport?.removeEventListener('resize',alignPrediction);
-  prediction.addEventListener('blur',releasePrediction);
-  window.addEventListener('cuda-python-lab:lesson-changed',releasePrediction,{once:true});
-  find('compare-prediction').onclick=focusPrediction;
+  if (!firstValue) {
+    prediction.addEventListener('blur',releasePrediction);
+    window.addEventListener('cuda-python-lab:lesson-changed',releasePrediction,{once:true});
+    find('compare-prediction').onclick=focusPrediction;
+  }
   find('work-recovery-link').onclick=()=>control('work-status').focus();
-  if(modeled) {
+  if (firstValue) {
+    mountFirstValueTrace(find('walkthrough'),defaultProgram);
+    mountFirstValueInterpretation(main);
+    const knownPrograms = firstValuePrograms(defaultProgram);
+    const prompt = find('prediction-prompt');
+    const interpretation = find('first-run-interpretation');
+    updateFirstValue = () => {
+      const program = knownPrograms.get(editor.source);
+      const question = firstValuePrediction(program);
+      if (prompt.textContent !== question) prompt.textContent = question;
+      const {busy, failure, result} = runner.read();
+      find('first-run-empty').hidden = busy || failure || Boolean(result);
+      const current = !busy && !failure && result?.source === editor.source && result.caseId === fixture.id;
+      const note = current ? firstValueRunNote(program,result) : '';
+      interpretation.hidden = !note;
+      if (interpretation.textContent !== note) interpretation.textContent = note;
+    };
+    updateFirstValue();
+  } else if (vectorAdd) {
     find('skip-to-task').onclick=()=>find('guided-task').focus();
-    const mount=firstValue ? mountFirstValueTrace : mountThreadMapper;
-    viewTrace=mount({root:find('trace-title').closest('section'),starter:()=>starter,
+    viewTrace=mountThreadMapper({root:find('trace-title').closest('section'),starter:()=>starter,
       source:()=>editor.source,fixture:()=>fixture,runState:runner.read,
       canApply:view.guide.canApply,apply:view.guide.applyProgram,undoControl:find('undo-prepare'),
       reviewUndo:()=>{find('program-options').open=true;find('undo-prepare').focus();},
@@ -757,7 +785,7 @@ function route(moveFocus = false) {
     document.querySelector("#download-compiler-notebook").addEventListener("click",()=>download("first-launch-mlir.ipynb",JSON.stringify(compilerNotebook(),null,2),"application/json"));
   }
   else showLesson(page);
-  (main.querySelector('.prediction') ?? main).append(workPanel);
+  (main.querySelector('.first-value-lesson .workbench-controls')?.parentElement ?? main.querySelector('.prediction') ?? main).append(workPanel);
   updateSaveStatus();
   document.title = page === "course" ? "CUDA Python Lab" : `${lessons[page]?.title ?? (page === "compiler" ? "First-launch compiler lab" : "Appendix A")} · CUDA Python Lab`;
   if (moveFocus) {

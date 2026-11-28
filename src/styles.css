@@ -344,32 +344,14 @@ html{scroll-padding-top:calc(var(--course-header-height,120px) + 16px)}.course-m
 .value-trace h2 { margin:0 0 .5rem; }
 .value-trace label { display:block; font-weight:650; }
 .value-trace select { max-width:100%; min-height:44px; padding:.4rem; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:5px; font:inherit; }
-.trace-buffers { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(4px,1.2vw,14px); margin:1rem 0; }
-.trace-buffers>button { display:grid; align-content:start; gap:.3rem; padding:clamp(.35rem,1.4vw,.9rem); background:var(--soft); font:inherit; color:var(--ink); text-align:left; cursor:pointer; border:1px solid var(--line); border-top:3px solid var(--line); border-radius:5px; }
-.trace-buffers>button.participates { border-top-color:var(--accent); }
-.trace-buffers>button[aria-pressed="true"] { background:var(--accent-soft); border-color:var(--accent); }
-.trace-buffers small { font-size:.78rem; font-weight:700; color:var(--accent); }
-.trace-buffers small:empty { display:none; }
-#trace-inspection { border-left:2px solid var(--accent); padding-left:.7rem; font-size:.92rem; }
-.trace-buffers span { font-size:.85rem; font-weight:650; }
-.trace-buffers code { font: .86rem var(--mono); overflow-wrap:anywhere; }
-.trace-buffers strong { display:block; font:.85rem/1.5 var(--mono); color:var(--muted); }
-.trace-buffers .allocated { color:var(--ink); font-size:1.12rem; font-weight:600; }
 .trace-line { max-width:100%; white-space:normal; overflow-wrap:anywhere; text-align:left; margin:.7rem 0; font-family:var(--mono); }
 .value-trace [aria-disabled="true"] { opacity:.65; cursor:default; }
-.trace-options { display:flex; gap:.8rem; flex-wrap:wrap; }
-.trace-options select { display:block; }
-#trace-diff,#trace-evidence { white-space:pre-wrap; overflow-wrap:anywhere; }
-#trace-diff { font-family:var(--mono); }
 .trace-observed { margin-top:.6rem; border-top:1px solid var(--line); padding-top:.7rem; }
 .trace-observed p { margin:.2rem 0; }
 
-#trace-identity { font: .86rem/1.5 var(--mono); color:var(--muted); }
 
 body:has(.lab-layout) .site-header { position:relative; }
 html:has(.lab-layout) { scroll-padding-top:12px; }
-#buffer-label { margin:.9rem 0 .35rem; font-size:.9rem; font-weight:600; }
-.trace-buffers { margin-top:.35rem; }
 
 .thread-map header { margin-bottom:.8rem; }
 #map-identity { font: .86rem/1.6 var(--mono); color:var(--muted); }

@@ -89,6 +89,7 @@ try{
      checks.push({slug,fixture:fixture.id,task:'pristine',...r});
    }
    for(const task of tasks){
+     if(slug==='first-value') await reviewPreparation(page);
      await page.locator('#guided-task').selectOption(task.id);
      const index=l.cases.findIndex(c=>c.id===task.fixture),fixture=l.cases[index];
      assert.equal(await page.locator('#case').inputValue(),String(index));
@@ -119,7 +120,7 @@ try{
        if(slug==='first-value'){
          const match=intended.match(/out\[0\] = (\d+)/);
          assert.ok(prompt.includes('host starts at 0 and the kernel stores '+match[1]));
-         await page.locator('#compare-prediction').press('Enter');
+         await page.locator('#prediction').focus();
          assert.equal(await page.locator(':focus').getAttribute('id'),'prediction');
          assert.equal(await page.getByText(prompt,{exact:true}).count(),1);
        } else if(slug==='vector-add'){

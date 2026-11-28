@@ -90,15 +90,15 @@ test('the mapper protects source identity, host-only ownership and scoped predic
   assert.equal(await readFile(await file.path(),'utf8'),starter+'# my exact source\n');
 });
 
-test('the retired player leaves the first lesson, its seven text stages and every other recording available',async t=>{
+test('the retired player leaves the first lesson, its complete worked program and every other recording available',async t=>{
   const release=JSON.parse(await readFile(new URL('../dist/release.json',import.meta.url),'utf8'));
   assert.equal(release.files.filter(f=>f.path.startsWith('media/first-value/')).length,0);
   for(const lesson of Object.keys(lessons).filter(s=>s!=='first-value'))
     for(const name of ['walkthrough.mp4','poster.webp','captions.vtt'])assert.ok(release.files.some(f=>f.path==='media/'+lesson+'/'+name));
   const url=await serveBuild(t), browser=await launchChromium(t), page=await browser.newPage();
-  await page.goto(url+'#lesson/first-value');await page.locator('#walkthrough > summary').press('Enter');
+  await page.goto(url+'#lesson/first-value');await page.locator('#worked-architecture').waitFor();
   assert.equal(await page.locator('video').count(),0);
-  assert.equal(await page.locator('#walkthrough-transcript h3:visible').count(),7);
-  await page.locator('#trace-step').selectOption('6');
-  assert.deepEqual(await page.locator('[data-value]').allTextContents(),['[0]','[42]','[42]']);
+  assert.equal(await page.locator('#worked-architecture .value').count(),0);
+  for (let i=0;i<10;i++) await page.locator('#walkthrough [data-next]').press('Enter');
+  assert.deepEqual(await page.locator('#worked-architecture .value').allTextContents(),['out_host [0]','out [42]','result [42]']);
 });
