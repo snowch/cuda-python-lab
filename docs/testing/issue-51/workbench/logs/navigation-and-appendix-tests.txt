@@ -1,0 +1,14 @@
+✔ the GPU appendix gives notebook setup, investigations and the occupancy worksheet (4803.008107ms)
+ℹ Browser: 156.0.8078.79
+✔ full history leaves the next edit pending until a learner frees space (5743.011998ms)
+ℹ Browser: 156.0.8078.79
+✔ portrait lessons present one task and prediction before the full-width editor (5186.209013ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20501.287428

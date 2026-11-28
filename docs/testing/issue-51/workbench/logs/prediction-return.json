@@ -1,0 +1,246 @@
+{
+  "events": [
+    {
+      "lesson": "first-value",
+      "width": 320,
+      "height": 844,
+      "focus": "prediction",
+      "question": [
+        38,
+        179
+      ],
+      "evidence": [
+        187,
+        301
+      ],
+      "answer": [
+        310,
+        534
+      ]
+    },
+    {
+      "lesson": "first-value",
+      "width": 320,
+      "height": 410,
+      "focus": "prediction",
+      "question": [
+        38,
+        179
+      ],
+      "evidence": [
+        187,
+        301
+      ],
+      "answer": [
+        310,
+        534
+      ]
+    },
+    {
+      "lesson": "first-value",
+      "width": 320,
+      "height": 340,
+      "focus": "prediction",
+      "question": [
+        8,
+        149
+      ],
+      "evidence": [
+        157,
+        271
+      ],
+      "answer": [
+        280,
+        504
+      ]
+    },
+    {
+      "lesson": "first-value",
+      "width": 390,
+      "height": 844,
+      "focus": "prediction",
+      "question": [
+        38,
+        150
+      ],
+      "evidence": [
+        159,
+        250
+      ],
+      "answer": [
+        259,
+        483
+      ]
+    },
+    {
+      "lesson": "first-value",
+      "width": 390,
+      "height": 410,
+      "focus": "prediction",
+      "question": [
+        38,
+        150
+      ],
+      "evidence": [
+        159,
+        250
+      ],
+      "answer": [
+        259,
+        483
+      ]
+    },
+    {
+      "lesson": "first-value",
+      "width": 390,
+      "height": 340,
+      "focus": "prediction",
+      "question": [
+        38,
+        150
+      ],
+      "evidence": [
+        159,
+        250
+      ],
+      "answer": [
+        259,
+        483
+      ]
+    },
+    {
+      "lesson": "vector-add",
+      "width": 320,
+      "height": 844,
+      "focus": "prediction",
+      "question": [
+        66,
+        150
+      ],
+      "evidence": [
+        159,
+        273
+      ],
+      "answer": [
+        282,
+        506
+      ]
+    },
+    {
+      "lesson": "vector-add",
+      "width": 320,
+      "height": 410,
+      "focus": "prediction",
+      "question": [
+        66,
+        150
+      ],
+      "evidence": [
+        159,
+        273
+      ],
+      "answer": [
+        282,
+        506
+      ]
+    },
+    {
+      "lesson": "vector-add",
+      "width": 320,
+      "height": 340,
+      "focus": "prediction",
+      "question": [
+        66,
+        150
+      ],
+      "evidence": [
+        159,
+        273
+      ],
+      "answer": [
+        282,
+        506
+      ]
+    },
+    {
+      "lesson": "vector-add",
+      "width": 390,
+      "height": 844,
+      "focus": "prediction",
+      "question": [
+        66,
+        150
+      ],
+      "evidence": [
+        159,
+        250
+      ],
+      "answer": [
+        259,
+        483
+      ]
+    },
+    {
+      "lesson": "vector-add",
+      "width": 390,
+      "height": 410,
+      "focus": "prediction",
+      "question": [
+        66,
+        150
+      ],
+      "evidence": [
+        159,
+        250
+      ],
+      "answer": [
+        259,
+        483
+      ]
+    },
+    {
+      "lesson": "vector-add",
+      "width": 390,
+      "height": 340,
+      "focus": "prediction",
+      "question": [
+        66,
+        150
+      ],
+      "evidence": [
+        159,
+        250
+      ],
+      "answer": [
+        259,
+        483
+      ]
+    }
+  ],
+  "caseChanges": [
+    {
+      "lesson": "first-value",
+      "width": 320,
+      "preparedAndUndone": true,
+      "notePreserved": true
+    },
+    {
+      "lesson": "first-value",
+      "width": 390,
+      "preparedAndUndone": true,
+      "notePreserved": true
+    },
+    {
+      "lesson": "vector-add",
+      "width": 320,
+      "question": "With 33 elements, 2 blocks × 32 threads, who can write out[32]? How many threads skip the store?",
+      "restored": true
+    },
+    {
+      "lesson": "vector-add",
+      "width": 390,
+      "question": "With 33 elements, 2 blocks × 32 threads, who can write out[32]? How many threads skip the store?",
+      "restored": true
+    }
+  ]
+}

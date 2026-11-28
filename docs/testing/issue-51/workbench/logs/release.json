@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "id": "2905bdd2f37621b710bd3e319de13c295255d26679cc2b44af7f5e733bac7133",
- "commit": "f61ec9f3574104546bea8180fb2193e8e02b3b82",
+ "id": "cadf89130b7c52728caf7a0e369a6b5f6a92b6efc0ff5862b5e424762ff8ce1a",
+ "commit": "04bec44cda852b5776af791f90ea1c269a18fad2",
  "date": "2026-11-28",
- "bytes": 60298016,
+ "bytes": 60299118,
  "files": [
   {
    "path": "app-status.css",
@@ -12,8 +12,8 @@
   },
   {
    "path": "app.mjs",
-   "bytes": 47298,
-   "sha256": "53c1e1be471bca1f48e281339ee58a4b887f9af4e8526a1732dedf6205325b3e"
+   "bytes": 48304,
+   "sha256": "a381ab246d920fa499bcccc0d8963e8a1c073e090938030334b64ba1fc5c0b97"
   },
   {
    "path": "browser-runner.mjs",
@@ -228,7 +228,7 @@
   {
    "path": "index.html",
    "bytes": 6287,
-   "sha256": "fed52332202c6d2378be761733a0ab2e46682a104915158b44e35f7af8c225d9"
+   "sha256": "254bf5cbcdb02c9ce2e38c759945e270c2b2450492ac646bc0ecce946ca3c483"
   },
   {
    "path": "learner-work.mjs",
@@ -637,8 +637,8 @@
   },
   {
    "path": "styles.css",
-   "bytes": 28346,
-   "sha256": "11006440a2213d59e7e871f0dae24beb576af17dd676f089284be2545decfbef"
+   "bytes": 28442,
+   "sha256": "c488f35dbab32df68675dd233316041288c100537c141d739cb7735edd570ead"
   },
   {
    "path": "thread-map-model.mjs",

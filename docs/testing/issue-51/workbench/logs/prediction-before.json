@@ -1,0 +1,221 @@
+{
+  "events": [
+    {
+      "lesson": "first-value",
+      "width": 320,
+      "height": 844,
+      "focus": "prediction",
+      "question": [
+        -139,
+        2
+      ],
+      "evidence": [
+        10,
+        151
+      ],
+      "answer": [
+        217,
+        441
+      ]
+    },
+    {
+      "lesson": "first-value",
+      "width": 320,
+      "height": 410,
+      "focus": "prediction",
+      "question": [
+        -356,
+        -215
+      ],
+      "evidence": [
+        -207,
+        -66
+      ],
+      "answer": [
+        0,
+        224
+      ]
+    },
+    {
+      "lesson": "first-value",
+      "width": 320,
+      "height": 340,
+      "focus": "prediction",
+      "question": [
+        -391,
+        -250
+      ],
+      "evidence": [
+        -242,
+        -101
+      ],
+      "answer": [
+        -35,
+        189
+      ]
+    },
+    {
+      "lesson": "first-value",
+      "width": 390,
+      "height": 844,
+      "focus": "prediction",
+      "question": [
+        -59,
+        53
+      ],
+      "evidence": [
+        62,
+        174
+      ],
+      "answer": [
+        216,
+        440
+      ]
+    },
+    {
+      "lesson": "first-value",
+      "width": 390,
+      "height": 410,
+      "focus": "prediction",
+      "question": [
+        -276,
+        -164
+      ],
+      "evidence": [
+        -155,
+        -43
+      ],
+      "answer": [
+        -1,
+        223
+      ]
+    },
+    {
+      "lesson": "first-value",
+      "width": 390,
+      "height": 340,
+      "focus": "prediction",
+      "question": [
+        -311,
+        -199
+      ],
+      "evidence": [
+        -190,
+        -78
+      ],
+      "answer": [
+        -36,
+        188
+      ]
+    },
+    {
+      "lesson": "vector-add",
+      "width": 320,
+      "height": 844,
+      "focus": "prediction",
+      "question": [
+        -83,
+        1
+      ],
+      "evidence": [
+        10,
+        151
+      ],
+      "answer": [
+        217,
+        441
+      ]
+    },
+    {
+      "lesson": "vector-add",
+      "width": 320,
+      "height": 410,
+      "focus": "prediction",
+      "question": [
+        -300,
+        -216
+      ],
+      "evidence": [
+        -207,
+        -66
+      ],
+      "answer": [
+        0,
+        224
+      ]
+    },
+    {
+      "lesson": "vector-add",
+      "width": 320,
+      "height": 340,
+      "focus": "prediction",
+      "question": [
+        -335,
+        -251
+      ],
+      "evidence": [
+        -242,
+        -101
+      ],
+      "answer": [
+        -35,
+        189
+      ]
+    },
+    {
+      "lesson": "vector-add",
+      "width": 390,
+      "height": 844,
+      "focus": "prediction",
+      "question": [
+        -31,
+        53
+      ],
+      "evidence": [
+        62,
+        174
+      ],
+      "answer": [
+        216,
+        440
+      ]
+    },
+    {
+      "lesson": "vector-add",
+      "width": 390,
+      "height": 410,
+      "focus": "prediction",
+      "question": [
+        -248,
+        -164
+      ],
+      "evidence": [
+        -155,
+        -43
+      ],
+      "answer": [
+        -1,
+        223
+      ]
+    },
+    {
+      "lesson": "vector-add",
+      "width": 390,
+      "height": 340,
+      "focus": "prediction",
+      "question": [
+        -283,
+        -199
+      ],
+      "evidence": [
+        -190,
+        -78
+      ],
+      "answer": [
+        -36,
+        188
+      ]
+    }
+  ],
+  "caseChanges": []
+}
