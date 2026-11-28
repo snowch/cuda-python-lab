@@ -1,0 +1,2178 @@
+{
+  "commit": "aed0ffe1c2de3ac630d0af92aab90ebf81371fd9",
+  "viewportVisits": [
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "light",
+      "encounter": {
+        "label": "code bottom",
+        "width": 320,
+        "height": 740,
+        "zoom": 1,
+        "scroll": 1473,
+        "count": "1 / 11",
+        "stage": "Before execution",
+        "position": "sticky",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 17,
+          "right": 303,
+          "top": -385.515625,
+          "bottom": 164.390625,
+          "width": 286,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 17,
+          "right": 303,
+          "top": 164.390625,
+          "bottom": 241.1875,
+          "width": 286,
+          "height": 76.796875
+        },
+        "previous": {
+          "left": 124.234375,
+          "right": 198.953125,
+          "top": 180.78125,
+          "bottom": 224.78125,
+          "width": 74.71875,
+          "height": 44
+        },
+        "next": {
+          "left": 244.65625,
+          "right": 293.40625,
+          "top": 180.78125,
+          "bottom": 224.78125,
+          "width": 48.75,
+          "height": 44
+        },
+        "explanation": {
+          "left": 27.390625,
+          "right": 292.609375,
+          "top": 257.1875,
+          "bottom": 553.65625,
+          "width": 265.21875,
+          "height": 296.46875
+        },
+        "diagram": {
+          "left": 27.390625,
+          "right": 292.609375,
+          "top": 557.65625,
+          "bottom": 916.796875,
+          "width": 265.21875,
+          "height": 359.140625
+        }
+      },
+      "reading": {
+        "label": "read What and Why",
+        "width": 320,
+        "height": 740,
+        "zoom": 1,
+        "scroll": 1645,
+        "count": "7 / 11",
+        "stage": "Load the compiled kernel",
+        "position": "sticky",
+        "focus": "next",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 17,
+          "right": 303,
+          "top": -557.515625,
+          "bottom": -7.609375,
+          "width": 286,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 17,
+          "right": 303,
+          "top": 0,
+          "bottom": 76.796875,
+          "width": 286,
+          "height": 76.796875
+        },
+        "previous": {
+          "left": 124.234375,
+          "right": 198.953125,
+          "top": 16.390625,
+          "bottom": 60.390625,
+          "width": 74.71875,
+          "height": 44
+        },
+        "next": {
+          "left": 244.65625,
+          "right": 293.40625,
+          "top": 16.390625,
+          "bottom": 60.390625,
+          "width": 48.75,
+          "height": 44
+        },
+        "explanation": {
+          "left": 27.390625,
+          "right": 292.609375,
+          "top": 85.1875,
+          "bottom": 381.65625,
+          "width": 265.21875,
+          "height": 296.46875
+        },
+        "diagram": {
+          "left": 27.390625,
+          "right": 292.609375,
+          "top": 385.65625,
+          "bottom": 744.796875,
+          "width": 265.21875,
+          "height": 359.140625
+        }
+      },
+      "architecture": {
+        "label": "inspect architecture",
+        "width": 320,
+        "height": 740,
+        "zoom": 1,
+        "scroll": 1946,
+        "count": "7 / 11",
+        "stage": "Load the compiled kernel",
+        "position": "sticky",
+        "focus": "previous",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 17,
+          "right": 303,
+          "top": -858.515625,
+          "bottom": -308.609375,
+          "width": 286,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 17,
+          "right": 303,
+          "top": 0,
+          "bottom": 76.796875,
+          "width": 286,
+          "height": 76.796875
+        },
+        "previous": {
+          "left": 124.234375,
+          "right": 198.953125,
+          "top": 16.390625,
+          "bottom": 60.390625,
+          "width": 74.71875,
+          "height": 44
+        },
+        "next": {
+          "left": 244.65625,
+          "right": 293.40625,
+          "top": 16.390625,
+          "bottom": 60.390625,
+          "width": 48.75,
+          "height": 44
+        },
+        "explanation": {
+          "left": 27.390625,
+          "right": 292.609375,
+          "top": -215.8125,
+          "bottom": 80.65625,
+          "width": 265.21875,
+          "height": 296.46875
+        },
+        "diagram": {
+          "left": 27.390625,
+          "right": 292.609375,
+          "top": 84.65625,
+          "bottom": 443.796875,
+          "width": 265.21875,
+          "height": 359.140625
+        }
+      },
+      "returned": {
+        "label": "return toward code",
+        "width": 320,
+        "height": 740,
+        "zoom": 1,
+        "scroll": 1473,
+        "count": "6 / 11",
+        "stage": "Compile the kernel",
+        "position": "sticky",
+        "focus": "previous",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 17,
+          "right": 303,
+          "top": -385.515625,
+          "bottom": 164.390625,
+          "width": 286,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 17,
+          "right": 303,
+          "top": 164.390625,
+          "bottom": 241.1875,
+          "width": 286,
+          "height": 76.796875
+        },
+        "previous": {
+          "left": 124.234375,
+          "right": 198.953125,
+          "top": 180.78125,
+          "bottom": 224.78125,
+          "width": 74.71875,
+          "height": 44
+        },
+        "next": {
+          "left": 244.65625,
+          "right": 293.40625,
+          "top": 180.78125,
+          "bottom": 224.78125,
+          "width": 48.75,
+          "height": 44
+        },
+        "explanation": {
+          "left": 27.390625,
+          "right": 292.609375,
+          "top": 257.1875,
+          "bottom": 553.65625,
+          "width": 265.21875,
+          "height": 296.46875
+        },
+        "diagram": {
+          "left": 27.390625,
+          "right": 292.609375,
+          "top": 557.65625,
+          "bottom": 916.796875,
+          "width": 265.21875,
+          "height": 359.140625
+        }
+      },
+      "focusedCode": {
+        "label": "focus source",
+        "width": 320,
+        "height": 740,
+        "zoom": 1,
+        "scroll": 1003,
+        "count": "5 / 11",
+        "stage": "Create the device array",
+        "position": "sticky",
+        "focus": "code",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 17,
+          "right": 303,
+          "top": 84.484375,
+          "bottom": 634.390625,
+          "width": 286,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 17,
+          "right": 303,
+          "top": 634.390625,
+          "bottom": 711.1875,
+          "width": 286,
+          "height": 76.796875
+        },
+        "previous": {
+          "left": 124.234375,
+          "right": 198.953125,
+          "top": 650.78125,
+          "bottom": 694.78125,
+          "width": 74.71875,
+          "height": 44
+        },
+        "next": {
+          "left": 244.65625,
+          "right": 293.40625,
+          "top": 650.78125,
+          "bottom": 694.78125,
+          "width": 48.75,
+          "height": 44
+        },
+        "explanation": {
+          "left": 27.390625,
+          "right": 292.609375,
+          "top": 727.1875,
+          "bottom": 1023.65625,
+          "width": 265.21875,
+          "height": 296.46875
+        },
+        "diagram": {
+          "left": 27.390625,
+          "right": 292.609375,
+          "top": 1027.65625,
+          "bottom": 1386.796875,
+          "width": 265.21875,
+          "height": 359.140625
+        }
+      }
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "dark",
+      "encounter": {
+        "label": "code bottom",
+        "width": 320,
+        "height": 740,
+        "zoom": 1,
+        "scroll": 1473,
+        "count": "1 / 11",
+        "stage": "Before execution",
+        "position": "sticky",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 17,
+          "right": 303,
+          "top": -385.515625,
+          "bottom": 164.390625,
+          "width": 286,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 17,
+          "right": 303,
+          "top": 164.390625,
+          "bottom": 241.1875,
+          "width": 286,
+          "height": 76.796875
+        },
+        "previous": {
+          "left": 124.234375,
+          "right": 198.953125,
+          "top": 180.78125,
+          "bottom": 224.78125,
+          "width": 74.71875,
+          "height": 44
+        },
+        "next": {
+          "left": 244.65625,
+          "right": 293.40625,
+          "top": 180.78125,
+          "bottom": 224.78125,
+          "width": 48.75,
+          "height": 44
+        },
+        "explanation": {
+          "left": 27.390625,
+          "right": 292.609375,
+          "top": 257.1875,
+          "bottom": 553.65625,
+          "width": 265.21875,
+          "height": 296.46875
+        },
+        "diagram": {
+          "left": 27.390625,
+          "right": 292.609375,
+          "top": 557.65625,
+          "bottom": 916.796875,
+          "width": 265.21875,
+          "height": 359.140625
+        }
+      },
+      "reading": {
+        "label": "read What and Why",
+        "width": 320,
+        "height": 740,
+        "zoom": 1,
+        "scroll": 1645,
+        "count": "7 / 11",
+        "stage": "Load the compiled kernel",
+        "position": "sticky",
+        "focus": "next",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 17,
+          "right": 303,
+          "top": -557.515625,
+          "bottom": -7.609375,
+          "width": 286,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 17,
+          "right": 303,
+          "top": 0,
+          "bottom": 76.796875,
+          "width": 286,
+          "height": 76.796875
+        },
+        "previous": {
+          "left": 124.234375,
+          "right": 198.953125,
+          "top": 16.390625,
+          "bottom": 60.390625,
+          "width": 74.71875,
+          "height": 44
+        },
+        "next": {
+          "left": 244.65625,
+          "right": 293.40625,
+          "top": 16.390625,
+          "bottom": 60.390625,
+          "width": 48.75,
+          "height": 44
+        },
+        "explanation": {
+          "left": 27.390625,
+          "right": 292.609375,
+          "top": 85.1875,
+          "bottom": 381.65625,
+          "width": 265.21875,
+          "height": 296.46875
+        },
+        "diagram": {
+          "left": 27.390625,
+          "right": 292.609375,
+          "top": 385.65625,
+          "bottom": 744.796875,
+          "width": 265.21875,
+          "height": 359.140625
+        }
+      },
+      "architecture": {
+        "label": "inspect architecture",
+        "width": 320,
+        "height": 740,
+        "zoom": 1,
+        "scroll": 1946,
+        "count": "7 / 11",
+        "stage": "Load the compiled kernel",
+        "position": "sticky",
+        "focus": "previous",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 17,
+          "right": 303,
+          "top": -858.515625,
+          "bottom": -308.609375,
+          "width": 286,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 17,
+          "right": 303,
+          "top": 0,
+          "bottom": 76.796875,
+          "width": 286,
+          "height": 76.796875
+        },
+        "previous": {
+          "left": 124.234375,
+          "right": 198.953125,
+          "top": 16.390625,
+          "bottom": 60.390625,
+          "width": 74.71875,
+          "height": 44
+        },
+        "next": {
+          "left": 244.65625,
+          "right": 293.40625,
+          "top": 16.390625,
+          "bottom": 60.390625,
+          "width": 48.75,
+          "height": 44
+        },
+        "explanation": {
+          "left": 27.390625,
+          "right": 292.609375,
+          "top": -215.8125,
+          "bottom": 80.65625,
+          "width": 265.21875,
+          "height": 296.46875
+        },
+        "diagram": {
+          "left": 27.390625,
+          "right": 292.609375,
+          "top": 84.65625,
+          "bottom": 443.796875,
+          "width": 265.21875,
+          "height": 359.140625
+        }
+      },
+      "returned": {
+        "label": "return toward code",
+        "width": 320,
+        "height": 740,
+        "zoom": 1,
+        "scroll": 1473,
+        "count": "6 / 11",
+        "stage": "Compile the kernel",
+        "position": "sticky",
+        "focus": "previous",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 17,
+          "right": 303,
+          "top": -385.515625,
+          "bottom": 164.390625,
+          "width": 286,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 17,
+          "right": 303,
+          "top": 164.390625,
+          "bottom": 241.1875,
+          "width": 286,
+          "height": 76.796875
+        },
+        "previous": {
+          "left": 124.234375,
+          "right": 198.953125,
+          "top": 180.78125,
+          "bottom": 224.78125,
+          "width": 74.71875,
+          "height": 44
+        },
+        "next": {
+          "left": 244.65625,
+          "right": 293.40625,
+          "top": 180.78125,
+          "bottom": 224.78125,
+          "width": 48.75,
+          "height": 44
+        },
+        "explanation": {
+          "left": 27.390625,
+          "right": 292.609375,
+          "top": 257.1875,
+          "bottom": 553.65625,
+          "width": 265.21875,
+          "height": 296.46875
+        },
+        "diagram": {
+          "left": 27.390625,
+          "right": 292.609375,
+          "top": 557.65625,
+          "bottom": 916.796875,
+          "width": 265.21875,
+          "height": 359.140625
+        }
+      },
+      "focusedCode": {
+        "label": "focus source",
+        "width": 320,
+        "height": 740,
+        "zoom": 1,
+        "scroll": 1003,
+        "count": "5 / 11",
+        "stage": "Create the device array",
+        "position": "sticky",
+        "focus": "code",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 17,
+          "right": 303,
+          "top": 84.484375,
+          "bottom": 634.390625,
+          "width": 286,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 17,
+          "right": 303,
+          "top": 634.390625,
+          "bottom": 711.1875,
+          "width": 286,
+          "height": 76.796875
+        },
+        "previous": {
+          "left": 124.234375,
+          "right": 198.953125,
+          "top": 650.78125,
+          "bottom": 694.78125,
+          "width": 74.71875,
+          "height": 44
+        },
+        "next": {
+          "left": 244.65625,
+          "right": 293.40625,
+          "top": 650.78125,
+          "bottom": 694.78125,
+          "width": 48.75,
+          "height": 44
+        },
+        "explanation": {
+          "left": 27.390625,
+          "right": 292.609375,
+          "top": 727.1875,
+          "bottom": 1023.65625,
+          "width": 265.21875,
+          "height": 296.46875
+        },
+        "diagram": {
+          "left": 27.390625,
+          "right": 292.609375,
+          "top": 1027.65625,
+          "bottom": 1386.796875,
+          "width": 265.21875,
+          "height": 359.140625
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "encounter": {
+        "label": "code bottom",
+        "width": 390,
+        "height": 844,
+        "zoom": 1,
+        "scroll": 1298,
+        "count": "1 / 11",
+        "stage": "Before execution",
+        "position": "sticky",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 17,
+          "right": 373,
+          "top": -386.40625,
+          "bottom": 163.5,
+          "width": 356,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 17,
+          "right": 373,
+          "top": 163.5,
+          "bottom": 240.296875,
+          "width": 356,
+          "height": 76.796875
+        },
+        "previous": {
+          "left": 194.234375,
+          "right": 268.953125,
+          "top": 179.890625,
+          "bottom": 223.890625,
+          "width": 74.71875,
+          "height": 44
+        },
+        "next": {
+          "left": 314.65625,
+          "right": 363.40625,
+          "top": 179.890625,
+          "bottom": 223.890625,
+          "width": 48.75,
+          "height": 44
+        },
+        "explanation": {
+          "left": 27.390625,
+          "right": 362.609375,
+          "top": 256.296875,
+          "bottom": 496.671875,
+          "width": 335.21875,
+          "height": 240.375
+        },
+        "diagram": {
+          "left": 51,
+          "right": 339,
+          "top": 500.671875,
+          "bottom": 890.671875,
+          "width": 288,
+          "height": 390
+        }
+      },
+      "reading": {
+        "label": "read What and Why",
+        "width": 390,
+        "height": 844,
+        "zoom": 1,
+        "scroll": 1470,
+        "count": "7 / 11",
+        "stage": "Load the compiled kernel",
+        "position": "sticky",
+        "focus": "next",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 17,
+          "right": 373,
+          "top": -558.40625,
+          "bottom": -8.5,
+          "width": 356,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 17,
+          "right": 373,
+          "top": 0,
+          "bottom": 76.796875,
+          "width": 356,
+          "height": 76.796875
+        },
+        "previous": {
+          "left": 194.234375,
+          "right": 268.953125,
+          "top": 16.390625,
+          "bottom": 60.390625,
+          "width": 74.71875,
+          "height": 44
+        },
+        "next": {
+          "left": 314.65625,
+          "right": 363.40625,
+          "top": 16.390625,
+          "bottom": 60.390625,
+          "width": 48.75,
+          "height": 44
+        },
+        "explanation": {
+          "left": 27.390625,
+          "right": 362.609375,
+          "top": 84.296875,
+          "bottom": 324.671875,
+          "width": 335.21875,
+          "height": 240.375
+        },
+        "diagram": {
+          "left": 51,
+          "right": 339,
+          "top": 328.671875,
+          "bottom": 718.671875,
+          "width": 288,
+          "height": 390
+        }
+      },
+      "architecture": {
+        "label": "inspect architecture",
+        "width": 390,
+        "height": 844,
+        "zoom": 1,
+        "scroll": 1714,
+        "count": "7 / 11",
+        "stage": "Load the compiled kernel",
+        "position": "sticky",
+        "focus": "previous",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 17,
+          "right": 373,
+          "top": -802.40625,
+          "bottom": -252.5,
+          "width": 356,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 17,
+          "right": 373,
+          "top": 0,
+          "bottom": 76.796875,
+          "width": 356,
+          "height": 76.796875
+        },
+        "previous": {
+          "left": 194.234375,
+          "right": 268.953125,
+          "top": 16.390625,
+          "bottom": 60.390625,
+          "width": 74.71875,
+          "height": 44
+        },
+        "next": {
+          "left": 314.65625,
+          "right": 363.40625,
+          "top": 16.390625,
+          "bottom": 60.390625,
+          "width": 48.75,
+          "height": 44
+        },
+        "explanation": {
+          "left": 27.390625,
+          "right": 362.609375,
+          "top": -159.703125,
+          "bottom": 80.671875,
+          "width": 335.21875,
+          "height": 240.375
+        },
+        "diagram": {
+          "left": 51,
+          "right": 339,
+          "top": 84.671875,
+          "bottom": 474.671875,
+          "width": 288,
+          "height": 390
+        }
+      },
+      "returned": {
+        "label": "return toward code",
+        "width": 390,
+        "height": 844,
+        "zoom": 1,
+        "scroll": 1298,
+        "count": "6 / 11",
+        "stage": "Compile the kernel",
+        "position": "sticky",
+        "focus": "previous",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 17,
+          "right": 373,
+          "top": -386.40625,
+          "bottom": 163.5,
+          "width": 356,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 17,
+          "right": 373,
+          "top": 163.5,
+          "bottom": 240.296875,
+          "width": 356,
+          "height": 76.796875
+        },
+        "previous": {
+          "left": 194.234375,
+          "right": 268.953125,
+          "top": 179.890625,
+          "bottom": 223.890625,
+          "width": 74.71875,
+          "height": 44
+        },
+        "next": {
+          "left": 314.65625,
+          "right": 363.40625,
+          "top": 179.890625,
+          "bottom": 223.890625,
+          "width": 48.75,
+          "height": 44
+        },
+        "explanation": {
+          "left": 27.390625,
+          "right": 362.609375,
+          "top": 256.296875,
+          "bottom": 496.671875,
+          "width": 335.21875,
+          "height": 240.375
+        },
+        "diagram": {
+          "left": 51,
+          "right": 339,
+          "top": 500.671875,
+          "bottom": 890.671875,
+          "width": 288,
+          "height": 390
+        }
+      },
+      "focusedCode": {
+        "label": "focus source",
+        "width": 390,
+        "height": 844,
+        "zoom": 1,
+        "scroll": 828,
+        "count": "5 / 11",
+        "stage": "Create the device array",
+        "position": "sticky",
+        "focus": "code",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 17,
+          "right": 373,
+          "top": 83.59375,
+          "bottom": 633.5,
+          "width": 356,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 17,
+          "right": 373,
+          "top": 633.5,
+          "bottom": 710.296875,
+          "width": 356,
+          "height": 76.796875
+        },
+        "previous": {
+          "left": 194.234375,
+          "right": 268.953125,
+          "top": 649.890625,
+          "bottom": 693.890625,
+          "width": 74.71875,
+          "height": 44
+        },
+        "next": {
+          "left": 314.65625,
+          "right": 363.40625,
+          "top": 649.890625,
+          "bottom": 693.890625,
+          "width": 48.75,
+          "height": 44
+        },
+        "explanation": {
+          "left": 27.390625,
+          "right": 362.609375,
+          "top": 726.296875,
+          "bottom": 966.671875,
+          "width": 335.21875,
+          "height": 240.375
+        },
+        "diagram": {
+          "left": 51,
+          "right": 339,
+          "top": 970.671875,
+          "bottom": 1360.671875,
+          "width": 288,
+          "height": 390
+        }
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "encounter": {
+        "label": "code bottom",
+        "width": 390,
+        "height": 844,
+        "zoom": 1,
+        "scroll": 1298,
+        "count": "1 / 11",
+        "stage": "Before execution",
+        "position": "sticky",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 17,
+          "right": 373,
+          "top": -386.40625,
+          "bottom": 163.5,
+          "width": 356,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 17,
+          "right": 373,
+          "top": 163.5,
+          "bottom": 240.296875,
+          "width": 356,
+          "height": 76.796875
+        },
+        "previous": {
+          "left": 194.234375,
+          "right": 268.953125,
+          "top": 179.890625,
+          "bottom": 223.890625,
+          "width": 74.71875,
+          "height": 44
+        },
+        "next": {
+          "left": 314.65625,
+          "right": 363.40625,
+          "top": 179.890625,
+          "bottom": 223.890625,
+          "width": 48.75,
+          "height": 44
+        },
+        "explanation": {
+          "left": 27.390625,
+          "right": 362.609375,
+          "top": 256.296875,
+          "bottom": 496.671875,
+          "width": 335.21875,
+          "height": 240.375
+        },
+        "diagram": {
+          "left": 51,
+          "right": 339,
+          "top": 500.671875,
+          "bottom": 890.671875,
+          "width": 288,
+          "height": 390
+        }
+      },
+      "reading": {
+        "label": "read What and Why",
+        "width": 390,
+        "height": 844,
+        "zoom": 1,
+        "scroll": 1470,
+        "count": "7 / 11",
+        "stage": "Load the compiled kernel",
+        "position": "sticky",
+        "focus": "next",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 17,
+          "right": 373,
+          "top": -558.40625,
+          "bottom": -8.5,
+          "width": 356,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 17,
+          "right": 373,
+          "top": 0,
+          "bottom": 76.796875,
+          "width": 356,
+          "height": 76.796875
+        },
+        "previous": {
+          "left": 194.234375,
+          "right": 268.953125,
+          "top": 16.390625,
+          "bottom": 60.390625,
+          "width": 74.71875,
+          "height": 44
+        },
+        "next": {
+          "left": 314.65625,
+          "right": 363.40625,
+          "top": 16.390625,
+          "bottom": 60.390625,
+          "width": 48.75,
+          "height": 44
+        },
+        "explanation": {
+          "left": 27.390625,
+          "right": 362.609375,
+          "top": 84.296875,
+          "bottom": 324.671875,
+          "width": 335.21875,
+          "height": 240.375
+        },
+        "diagram": {
+          "left": 51,
+          "right": 339,
+          "top": 328.671875,
+          "bottom": 718.671875,
+          "width": 288,
+          "height": 390
+        }
+      },
+      "architecture": {
+        "label": "inspect architecture",
+        "width": 390,
+        "height": 844,
+        "zoom": 1,
+        "scroll": 1714,
+        "count": "7 / 11",
+        "stage": "Load the compiled kernel",
+        "position": "sticky",
+        "focus": "previous",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 17,
+          "right": 373,
+          "top": -802.40625,
+          "bottom": -252.5,
+          "width": 356,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 17,
+          "right": 373,
+          "top": 0,
+          "bottom": 76.796875,
+          "width": 356,
+          "height": 76.796875
+        },
+        "previous": {
+          "left": 194.234375,
+          "right": 268.953125,
+          "top": 16.390625,
+          "bottom": 60.390625,
+          "width": 74.71875,
+          "height": 44
+        },
+        "next": {
+          "left": 314.65625,
+          "right": 363.40625,
+          "top": 16.390625,
+          "bottom": 60.390625,
+          "width": 48.75,
+          "height": 44
+        },
+        "explanation": {
+          "left": 27.390625,
+          "right": 362.609375,
+          "top": -159.703125,
+          "bottom": 80.671875,
+          "width": 335.21875,
+          "height": 240.375
+        },
+        "diagram": {
+          "left": 51,
+          "right": 339,
+          "top": 84.671875,
+          "bottom": 474.671875,
+          "width": 288,
+          "height": 390
+        }
+      },
+      "returned": {
+        "label": "return toward code",
+        "width": 390,
+        "height": 844,
+        "zoom": 1,
+        "scroll": 1298,
+        "count": "6 / 11",
+        "stage": "Compile the kernel",
+        "position": "sticky",
+        "focus": "previous",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 17,
+          "right": 373,
+          "top": -386.40625,
+          "bottom": 163.5,
+          "width": 356,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 17,
+          "right": 373,
+          "top": 163.5,
+          "bottom": 240.296875,
+          "width": 356,
+          "height": 76.796875
+        },
+        "previous": {
+          "left": 194.234375,
+          "right": 268.953125,
+          "top": 179.890625,
+          "bottom": 223.890625,
+          "width": 74.71875,
+          "height": 44
+        },
+        "next": {
+          "left": 314.65625,
+          "right": 363.40625,
+          "top": 179.890625,
+          "bottom": 223.890625,
+          "width": 48.75,
+          "height": 44
+        },
+        "explanation": {
+          "left": 27.390625,
+          "right": 362.609375,
+          "top": 256.296875,
+          "bottom": 496.671875,
+          "width": 335.21875,
+          "height": 240.375
+        },
+        "diagram": {
+          "left": 51,
+          "right": 339,
+          "top": 500.671875,
+          "bottom": 890.671875,
+          "width": 288,
+          "height": 390
+        }
+      },
+      "focusedCode": {
+        "label": "focus source",
+        "width": 390,
+        "height": 844,
+        "zoom": 1,
+        "scroll": 828,
+        "count": "5 / 11",
+        "stage": "Create the device array",
+        "position": "sticky",
+        "focus": "code",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 17,
+          "right": 373,
+          "top": 83.59375,
+          "bottom": 633.5,
+          "width": 356,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 17,
+          "right": 373,
+          "top": 633.5,
+          "bottom": 710.296875,
+          "width": 356,
+          "height": 76.796875
+        },
+        "previous": {
+          "left": 194.234375,
+          "right": 268.953125,
+          "top": 649.890625,
+          "bottom": 693.890625,
+          "width": 74.71875,
+          "height": 44
+        },
+        "next": {
+          "left": 314.65625,
+          "right": 363.40625,
+          "top": 649.890625,
+          "bottom": 693.890625,
+          "width": 48.75,
+          "height": 44
+        },
+        "explanation": {
+          "left": 27.390625,
+          "right": 362.609375,
+          "top": 726.296875,
+          "bottom": 966.671875,
+          "width": 335.21875,
+          "height": 240.375
+        },
+        "diagram": {
+          "left": 51,
+          "right": 339,
+          "top": 970.671875,
+          "bottom": 1360.671875,
+          "width": 288,
+          "height": 390
+        }
+      }
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "theme": "light",
+      "encounter": {
+        "label": "code bottom",
+        "width": 820,
+        "height": 1180,
+        "zoom": 1,
+        "scroll": 964,
+        "count": "1 / 11",
+        "stage": "Before execution",
+        "position": "sticky",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 33.796875,
+          "right": 786.203125,
+          "top": -386.265625,
+          "bottom": 163.640625,
+          "width": 752.40625,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 33.796875,
+          "right": 786.203125,
+          "top": 163.640625,
+          "bottom": 225.640625,
+          "width": 752.40625,
+          "height": 62
+        },
+        "previous": {
+          "left": 592.28125,
+          "right": 671.78125,
+          "top": 172.640625,
+          "bottom": 216.640625,
+          "width": 79.5,
+          "height": 44
+        },
+        "next": {
+          "left": 720.671875,
+          "right": 774.203125,
+          "top": 172.640625,
+          "bottom": 216.640625,
+          "width": 53.53125,
+          "height": 44
+        },
+        "explanation": {
+          "left": 48.1875,
+          "right": 762.171875,
+          "top": 241.640625,
+          "bottom": 369.828125,
+          "width": 713.984375,
+          "height": 128.1875
+        },
+        "diagram": {
+          "left": 162,
+          "right": 658,
+          "top": 373.828125,
+          "bottom": 638.03125,
+          "width": 496,
+          "height": 264.203125
+        }
+      },
+      "reading": {
+        "label": "read What and Why",
+        "width": 820,
+        "height": 1180,
+        "zoom": 1,
+        "scroll": 1136,
+        "count": "7 / 11",
+        "stage": "Load the compiled kernel",
+        "position": "sticky",
+        "focus": "next",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 33.796875,
+          "right": 786.203125,
+          "top": -558.265625,
+          "bottom": -8.359375,
+          "width": 752.40625,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 33.796875,
+          "right": 786.203125,
+          "top": 0,
+          "bottom": 62,
+          "width": 752.40625,
+          "height": 62
+        },
+        "previous": {
+          "left": 592.28125,
+          "right": 671.78125,
+          "top": 9,
+          "bottom": 53,
+          "width": 79.5,
+          "height": 44
+        },
+        "next": {
+          "left": 720.671875,
+          "right": 774.203125,
+          "top": 9,
+          "bottom": 53,
+          "width": 53.53125,
+          "height": 44
+        },
+        "explanation": {
+          "left": 48.1875,
+          "right": 762.171875,
+          "top": 69.640625,
+          "bottom": 197.828125,
+          "width": 713.984375,
+          "height": 128.1875
+        },
+        "diagram": {
+          "left": 162,
+          "right": 658,
+          "top": 201.828125,
+          "bottom": 466.03125,
+          "width": 496,
+          "height": 264.203125
+        }
+      },
+      "architecture": {
+        "label": "inspect architecture",
+        "width": 820,
+        "height": 1180,
+        "zoom": 1,
+        "scroll": 1268,
+        "count": "7 / 11",
+        "stage": "Load the compiled kernel",
+        "position": "sticky",
+        "focus": "previous",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 33.796875,
+          "right": 786.203125,
+          "top": -690.265625,
+          "bottom": -140.359375,
+          "width": 752.40625,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 33.796875,
+          "right": 786.203125,
+          "top": 0,
+          "bottom": 62,
+          "width": 752.40625,
+          "height": 62
+        },
+        "previous": {
+          "left": 592.28125,
+          "right": 671.78125,
+          "top": 9,
+          "bottom": 53,
+          "width": 79.5,
+          "height": 44
+        },
+        "next": {
+          "left": 720.671875,
+          "right": 774.203125,
+          "top": 9,
+          "bottom": 53,
+          "width": 53.53125,
+          "height": 44
+        },
+        "explanation": {
+          "left": 48.1875,
+          "right": 762.171875,
+          "top": -62.359375,
+          "bottom": 65.828125,
+          "width": 713.984375,
+          "height": 128.1875
+        },
+        "diagram": {
+          "left": 162,
+          "right": 658,
+          "top": 69.828125,
+          "bottom": 334.03125,
+          "width": 496,
+          "height": 264.203125
+        }
+      },
+      "returned": {
+        "label": "return toward code",
+        "width": 820,
+        "height": 1180,
+        "zoom": 1,
+        "scroll": 964,
+        "count": "6 / 11",
+        "stage": "Compile the kernel",
+        "position": "sticky",
+        "focus": "previous",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 33.796875,
+          "right": 786.203125,
+          "top": -386.265625,
+          "bottom": 163.640625,
+          "width": 752.40625,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 33.796875,
+          "right": 786.203125,
+          "top": 163.640625,
+          "bottom": 225.640625,
+          "width": 752.40625,
+          "height": 62
+        },
+        "previous": {
+          "left": 592.28125,
+          "right": 671.78125,
+          "top": 172.640625,
+          "bottom": 216.640625,
+          "width": 79.5,
+          "height": 44
+        },
+        "next": {
+          "left": 720.671875,
+          "right": 774.203125,
+          "top": 172.640625,
+          "bottom": 216.640625,
+          "width": 53.53125,
+          "height": 44
+        },
+        "explanation": {
+          "left": 48.1875,
+          "right": 762.171875,
+          "top": 241.640625,
+          "bottom": 369.828125,
+          "width": 713.984375,
+          "height": 128.1875
+        },
+        "diagram": {
+          "left": 162,
+          "right": 658,
+          "top": 373.828125,
+          "bottom": 638.03125,
+          "width": 496,
+          "height": 264.203125
+        }
+      },
+      "focusedCode": {
+        "label": "focus source",
+        "width": 820,
+        "height": 1180,
+        "zoom": 1,
+        "scroll": 494,
+        "count": "5 / 11",
+        "stage": "Create the device array",
+        "position": "sticky",
+        "focus": "code",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 33.796875,
+          "right": 786.203125,
+          "top": 83.734375,
+          "bottom": 633.640625,
+          "width": 752.40625,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 33.796875,
+          "right": 786.203125,
+          "top": 633.640625,
+          "bottom": 695.640625,
+          "width": 752.40625,
+          "height": 62
+        },
+        "previous": {
+          "left": 592.28125,
+          "right": 671.78125,
+          "top": 642.640625,
+          "bottom": 686.640625,
+          "width": 79.5,
+          "height": 44
+        },
+        "next": {
+          "left": 720.671875,
+          "right": 774.203125,
+          "top": 642.640625,
+          "bottom": 686.640625,
+          "width": 53.53125,
+          "height": 44
+        },
+        "explanation": {
+          "left": 48.1875,
+          "right": 762.171875,
+          "top": 711.640625,
+          "bottom": 839.828125,
+          "width": 713.984375,
+          "height": 128.1875
+        },
+        "diagram": {
+          "left": 162,
+          "right": 658,
+          "top": 843.828125,
+          "bottom": 1108.03125,
+          "width": 496,
+          "height": 264.203125
+        }
+      }
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "theme": "dark",
+      "encounter": {
+        "label": "code bottom",
+        "width": 820,
+        "height": 1180,
+        "zoom": 1,
+        "scroll": 964,
+        "count": "1 / 11",
+        "stage": "Before execution",
+        "position": "sticky",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 33.796875,
+          "right": 786.203125,
+          "top": -386.265625,
+          "bottom": 163.640625,
+          "width": 752.40625,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 33.796875,
+          "right": 786.203125,
+          "top": 163.640625,
+          "bottom": 225.640625,
+          "width": 752.40625,
+          "height": 62
+        },
+        "previous": {
+          "left": 592.28125,
+          "right": 671.78125,
+          "top": 172.640625,
+          "bottom": 216.640625,
+          "width": 79.5,
+          "height": 44
+        },
+        "next": {
+          "left": 720.671875,
+          "right": 774.203125,
+          "top": 172.640625,
+          "bottom": 216.640625,
+          "width": 53.53125,
+          "height": 44
+        },
+        "explanation": {
+          "left": 48.1875,
+          "right": 762.171875,
+          "top": 241.640625,
+          "bottom": 369.828125,
+          "width": 713.984375,
+          "height": 128.1875
+        },
+        "diagram": {
+          "left": 162,
+          "right": 658,
+          "top": 373.828125,
+          "bottom": 638.03125,
+          "width": 496,
+          "height": 264.203125
+        }
+      },
+      "reading": {
+        "label": "read What and Why",
+        "width": 820,
+        "height": 1180,
+        "zoom": 1,
+        "scroll": 1136,
+        "count": "7 / 11",
+        "stage": "Load the compiled kernel",
+        "position": "sticky",
+        "focus": "next",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 33.796875,
+          "right": 786.203125,
+          "top": -558.265625,
+          "bottom": -8.359375,
+          "width": 752.40625,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 33.796875,
+          "right": 786.203125,
+          "top": 0,
+          "bottom": 62,
+          "width": 752.40625,
+          "height": 62
+        },
+        "previous": {
+          "left": 592.28125,
+          "right": 671.78125,
+          "top": 9,
+          "bottom": 53,
+          "width": 79.5,
+          "height": 44
+        },
+        "next": {
+          "left": 720.671875,
+          "right": 774.203125,
+          "top": 9,
+          "bottom": 53,
+          "width": 53.53125,
+          "height": 44
+        },
+        "explanation": {
+          "left": 48.1875,
+          "right": 762.171875,
+          "top": 69.640625,
+          "bottom": 197.828125,
+          "width": 713.984375,
+          "height": 128.1875
+        },
+        "diagram": {
+          "left": 162,
+          "right": 658,
+          "top": 201.828125,
+          "bottom": 466.03125,
+          "width": 496,
+          "height": 264.203125
+        }
+      },
+      "architecture": {
+        "label": "inspect architecture",
+        "width": 820,
+        "height": 1180,
+        "zoom": 1,
+        "scroll": 1268,
+        "count": "7 / 11",
+        "stage": "Load the compiled kernel",
+        "position": "sticky",
+        "focus": "previous",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 33.796875,
+          "right": 786.203125,
+          "top": -690.265625,
+          "bottom": -140.359375,
+          "width": 752.40625,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 33.796875,
+          "right": 786.203125,
+          "top": 0,
+          "bottom": 62,
+          "width": 752.40625,
+          "height": 62
+        },
+        "previous": {
+          "left": 592.28125,
+          "right": 671.78125,
+          "top": 9,
+          "bottom": 53,
+          "width": 79.5,
+          "height": 44
+        },
+        "next": {
+          "left": 720.671875,
+          "right": 774.203125,
+          "top": 9,
+          "bottom": 53,
+          "width": 53.53125,
+          "height": 44
+        },
+        "explanation": {
+          "left": 48.1875,
+          "right": 762.171875,
+          "top": -62.359375,
+          "bottom": 65.828125,
+          "width": 713.984375,
+          "height": 128.1875
+        },
+        "diagram": {
+          "left": 162,
+          "right": 658,
+          "top": 69.828125,
+          "bottom": 334.03125,
+          "width": 496,
+          "height": 264.203125
+        }
+      },
+      "returned": {
+        "label": "return toward code",
+        "width": 820,
+        "height": 1180,
+        "zoom": 1,
+        "scroll": 964,
+        "count": "6 / 11",
+        "stage": "Compile the kernel",
+        "position": "sticky",
+        "focus": "previous",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 33.796875,
+          "right": 786.203125,
+          "top": -386.265625,
+          "bottom": 163.640625,
+          "width": 752.40625,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 33.796875,
+          "right": 786.203125,
+          "top": 163.640625,
+          "bottom": 225.640625,
+          "width": 752.40625,
+          "height": 62
+        },
+        "previous": {
+          "left": 592.28125,
+          "right": 671.78125,
+          "top": 172.640625,
+          "bottom": 216.640625,
+          "width": 79.5,
+          "height": 44
+        },
+        "next": {
+          "left": 720.671875,
+          "right": 774.203125,
+          "top": 172.640625,
+          "bottom": 216.640625,
+          "width": 53.53125,
+          "height": 44
+        },
+        "explanation": {
+          "left": 48.1875,
+          "right": 762.171875,
+          "top": 241.640625,
+          "bottom": 369.828125,
+          "width": 713.984375,
+          "height": 128.1875
+        },
+        "diagram": {
+          "left": 162,
+          "right": 658,
+          "top": 373.828125,
+          "bottom": 638.03125,
+          "width": 496,
+          "height": 264.203125
+        }
+      },
+      "focusedCode": {
+        "label": "focus source",
+        "width": 820,
+        "height": 1180,
+        "zoom": 1,
+        "scroll": 494,
+        "count": "5 / 11",
+        "stage": "Create the device array",
+        "position": "sticky",
+        "focus": "code",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 33.796875,
+          "right": 786.203125,
+          "top": 83.734375,
+          "bottom": 633.640625,
+          "width": 752.40625,
+          "height": 549.90625
+        },
+        "bar": {
+          "left": 33.796875,
+          "right": 786.203125,
+          "top": 633.640625,
+          "bottom": 695.640625,
+          "width": 752.40625,
+          "height": 62
+        },
+        "previous": {
+          "left": 592.28125,
+          "right": 671.78125,
+          "top": 642.640625,
+          "bottom": 686.640625,
+          "width": 79.5,
+          "height": 44
+        },
+        "next": {
+          "left": 720.671875,
+          "right": 774.203125,
+          "top": 642.640625,
+          "bottom": 686.640625,
+          "width": 53.53125,
+          "height": 44
+        },
+        "explanation": {
+          "left": 48.1875,
+          "right": 762.171875,
+          "top": 711.640625,
+          "bottom": 839.828125,
+          "width": 713.984375,
+          "height": 128.1875
+        },
+        "diagram": {
+          "left": 162,
+          "right": 658,
+          "top": 843.828125,
+          "bottom": 1108.03125,
+          "width": 496,
+          "height": 264.203125
+        }
+      }
+    }
+  ],
+  "zoomVisits": [
+    {
+      "theme": "light",
+      "atBar": {
+        "label": "200% zoom below code",
+        "width": 410,
+        "height": 256,
+        "zoom": 2,
+        "scroll": 1269.5,
+        "count": "1 / 11",
+        "stage": "Before execution",
+        "position": "static",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 17.3984375,
+          "right": 392.6015625,
+          "top": -385.9296875,
+          "bottom": 163.9921875,
+          "width": 375.203125,
+          "height": 549.921875
+        },
+        "bar": {
+          "left": 17.3984375,
+          "right": 392.6015625,
+          "top": 163.9921875,
+          "bottom": 240.7890625,
+          "width": 375.203125,
+          "height": 76.796875
+        },
+        "previous": {
+          "left": 213.84375,
+          "right": 288.5625,
+          "top": 180.390625,
+          "bottom": 224.390625,
+          "width": 74.71875,
+          "height": 44
+        },
+        "next": {
+          "left": 334.265625,
+          "right": 383.0078125,
+          "top": 180.390625,
+          "bottom": 224.390625,
+          "width": 48.7421875,
+          "height": 44
+        },
+        "explanation": {
+          "left": 27.796875,
+          "right": 382.203125,
+          "top": 256.7890625,
+          "bottom": 497.1640625,
+          "width": 354.40625,
+          "height": 240.375
+        },
+        "diagram": {
+          "left": 61,
+          "right": 349,
+          "top": 501.1640625,
+          "bottom": 891.1640625,
+          "width": 288,
+          "height": 390
+        }
+      },
+      "reading": {
+        "label": "200% zoom reading",
+        "width": 410,
+        "height": 256,
+        "zoom": 2,
+        "scroll": 1518.5,
+        "count": "2 / 11",
+        "stage": "Prepare the program",
+        "position": "static",
+        "focus": "next",
+        "buttonReachable": [
+          false,
+          false
+        ],
+        "code": {
+          "left": 17.3984375,
+          "right": 392.6015625,
+          "top": -634.9296875,
+          "bottom": -85.0078125,
+          "width": 375.203125,
+          "height": 549.921875
+        },
+        "bar": {
+          "left": 17.3984375,
+          "right": 392.6015625,
+          "top": -85.0078125,
+          "bottom": -8.2109375,
+          "width": 375.203125,
+          "height": 76.796875
+        },
+        "previous": {
+          "left": 213.84375,
+          "right": 288.5625,
+          "top": -68.609375,
+          "bottom": -24.609375,
+          "width": 74.71875,
+          "height": 44
+        },
+        "next": {
+          "left": 334.265625,
+          "right": 383.0078125,
+          "top": -68.609375,
+          "bottom": -24.609375,
+          "width": 48.7421875,
+          "height": 44
+        },
+        "explanation": {
+          "left": 27.796875,
+          "right": 382.203125,
+          "top": 7.7890625,
+          "bottom": 248.1640625,
+          "width": 354.40625,
+          "height": 240.375
+        },
+        "diagram": {
+          "left": 61,
+          "right": 349,
+          "top": 252.1640625,
+          "bottom": 642.1640625,
+          "width": 288,
+          "height": 390
+        }
+      }
+    },
+    {
+      "theme": "dark",
+      "atBar": {
+        "label": "200% zoom below code",
+        "width": 410,
+        "height": 256,
+        "zoom": 2,
+        "scroll": 1269.5,
+        "count": "1 / 11",
+        "stage": "Before execution",
+        "position": "static",
+        "buttonReachable": [
+          true,
+          true
+        ],
+        "code": {
+          "left": 17.3984375,
+          "right": 392.6015625,
+          "top": -385.9296875,
+          "bottom": 163.9921875,
+          "width": 375.203125,
+          "height": 549.921875
+        },
+        "bar": {
+          "left": 17.3984375,
+          "right": 392.6015625,
+          "top": 163.9921875,
+          "bottom": 240.7890625,
+          "width": 375.203125,
+          "height": 76.796875
+        },
+        "previous": {
+          "left": 213.84375,
+          "right": 288.5625,
+          "top": 180.390625,
+          "bottom": 224.390625,
+          "width": 74.71875,
+          "height": 44
+        },
+        "next": {
+          "left": 334.265625,
+          "right": 383.0078125,
+          "top": 180.390625,
+          "bottom": 224.390625,
+          "width": 48.7421875,
+          "height": 44
+        },
+        "explanation": {
+          "left": 27.796875,
+          "right": 382.203125,
+          "top": 256.7890625,
+          "bottom": 497.1640625,
+          "width": 354.40625,
+          "height": 240.375
+        },
+        "diagram": {
+          "left": 61,
+          "right": 349,
+          "top": 501.1640625,
+          "bottom": 891.1640625,
+          "width": 288,
+          "height": 390
+        }
+      },
+      "reading": {
+        "label": "200% zoom reading",
+        "width": 410,
+        "height": 256,
+        "zoom": 2,
+        "scroll": 1518.5,
+        "count": "2 / 11",
+        "stage": "Prepare the program",
+        "position": "static",
+        "focus": "next",
+        "buttonReachable": [
+          false,
+          false
+        ],
+        "code": {
+          "left": 17.3984375,
+          "right": 392.6015625,
+          "top": -634.9296875,
+          "bottom": -85.0078125,
+          "width": 375.203125,
+          "height": 549.921875
+        },
+        "bar": {
+          "left": 17.3984375,
+          "right": 392.6015625,
+          "top": -85.0078125,
+          "bottom": -8.2109375,
+          "width": 375.203125,
+          "height": 76.796875
+        },
+        "previous": {
+          "left": 213.84375,
+          "right": 288.5625,
+          "top": -68.609375,
+          "bottom": -24.609375,
+          "width": 74.71875,
+          "height": 44
+        },
+        "next": {
+          "left": 334.265625,
+          "right": 383.0078125,
+          "top": -68.609375,
+          "bottom": -24.609375,
+          "width": 48.7421875,
+          "height": 44
+        },
+        "explanation": {
+          "left": 27.796875,
+          "right": 382.203125,
+          "top": 7.7890625,
+          "bottom": 248.1640625,
+          "width": 354.40625,
+          "height": 240.375
+        },
+        "diagram": {
+          "left": 61,
+          "right": 349,
+          "top": 252.1640625,
+          "bottom": 642.1640625,
+          "width": 288,
+          "height": 390
+        }
+      }
+    }
+  ],
+  "browser": "156.0.8078.79"
+}
