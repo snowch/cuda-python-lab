@@ -61,12 +61,12 @@ export const firstValueInterpretation = `<section class="first-value-interpretat
   </fieldset>
 </section>`;
 
-const box = (x,y,width,height,kind='frame')=>`<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="5" class="${kind}"/>`;
+const box = (x,y,width,height,kind='frame',object='')=>`<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="5" class="${kind}"${object ? ' data-diagram-object="'+object+'"' : ''}/>`;
 const label = (x,y,value,kind='label')=>`<text x="${x}" y="${y}" class="${kind}" text-anchor="middle">${value}</text>`;
 
 function diagram(size, viewBox, drawing) {
   const arrow = (path,kind='data')=>`<path d="${path}" class="flow ${kind}" marker-end="url(#worked-${size}-${kind})"/>`;
-  const markers = ['data','code','launch'].map(kind=>`<marker id="worked-${size}-${kind}" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path class="arrow ${kind}" d="M0 0L6 3L0 6Z"/></marker>`).join('');
+  const markers = ['data','code','launch'].map(kind=>`<marker id="worked-${size}-${kind}" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path class="arrow ${kind}" d="M0.5 0.5L5.5 3L0.5 5.5Z"/></marker>`).join('');
   return `<svg class="diagram-${size}" viewBox="${viewBox}" aria-hidden="true" focusable="false"><defs>${markers}</defs>${drawing(arrow)}</svg>`;
 }
 
@@ -75,13 +75,13 @@ function hostActivity(index) {
 }
 
 function array(x,y,width,name,value,active) {
-  return value === null ? '' : box(x-width/2,y,width,28,active?'active':'object') + label(x,y+20,`${name} [${value}]`,'value');
+  return value === null ? '' : box(x-width/2,y,width,28,active?'active':'object',name) + label(x,y+20,`${name} [${value}]`,'value');
 }
 
 function wideArchitecture(step,index,arrow) {
   const activity = hostActivity(index);
   const gpuActive = step.thread ? 'active' : 'frame';
-  const instructions = (x,y,name)=>box(x-80,y,160,27,'instructions')+label(x,y+19,name,'instruction-label');
+  const instructions = (x,y,name)=>box(x-80,y,160,27,'instructions',name)+label(x,y+19,name,'instruction-label');
 
   // Keep the instruction objects in their own row, outside the array memory boxes.
   const components =
@@ -103,7 +103,7 @@ function wideArchitecture(step,index,arrow) {
     5:()=>arrow('M110 92 V101','code'),
     6:()=>arrow('M191 116 H328','code')+label(260,105,'Load code','flow-label'),
     7:()=>arrow('M207 70 H312','launch')+label(260,55,'Launch','flow-label'),
-    8:()=>arrow('M491 116 H501 V76 H493','code')+arrow('M490 83 H503 V192 H492'),
+    8:()=>arrow('M329 116 H322 V76 H347','code')+arrow('M490 83 H500 V192 H492'),
     9:()=>arrow('M328 191 H260 V234 H192')+label(260,254,'Copy back','flow-label'),
     10:()=>arrow('M29 234 H21 V93'),
   };
@@ -113,7 +113,7 @@ function wideArchitecture(step,index,arrow) {
 function phoneArchitecture(step,index,arrow) {
   const activity = hostActivity(index);
   const descriptions = {'Define program':'Define','Compile kernel':'Compile','Print result':'Print'};
-  const instructions = (y,action) => box(17,y,100,47,'instructions')+
+  const instructions = (y,action) => box(17,y,100,47,'instructions',action+' kernel')+
     label(67,y+18,action,'instruction-label')+label(67,y+39,'kernel','instruction-label');
   const components =
     box(2,2,284,148)+box(2,237,284,151)+label(144,22,'CPU / Host','heading')+label(144,257,'GPU / Device','heading')+
@@ -133,7 +133,7 @@ function phoneArchitecture(step,index,arrow) {
     5:()=>arrow('M67 83 V93','code'),
     6:()=>arrow('M67 141 V178 H8 V354 H16','code')+label(55,199,'Load code','flow-label'),
     7:()=>arrow('M16 69 H8 V213 H67 V265','launch')+label(45,199,'Launch','flow-label'),
-    8:()=>arrow('M67 329 V319','code')+arrow('M117 306 H132'),
+    8:()=>arrow('M30 329 V319','code')+arrow('M117 306 H132'),
     9:()=>arrow('M266 307 H279 V115 H266')+label(220,197,'Copy back','flow-label'),
     10:()=>arrow('M132 115 H121 V66 H117'),
   };

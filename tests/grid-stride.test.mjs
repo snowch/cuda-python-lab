@@ -76,7 +76,8 @@ test('the visit map, preview, shared kernel, prediction and undo agree with the 
   await id('stride-line').press('Enter');
   assert.equal(await page.evaluate(()=>getSelection().toString()),'for i in range(first, n, stride):');
 
-  await page.locator('#stride-proposal summary').click();
+  assert.equal(await id('stride-apply').isVisible(),true);
+  assert.equal(await id('program-options').evaluate(el=>el.open),false);
   await id('stride-width').selectOption('4');
   await id('stride-rule').selectOption('block');
   assert.match(await id('stride-preview').textContent(),/kernel\[2, 4\].*stride = cuda.blockDim.x/s);
@@ -116,7 +117,8 @@ test('the visit map, preview, shared kernel, prediction and undo agree with the 
   await id('prediction-prompt').filter({hasText:'visit counter'}).waitFor();
   assert.equal(await id('guided-task').inputValue(),'explore');
   assert.equal(await id('prediction-label').textContent(),'Your prediction');
-  assert.match(await id('prediction-evidence').textContent(),/atomic update/);
+  assert.match(await id('stride-counter-note').textContent(),/starts at zero.*atomic increment counts every addition/);
+  assert.equal(await id('stride-counter-note').isVisible(),true);
   await id('stride-line').press('Enter');
   assert.equal(await page.evaluate(()=>{
     const selection=getSelection(), line=selection.anchorNode.parentElement.closest('.cm-line');
@@ -152,4 +154,17 @@ test('the visit map, preview, shared kernel, prediction and undo agree with the 
   assert.equal(await id('prediction').inputValue(),note);
   assert.equal(await id('stride-body').isVisible(),false);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),320);
+  assert.equal(await id('stride-apply').isVisible(),true);
+  assert.match(await id('stride-scope').textContent(),/Undo preparation reopens/);
+  await id('stride-width').selectOption('4');
+  await id('stride-apply').click();
+  await id('stride-context').filter({hasText:'stride 8.'}).waitFor();
+  await saved();
+  await reviewPreparation(page);
+  await id('undo-prepare').click();
+  await id('stride-unavailable').waitFor();
+  await id('editor-tools').locator('summary').click();
+  const [download]=await Promise.all([page.waitForEvent('download'),id('download-source').click()]);
+  assert.equal(await readFile(await download.path(),'utf8'),starter+'# A custom edit\n');
+  assert.equal(await id('prediction').inputValue(),note);
 });

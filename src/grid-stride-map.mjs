@@ -10,7 +10,7 @@ export const strideMarkup = `<section class="value-trace stride-map" aria-labell
   </header>
   <p id="stride-context"></p>
   <p class="editor-note">Visits are calculated from the open Python. The map gives no timing or order between threads.</p>
-  <p id="stride-unavailable" hidden>This program is outside the visit model. You can still edit and run it. To reopen a supported example, prepare a starting program below.</p>
+  <p id="stride-unavailable" hidden>The map covers the lesson’s supplied programs. You can run your edited Python or prepare a comparison below.</p>
   <div id="stride-body">
     <div class="map-selectors">
       <label>Global thread<select id="stride-thread"></select></label>
@@ -38,29 +38,30 @@ export const strideMarkup = `<section class="value-trace stride-map" aria-labell
     <p id="stride-owners" aria-live="polite" aria-atomic="true"></p>
     <ul id="stride-owner-paths"></ul>
     <p><button type="button" class="trace-link" id="stride-line">Show this line in Python</button></p>
-    <details id="stride-proposal">
-      <summary>Compare launches or count visits</summary>
-      <p>For 35 elements, compare the 2 × 4 launch with both stride rules. Run Multiply by two for a numerical comparison. Then choose Count visits and run each rule again. Check index 7 in both counter outputs.</p>
+  </div>
+</section>`;
+
+export const stridePractical = `<div id="stride-proposal">
+      <p id="stride-full-comparison">Use 35 elements and <strong>4 threads per block</strong>. With <strong>Multiply by two</strong>, run once with each stride rule and compare <code>out[7]</code>. Then repeat with <strong>Count visits</strong>. Which run reveals overlapping writes?</p>
+      <p id="stride-short-comparison" hidden>With 7 elements and 16 launched threads, which threads enter the loop? Run <strong>Multiply by two</strong> to see the seven results. Use <strong>Count visits</strong> to check how often each index is reached.</p>
+      <p id="stride-counter-note"><strong>Count visits</strong> uses a separate kernel. Each counter starts at zero. An atomic increment counts every addition when several threads reach the same index.</p>
       <div class="map-selectors">
         <label>Threads per block<select id="stride-width"></select></label>
         <label>Stride rule<select id="stride-rule"><option value="grid">All launched threads</option><option value="block">Threads per block</option></select></label>
         <label>Kernel to launch<select id="stride-kind"><option value="multiply">Multiply by two</option><option value="count">Count visits</option></select></label>
       </div>
-      <p>The separate visit counter gives each index an integer starting at zero. Each visit uses an atomic increment, an update that preserves each addition even when several threads reach the same counter.</p>
       <pre id="stride-preview" tabindex="0" aria-label="Proposed Python changes"></pre>
       <p id="stride-scope" role="status" tabindex="-1"></p>
       <button type="button" class="button" id="stride-apply">Apply changes to Python</button>
-    </details>
-    <p id="stride-observed"></p>
-  </div>
-</section>`;
+      <p>Check the preview before applying a change. Write a prediction if it helps, then use <strong>Run</strong> below.</p>
+    </div>`;
 
-export function mountGridStride({root,starter,fixture,source,runState,canApply,apply,onApplied,reveal,onPredictionContext}) {
-  const find=id=>root.querySelector('#'+id);
+export function mountGridStride({root,practical,observation,starter,fixture,source,runState,canApply,apply,onApplied,reveal,onPredictionContext}) {
+  const find=id=>root.querySelector('#'+id) ?? practical.querySelector('#'+id);
   const threadMenu=find('stride-thread'), elementMenu=find('stride-element');
   const widthMenu=find('stride-width'), ruleMenu=find('stride-rule'), kindMenu=find('stride-kind');
   const applyButton=find('stride-apply');
-  let current, programs, lastSource, caseId, selectedThread, selectedCell, phase, lines, cells;
+  let current, programs, lastSource, caseId, selectedThread, phase, lines, cells;
 
   const controller = mountSteps(root,[],i=>{
     phase=i;
@@ -73,14 +74,13 @@ export function mountGridStride({root,starter,fixture,source,runState,canApply,a
     const thread=current.model.threads[index];
     const count=thread.visits.length;
     controller.setSteps(count ? [
-      'Start '+thread.first,
-      ...thread.visits.map(i=>'Visit '+i),
-      'Stop at '+(thread.visits.at(-1)+current.stride),
-    ] : ['Check the starting index']);
+      'Start',
+      ...thread.visits.map(i=>'Index '+i),
+      'Stop',
+    ] : ['Bounds check']);
   }
 
   function showCell(index) {
-    selectedCell=index;
     elementMenu.value=String(index);
     const {owners,threads}=current.model;
     const visitors=owners[index];
@@ -97,7 +97,6 @@ export function mountGridStride({root,starter,fixture,source,runState,canApply,a
       return item;
     }));
     cells.forEach((cell,i)=>cell.setAttribute('aria-pressed',String(i===index)));
-    showObservation();
   }
 
   function renderStep() {
@@ -120,51 +119,52 @@ export function mountGridStride({root,starter,fixture,source,runState,canApply,a
   }
 
   function showObservation() {
-    const target=find('stride-observed');
     const {busy,failure,result}=runState();
     let message='';
-    if (busy) message='Running the open program.';
-    else if(failure) message='The runner could not load. The Console has recovery options.';
-    else if(result && (result.source!==current.source || result.caseId!==caseId)) message='The Console shows an earlier run. Run the open program to compare.';
-    else if(result && (result.error || result.status!=='Ran in GPGPU-Sim.')) message='There is no completed simulator launch for this run. Check the Console.';
-    else if(result) {
+    if (current && !busy && !failure && !result?.error && result?.source===current.source &&
+        result.caseId===caseId && result.status==='Ran in GPGPU-Sim.') {
       const match=/^out = (\[[^\n]*\])$/.exec(result.output);
       let values;
       try { if(match) values=JSON.parse(match[1]); } catch { /* The Console retains the output. */ }
+      const index=current.n===7 ? 6 : 7;
       message=Array.isArray(values) && values.length===current.n && values.every(Number.isFinite)
-        ? strideObservation(current,values,selectedCell)
-        : 'The printed output does not match the array format used by this model. Check the Console.';
+        ? strideObservation(current,values,index)
+        : 'The output differs from the array format this visit model expects.';
+      message=`${current.blocks} × ${current.width} launch, stride ${current.stride}. ${message}`;
     }
-    if (target.textContent!==message) target.textContent=message;
-    target.hidden=!message;
+    if (observation.textContent!==message) observation.textContent=message;
+    observation.hidden=!message;
   }
 
   function proposal() {
-    return [...programs.values()].find(p=>p.width===Number(widthMenu.value) && p.rule===ruleMenu.value &&
-      p.kind===kindMenu.value && (p.kind==='multiply' || p.sharedRule===current.sharedRule));
+    const candidates=[...programs.values()].filter(p=>p.width===Number(widthMenu.value) &&
+      p.rule===ruleMenu.value && p.kind===kindMenu.value);
+    return candidates.find(p=>hostOnly(lastSource,p)) ?? candidates[0];
+  }
+
+  function hostOnly(source, next) {
+    const open=splitProgram(source);
+    return Boolean(open && open.kernel===splitProgram(next.source).kernel);
   }
 
   function preview() {
     const next=proposal();
-    const changed=next && next.source!==current.source;
-    const hostOnly=changed && splitProgram(next.source).kernel===splitProgram(current.source).kernel;
+    const changed=next && next.source!==lastSource;
     const lines = changed ? [
       `Launch ${next.launch}`,
       `stride = ${next.expression}`,
-      ...(next.kind===current.kind ? [] : next.kind==='count' ? ['Create a zero-filled int32 output.', 'Launch the separate count_visits kernel with cuda.atomic.add(out, i, 1).'] : ['Create the starter float32 output.', 'Launch the multiplication kernel.']),
+      ...(next.kind===current?.kind ? [] : next.kind==='count' ? ['Create a zero-filled int32 output.', 'Launch the separate count_visits kernel with cuda.atomic.add(out, i, 1).'] : ['Create the starter float32 output.', 'Launch the multiplication kernel.']),
     ] : ['Controls match the open Python.'];
     find('stride-preview').textContent=lines.join('\n');
-    const scope=changed ? hostOnly?'This changes only the open case’s program.': 'This changes the shared kernel used by the starter cases.'
-      : '';
+    const scope=changed ? hostOnly(lastSource,next)?'This replaces only the open case’s program.': 'This replaces the open program and can change the shared kernel used by the starter cases.' : '';
     find('stride-scope').textContent=changed ? scope+(canApply()?' Undo preparation reopens the previous program.':' Wait for a confirmed save or use the recovery controls.') : '';
     applyButton.disabled=!changed || !canApply();
   }
 
   applyButton.onclick=async()=>{
     const next=proposal();
-    if (!current || !next || current.source!==source() || !canApply()) return;
-    const hostOnly=splitProgram(next.source).kernel===splitProgram(current.source).kernel;
-    if (await apply(next.source,hostOnly) && root.isConnected) {
+    if (!next || lastSource!==source() || !canApply()) return;
+    if (await apply(next.source,hostOnly(lastSource,next)) && root.isConnected) {
       onApplied();
       if ([document.body,applyButton].includes(document.activeElement)) find('stride-preview').focus({preventScroll:true});
     }
@@ -188,8 +188,6 @@ export function mountGridStride({root,starter,fixture,source,runState,canApply,a
     find('stride-array').replaceChildren(...cells);
     const m=p.model;
     find('stride-counts').textContent=`${m.launched} launched · ${m.active} enter the loop · ${m.launched-m.active} skip it. ${m.missed} indices unvisited, ${m.once} visited once, ${m.repeated} visited more than once. ${m.total} modeled visits in total.`;
-    widthMenu.replaceChildren(...[...new Set([...programs.values()].map(v=>v.width))].map(width=>new Option(width,width)));
-    widthMenu.value=String(p.width); ruleMenu.value=p.rule; kindMenu.value=p.kind;
     chooseThread(p.n===7?7:3);
     showCell(p.n===7 ? 6 : p.rule==='grid' && p.kind==='multiply' ? 3 : 7);
   }
@@ -206,8 +204,16 @@ export function mountGridStride({root,starter,fixture,source,runState,canApply,a
         : `Starter case · ${f.label} · custom Python`;
       onPredictionContext(stridePrediction(current));
       if (current) draw(current);
+      const widths=[...new Set([...programs.values()].map(v=>v.width))];
+      widthMenu.replaceChildren(...widths.map(width=>new Option(width,width)));
+      widthMenu.value=String(current?.width ?? f.threads[0]);
+      ruleMenu.value=current?.rule ?? 'grid';
+      kindMenu.value=current?.kind ?? 'multiply';
+      find('stride-full-comparison').hidden=f.scalars.n!==35;
+      find('stride-short-comparison').hidden=f.scalars.n!==7;
     }
-    if (current) { preview(); showObservation(); }
+    preview();
+    showObservation();
   }
 
   threadMenu.oninput=()=>chooseThread(Number(threadMenu.value));

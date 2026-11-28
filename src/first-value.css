@@ -103,10 +103,11 @@
 .worked-architecture .active { fill: var(--accent-soft); stroke: var(--accent); }
 .worked-architecture .object { fill: var(--soft); }
 .worked-architecture .instructions { fill: var(--worked-code-bg, #eff0fa); stroke: var(--worked-code-flow, #5662a3); stroke-dasharray: 5 3; }
-.worked-architecture .flow { fill: none; stroke-width: 2; }
+.worked-architecture .flow { fill: none; stroke-width: 2; stroke-linejoin: round; }
 .worked-architecture .data { stroke: var(--accent); }
 .worked-architecture .code { stroke: var(--worked-code-flow, #5662a3); stroke-dasharray: 6 4; }
 .worked-architecture .launch { stroke: var(--muted); stroke-dasharray: 2 4; }
+.worked-architecture .arrow { stroke: none; }
 .worked-architecture .arrow.data { fill: var(--accent); }
 .worked-architecture .arrow.code { fill: var(--worked-code-flow, #5662a3); stroke-dasharray: none; }
 .worked-architecture .arrow.launch { fill: var(--muted); stroke-dasharray: none; }

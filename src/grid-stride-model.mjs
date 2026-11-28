@@ -71,7 +71,7 @@ export function stridePrediction(p) {
   const counterIndex = p.n===7 ? 6 : 7;
   if (p.kind==='count') return {
     question:`${context}, what will the visit counter print at out[${counterIndex}]? Which threads reach that element?`,
-    evidence:'The counter starts at zero. Each thread adds one with an atomic update, so simultaneous increments to the same cell are counted.',
+    evidence:'',
   };
   if (p.n===7) return {
     question:`${context}, how many threads enter the loop? What happens to global thread 7?`,
@@ -93,8 +93,10 @@ export function strideObservation(program, printed, selected) {
     const reading = `GPGPU-Sim printed ${value} for the visit counter at index ${selected}.`;
     if (value!==expected) return reading+` The source model counts ${expected}. The values disagree. Check the Console and open Python.`;
     const disagreement = model.counts.findIndex((count,i)=>count!==printed[i]);
-    return reading+` The source model also counts ${expected} here.`+
-      (disagreement===-1?'':` At index ${disagreement}, the printed counter and model disagree.`);
+    const agreement=reading+` The source model also counts ${expected} here.`;
+    if (disagreement!==-1) return agreement+` At index ${disagreement}, the printed counter and model disagree.`;
+    if (expected>1) return agreement+' The separate counter shows repeated visits even when multiplication prints the expected value.';
+    return agreement;
   }
   const reference = inputs[selected]*2;
   const reading = `GPGPU-Sim printed out[${selected}] = ${value}. Twice the input is ${reference}.`;

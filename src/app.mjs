@@ -1,4 +1,4 @@
-import {strideMarkup,mountGridStride} from './grid-stride-map.mjs';
+import {strideMarkup,stridePractical,mountGridStride} from './grid-stride-map.mjs';
 import {mapperMarkup,mountThreadMapper} from './thread-mapper.mjs';
 import {traceMarkup, firstValueExercises, firstValueInterpretation, firstValueRunNote, mountFirstValueTrace, mountFirstValueInterpretation} from './first-value-trace.mjs';
 import {firstValuePrograms, firstValuePrediction} from './first-value-model.mjs';
@@ -397,11 +397,13 @@ function showLesson(slug) {
       ${firstValue ? firstValueExercises : ""}
       <div class="experiment-choices">
         <label class="case-control" for="case" ${lesson.cases.length === 1 ? "hidden" : ""}>Starter case
-            <select id="case" ${lesson.cases.length > 1 ? 'aria-describedby="case-note"' : ""}>${lesson.cases.map(({ label }, i) => `<option value="${i}">${escape(label)}</option>`).join("")}</select>
+            <select id="case" ${lesson.cases.length > 1 ? 'aria-describedby="case-note"' : ""}>${lesson.cases.map(({label,scalars,blocks,threads}, i) => `<option value="${i}">${escape(gridStride ? `${scalars.n} elements · starts with ${blocks[0]*threads[0]} threads` : label)}</option>`).join("")}</select>
         </label>
-        ${firstValue ? "" : '<label for="guided-task">Guided task<select id="guided-task"></select></label>'}
+        ${firstValue || gridStride ? "" : '<label for="guided-task">Guided task<select id="guided-task"></select></label>'}
       </div>
-      ${guidedMarkup(firstValue ? '<label for="guided-task">Starting point<select id="guided-task"></select></label>' : "")}
+      ${gridStride ? stridePractical : ""}
+      ${guidedMarkup(firstValue ? '<label for="guided-task">Starting point<select id="guided-task"></select></label>' :
+        gridStride ? '<label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' : "")}
     </section>
     <section class="prediction">
       <label for="prediction" id="prediction-label">Predict before you run</label>
@@ -454,11 +456,12 @@ function showLesson(slug) {
         ${firstValue ? '<p id="first-run-empty" class="editor-note">Run your program to see what it prints here.</p>' : ""}
         <p class="editor-note" id="runtime-previous-note" hidden>Previous program output is shown. The current program has not run.</p>
         <pre id="run-output" tabindex="0" aria-label="Program output" hidden></pre>
+        ${gridStride ? '<p id="stride-observed" role="status" hidden></p>' : ""}
         <div id="runtime-recovery" hidden><p class="editor-note" id="runtime-recovery-note">Choose Reload lesson while online to load the current runner files. The page saves your code and prediction first. After the lesson reloads, click Run.</p><button class="button primary" id="reload-runner-files" type="button">Reload lesson</button><details id="runtime-error-details"><summary>File download details</summary><pre id="runtime-error" tabindex="0" role="region" aria-label="Runner file error"></pre></details></div>
         ${firstValue ? "" : `<div class="result-links" role="group" aria-label="Experiment context">
           <button type="button" class="trace-link" id="compare-prediction" aria-controls="prediction">Review prediction</button>
-          <button type="button" class="trace-link" id="change-task" aria-controls="guided-task">Task · <span id="brief-title"></span></button>
-          ${mapped?`<button type="button" class="trace-link" id="brief-trace" aria-controls="trace-title">${gridStride?'Revisit the visit map':'Revisit the thread map'}</button>`:''}
+          ${gridStride ? "" : '<button type="button" class="trace-link" id="change-task" aria-controls="guided-task">Task · <span id="brief-title"></span></button>'}
+          ${vectorAdd ? '<button type="button" class="trace-link" id="brief-trace" aria-controls="trace-title">Revisit the thread map</button>' : ''}
         </div>`}
         <details id="ptx-panel" hidden><summary>Inspect compiled PTX</summary><pre id="ptx-output" tabindex="0" role="region" aria-label="Compiled PTX instructions"></pre></details>
       </section>
@@ -683,7 +686,8 @@ function showLesson(slug) {
     },
     reveal:line=>{if(!editor.reveal(line)) {find('editor-tools').open=true;showLine(line);}},
     inline:firstValue,
-    readingTask:savedReadingState()?.controls.find(([id])=>id==='guided-task')?.[1],
+    choicesLabel:gridStride ? 'Other guided tasks' : undefined,
+    readingTask:savedReadingState()?.controls.find(([id])=>id==='guided-task')?.[1] ?? (gridStride ? 'explore' : undefined),
   });
 
   find('change-task')?.addEventListener('click',()=>find('guided-task').focus());
@@ -731,6 +735,7 @@ function showLesson(slug) {
     find('skip-to-task')?.addEventListener('click',()=>find('guided-task').focus());
     const mountMap = gridStride ? mountGridStride : mountThreadMapper;
     viewTrace=mountMap({root:find('trace-title').closest('section'),starter:()=>starter,
+      practical:find('stride-proposal'),observation:find('stride-observed'),
       source:()=>editor.source,fixture:()=>fixture,runState:runner.read,
       canApply:view.guide.canApply,apply:view.guide.applyProgram,undoControl:find('undo-prepare'),
       onApplied:()=>view.guide.forCase('explore'),
@@ -738,10 +743,11 @@ function showLesson(slug) {
       onPredictionContext({question,evidence}) {
         find('prediction-prompt').textContent = question;
         find('prediction-evidence').textContent = evidence;
+        find('prediction-evidence').hidden = !evidence;
       },
       reveal:(line,options)=>editor.reveal(line,options),predict:focusPrediction,consoleFocus:()=>find('console-title').focus()});
     view.trace=viewTrace;
-    find('brief-trace').onclick=()=>{find('trace-title').focus();find('trace-title').scrollIntoView({block:'start'});};
+    find('brief-trace')?.addEventListener('click',()=>{find('trace-title').focus();find('trace-title').scrollIntoView({block:'start'});});
   }
   find("download-notebook").addEventListener("click", () => {
     const source = editor.source;

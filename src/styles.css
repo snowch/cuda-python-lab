@@ -386,6 +386,9 @@ html:has(.lab-layout) { scroll-padding-top:12px; }
 .stride-map > .editor-note { margin-top: -.5rem; }
 .stride-worked { border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
 .stride-worked .worked-source { scroll-margin-top: .5rem; border-radius: 7px 7px 0 0; }
+.stride-worked .worked-source code { min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.stride-worked .worked-line { max-width: 100%; padding-inline-start: calc(.6rem + 2ch); text-indent: -2ch; }
+.stride-worked .worked-line:last-child { padding-inline-start: calc(.6rem + 6ch); text-indent: -6ch; }
 .stride-controls { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: end; gap: .55rem; padding: .55rem .75rem; border-bottom: 1px solid var(--line); }
 .stride-controls label { min-width: 0; font-size: .875rem; }
 .stride-why { padding: .65rem .75rem; }
@@ -403,6 +406,9 @@ html:has(.lab-layout) { scroll-padding-top:12px; }
 .stride-array button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--accent); }
 .stride-array button.stride-current strong { text-decoration: underline .14em; text-underline-offset: .15em; }
 .stride-map pre { max-width: 100%; }
+#stride-proposal .map-selectors > label { flex: 1 1 11rem; }
+#stride-proposal .map-selectors select { width: 100%; }
+#stride-proposal p:last-child { margin-bottom: .5rem; }
 #stride-preview { max-width: 100%; padding: .6rem .75rem; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--soft); font: .88rem/1.55 var(--mono); }
 #stride-observed { border-left: 2px solid var(--accent); padding-inline-start: .65rem; }
 .stride-worked .worked-line-number { display: none; }

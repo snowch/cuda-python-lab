@@ -106,7 +106,7 @@ try{
   await vector.locator('#walkthrough').evaluate(el=>el.open=true);
   assert.equal(await vector.locator('#walkthrough-transcript h3:visible').count(),4);
   assert.equal(await vector.locator('video').count(),0);
-  await stride.locator('#stride-proposal > summary').click();
+  assert.equal(await stride.locator('#stride-apply').isVisible(),true);
   await stride.locator('#stride-rule').selectOption('block');
   await stride.locator('#stride-kind').selectOption('count');
   await stride.locator('#stride-apply').click();

@@ -7,7 +7,18 @@ import {launchChromium,serveBuild} from '../../../tests/browser-support.mjs';
 
 const [out,axe]=process.argv.slice(2);
 await mkdir(out,{recursive:true});
-const clean=[],checks=[],zoom=[],t={after:f=>clean.unshift(f),diagnostic:console.log};
+const clean=[],checks=[],zoom=[],comparisonRuns=[],t={after:f=>clean.unshift(f),diagnostic:console.log};
+
+async function verifyExcerpt(page) {
+  const excerpt=page.locator('.stride-worked .worked-source');
+  assert.match(await excerpt.textContent(),/for i in range\(first, n, stride\):/);
+  const visible=await excerpt.evaluate(pre=>{
+    const bounds=pre.getBoundingClientRect(), range=document.createRange();
+    range.selectNodeContents(pre.querySelector('.current-line'));
+    return Array.from(range.getClientRects()).every(r=>r.left>=bounds.left-1 && r.right<=bounds.right+1);
+  });
+  assert.equal(visible,true,'The whole highlighted line fits inside the worked excerpt');
+}
 
 try{
   const url=await serveBuild(t),browser=await launchChromium(t);
@@ -20,19 +31,38 @@ try{
   assert.match(await id('stride-guard').textContent(),/19 < 35 is true.*40/);
   await page.getByRole('button',{name:'Next visit'}).tap();
   assert.match(await id('stride-guard').textContent(),/35 < 35 is false/);
-  await page.locator('#stride-proposal > summary').click();
-  await id('stride-width').selectOption('4');await id('stride-rule').selectOption('block');await id('stride-kind').selectOption('count');
-  assert.match(await id('stride-preview').textContent(),/count_visits\[2, 4\]/);
-  await id('prediction').fill('For the eight-thread launch and stride 4, index 7 gets two visits.');
-  await id('stride-apply').click();
-  await id('prediction-prompt').filter({hasText:'visit counter'}).waitFor();
+  assert.equal(await id('stride-full-comparison').isVisible(),true);
+  assert.equal(await id('program-options').evaluate(el=>el.open),false);
+  assert.equal(await id('stride-apply').isVisible(),true);
+  assert.equal(await id('stride-observed').evaluate(el=>el.closest('.run-console')!==null),true);
+  await id('guided-title').evaluate(el=>el.scrollIntoView({block:'start'}));
+  await page.screenshot({path:join(out,'390-fresh-comparison.jpg'),type:'jpeg',quality:82});
   const saved=()=>id('work-status').filter({hasText:'Learner work saved'}).waitFor();
-  await saved();
-  await id('run').click();
-  await id('run-status').filter({hasText:'Ran in GPGPU-Sim.'}).waitFor({timeout:90000});
-  const printed=await id('run-output').textContent();
-  assert.deepEqual(JSON.parse(printed.slice(6)),[1,1,1,1,...Array(31).fill(2)]);
-  assert.match(await id('stride-observed').textContent(),/printed 2.*source model also counts 2/);
+  for(const kind of ['multiply','count']) for(const rule of ['grid','block']){
+    const stride=rule==='grid'?8:4;
+    await id('stride-width').selectOption('4');await id('stride-rule').selectOption(rule);await id('stride-kind').selectOption(kind);
+    assert.match(await id('stride-preview').textContent(),kind==='count'?/count_visits\[2, 4\]/:/kernel\[2, 4\]/);
+    await id('stride-apply').click();
+    await id('prediction-prompt').filter({hasText:'stride '+stride}).waitFor();
+    await saved();
+    assert.equal(await id('stride-observed').isVisible(),false,'A previous run cannot interpret an applied change');
+    if(comparisonRuns.length) assert.match(await id('run-status').innerText(),/Previous run/i);
+    await id('prediction').fill(`For stride ${stride}, I expect out[7] = ${kind==='multiply'?16:rule==='grid'?1:2}.`);
+    await id('run').click();
+    await id('run-status').filter({hasText:'Ran in GPGPU-Sim.'}).waitFor({timeout:90000});
+    await id('stride-observed').waitFor();
+    const output=await id('run-output').textContent();
+    const expected=Array.from({length:35},(_,i)=>kind==='multiply'?2*(i+1):rule==='block' && i>=4?2:1);
+    assert.deepEqual(JSON.parse(output.slice(6)),expected);
+    const interpretation=await id('stride-observed').innerText();
+    assert.match(interpretation,new RegExp(`2 × 4 launch, stride ${stride}`));
+    if(kind==='count')assert.match(interpretation,/source model also counts/);
+    if(kind==='multiply' && rule==='block')assert.match(interpretation,/competing stores form a data race/);
+    comparisonRuns.push({kind,rule,stride,output,interpretation});
+    await id('console-title').evaluate(el=>el.scrollIntoView({block:'start'}));
+    await page.screenshot({path:join(out,`390-${kind}-${rule}-output.jpg`),type:'jpeg',quality:82});
+  }
+  const printed=comparisonRuns.at(-1).output;
 
   for(const [width,height] of [[320,740],[390,844],[820,1180],[1024,1366],[1440,960]]) for(const theme of ['light','dark']){
     await page.setViewportSize({width,height});
@@ -45,7 +75,12 @@ try{
     assert.equal(await id('run-output').textContent(),printed);
     await screenshot('page',true);
     await id('stride-step').selectOption('2');
+    await verifyExcerpt(page);
     await show(page.locator('.stride-worked'));await screenshot('trace');
+    const numberOfSteps=await id('stride-step').locator('option').count();
+    await id('stride-step').selectOption({index:numberOfSteps-1});
+    await verifyExcerpt(page);
+    if(width<=390)await screenshot('condition');
     await show(id('stride-array'));await screenshot('overlap');
     await show(id('guided-title'));await screenshot('task');
     await show(id('source'));await screenshot('editor');
@@ -59,9 +94,6 @@ try{
   }
 
   await page.setViewportSize({width:390,height:844});
-  await page.locator('#stride-proposal').evaluate(details=>{
-    if(!details.open)details.querySelector('summary').click();
-  });
   await id('stride-rule').selectOption('grid');
   await page.evaluate(()=>{
     const set=Storage.prototype.setItem;
@@ -88,9 +120,11 @@ try{
   await editor.press('Control+End');await page.keyboard.insertText('\nbroken Python!\n');
   await id('stride-unavailable').waitFor();
   assert.match(await id('run-status').textContent(),/Previous run/);
+  assert.equal(await id('stride-observed').isVisible(),false);
   await id('run').click();
   await id('run-status').filter({hasText:'Execution stopped with an error.'}).waitFor({timeout:90000});
   assert.match(await id('run-output').textContent(),/SyntaxError/);
+  assert.equal(await id('stride-observed').isVisible(),false);
   await id('console-title').evaluate(el=>el.scrollIntoView({block:'start'}));
   await page.screenshot({path:join(out,'390-syntax-error.jpg'),type:'jpeg',quality:79});
 
@@ -110,6 +144,9 @@ try{
     const next=tab.getByRole('button',{name:'Next visit'});
     assert.equal(await next.evaluate(el=>el===document.activeElement),true);
     await tab.keyboard.press('Enter');assert.match(await tab.locator('#stride-guard').textContent(),/3 < 35 is true/);
+    await verifyExcerpt(tab);
+    await tab.locator('#stride-step').selectOption({index:3});
+    await verifyExcerpt(tab);
     await tab.locator('.stride-worked').evaluate(el=>el.scrollIntoView({block:'start'}));await tab.bringToFront();
     const cdp=await full.newCDPSession(tab);
     const screenshot=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:80,fromSurface:false});
@@ -119,6 +156,6 @@ try{
   console.log('Verified both themes at all five sizes, actual result, stale and failed results, and native 200% zoom.');
 }finally{
   const release=JSON.parse(await readFile(new URL('../../../dist/release.json',import.meta.url)));
-  await writeFile(join(out,'rendered.json'),JSON.stringify({commit:release.commit,checks,zoom},null,2)+'\n');
+  await writeFile(join(out,'rendered.json'),JSON.stringify({commit:release.commit,checks,zoom,comparisonRuns},null,2)+'\n');
   for(const close of clean)await close();
 }
