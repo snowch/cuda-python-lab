@@ -98,7 +98,7 @@ test('the retired player leaves the first lesson, its complete worked program an
   const url=await serveBuild(t), browser=await launchChromium(t), page=await browser.newPage();
   await page.goto(url+'#lesson/first-value');await page.locator('#worked-architecture').waitFor();
   assert.equal(await page.locator('video').count(),0);
-  assert.equal(await page.locator('#worked-architecture .value').count(),0);
+  assert.equal(await page.locator('#worked-architecture .value:visible').count(),0);
   for (let i=0;i<10;i++) await page.locator('#walkthrough [data-next]').press('Enter');
-  assert.deepEqual(await page.locator('#worked-architecture .value').allTextContents(),['out_host [0]','out [42]','result [42]']);
+  assert.deepEqual(await page.locator('#worked-architecture .value:visible').allTextContents(),['out_host [0]','out [42]','result [42]']);
 });

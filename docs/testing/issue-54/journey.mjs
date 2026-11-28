@@ -48,16 +48,44 @@ try {
     const next = page.locator('#walkthrough [data-next]');
     const prev = page.locator('#walkthrough [data-prev]');
     if (width>390) await next.focus();
+    const measureDiagram = () => id('worked-architecture').evaluate(el=>{
+      const svg = [...el.querySelectorAll('svg')].find(node=>node.getBoundingClientRect().width>0);
+      const frame = svg.getBoundingClientRect();
+      const labels = [...svg.querySelectorAll('text')].map(node=>{
+        const rect=node.getBoundingClientRect();
+        return {label:node.textContent, size:parseFloat(getComputedStyle(node).fontSize)*node.getScreenCTM().a,
+          x:rect.left-frame.left, y:rect.top-frame.top, right:rect.right-frame.left, bottom:rect.bottom-frame.top};
+      });
+      const overlap = labels.flatMap((label,i)=>labels.slice(i+1).filter(next=>
+        Math.min(label.right,next.right)-Math.max(label.x,next.x)>1 &&
+        Math.min(label.bottom,next.bottom)-Math.max(label.y,next.y)>1
+      ).map(next=>[label.label,next.label]));
+      return {layout:svg.classList.toString(), width:frame.width, height:frame.height, top:frame.top+scrollY, labels, overlap};
+    });
+    const initialDiagram = await measureDiagram();
     for (let n=2;n<=11;n++) {
       const anchor = await page.evaluate(()=>scrollY);
       if (width<=390) await next.tap();
       else await page.keyboard.press('Enter');
       const same = await page.evaluate(()=>scrollY);
       assert.equal(same,anchor);
+      const diagram = await measureDiagram();
+      assert.ok(Math.abs(diagram.top-initialDiagram.top)<1);
+      assert.equal(diagram.height,initialDiagram.height);
+      if (width<=390) {
+        assert.equal(diagram.layout,'diagram-phone');
+        assert.ok(diagram.labels.every(l=>l.size>=14 && l.x>=0 && l.y>=0 && l.right<=diagram.width && l.bottom<=diagram.height));
+        assert.deepEqual(diagram.overlap,[]);
+      } else assert.equal(diagram.layout,'diagram-wide');
       record.steps.push({index:n,title:await id('worked-stage').textContent(),scrollBefore:anchor,scrollAfter:same,
         source:(await page.locator('.worked-line.current-line').allTextContents()).map(s=>s.trim()),
-        state:await id('worked-architecture').getAttribute('aria-label')});
-      if ([6,7,8,9,11].includes(n)) await take('step-'+n);
+        state:await id('worked-architecture').getAttribute('aria-label'), diagram});
+      if ([5,6,7,8,9,10,11].includes(n)) await take('step-'+n);
+      if (width<=390 && [5,6,7,8,9,10].includes(n)) {
+        const graphic = id('worked-architecture');
+        await graphic.screenshot({path:join(out,prefix+'-diagram-'+n+'.jpg'),type:'jpeg',quality:90});
+        await show('.worked-explanations');
+      }
       if ([6,9,11].includes(n)) {
         await show('.worked-source');
         await take('code-'+n);
@@ -126,6 +154,7 @@ try {
     assert.equal(await id('prediction').inputValue(),transcript);
     assert.equal(await id('complete').isChecked(),true);
     assert.equal(await id('worked-python').textContent(),starter.trimEnd());
+    assert.equal(await id('expected-third-experiment').textContent(),'Expected values for the third experiment');
     await show('.run-console'); await take('reopen');
 
     if (width===390 || width===820) {

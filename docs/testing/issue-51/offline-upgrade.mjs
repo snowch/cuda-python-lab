@@ -91,7 +91,7 @@ try{
  if(redesigned){
   const forward=p.locator('#walkthrough [data-next]');
   for(let i=0;i<10;i++)await forward.press('Enter');
-  assert.deepEqual(await p.locator('#worked-architecture .value').allTextContents(),['out_host [0]','out [42]','result [42]']);
+  assert.deepEqual(await p.locator('#worked-architecture .value:visible').allTextContents(),['out_host [0]','out [42]','result [42]']);
   assert.match(await p.locator('#prediction-prompt').textContent(),/kernel stores 73/);
  }else{
   await p.locator('#walkthrough').evaluate(d=>d.open=true);

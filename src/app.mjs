@@ -465,7 +465,7 @@ function showLesson(slug) {
     ${firstValue ? `${firstValueInterpretation}
       <section class="reading lesson-explanation">
         <h2>What you have learnt</h2>
-        <p>The host prepares data, launches the kernel and retrieves the result. The device runs the kernel using its own array. In the next lesson, several threads will share the work by writing to different elements.</p>
+        <p>The host prepares data, launches the kernel and retrieves the result. The device runs the kernel using its own array. Compiling and loading make the instructions available. The launch submits the work. In the next lesson, several threads will share the work by writing to different elements.</p>
       </section>` : `<section class="reading lesson-explanation">
         <h2>Explain the authored examples</h2>
         <p>${escape(lesson.explain)}</p>

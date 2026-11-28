@@ -59,8 +59,8 @@ export const firstValueStages = [
   },
   {
     title:'Launch the kernel', lines:launch,
-    what:'The CPU submits one block containing one thread and passes the device array out. A block is a group of threads.',
-    why:'The launch tells the device how many threads should run the kernel and which array they should receive.',
+    what:'In kernel[1, 1](out), the first 1 gives the number of blocks. The second 1 gives the number of threads per block. The kernel receives out, the device array.',
+    why:'The launch specifies the work. A block groups threads, and each thread runs the kernel using the supplied array.',
   },
   {
     title:'Execute the kernel', lines:['    out[0] = 42'],

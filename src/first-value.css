@@ -88,7 +88,7 @@
 .worked-explanation p { margin: 0 0 .5rem; }
 .worked-explanation strong { color: var(--accent); }
 .worked-architecture { max-width: 31rem; margin: .25rem auto 0; }
-#worked-architecture { container-type: inline-size; }
+
 .worked-architecture svg { display: block; width: 100%; height: auto; }
 .worked-architecture figcaption { font-size: .8125rem; line-height: 1.45; color: var(--muted); text-align: center; margin-top: .35rem; }
 .worked-architecture text { fill: var(--ink); font-size: 17px; }
@@ -112,11 +112,13 @@
 .worked-architecture .arrow.launch { fill: var(--muted); stroke-dasharray: none; }
 :root[data-theme="dark"] .worked-architecture { --worked-code-bg: #30364d; --worked-code-flow: #b4bce9; }
 
-@container (max-width: 410px) {
-  .worked-architecture text, .worked-architecture .heading { font-size: 23px; }
-  .worked-architecture .activity, .worked-architecture .value,
-  .worked-architecture .instruction-label { font-size: 20px; }
-  .worked-architecture .flow-label { font-size: 17px; }
+.worked-architecture .diagram-phone { display: none; }
+
+@media (max-width: 520px) {
+  .worked-architecture { max-width: 18rem; }
+  .worked-architecture .diagram-wide { display: none; }
+  .worked-architecture .diagram-phone { display: block; }
+  .worked-architecture .diagram-phone text { font-size: 16px; }
 }
 
 #worked-expected { min-height: 1.5em; margin: .55rem 0 0; color: var(--accent); text-align: center; font: .875rem/1.5 var(--mono); }
@@ -152,8 +154,9 @@
   grid-template-columns: repeat(2, minmax(0,1fr));
   width: min(100%, 34rem);
   gap: .65rem;
-  margin-block: .9rem;
+  margin-block: .65rem .9rem;
 }
+#expected-third-experiment { font-size: 1rem; margin: 1rem 0 0; }
 .first-value-compare > div { padding: .65rem .75rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
 .first-value-compare dt { color: var(--muted); font-size: .8125rem; }
 .first-value-compare dd { margin: 0; white-space: nowrap; }

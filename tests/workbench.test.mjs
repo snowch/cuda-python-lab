@@ -39,7 +39,16 @@ test('the phone walkthrough follows the complete starter without jumping or alte
   assert.equal(await source.textContent(),starter.trimEnd());
   assert.ok(await source.locator('.tok-keyword').count()>0);
   assert.equal(await source.locator('.current-line').count(),0);
-  assert.equal(await page.locator('#worked-architecture .value').count(),0);
+  assert.equal(await page.locator('#worked-architecture .value:visible').count(),0);
+  const phone = page.locator('.diagram-phone');
+  const wide = page.locator('.diagram-wide');
+  assert.equal(await phone.isVisible(),true);
+  assert.equal(await wide.isVisible(),false);
+  assert.equal(await phone.locator('.activity, .instructions').count(),0);
+  assert.match(await page.locator('.lesson-explanation').innerText(),/Compiling and loading make the instructions available\. The launch submits the work\./);
+  assert.equal(await page.locator('.first-value-compare').getAttribute('aria-labelledby'),'expected-third-experiment');
+  assert.match(await page.locator('.first-value-check').innerText(),/In the third experiment/);
+
   assert.equal(await page.locator('#worked-expected').textContent(),'');
   const next=page.locator('#walkthrough [data-next]'), previous=page.locator('#walkthrough [data-prev]');
   await page.locator('.worked-explanations').evaluate(e=>e.scrollIntoView({block:'center'}));
@@ -54,12 +63,20 @@ test('the phone walkthrough follows the complete starter without jumping or alte
     assert.equal(await page.locator('#worked-stage').textContent(),firstValueStages[step].title);
     assert.deepEqual(new Set(await source.locator('.current-line').allTextContents()),new Set(firstValueStages[step].lines));
     assert.match(await page.locator('#worked-announcement').textContent(),new RegExp('Step '+(step+1)+' / 11'));
-    assert.equal(await page.locator('.worked-explanation[aria-hidden=false]').count(),1);
+    const explanation = page.locator('.worked-explanation[aria-hidden=false]');
+    assert.equal(await explanation.count(),1);
+    if(step===7) {
+      const text = await explanation.textContent();
+      assert.match(text,/first 1 gives the number of blocks.*second 1 gives the number of threads per block.*out, the device array/s);
+    }
+    const typography = await phone.locator('text').evaluateAll(labels => labels.map(el=>parseFloat(getComputedStyle(el).fontSize)*el.getScreenCTM().a));
+    assert.ok(typography.every(size=>size>=14));
+
   }
   assert.equal(await next.getAttribute('aria-disabled'),'true');
   assert.equal(await page.locator('#worked-expected').textContent(),'Expected from the starter · out = [42.0]');
   await previous.press('Enter');await previous.press('Enter');
-  assert.deepEqual(await page.locator('#worked-architecture .value').allTextContents(),['out_host [0]','out [42]']);
+  assert.deepEqual(await page.locator('#worked-architecture .value:visible').allTextContents(),['out_host [0]','out [42]']);
   assert.equal(await source.locator('.current-line').textContent(),'    out[0] = 42');
   assert.equal(await page.evaluate(()=>scrollY),y);
 
