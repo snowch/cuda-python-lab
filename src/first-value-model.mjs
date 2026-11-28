@@ -74,7 +74,7 @@ export const firstValueStages = [
   },
   {
     title:'Inspect the result', lines:['    print("out =", result.tolist())', '    return result'],
-    what:'Python prints a list made from result. The output label is out, but the array it reads is the CPU copy.',
+    what:'main() prints a list made from result, then returns that array. The output label out refers here to the copied value.',
     why:'Printing lets you check what came back. The GPU store already finished when the value was copied.',
   },
 ];

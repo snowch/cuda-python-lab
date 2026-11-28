@@ -378,7 +378,7 @@ function showLesson(slug) {
       <h1>${escape(lesson.title)}</h1>
       <p class="lead">${escape(lesson.summary)}</p>
       <div class="reading lesson-context">
-        ${firstValue ? `<p>The CPU runs Python. We call it the <strong>host</strong>. The GPU is the <strong>device</strong>. A function that runs on the GPU is called a <strong>kernel</strong>. Each thread runs one instance of that function. Here you can follow a single thread from launch to result.</p>
+        ${firstValue ? `<p>The CPU runs Python. We call it the <strong>host</strong>. The GPU is the <strong>device</strong>. A function the host launches on the GPU is called a <strong>kernel</strong>. Each thread runs one instance of that function. Here you can follow a single thread from launch to result.</p>
           <p>NumPy creates the arrays. Numba defines and compiles the kernel. The course runs the compiled instructions in GPGPU-Sim, a GPU simulator in your browser.</p>` : `
           ${formatLessonIntro(lesson.intro.slice(0,1), defaultProgram)}
           ${vectorAdd?'<button type="button" id="skip-to-task" class="trace-link">Go to the experiment</button>':''}
