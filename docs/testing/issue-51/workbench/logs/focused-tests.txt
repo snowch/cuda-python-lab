@@ -1,0 +1,19 @@
+✔ logical owners agree with an independent enumeration of every block, local thread and cell (20.488856ms)
+✔ a selected observation cannot certify another cell or conceal a disagreement (0.634817ms)
+✔ the mapper protects source identity, host-only ownership and scoped predictions (8192.251733ms)
+ℹ Browser: 156.0.8078.79
+✔ the retired player leaves the first lesson, its seven text stages and every other recording available (4428.184659ms)
+ℹ Browser: 156.0.8078.79
+✔ each supported complete program models three separate arrays at each source line (12.51843ms)
+✔ the task, source, prediction, patch and undo stay connected on a phone (12104.641579ms)
+ℹ Browser: 156.0.8078.79
+✔ portrait lessons present one task and prediction before the full-width editor (4889.684641ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18956.430119
