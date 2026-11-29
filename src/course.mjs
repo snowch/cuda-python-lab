@@ -255,15 +255,15 @@ export const lessons = {
     intro: [
       "A warp is a group of 32 CUDA threads on NVIDIA GPUs. A lane is a thread’s position within its warp. Each 32-thread block in this example contains one warp. A branch chooses a path through code. Warp divergence occurs when lanes in the same warp choose different paths.",
       { label: "Choose a path for each input", from: "x = values[i]", through: "out[i] = x" },
-      "The kernel scales negative inputs by 0.25 and leaves positive inputs unchanged, so the output sign indicates the source-level path for these inputs.",
+      "The kernel multiplies negative inputs by positive 0.25, preserving their sign, and copies nonnegative inputs unchanged. Here the output sign tells you which path the lane took.",
     ],
-    predict: "Both cases use the same 64 signed values in different orders. Predict the first two output values, the negative-path lane counts in Blocks 0 and 1, and the number of mixed warps.",
+    predict: "What first two values will the starter print? With the count edit, how many negative outputs will it report for Blocks 0 and 1?",
     exercise: [
       "Run Alternating signs. Compare the first two inputs, −1 and 2, with the first two output values. Which input was multiplied by 0.25?",
       "In main(), add print(np.count_nonzero(result[:32] < 0), np.count_nonzero(result[32:] < 0)) just before return result. The first count is for Block 0 and the second for Block 1.",
       "Run Grouped signs, whose first two inputs are −1 and −3, and repeat the count. In which case does a warp have lanes that take both paths?",
     ],
-    explain: "Both arrays have 32 negatives and 32 positives. Alternating signs mixes paths in both warps; grouping signs makes both warps uniform. A warp can execute an instruction with only some lanes participating. The compiler may use a branch or predicate instructions instead. These source-level masks do not measure instruction issue order, reconvergence, or timing.",
+    explain: "Reordering the inputs leaves the overall sign counts unchanged. The lane model shows how rearranging those inputs can change which lanes take each path. When the paths need different instructions, a warp may execute one path’s instructions with the other lanes inactive. Fewer lanes then do useful work on those instructions. A uniform warp avoids this mixed-path effect. The compiler can lower the source condition using a branch or predicated instructions. These source-level masks do not measure instruction issue order, reconvergence, or timing.",
     native: "For a controlled timing comparison, use equally sized inputs with the same values reordered. Inspect the compiled instructions before attributing a timing difference to the branch.",
     cases: [
       caseOf("alternating", "Alternating signs", divergence(alternatingValues())),

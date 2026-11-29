@@ -383,6 +383,17 @@ function showLesson(slug) {
   const modeled = firstValue || mapped || transfers || coalescing || divergence;
   const retiredTranscript = vectorAdd ? vectorAddTranscript : gridStride ? gridStrideTranscript : undefined;
   const defaultProgram = standaloneProgram(starters[slug], lesson.cases[0]);
+  const predictionMarkup = `<section class="prediction">
+      <label for="prediction" id="prediction-label">Predict before you run</label>
+      <p id="prediction-prompt"></p>
+      ${mapped ? '<p id="prediction-evidence"></p>' : ''}
+      <textarea id="prediction" rows="3" aria-describedby="prediction-prompt${mapped ? ' prediction-evidence notes-scope' : (firstValue || divergence) ? ' notes-scope' : ''}"></textarea>
+      ${modeled ? `<p id="notes-scope">${firstValue ? 'Your prediction is saved here, including after edits.' : 'Notes stay with this case and may include earlier runs.'}</p>` : ''}
+      <details id="earlier-prediction" hidden><summary>Earlier lesson prediction</summary>
+        <p>This answer was saved for the whole lesson. Copy any part you want to use for this case.</p>
+        <label>Earlier answer<textarea id="legacy-answer" readonly rows="2"></textarea></label>
+      </details>
+    </section>`;
   main.innerHTML = `<article${firstValue ? ' class="first-value-lesson"' : ''}>
     <header class="lesson-heading">
       <h1>${escape(lesson.title)}</h1>
@@ -413,17 +424,7 @@ function showLesson(slug) {
         divergence ? '<label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' :
         mapped || transfers || coalescing ? '<p id="case-note">Cases share kernel edits and keep separate host code and predictions.</p><label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' : "")}
     </section>
-    <section class="prediction">
-      <label for="prediction" id="prediction-label">Predict before you run</label>
-      <p id="prediction-prompt"></p>
-      ${mapped ? '<p id="prediction-evidence"></p>' : ''}
-      <textarea id="prediction" rows="3" aria-describedby="prediction-prompt${mapped ? ' prediction-evidence notes-scope' : firstValue ? ' notes-scope' : ''}"></textarea>
-      ${modeled ? `<p id="notes-scope">${firstValue ? 'Your prediction is saved here, including after edits.' : 'Notes stay with this case and may include earlier runs.'}</p>` : ''}
-      <details id="earlier-prediction" hidden><summary>Earlier lesson prediction</summary>
-        <p>This answer was saved for the whole lesson. Copy any part you want to use for this case.</p>
-        <label>Earlier answer<textarea id="legacy-answer" readonly rows="2"></textarea></label>
-      </details>
-    </section>
+    ${divergence ? '' : predictionMarkup}
 
     <section class="workbench" aria-labelledby="workbench-title">
       <div class="workbench-card">
@@ -446,6 +447,7 @@ function showLesson(slug) {
         <div id="source" class="codebox"></div>
         <button type="button" class="button" id="editor-review" hidden>Review saved program</button>
 
+        ${divergence ? predictionMarkup : ''}
         <div class="workbench-controls">
           <div class="actions">
             <button class="button primary" id="run" type="button">Run</button>
@@ -482,7 +484,7 @@ function showLesson(slug) {
         <p>The host prepares data, launches the kernel and retrieves the result. The device runs the kernel using its own array. Compiling and loading make the instructions available. The launch submits the work. In the next lesson, several threads will share the work by writing to different elements.</p>
       </section>` : `<section class="reading lesson-explanation">
         ${transfers ? '<h2>When does a result need to come back?</h2><p>If another kernel will use out, it can read the same device buffer. Copy out back when Python needs to read it.</p>'
-          : coalescing ? '<h2>Why layout matters</h2><p>Coalescing is about how lanes group memory accesses, not the values they calculate. A different kernel can improve the modeled grouping while preserving the transpose. Compare real hardware traffic in the optional GPU investigation.</p>' : `<h2>Explain the authored examples</h2><p>${escape(lesson.explain)}</p>`}
+          : coalescing ? '<h2>Why layout matters</h2><p>Coalescing is about how lanes group memory accesses, not the values they calculate. A different kernel can improve the modeled grouping while preserving the transpose. Compare real hardware traffic in the optional GPU investigation.</p>' : `<h2>${divergence ? "Why mixed paths matter" : "Explain the authored examples"}</h2><p>${escape(lesson.explain)}</p>`}
         ${diagrams[slug] && !gridStride && !transfers && !coalescing && !divergence ? '<p class="editor-note">Illustration of the starter program.</p>' + diagrams[slug] : ""}
         ${hardwareLocation(slug)}
       </section>`}
@@ -598,6 +600,7 @@ function showLesson(slug) {
     syncPrediction();
     find('prediction-label').textContent = firstValue ? 'Predict before you run (optional)'
       : gridStride ? 'Your prediction'
+      : divergence ? 'Output prediction · '+fixture.label
       : (mapped?'Your prediction · ':'Your prediction · Starter case: ')+fixture.label;
     if (!modeled) find('prediction-prompt').textContent = caseQuestion(slug,lesson,fixture);
     const earlier = state.predictions[slug];
