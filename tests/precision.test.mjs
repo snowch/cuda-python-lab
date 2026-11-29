@@ -68,6 +68,7 @@ test('precision selects threads and rounds in two steps while retaining notes an
   const next=page.getByRole('button',{name:'Next rounding step'});
   const editor=page.getByRole('textbox',{name:'Python program source'});
   const edit=async text=>{await editor.press('Control+a');await page.keyboard.insertText(text);};
+  await editor.waitFor();
   assert.ok(await get('run').isVisible());
   assert.equal(await get('precision-exact').isVisible(),false);
   await get('prediction').fill('My larger thread prediction.');
