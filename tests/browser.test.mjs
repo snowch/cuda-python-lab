@@ -106,7 +106,10 @@ test("every case exports a CUDA notebook containing its complete program", async
       const excerpts = await page.locator(".lesson-excerpt code").allTextContents();
       if (slug === "first-value") assert.equal(await page.locator("#worked-python").textContent(),starter.trimEnd());
       else if (slug === "transfers") assert.equal(await page.locator("#transfer-code").textContent(),starter.trimEnd());
-      else if (slug === "grid-stride") {
+      else if (slug === "coalescing") {
+        const code = await page.locator("#sector-code").textContent();
+        assert.ok(starter.includes(code.split("\n").map(line=>"    "+line).join("\n")),slug);
+      } else if (slug === "grid-stride") {
         const loop=await page.locator("#stride-code").textContent();
         assert.ok(starter.includes(loop.split("\n").map(line=>"    "+line).join("\n")),slug);
       } else assert.ok(excerpts.length > 0, slug);

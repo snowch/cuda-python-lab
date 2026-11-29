@@ -1,0 +1,77 @@
+{
+  "commit": "8c8970c9fbdb0891e6757da07e5b94c1a5608df8",
+  "checks": [
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "referenceCount": "3 / 11",
+      "configuration": [
+        "linear-count",
+        "linear-stride",
+        "linear-base",
+        "sector-example",
+        "sector-block-x",
+        "sector-block-y",
+        "sector-group"
+      ],
+      "directLane": true,
+      "guardDirect": true,
+      "stableScroll": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "referenceCount": "3 / 11",
+      "configuration": [
+        "linear-count",
+        "linear-stride",
+        "linear-base",
+        "sector-example",
+        "sector-block-x",
+        "sector-block-y",
+        "sector-group"
+      ],
+      "directLane": true,
+      "guardDirect": true,
+      "stableScroll": true
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "theme": "light",
+      "referenceCount": "3 / 11",
+      "configuration": [
+        "linear-count",
+        "linear-stride",
+        "linear-base",
+        "sector-example",
+        "sector-block-x",
+        "sector-block-y",
+        "sector-group"
+      ],
+      "directLane": true,
+      "guardDirect": true,
+      "stableScroll": true
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "theme": "dark",
+      "referenceCount": "3 / 11",
+      "configuration": [
+        "linear-count",
+        "linear-stride",
+        "linear-base",
+        "sector-example",
+        "sector-block-x",
+        "sector-block-y",
+        "sector-group"
+      ],
+      "directLane": true,
+      "guardDirect": true,
+      "stableScroll": true
+    }
+  ]
+}

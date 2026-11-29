@@ -1,3 +1,5 @@
+import {transposePrediction} from "./coalescing-model.mjs";
+
 // The number links a phase to an authored instruction. Storage and selection use the named IDs.
 const printBeforeReturn = expression => ['    return result', '    print(' + expression + ')\n    return result'];
 export const edits = {
@@ -138,7 +140,7 @@ const questions = {
   'vector-add': {'partial-16':'With 33 elements and 16 threads per block, which block and lane write index 32? How many launched threads skip the write?', 'exact-32':'With 32 elements and 32 threads, which thread writes the last value? How many skip the write?'},
   'grid-stride': {'stride-8':'With eight threads and 35 elements, which indices does global thread 3 visit?', 'short-7':'With seven elements and sixteen launched threads, how many threads enter the loop?'},
   transfers:{'affine-33':'With 33 float32 values per array, how many logical bytes do the two input copies and one output copy request?', 'affine-8':'For eight float32 elements in each of x, y and out, how many bytes cross between host and device in total?'},
-  coalescing:{narrow:'For the five active reads at word offsets 60 through 64, how many aligned 32-byte sectors do the lanes touch?'},
+  coalescing:{narrow:transposePrediction(5,13)},
   divergence:{alternating:'In the alternating case, how many lanes in each 32-thread block take the negative path?', grouped:'With 32 negatives followed by 32 positives, which block takes the negative path?'},
   reduction:{'tail-19':'Which inputs reach the last partial sum when 19 values are reduced in eight-thread blocks?', 'wide-39':'How many inputs contribute to each partial sum with 39 inputs and 32 threads per block?'},
   histogram:{balanced:'With 32 tokens distributed evenly over four bins, what do you expect in counts[2]?'},

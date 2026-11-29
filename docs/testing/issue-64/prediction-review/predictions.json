@@ -1,0 +1,47 @@
+{
+  "commit": "facb1ba660a3da7130de3a1d852d00abd47d2862",
+  "checks": [
+    {
+      "case": "wide",
+      "kind": "starter",
+      "prompt": "Which coordinate in the printed output receives input [1, 7], and what value will appear there?",
+      "notebookPrompt": "**Predict the output of your exported program.** Which coordinate in the printed output receives input [1, 7], and what value will appear there? The printed values do not measure memory sectors.",
+      "observation": "In the printed matrix, out[7, 1] = 40, from input [1, 7]. The printed transpose matches the independent CPU reference. The Console verifies values, not the modeled sector counts."
+    },
+    {
+      "case": "wide",
+      "kind": "slice",
+      "prompt": "Which coordinate in the printed output receives input [1, 7], and what value will appear there? What values will the additional slice print?",
+      "notebookPrompt": "**Predict the output of your exported program.** Which coordinate in the printed output receives input [1, 7], and what value will appear there? What values will the additional slice print? The printed values do not measure memory sectors.",
+      "observation": "In the printed matrix, out[7, 1] = 40, from input [1, 7]. The additional slice prints 1 through 8. The printed transpose and column slice match the independent CPU reference. The Console verifies values, not the modeled sector counts."
+    },
+    {
+      "case": "wide",
+      "kind": "custom",
+      "prompt": "What will your edited program print? Work from the current source; the starter model may not apply.",
+      "notebookPrompt": "**Predict the output of your exported program.** What will your edited program print? Work from the current source; the starter model may not apply. The printed values do not measure memory sectors.",
+      "observation": null
+    },
+    {
+      "case": "narrow",
+      "kind": "starter",
+      "prompt": "Which coordinate in the printed output receives input [4, 12], and what value will appear there?",
+      "notebookPrompt": "**Predict the output of your exported program.** Which coordinate in the printed output receives input [4, 12], and what value will appear there? The printed values do not measure memory sectors.",
+      "observation": "In the printed matrix, out[12, 4] = 65, from input [4, 12]. The printed transpose matches the independent CPU reference. The Console verifies values, not the modeled sector counts."
+    },
+    {
+      "case": "narrow",
+      "kind": "slice",
+      "prompt": "Which coordinate in the printed output receives input [4, 12], and what value will appear there? What values will the additional slice print?",
+      "notebookPrompt": "**Predict the output of your exported program.** Which coordinate in the printed output receives input [4, 12], and what value will appear there? What values will the additional slice print? The printed values do not measure memory sectors.",
+      "observation": "In the printed matrix, out[12, 4] = 65, from input [4, 12]. The additional slice prints 1 through 8. The printed transpose and column slice match the independent CPU reference. The Console verifies values, not the modeled sector counts."
+    },
+    {
+      "case": "narrow",
+      "kind": "custom",
+      "prompt": "What will your edited program print? Work from the current source; the starter model may not apply.",
+      "notebookPrompt": "**Predict the output of your exported program.** What will your edited program print? Work from the current source; the starter model may not apply. The printed values do not measure memory sectors.",
+      "observation": null
+    }
+  ]
+}

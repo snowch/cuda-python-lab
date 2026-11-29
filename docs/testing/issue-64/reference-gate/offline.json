@@ -1,0 +1,83 @@
+[
+  {
+    "manifest": {
+      "old": "d15055a93456c8b3a84388fd116f447290d9ddabff3ae98c8cd7369bf7c06fe9",
+      "new": "690b4443576494525c50afdb9afd3b0794246d0026567cf01cf9c4512fc7659e",
+      "before": 57273563,
+      "after": 57295087,
+      "gross": 0,
+      "net": -21524,
+      "removed": [],
+      "retained": {
+        "media/coalescing/captions.vtt": "bc813c3fbbaa1d732db5d06ddecef9ba48ad7528d5ca6b02e910c31c2caac5dc",
+        "media/coalescing/poster.webp": "007fc2f6a91917a9ac1c78487f6074bb3453945464ebfc275ac2c61000087c5a",
+        "media/coalescing/walkthrough.mp4": "4ba8940c67744aa90e344ab093ca7a0873c139110dcd190b29205664a038182b",
+        "media/divergence/captions.vtt": "65afe312be669142c19896ca419304ef23f9aea6ed5e105defe8e9cde0ca70aa",
+        "media/divergence/poster.webp": "c9db1de2175cfd37552cc7016e14fafc276bd836e1be66e2c571618efb85b9b1",
+        "media/divergence/walkthrough.mp4": "28ee73c841d73c6dbdff82cdbd5271b6c09b3bac5b13de3a179aab01d3428b05",
+        "media/fusion/captions.vtt": "7e1d07f1f9ab38f20fa1132b934287900fdaef02b5732bf03aebde1430850a40",
+        "media/fusion/poster.webp": "27b585f315c1d55c3c3e6e4fe17af4659549c91d49efc2fac28637cb0acc0620",
+        "media/fusion/walkthrough.mp4": "835f043c98dc6f30c56170bb7d7f154b9aeda9b92aea2733907afae42acae286",
+        "media/gather/captions.vtt": "f88d2102b03e1105314accde8d34c2af712c813f3b5de47c6429652dfb4cc28e",
+        "media/gather/poster.webp": "9fd836e99e9b284950d9b361edbb60e812abe4851096867ad58ac31604f3e8fd",
+        "media/gather/walkthrough.mp4": "f51e0e4a3528c11a746bce46dfd827aefac1b9129381c28c047067d147c5bee0",
+        "media/histogram/captions.vtt": "91f7b7a0c2ac18469886107950049f50e9cb0686519a11a900b9d1044e06e1be",
+        "media/histogram/poster.webp": "d8d671f336d2da3ed6f39a78fb1602ecf057159f24d477d3cced949473822a89",
+        "media/histogram/walkthrough.mp4": "fd4b9f6bfd97266f3cc42ff1ab88a2a90ed975f02959921c008cca8225fc1a4c",
+        "media/matmul/captions.vtt": "b90dd2d019774e009f0805d8cda85295e02fb65381ef04ff178e118b84b156a8",
+        "media/matmul/poster.webp": "db0f52fff3a635799579eeb9e66e03a36ac3fafa28e244909e3c347d2aed1807",
+        "media/matmul/walkthrough.mp4": "25551fa5917c53d8dfe0f1c450de994049f818cf15c1af0cf52b5ef02a7cfcd2",
+        "media/precision/captions.vtt": "7a18d8540504e58678803cb8bc8808da8d46c0a7220a76df5b06d63d4e9b12cb",
+        "media/precision/poster.webp": "c33d407bd9b514864d94e16b641e4c7d71b093404ccbcba7d014d7c5a1c27793",
+        "media/precision/walkthrough.mp4": "e4e42830822636847a68b09604c7734355fdd8f3119a062a33cecc26309ae6da",
+        "media/reduction/captions.vtt": "0ad582e1db938f755facec751693b67e24dce808aab9b181f2471fbe3f509dc5",
+        "media/reduction/poster.webp": "0fb7eef41a5dbf6906f11893f720487f602a20d6833968a08a194dcf2870b612",
+        "media/reduction/walkthrough.mp4": "68096cb8335a4b7058b74376c9bd0ce52e746fdcbf7e864c8dba2022e839f572",
+        "media/scan/captions.vtt": "bbf6fd70140885efa3d3ecfdafb51530ee3bc2fbc87a489dc4063756585c9843",
+        "media/scan/poster.webp": "fdd1415ab639e1b6163c3c4a7ad72a4b0a033da356dd3bf1a49cc128c5ab433b",
+        "media/scan/walkthrough.mp4": "5d54cd389222f8f680acbff88b772a9fc81c91f486f8ba9ebd11a878a02695cd",
+        "media/softmax/captions.vtt": "6f53b015dcab7a3d3189b0cde5fa4627d55d51feb052a898dd7f0a9ad430968e",
+        "media/softmax/poster.webp": "6807ee01dbc8fc23c1ddd4a40f15d147b2db45fa614b37f965f5703015d25c7e",
+        "media/softmax/walkthrough.mp4": "8e737111388e0c3a9164c9ae92f24f2bbc86092c34aea49d9b3e545ef81ec02c",
+        "media/stencil/captions.vtt": "0e4db719c2f2090957d549d1150f5c9568c1703b30dba223ecf559eea825afc8",
+        "media/stencil/poster.webp": "bdbfb0044d7aa3ae08cf123ca148dd7f43a5caf641e499084a739d9433a390f1",
+        "media/stencil/walkthrough.mp4": "24be72c5e98eedf8338dae6e3483551c1f48d8d16621e00fb552c57c16eef691",
+        "media/sync-debug/captions.vtt": "8fcd84bbdc909ed676b7262687188de446a36abd2f833e3b88bbd93435f4794e",
+        "media/sync-debug/poster.webp": "909ae8e3fdf7bb70ff55fe620c7c9d6420d289c13a81fef6c6f139bd334a1c86",
+        "media/sync-debug/walkthrough.mp4": "4daaa445814d56f647d167ff9d9fb68f0fa209dd723e3fbb7e3a506e94692b35",
+        "media/tiled-transpose/captions.vtt": "143dc961dacd6dc956c305d0c7dbb9814b571e955f4fa828a6a3bc70c5e03065",
+        "media/tiled-transpose/poster.webp": "01ec14c5959845e4ce4fd8ab31c02c73755a557feb12c1022e143ff4b403f1eb",
+        "media/tiled-transpose/walkthrough.mp4": "dce7b6a2d85d7595937f238095ced49bd4b93abaea593425f03267090c87b246",
+        "media/transfers/captions.vtt": "09852f988f4fe5959215fa555dd5ca419e92cedbbbd7caf7a214886352832260",
+        "media/transfers/poster.webp": "79b9dfa239fbdb9688ee8bc2ef52e4bda78bf372efed719238b45221477aa397",
+        "media/transfers/walkthrough.mp4": "d9826958b866c259c44da007e050c0dc7e9c0ef2d6a8c07cc38069af8a8d4d66"
+      }
+    }
+  },
+  {
+    "beforeRestart": {
+      "bothTabs": "d15055a93456c8b3a84388fd116f447290d9ddabff3ae98c8cd7369bf7c06fe9",
+      "beforeTranspose": "out = [[1.0, 14.0, 27.0, 40.0, 53.0], [2.0, 15.0, 28.0, 41.0, 54.0], [3.0, 16.0, 29.0, 42.0, 55.0], [4.0, 17.0, 30.0, 43.0, 56.0], [5.0, 18.0, 31.0, 44.0, 57.0], [6.0, 19.0, 32.0, 45.0, 58.0], [7.0, 20.0, 33.0, 46.0, 59.0], [8.0, 21.0, 34.0, 47.0, 60.0], [9.0, 22.0, 35.0, 48.0, 61.0], [10.0, 23.0, 36.0, 49.0, 62.0], [11.0, 24.0, 37.0, 50.0, 63.0], [12.0, 25.0, 38.0, 51.0, 64.0], [13.0, 26.0, 39.0, 52.0, 65.0]]\n[1. 2. 3. 4. 5. 6. 7. 8.]",
+      "beforeTransfer": "out = [1.0, 1.75, 2.5, 3.25, 4.0, 4.75, 5.5, 6.25]",
+      "caption": "falls in a different aligned sector."
+    }
+  },
+  {
+    "afterRestart": {
+      "bothTabs": "690b4443576494525c50afdb9afd3b0794246d0026567cf01cf9c4512fc7659e",
+      "beforeTranspose": "out = [[1.0, 14.0, 27.0, 40.0, 53.0], [2.0, 15.0, 28.0, 41.0, 54.0], [3.0, 16.0, 29.0, 42.0, 55.0], [4.0, 17.0, 30.0, 43.0, 56.0], [5.0, 18.0, 31.0, 44.0, 57.0], [6.0, 19.0, 32.0, 45.0, 58.0], [7.0, 20.0, 33.0, 46.0, 59.0], [8.0, 21.0, 34.0, 47.0, 60.0], [9.0, 22.0, 35.0, 48.0, 61.0], [10.0, 23.0, 36.0, 49.0, 62.0], [11.0, 24.0, 37.0, 50.0, 63.0], [12.0, 25.0, 38.0, 51.0, 64.0], [13.0, 26.0, 39.0, 52.0, 65.0]]\n[1. 2. 3. 4. 5. 6. 7. 8.]",
+      "beforeTransfer": "out = [1.0, 1.75, 2.5, 3.25, 4.0, 4.75, 5.5, 6.25]",
+      "retainedCaption": "Each copy moves one hundred thirty-two",
+      "sourcePreserved": true,
+      "notesPreserved": true,
+      "completed": true
+    }
+  },
+  {
+    "cleanInstall": {
+      "release": "690b4443576494525c50afdb9afd3b0794246d0026567cf01cf9c4512fc7659e",
+      "media": 42,
+      "mediaRequests": 4
+    }
+  }
+]

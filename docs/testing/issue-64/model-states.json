@@ -1,0 +1,34 @@
+[
+  {
+    "name": "wide-eight-read",
+    "read": "8 active lanes · 1 sector",
+    "write": null,
+    "inspected": "Lane 7: local (7, 0), global column 7, row 0. Passes guard.",
+    "readAddress": "[0, 7]: 0 × 32 + 7 = word 7; byte 28; sector 0.",
+    "writeAddress": null
+  },
+  {
+    "name": "wide-eight-reveal",
+    "read": "8 active lanes · 1 sector",
+    "write": "8 active lanes · 8 sectors",
+    "inspected": "Lane 7: local (7, 0), global column 7, row 0. Passes guard.",
+    "readAddress": "[0, 7]: 0 × 32 + 7 = word 7; byte 28; sector 0.",
+    "writeAddress": "[7, 0]: 7 × 8 + 0 = word 56; byte 224; sector 7."
+  },
+  {
+    "name": "wide-full",
+    "read": "32 active lanes · 4 sectors",
+    "write": "32 active lanes · 32 sectors",
+    "inspected": "Lane 7: local (7, 0), global column 7, row 0. Passes guard.",
+    "readAddress": "[0, 7]: 0 × 32 + 7 = word 7; byte 28; sector 0.",
+    "writeAddress": "[7, 0]: 7 × 8 + 0 = word 56; byte 224; sector 7."
+  },
+  {
+    "name": "narrow-guard",
+    "read": "5 active lanes · 2 sectors",
+    "write": "5 active lanes · 4 sectors",
+    "inspected": "Lane 5: local (5, 0), global column 13, row 4. Fails guard: no read or write.",
+    "readAddress": "No access.",
+    "writeAddress": "No access."
+  }
+]

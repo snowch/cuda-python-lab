@@ -1,0 +1,18 @@
+[
+  {
+    "sharedKernel": true,
+    "caseHostDrafts": true,
+    "casePredictions": true,
+    "notebookExport": true
+  },
+  {
+    "failureVisible": true,
+    "backupContainsPendingNote": true,
+    "retryAndReload": true
+  },
+  {
+    "actualRun": true,
+    "staleInterpretationHidden": true,
+    "errorInterpretationHidden": true
+  }
+]

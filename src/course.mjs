@@ -1,3 +1,5 @@
+import {transposePrediction} from "./coalescing-model.mjs";
+
 const range = (length) => Array.from({ length }, (_, i) => i);
 const ceil = (n, width) => Math.ceil(n / width);
 const buffer = (values, shape = [values.length], dtype = "float32") => ({ values, shape, dtype });
@@ -235,7 +237,7 @@ export const lessons = {
       "cuda.grid(2) gives the thread’s global x and y coordinates. A transpose swaps the row and column of each value. Because the arrays store each row together, adjacent lanes read consecutive columns of values and write to different rows of out.",
       "A sector is an aligned group of 32 bytes. Eight float32 values fit in a sector. Count word offsets in four-byte units from the start of an array. For the address calculations below, assume each array starts on a sector boundary.",
     ],
-    predict: "For the first eight lanes in 8 rows × 32 columns, will the reads of values or the writes to out reach more 32-byte sectors?",
+    predict: transposePrediction(8,32),
     exercise: [
       "Run 8 rows × 32 columns. In main(), add print(result[:8, 0]) just before return result. Compare those outputs with the first eight entries of values_host in main().",
       "For Block (0, 0), work out the read and write word offsets for Threads (0, 0) and (7, 0). For a row-major array, offset = row × number of columns + column. Divide the offsets by eight and round down to find their sectors.",

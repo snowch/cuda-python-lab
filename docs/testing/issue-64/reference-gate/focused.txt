@@ -1,0 +1,13 @@
+✔ row-major offsets and aligned versus shifted sectors (1.976397ms)
+✔ transpose warp groups with actual block width, pitches and edge guard (0.954399ms)
+✔ complete printed values and original slice match independent CPU oracle (1.908417ms)
+✔ accessible model controls, case independence, prediction and real simulator interpretation (8789.851687ms)
+ℹ Browser: 159.0.8154.6
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9258.832844
