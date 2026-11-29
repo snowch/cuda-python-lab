@@ -218,7 +218,6 @@ function updateNav(page) {
   const completed = order.filter((slug) => state.completed[slug]).length;
   document.querySelector("#progress").max = order.length;
   document.querySelector("#progress").value = completed;
-  document.querySelector("#course-progress").textContent = `${completed} / ${order.length} complete`;
   document.querySelectorAll("[data-page]").forEach((link) => {
     if (link.dataset.page === page) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");

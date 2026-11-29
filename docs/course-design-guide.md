@@ -18,7 +18,7 @@ runtime and offline contracts supply the implementation details.
 
 | Area | CUDA C++ Lab | CUDA Python Lab | Preferred treatment |
 | --- | --- | --- | --- |
-| Course navigation | Combined course control and breadcrumbs; grouped inline outline | Combined row now added; completion count and lesson ticks | Contents trigger and progress above breadcrumbs; numbered chapter accordions |
+| Course navigation | Combined course control and breadcrumbs; grouped inline outline | Contents trigger and breadcrumbs in one row. Expanded contents show progress and lesson ticks | Contents trigger, breadcrumbs and numbered chapter accordions |
 | Lesson opening | More section spacing and a smaller desktop title | More compact progression, but a larger desktop title | Python's compact progression with C++'s more restrained title scale |
 | Body typography | IBM Plex Sans, 17px body; Plex Mono for code | System font, 16px body | C++'s reading typography, with locally bundled fonts |
 | Predictions | Questions in tasks; saved numeric predictions in some optional models | Consistent saved prediction field before execution | A short, optional saved prediction beside the experiment's question |
@@ -230,6 +230,8 @@ Place practice inside its chapter with a clear **Practice** label and a distinct
 Material icon. A **Chapter overview** link can follow the lesson and practice list.
 Completion counts must name what they count; do not silently mix optional practice
 with lesson totals. Keep part progress visible when the contents panel is closed.
+CUDA Python Lab is a single course. Its course row holds the contents trigger and
+breadcrumbs. The expanded contents panel shows the progress bar and lesson ticks.
 
 Use one readable hierarchy across viewport sizes, with titles allowed to wrap.
 Avoid a floating overlay, a fixed-height scrolling outline or a second, duplicate
