@@ -8,6 +8,7 @@ export const divergenceMarkup=`<section class="value-trace divergence-map" aria-
   <h2 id="divergence-title">Which lanes take each path?</h2>
   <p>The two arrangements contain the same signed values, −1, 2, −3, 4, …, −63, 64. Only their order changes. Predict whether each warp contains both signs before inspecting it.</p>
   <div id="divergence-choice"></div>
+  <p id="case-note" class="editor-note">Cases keep separate host code and predictions; kernel edits are shared.</p>
   <p id="divergence-identity" role="status"></p>
   <div id="divergence-model" class="worked-example">
     <pre class="worked-source" tabindex="0" aria-label="Kernel and launch of the open Python"><code id="divergence-code"></code></pre>
@@ -64,7 +65,7 @@ export function mountDivergence({find,lesson,fixture,starter,source,runState,can
     const {f,base,program,count,known,counted}=state();
     const oldArray=hostProgram({...f,buffers:{...f.buffers,values:{...f.buffers.values,values:olderGroupedValues()}}}).split('    values = cuda.to_device')[0].split('    values_host = ')[1];
     const legacy=f.id==='grouped'&&program.includes(oldArray);
-    show('divergence-identity',known?`Open Python · ${f.label}${counted?' · count edit':''}.`:legacy?'Saved older grouped input: −1 through −32, then 33 through 64. This is not the new controlled permutation. Your source, notes and previous result are retained; the lane model is withdrawn. Prepare the new starter explicitly to compare.':'Custom Python is open. The lane model is withdrawn because the inputs, kernel or launch may differ. Run your program or explicitly prepare the comparison starter.');
+    show('divergence-identity',known?`Open Python · ${f.label}${counted?' · count edit':''}.`:legacy?'Saved older grouped input: −1 through −32, then 33 through 64. This is not the new controlled permutation. Your source and any saved notes or result are retained; the lane model is withdrawn. Prepare the new starter explicitly to compare.':'Custom Python is open. The lane model is withdrawn because the inputs, kernel or launch may differ. Run your program or explicitly prepare the comparison starter.');
     find('divergence-model').hidden=!known;
     if(known&&identity!==f.id){identity=f.id;draw(f);}
     show('prediction-prompt',known?caseQuestion('divergence',lesson,f):'Predict the printed values for your open program. Does it still use the controlled input permutation and the same launch and condition?');
