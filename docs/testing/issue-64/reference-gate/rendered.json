@@ -1,0 +1,79 @@
+{
+  "commit": "8c8970c9fbdb0891e6757da07e5b94c1a5608df8",
+  "checks": [
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "height": 1366,
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "height": 1366,
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "height": 960,
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "violations": []
+    }
+  ],
+  "zoom": [
+    {
+      "theme": "light",
+      "width": 720,
+      "content": 720,
+      "scale": 2
+    },
+    {
+      "theme": "dark",
+      "width": 720,
+      "content": 720,
+      "scale": 2
+    }
+  ]
+}

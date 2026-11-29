@@ -1,5 +1,7 @@
 # Issue 64 — From array layout to warp sectors
 
+**Latest source update:** [Lesson 1 reference-gate correction and evidence](reference-gate/README.md), tested at `8c8970c9fbdb0891e6757da07e5b94c1a5608df8`. The original acceptance evidence below records its original exact source revision; the reference-gate report records the subsequent direct-selection and visual reruns.
+
 ## Scope and design
 
 Implementation source: [`5108792178e816f92306621c34068a264c1a09af`](https://github.com/snowch/cuda-python-lab/commit/5108792178e816f92306621c34068a264c1a09af).

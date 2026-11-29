@@ -1,0 +1,2 @@
+Browser: 159.0.8154.6
+Lesson 1 reference and coalescing: direct touch and roving keyboard selection, stable scroll, local reveal and configuration-only menus verified.
