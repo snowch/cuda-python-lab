@@ -145,13 +145,25 @@ const questions = {
   'tiled-transpose':{edges:'Which input value appears at out[12, 10] when the 11 × 13 input is transposed?'},
   matmul:{square:'What value will the 4 × 4 starter print at out[0, 0]?'},
   softmax:{'wide-37':'For the 37 columns case, will both printed probability rows be finite? What should each row sum to?'},
-  gather:{consecutive:'With indices 0–7 and eight float32 words per aligned sector, how many sectors contain the gathered values?'},
+  gather:{consecutive:'In Consecutive positions, what number will the program print at out[1]? Use the second entry in indices_host to look up the value.'},
   stencil:{direct:'At out[8], which three values does the direct-read kernel add?',tail:'With 13 inputs and eight threads per block, which input supplies the left halo for out[8]? Which neighbor is missing at the last output?'},
   precision:{small:'For a = 100 and 1000, does float32 preserve the added 1 before subtracting a?'},
   'sync-debug':{full:'In two full four-thread blocks, which lane provides the value read at out[6]?'},
   fusion:{local:'With eight active threads keeping the intermediate local, how many temporary-array accesses do they perform?',tail:'For thirteen active threads, how many temporary reads and writes does keeping intermediates local avoid?'},
 };
 export const caseQuestion = (slug,lesson,fixture) => questions[slug]?.[fixture.id] ?? lesson.predict;
+
+export function gatherVariant(program,starter){
+  if(program===starter)return 'gather';
+  if(program===variant(starter,['direct']))return 'direct';
+  return null;
+}
+
+export function gatherQuestion(kind,lesson,fixture){
+  if(kind==='gather')return caseQuestion('gather',lesson,fixture);
+  if(kind==='direct')return 'With values[i] in the open program, what numbers will it print at out[1] and out[7]?';
+  return 'What will your edited program print? Use the code and inputs currently open.';
+}
 
 export function softmaxVariant(program,starter){
   if(program===starter)return 'stable';

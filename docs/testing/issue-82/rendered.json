@@ -1,0 +1,546 @@
+{
+  "commit": "447c61dbdc6fe9ad616affd5d494abe8ed7f9daf",
+  "matrix": [
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "light",
+      "fresh": {
+        "viewport": 320,
+        "root": 320,
+        "labelOverflow": [],
+        "narrowest": null,
+        "shortest": null,
+        "sourceOverflow": 0
+      },
+      "consecutive": {
+        "viewport": 320,
+        "root": 320,
+        "labelOverflow": [],
+        "narrowest": 65.65625,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 99
+      },
+      "spaced": {
+        "viewport": 320,
+        "root": 320,
+        "labelOverflow": [],
+        "narrowest": 65.65625,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 99
+      },
+      "direct": {
+        "viewport": 320,
+        "root": 320,
+        "labelOverflow": [],
+        "narrowest": 65.65625,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 99
+      },
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "localFocus": true,
+      "localScroll": true,
+      "reducedMotion": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "dark",
+      "fresh": {
+        "viewport": 320,
+        "root": 320,
+        "labelOverflow": [],
+        "narrowest": null,
+        "shortest": null,
+        "sourceOverflow": 0
+      },
+      "consecutive": {
+        "viewport": 320,
+        "root": 320,
+        "labelOverflow": [],
+        "narrowest": 65.65625,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 99
+      },
+      "spaced": {
+        "viewport": 320,
+        "root": 320,
+        "labelOverflow": [],
+        "narrowest": 65.65625,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 99
+      },
+      "direct": {
+        "viewport": 320,
+        "root": 320,
+        "labelOverflow": [],
+        "narrowest": 65.65625,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 99
+      },
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "localFocus": true,
+      "localScroll": true,
+      "reducedMotion": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "fresh": {
+        "viewport": 390,
+        "root": 390,
+        "labelOverflow": [],
+        "narrowest": null,
+        "shortest": null,
+        "sourceOverflow": 0
+      },
+      "consecutive": {
+        "viewport": 390,
+        "root": 390,
+        "labelOverflow": [],
+        "narrowest": 83.15625,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 99
+      },
+      "spaced": {
+        "viewport": 390,
+        "root": 390,
+        "labelOverflow": [],
+        "narrowest": 83.15625,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 99
+      },
+      "direct": {
+        "viewport": 390,
+        "root": 390,
+        "labelOverflow": [],
+        "narrowest": 83.15625,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 99
+      },
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "localFocus": true,
+      "localScroll": true,
+      "reducedMotion": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "fresh": {
+        "viewport": 390,
+        "root": 390,
+        "labelOverflow": [],
+        "narrowest": null,
+        "shortest": null,
+        "sourceOverflow": 0
+      },
+      "consecutive": {
+        "viewport": 390,
+        "root": 390,
+        "labelOverflow": [],
+        "narrowest": 83.15625,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 99
+      },
+      "spaced": {
+        "viewport": 390,
+        "root": 390,
+        "labelOverflow": [],
+        "narrowest": 83.15625,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 99
+      },
+      "direct": {
+        "viewport": 390,
+        "root": 390,
+        "labelOverflow": [],
+        "narrowest": 83.15625,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 99
+      },
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "localFocus": true,
+      "localScroll": true,
+      "reducedMotion": true
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "theme": "light",
+      "fresh": {
+        "viewport": 820,
+        "root": 820,
+        "labelOverflow": [],
+        "narrowest": null,
+        "shortest": null,
+        "sourceOverflow": 0
+      },
+      "consecutive": {
+        "viewport": 820,
+        "root": 820,
+        "labelOverflow": [],
+        "narrowest": 88.421875,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 58
+      },
+      "spaced": {
+        "viewport": 820,
+        "root": 820,
+        "labelOverflow": [],
+        "narrowest": 88.421875,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 58
+      },
+      "direct": {
+        "viewport": 820,
+        "root": 820,
+        "labelOverflow": [],
+        "narrowest": 88.421875,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 58
+      },
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "localFocus": true,
+      "localScroll": true,
+      "reducedMotion": true
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "theme": "dark",
+      "fresh": {
+        "viewport": 820,
+        "root": 820,
+        "labelOverflow": [],
+        "narrowest": null,
+        "shortest": null,
+        "sourceOverflow": 0
+      },
+      "consecutive": {
+        "viewport": 820,
+        "root": 820,
+        "labelOverflow": [],
+        "narrowest": 88.421875,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 58
+      },
+      "spaced": {
+        "viewport": 820,
+        "root": 820,
+        "labelOverflow": [],
+        "narrowest": 88.421875,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 58
+      },
+      "direct": {
+        "viewport": 820,
+        "root": 820,
+        "labelOverflow": [],
+        "narrowest": 88.421875,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 58
+      },
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "localFocus": true,
+      "localScroll": true,
+      "reducedMotion": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "theme": "light",
+      "fresh": {
+        "viewport": 1024,
+        "root": 1024,
+        "labelOverflow": [],
+        "narrowest": null,
+        "shortest": null,
+        "sourceOverflow": 0
+      },
+      "consecutive": {
+        "viewport": 1024,
+        "root": 1024,
+        "labelOverflow": [],
+        "narrowest": 111.875,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 58
+      },
+      "spaced": {
+        "viewport": 1024,
+        "root": 1024,
+        "labelOverflow": [],
+        "narrowest": 111.875,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 58
+      },
+      "direct": {
+        "viewport": 1024,
+        "root": 1024,
+        "labelOverflow": [],
+        "narrowest": 111.875,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 58
+      },
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "localFocus": true,
+      "localScroll": true,
+      "reducedMotion": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "theme": "dark",
+      "fresh": {
+        "viewport": 1024,
+        "root": 1024,
+        "labelOverflow": [],
+        "narrowest": null,
+        "shortest": null,
+        "sourceOverflow": 0
+      },
+      "consecutive": {
+        "viewport": 1024,
+        "root": 1024,
+        "labelOverflow": [],
+        "narrowest": 111.875,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 58
+      },
+      "spaced": {
+        "viewport": 1024,
+        "root": 1024,
+        "labelOverflow": [],
+        "narrowest": 111.875,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 58
+      },
+      "direct": {
+        "viewport": 1024,
+        "root": 1024,
+        "labelOverflow": [],
+        "narrowest": 111.875,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 58
+      },
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "localFocus": true,
+      "localScroll": true,
+      "reducedMotion": true
+    },
+    {
+      "width": 1440,
+      "height": 960,
+      "theme": "light",
+      "fresh": {
+        "viewport": 1440,
+        "root": 1440,
+        "labelOverflow": [],
+        "narrowest": null,
+        "shortest": null,
+        "sourceOverflow": 0
+      },
+      "consecutive": {
+        "viewport": 1440,
+        "root": 1440,
+        "labelOverflow": [],
+        "narrowest": 123.125,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 58
+      },
+      "spaced": {
+        "viewport": 1440,
+        "root": 1440,
+        "labelOverflow": [],
+        "narrowest": 123.125,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 58
+      },
+      "direct": {
+        "viewport": 1440,
+        "root": 1440,
+        "labelOverflow": [],
+        "narrowest": 123.125,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 58
+      },
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "localFocus": true,
+      "localScroll": true,
+      "reducedMotion": true
+    },
+    {
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "fresh": {
+        "viewport": 1440,
+        "root": 1440,
+        "labelOverflow": [],
+        "narrowest": null,
+        "shortest": null,
+        "sourceOverflow": 0
+      },
+      "consecutive": {
+        "viewport": 1440,
+        "root": 1440,
+        "labelOverflow": [],
+        "narrowest": 123.125,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 58
+      },
+      "spaced": {
+        "viewport": 1440,
+        "root": 1440,
+        "labelOverflow": [],
+        "narrowest": 123.125,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 58
+      },
+      "direct": {
+        "viewport": 1440,
+        "root": 1440,
+        "labelOverflow": [],
+        "narrowest": 123.125,
+        "shortest": 44,
+        "sourceOverflow": 0,
+        "pathHeight": 58
+      },
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "localFocus": true,
+      "localScroll": true,
+      "reducedMotion": true
+    }
+  ],
+  "zoom": [
+    {
+      "theme": "light",
+      "dpr": 2,
+      "viewport": 720,
+      "root": 720,
+      "labelOverflow": [],
+      "narrowest": 76.921875,
+      "shortest": 44,
+      "sourceOverflow": 0
+    },
+    {
+      "theme": "dark",
+      "dpr": 2,
+      "viewport": 720,
+      "root": 720,
+      "labelOverflow": [],
+      "narrowest": 76.921875,
+      "shortest": 44,
+      "sourceOverflow": 0
+    }
+  ],
+  "runs": [
+    {
+      "name": "consecutive",
+      "source": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(values, indices, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        out[i] = values[indices[i]]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    values_host = np.array([\n        100, 101, 102, 103, 104, 105, 106, 107,\n        108, 109, 110, 111, 112, 113, 114, 115,\n        116, 117, 118, 119, 120, 121, 122, 123,\n        124, 125, 126, 127, 128, 129, 130, 131,\n        132, 133, 134, 135, 136, 137, 138, 139,\n        140, 141, 142, 143, 144, 145, 146, 147,\n        148, 149, 150, 151, 152, 153, 154, 155,\n        156, 157, 158, 159, 160, 161, 162, 163,\n    ], dtype=np.float32)\n    values = cuda.to_device(values_host)\n\n    indices_host = np.array([0, 1, 2, 3, 4, 5, 6, 7], dtype=np.int32)\n    indices = cuda.to_device(indices_host)\n\n    out_host = np.zeros(8, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[1, 8](values, indices, out, 8)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n",
+      "stdout": "out = [100.0, 101.0, 102.0, 103.0, 104.0, 105.0, 106.0, 107.0]",
+      "ptx": "//\n// Generated by LLVM NVPTX Back-End\n//\n\n.version 6.0\n.target sm_70\n.address_size 64\n\n\t// .globl\t_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx\n.common .global .align 8 .u64 _ZN08NumbaEnv10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx;\n\n.visible .entry _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx(\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_0,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_1,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_2,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_3,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_5,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_6,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_7,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_8,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_9,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_10,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_12,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_13,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_14,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_15,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_16,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_17,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_19,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_20,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21\n)\n{\n\t.reg .pred \t%p<3>;\n\t.reg .b32 \t%r<5>;\n\t.reg .b64 \t%rd<17>;\n\n\tld.param.b64 \t%rd6, [_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21];\n\tld.param.b64 \t%rd5, [_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18];\n\tld.param.b64 \t%rd4, [_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11];\n\tld.param.b64 \t%rd3, [_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4];\n\tld.param.b64 \t%rd1, [_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_5];\n\tmov.u32 \t%r1, %tid.x;\n\tcvt.u64.u32 \t%rd7, %r1;\n\tmov.u32 \t%r2, %ntid.x;\n\tmov.u32 \t%r3, %ctaid.x;\n\tmul.wide.u32 \t%rd8, %r2, %r3;\n\tadd.s64 \t%rd2, %rd8, %rd7;\n\tsetp.ge.s64 \t%p1, %rd2, %rd6;\n\t@%p1 bra \t$L__BB0_2;\n\tshl.b64 \t%rd9, %rd2, 2;\n\tadd.s64 \t%rd10, %rd4, %rd9;\n\tld.s32 \t%rd11, [%rd10];\n\tsetp.lt.s64 \t%p2, %rd11, 0;\n\tadd.s64 \t%rd12, %rd11, %rd1;\n\tselp.b64 \t%rd13, %rd12, %rd11, %p2;\n\tshl.b64 \t%rd14, %rd13, 2;\n\tadd.s64 \t%rd15, %rd3, %rd14;\n\tld.b32 \t%r4, [%rd15];\n\tadd.s64 \t%rd16, %rd5, %rd9;\n\tst.b32 \t[%rd16], %r4;\n\tret;\n$L__BB0_2:\n\tret;\n\n}\n",
+      "loads": 2,
+      "reference": [
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107
+      ],
+      "observation": "All eight outputs match the CPU reference. out[1] = 101, from values[1].",
+      "prediction": "In Consecutive positions, what number will the program print at out[1]? Use the second entry in indices_host to look up the value."
+    },
+    {
+      "name": "spaced",
+      "source": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(values, indices, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        out[i] = values[indices[i]]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    values_host = np.array([\n        100, 101, 102, 103, 104, 105, 106, 107,\n        108, 109, 110, 111, 112, 113, 114, 115,\n        116, 117, 118, 119, 120, 121, 122, 123,\n        124, 125, 126, 127, 128, 129, 130, 131,\n        132, 133, 134, 135, 136, 137, 138, 139,\n        140, 141, 142, 143, 144, 145, 146, 147,\n        148, 149, 150, 151, 152, 153, 154, 155,\n        156, 157, 158, 159, 160, 161, 162, 163,\n    ], dtype=np.float32)\n    values = cuda.to_device(values_host)\n\n    indices_host = np.array([0, 8, 16, 24, 32, 40, 48, 56], dtype=np.int32)\n    indices = cuda.to_device(indices_host)\n\n    out_host = np.zeros(8, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[1, 8](values, indices, out, 8)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n",
+      "stdout": "out = [100.0, 108.0, 116.0, 124.0, 132.0, 140.0, 148.0, 156.0]",
+      "ptx": "//\n// Generated by LLVM NVPTX Back-End\n//\n\n.version 6.0\n.target sm_70\n.address_size 64\n\n\t// .globl\t_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx\n.common .global .align 8 .u64 _ZN08NumbaEnv10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx;\n\n.visible .entry _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx(\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_0,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_1,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_2,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_3,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_5,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_6,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_7,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_8,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_9,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_10,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_12,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_13,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_14,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_15,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_16,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_17,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_19,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_20,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21\n)\n{\n\t.reg .pred \t%p<3>;\n\t.reg .b32 \t%r<5>;\n\t.reg .b64 \t%rd<17>;\n\n\tld.param.b64 \t%rd6, [_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21];\n\tld.param.b64 \t%rd5, [_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18];\n\tld.param.b64 \t%rd4, [_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11];\n\tld.param.b64 \t%rd3, [_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4];\n\tld.param.b64 \t%rd1, [_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_5];\n\tmov.u32 \t%r1, %tid.x;\n\tcvt.u64.u32 \t%rd7, %r1;\n\tmov.u32 \t%r2, %ntid.x;\n\tmov.u32 \t%r3, %ctaid.x;\n\tmul.wide.u32 \t%rd8, %r2, %r3;\n\tadd.s64 \t%rd2, %rd8, %rd7;\n\tsetp.ge.s64 \t%p1, %rd2, %rd6;\n\t@%p1 bra \t$L__BB0_2;\n\tshl.b64 \t%rd9, %rd2, 2;\n\tadd.s64 \t%rd10, %rd4, %rd9;\n\tld.s32 \t%rd11, [%rd10];\n\tsetp.lt.s64 \t%p2, %rd11, 0;\n\tadd.s64 \t%rd12, %rd11, %rd1;\n\tselp.b64 \t%rd13, %rd12, %rd11, %p2;\n\tshl.b64 \t%rd14, %rd13, 2;\n\tadd.s64 \t%rd15, %rd3, %rd14;\n\tld.b32 \t%r4, [%rd15];\n\tadd.s64 \t%rd16, %rd5, %rd9;\n\tst.b32 \t[%rd16], %r4;\n\tret;\n$L__BB0_2:\n\tret;\n\n}\n",
+      "loads": 2,
+      "reference": [
+        100,
+        108,
+        116,
+        124,
+        132,
+        140,
+        148,
+        156
+      ],
+      "observation": "All eight outputs match the CPU reference. out[1] = 108, from values[8].",
+      "prediction": "In Spaced positions, what number will the program print at out[1]? Use the second entry in indices_host to look up the value."
+    },
+    {
+      "name": "direct",
+      "source": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(values, indices, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        out[i] = values[i]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    values_host = np.array([\n        100, 101, 102, 103, 104, 105, 106, 107,\n        108, 109, 110, 111, 112, 113, 114, 115,\n        116, 117, 118, 119, 120, 121, 122, 123,\n        124, 125, 126, 127, 128, 129, 130, 131,\n        132, 133, 134, 135, 136, 137, 138, 139,\n        140, 141, 142, 143, 144, 145, 146, 147,\n        148, 149, 150, 151, 152, 153, 154, 155,\n        156, 157, 158, 159, 160, 161, 162, 163,\n    ], dtype=np.float32)\n    values = cuda.to_device(values_host)\n\n    indices_host = np.array([0, 8, 16, 24, 32, 40, 48, 56], dtype=np.int32)\n    indices = cuda.to_device(indices_host)\n\n    out_host = np.zeros(8, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[1, 8](values, indices, out, 8)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n",
+      "stdout": "out = [100.0, 101.0, 102.0, 103.0, 104.0, 105.0, 106.0, 107.0]",
+      "ptx": "//\n// Generated by LLVM NVPTX Back-End\n//\n\n.version 6.0\n.target sm_70\n.address_size 64\n\n\t// .globl\t_ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx\n.common .global .align 8 .u64 _ZN08NumbaEnv10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx;\n\n.visible .entry _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx(\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_0,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_1,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_2,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_3,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_5,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_6,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_7,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_8,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_9,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_10,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_12,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_13,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_14,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_15,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_16,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_17,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_19,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_20,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21\n)\n{\n\t.reg .pred \t%p<2>;\n\t.reg .b32 \t%r<5>;\n\t.reg .b64 \t%rd<10>;\n\n\tld.param.b64 \t%rd4, [_ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21];\n\tld.param.b64 \t%rd3, [_ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18];\n\tld.param.b64 \t%rd2, [_ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4];\n\tmov.u32 \t%r1, %tid.x;\n\tcvt.u64.u32 \t%rd5, %r1;\n\tmov.u32 \t%r2, %ntid.x;\n\tmov.u32 \t%r3, %ctaid.x;\n\tmul.wide.u32 \t%rd6, %r2, %r3;\n\tadd.s64 \t%rd1, %rd6, %rd5;\n\tsetp.ge.s64 \t%p1, %rd1, %rd4;\n\t@%p1 bra \t$L__BB0_2;\n\tshl.b64 \t%rd7, %rd1, 2;\n\tadd.s64 \t%rd8, %rd2, %rd7;\n\tld.b32 \t%r4, [%rd8];\n\tadd.s64 \t%rd9, %rd3, %rd7;\n\tst.b32 \t[%rd9], %r4;\n\tret;\n$L__BB0_2:\n\tret;\n\n}\n",
+      "loads": 1,
+      "reference": [
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107
+      ],
+      "observation": "All eight outputs match the CPU reference. out[1] = 101, from values[1].",
+      "prediction": "With values[i] in the open program, what numbers will it print at out[1] and out[7]?"
+    }
+  ]
+}

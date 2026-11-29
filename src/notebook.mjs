@@ -1,5 +1,5 @@
 import {transposePrediction} from "./coalescing-model.mjs";
-import {caseQuestion, edits, guides, softmaxQuestion, softmaxVariant, variant} from "./guided-experiments.mjs";
+import {caseQuestion, edits, gatherQuestion, gatherVariant, guides, softmaxQuestion, softmaxVariant, variant} from "./guided-experiments.mjs";
 import {standaloneProgram} from "./host-program.mjs";
 import {migrateCudaImports} from "./source-migration.mjs";
 
@@ -85,6 +85,10 @@ export function makeNotebook({slug, lesson, kernel, source, fixture, selectedTas
   if (slug === "softmax" && source !== exportedStarter) {
     exportedPrediction = "**Predict the output of your exported program.** " +
       softmaxQuestion(softmaxVariant(source,exportedStarter),lesson,fixture) + "\n\n" + predict(fixture);
+  }
+  if (slug === "gather" && source !== exportedStarter) {
+    exportedPrediction = "**Predict the output of your exported program.** " +
+      gatherQuestion(gatherVariant(source,exportedStarter),lesson,fixture) + "\n\n" + predict(fixture);
   }
   function predict(f) { return '**Predict for the starter case.** ' + caseQuestion(slug,lesson,f); }
   const tolerance = slug === "softmax"

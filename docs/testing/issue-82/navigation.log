@@ -1,0 +1,9 @@
+Browser: 156.0.8078.79
+Course outline links to Gather.
+softmax Build a stable softmax
+gather Read values through an index array
+stencil Share neighboring values across threads
+Guided tasks: Free exploration | 1. Match a consecutive index | 1. Match a spaced index | 2. Count consecutive sectors | 2. Count spaced sectors | 3. Remove index indirection
+Edit focus: indices[i]
+Gather recording: Trace gather on the GPU
+38 sec · Starter walkthrough, captions and transcript
