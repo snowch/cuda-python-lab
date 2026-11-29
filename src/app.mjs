@@ -1,3 +1,4 @@
+import {coalescingMarkup,coalescingPractical,mountCoalescing} from './coalescing.mjs';
 import {transferTrace,transferPractical,mountTransferTrace} from './transfer-trace.mjs';
 import {strideMarkup,stridePractical,mountGridStride} from './grid-stride-map.mjs';
 import {mapperMarkup,mountThreadMapper} from './thread-mapper.mjs';
@@ -375,8 +376,9 @@ function showLesson(slug) {
   const vectorAdd = slug === 'vector-add';
   const gridStride = slug === 'grid-stride';
   const transfers = slug === 'transfers';
+  const coalescing = slug === 'coalescing';
   const mapped = vectorAdd || gridStride;
-  const modeled = firstValue || mapped || transfers;
+  const modeled = firstValue || mapped || transfers || coalescing;
   const retiredTranscript = vectorAdd ? vectorAddTranscript : gridStride ? gridStrideTranscript : undefined;
   const defaultProgram = standaloneProgram(starters[slug], lesson.cases[0]);
   main.innerHTML = `<article${firstValue ? ' class="first-value-lesson"' : ''}>
@@ -386,14 +388,14 @@ function showLesson(slug) {
       <div class="reading lesson-context">
         ${firstValue ? `<p>The CPU runs Python. We call it the <strong>host</strong>. The GPU is the <strong>device</strong>. A function the host launches on the GPU is called a <strong>kernel</strong>. Each thread runs one instance of that function. Here you can follow a single thread from launch to result.</p>
           <p>NumPy creates the arrays. Numba defines and compiles the kernel. The course runs the compiled instructions in GPGPU-Sim, a GPU simulator in your browser.</p>` : `
-          ${formatLessonIntro(lesson.intro.slice(0,1), defaultProgram)}
+          ${coalescing ? "" : formatLessonIntro(lesson.intro.slice(0,1), defaultProgram)}
           ${vectorAdd?'<button type="button" id="skip-to-task" class="trace-link">Go to the experiment</button>':''}
-          ${gridStride || transfers ? '' : `<details id="starter-notes"><summary>Read the starter program</summary>
+          ${gridStride || transfers || coalescing ? '' : `<details id="starter-notes"><summary>Read the starter program</summary>
             ${formatLessonIntro(lesson.intro.slice(1), defaultProgram)}</details>`}`}
       </div>
     </header>
 
-    ${firstValue?traceMarkup:vectorAdd?mapperMarkup:gridStride?strideMarkup:transfers?transferTrace:''}
+    ${firstValue?traceMarkup:vectorAdd?mapperMarkup:gridStride?strideMarkup:transfers?transferTrace:coalescing?coalescingMarkup:''}
     <div class="lab-layout">
     <section class="reading experiment guided" aria-labelledby="guided-title">
       <h2 id="guided-title">${firstValue ? "Try it yourself" : "Run the experiment"}</h2>
@@ -402,11 +404,11 @@ function showLesson(slug) {
         <label class="case-control" for="case" ${lesson.cases.length === 1 ? "hidden" : ""}>Starter case
             <select id="case" ${lesson.cases.length > 1 ? 'aria-describedby="case-note"' : ""}>${lesson.cases.map(({label,scalars,blocks,threads}, i) => `<option value="${i}">${escape(gridStride ? `${scalars.n} elements · starts with ${blocks[0]*threads[0]} threads` : label)}</option>`).join("")}</select>
         </label>
-        ${firstValue || gridStride || transfers ? "" : '<label for="guided-task">Guided task<select id="guided-task"></select></label>'}
+        ${firstValue || gridStride || transfers || coalescing ? "" : '<label for="guided-task">Guided task<select id="guided-task"></select></label>'}
       </div>
-      ${gridStride ? stridePractical : transfers ? transferPractical : ""}
+      ${gridStride ? stridePractical : transfers ? transferPractical : coalescing ? coalescingPractical : ""}
       ${guidedMarkup(firstValue ? '<label for="guided-task">Starting point<select id="guided-task"></select></label>' :
-        gridStride || transfers ? '<p id="case-note">Cases share kernel edits and keep separate host code and predictions.</p><label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' : "")}
+        gridStride || transfers || coalescing ? '<p id="case-note">Cases share kernel edits and keep separate host code and predictions.</p><label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' : "")}
     </section>
     <section class="prediction">
       <label for="prediction" id="prediction-label">Predict before you run</label>
@@ -459,11 +461,11 @@ function showLesson(slug) {
         ${firstValue ? '<p id="first-run-empty" class="editor-note">Run your program to see what it prints here.</p>' : ""}
         <p class="editor-note" id="runtime-previous-note" hidden>Previous program output is shown. The current program has not run.</p>
         <pre id="run-output" tabindex="0" aria-label="Program output" hidden></pre>
-        ${gridStride ? '<p id="stride-observed" role="status" hidden></p>' : transfers ? '<p id="transfer-observed" role="status" hidden></p>' : ""}
+        ${gridStride ? '<p id="stride-observed" role="status" hidden></p>' : transfers ? '<p id="transfer-observed" role="status" hidden></p>' : coalescing ? '<p id="coalescing-observed" role="status" hidden></p>' : ""}
         <div id="runtime-recovery" hidden><p class="editor-note" id="runtime-recovery-note">Choose Reload lesson while online to load the current runner files. The page saves your code and prediction first. After the lesson reloads, click Run.</p><button class="button primary" id="reload-runner-files" type="button">Reload lesson</button><details id="runtime-error-details"><summary>File download details</summary><pre id="runtime-error" tabindex="0" role="region" aria-label="Runner file error"></pre></details></div>
         ${firstValue ? "" : `<div class="result-links" role="group" aria-label="Experiment context">
           <button type="button" class="trace-link" id="compare-prediction" aria-controls="prediction">Review prediction</button>
-          ${gridStride || transfers ? "" : '<button type="button" class="trace-link" id="change-task" aria-controls="guided-task">Task · <span id="brief-title"></span></button>'}
+          ${gridStride || transfers || coalescing ? "" : '<button type="button" class="trace-link" id="change-task" aria-controls="guided-task">Task · <span id="brief-title"></span></button>'}
           ${vectorAdd ? '<button type="button" class="trace-link" id="brief-trace" aria-controls="trace-title">Revisit the thread map</button>' : ''}
         </div>`}
         <details id="ptx-panel" hidden><summary>Inspect compiled PTX</summary><pre id="ptx-output" tabindex="0" role="region" aria-label="Compiled PTX instructions"></pre></details>
@@ -477,8 +479,8 @@ function showLesson(slug) {
         <p>The host prepares data, launches the kernel and retrieves the result. The device runs the kernel using its own array. Compiling and loading make the instructions available. The launch submits the work. In the next lesson, several threads will share the work by writing to different elements.</p>
       </section>` : `<section class="reading lesson-explanation">
         ${transfers ? '<h2>When does a result need to come back?</h2><p>If another kernel will use out, it can read the same device buffer. Copy out back when Python needs to read it.</p>'
-          : `<h2>Explain the authored examples</h2><p>${escape(lesson.explain)}</p>`}
-        ${diagrams[slug] && !gridStride && !transfers ? '<p class="editor-note">Illustration of the starter program.</p>' + diagrams[slug] : ""}
+          : coalescing ? '<h2>Why layout matters</h2><p>The transpose produces the same values regardless of how its lanes group addresses. A different kernel can change that grouping while preserving the result. Compare real hardware traffic in the optional GPU investigation.</p>' : `<h2>Explain the authored examples</h2><p>${escape(lesson.explain)}</p>`}
+        ${diagrams[slug] && !gridStride && !transfers && !coalescing ? '<p class="editor-note">Illustration of the starter program.</p>' + diagrams[slug] : ""}
         ${hardwareLocation(slug)}
       </section>`}
     <section class="lesson-resources" aria-label="Optional lesson resources">
@@ -689,8 +691,8 @@ function showLesson(slug) {
     },
     reveal:line=>{if(!editor.reveal(line)) {find('editor-tools').open=true;showLine(line);}},
     inline:firstValue,
-    choicesLabel:gridStride || transfers ? 'Other guided tasks' : undefined,
-    readingTask:savedReadingState()?.controls.find(([id])=>id==='guided-task')?.[1] ?? (gridStride || transfers ? 'explore' : undefined),
+    choicesLabel:gridStride || transfers || coalescing ? 'Other guided tasks' : undefined,
+    readingTask:savedReadingState()?.controls.find(([id])=>id==='guided-task')?.[1] ?? (gridStride || transfers || coalescing ? 'explore' : undefined),
   });
 
   find('change-task')?.addEventListener('click',()=>find('guided-task').focus());
@@ -738,6 +740,9 @@ function showLesson(slug) {
     viewTrace=mountTransferTrace({find,starter:()=>starter,fixture:()=>fixture,source:()=>editor.source,
       runState:runner.read,canApply:view.guide.canApply,apply:view.guide.applyProgram,
       onApplied:()=>view.guide.forCase('explore'),casePrompt:()=>caseQuestion(slug,lesson,fixture)});
+    view.trace=viewTrace;
+  } else if (coalescing) {
+    viewTrace=mountCoalescing({find,starter:()=>starter,fixture:()=>fixture,source:()=>editor.source,runState:runner.read,casePrompt:()=>caseQuestion(slug,lesson,fixture)});
     view.trace=viewTrace;
   } else if (mapped) {
     find('skip-to-task')?.addEventListener('click',()=>find('guided-task').focus());
