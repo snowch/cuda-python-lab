@@ -578,6 +578,7 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
 .histogram-threads { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
 .histogram-threads section { padding:.55rem; margin:0; }
 .histogram-threads h3,.histogram-threads p { margin:0 0 .35rem; }
+.histogram-local strong { display:block; font-family:var(--mono); }
 .histogram-actions { margin-block:.35rem; }
 .histogram-threads p:last-child { font-size:.85rem; }
 .histogram-feedback { margin-top:.65rem; border-inline-start:2px solid var(--accent); padding-inline-start:.65rem; }

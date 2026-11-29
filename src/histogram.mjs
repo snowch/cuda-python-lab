@@ -30,7 +30,7 @@ export const histogramMarkup = `<section class="value-trace histogram-trace" ari
   <h2 id="histogram-schedule-title">Can two increments leave a count of one?</h2>
   <p>Threads read distinct input elements but can update the same bin. <strong>Contention</strong> occurs when multiple operations target the same location. With a plain increment, each thread reads the counter, adds one to its own copy, then writes that copy to the shared counter.</p>
   <p>Suppose both threads read zero before either writes. Predict the final count, then try the actions below.</p>
-  <details><summary>Check your prediction</summary><p>Both threads compute one and write it to the same counter. The second write stores the same value as the first. One increment disappears. That is a <strong>lost update</strong>. The plain increments have a <strong>data race</strong> because the threads can read and write the same bin without coordination.</p></details>
+  <details><summary>Check your prediction</summary><p>Both threads compute one and write it to the same counter. The second write stores the same value as the first. One increment disappears. That is a <strong>lost update</strong>.</p></details>
   <div class="worked-example histogram-schedule" aria-labelledby="histogram-schedule-title">
     <p class="histogram-mode-note">Hypothetical model of two threads updating bin 2. The actions you choose set the order.</p>
     <pre class="worked-source" tabindex="0" aria-label="Modelled update"><code id="histogram-schedule-code"><span class="worked-line" data-phase="read">local = counts[2] + 1</span>
@@ -46,7 +46,7 @@ export const histogramMarkup = `<section class="value-trace histogram-trace" ari
       <div id="histogram-threads" class="histogram-threads">
         ${threadNames.map((name,index)=>`<section class="logical-block" aria-labelledby="histogram-thread-${index}">
           <h3 id="histogram-thread-${index}">Thread ${name}</h3>
-          <p id="histogram-local-${index}"></p>
+          <p class="histogram-local">Local copy <strong id="histogram-local-${index}"></strong></p>
           <div class="histogram-actions">
             ${Object.entries(actionLabels).map(([action,label])=>`<button class="button" type="button" data-thread="${index}" data-action="${action}" aria-label="${label}, Thread ${name}" aria-describedby="histogram-next-${index}">${label}</button>`).join('')}
           </div>
@@ -59,7 +59,7 @@ export const histogramMarkup = `<section class="value-trace histogram-trace" ari
       </div>
     </div>
   </div>
-  <p>An atomic addition reads, adds, and writes as one indivisible update to its bin. Either thread can go first. The operation needs no block-wide wait and threads can still work on other bins. This model treats one counter at a time. Use the simulator below to observe a full kernel run.</p>
+  <p>An atomic addition reads, adds, and writes as one indivisible update to its bin. Either thread can go first. The operation needs no block-wide wait and threads can still work on other bins. The plain increments have a <strong>data race</strong> because the threads can update the same bin without coordination. Use the simulator below to observe a full kernel run.</p>
 </section>`;
 
 export const histogramPractical = `<div id="histogram-experiment">
@@ -101,7 +101,7 @@ function mountSchedule(find, show) {
       line.classList.toggle('current-line',line.dataset.phase===last?.action);
     });
     threads.forEach(({next,local},index)=>{
-      show(`histogram-local-${index}`,atomic?'Local copy · none':`Local copy · ${local ?? 'unset'}`);
+      show(`histogram-local-${index}`,atomic?'none':String(local ?? 'unset'));
       show(`histogram-next-${index}`,next==='read'?'Read before writing.':next==='write'?'Write the local copy.':next==='add'?'One indivisible update.':'Thread finished.');
     });
     for(const button of buttons){
