@@ -2,6 +2,19 @@
 
 [Specification](https://github.com/snowch/cuda-python-lab/issues/70). Verified merged-main baseline `c8c24d63a238a8ff21adfb344ab271a28dc3dac5` (approved [PR #69](https://github.com/snowch/cuda-python-lab/pull/69), including [PR #67](https://github.com/snowch/cuda-python-lab/pull/67)). Production commit `3326866bad07a20ee0bce0d65b6ac3b27a99b5d8`.
 
+## Initial barrier definition
+
+The corrected Initial barrier step explains what allows work to proceed. A thread at `cuda.syncthreads()` waits for all threads in its block. After they arrive, threads in that block can see the earlier shared-memory writes and read their partner’s starting value. The explanation identifies padded and non-adding lanes as participants and states that each block has its own barrier. [Review finding](https://github.com/snowch/cuda-python-lab/pull/71#issuecomment-7253728825)
+
+| Viewport | Light | Dark |
+| --- | --- | --- |
+| 390px | [Initial barrier](screens/390-light-barrier-review.jpg) | [Initial barrier](screens/390-dark-barrier-review.jpg) |
+| 820px | [Initial barrier](screens/820-light-barrier-review.jpg) | [Initial barrier](screens/820-dark-barrier-review.jpg) |
+
+These captures and the new regression use commit `4867c4bfcb4cad77025f5f7937f44f72b058aa57`. I inspected all four captures and confirmed that the highlighted call and both parts of the explanation fit in view. Chromium checked the visible definition at the initial barrier for each case across all ten viewport and theme combinations. The focused regression also checks the partner read and distinguishes the two barrier sites. The three starter runs reproduced the accepted partials and the 200% zoom checks passed. [Focused regression](barrier-review-focused.log) · [Rendered measurements and simulator output](barrier-review-rendered.json) · [Runner](barrier-review-runner.log) · [Notebook and PTX](barrier-review-native.log)
+
+The original acceptance evidence follows.
+
 ## Learning and design review
 
 The previous static diagram ended with “One sum 36 → out[0]” for the first block. The old prediction asked which lane reads scratch[5] and why the first barrier matters. The updated lesson gives that reasoning a concrete working model: a learner follows one block's independent scratch array, chooses any slot, and sees the actual source operation and original input indices. The first-partner question appears before the optional answer and before any slot receives a value. The separate saved prediction asks for the block partials and CPU sum directly beside Run. The complete editable Python, original three case IDs and host programs, kernel, existing guided tasks, native investigation, and notebook execution contracts are retained.
