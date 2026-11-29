@@ -529,3 +529,5 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
 
 .divergence-selection { min-height:3.2em; }
 @media(max-width:520px){.divergence-selection { min-height:7em; }}
+
+#divergence-experiment code { overflow-wrap:anywhere; white-space:normal; }

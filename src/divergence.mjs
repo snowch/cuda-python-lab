@@ -18,7 +18,7 @@ export const divergenceMarkup=`<section class="value-trace divergence-map" aria-
       <p>Tap a lane or use arrow keys. The tile shows its local lane number and input value. A dashed border marks the negative path; a solid border marks the other path.</p>
       <div id="divergence-warps" role="group" aria-label="Two logical warps"></div>
       <p id="divergence-total"></p>
-      <p class="editor-note">A path mask marks participating lanes for a source-level path, not hardware issue order or a measured execution trace. Each block here contains exactly one full warp.</p>
+      <p class="editor-note">In each mask, bits run from lane 0 to lane 31; 1 means this lane takes the named path. These are source-level masks, not hardware issue order or a measured execution trace. Each block here contains exactly one full warp.</p>
     </div>
   </div>
 </section>`;
