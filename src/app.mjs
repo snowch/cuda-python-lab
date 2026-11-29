@@ -1,3 +1,4 @@
+import {scanMarkup,scanPractical,scanConsole,mountScan} from './scan-trace.mjs';
 import {histogramMarkup,histogramPractical,histogramConsole,mountHistogram} from './histogram.mjs';
 import {reductionMarkup,reductionPractical,reductionConsole,mountReduction} from './reduction-trace.mjs';
 import {divergenceMarkup,divergencePractical,divergenceConsole,mountDivergence} from './divergence.mjs';
@@ -383,7 +384,8 @@ function showLesson(slug) {
   const divergence = slug === 'divergence';
   const reduction = slug === 'reduction';
   const histogram = slug === 'histogram';
-  const localPrediction = divergence || reduction || histogram;
+  const scan = slug === 'scan';
+  const localPrediction = divergence || reduction || histogram || scan;
   const mapped = vectorAdd || gridStride;
   const modeled = firstValue || mapped || transfers || coalescing || localPrediction;
   const retiredTranscript = vectorAdd ? vectorAddTranscript : gridStride ? gridStrideTranscript : undefined;
@@ -413,7 +415,7 @@ function showLesson(slug) {
       </div>
     </header>
 
-    ${firstValue?traceMarkup:vectorAdd?mapperMarkup:gridStride?strideMarkup:transfers?transferTrace:coalescing?coalescingMarkup:divergence?divergenceMarkup:reduction?reductionMarkup:histogram?histogramMarkup:''}
+    ${firstValue?traceMarkup:vectorAdd?mapperMarkup:gridStride?strideMarkup:transfers?transferTrace:coalescing?coalescingMarkup:divergence?divergenceMarkup:reduction?reductionMarkup:histogram?histogramMarkup:scan?scanMarkup:''}
     <div class="lab-layout">
     <section class="reading experiment guided" aria-labelledby="guided-title">
       <h2 id="guided-title">${firstValue ? "Try it yourself" : "Run the experiment"}</h2>
@@ -424,7 +426,7 @@ function showLesson(slug) {
         </label>
         ${firstValue || mapped || transfers || coalescing || localPrediction ? "" : '<label for="guided-task">Guided task<select id="guided-task"></select></label>'}
       </div>
-      ${vectorAdd ? mapperPractical : gridStride ? stridePractical : transfers ? transferPractical : coalescing ? coalescingPractical : divergence ? divergencePractical : reduction ? reductionPractical : histogram ? histogramPractical : ""}
+      ${vectorAdd ? mapperPractical : gridStride ? stridePractical : transfers ? transferPractical : coalescing ? coalescingPractical : divergence ? divergencePractical : reduction ? reductionPractical : histogram ? histogramPractical : scan ? scanPractical : ""}
       ${guidedMarkup(firstValue ? '<label for="guided-task">Starting point<select id="guided-task"></select></label>' :
         localPrediction ? '<label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' :
         mapped || transfers || coalescing ? '<p id="case-note">Cases share kernel edits and keep separate host code and predictions.</p><label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' : "")}
@@ -471,7 +473,7 @@ function showLesson(slug) {
         ${firstValue ? '<p id="first-run-empty" class="editor-note">Run your program to see what it prints here.</p>' : ""}
         <p class="editor-note" id="runtime-previous-note" hidden>Previous program output is shown. The current program has not run.</p>
         <pre id="run-output" tabindex="0" aria-label="Program output" hidden></pre>
-        ${vectorAdd ? '<p id="map-observed" role="status" hidden></p>' : gridStride ? '<p id="stride-observed" role="status" hidden></p>' : transfers ? '<p id="transfer-observed" role="status" hidden></p>' : coalescing ? '<p id="coalescing-observed" role="status" hidden></p>' : divergence ? divergenceConsole : reduction ? reductionConsole : histogram ? histogramConsole : ""}
+        ${vectorAdd ? '<p id="map-observed" role="status" hidden></p>' : gridStride ? '<p id="stride-observed" role="status" hidden></p>' : transfers ? '<p id="transfer-observed" role="status" hidden></p>' : coalescing ? '<p id="coalescing-observed" role="status" hidden></p>' : divergence ? divergenceConsole : reduction ? reductionConsole : histogram ? histogramConsole : scan ? scanConsole : ""}
         <div id="runtime-recovery" hidden><p class="editor-note" id="runtime-recovery-note">Choose Reload lesson while online to load the current runner files. The page saves your code and prediction first. After the lesson reloads, click Run.</p><button class="button primary" id="reload-runner-files" type="button">Reload lesson</button><details id="runtime-error-details"><summary>File download details</summary><pre id="runtime-error" tabindex="0" role="region" aria-label="Runner file error"></pre></details></div>
         ${firstValue ? "" : `<div class="result-links" role="group" aria-label="Experiment context">
           <button type="button" class="trace-link" id="compare-prediction" aria-controls="prediction">Review prediction</button>
@@ -489,7 +491,7 @@ function showLesson(slug) {
         <p>The host prepares data, launches the kernel and retrieves the result. The device runs the kernel using its own array. Compiling and loading make the instructions available. The launch submits the work. In the next lesson, several threads will share the work by writing to different elements.</p>
       </section>` : `<section class="reading lesson-explanation">
         ${transfers ? '<h2>When does a result need to come back?</h2><p>If another kernel will use out, it can read the same device buffer. Copy out back when Python needs to read it.</p>'
-          : coalescing ? '<h2>Why layout matters</h2><p>Coalescing is about how lanes group memory accesses, not the values they calculate. A different kernel can improve the modeled grouping while preserving the transpose. Compare real hardware traffic in the optional GPU investigation.</p>' : `<h2>${divergence ? "Why mixed paths matter" : reduction ? "From partials to one sum" : histogram ? "What counts as evidence of a race?" : "Explain the authored examples"}</h2><p>${escape(lesson.explain)}</p>`}
+          : coalescing ? '<h2>Why layout matters</h2><p>Coalescing is about how lanes group memory accesses, not the values they calculate. A different kernel can improve the modeled grouping while preserving the transpose. Compare real hardware traffic in the optional GPU investigation.</p>' : `<h2>${divergence ? "Why mixed paths matter" : reduction ? "From partials to one sum" : histogram ? "What counts as evidence of a race?" : scan ? "From a running total to a destination" : "Explain the authored examples"}</h2><p>${escape(lesson.explain)}</p>`}
         ${diagrams[slug] && !gridStride && !transfers && !coalescing && !localPrediction ? '<p class="editor-note">Illustration of the starter program.</p>' + diagrams[slug] : ""}
         ${hardwareLocation(slug)}
       </section>`}
@@ -499,7 +501,7 @@ function showLesson(slug) {
         <div id="walkthrough-transcript" class="resource-body">${retiredTranscript.stages.map(({title,narration})=>`<h3>${escape(title)}</h3><p>${escape(narration)}</p>`).join('')}</div>
       </details>` : ''}
       ${walkthrough ? `<details id="walkthrough" class="walkthrough resource-details resource-row">
-        ${resourceSummary("smart_display",walkthrough.title,`${durationLabel(mediaDurations[slug])} · ${divergence?"Earlier fixture walkthrough, captions and transcript":reduction?"First add in an eight-thread block, captions and transcript":histogram?"Hot-bin example, captions and transcript":"Starter walkthrough, captions and transcript"}`)}<div class="resource-body">
+        ${resourceSummary("smart_display",walkthrough.title,`${durationLabel(mediaDurations[slug])} · ${divergence?"Earlier fixture walkthrough, captions and transcript":reduction?"First add in an eight-thread block, captions and transcript":histogram?"Hot-bin example, captions and transcript":scan?"Seven keep flags, captions and transcript":"Starter walkthrough, captions and transcript"}`)}<div class="resource-body">
         ${divergence?'<p>Recorded with the earlier grouped fixture (−1 through −32, then 33 through 64). The current experiment instead reorders the identical signed values used in Alternating signs; the lane counts and mask concept are unchanged.</p>':""}
         <video data-walkthrough="${slug}" controls playsinline preload="none" width="960" height="540" aria-label="${escape(walkthrough.title)}" poster="${new URL(`./media/${slug}/poster.webp`,import.meta.url).href}">
           <source src="${new URL(`./media/${slug}/walkthrough.mp4`,import.meta.url).href}" type="video/mp4">
@@ -533,7 +535,7 @@ function showLesson(slug) {
 
   const readingCase = savedReadingState()?.controls.find(([id]) => id === 'case')?.[1];
   const selectedCase = readingCase ?? state.cases[slug];
-  if(localPrediction) find(divergence?'divergence-choice':reduction?'reduction-choice':'histogram-choice').append(input.closest('label'));
+  if(localPrediction) find(divergence?'divergence-choice':reduction?'reduction-choice':histogram?'histogram-choice':'scan-choice').append(input.closest('label'));
   input.value = lesson.cases[selectedCase] ? selectedCase : 0;
   let caseIndex = Number(input.value);
   let fixture = lesson.cases[caseIndex];
@@ -765,6 +767,9 @@ function showLesson(slug) {
     view.trace=viewTrace;
   } else if (histogram) {
     viewTrace=mountHistogram({find,lesson,starter:()=>starter,fixture:()=>fixture,source:()=>editor.source,runState:runner.read});
+    view.trace=viewTrace;
+  } else if (scan) {
+    viewTrace=mountScan({find,lesson,starter:()=>starter,fixture:()=>fixture,source:()=>editor.source,runState:runner.read});
     view.trace=viewTrace;
   } else if (mapped) {
     const mountMap = gridStride ? mountGridStride : mountThreadMapper;
