@@ -1,0 +1,141 @@
+{
+  "commit": "3acf80d6a0d4389d759784297db9448877962af8",
+  "results": [
+    {
+      "width": 320,
+      "theme": "light",
+      "routes": [
+        "#course",
+        "#course/section-0",
+        "#lesson/first-value",
+        "#gpu",
+        "#compiler"
+      ],
+      "summary": "Course lessons",
+      "expandedCompletion": [
+        1,
+        17
+      ],
+      "keyboardFocusRestored": true
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "routes": [
+        "#course",
+        "#course/section-0",
+        "#lesson/first-value",
+        "#gpu",
+        "#compiler"
+      ],
+      "summary": "Course lessons",
+      "expandedCompletion": [
+        1,
+        17
+      ],
+      "keyboardFocusRestored": true
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "routes": [
+        "#course",
+        "#course/section-0",
+        "#lesson/first-value",
+        "#gpu",
+        "#compiler"
+      ],
+      "summary": "Course lessons",
+      "expandedCompletion": [
+        1,
+        17
+      ],
+      "keyboardFocusRestored": true
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "routes": [
+        "#course",
+        "#course/section-0",
+        "#lesson/first-value",
+        "#gpu",
+        "#compiler"
+      ],
+      "summary": "Course lessons",
+      "expandedCompletion": [
+        1,
+        17
+      ],
+      "keyboardFocusRestored": true
+    },
+    {
+      "width": 820,
+      "theme": "light",
+      "routes": [
+        "#course",
+        "#course/section-0",
+        "#lesson/first-value",
+        "#gpu",
+        "#compiler"
+      ],
+      "summary": "Course lessons",
+      "expandedCompletion": [
+        1,
+        17
+      ],
+      "keyboardFocusRestored": true
+    },
+    {
+      "width": 820,
+      "theme": "dark",
+      "routes": [
+        "#course",
+        "#course/section-0",
+        "#lesson/first-value",
+        "#gpu",
+        "#compiler"
+      ],
+      "summary": "Course lessons",
+      "expandedCompletion": [
+        1,
+        17
+      ],
+      "keyboardFocusRestored": true
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "routes": [
+        "#course",
+        "#course/section-0",
+        "#lesson/first-value",
+        "#gpu",
+        "#compiler"
+      ],
+      "summary": "Course lessons",
+      "expandedCompletion": [
+        1,
+        17
+      ],
+      "keyboardFocusRestored": true
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "routes": [
+        "#course",
+        "#course/section-0",
+        "#lesson/first-value",
+        "#gpu",
+        "#compiler"
+      ],
+      "summary": "Course lessons",
+      "expandedCompletion": [
+        1,
+        17
+      ],
+      "keyboardFocusRestored": true
+    }
+  ]
+}

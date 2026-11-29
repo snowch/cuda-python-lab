@@ -1,0 +1,9 @@
+Browser: 156.0.8078.79
+Course outline links to Stencil.
+gather Read values through an index array
+stencil Share neighboring values across threads
+precision See how rounding changes a sum
+Guided tasks: Free exploration | 1. Count direct neighbor reads | 1. Compare the shared tile | 2. Trace the halo loads | 3. Omit the left halo | 3. Check the partial tile
+Edit focus: tile[0] = values[i - 1] if i > 0 else 0.0
+Stencil recording: Trace stencil on the GPU
+37 sec · Starter walkthrough, captions and transcript

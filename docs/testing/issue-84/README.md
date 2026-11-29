@@ -1,6 +1,6 @@
 # Lesson 14 stencil verification
 
-The application tested was `0e049a9e276a63b16fce3461f9fc09559da25dcb`. The comparison starts from merged main `8dd91adfa01d184d182e22f6aa3a2df4ef836440`. [Issue #84](https://github.com/snowch/cuda-python-lab/issues/84)
+The application tested was `0e049a9e276a63b16fce3461f9fc09559da25dcb`. The comparison starts from merged main `8dd91adfa01d184d182e22f6aa3a2df4ef836440`. [Issue #84](https://github.com/snowch/cuda-python-lab/issues/84) · [Verification after merging course navigation](navigation-integration/README.md)
 
 ## Teaching and interaction
 
