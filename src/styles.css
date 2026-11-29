@@ -523,11 +523,12 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
 #divergence-warps button[aria-pressed="true"] { outline:3px solid var(--ink); outline-offset:0; }
 .divergence-mask { white-space:pre-wrap; overflow-wrap:anywhere; font:.78rem/1.5 var(--mono); }
 #divergence-observed { border-left:2px solid var(--accent); padding-inline-start:.65rem; }
-#divergence-ptx-lines,#divergence-proposal { white-space:pre-wrap; overflow-wrap:anywhere; max-height:20rem; overflow:auto; }
+#divergence-ptx-lines,#divergence-proposal,#divergence-count-source { white-space:pre-wrap; overflow-wrap:anywhere; max-height:20rem; overflow:auto; }
 @media(min-width:800px){#divergence-warps{grid-template-columns:1fr 1fr;}}
 @media(max-width:520px){.divergence-map .worked-line-number{display:none;}}
 
-.divergence-selection { min-height:3.2em; }
-@media(max-width:520px){.divergence-selection { min-height:7em; }}
+.divergence-selection { min-height:2lh; }
+@media(max-width:389px){.divergence-selection { min-height:3lh; }}
+@media(min-width:820px){.divergence-selection { min-height:1lh; }}
 
 #divergence-experiment code { overflow-wrap:anywhere; white-space:normal; }

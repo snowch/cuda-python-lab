@@ -24,7 +24,7 @@ export const divergenceMarkup=`<section class="value-trace divergence-map" aria-
 </section>`;
 export const divergencePractical=`<div id="divergence-experiment">
   <ol><li>Choose Alternating signs. Predict the first two output values and how many lanes take the negative path in each block. Run the starter and compare the printed values.</li>
-  <li>In main(), insert <code>print(np.count_nonzero(result[:32] &lt; 0), np.count_nonzero(result[32:] &lt; 0))</code> immediately before <code>return result</code>, or apply the same edit below. Run and read the two counts.</li>
+  <li>In main(), insert this line immediately before <code>return result</code>, or use Apply count edit. Run and read the two counts.<pre id="divergence-count-source" tabindex="0" aria-label="Count negative outputs in both blocks">print(np.count_nonzero(result[:32] &lt; 0), np.count_nonzero(result[32:] &lt; 0))</pre></li>
   <li>Choose Grouped signs above. Repeat the prediction, starter run and count. Which arrangement has mixed warps, even though the total number of negative inputs is unchanged?</li></ol>
   <p id="divergence-preview" tabindex="-1"></p>
   <pre id="divergence-proposal" tabindex="0" aria-label="Proposed Python change" hidden></pre>
@@ -72,7 +72,7 @@ export function mountDivergence({find,lesson,fixture,starter,source,runState,can
     const proposal=known&&program===base?variant(base,['counts']):base;
     const hostOnly=splitProgram(program)?.kernel===splitProgram(proposal).kernel;
     show('divergence-preview',known&&program===base?'The count edit adds only a print to this case’s host code.':known?'The count edit is open. Preparing the starter removes the extra print.':`Prepare the current ${f.label} starter, replacing this program${hostOnly?'’s host code':' and potentially the shared kernel'}.`);
-    const preview=find('divergence-proposal');preview.hidden=known&&counted;show('divergence-proposal',known?'print(np.count_nonzero(result[:32] < 0), np.count_nonzero(result[32:] < 0))':proposal);
+    const preview=find('divergence-proposal');preview.hidden=known;show('divergence-proposal',known?'':proposal);
     find('divergence-count').disabled=!(known&&program===base&&canApply());find('divergence-prepare').disabled=program===base||!canApply();
     const {busy,failure,result}=runState(),valid=known&&!busy&&!failure&&!result?.error&&result?.source===program&&result.caseId===f.id&&result.status==='Ran in GPGPU-Sim.';
     find('divergence-observed').hidden=!valid;
