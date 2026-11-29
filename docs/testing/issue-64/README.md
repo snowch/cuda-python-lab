@@ -1,6 +1,8 @@
 # Issue 64 — From array layout to warp sectors
 
-**Latest source update:** [Lesson 1 reference-gate correction and evidence](reference-gate/README.md), tested at `8c8970c9fbdb0891e6757da07e5b94c1a5608df8`. The original acceptance evidence below records its original exact source revision; the reference-gate report records the subsequent direct-selection and visual reruns.
+**Current teaching correction:** [Independent review response — prediction/evidence alignment and coalescing vocabulary](prediction-review/README.md), tested at `facb1ba660a3da7130de3a1d852d00abd47d2862`. This report supersedes the earlier prompt screenshots; it also records a fresh byte-identical course replay.
+
+**Earlier interaction update:** [Lesson 1 reference-gate correction and evidence](reference-gate/README.md), tested at `8c8970c9fbdb0891e6757da07e5b94c1a5608df8`. The original acceptance evidence below records its original exact source revision; the reference-gate report records the subsequent direct-selection and visual reruns.
 
 ## Scope and design
 
