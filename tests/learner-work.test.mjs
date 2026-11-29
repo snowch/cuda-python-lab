@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {mkdir, readFile} from 'node:fs/promises';
 import test from 'node:test';
-import {launchChromium, reviewPreparation, serveBuild} from './browser-support.mjs';
+import {holdTransaction, launchChromium, reviewPreparation, serveBuild} from './browser-support.mjs';
 import {lessons} from '../src/course.mjs';
 import {standaloneProgram} from '../src/host-program.mjs';
 import {workKey} from '../src/learner-work.mjs';
@@ -39,26 +39,6 @@ async function source(page) {
 }
 
 const saved = page => status(page).filter({hasText:'Learner work saved'}).waitFor();
-async function holdTransaction(page) {
-  await page.evaluate(() => new Promise(held => {
-    const request = indexedDB.open('cuda-python-lab-work', 1);
-    request.onsuccess = () => {
-      const db = request.result;
-      const tx = db.transaction('work', 'readwrite');
-      tx.oncomplete = () => db.close();
-      let holding = true;
-      function keepBusy() {
-        tx.objectStore('work').get('current').onsuccess = () => {
-          held();
-          if (holding) keepBusy();
-        };
-      }
-      window.releaseSaveLock = () => { holding = false; };
-      keepBusy();
-    };
-  }));
-}
-
 async function failWrites(page, name) {
   await page.evaluate(({key,name}) => {
     const set = Storage.prototype.setItem;

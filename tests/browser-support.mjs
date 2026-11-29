@@ -44,3 +44,24 @@ export async function reviewPreparation(page) {
   const panel=page.locator('#program-options');
   if (!await panel.evaluate(element=>element.open)) await panel.locator('summary').click();
 }
+
+// Deliberately keep a write transaction open until the test releases it.
+export async function holdTransaction(page) {
+  await page.evaluate(() => new Promise(held => {
+    const request = indexedDB.open('cuda-python-lab-work', 1);
+    request.onsuccess = () => {
+      const db = request.result;
+      const tx = db.transaction('work', 'readwrite');
+      tx.oncomplete = () => db.close();
+      let holding = true;
+      function keepBusy() {
+        tx.objectStore('work').get('current').onsuccess = () => {
+          held();
+          if (holding) keepBusy();
+        };
+      }
+      window.releaseSaveLock = () => { holding = false; };
+      keepBusy();
+    };
+  }));
+}

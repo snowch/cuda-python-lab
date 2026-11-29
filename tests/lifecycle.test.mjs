@@ -4,8 +4,9 @@ import {cp,mkdtemp,readFile,writeFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {pathToFileURL} from 'node:url';
 import {buildOffline} from '../scripts/offline.mjs';
-import {launchChromium,serveBuild} from './browser-support.mjs';
+import {holdTransaction,launchChromium,serveBuild} from './browser-support.mjs';
 const editor=page=>page.getByRole('textbox',{name:'Python program source'});
+const saved=page=>page.locator('#work-status').filter({hasText:'Learner work saved'}).waitFor();
 const ready=page=>page.waitForFunction(()=>window.cudaPythonCodeRunner?.state==='ready',null,{timeout:90000});
 const finished=page=>page.locator('#run-status').filter({hasText:'Ran in GPGPU-Sim.'}).waitFor({timeout:90000});
 async function replace(page,text){await editor(page).press('ControlOrMeta+a');await page.keyboard.insertText(text);}
@@ -48,6 +49,36 @@ test('manual startup introduces the runner once, retains it between lessons, and
  assert.deepEqual(errors,[]);
 });
 
+test('a pending prediction raises a real unload warning and survives cancelled reload',async t=>{
+ const url=await serveBuild(t),browser=await launchChromium(t);
+ const page=await browser.newPage();
+ await page.goto(url+'#lesson/first-value');await editor(page).waitFor();
+ const prediction=page.locator('#prediction');
+ const initial='Previously confirmed prediction',pending='Prediction still being saved';
+ await prediction.fill(initial);await saved(page);
+ await holdTransaction(page);
+ await prediction.click();await prediction.fill(pending);
+ const saving=page.locator('#work-status').filter({hasText:'Saving learner work'});
+ await saving.waitFor();
+ const mirrored=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('cuda-python-lab-v1')).caseAnswers['first-value'].one);
+ assert.equal(await mirrored(),initial);
+ // Reload through the document so Chromium asks for the user's decision.
+ // Playwright's page.reload() can confirm the warning automatically.
+ const warning=page.waitForEvent('dialog',{timeout:10000});
+ await page.evaluate(()=>setTimeout(()=>location.reload(),0));
+ const dialog=await warning;
+ assert.equal(dialog.type(),'beforeunload');
+ await dialog.dismiss();
+ await saving.waitFor();
+ assert.equal(await prediction.inputValue(),pending);
+ assert.equal(await mirrored(),initial);
+ await page.evaluate(()=>window.releaseSaveLock());
+ await saved(page);
+ assert.equal(await mirrored(),pending);
+ await page.reload();await editor(page).waitFor();
+ assert.equal(await prediction.inputValue(),pending);
+});
+
 test('verified offline course survives a new tab, lesson navigation, two-tab update/restart and removal',{timeout:180000},async t=>{
  const directory=await mkdtemp(tmpdir()+'/cuda-python-update-');t.after(()=>rm(directory,{recursive:true,force:true}));
  await cp(new URL('../dist/',import.meta.url),directory,{recursive:true});
@@ -66,6 +97,7 @@ test('verified offline course survives a new tab, lesson navigation, two-tab upd
  await page.locator('#download-update').filter({hasText:'Save offline copy'}).click();
  await page.locator('#version-status').filter({hasText:'Downloaded and ready to use offline'}).waitFor({timeout:90000});
  await page.locator('#app-status-close').click();await page.locator('#prediction').fill('Saved before flight');
+ await saved(page);
  await context.setOffline(true);await page.reload();await editor(page).waitFor();
  assert.equal(await page.locator('#prediction').inputValue(),'Saved before flight');
  await page.goto(url);await page.getByRole('img',{name:'From a Python program to GPU threads and back',exact:true}).waitFor();
