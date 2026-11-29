@@ -163,6 +163,7 @@ try{
   await page.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
   await page.goto(origin+route);
   const editor=page.getByRole('textbox',{name:'Python program source'});
+  await editor.waitFor();
   const kernel=await readFile(new URL('../../../src/kernels/softmax.py',import.meta.url),'utf8');
   const cases=lessons.softmax.cases;
   const plans=[
@@ -182,8 +183,10 @@ try{
       await editor.press('Control+a');await page.keyboard.insertText(source);
     }
     if(runs.length)assert.equal(await get(page,'soft-observed').isVisible(),false);
-    if(name==='unshifted-finite')assert.equal(await get(page,'soft-model').isVisible(),false);
-    else assert.ok(await get(page,'soft-model').isVisible());
+    if(name==='unshifted-finite'){
+      await get(page,'soft-identity').filter({hasText:'Unshifted Python is open'}).waitFor();
+      assert.equal(await get(page,'soft-model').isVisible(),false);
+    } else await get(page,'soft-model').waitFor({state:'visible'});
     await get(page,'editor-tools').evaluate(el=>el.open=true);
     const [download]=await Promise.all([page.waitForEvent('download'),get(page,'download-source').click()]);
     assert.equal(await readFile(await download.path(),'utf8'),source);

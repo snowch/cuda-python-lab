@@ -1,0 +1,22 @@
+✔ notebook and whole-work backup preserve independent and shared programs (2666.751607ms)
+ℹ Browser: 156.0.8078.79
+✔ case answers remain separate and an ambiguous legacy answer stays available (2305.661707ms)
+ℹ Browser: 156.0.8078.79
+✔ undo restores the independent complete program and the displaced shared kernel as one transaction (41978.096773ms)
+ℹ Browser: 156.0.8078.79
+ℹ After failed undo the checkpoint retained both prepared fields. Retry restored the original shared draft and both serialized complete programs byte for byte; both fresh case exports matched.
+ℹ A stale Undo was blocked. After explicit review/load, Undo disclosed its cross-case scope, restored both original effective sources and retained the exact newer kernel in the recovery archive and swap slot.
+✔ softmax models all 84 outputs, lane ownership, neutrals and both shared trees (3.312662ms)
+✔ softmax source identity and output checks preserve nonfinite stdout tokens (18.26225ms)
+✔ softmax reveals on demand and traces direct scratch, lane and column selections on a phone (2942.96547ms)
+ℹ Browser: 156.0.8078.79
+✔ portrait lessons present one task and prediction before the full-width editor (2027.035156ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 53405.144225
