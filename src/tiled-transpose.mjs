@@ -54,8 +54,8 @@ export const tiledMarkup=`<section class="value-trace tiled-trace" aria-labelled
       ${buttons('Select a warp',[['warp-0','Warp 0'],['warp-1','Warp 1']])}
       <p class="editor-note">The lane order advances x first. Select a pitch to inspect its lane and bank map. This comparison changes only the model. The editor identity above shows the program’s padding.</p>
       <div id="tile-pitches" class="tile-switch" role="group" aria-label="Choose a modeled row pitch">
-        <button class="button" id="tile-pitch-8" type="button" aria-pressed="false"><strong></strong><small></small></button>
-        <button class="button" id="tile-pitch-9" type="button" aria-pressed="false"><strong></strong><small></small></button>
+        <button class="button" id="tile-pitch-8" type="button" aria-pressed="false"><strong></strong> <small></small></button>
+        <button class="button" id="tile-pitch-9" type="button" aria-pressed="false"><strong></strong> <small></small></button>
       </div>
       <p id="tile-active-lanes"></p>
       <h4>Lanes and word offsets</h4>
