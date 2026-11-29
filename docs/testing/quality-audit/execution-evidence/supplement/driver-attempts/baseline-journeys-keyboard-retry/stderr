@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/cuda58-journeys.py", line 222, in <module>
+    assert page.locator("#undo-prepare").is_visible()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

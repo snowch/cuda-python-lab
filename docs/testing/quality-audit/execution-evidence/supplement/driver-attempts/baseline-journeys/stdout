@@ -1,0 +1,9 @@
+prerequisite transfers 
+task transfers fresh
+prerequisite coalescing 
+task coalescing fresh
+prerequisite scan 
+task scan fresh
+excerpts scan 
+excerpts softmax 
+driver-error  

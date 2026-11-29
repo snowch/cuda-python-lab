@@ -1,0 +1,17 @@
+2026-11-29T17:11:33Z
+Linux 6.18.57 x86_64
+v24.22.3
+11.19.1
+Python 3.12.14
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+Python Playwright 1.62.0
+87c75925acf3f907b57bfb821e88edc9b3f39ce7
+60833c6b6eac60243cd733e3333ce3e95ea898637126a8a458228515dba2c20b  /tmp/cuda58-audit/docs/testing/quality-audit/audit.py
+baseline served manifest
+d83a0a69d7ad2405a7d6e1cf2537ea5c7d566abb8fd235c0e9f05165651b40a9  -
+d83a0a69d7ad2405a7d6e1cf2537ea5c7d566abb8fd235c0e9f05165651b40a9  /tmp/cuda58-evidence/docs/testing/quality-audit/execution-evidence/manifests/baseline-release.json
+true
+main served manifest
+c8fa5d6c0fb257843b6dead9d52d9bc56aeecfe83d2f3013e0366f93fe51329d  -
+c8fa5d6c0fb257843b6dead9d52d9bc56aeecfe83d2f3013e0366f93fe51329d  /tmp/cuda58-evidence/docs/testing/quality-audit/execution-evidence/manifests/main-release.json
+true

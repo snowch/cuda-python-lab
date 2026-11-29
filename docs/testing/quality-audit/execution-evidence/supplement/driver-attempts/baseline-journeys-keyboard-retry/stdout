@@ -1,0 +1,19 @@
+prerequisite transfers 
+task transfers fresh
+prerequisite coalescing 
+task coalescing fresh
+prerequisite scan 
+task scan fresh
+excerpts scan 
+excerpts softmax 
+keyboard transfers 
+experiment transfers starter-keyboard
+experiment transfers edited-byte-count
+task softmax fresh-starter
+experiment softmax starter
+experiment softmax printed-sums
+task softmax overflow-prerequisite-supplied
+experiment softmax unshifted
+saved softmax reload
+task softmax wide-shared-kernel-before-prepare
+driver-error  

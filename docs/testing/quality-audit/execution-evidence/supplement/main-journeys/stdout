@@ -1,0 +1,32 @@
+prerequisite transfers 
+task transfers fresh
+prerequisite coalescing 
+task coalescing fresh
+prerequisite scan 
+task scan fresh
+excerpts scan 
+excerpts softmax 
+keyboard transfers 
+experiment transfers starter-keyboard
+experiment transfers edited-byte-count
+task softmax fresh-starter
+experiment softmax starter
+experiment softmax printed-sums
+task softmax overflow-prerequisite-supplied
+experiment softmax unshifted
+saved softmax reload
+task softmax wide-shared-kernel-before-prepare
+experiment softmax wide-prepared
+task softmax wide-after-undo
+saved softmax case-switch
+stale softmax 
+experiment softmax intentional-error
+experiment tiled-transpose starter
+task tiled-transpose padding-prerequisite
+experiment tiled-transpose unpadded
+task tiled-transpose edges-after-unpad
+experiment tiled-transpose edges-prepared
+experiment fusion temporary
+experiment fusion bypass
+fusion-allocation fusion 
+summary  

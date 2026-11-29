@@ -1,0 +1,812 @@
+{
+  "baseline": {
+    "source_sha": "0fe3126a994580be3a40bb035face9df106cf95b",
+    "expected": 112,
+    "captured": 112,
+    "statuses": {
+      "Ran in GPGPU-Sim.": 112
+    },
+    "missing": [],
+    "failed": [],
+    "overflow": [],
+    "clipping": [
+      {
+        "key": [
+          "histogram",
+          320,
+          "light"
+        ],
+        "batch": "baseline-b",
+        "state": "initial",
+        "element": "figure.concept-diagram",
+        "text": "One possible GPU order for two non-atomic increments\nStep\tThread 0\tThread 1\tcounts[2]\nBoth read\tReads 0\tReads 0\t0\nFirst write\tWrites 1\tWaiti",
+        "excess": 76,
+        "overflow": "auto",
+        "kind": "local-scroll"
+      },
+      {
+        "key": [
+          "histogram",
+          320,
+          "light"
+        ],
+        "batch": "baseline-b",
+        "state": "run_focus",
+        "element": "figure.concept-diagram",
+        "text": "One possible GPU order for two non-atomic increments\nStep\tThread 0\tThread 1\tcounts[2]\nBoth read\tReads 0\tReads 0\t0\nFirst write\tWrites 1\tWaiti",
+        "excess": 76,
+        "overflow": "auto",
+        "kind": "local-scroll"
+      },
+      {
+        "key": [
+          "histogram",
+          320,
+          "light"
+        ],
+        "batch": "baseline-b",
+        "state": "next_tab",
+        "element": "figure.concept-diagram",
+        "text": "One possible GPU order for two non-atomic increments\nStep\tThread 0\tThread 1\tcounts[2]\nBoth read\tReads 0\tReads 0\t0\nFirst write\tWrites 1\tWaiti",
+        "excess": 76,
+        "overflow": "auto",
+        "kind": "local-scroll"
+      },
+      {
+        "key": [
+          "histogram",
+          320,
+          "light"
+        ],
+        "batch": "baseline-b",
+        "state": "result",
+        "element": "figure.concept-diagram",
+        "text": "One possible GPU order for two non-atomic increments\nStep\tThread 0\tThread 1\tcounts[2]\nBoth read\tReads 0\tReads 0\t0\nFirst write\tWrites 1\tWaiti",
+        "excess": 76,
+        "overflow": "auto",
+        "kind": "local-scroll"
+      },
+      {
+        "key": [
+          "histogram",
+          320,
+          "dark"
+        ],
+        "batch": "baseline-b",
+        "state": "initial",
+        "element": "figure.concept-diagram",
+        "text": "One possible GPU order for two non-atomic increments\nStep\tThread 0\tThread 1\tcounts[2]\nBoth read\tReads 0\tReads 0\t0\nFirst write\tWrites 1\tWaiti",
+        "excess": 76,
+        "overflow": "auto",
+        "kind": "local-scroll"
+      },
+      {
+        "key": [
+          "histogram",
+          320,
+          "dark"
+        ],
+        "batch": "baseline-b",
+        "state": "run_focus",
+        "element": "figure.concept-diagram",
+        "text": "One possible GPU order for two non-atomic increments\nStep\tThread 0\tThread 1\tcounts[2]\nBoth read\tReads 0\tReads 0\t0\nFirst write\tWrites 1\tWaiti",
+        "excess": 76,
+        "overflow": "auto",
+        "kind": "local-scroll"
+      },
+      {
+        "key": [
+          "histogram",
+          320,
+          "dark"
+        ],
+        "batch": "baseline-b",
+        "state": "next_tab",
+        "element": "figure.concept-diagram",
+        "text": "One possible GPU order for two non-atomic increments\nStep\tThread 0\tThread 1\tcounts[2]\nBoth read\tReads 0\tReads 0\t0\nFirst write\tWrites 1\tWaiti",
+        "excess": 76,
+        "overflow": "auto",
+        "kind": "local-scroll"
+      },
+      {
+        "key": [
+          "histogram",
+          320,
+          "dark"
+        ],
+        "batch": "baseline-b",
+        "state": "result",
+        "element": "figure.concept-diagram",
+        "text": "One possible GPU order for two non-atomic increments\nStep\tThread 0\tThread 1\tcounts[2]\nBoth read\tReads 0\tReads 0\t0\nFirst write\tWrites 1\tWaiti",
+        "excess": 76,
+        "overflow": "auto",
+        "kind": "local-scroll"
+      },
+      {
+        "key": [
+          "histogram",
+          390,
+          "light"
+        ],
+        "batch": "baseline-b",
+        "state": "initial",
+        "element": "figure.concept-diagram",
+        "text": "One possible GPU order for two non-atomic increments\nStep\tThread 0\tThread 1\tcounts[2]\nBoth read\tReads 0\tReads 0\t0\nFirst write\tWrites 1\tWaiti",
+        "excess": 6,
+        "overflow": "auto",
+        "kind": "local-scroll"
+      },
+      {
+        "key": [
+          "histogram",
+          390,
+          "light"
+        ],
+        "batch": "baseline-b",
+        "state": "run_focus",
+        "element": "figure.concept-diagram",
+        "text": "One possible GPU order for two non-atomic increments\nStep\tThread 0\tThread 1\tcounts[2]\nBoth read\tReads 0\tReads 0\t0\nFirst write\tWrites 1\tWaiti",
+        "excess": 6,
+        "overflow": "auto",
+        "kind": "local-scroll"
+      },
+      {
+        "key": [
+          "histogram",
+          390,
+          "light"
+        ],
+        "batch": "baseline-b",
+        "state": "next_tab",
+        "element": "figure.concept-diagram",
+        "text": "One possible GPU order for two non-atomic increments\nStep\tThread 0\tThread 1\tcounts[2]\nBoth read\tReads 0\tReads 0\t0\nFirst write\tWrites 1\tWaiti",
+        "excess": 6,
+        "overflow": "auto",
+        "kind": "local-scroll"
+      },
+      {
+        "key": [
+          "histogram",
+          390,
+          "light"
+        ],
+        "batch": "baseline-b",
+        "state": "result",
+        "element": "figure.concept-diagram",
+        "text": "One possible GPU order for two non-atomic increments\nStep\tThread 0\tThread 1\tcounts[2]\nBoth read\tReads 0\tReads 0\t0\nFirst write\tWrites 1\tWaiti",
+        "excess": 6,
+        "overflow": "auto",
+        "kind": "local-scroll"
+      },
+      {
+        "key": [
+          "histogram",
+          390,
+          "dark"
+        ],
+        "batch": "baseline-b",
+        "state": "initial",
+        "element": "figure.concept-diagram",
+        "text": "One possible GPU order for two non-atomic increments\nStep\tThread 0\tThread 1\tcounts[2]\nBoth read\tReads 0\tReads 0\t0\nFirst write\tWrites 1\tWaiti",
+        "excess": 6,
+        "overflow": "auto",
+        "kind": "local-scroll"
+      },
+      {
+        "key": [
+          "histogram",
+          390,
+          "dark"
+        ],
+        "batch": "baseline-b",
+        "state": "run_focus",
+        "element": "figure.concept-diagram",
+        "text": "One possible GPU order for two non-atomic increments\nStep\tThread 0\tThread 1\tcounts[2]\nBoth read\tReads 0\tReads 0\t0\nFirst write\tWrites 1\tWaiti",
+        "excess": 6,
+        "overflow": "auto",
+        "kind": "local-scroll"
+      },
+      {
+        "key": [
+          "histogram",
+          390,
+          "dark"
+        ],
+        "batch": "baseline-b",
+        "state": "next_tab",
+        "element": "figure.concept-diagram",
+        "text": "One possible GPU order for two non-atomic increments\nStep\tThread 0\tThread 1\tcounts[2]\nBoth read\tReads 0\tReads 0\t0\nFirst write\tWrites 1\tWaiti",
+        "excess": 6,
+        "overflow": "auto",
+        "kind": "local-scroll"
+      },
+      {
+        "key": [
+          "histogram",
+          390,
+          "dark"
+        ],
+        "batch": "baseline-b",
+        "state": "result",
+        "element": "figure.concept-diagram",
+        "text": "One possible GPU order for two non-atomic increments\nStep\tThread 0\tThread 1\tcounts[2]\nBoth read\tReads 0\tReads 0\t0\nFirst write\tWrites 1\tWaiti",
+        "excess": 6,
+        "overflow": "auto",
+        "kind": "local-scroll"
+      }
+    ],
+    "task_disclosures": []
+  },
+  "main": {
+    "source_sha": "f024391d731ff930c533e3df5892a823cadaef77",
+    "expected": 112,
+    "captured": 0,
+    "statuses": {},
+    "missing": [
+      [
+        "transfers",
+        320,
+        "light"
+      ],
+      [
+        "transfers",
+        320,
+        "dark"
+      ],
+      [
+        "transfers",
+        390,
+        "light"
+      ],
+      [
+        "transfers",
+        390,
+        "dark"
+      ],
+      [
+        "transfers",
+        820,
+        "light"
+      ],
+      [
+        "transfers",
+        820,
+        "dark"
+      ],
+      [
+        "transfers",
+        1440,
+        "light"
+      ],
+      [
+        "transfers",
+        1440,
+        "dark"
+      ],
+      [
+        "coalescing",
+        320,
+        "light"
+      ],
+      [
+        "coalescing",
+        320,
+        "dark"
+      ],
+      [
+        "coalescing",
+        390,
+        "light"
+      ],
+      [
+        "coalescing",
+        390,
+        "dark"
+      ],
+      [
+        "coalescing",
+        820,
+        "light"
+      ],
+      [
+        "coalescing",
+        820,
+        "dark"
+      ],
+      [
+        "coalescing",
+        1440,
+        "light"
+      ],
+      [
+        "coalescing",
+        1440,
+        "dark"
+      ],
+      [
+        "divergence",
+        320,
+        "light"
+      ],
+      [
+        "divergence",
+        320,
+        "dark"
+      ],
+      [
+        "divergence",
+        390,
+        "light"
+      ],
+      [
+        "divergence",
+        390,
+        "dark"
+      ],
+      [
+        "divergence",
+        820,
+        "light"
+      ],
+      [
+        "divergence",
+        820,
+        "dark"
+      ],
+      [
+        "divergence",
+        1440,
+        "light"
+      ],
+      [
+        "divergence",
+        1440,
+        "dark"
+      ],
+      [
+        "reduction",
+        320,
+        "light"
+      ],
+      [
+        "reduction",
+        320,
+        "dark"
+      ],
+      [
+        "reduction",
+        390,
+        "light"
+      ],
+      [
+        "reduction",
+        390,
+        "dark"
+      ],
+      [
+        "reduction",
+        820,
+        "light"
+      ],
+      [
+        "reduction",
+        820,
+        "dark"
+      ],
+      [
+        "reduction",
+        1440,
+        "light"
+      ],
+      [
+        "reduction",
+        1440,
+        "dark"
+      ],
+      [
+        "histogram",
+        320,
+        "light"
+      ],
+      [
+        "histogram",
+        320,
+        "dark"
+      ],
+      [
+        "histogram",
+        390,
+        "light"
+      ],
+      [
+        "histogram",
+        390,
+        "dark"
+      ],
+      [
+        "histogram",
+        820,
+        "light"
+      ],
+      [
+        "histogram",
+        820,
+        "dark"
+      ],
+      [
+        "histogram",
+        1440,
+        "light"
+      ],
+      [
+        "histogram",
+        1440,
+        "dark"
+      ],
+      [
+        "scan",
+        320,
+        "light"
+      ],
+      [
+        "scan",
+        320,
+        "dark"
+      ],
+      [
+        "scan",
+        390,
+        "light"
+      ],
+      [
+        "scan",
+        390,
+        "dark"
+      ],
+      [
+        "scan",
+        820,
+        "light"
+      ],
+      [
+        "scan",
+        820,
+        "dark"
+      ],
+      [
+        "scan",
+        1440,
+        "light"
+      ],
+      [
+        "scan",
+        1440,
+        "dark"
+      ],
+      [
+        "tiled-transpose",
+        320,
+        "light"
+      ],
+      [
+        "tiled-transpose",
+        320,
+        "dark"
+      ],
+      [
+        "tiled-transpose",
+        390,
+        "light"
+      ],
+      [
+        "tiled-transpose",
+        390,
+        "dark"
+      ],
+      [
+        "tiled-transpose",
+        820,
+        "light"
+      ],
+      [
+        "tiled-transpose",
+        820,
+        "dark"
+      ],
+      [
+        "tiled-transpose",
+        1440,
+        "light"
+      ],
+      [
+        "tiled-transpose",
+        1440,
+        "dark"
+      ],
+      [
+        "matmul",
+        320,
+        "light"
+      ],
+      [
+        "matmul",
+        320,
+        "dark"
+      ],
+      [
+        "matmul",
+        390,
+        "light"
+      ],
+      [
+        "matmul",
+        390,
+        "dark"
+      ],
+      [
+        "matmul",
+        820,
+        "light"
+      ],
+      [
+        "matmul",
+        820,
+        "dark"
+      ],
+      [
+        "matmul",
+        1440,
+        "light"
+      ],
+      [
+        "matmul",
+        1440,
+        "dark"
+      ],
+      [
+        "softmax",
+        320,
+        "light"
+      ],
+      [
+        "softmax",
+        320,
+        "dark"
+      ],
+      [
+        "softmax",
+        390,
+        "light"
+      ],
+      [
+        "softmax",
+        390,
+        "dark"
+      ],
+      [
+        "softmax",
+        820,
+        "light"
+      ],
+      [
+        "softmax",
+        820,
+        "dark"
+      ],
+      [
+        "softmax",
+        1440,
+        "light"
+      ],
+      [
+        "softmax",
+        1440,
+        "dark"
+      ],
+      [
+        "gather",
+        320,
+        "light"
+      ],
+      [
+        "gather",
+        320,
+        "dark"
+      ],
+      [
+        "gather",
+        390,
+        "light"
+      ],
+      [
+        "gather",
+        390,
+        "dark"
+      ],
+      [
+        "gather",
+        820,
+        "light"
+      ],
+      [
+        "gather",
+        820,
+        "dark"
+      ],
+      [
+        "gather",
+        1440,
+        "light"
+      ],
+      [
+        "gather",
+        1440,
+        "dark"
+      ],
+      [
+        "stencil",
+        320,
+        "light"
+      ],
+      [
+        "stencil",
+        320,
+        "dark"
+      ],
+      [
+        "stencil",
+        390,
+        "light"
+      ],
+      [
+        "stencil",
+        390,
+        "dark"
+      ],
+      [
+        "stencil",
+        820,
+        "light"
+      ],
+      [
+        "stencil",
+        820,
+        "dark"
+      ],
+      [
+        "stencil",
+        1440,
+        "light"
+      ],
+      [
+        "stencil",
+        1440,
+        "dark"
+      ],
+      [
+        "precision",
+        320,
+        "light"
+      ],
+      [
+        "precision",
+        320,
+        "dark"
+      ],
+      [
+        "precision",
+        390,
+        "light"
+      ],
+      [
+        "precision",
+        390,
+        "dark"
+      ],
+      [
+        "precision",
+        820,
+        "light"
+      ],
+      [
+        "precision",
+        820,
+        "dark"
+      ],
+      [
+        "precision",
+        1440,
+        "light"
+      ],
+      [
+        "precision",
+        1440,
+        "dark"
+      ],
+      [
+        "sync-debug",
+        320,
+        "light"
+      ],
+      [
+        "sync-debug",
+        320,
+        "dark"
+      ],
+      [
+        "sync-debug",
+        390,
+        "light"
+      ],
+      [
+        "sync-debug",
+        390,
+        "dark"
+      ],
+      [
+        "sync-debug",
+        820,
+        "light"
+      ],
+      [
+        "sync-debug",
+        820,
+        "dark"
+      ],
+      [
+        "sync-debug",
+        1440,
+        "light"
+      ],
+      [
+        "sync-debug",
+        1440,
+        "dark"
+      ],
+      [
+        "fusion",
+        320,
+        "light"
+      ],
+      [
+        "fusion",
+        320,
+        "dark"
+      ],
+      [
+        "fusion",
+        390,
+        "light"
+      ],
+      [
+        "fusion",
+        390,
+        "dark"
+      ],
+      [
+        "fusion",
+        820,
+        "light"
+      ],
+      [
+        "fusion",
+        820,
+        "dark"
+      ],
+      [
+        "fusion",
+        1440,
+        "light"
+      ],
+      [
+        "fusion",
+        1440,
+        "dark"
+      ]
+    ],
+    "failed": [],
+    "overflow": [],
+    "clipping": [],
+    "task_disclosures": []
+  }
+}

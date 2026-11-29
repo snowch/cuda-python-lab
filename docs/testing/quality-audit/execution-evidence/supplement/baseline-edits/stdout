@@ -1,0 +1,14 @@
+transfers captured
+coalescing captured
+divergence captured
+reduction captured
+histogram captured
+scan captured
+tiled-transpose captured
+matmul captured
+softmax captured
+gather captured
+stencil captured
+precision captured
+sync-debug captured
+fusion captured

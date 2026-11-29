@@ -1,0 +1,28 @@
+[
+  {
+    "build": "baseline",
+    "source_sha": "0fe3126a994580be3a40bb035face9df106cf95b",
+    "original_program": "53bc36c3f77bf14624284c8874ad0ae1da843827e62ac0398a985915f2745f8a",
+    "bypass_program": "f54bd9838f2df71527edd28bf2d79eef402f193b4e2a38aec1ccccc9d2fe793b",
+    "retained_temp_setup": [
+      "temp_host = np.zeros(8, dtype=np.float32)",
+      "temp = cuda.to_device(temp_host)"
+    ],
+    "stdout": "out = [0.0, 0.0, 0.0, 0.0, 0.5, 2.0, 3.5, 5.0]",
+    "equal_stdout": true,
+    "method": "Exact source comparison for two actual GPGPU-Sim runs. The journey summary heuristic omitted cuda.to_device allocation."
+  },
+  {
+    "build": "main",
+    "source_sha": "f024391d731ff930c533e3df5892a823cadaef77",
+    "original_program": "53bc36c3f77bf14624284c8874ad0ae1da843827e62ac0398a985915f2745f8a",
+    "bypass_program": "f54bd9838f2df71527edd28bf2d79eef402f193b4e2a38aec1ccccc9d2fe793b",
+    "retained_temp_setup": [
+      "temp_host = np.zeros(8, dtype=np.float32)",
+      "temp = cuda.to_device(temp_host)"
+    ],
+    "stdout": "out = [0.0, 0.0, 0.0, 0.0, 0.5, 2.0, 3.5, 5.0]",
+    "equal_stdout": true,
+    "method": "Exact source comparison for two actual GPGPU-Sim runs. The journey summary heuristic omitted cuda.to_device allocation."
+  }
+]
