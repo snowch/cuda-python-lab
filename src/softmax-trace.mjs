@@ -51,11 +51,6 @@ export const softmaxMarkup=`<section class="value-trace softmax-trace" aria-labe
   </div>
 </section>`;
 
-export const softmaxPractical=`<ol id="soft-experiment">
-  <li>Choose <strong>Extreme and equal logits</strong> and <strong>Run</strong>. Compare columns 0 and 2 of row 0. In <code>main()</code>, add <code>print(result.sum(axis=1))</code> just before <code>return result</code> with the same indentation. Run again and read both row sums.</li>
-  <li>In both places, replace <code>math.exp(values[row, col] - row_max)</code> with <code>math.exp(values[row, col])</code>. Add <code>print(np.isfinite(result).all())</code> just before <code>return result</code>, after the row-sum print. Run and read the finiteness flag.</li>
-  <li>Choose <strong>Two rows · 37 columns</strong> and use <strong>Editor tools → Restore starter</strong> to restore the shift. Predict the row sums and run. Use the final loop or the lane grid to find which columns Lane 0 writes.</li>
-</ol>`;
 export const softmaxConsole='<p id="soft-observed" role="status" hidden></p>';
 
 const phases={

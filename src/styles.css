@@ -703,7 +703,6 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
 .soft-table :is(th,td) { padding:.35rem .12rem; border-bottom:1px solid var(--line); text-align:start; white-space:normal; overflow-wrap:anywhere; }
 .soft-table td { font-family:var(--mono); font-variant-numeric:tabular-nums; }
 .soft-table tr[data-selected="true"] td { background:var(--accent-soft); }
-#soft-experiment code { white-space:normal; overflow-wrap:anywhere; }
 #soft-code-panel { height:15rem; }
 #soft-code-panel code { min-width:0; white-space:pre-wrap; overflow-wrap:anywhere; }
 #soft-code-panel .worked-line { max-width:100%; }

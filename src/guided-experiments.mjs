@@ -144,7 +144,7 @@ const questions = {
   scan:{weights:'What final running total will the program print at out[12]? Check it by adding the thirteen input weights.'},
   'tiled-transpose':{edges:'Which input value appears at out[12, 10] when the 11 × 13 input is transposed?'},
   matmul:{square:'What value will the 4 × 4 starter print at out[0, 0]?'},
-  softmax:{'wide-37':'Will both printed probability rows contain only finite values? What should each row sum to?'},
+  softmax:{'wide-37':'For the 37 columns case, will both printed probability rows be finite? What should each row sum to?'},
   gather:{consecutive:'With indices 0–7 and eight float32 words per aligned sector, how many sectors contain the gathered values?'},
   stencil:{direct:'At out[8], which three values does the direct-read kernel add?',tail:'With 13 inputs and eight threads per block, which input supplies the left halo for out[8]? Which neighbor is missing at the last output?'},
   precision:{small:'For a = 100 and 1000, does float32 preserve the added 1 before subtracting a?'},

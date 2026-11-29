@@ -1,4 +1,4 @@
-import {softmaxMarkup,softmaxPractical,softmaxConsole,mountSoftmax} from './softmax-trace.mjs';
+import {softmaxMarkup,softmaxConsole,mountSoftmax} from './softmax-trace.mjs';
 import {matmulMarkup,matmulPractical,matmulConsole,mountMatmul} from './matmul-trace.mjs';
 import {tiledMarkup,tiledPractical,tiledConsole,mountTiled} from './tiled-transpose.mjs';
 import {scanMarkup,scanPractical,scanConsole,mountScan} from './scan-trace.mjs';
@@ -391,9 +391,9 @@ function showLesson(slug) {
   const tiled = slug === 'tiled-transpose';
   const matmul = slug === 'matmul';
   const softmax = slug === 'softmax';
-  const localPrediction = divergence || reduction || histogram || scan || tiled || matmul || softmax;
+  const localPrediction = divergence || reduction || histogram || scan || tiled || matmul;
   const mapped = vectorAdd || gridStride;
-  const modeled = firstValue || mapped || transfers || coalescing || localPrediction;
+  const modeled = firstValue || mapped || transfers || coalescing || localPrediction || softmax;
   const retiredTranscript = vectorAdd ? vectorAddTranscript : gridStride ? gridStrideTranscript : undefined;
   const defaultProgram = standaloneProgram(starters[slug], lesson.cases[0]);
   const predictionMarkup = `<section class="prediction">
@@ -416,7 +416,7 @@ function showLesson(slug) {
           <p>NumPy creates the arrays. Numba defines and compiles the kernel. The course runs the compiled instructions in GPGPU-Sim, a GPU simulator in your browser.</p>` : `
           ${coalescing || vectorAdd ? "" : formatLessonIntro(lesson.intro.slice(0,1), defaultProgram)}
 
-          ${mapped || transfers || coalescing || localPrediction ? '' : `<details id="starter-notes"><summary>Read the starter program</summary>
+          ${mapped || transfers || coalescing || localPrediction || softmax ? '' : `<details id="starter-notes"><summary>Read the starter program</summary>
             ${formatLessonIntro(lesson.intro.slice(1), defaultProgram)}</details>`}`}
       </div>
     </header>
@@ -432,7 +432,7 @@ function showLesson(slug) {
         </label>
         ${firstValue || mapped || transfers || coalescing || localPrediction ? "" : '<label for="guided-task">Guided task<select id="guided-task"></select></label>'}
       </div>
-      ${vectorAdd ? mapperPractical : gridStride ? stridePractical : transfers ? transferPractical : coalescing ? coalescingPractical : divergence ? divergencePractical : reduction ? reductionPractical : histogram ? histogramPractical : scan ? scanPractical : tiled ? tiledPractical : matmul ? matmulPractical : softmax ? softmaxPractical : ""}
+      ${vectorAdd ? mapperPractical : gridStride ? stridePractical : transfers ? transferPractical : coalescing ? coalescingPractical : divergence ? divergencePractical : reduction ? reductionPractical : histogram ? histogramPractical : scan ? scanPractical : tiled ? tiledPractical : matmul ? matmulPractical : ""}
       ${guidedMarkup(firstValue ? '<label for="guided-task">Starting point<select id="guided-task"></select></label>' :
         localPrediction ? '<label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' :
         mapped || transfers || coalescing ? '<p id="case-note">Cases share kernel edits and keep separate host code and predictions.</p><label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' : "")}
@@ -498,7 +498,7 @@ function showLesson(slug) {
       </section>` : `<section class="reading lesson-explanation">
         ${transfers ? '<h2>When does a result need to come back?</h2><p>If another kernel will use out, it can read the same device buffer. Copy out back when Python needs to read it.</p>'
           : coalescing ? '<h2>Why layout matters</h2><p>Coalescing is about how lanes group memory accesses, not the values they calculate. A different kernel can improve the modeled grouping while preserving the transpose. Compare real hardware traffic in the optional GPU investigation.</p>' : `<h2>${divergence ? "Why mixed paths matter" : reduction ? "From partials to one sum" : histogram ? "What counts as evidence of a race?" : scan ? "From a running total to a destination" : tiled ? "What padding changes" : matmul ? "What the tiles reuse" : softmax ? "What the maximum shift preserves" : "Explain the authored examples"}</h2><p>${escape(lesson.explain)}</p>`}
-        ${diagrams[slug] && !gridStride && !transfers && !coalescing && !localPrediction ? '<p class="editor-note">Illustration of the starter program.</p>' + diagrams[slug] : ""}
+        ${diagrams[slug] && !gridStride && !transfers && !coalescing && !localPrediction && !softmax ? '<p class="editor-note">Illustration of the starter program.</p>' + diagrams[slug] : ""}
         ${hardwareLocation(slug)}
       </section>`}
     <section class="lesson-resources" aria-label="Optional lesson resources">
@@ -541,7 +541,7 @@ function showLesson(slug) {
 
   const readingCase = savedReadingState()?.controls.find(([id]) => id === 'case')?.[1];
   const selectedCase = readingCase ?? state.cases[slug];
-  if(localPrediction) find(slug+'-choice').append(input.closest('label'));
+  if(localPrediction || softmax) find(slug+'-choice').append(input.closest('label'));
   input.value = lesson.cases[selectedCase] ? selectedCase : 0;
   let caseIndex = Number(input.value);
   let fixture = lesson.cases[caseIndex];

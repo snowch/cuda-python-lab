@@ -377,7 +377,7 @@ export const lessons = {
       { label: "Write a probability from the shifted score", from: "out[row, col] = math.exp(values[row, col] - row_max) / scratch[0]" },
       "Subtracting the row maximum makes every shifted score zero or negative, so every exponential is at most one. The common shift preserves the probability ratios. One block handles each row and stores the sum of the shifted exponentials in scratch[0]. A thread with no column contributes −∞ to the maximum and zero to the sum.",
     ],
-    predict: "Which two values printed in row 0 will be equal? What will the finiteness flag print after you remove the maximum shift?",
+    predict: "Row 0 begins with logits 1000, 999 and 1000. Which two printed probabilities will be equal? What will the finiteness flag print after you remove the maximum shift?",
     exercise: [
       "Run Extreme and equal logits. Compare the first and third probabilities in row 0. In main(), add print(result.sum(axis=1)) just before return result and check how close both row sums are to 1.",
       "Replace both math.exp(values[row, col] - row_max) calls with math.exp(values[row, col]). In main(), add print(np.isfinite(result).all()) just before return result and rerun. Does the result still contain only finite values?",
