@@ -1,0 +1,11 @@
+✔ all reduction stages preserve lane ownership, pre-step operands, provenance and barrier membership (22.123244ms)
+✔ direct selection, phase barriers, real partials, learner notes, source withdrawal and undo (22661.575107ms)
+ℹ Browser: 159.0.8154.6
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23427.711268

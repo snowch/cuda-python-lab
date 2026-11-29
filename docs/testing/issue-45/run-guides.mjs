@@ -97,7 +97,7 @@ try{
      checks.push({slug,fixture:fixture.id,task:'pristine',...r});
    }
    for(const task of tasks){
-     if(['first-value','vector-add','grid-stride','transfers','coalescing','divergence'].includes(slug)) await reviewPreparation(page);
+     if(['first-value','vector-add','grid-stride','transfers','coalescing','divergence','reduction'].includes(slug)) await reviewPreparation(page);
      await page.locator('#guided-task').selectOption(task.id);
      const index=l.cases.findIndex(c=>c.id===task.fixture),fixture=l.cases[index];
      assert.equal(await page.locator('#case').inputValue(),String(index));

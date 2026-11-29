@@ -79,7 +79,9 @@ export function makeNotebook({slug, lesson, kernel, source, fixture, selectedTas
       " The printed values do not measure memory sectors."
     : slug === "divergence" && source !== exportedStarter && source !== variant(exportedStarter,["counts"])
       ? "**Predict the output of your exported program.** Your open program differs from the current controlled starter. Inspect its inputs and launch before predicting its printed values. The checker does not certify the old or custom source against a new task."
-      : predict(fixture);
+      : slug === "reduction" && source !== exportedStarter
+        ? "**Predict the output of your exported program.** Does your edited program still produce one partial per block? Inspect its inputs, launch and synchronization before predicting its result."
+        : predict(fixture);
   function predict(f) { return '**Predict for the starter case.** ' + caseQuestion(slug,lesson,f); }
   const tolerance = slug === "softmax"
     ? "Float32 exponentials and parallel sums can round slightly differently. Each probability has absolute tolerance 1e-7 plus relative tolerance 1e-5 times the reference magnitude. Stable row sums must be within 2e-6 of one."

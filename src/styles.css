@@ -534,3 +534,28 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
 @media(min-width:820px){.divergence-selection { min-height:1lh; }}
 
 #divergence-experiment code { overflow-wrap:anywhere; white-space:normal; }
+
+/* The reduction trace reuses the worked program, local stepper and native
+   selection pattern. Slot positions stay fixed as their contents change. */
+#reduction-choice { margin:.6rem 0; max-width:24rem; }
+#reduction-choice label { display:grid; gap:.3rem; }
+#reduction-check { margin-bottom:.65rem; }
+#reduction-code-panel { max-height:16rem; overflow:auto; }
+#reduction-code-panel code { min-width:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+#reduction-explanations .worked-explanation p { margin:.35rem 0 .55rem; }
+#reduction-explanations strong { color:var(--accent); }
+#reduction-blocks { grid-template-columns:repeat(auto-fit,minmax(78px,1fr)); }
+#reduction-blocks button { min-height:74px; }
+#reduction-slots { grid-template-columns:repeat(auto-fill,minmax(56px,1fr)); }
+#reduction-slots button { height:76px; }
+#reduction-slots button[data-role="Unset"],#reduction-slots button[data-role="Zero pad"] { border-style:dashed; background:var(--paper); }
+#reduction-slots button[data-role="Add"] { background:var(--accent-soft); }
+#reduction-slots button[data-partner="true"] { box-shadow:inset 0 0 0 2px var(--accent); }
+#reduction-slots button[aria-pressed="true"] { outline:3px solid var(--ink); outline-offset:-1px; }
+#reduction-slots button:focus-visible { outline:3px solid var(--ink); outline-offset:1px; }
+#reduction-total { min-height:3lh; margin:.35rem 0; }
+#reduction-selected,#reduction-origins { margin:.35rem 0; overflow-wrap:anywhere; }
+#reduction-observed { border-inline-start:2px solid var(--accent); padding-inline-start:.65rem; }
+.reduction-trace button[data-index],#reduction-slots,#reduction-blocks,#reduction-block-title { scroll-margin-top:5rem; }
+@media(min-width:800px){#reduction-total{min-height:1lh;}}
+@media(max-width:520px){#reduction-code-panel .worked-line-number {display:none;}}

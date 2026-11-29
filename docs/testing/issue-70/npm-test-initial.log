@@ -1,0 +1,181 @@
+
+> cuda-python-lab@0.1.0 test
+> npm run build && node --test --test-concurrency=1 --test-timeout=180000 tests/deployment-assets.test.mjs tests/shared-style.test.mjs tests/code-runner.test.mjs tests/offline.test.mjs tests/browser.test.mjs tests/lifecycle.test.mjs tests/learner-work.test.mjs tests/workbench.test.mjs tests/thread-map.test.mjs tests/grid-stride.test.mjs tests/first-value-connectors.test.mjs tests/transfer-trace.test.mjs tests/coalescing.test.mjs tests/lesson-interactions.test.mjs tests/divergence.test.mjs tests/reduction.test.mjs
+
+
+> cuda-python-lab@0.1.0 build
+> node scripts/build.mjs
+
+Built 17 lessons in /workspace/cuda-70-regression/dist/
+✔ course location shares the outline row across routes, sizes and themes (15164.390258ms)
+ℹ Browser: 159.0.8154.6
+✖ every case exports a CUDA notebook containing its complete program (5681.929925ms)
+ℹ Browser: 159.0.8154.6
+✔ the full first program is keyboard accessible and edits reach both exports (1839.14493ms)
+ℹ Browser: 159.0.8154.6
+✔ notebook and whole-work backup preserve independent and shared programs (1895.474215ms)
+ℹ Browser: 159.0.8154.6
+✔ case changes preserve the shared kernel and the host draft for each case (2551.476819ms)
+ℹ Browser: 159.0.8154.6
+✔ kernel-only drafts reopen with main and can still be restored (2404.453242ms)
+ℹ Browser: 159.0.8154.6
+✔ architecture walkthroughs play with captions and expose transcripts by keyboard (10682.633614ms)
+ℹ Browser: 159.0.8154.6
+✔ the GPU appendix gives notebook setup, investigations and the occupancy worksheet (1935.373926ms)
+ℹ Browser: 159.0.8154.6
+✔ optional compiler lab exports an MLIR notebook and names the quantities to compare (1076.724785ms)
+ℹ Browser: 159.0.8154.6
+✔ row-major offsets and aligned versus shifted sectors (2.173699ms)
+✔ transpose warp groups with actual block width, pitches and edge guard (0.665973ms)
+✔ complete printed values and original slice match independent CPU oracle (1.12466ms)
+✔ actual output probes and notebook questions distinguish starter, slice, custom and analytical reasoning (38.313373ms)
+✔ accessible model controls, case independence, prediction and real simulator interpretation (13888.64542ms)
+ℹ Browser: 159.0.8154.6
+✔ reuses one worker across clients, while messages/results belong to each current run (6.102692ms)
+✔ idle release counts from completion and never interrupts a running job (0.62977ms)
+✔ explicit stop cancels the owner, ignores late replies and allows a fresh worker (0.374023ms)
+✔ timeout and crashes release memory and next run can start again (0.536102ms)
+✔ a second client cannot replace the busy job, and detaching another client cannot cancel it (0.425478ms)
+✔ manual startup prepares without running code, and compile errors keep the toolchain ready (0.394633ms)
+✔ Compile during manual startup waits, then runs automatically on the same worker (0.552165ms)
+✔ stopping or detaching a queued compile cancels startup without running that code (0.495441ms)
+✔ startup errors reach the queued compile without leaving an editor waiting (0.48813ms)
+✔ default idle policy is thirty minutes and settings keep the last completion as the deadline origin (0.556001ms)
+✔ shortening an expired idle policy releases memory; changing it during a run does not interrupt code (0.52128ms)
+✔ telemetry updates allocation without completing a job; elapsed time includes queued startup and survives memory release (1.301752ms)
+✔ Python program errors keep the toolchain and do not count as completed runs (0.260435ms)
+✔ only infrastructure download failures emit runtime recovery (0.231882ms)
+✔ a worker import failure during startup opens infrastructure recovery (0.291771ms)
+✔ unchanged builds keep compiler and GPU archive bytes stable across build times (3370.437402ms)
+✔ retention verifies prior bytes, keeps a bounded history and rejects corruption (20.488156ms)
+✔ an open lesson runs after deployment; an expired runtime recovers without losing 43 or the prior result (43652.73032ms)
+ℹ Browser: 159.0.8154.6
+✔ equal signed multisets, all lane memberships, full warps, masks and output values (5.550262ms)
+✔ direct lane selection, source identity, preparation and exact run evidence at tablet width (15447.478564ms)
+ℹ Browser: 159.0.8154.6
+✔ first-value connectors clear one another, arrowheads, labels and unrelated objects at every stage (13398.830309ms)
+ℹ Browser: 159.0.8154.6
+ℹ 320 light [{"between":["code","data"],"gap":77.26122381202629}]
+ℹ 320 dark [{"between":["code","data"],"gap":77.26122381202629}]
+ℹ 390 light [{"between":["code","data"],"gap":83.8999411071645}]
+ℹ 390 dark [{"between":["code","data"],"gap":83.8999411071645}]
+ℹ 820 light [{"between":["code","data"],"gap":134.64938307367538}]
+ℹ Prior wide route [{"between":["code","data"],"gap":-1.9076037906137184}]
+ℹ 820 dark [{"between":["code","data"],"gap":134.64938307367538}]
+ℹ 1440 light [{"between":["code","data"],"gap":134.64938307367538}]
+ℹ 1440 dark [{"between":["code","data"],"gap":134.64938307367538}]
+✔ grid and block-width stride agree with independent modular arithmetic for every thread and element (5.587557ms)
+✔ a simulator array comparison cannot hide a repeated visit or certify another cell (0.748194ms)
+✔ the visit map, preview, shared kernel, prediction and undo agree with the open editor (5339.310362ms)
+ℹ Browser: 159.0.8154.6
+✔ stale lessons survive both write and close orders in a fresh third tab (10243.39649ms)
+ℹ Browser: 159.0.8154.6
+ℹ {"reverse":false,"marker":"# Original vector marker","caseAnswers":{"vector-add":{"partial-32":"Index 32 belongs to block 1"},"stencil":{"direct":"Boundary reads the halo"}}}
+ℹ {"reverse":true,"marker":"# Original vector marker","caseAnswers":{"stencil":{"direct":"Boundary reads the halo"},"vector-add":{"partial-32":"Index 32 belongs to block 1"}}}
+✔ contending kernel, host, prediction, completion and case writes merge and restore/undo round-trips (47939.30696ms)
+ℹ Browser: 159.0.8154.6
+ℹ Vector export matched the executed source byte for byte; GPGPU-Sim output: [3,6,9,12,15,18,21,24,27,30,33,36,39,42,45,48,51,54,57,60,63,66,69,72,75,78,81,84,87,90,93,96,99]
+ℹ Vector export matched the executed source byte for byte; GPGPU-Sim output: [-1,-2,-3,-4,-5,-6,-7,-8,-9,-10,-11,-12,-13,-14,-15,-16,-17,-18,-19,-20,-21,-22,-23,-24,-25,-26,-27,-28,-29,-30,-31,-32,-33]
+ℹ Fresh case 0 and 1 exports matched the complete expected programs byte for byte, including the shared kernel and separate case host markers.
+✔ same draft and prediction retain both versions, including a keyboard-accessible recovery copy (3355.856449ms)
+ℹ Browser: 159.0.8154.6
+ℹ Second full program and answer reopened. Export retained first full program and answer. Review, copy and removal controls reached by keyboard.
+✔ quota and denied writes retain in-memory work, allow export, warn before unload and retry (4929.332557ms)
+ℹ Browser: 159.0.8154.6
+ℹ QuotaExceededError: tab export contained complete code and prediction; fresh tab was empty before retry and exact after retry.
+ℹ SecurityError: tab export contained complete code and prediction; fresh tab was empty before retry and exact after retry.
+✔ legacy v1 work and stale per-window handoff import once without replacing newer work (847.147152ms)
+ℹ Browser: 159.0.8154.6
+ℹ Legacy-only answer, result and undo retained. Durable code, answer and completion retained. Stale answer available once in recovery.
+✔ full history leaves the next edit pending until a learner frees space (1272.269401ms)
+ℹ Browser: 159.0.8154.6
+✔ a stale tab preserves actual GPGPU-Sim outputs for both cases (16191.948771ms)
+ℹ Browser: 159.0.8154.6
+ℹ GPGPU-Sim · 33 elements · 32 threads per block · out = [3.0, 6.0, 9.0, 12.0, 15.0, 18.0, 21.0, 24.0, 27.0, 30.0, 33.0, 36.0, 39.0, 42.0, 45.0, 48.0, 51.0, 54.0, 57.0, 60.0, 63.0, 66.0, 69.0, 72.0, 75.0, 78.0, 81.0, 84.0, 87.0, 90.0, 93.0, 96.0, 99.0]
+ℹ GPGPU-Sim · 33 elements · 16 threads per block · out = [3.0, 6.0, 9.0, 12.0, 15.0, 18.0, 21.0, 24.0, 27.0, 30.0, 33.0, 36.0, 39.0, 42.0, 45.0, 48.0, 51.0, 54.0, 57.0, 60.0, 63.0, 66.0, 69.0, 72.0, 75.0, 78.0, 81.0, 84.0, 87.0, 90.0, 93.0, 96.0, 99.0]
+✔ a previous release writing the v1 record cannot erase a transactional save (1047.642284ms)
+ℹ Browser: 159.0.8154.6
+✔ interruption between the v1 mirror and the final database commit retains both answers (1368.301346ms)
+ℹ Browser: 159.0.8154.6
+✔ review tracks the effective case and prediction, leaves focus intact and validates the preview (11330.848448ms)
+ℹ Browser: 159.0.8154.6
+✔ loading a reviewed version cannot replace edits made while its database read waits or fails (1042.92092ms)
+ℹ Browser: 159.0.8154.6
+✔ guided preparation preserves dirty work across contention, storage denial, undo and reopen (38525.545324ms)
+ℹ Browser: 159.0.8154.6
+✔ case answers remain separate and an ambiguous legacy answer stays available (1418.964153ms)
+ℹ Browser: 159.0.8154.6
+✔ undo restores the independent complete program and the displaced shared kernel as one transaction (38868.1662ms)
+ℹ Browser: 159.0.8154.6
+ℹ After failed undo the checkpoint retained both prepared fields. Retry restored the original shared draft and both serialized complete programs byte for byte; both fresh case exports matched.
+ℹ A stale Undo was blocked. After explicit review/load, Undo disclosed its cross-case scope, restored both original effective sources and retained the exact newer kernel in the recovery archive and swap slot.
+✔ an earlier text-only preparation slot reopens a markerless file without guessing a shared kernel (1831.513696ms)
+ℹ Browser: 159.0.8154.6
+ℹ Both a complete markerless file and an empty legacy program reopened byte for byte, preserved the current shared kernel and swapped back to the inherited program.
+✔ undo of an older split program discloses and archives a different current shared kernel (843.16854ms)
+ℹ Browser: 159.0.8154.6
+ℹ The older split slot identified its unknown installation history, restored the earlier kernel across cases and archived the exact displaced kernel.
+✔ direct tablet exploration highlights actual relationships without menu or page jumps (2013.558006ms)
+ℹ Browser: 159.0.8154.6
+✔ transfer allocations stay in fixed positions and local active statement is fully shown (8443.51421ms)
+ℹ Browser: 159.0.8154.6
+✔ manual startup introduces the runner once, retains it between lessons, and releases memory without losing work (11892.697451ms)
+ℹ Browser: 159.0.8154.6
+✔ a pending prediction raises a real unload warning and survives cancelled reload (731.301781ms)
+ℹ Browser: 159.0.8154.6
+✔ verified offline course survives a new tab, lesson navigation, two-tab update/restart and removal (40582.68289ms)
+ℹ Browser: 159.0.8154.6
+✔ release pins the SPA assets and verifies every offline resource (31.952072ms)
+✔ all reduction stages preserve lane ownership, pre-step operands, provenance and barrier membership (6.316342ms)
+✔ direct selection, phase barriers, real partials, learner notes, source withdrawal and undo (14144.036035ms)
+ℹ Browser: 159.0.8154.6
+✔ the bare homepage orients visitors and the start link preserves saved lesson work (825.196386ms)
+ℹ Browser: 159.0.8154.6
+✔ all lesson topic references and shared ending components are present (5086.877409ms)
+ℹ Browser: 159.0.8154.6
+✔ completion survives stale snapshots and concurrent edits in another tab (5417.695372ms)
+ℹ Browser: 159.0.8154.6
+✔ logical owners agree with an independent enumeration of every block, local thread and cell (5.887589ms)
+✔ a selected observation cannot certify another cell or conceal a disagreement (0.414872ms)
+✔ the mapper protects source identity, host-only ownership and scoped predictions (1513.322152ms)
+ℹ Browser: 159.0.8154.6
+✔ the retired player leaves the first lesson, its complete worked program and every other recording available (734.53076ms)
+ℹ Browser: 159.0.8154.6
+✔ prepared affine programs keep allocations and accesses separate from copy payload (3.132093ms)
+✔ walkthrough and preparation track current case and preserve edited program and prediction (1655.159607ms)
+ℹ Browser: 159.0.8154.6
+✔ host creation, directional copies and source highlights follow the starter in both cases (1378.402096ms)
+ℹ Browser: 159.0.8154.6
+✔ each supported complete program models three separate arrays at each source line (2.390859ms)
+✔ the phone walkthrough follows the complete starter without jumping or altering a draft (1523.373646ms)
+ℹ Browser: 159.0.8154.6
+✔ portrait lessons present one task and prediction before the full-width editor (1063.184333ms)
+ℹ Browser: 159.0.8154.6
+ℹ tests 75
+ℹ suites 0
+ℹ pass 74
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 422472.741563
+
+✖ failing tests:
+
+test at tests/browser.test.mjs:99:1
+✖ every case exports a CUDA notebook containing its complete program (5681.929925ms)
+  AssertionError [ERR_ASSERTION]: reduction
+      at file:///workspace/cuda-70-regression/tests/browser.test.mjs:121:21
+      at runNextTicks (node:internal/process/task_queues:65:5)
+      at process.processImmediate (node:internal/timers:541:9)
+      at async runBrowser (file:///workspace/cuda-70-regression/tests/browser.test.mjs:18:3)
+      at async TestContext.<anonymous> (file:///workspace/cuda-70-regression/tests/browser.test.mjs:100:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
