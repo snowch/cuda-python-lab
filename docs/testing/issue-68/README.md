@@ -2,6 +2,8 @@
 
 [Specification #68](https://github.com/snowch/cuda-python-lab/issues/68) · [PR #69](https://github.com/snowch/cuda-python-lab/pull/69). Baseline: actual merged main `37bc2db3f0f3b0a2d829bfa7db4c7d406d096443`, including #66/#67. Final production source: [`d6211136809bf0ffd9bc41d3320973bafd6ffde2`](https://github.com/snowch/cuda-python-lab/commit/d6211136809bf0ffd9bc41d3320973bafd6ffde2). Scope is the existing divergence lesson; no other lesson expansion, simulator or storage schema changes.
 
+[Correction evidence for the independent review](review/README.md) includes the updated prediction flow, fresh screenshots, and exact-source runs. The remainder of this page records the initial implementation.
+
 ## Learning and design review
 
 The audit [A04/D03](../../course-audit/README.md), [approved roadmap](../../course-audit/roadmap.md) and [divergence lesson finding](../../course-audit/lessons.md) identify a confound in a controlled timing comparison: the old cases had equal sign counts but **different signed magnitudes**. The course now constructs `[-1, 2, -3, 4, …, -63, 64]` and stable-partitions its identical values into negatives followed by positives. Both shapes are 64 float32 values and 64 float32 outputs, two blocks of 32 threads. The signed input and mapped output multisets are equal. All 64 lane memberships are independently checked in the unit tests. Old case IDs `alternating` and `grouped`, routes and native investigation remain unchanged.
