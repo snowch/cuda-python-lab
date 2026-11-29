@@ -32,7 +32,7 @@ try{
    return readFile(await d.path(),'utf8');
   }
   async function config(blocks,width,cancel,initial){
-   await id('map-inputs').evaluate(d=>d.open=true);
+   assert.ok(await id('map-inputs').isVisible());
    await id('map-launch').selectOption(blocks+' × '+width);await id('map-pair').selectOption(cancel?'cancel':'starter');await id('map-initial').selectOption(String(initial));
    if(await id('map-preview').innerText()!=='Controls match the open Python.'){
     await id('map-apply').click();await id('map-preview').filter({hasText:'Controls match the open Python.'}).waitFor();
@@ -53,7 +53,7 @@ try{
    }
    const active=owners.filter(Boolean).length;
    const notes=n+' elements, '+blocks+' × '+width+', last sum '+expected.at(-1)+', initial '+initial+': I predict a printed tail of '+simulatedReference.at(-1)+'.';
-   await id('map-predict').press('Enter');await id('prediction').fill(notes);
+   await id('prediction').fill(notes);
    await id('compare-prediction').press('Enter');
    assert.equal(await page.locator(':focus').getAttribute('id'),'prediction');
    assert.equal(await id('prediction').inputValue(),notes);
@@ -63,7 +63,7 @@ try{
    const result=await page.evaluate(i=>JSON.parse(localStorage.getItem('cuda-python-lab-v1')).results['vector-add'][i],ci);
    const stdout=await id('run-output').innerText();assert.equal(result.output,stdout);assert.ok(result.ptx.includes('.entry'));
    assert.deepEqual(JSON.parse(stdout.slice('out = '.length)),simulatedReference);
-   await id('map-step').selectOption('3');await id('map-element').selectOption(String(n-1));
+   await id('map-array').locator('[data-index="'+(n-1)+'"]').click();
    assert.match(await id('map-counts').innerText(),new RegExp(active+' active · '+skipped+' skip.*'+(n-active)+' uncovered'));
    assert.ok((await id('map-observed').innerText()).includes('printed out['+(n-1)+'] = '+simulatedReference.at(-1)+'.'));
    log.push({fixture:f.id,file,sourceSHA256:hash(result.source),ptxSHA256:hash(result.ptx),status:result.status,stdout,arithmeticReference:expected,launchReference:simulatedReference,modeled:{blocks,width,n,initial,cancel,active,launched:blocks*width,skipped,covered:active,uncovered:n-active,lastOwner:owners.at(-1)},question:await id('prediction-prompt').innerText(),note:notes});

@@ -69,12 +69,13 @@ test('the visit map, preview, shared kernel, prediction and undo agree with the 
   await id('prediction').fill(note);
   const saved=()=>id('work-status').filter({hasText:'Learner work saved'}).waitFor();
   await saved();
-  await id('stride-step').selectOption('2');
+  await page.getByRole('button',{name:'Next visit'}).press('Enter');
+  await page.getByRole('button',{name:'Next visit'}).press('Enter');
   assert.match(await id('stride-guard').innerText(),/19 < 35 is true.*40/);
   await page.getByRole('button',{name:'Next visit'}).press('Enter');
   assert.match(await id('stride-guard').innerText(),/35 < 35 is false/);
-  await id('stride-line').press('Enter');
-  assert.equal(await page.evaluate(()=>getSelection().toString()),'for i in range(first, n, stride):');
+  assert.equal((await id('stride-code').locator('.current-line').innerText()).trim(),'for i in range(first, n, stride):');
+  assert.equal(await id('stride-body').locator('select').count(),0);
 
   assert.equal(await id('stride-apply').isVisible(),true);
   assert.equal(await id('program-options').evaluate(el=>el.open),false);
@@ -93,6 +94,8 @@ test('the visit map, preview, shared kernel, prediction and undo agree with the 
     'Block 0, thread 3 (global 3) visits 3, 7, 11, 15, 19, 23, 27, 31.',
     'Block 1, thread 3 (global 7) visits 7, 11, 15, 19, 23, 27, 31.',
   ]);
+  assert.deepEqual(await id('stride-blocks').locator('[aria-pressed="true"]').evaluateAll(els=>els.map(e=>Number(e.dataset.index))),[3,7]);
+  assert.equal(await id('stride-stage').innerText(),'Inspect owners');
   // The faulty multiplication changes the shared kernel. Confirm another
   // case inherits it, then confirm undo restores the former shared source.
   await id('case').selectOption('2');
@@ -119,13 +122,9 @@ test('the visit map, preview, shared kernel, prediction and undo agree with the 
   assert.equal(await id('prediction-label').textContent(),'Your prediction');
   assert.match(await id('stride-counter-note').textContent(),/starts at zero.*atomic increment counts every addition/);
   assert.equal(await id('stride-counter-note').isVisible(),true);
-  await id('stride-line').press('Enter');
-  assert.equal(await page.evaluate(()=>{
-    const selection=getSelection(), line=selection.anchorNode.parentElement.closest('.cm-line');
-    const diagnostic=[...document.querySelectorAll('.cm-line')].find(el=>el.textContent.startsWith('def count_visits'));
-    return selection.toString()==='first = cuda.grid(1)' &&
-      !!(diagnostic?.compareDocumentPosition(line) & Node.DOCUMENT_POSITION_FOLLOWING);
-  }),true,'A matching line in the inactive multiplication kernel must not steal focus.');
+  assert.match(await id('stride-code').innerText(),/cuda.atomic.add\(out, i, 1\)/);
+  assert.doesNotMatch(await id('stride-code').innerText(),/out\[i\] = values/);
+  assert.match(await id('stride-code').locator('.current-line').first().innerText(),/first = cuda.grid/);
 
   await saved();
   await reviewPreparation(page);
