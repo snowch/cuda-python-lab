@@ -59,6 +59,7 @@ try {
     assert.ok(await get(page,'run').isVisible());
     assert.equal(await page.locator('.matmul-trace select').count(),1);
     assert.equal(await page.locator('#mat-reveal [data-next], #mat-reveal [data-prev]').count(),2);
+    await snap('prediction-question',get(page,'mat-question'));
     await snap('prediction',summary(page));
     await summary(page).scrollIntoViewIfNeeded();
     await summary(page).focus();

@@ -1,0 +1,13 @@
+Browser: 156.0.8078.79
+Verified ten rendered matmul journeys, five real simulator runs, and native 200% zoom in both themes.
+Browser: 156.0.8078.79
+320 light fresh rectangle and all nine edge stages without clipped cells or root overflow
+320 dark fresh rectangle and all nine edge stages without clipped cells or root overflow
+390 light fresh rectangle and all nine edge stages without clipped cells or root overflow
+390 dark fresh rectangle and all nine edge stages without clipped cells or root overflow
+820 light fresh rectangle and all nine edge stages without clipped cells or root overflow
+820 dark fresh rectangle and all nine edge stages without clipped cells or root overflow
+1024 light fresh rectangle and all nine edge stages without clipped cells or root overflow
+1024 dark fresh rectangle and all nine edge stages without clipped cells or root overflow
+1440 light fresh rectangle and all nine edge stages without clipped cells or root overflow
+1440 dark fresh rectangle and all nine edge stages without clipped cells or root overflow
