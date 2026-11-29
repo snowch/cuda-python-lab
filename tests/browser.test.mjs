@@ -105,7 +105,9 @@ test("every case exports a CUDA notebook containing its complete program", async
       const starter = standaloneProgram(kernel, lesson.cases[0]);
       const excerpts = await page.locator(".lesson-excerpt code").allTextContents();
       if (slug === "first-value") assert.equal(await page.locator("#worked-python").textContent(),starter.trimEnd());
-      else if (slug === "vector-add") {
+      else if (slug === "divergence") {
+        assert.equal(await page.locator("#divergence-code").textContent(),kernel.trimEnd()+"\n\n# Host launch\n"+starter.split("\n").find(line=>line.trim().startsWith("kernel[")).trim());
+      } else if (slug === "vector-add") {
         const code=await page.locator("#map-code").textContent();
         assert.equal(code,kernel.trimEnd()+"\n\n# Host launch\n"+starter.split("\n").find(line=>line.trim().startsWith("kernel[")).trim());
       }

@@ -506,3 +506,31 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
 
 /* The sticky walkthrough panel must not hide a focused or inspected tile. */
 .stride-map .logical-tiles button, .stride-map #stride-blocks, .stride-map #stride-array { scroll-margin-top:5rem; }
+
+/* Warp membership is spatial; no artificial time steps or hardware trace. */
+.divergence-map .worked-source code { min-width:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+.divergence-map .worked-line { max-width:100%; }
+.divergence-map .worked-body > p { margin:.35rem 0 .65rem; }
+.divergence-map .worked-body > p strong { color:var(--accent); }
+#divergence-choice { margin:.6rem 0; max-width:24rem; }
+#divergence-choice label { display:grid; gap:.3rem; }
+#divergence-predict { margin:.45rem 0 0; }
+#divergence-check { margin-bottom:.65rem; border-bottom:1px solid var(--line); }
+#divergence-counts, #divergence-warps { display:grid; grid-template-columns:1fr; gap:.7rem; }
+#divergence-counts section, #divergence-warps section { min-width:0; }
+#divergence-counts h3, #divergence-warps h3 { font-size:1rem; margin:.1rem 0; }
+#divergence-counts p { margin:.3rem 0; }
+#divergence-warps button[data-path="negative"] { border-style:dashed; background:var(--paper); }
+#divergence-warps button[data-related="true"] { box-shadow:inset 0 0 0 2px var(--accent); background:var(--accent-soft); }
+#divergence-warps button[aria-pressed="true"] { outline:3px solid var(--ink); outline-offset:0; }
+.divergence-mask { white-space:pre-wrap; overflow-wrap:anywhere; font:.78rem/1.5 var(--mono); }
+#divergence-observed { border-left:2px solid var(--accent); padding-inline-start:.65rem; }
+#divergence-ptx-lines,#divergence-proposal,#divergence-count-source { white-space:pre-wrap; overflow-wrap:anywhere; max-height:20rem; overflow:auto; }
+@media(min-width:800px){#divergence-counts,#divergence-warps{grid-template-columns:1fr 1fr;}}
+@media(max-width:520px){.divergence-map .worked-line-number{display:none;}}
+
+.divergence-selection { min-height:2lh; }
+@media(max-width:389px){.divergence-selection { min-height:3lh; }}
+@media(min-width:820px){.divergence-selection { min-height:1lh; }}
+
+#divergence-experiment code { overflow-wrap:anywhere; white-space:normal; }

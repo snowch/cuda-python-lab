@@ -69,7 +69,13 @@ try{
    await page.locator('#run').click();await page.locator('#run-status').filter({hasText:'Ran in GPGPU-Sim.'}).waitFor({timeout:90000});
    const output=await page.locator('#run-output').innerText(), actual=values(output);
    if(task==='race'){assert.equal(actual.length,4);assert.ok(actual[2]>=1 && actual[2]<=32);assert.deepEqual([actual[0],actual[1],actual[3]],[0,0,0]);}
-   else if(auditRow){const ref=audit[auditRow-1];assert.equal(ref.fixture,fixture.label);close(actual,values(ref.output));assert.equal(output.split('\n').slice(1).join('\n'),ref.output.split('\n').slice(1).join('\n'));}
+   else if(auditRow&&slug==='divergence'&&fixture.id==='grouped'){
+     // Issue #68: the historical audit grouped different signed magnitudes.
+     // Independently generate the controlled permutation and check every result.
+     const inputs=Array.from({length:32},(_,i)=>-(2*i+1)).concat(Array.from({length:32},(_,i)=>2*i+2));
+     close(actual,inputs.map(x=>x<0?x/4:x));
+     assert.equal(output.split('\n').slice(1).join('\n'),auditRow===18?'32 0':'');
+   } else if(auditRow){const ref=audit[auditRow-1];assert.equal(ref.fixture,fixture.label);close(actual,values(ref.output));assert.equal(output.split('\n').slice(1).join('\n'),ref.output.split('\n').slice(1).join('\n'));}
    else close(actual,fixture.expected);
    await page.waitForFunction(({slug,id,expected})=>Object.values(JSON.parse(localStorage.getItem('cuda-python-lab-v1')).results[slug]).some(r=>r.source===expected && r.caseId===id),{slug,id:fixture.id,expected});
    return {auditRow,sourceSha256:hash(expected),status:'Ran in GPGPU-Sim.',output};
@@ -91,7 +97,7 @@ try{
      checks.push({slug,fixture:fixture.id,task:'pristine',...r});
    }
    for(const task of tasks){
-     if(['first-value','vector-add','grid-stride','transfers','coalescing'].includes(slug)) await reviewPreparation(page);
+     if(['first-value','vector-add','grid-stride','transfers','coalescing','divergence'].includes(slug)) await reviewPreparation(page);
      await page.locator('#guided-task').selectOption(task.id);
      const index=l.cases.findIndex(c=>c.id===task.fixture),fixture=l.cases[index];
      assert.equal(await page.locator('#case').inputValue(),String(index));

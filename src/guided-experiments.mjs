@@ -141,7 +141,6 @@ const questions = {
   'grid-stride': {'stride-8':'With eight threads and 35 elements, which indices does global thread 3 visit?', 'short-7':'With seven elements and sixteen launched threads, how many threads enter the loop?'},
   transfers:{'affine-33':'With 33 float32 values per array, how many logical bytes do the two input copies and one output copy request?', 'affine-8':'For eight float32 elements in each of x, y and out, how many bytes cross between host and device in total?'},
   coalescing:{narrow:transposePrediction(5,13)},
-  divergence:{alternating:'In the alternating case, how many lanes in each 32-thread block take the negative path?', grouped:'With 32 negatives followed by 32 positives, which block takes the negative path?'},
   reduction:{'tail-19':'Which inputs reach the last partial sum when 19 values are reduced in eight-thread blocks?', 'wide-39':'How many inputs contribute to each partial sum with 39 inputs and 32 threads per block?'},
   histogram:{balanced:'With 32 tokens distributed evenly over four bins, what do you expect in counts[2]?'},
   scan:{weights:'For the thirteen weights in values_host, what should the final inclusive total equal?'},

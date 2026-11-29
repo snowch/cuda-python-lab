@@ -1,3 +1,4 @@
+import {alternatingValues,groupedValues} from "./divergence-model.mjs";
 import {transposePrediction} from "./coalescing-model.mjs";
 
 const range = (length) => Array.from({ length }, (_, i) => i);
@@ -250,23 +251,23 @@ export const lessons = {
   divergence: {
     sourceTarget: "if x < 0:",
     title: "When threads take different branches",
-    summary: "Compare how two arrangements of the same number of negative and positive inputs affect groups of GPU threads.",
+    summary: "Reorder the same 64 signed values and compare which lanes take each path.",
     intro: [
-      "A branch is a choice between paths, such as the if and else parts of an if statement. Warp divergence occurs when threads in one warp take different paths. A GPU can run a path with only the lanes that chose it active.",
+      "A warp is a group of 32 CUDA threads on NVIDIA GPUs. A lane is a thread’s position within its warp. Each 32-thread block in this example contains one warp. A branch chooses a path through code. Warp divergence occurs when lanes in the same warp choose different paths.",
       { label: "Choose a path for each input", from: "x = values[i]", through: "out[i] = x" },
-      "Each block in these cases has one warp. The kernel scales negative inputs by 0.25 and leaves positive inputs unchanged, so the output sign tells you which path each thread took.",
+      "The kernel multiplies negative inputs by positive 0.25, preserving their sign, and copies nonnegative inputs unchanged. Here the output sign tells you which path the lane took.",
     ],
-    predict: "Both cases have 64 inputs. Alternating signs switches between negative and positive, starting with a negative value. Grouped signs puts the negative values first, then the positive values, 32 of each. How many lanes in Block 0 take the negative path in each case? How many blocks contain both paths?",
+    predict: "What first two values will the starter print? With the count edit, how many negative outputs will it report for Blocks 0 and 1?",
     exercise: [
       "Run Alternating signs. Compare the first two inputs, −1 and 2, with the first two output values. Which input was multiplied by 0.25?",
       "In main(), add print(np.count_nonzero(result[:32] < 0), np.count_nonzero(result[32:] < 0)) just before return result. The first count is for Block 0 and the second for Block 1.",
-      "Run Grouped signs and repeat the count. In which case does a warp have lanes that take both paths?",
+      "Run Grouped signs, whose first two inputs are −1 and −3, and repeat the count. In which case does a warp have lanes that take both paths?",
     ],
-    explain: "Alternating signs puts 16 lanes on each path in both warps. Grouped signs puts all 32 negative values in Block 0 and all 32 positive values in Block 1. A timing difference on a GPU depends on the compiled instructions and the work on each path.",
+    explain: "Reordering the inputs leaves the overall sign counts unchanged. The lane model shows how rearranging those inputs can change which lanes take each path. When the paths need different instructions, a warp may execute one path’s instructions with the other lanes inactive. Fewer lanes then do useful work on those instructions. A uniform warp avoids this mixed-path effect. The compiler can lower the source condition using a branch or predicated instructions. These source-level masks do not measure instruction issue order, reconvergence, or timing.",
     native: "For a controlled timing comparison, use equally sized inputs with the same values reordered. Inspect the compiled instructions before attributing a timing difference to the branch.",
     cases: [
-      caseOf("alternating", "Alternating signs", divergence(range(64).map((i) => (i + 1) * (i % 2 ? 1 : -1)))),
-      caseOf("grouped", "Grouped signs", divergence(range(64).map((i) => (i + 1) * (i < 32 ? -1 : 1)))),
+      caseOf("alternating", "Alternating signs", divergence(alternatingValues())),
+      caseOf("grouped", "Grouped signs", divergence(groupedValues())),
     ],
   },
   reduction: {

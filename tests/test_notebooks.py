@@ -14,7 +14,17 @@ from IPython.core.interactiveshell import InteractiveShell
 
 ROOT = Path(__file__).resolve().parents[1]
 SUITE = {l["slug"]: l for l in json.loads(subprocess.check_output(["node", "scripts/test-cases.mjs"], cwd=ROOT))}
-LEDGER = [json.loads(line) for line in (ROOT / "docs/testing/issue-45/guided-runs.jsonl").read_text().splitlines()]
+# Keep historical audit evidence immutable. Issue #68 changes only the grouped
+# signed input order, so replace exactly those two records with new real runs.
+HISTORICAL = (ROOT / "docs/testing/issue-45/guided-runs.jsonl").read_text().splitlines()
+REVISED = (ROOT / "docs/testing/issue-68/divergence-replay-v2.jsonl").read_text().splitlines()
+def record_key(row):
+    return row["slug"], row["fixture"], row["task"]
+replacements = {record_key(json.loads(line)): line for line in REVISED}
+assert len(REVISED) == 2 and set(replacements) == {("divergence", "grouped", "pristine"), ("divergence", "grouped", "group")}
+combined = [replacements.get(record_key(json.loads(line)), line) for line in HISTORICAL]
+assert combined == (ROOT / "docs/testing/issue-68/guided-runs-v2.jsonl").read_text().splitlines()
+LEDGER = [json.loads(line) for line in combined]
 
 
 def setup(book):
