@@ -37,7 +37,7 @@ export const softmaxMarkup=`<section class="value-trace softmax-trace" aria-labe
         <div class="worked-body">
           <div class="worked-explanations" id="soft-explanations"></div>
           <p id="soft-block"></p>
-          <p>Choose a lane or scratch slot. Each lane starts at its own column index and advances by 32 columns. Each scratch cell shows its value before and after the current step.</p>
+          <p>Choose a lane or scratch slot. Each lane starts at its own column index and advances by 32 columns. Each scratch cell shows rounded values before and after the step.</p>
           <div class="soft-trace-grids">
             <section><h4>Lanes</h4>${grid('lanes','Lanes in the selected block')}</section>
             <section><h4>Shared scratch</h4>${grid('scratch','Scratch slots before and after')}</section>
@@ -73,11 +73,12 @@ const phases={
     'The kernel stored only the partial sums in scratch. Each output uses the saved private maximum and the same shared denominator.'],
 };
 
-const fmt=value=>{
+const fmt=(value,digits=5)=>{
   if(value===null)return '—';
   if(Number.isNaN(value))return 'NaN';
   if(!Number.isFinite(value))return value<0?'−Inf':'Inf';
-  return (value!==0&&Math.abs(value)<.001?value.toExponential(3):String(Number(value.toPrecision(5)))).replaceAll('-','−');
+  if(Number.isInteger(value))return String(value).replace('-','−');
+  return (value!==0&&Math.abs(value)<.001?value.toExponential(Math.min(digits-1,3)):String(Number(value.toPrecision(digits)))).replaceAll('-','−');
 };
 
 export function softmaxVariant(program,starter){
@@ -203,7 +204,7 @@ export function mountSoftmax({find,lesson,fixture,starter,source,runState}){
     });
     slots.forEach((button,i)=>{
       button.dataset.partner=String(partner===i);
-      label(button,`Slot ${i}`,`${fmt(before[i])} → ${fmt(after[i])}`,`before ${fmt(before[i])}, after ${fmt(after[i])}${partner===i?', contributes to selected slot':''}`);
+      label(button,`Slot ${i}`,`${fmt(before[i],3)} → ${fmt(after[i],3)}`,`before ${fmt(before[i])}, after ${fmt(after[i])}${partner===i?', contributes to selected slot':''}`);
     });
     const visits=model.visits[lane];
     const visit=visits.length?`Lane ${lane} visits ${visits.length===1?'column':'columns'} ${visits.join(' and ')}.`:

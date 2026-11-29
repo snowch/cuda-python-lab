@@ -715,7 +715,10 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
   .soft-trace-grids { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
 }
 @media(min-width:1040px){#soft-columns { grid-template-columns:repeat(10,minmax(0,1fr)); }}
-@media(max-width:520px){#soft-code-panel .worked-line-number { display:none; }}
+@media(max-width:520px){
+  #soft-code-panel .worked-line-number { display:none; }
+  .soft-table th:last-child { width:28%; }
+}
 @media(max-width:450px){
   .softmax-trace .worked-toolbar { display:grid; grid-template:minmax(2.5rem,auto) auto / minmax(0,1fr); }
   .softmax-trace .worked-controls { justify-self:end; }

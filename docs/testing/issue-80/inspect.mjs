@@ -45,6 +45,13 @@ try{
     const errors=[];
     page.on('pageerror',error=>errors.push(error.message));
     const captures=[390,820].includes(width);
+    async function checkGeometry(){
+      const record=await geometry(page);
+      assert.equal(record.root,width);
+      assert.ok(record.minTarget>=24);
+      assert.deepEqual(record.clipped,[]);
+      return record;
+    }
     async function snap(name,target,block='center'){
       if(!captures)return;
       await target.evaluate((el,block)=>el.scrollIntoView({block}),block);
@@ -65,9 +72,7 @@ try{
     assert.ok(await get(page,'run').isVisible());
     assert.equal(await page.locator('.softmax-trace select').count(),1);
     assert.equal(await page.locator('#soft-reveal [data-next], #soft-reveal [data-prev]').count(),2);
-    const fresh=await geometry(page);
-    assert.equal(fresh.root,width);
-    assert.deepEqual(fresh.clipped,[]);
+    const fresh=await checkGeometry();
     await snap('prediction',get(page,'soft-question'));
     await summary(page).scrollIntoViewIfNeeded();
     await summary(page).focus();
@@ -91,9 +96,15 @@ try{
       assert.equal((await get(page,'soft-lanes').boundingBox()).y,pos.y);
       assert.ok(await button.evaluate(el=>el===document.activeElement));
       assert.ok(await code(page).evaluate(activeFits));
+      await checkGeometry();
     }
     async function tap(button){
-      await button.scrollIntoViewIfNeeded();
+      await button.evaluate(el=>el.scrollIntoView({block:'center'}));
+      await settle(page);
+      assert.ok(await button.evaluate(el=>{
+        const r=el.getBoundingClientRect();
+        return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('button')===el;
+      }));
       const box=await button.boundingBox();
       await page.touchscreen.tap(box.x+box.width/2,box.y+box.height/2);
       assert.equal(await button.getAttribute('aria-pressed'),'true');
@@ -125,7 +136,7 @@ try{
     await get(page,'soft-raw-comparison').locator('summary').press('Space');
     assert.match(await get(page,'soft-raw').innerText(),/denominator is 0.*quotient is NaN/);
     await snap('negative-raw',get(page,'soft-raw'));
-    const extreme=await geometry(page);
+    const extreme=await checkGeometry();
 
     await get(page,'case').selectOption('1');
     await cell(page,'columns',0).press('End');
@@ -133,13 +144,10 @@ try{
     assert.match(await get(page,'soft-lane-note').innerText(),/Lane 4 visits columns 4 and 36/);
     await tap(cell(page,'lanes',0));
     assert.match(await get(page,'soft-lane-note').innerText(),/Lane 0 visits columns 0 and 32/);
+    await snap('wide-lanes',get(page,'soft-lanes'));
     await snap('wide-visits',get(page,'soft-lane-note'));
-    const wide=await geometry(page);
-    for(const record of [extreme,wide]){
-      assert.equal(record.root,width);
-      assert.ok(record.minTarget>=24);
-      assert.deepEqual(record.clipped,[]);
-    }
+    const wide=await checkGeometry();
+    for(let i=0;i<13;i++)await step();
     await page.addScriptTag({path:axe});
     const violations=await page.evaluate(async()=>{
       const {violations}=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});
@@ -147,7 +155,7 @@ try{
     });
     assert.deepEqual(violations,[]);
     assert.deepEqual(errors,[]);
-    matrix.push({width,height,theme,fresh,extreme,wide,violations,predictionHidden:true,localFocus:true,keyboard:true,touch:true,reducedMotion:true});
+    matrix.push({width,height,theme,fresh,extreme,wide,violations,stageGeometry:true,predictionHidden:true,localFocus:true,keyboard:true,touch:true,reducedMotion:true});
     await page.close();
   }
 

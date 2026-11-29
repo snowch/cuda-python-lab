@@ -127,6 +127,8 @@ test('softmax reveals on demand and traces direct scratch, lane and column selec
   assert.match(await get('soft-scratch-note').innerText(),/Slot 8 goes from −Inf to 0/);
   await cell('rows',1).press('Enter');
   assert.match(await get('soft-normalization').innerText(),/maximum −1000/);
+  await get('soft-reveal').locator('[data-prev]').press('Enter');
+  assert.match(await cell('scratch',4).innerText(),/−1004 → −1004/);
   await get('soft-raw-comparison').locator('summary').press('Space');
   assert.match(await get('soft-raw').innerText(),/exponential is 0.*denominator is 0.*quotient is NaN/);
   await get('case').selectOption('1');
