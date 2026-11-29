@@ -123,7 +123,7 @@ node --version
 node --check docs/research/browser-performance/probe.mjs
 node docs/research/browser-performance/probe.mjs --oracle-only > /tmp/oracle.json
 node docs/research/browser-performance/probe.mjs --inspect-only > /tmp/artifact-inspection.json
-node docs/research/browser-performance/probe.mjs > /tmp/probe-runs.json
+node docs/research/browser-performance/probe.mjs > /tmp/probe-runs.jsonl
 ```
 
 The final two commands need the genuine bytes and Node WASM execution. Pass a vendor directory as an optional positional argument. Keep raw failures, including stderr. Do not treat a failed module load or unsupported opcode as a passing probe. The direct ABI runner's Emscripten instantiation, PTX syntax support, launch packet and fresh module behavior are unverified here. If the direct ABI fails despite correct artifact bytes, test the same two-load kernel through the existing browser runner and inspect emitted PTX; record which layer failed.
@@ -159,3 +159,29 @@ Recommended next bounded gate, after review of #59:
 ## 6. Verification and handoff limits
 
 Only this directory is in scope. No learner-facing pages changed, so rendered lesson/accessibility tests and instructional UI review are not applicable to this research-only patch. Normal CI remains unmodified; no course tests were run locally. Actual model: GPT-6.2; selected Astra/Sol configuration and effort unavailable to verify in this environment. Independent reviewer owns acceptance and merge. Required follow-up is concrete: obtain an executable checkout with the exact vendor assets, run the supplied inspection/execution commands, and attach actual stdout and errors. If reviewer accepts the source/binary feasibility decision with this blocker, do not silently mark actual probe execution complete.
+
+## 7. Review correction: durable failure evidence (29 November 2026)
+
+[Independent review](https://github.com/snowch/cuda-python-lab/pull/63#issuecomment-7247674832), finding 2: the correction at [1cd2ad8](https://github.com/snowch/cuda-python-lab/commit/1cd2ad8fe0cde209c1eb5a7475166511b16a4953) puts factory initialization inside the protected attempt, emits synchronous JSONL records as logs/launches occur, and exits nonzero with a stage-specific failure plus fatal record. The oracle and inspect-only modes still emit JSON on success. The earlier script hash in section 3 refers to the original version, not this correction.
+
+**Actual local verification:** reconstructed the exact 9,671-byte corrected probe source from GitHub; local Git blob hash `b73b70708c7cea43dddda8b3ce9de714dfe62e0e` matches the connector result at that commit. SHA-256 `88409784f0528684029eb1e44003cdde98c24c8cca0775106d4b2c331e5dbfd6`. Node v22.16.0, Linux x86_64. Syntax check and CPU oracle exit 0. Both intentionally failing reporting fixtures exit 1; these are synthetic failure-path tests, not simulator measurements.
+
+```sh
+node --check docs/research/browser-performance/probe.mjs
+node docs/research/browser-performance/probe.mjs --oracle-only > /tmp/oracle.json
+node docs/research/browser-performance/probe.mjs --fixture-factory-failure > /tmp/factory.jsonl
+# expected exit 1
+node docs/research/browser-performance/probe.mjs --fixture-later-failure > /tmp/later.jsonl
+# expected exit 1
+```
+
+Observed record sequences (parsed from actual stdout):
+
+| Fixture | Retained records | Exit |
+|---|---|---:|
+| factory | fixture-start; case-start; log stdout index 0; log stderr index 1; case-failed stage=factory logCount=2; fatal | 1 |
+| later | fixture-start; repeat 1 case-start, log, synthetic launch-result, case-complete; repeat 2 case-start, synthetic launch-result, stderr diagnostic, case-failed stage=kernel-launch-2 logCount=1; fatal | 1 |
+
+The failed real inspection attempt, `node /tmp/cuda59/probe.mjs --inspect-only /tmp/cuda59`, exited 1 and retained a JSONL fatal record with `Error: ENOENT: no such file or directory, open '/tmp/cuda59/gpgpu-sim.js.gz'`. A fresh checkout attempt using git ls-remote still failed DNS resolution (exit 128); no /workspace checkout is available. The direct raw-asset retrieval route was also unavailable. Therefore review finding 1 (genuine PTX launches and diagnostics) is still open. The successful [CI run 46208456908](https://github.com/snowch/cuda-python-lab/actions/runs/46208456908) was for the corrected script commit above; build and native-mlir succeeded, deploy skipped. CI does not run these standalone probes.
+
+**Minimal verification handoff requested:** in an existing checkout-capable environment, check out this PR head into an isolated worktree, run the oracle, inspect and full probe with the exact two vendor blobs, preserve stdout JSONL, stderr and exit status, and return those artifacts to the research reviewer/agent. If direct ABI execution fails with verified assets, try the existing browser runner with an equivalent two-load kernel, recording actual emitted PTX, output and failure stage. No shared CI/runtime changes or performance-counter claims are authorized. This is a request for execution evidence only, not for another agent to take over the research branch. Until evidence arrives, keep #59 and this PR pending.
