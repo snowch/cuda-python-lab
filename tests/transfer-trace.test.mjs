@@ -46,7 +46,7 @@ test('walkthrough and preparation track current case and preserve edited program
   const next=page.getByRole('button',{name:'Next transfer step'});
   await next.focus();
   const before=await page.evaluate(()=>scrollY);
-  for (const total of ['132 bytes','264 bytes','264 bytes','264 bytes','264 bytes','264 bytes','396 bytes','396 bytes']) {
+  for (const total of ['132 bytes','132 bytes','264 bytes','264 bytes','264 bytes','264 bytes','264 bytes','396 bytes','396 bytes']) {
     await next.press('Enter');
     assert.equal(await id('transfer-total').innerText(),total);
   }
@@ -81,4 +81,55 @@ test('walkthrough and preparation track current case and preserve edited program
   assert.match(await id('transfer-case').innerText(),/8 elements/);
   assert.equal(await id('transfer-total').innerText(),'0 bytes');
   assert.equal(await id('prediction').inputValue(),'');
+});
+
+test('host creation, directional copies and source highlights follow the starter in both cases',async t=>{
+  const url=await serveBuild(t),browser=await launchChromium(t);
+  const page=await browser.newPage({viewport:{width:390,height:844}});
+  await page.goto(url+'#lesson/transfers');
+  const id=name=>page.locator('#'+name);
+  const stages=[
+    {title:'Create x_host',host:['x_host'],device:[],up:0,down:0,anchor:/^x_host = np\.array/},
+    {title:'Copy x',host:['x_host'],device:['x'],up:1,down:0,anchor:/^x = cuda\.to_device\(x_host\)$/},
+    {title:'Create y_host',host:['x_host','y_host'],device:['x'],up:1,down:0,anchor:/^y_host = np\.array/},
+    {title:'Copy y',host:['x_host','y_host'],device:['x','y'],up:2,down:0,anchor:/^y = cuda\.to_device\(y_host\)$/},
+    {title:'Allocate out',host:['x_host','y_host'],device:['x','y','out'],up:2,down:0,anchor:/^out = cuda\.device_array/},
+  ];
+  const next=page.getByRole('button',{name:'Next transfer step'});
+  const back=page.getByRole('button',{name:'Back one transfer step'});
+  await id('transfer-step').waitFor();
+  for(const [index,fixture] of fixtures.entries()){
+    await id('case').selectOption(String(index));
+    const bytes=fixture.scalars.n*4;
+    const membership=names=>names.map(name=>`${name} (${bytes} bytes)`).join(', ') || 'No buffers yet';
+    async function check(stage,index){
+      assert.equal(await id('transfer-step').inputValue(),String(index));
+      assert.equal(await id('transfer-step').locator('option:checked').innerText(),`${index+1} / 10 · ${stage.title}`);
+      assert.equal(await id('transfer-host').innerText(),membership(stage.host));
+      assert.equal(await id('transfer-device').innerText(),membership(stage.device));
+      assert.equal(await id('transfer-h2d').innerText(),stage.up*bytes+' bytes');
+      assert.equal(await id('transfer-d2h').innerText(),stage.down*bytes+' bytes');
+      assert.equal(await id('transfer-total').innerText(),(stage.up+stage.down)*bytes+' bytes');
+      const lines=await id('transfer-code').locator('.current-line').allTextContents();
+      assert.equal(lines.length,1);
+      assert.match(lines[0].trim(),stage.anchor);
+    }
+    for(const [step,stage] of stages.entries()){
+      if(step)await next.press('Enter');
+      await check(stage,step);
+    }
+    for(let step=stages.length-2;step>=0;step--){
+      await back.press('Enter');
+      await check(stages[step],step);
+    }
+    const programs=supportedTransfers(standaloneProgram(kernel,fixture),fixture);
+    for(const launches of [1,2,3])for(const policy of ['resident','every']){
+      await id('transfer-launches').selectOption(String(launches));
+      await id('transfer-policy').selectOption(policy);
+      const program=[...programs.values()].find(p=>p.format==='counts' && p.policy===policy && p.launches===launches);
+      const excerpt=await id('transfer-preview').textContent();
+      assert.ok(program.source.includes(excerpt+'\n'));
+      assert.match(excerpt,/print\("out =", result\.tolist\(\)\)\n    print\("logical bytes =", upload_bytes, download_bytes\)\n    return result$/);
+    }
+  }
 });

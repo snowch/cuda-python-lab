@@ -44,7 +44,8 @@ export const transferPractical = `<div id="transfer-practical">
     <p id="transfer-comparison"></p>
     <p>Allocation reserves space and adds zero to copy payload. The same inputs and formula give the same final array without requiring the same number of copies.</p>
   </details>
-  <pre id="transfer-preview" tabindex="0" aria-label="Proposed Python changes"></pre>
+  <p>Proposed loop and output, after the buffer allocations.</p>
+  <pre id="transfer-preview" tabindex="0" aria-label="Proposed loop and output"></pre>
   <p id="transfer-scope" role="status"></p>
   <button type="button" class="button" id="transfer-apply">Apply comparison to Python</button>
   <p>Check the proposed changes, apply, write your prediction and use <strong>Run</strong>.</p>
@@ -55,10 +56,12 @@ function traceStages(code, fixture) {
   const launch = fixture.blocks[0]*fixture.threads[0];
   const line = text => code.findIndex(line=>line.trim().startsWith(text));
   return [
-    {title:'Before copies', lines:[line('x_host ='),line('y_host =')], host:2, device:0, uploaded:0, downloaded:0,
-      what:'Python creates x_host and y_host.',why:'The host prepares the inputs to the affine calculation.'},
-    {title:'Copy x',lines:[line('x = cuda.to_device')],host:2,device:1,uploaded:1,downloaded:0,
+    {title:'Create x_host', lines:[line('x_host =')], host:1, device:0, uploaded:0, downloaded:0,
+      what:'Python creates x_host in CPU memory.',why:'The host prepares the first input.'},
+    {title:'Copy x',lines:[line('x = cuda.to_device')],host:1,device:1,uploaded:1,downloaded:0,
       what:`cuda.to_device allocates x and copies ${bytes} bytes from x_host.`,why:'The kernel reads x from a device buffer.'},
+    {title:'Create y_host',lines:[line('y_host =')],host:2,device:1,uploaded:1,downloaded:0,
+      what:'Python creates y_host in CPU memory. The earlier x copy remains on the device.',why:'The host prepares the second input.'},
     {title:'Copy y',lines:[line('y = cuda.to_device')],host:2,device:2,uploaded:2,downloaded:0,
       what:`cuda.to_device allocates y and copies ${bytes} bytes from y_host.`,why:'The kernel also needs the y input.'},
     {title:'Allocate out',lines:[line('out = cuda.device_array')],host:2,device:3,uploaded:2,downloaded:0,
@@ -114,9 +117,9 @@ export function mountTransferTrace({find,starter,fixture,source,runState,canAppl
     show('transfer-comparison',`Keep data on the GPU: ${baseline.upload} bytes up + ${baseline.download} down = ${baseline.total}. Copy on every launch: ${repeated.upload} bytes up + ${repeated.download} down = ${repeated.total}. Both request ${baseline.reads} source-level reads and ${baseline.writes} writes.`);
     const changed = next.source!==source();
     const hostOnly = splitProgram(source())?.kernel===splitProgram(next.source).kernel;
-    const edited = next.source.split('    upload_bytes =')[1].split('    print("out =')[0];
-    show('transfer-preview',('    upload_bytes ='+edited).trimEnd()+
-      '\n    print("logical bytes =", upload_bytes, download_bytes)');
+    const start = next.source.indexOf('    upload_bytes =');
+    const end = next.source.indexOf('    return result',start) + '    return result'.length;
+    show('transfer-preview',next.source.slice(start,end));
     show('transfer-scope',changed
       ? (hostOnly?'Replaces this case’s host program.':'Replaces this program and may change the shared kernel.')+' Undo is available under program options.'
       : 'This comparison is open in the editor.');

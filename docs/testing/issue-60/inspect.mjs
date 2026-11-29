@@ -71,7 +71,7 @@ try {
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
     assert.match(await id('prediction').inputValue(),/will agree/);
     assert.equal(await id('transfer-policy').inputValue(),'every');
-    await id('transfer-step').selectOption({label:'4 / 9 · Allocate out'});
+    await id('transfer-step').selectOption({label:'5 / 10 · Allocate out'});
     assert.match(await id('transfer-device').innerText(),/out \(132 bytes\)/);
     assert.equal(await id('transfer-total').innerText(),'264 bytes');
     const highlighted=await id('transfer-code').locator('.current-line').innerText();
