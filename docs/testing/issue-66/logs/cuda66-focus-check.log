@@ -1,0 +1,22 @@
+✔ grid and block-width stride agree with independent modular arithmetic for every thread and element (8.964582ms)
+✔ a simulator array comparison cannot hide a repeated visit or certify another cell (0.954519ms)
+✔ the visit map, preview, shared kernel, prediction and undo agree with the open editor (2894.618303ms)
+ℹ Browser: 159.0.8154.6
+✔ direct tablet exploration highlights actual relationships without menu or page jumps (2448.74485ms)
+ℹ Browser: 159.0.8154.6
+✔ transfer allocations stay in fixed positions and local active statement is fully shown (17732.966688ms)
+ℹ Browser: 159.0.8154.6
+✔ logical owners agree with an independent enumeration of every block, local thread and cell (9.253728ms)
+✔ a selected observation cannot certify another cell or conceal a disagreement (0.466308ms)
+✔ the mapper protects source identity, host-only ownership and scoped predictions (2768.189365ms)
+ℹ Browser: 159.0.8154.6
+✔ the retired player leaves the first lesson, its complete worked program and every other recording available (1557.046434ms)
+ℹ Browser: 159.0.8154.6
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29019.286456
