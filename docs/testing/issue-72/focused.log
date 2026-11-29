@@ -1,0 +1,12 @@
+✔ all six plain schedules and both atomic schedules satisfy independent counts (1.843891ms)
+✔ every authored token maps to its expected bin, address and scalar tally (0.85854ms)
+✔ direct mapping, legal actions, local focus and authored-source recovery work through the lesson (6041.534202ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6503.470214
