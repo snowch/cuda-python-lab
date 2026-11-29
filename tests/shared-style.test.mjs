@@ -18,6 +18,7 @@ test('all lesson topic references and shared ending components are present',asyn
  for(const slug of modules.flatMap(m=>m.lessons)){
   await page.goto(base+'#lesson/'+slug);await page.waitForFunction(title=>document.querySelector('h1')?.textContent===title,lessons[slug].title);await editor(page).waitFor();
   const references=page.locator('#lesson-references');await references.locator('summary').click();
+  assert.equal(await page.locator('#course-nav > summary').innerText(),'Course lessons');
   assert.ok(await references.locator('.topic-references li').count()>=2,slug);
   for(const link of await references.locator('.topic-references a').all()){
    const href=await link.getAttribute('href');assert.ok(href.startsWith('https://'));
@@ -53,7 +54,12 @@ test('completion survives stale snapshots and concurrent edits in another tab',a
  await other.locator('#prediction').fill('Keep this updated prediction');
  await page.reload();await editor(page).waitFor();
  assert.ok(await page.locator('#complete').isChecked());
- assert.equal(await page.locator('#course-progress').textContent(),'1 / 17 complete');
+ await page.locator('#course-nav > summary').press('Enter');
+ await page.locator('#lesson-nav').waitFor({state:'visible'});
+ assert.equal(await page.locator('#course-nav > summary').innerText(),'Course lessons');
+ assert.deepEqual(await page.getByRole('progressbar',{name:'Course progress'}).evaluate(el=>[el.value,el.max]),[1,Object.keys(lessons).length]);
+ assert.equal(await page.locator('#lesson-nav a[href="#lesson/first-value"]').getByRole('img',{name:'Complete',exact:true}).count(),1);
+ await page.locator('#course-nav > summary').press('Enter');
  await other.reload();await editor(other).waitFor();assert.equal(await other.locator('#prediction').inputValue(),'Keep this updated prediction');
  await page.getByRole('checkbox',{name:'Mark lesson complete'}).uncheck();
  await other.waitForFunction(()=>!document.getElementById('complete').checked);
