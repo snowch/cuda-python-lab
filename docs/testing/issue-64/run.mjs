@@ -33,7 +33,7 @@ try {
       if(slice)assert.deepEqual(lines[1].slice(1,-1).trim().split(/\s+/).map(Number),input[0].slice(0,8));
       else assert.equal(lines.length,1);
       const observation=await id('coalescing-observed').innerText();
-      assert.match(observation,/match the independent CPU reference/);
+      assert.match(observation,/match(?:es)? the independent CPU reference/);
       const saved=await page.waitForFunction(({index,source})=>{
         const result=JSON.parse(localStorage.getItem('cuda-python-lab-v1')).results?.coalescing?.[index];
         return result?.source===source&&result;

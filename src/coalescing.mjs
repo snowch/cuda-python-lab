@@ -5,7 +5,7 @@ import {renderPythonLines} from './editor.mjs';
 
 const options = numbers => numbers.map(n=>'<option>'+n+'</option>').join('');
 const select = (id,label,numbers) => '<label>'+label+'<select id="'+id+'">'+options(numbers)+'</select></label>';
-const buttons = Array.from({length:12},(_,i)=>'<button type="button" aria-label="Cell '+Math.floor(i/4)+', '+i%4+'" aria-pressed="false" data-index="'+i+'">'+(i+1)+'</button>').join('');
+const buttons = Array.from({length:12},(_,i)=>'<button type="button" aria-label="'+(i+1)+', cell '+Math.floor(i/4)+', '+i%4+'" aria-pressed="false" data-index="'+i+'">'+(i+1)+'</button>').join('');
 
 export const coalescingMarkup = `<section class="reading sector-lesson" aria-labelledby="layout-title">
   <h2 id="layout-title">From array indices to addresses</h2>
@@ -39,8 +39,8 @@ export const coalescingMarkup = `<section class="reading sector-lesson" aria-lab
     <div class="actions" id="sector-quiz" role="group" aria-label="Choose a sector">${[0,1,2,7].map(n=>'<button type="button" class="button" aria-pressed="false">'+n+'</button>').join('')}</div>
     <p id="sector-quiz-feedback" role="status"></p></div>
   <h2>Read and write a transpose</h2>
-  <p>Use the same address calculation on the CUDA starter. Each active thread reads one element and writes it with its row and column swapped. The two arrays have different row lengths.</p>
-  <div class="worked-source sector-code"><code id="sector-code"></code></div>
+  <p>Use the same address calculation on the CUDA starter. Each active thread reads one element and writes it with its row and column swapped. The two arrays have different row lengths, or pitches in words.</p>
+  <div class="worked-source sector-code" tabindex="0" role="region" aria-label="Transpose kernel excerpt"><code id="sector-code"></code></div>
   <p id="sector-case"></p>
   <div class="sector-controls">
     <label>Model case<select id="sector-example"><option value="wide">8 × 32</option><option value="narrow">5 × 13</option></select></label>
@@ -49,7 +49,7 @@ export const coalescingMarkup = `<section class="reading sector-lesson" aria-lab
     <label>Count lanes<select id="sector-group"><option value="8">First 8</option><option value="32">All 32</option></select></label>
   </div>
   <p id="sector-shapes"></p>
-  <p>For the 8 × 32 case, choose block (0, 0) and compare lanes 0 and 7. For the 5 × 13 case, choose block (1, 1) and inspect lanes 0–7. A dash means the guard prevents access. Predict the write count before showing the writes.</p>
+  <p>For the 8 × 32 case, choose block (0, 0) and compare lanes 0 and 7. For the 5 × 13 case, choose block (1, 1) and inspect lanes 0–7. A dashed border means the guard prevents access. Predict the write count before showing the writes.</p>
   <div class="sector-lanes" id="sector-lanes" role="group" aria-label="Inspect warp lane">${Array.from({length:32},(_,i)=>'<button type="button" aria-pressed="false" data-index="'+i+'">'+i+'</button>').join('')}</div>
   <p id="sector-lane" aria-live="polite"></p>
   <div class="actions"><button type="button" class="button" id="sector-reveal" aria-expanded="false" aria-controls="sector-write">Show writes</button></div>
@@ -117,7 +117,7 @@ export function mountCoalescing({find,starter,fixture,source,runState,casePrompt
     rendered?.forEach((line,i)=>line.classList.toggle('current-line',i===(a.active?2:1)));
     show('sector-shapes',`Input ${rows} × ${cols} (pitch ${cols} words); output ${cols} × ${rows} (pitch ${rows} words). Block ${width} × ${height}, warp 0.`);
     find('sector-lanes').querySelectorAll('button').forEach((b,i)=>{
-      const l=lanes[i]; b.textContent=l.active?i:i+'–'; b.setAttribute('aria-pressed',String(i===selected));
+      const l=lanes[i]; b.textContent=i; b.setAttribute('aria-pressed',String(i===selected));
       b.setAttribute('aria-label',`Lane ${i}, ${l.active?'active':'guarded'}${i>=count?', outside counted group':''}`);
       b.classList.toggle('sector-inactive',!l.active); b.classList.toggle('sector-outside',i>=count);
     });
@@ -157,7 +157,7 @@ export function mountCoalescing({find,starter,fixture,source,runState,casePrompt
     const valid=known&&!busy&&!failure&&!result?.error&&result?.source===program&&result.caseId===current.id&&result.status==='Ran in GPGPU-Sim.';
     find('coalescing-observed').hidden=!valid;
     show('coalescing-observed',valid?(checkTranspose(result.output,current.scalars.rows,current.scalars.cols,slice)?
-      'The printed transpose'+(slice?' and column slice':'')+' match the independent CPU reference. Every input [row, col] appears at output [col, row]. The Console verifies values, not the modeled sector counts.':
+      'The printed '+(slice?'transpose and column slice match':'transpose matches')+' the independent CPU reference. Every input [row, col] appears at output [col, row]. The Console verifies values, not the modeled sector counts.':
       'The printed values differ from the independent CPU transpose reference. Check the output above. Sector counts are modeled, not measured.'):'');
   }
   update();

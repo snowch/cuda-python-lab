@@ -456,7 +456,9 @@ html:has(.lab-layout) { scroll-padding-top:12px; }
 .sector-controls select { width:100%; }
 .sector-count { font-weight:700; }
 .sector-check { border-inline-start:2px solid var(--accent); padding-inline-start:.8rem; margin-block:1rem; }
-.sector-code code { white-space:pre-wrap; overflow-wrap:anywhere; }
+.sector-code code { min-width:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+.sector-code .worked-line { max-width:100%; }
+@media (max-width: 480px) { .sector-code .worked-line-number { display:none; } }
 .sector-group > div { min-width:0; border-top:1px solid var(--line); padding-top:.6rem; }
 .sector-address-list { white-space:pre-wrap; overflow-wrap:anywhere; }
 #coalescing-observed { border-left:2px solid var(--accent); padding-inline-start:.65rem; }

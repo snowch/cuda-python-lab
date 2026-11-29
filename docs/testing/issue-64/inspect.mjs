@@ -26,14 +26,14 @@ try{
     sequence.push({hash,title:await page.locator('main h1').innerText()});
   }
   await page.goto(url+'#lesson/coalescing');await id('layout-address').waitFor();
-  await page.getByRole('button',{name:'Cell 1, 2',exact:true}).tap();
+  await page.getByRole('button',{name:'7, cell 1, 2',exact:true}).tap();
   await view(id('layout-title'));await snap('390-layout');
   await id('linear-base').selectOption('4');await id('linear-count').selectOption('32');
   await view(id('linear-count'));await snap('390-alignment');
   await id('sector-quiz').getByRole('button',{name:'1',exact:true}).press('Enter');
   await view(id('sector-quiz'));await snap('390-address-prediction');
   await id('prediction').fill('Writes cover more sectors. The printed first column begins 1 through 8.');
-  await id('run').click();await id('coalescing-observed').filter({hasText:'match the independent'}).waitFor({timeout:90000});
+  await id('run').click();await id('coalescing-observed').filter({hasText:/match(?:es)? the independent/}).waitFor({timeout:90000});
   await editor.press('Control+End');await page.keyboard.insertText('# My saved draft\n');await saved();
   assert.equal(await id('coalescing-observed').isVisible(),false);
   assert.match(await id('prediction-prompt').innerText(),/edited program/);
@@ -46,7 +46,7 @@ try{
   await page.reload();await id('prediction-prompt').filter({hasText:'edited program'}).waitFor();
   assert.match(await id('prediction').inputValue(),/Writes cover/);
   await id('case').selectOption('1');await id('prediction').fill('Block 1,1 reads words 60–64 in two sectors.');await saved();
-  await id('run').click();await id('coalescing-observed').filter({hasText:'match the independent'}).waitFor({timeout:90000});
+  await id('run').click();await id('coalescing-observed').filter({hasText:/match(?:es)? the independent/}).waitFor({timeout:90000});
   for(const [width,height] of [[320,740],[390,844],[820,1180],[1024,1366],[1440,960]])for(const theme of ['light','dark']){
     await page.setViewportSize({width,height});await page.emulateMedia({colorScheme:theme,reducedMotion:'reduce'});
     await page.reload();await id('coalescing-observed').waitFor();
@@ -74,7 +74,7 @@ try{
     const tab=await full.newPage();await tab.emulateMedia({colorScheme:theme,reducedMotion:'reduce'});
     await tab.goto(url+'?zoom='+theme+'#lesson/coalescing');await tab.locator('#layout-address').waitFor();await tab.waitForFunction(()=>devicePixelRatio===2);
     const dimensions=await tab.evaluate(()=>({width:innerWidth,content:document.documentElement.scrollWidth,scale:devicePixelRatio}));assert.equal(dimensions.width,dimensions.content);
-    await tab.getByRole('button',{name:'Cell 1, 2',exact:true}).focus();await tab.keyboard.press('Tab');await tab.keyboard.press('Enter');
+    await tab.getByRole('button',{name:'7, cell 1, 2',exact:true}).focus();await tab.keyboard.press('Tab');await tab.keyboard.press('Enter');
     assert.match(await tab.locator('#layout-address').innerText(),/28 bytes/);
     await tab.locator('#layout-title').evaluate(el=>el.scrollIntoView({block:'start'}));await tab.bringToFront();
     const cdp=await full.newCDPSession(tab);const shot=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:80,fromSurface:false});

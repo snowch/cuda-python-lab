@@ -56,7 +56,7 @@ test('accessible model controls, case independence, prediction and real simulato
   const id=name=>page.locator('#'+name);
   const editor=page.getByRole('textbox',{name:'Python program source'});
   await id('layout-address').filter({hasText:'24 bytes'}).waitFor();
-  await page.getByRole('button',{name:'Cell 0, 3',exact:true}).tap();
+  await page.getByRole('button',{name:'4, cell 0, 3',exact:true}).tap();
   assert.match(await id('layout-address').innerText(),/12 bytes/);
   await id('linear-base').selectOption('4');
   assert.match(await id('linear-total').innerText(),/2 distinct/);
@@ -86,7 +86,7 @@ test('accessible model controls, case independence, prediction and real simulato
   await editor.press('Control+a');await page.keyboard.insertText(edited);
   await id('prediction-prompt').filter({hasText:'additional slice'}).waitFor();
   await id('run').click();
-  await id('coalescing-observed').filter({hasText:'match the independent CPU reference'}).waitFor({timeout:90000});
+  await id('coalescing-observed').filter({hasText:/match(?:es)? the independent CPU reference/}).waitFor({timeout:90000});
   await editor.press('Control+a');await page.keyboard.insertText(edited+'# my program\n');
   await id('coalescing-observed').waitFor({state:'hidden'});
   assert.match(await id('sector-case').innerText(),/Fixed starter model/);
