@@ -34,6 +34,8 @@ try{
       const capture=[390,820].includes(width);
       const snap=async (name,locator)=> {
         await locator.evaluate(el=>el.scrollIntoView({block:'start'}));
+        // Allow Chromium to paint the locally scrolled source before capturing it.
+        await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
         await page.screenshot({path:join(out,`${width}-${theme}-${name}.jpg`),type:'jpeg',quality:82});
       };
       if(capture){
@@ -97,7 +99,7 @@ try{
         await step();
         assert.match(await lane(config.width-1).getAttribute('aria-label'),/Barrier Pad/);
         assert.equal(await lanes.getByRole('button',{name:/Barrier/}).count(),config.width);
-        if(capture)await snap(config.id+'-initial-barrier',code);
+        if(capture&&index===0)await snap(config.id+'-initial-barrier',code);
         await tapStable(lane(6));
         for(const [i,source] of config.reads.entries()){
           const distance=2**i;
@@ -108,20 +110,23 @@ try{
             assert.match(await get('scan-selected').innerText(),new RegExp('scratch\\['+source+'\\]'));
             assert.equal(await lane(source).getAttribute('data-partner'),'true');
           }
-          if(capture&&i===0)await snap(config.id+'-read',code);
+          if(capture&&i===0){
+            await snap(config.id+'-read',code);
+            if(index===0)await snap('flag-read-lanes',get('scan-lanes-title'));
+          }
           const read=await lanes.getByRole('button').evaluateAll(es=>es.map(e=>e.children[1].textContent));
           await step();
           assert.equal(await get('scan-stage').innerText(),`Read barrier · ${distance}`);
           assert.deepEqual(await lanes.getByRole('button').evaluateAll(es=>es.map(e=>e.children[1].textContent)),read);
           assert.equal(await lanes.getByRole('button',{name:/Barrier/}).count(),config.width);
-          if(capture&&i===0)await snap(config.id+'-read-barrier',code);
+          if(capture&&i===0&&index===0)await snap(config.id+'-read-barrier',code);
           await step();
           assert.equal(await get('scan-stage').innerText(),`Update at distance ${distance}`);
-          if(capture&&i===0)await snap(config.id+'-update',code);
+          if(capture&&i===0&&index===0)await snap(config.id+'-update',code);
           await step();
           assert.equal(await get('scan-stage').innerText(),`Write barrier · ${distance}`);
           assert.equal(await lanes.getByRole('button',{name:/Barrier/}).count(),config.width);
-          if(capture&&i===0)await snap(config.id+'-write-barrier',code);
+          if(capture&&i===0&&index===0)await snap(config.id+'-write-barrier',code);
         }
         await step();
         assert.equal(await next.getAttribute('aria-disabled'),'true');
@@ -200,7 +205,8 @@ try{
     const geometry=await page.evaluate(()=>({width:document.documentElement.clientWidth,content:document.documentElement.scrollWidth,scale:devicePixelRatio}));
     assert.equal(geometry.width,geometry.content);
     zoom.push({theme,...geometry});
-    await page.locator('#scan-lanes').evaluate(el=>el.scrollIntoView({block:'start'}));
+    await page.locator('#scan-lanes').evaluate(el=>el.scrollIntoView({block:'center'}));
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
     await page.bringToFront();
     const cdp=await context.newCDPSession(page);
     const shot=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:82,fromSurface:false});
