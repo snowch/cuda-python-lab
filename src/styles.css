@@ -648,3 +648,37 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
   .tiled-trace .worked-toolbar { display:grid; grid-template:1.4rem auto / minmax(0,1fr); }
   .tiled-trace .worked-controls { justify-self:end; }
 }
+
+.mat-inputs,.mat-tiles { display:grid; gap:.8rem; }
+.mat-inputs section,.mat-tiles section { min-width:0; }
+.mat-inputs h3,.mat-tiles h4 { margin:0 0 .25rem; font-size:1rem; }
+.mat-grid { display:grid; grid-template-columns:repeat(var(--columns,4),minmax(0,1fr)); gap:2px; }
+.mat-grid button,.mat-grid span { min-width:0; padding:0; border:1px solid var(--line); border-radius:4px; background:var(--soft); color:var(--ink); text-align:center; font:.72rem var(--mono); }
+.mat-grid button { min-height:44px; }
+.mat-grid span { padding-block:.4rem; }
+.mat-grid [data-match="true"],.mat-grid button[aria-pressed="true"] { background:var(--accent-soft); border-color:var(--accent); }
+.mat-grid button[aria-pressed="true"] { outline:1px solid var(--accent); outline-offset:-2px; }
+.mat-grid button[data-padded="true"] { border-style:dashed; }
+.mat-grid button[data-producer="true"] { box-shadow:inset 0 0 0 3px var(--accent); }
+.mat-grid button:focus-visible { outline:3px solid var(--ink); outline-offset:-3px; }
+.mat-table { width:100%; border-collapse:collapse; margin:.5rem 0 1rem; font-size:.85rem; }
+.mat-table :is(th,td) { padding:.35rem .24rem; border-bottom:1px solid var(--line); text-align:start; white-space:normal; }
+.mat-table:has(#mat-counts) th:first-child { width:66%; }
+.mat-sr { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.mat-table thead th { color:var(--muted); }
+.mat-table tbody td { font-family:var(--mono); font-variant-numeric:tabular-nums; }
+#mat-code-panel { height:15rem; }
+#mat-code-panel code { min-width:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+#mat-code-panel .worked-line { max-width:100%; }
+.matmul-trace .worked-toolbar { min-height:4.8rem; }
+#mat-count { min-width:5ch; text-align:center; }
+#mat-observed { border-inline-start:2px solid var(--accent); padding-inline-start:.65rem; }
+@media(min-width:740px){
+  .mat-inputs { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .mat-tiles { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media(max-width:520px){#mat-code-panel .worked-line-number { display:none; }}
+@media(max-width:450px){
+  .matmul-trace .worked-toolbar { display:grid; grid-template:minmax(2.5rem,auto) auto / minmax(0,1fr); }
+  .matmul-trace .worked-controls { justify-self:end; }
+}
