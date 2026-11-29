@@ -79,6 +79,9 @@ test('accessible model controls, case independence, prediction and real simulato
   assert.equal(await id('sector-read-address').innerText(),'No access.');
   assert.equal(await id('case').inputValue(),'0');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),320);
+  const excerpt = page.locator('.sector-code');
+  assert.equal(await excerpt.evaluate(el=>el.scrollWidth),await excerpt.evaluate(el=>el.clientWidth),'complete excerpt wraps without clipping');
+  assert.match(await id('sector-code').locator('.current-line').textContent(),/if row < rows/);
   const kernel=await readFile(new URL('../src/kernels/coalescing.py',import.meta.url),'utf8');
   const starter=standaloneProgram(kernel,lessons.coalescing.cases[0]);
   const edited=variant(starter,['column']);

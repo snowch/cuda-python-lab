@@ -55,6 +55,9 @@ try{
     assert.match(await id('sector-read-address').innerText(),/word 64; byte 256; sector 8/);
     assert.match(await id('sector-read-count').innerText(),/5 active lanes · 2 sectors/);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+    assert.equal(await page.locator('.sector-code').evaluate(el=>el.scrollWidth),await page.locator('.sector-code').evaluate(el=>el.clientWidth));
+    assert.match(await id('sector-code').locator('.current-line').textContent(),/out\[col, row\]/);
+    await view(id('sector-code'));await snap(width+'-'+theme+'-excerpt');
     await snap(width+'-'+theme+'-page',true);
     await view(id('sector-lanes'));await snap(width+'-'+theme+'-warp');
     await view(id('source'));await snap(width+'-'+theme+'-editor');
