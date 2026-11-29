@@ -1,5 +1,5 @@
 {
-  "commit": "fd59ca5130712fc1203c89a38395d41f2c7f885a",
+  "commit": "366da23eb3a40aa69cbfad05327470049fe02050",
   "matrix": [
     {
       "width": 320,
@@ -22,6 +22,7 @@
       },
       "violations": [],
       "stageGeometry": true,
+      "shiftRuleBeforePrediction": true,
       "predictionHidden": true,
       "localFocus": true,
       "keyboard": true,
@@ -49,6 +50,7 @@
       },
       "violations": [],
       "stageGeometry": true,
+      "shiftRuleBeforePrediction": true,
       "predictionHidden": true,
       "localFocus": true,
       "keyboard": true,
@@ -76,6 +78,7 @@
       },
       "violations": [],
       "stageGeometry": true,
+      "shiftRuleBeforePrediction": true,
       "predictionHidden": true,
       "localFocus": true,
       "keyboard": true,
@@ -103,6 +106,7 @@
       },
       "violations": [],
       "stageGeometry": true,
+      "shiftRuleBeforePrediction": true,
       "predictionHidden": true,
       "localFocus": true,
       "keyboard": true,
@@ -130,6 +134,7 @@
       },
       "violations": [],
       "stageGeometry": true,
+      "shiftRuleBeforePrediction": true,
       "predictionHidden": true,
       "localFocus": true,
       "keyboard": true,
@@ -157,6 +162,7 @@
       },
       "violations": [],
       "stageGeometry": true,
+      "shiftRuleBeforePrediction": true,
       "predictionHidden": true,
       "localFocus": true,
       "keyboard": true,
@@ -184,6 +190,7 @@
       },
       "violations": [],
       "stageGeometry": true,
+      "shiftRuleBeforePrediction": true,
       "predictionHidden": true,
       "localFocus": true,
       "keyboard": true,
@@ -211,6 +218,7 @@
       },
       "violations": [],
       "stageGeometry": true,
+      "shiftRuleBeforePrediction": true,
       "predictionHidden": true,
       "localFocus": true,
       "keyboard": true,
@@ -238,6 +246,7 @@
       },
       "violations": [],
       "stageGeometry": true,
+      "shiftRuleBeforePrediction": true,
       "predictionHidden": true,
       "localFocus": true,
       "keyboard": true,
@@ -265,6 +274,7 @@
       },
       "violations": [],
       "stageGeometry": true,
+      "shiftRuleBeforePrediction": true,
       "predictionHidden": true,
       "localFocus": true,
       "keyboard": true,
@@ -314,6 +324,7 @@
       ],
       "outputType": "float32",
       "observation": "Both probability rows match the CPU reference within FP32 tolerance. Their sums are close to 1.",
+      "prediction": "Row 0 begins with logits 1000, 999 and 1000. Which two of its printed probabilities will be equal?",
       "nonfinite": []
     },
     {
@@ -343,6 +354,7 @@
       ],
       "outputType": "float32",
       "observation": "Both probability rows match the CPU reference within FP32 tolerance. Their sums are close to 1.",
+      "prediction": "What two row sums will the program print after the probabilities? How close will each sum be to 1?",
       "nonfinite": []
     },
     {
@@ -372,6 +384,7 @@
       ],
       "outputType": "float32",
       "observation": "The unshifted run printed 9 nonfinite probabilities. The finiteness flag was False.",
+      "prediction": "Which rows or columns, if any, will print nonfinite probabilities? Will the finiteness check print True or False?",
       "nonfinite": [
         "NaN",
         "NaN",
@@ -475,6 +488,7 @@
       ],
       "outputType": "float32",
       "observation": "Both probability rows match the CPU reference within FP32 tolerance. Their sums are close to 1.",
+      "prediction": "For the 37 columns case, will both printed probability rows be finite? What should each row sum to?",
       "nonfinite": []
     }
   ]

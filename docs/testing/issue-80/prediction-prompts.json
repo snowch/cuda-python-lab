@@ -1,0 +1,37 @@
+[
+  {
+    "name": "starter",
+    "prompt": "Row 0 begins with logits 1000, 999 and 1000. Which two of its printed probabilities will be equal?",
+    "presentInNotebook": true
+  },
+  {
+    "name": "row-sums",
+    "prompt": "What two row sums will the program print after the probabilities? How close will each sum be to 1?",
+    "presentInNotebook": true
+  },
+  {
+    "name": "raw",
+    "prompt": "Which rows or columns, if any, will print nonfinite probabilities when the program takes the exponential of the original scores?",
+    "presentInNotebook": true
+  },
+  {
+    "name": "raw-finite",
+    "prompt": "Which rows or columns, if any, will print nonfinite probabilities? Will the finiteness check print True or False?",
+    "presentInNotebook": true
+  },
+  {
+    "name": "wide-raw",
+    "prompt": "Which rows or columns, if any, will print nonfinite probabilities when the program takes the exponential of the original scores?",
+    "presentInNotebook": true
+  },
+  {
+    "name": "custom",
+    "prompt": "What do you expect your edited program to print?",
+    "presentInNotebook": true
+  },
+  {
+    "name": "restored-wide",
+    "prompt": "For the 37 columns case, will both printed probability rows be finite? What should each row sum to?",
+    "presentInNotebook": true
+  }
+]

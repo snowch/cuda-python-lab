@@ -58,5 +58,6 @@ fusion 1 store 57
 fusion 2 keep 58
 fusion 3 bypass 59,60
 All 38 pristine cases and 51 authored instructions verified.
-96 docs/testing/issue-68/guided-runs-v2.jsonl
-4682b8e9de6fdd35bc809546c6524d7d412971612212080575403bd04626f3cc  docs/testing/issue-68/guided-runs-v2.jsonl
+
+96 JSONL records matched the archived guide replay byte for byte.
+SHA-256 4682b8e9de6fdd35bc809546c6524d7d412971612212080575403bd04626f3cc

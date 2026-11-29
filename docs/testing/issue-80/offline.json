@@ -2,11 +2,11 @@
   {
     "manifest": {
       "old": "1fa24d58c7c1011a92961290f5bf5775414357f5cf1d144b2c13998bc3573832",
-      "new": "8c496c4c826704aaabb8e846f89e5856b62f97a057bacea5049dde86de7e1992",
+      "new": "b811596988f64468f943d0057e760f8ff4e6ca1037f4b6739de7e66fdc657ca7",
       "before": 57424542,
-      "after": 57445453,
+      "after": 57446462,
       "gross": 0,
-      "net": -20911,
+      "net": -21920,
       "removed": [],
       "added": [
         "softmax-model.mjs",
@@ -70,8 +70,8 @@
   },
   {
     "afterRestart": {
-      "commit": "fd59ca5130712fc1203c89a38395d41f2c7f885a",
-      "release": "8c496c4c826704aaabb8e846f89e5856b62f97a057bacea5049dde86de7e1992",
+      "commit": "366da23eb3a40aa69cbfad05327470049fe02050",
+      "release": "b811596988f64468f943d0057e760f8ff4e6ca1037f4b6739de7e66fdc657ca7",
       "oldSource": "import math\n\nfrom numba_cuda_mlir import cuda\nfrom numba_cuda_mlir.types import float32\n\n\n@cuda.jit\ndef kernel(values, out, rows, cols):\n    scratch = cuda.shared.array(32, dtype=float32)\n    row, lane = cuda.blockIdx.x, cuda.threadIdx.x\n    if row >= rows:\n        return\n\n    local_max = -math.inf\n    for col in range(lane, cols, cuda.blockDim.x):\n        local_max = max(local_max, values[row, col])\n    scratch[lane] = local_max\n    cuda.syncthreads()\n\n    distance = cuda.blockDim.x // 2\n    while distance > 0:\n        if lane < distance:\n            scratch[lane] = max(scratch[lane], scratch[lane + distance])\n        cuda.syncthreads()\n        distance //= 2\n\n    row_max = scratch[0]\n    cuda.syncthreads()\n    local_sum = float32(0)\n    for col in range(lane, cols, cuda.blockDim.x):\n        local_sum += math.exp(values[row, col] - row_max)\n    scratch[lane] = local_sum\n    cuda.syncthreads()\n\n    distance = cuda.blockDim.x // 2\n    while distance > 0:\n        if lane < distance:\n            scratch[lane] += scratch[lane + distance]\n        cuda.syncthreads()\n        distance //= 2\n\n    for col in range(lane, cols, cuda.blockDim.x):\n        out[row, col] = math.exp(values[row, col] - row_max) / scratch[0]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    values_host = np.array([\n        -4, -3, -2, -1, 0, 1, 2, 3,\n        4, -4, -3, -2, -1, 0, 1, 2,\n        3, 4, -4, -3, -2, -1, 0, 1,\n        2, 3, 4, -4, -3, -2, -1, 0,\n        1, 2, 3, 4, -4, 800, 801, 802,\n        803, 804, 800, 801, 802, 803, 804, 800,\n        801, 802, 803, 804, 800, 801, 802, 803,\n        804, 800, 801, 802, 803, 804, 800, 801,\n        802, 803, 804, 800, 801, 802, 803, 804,\n        800, 801,\n    ], dtype=np.float32).reshape(2, 37)\n    values = cuda.to_device(values_host)\n\n    out_host = np.zeros((2, 37), dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[2, 32](values, out, 2, 37)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    print(result.shape)\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n# My saved probability draft\n",
       "note": "Both wide rows should sum to about one.",
       "oldOutput": "out = [[5.301694181980565e-05, 0.00014411495067179203, 0.00039174524135887623, 0.001064873649738729, 0.0028946269303560257, 0.00786841195076704, 0.02138855867087841, 0.05814013630151749, 0.15804126858711243, 5.301694181980565e-05, 0.00014411495067179203, 0.00039174524135887623, 0.001064873649738729, 0.0028946269303560257, 0.00786841195076704, 0.02138855867087841, 0.05814013630151749, 0.15804126858711243, 5.301694181980565e-05, 0.00014411495067179203, 0.00039174524135887623, 0.001064873649738729, 0.0028946269303560257, 0.00786841195076704, 0.02138855867087841, 0.05814013630151749, 0.15804126858711243, 5.301694181980565e-05, 0.00014411495067179203, 0.00039174524135887623, 0.001064873649738729, 0.0028946269303560257, 0.00786841195076704, 0.02138855867087841, 0.05814013630151749, 0.15804126858711243, 5.301694181980565e-05], [0.0016549292486160994, 0.004498564638197422, 0.012228365056216717, 0.033240143209695816, 0.09035607427358627, 0.0016549292486160994, 0.004498564638197422, 0.012228365056216717, 0.033240143209695816, 0.09035607427358627, 0.0016549292486160994, 0.004498564638197422, 0.012228365056216717, 0.033240143209695816, 0.09035607427358627, 0.0016549292486160994, 0.004498564638197422, 0.012228365056216717, 0.033240143209695816, 0.09035607427358627, 0.0016549292486160994, 0.004498564638197422, 0.012228365056216717, 0.033240143209695816, 0.09035607427358627, 0.0016549292486160994, 0.004498564638197422, 0.012228365056216717, 0.033240143209695816, 0.09035607427358627, 0.0016549292486160994, 0.004498564638197422, 0.012228365056216717, 0.033240143209695816, 0.09035607427358627, 0.0016549292486160994, 0.004498564638197422]]\n(2, 37)",

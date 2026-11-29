@@ -7,7 +7,7 @@
 > node scripts/build.mjs
 
 Built 17 lessons in /tmp/cuda80-final-runner/dist/
-✔ Numba compiles the edited kernel and the browser runs the program in GPGPU-Sim (98035.966116ms)
+✔ Numba compiles the edited kernel and the browser runs the program in GPGPU-Sim (85743.17641ms)
 ℹ Browser: 156.0.8078.79
 ℹ tests 1
 ℹ suites 0
@@ -16,4 +16,4 @@ Built 17 lessons in /tmp/cuda80-final-runner/dist/
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 98465.074625
+ℹ duration_ms 86156.695116
