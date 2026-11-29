@@ -51,7 +51,7 @@ test('walkthrough and preparation track current case and preserve edited program
     assert.equal(await id('transfer-total').innerText(),total);
   }
   assert.equal(await page.evaluate(()=>scrollY),before,'Keyboard stepping leaves the page in place');
-  await page.getByRole('button',{name:'Back one transfer step'}).press('Enter');
+  await page.getByRole('button',{name:'Previous transfer step'}).press('Enter');
   assert.match(await id('transfer-code').locator('.current-line').textContent(),/copy_to_host/);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),320);
   assert.ok(await id('transfer-apply').isVisible());
@@ -96,7 +96,7 @@ test('host creation, directional copies and source highlights follow the starter
     {title:'Allocate out',host:['x_host','y_host'],device:['x','y','out'],up:2,down:0,anchor:/^out = cuda\.device_array/},
   ];
   const next=page.getByRole('button',{name:'Next transfer step'});
-  const back=page.getByRole('button',{name:'Back one transfer step'});
+  const back=page.getByRole('button',{name:'Previous transfer step'});
   await id('transfer-stage').waitFor();
   assert.equal(await page.locator('.transfer-trace select').count(),0);
   for(const [index,fixture] of fixtures.entries()){

@@ -15,7 +15,7 @@ export const strideMarkup = `<section class="value-trace stride-map" aria-labell
   <div id="stride-body" class="worked-example">
     <div class="stride-worked">
       <pre class="worked-source" tabindex="0" aria-label="Loop in the open Python"><code id="stride-code"></code></pre>
-      ${workedToolbar('stride','Back one visit','Next visit')}
+      ${workedToolbar('stride','Previous visit','Next visit')}
       <div class="worked-body">
         <div aria-live="polite" aria-atomic="true">
           <p><strong>What happens?</strong> <span id="stride-equation"></span></p>

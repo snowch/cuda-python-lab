@@ -9,7 +9,7 @@ export const transferTrace = `<section class="reading transfer-trace" aria-label
   <p>The host is the CPU running Python. The device is the GPU running the kernel. Each <code>float32</code> element occupies four bytes. The trace counts requested array payload and source-level accesses. Physical memory traffic and timing require separate measurement.</p>
   <div class="worked-example">
     <pre id="transfer-code-panel" class="worked-source" tabindex="0" aria-label="Complete worked affine program"><code id="transfer-code"></code></pre>
-    ${workedToolbar('transfer','Back one transfer step','Next transfer step')}
+    ${workedToolbar('transfer','Previous transfer step','Next transfer step')}
     <div class="worked-body" aria-live="polite">
       <p><strong>What happens?</strong> <span id="transfer-what"></span></p>
       <p><strong>Why?</strong> <span id="transfer-why"></span></p>
