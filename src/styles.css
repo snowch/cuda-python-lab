@@ -607,3 +607,7 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
   #scan-flags { grid-template-columns:repeat(7,minmax(0,1fr)); }
 }
 @media(max-width:520px){#scan-code-panel .worked-line-number { display:none; }}
+@media(max-width:450px){
+  .scan-trace .worked-toolbar { display:grid; grid-template-rows:1.4rem auto; }
+  .scan-trace .worked-controls { justify-self:end; }
+}

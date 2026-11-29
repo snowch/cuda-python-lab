@@ -101,7 +101,11 @@ test('scan phases, padding, flag selection and recovery agree with the source on
     await next.press('Enter');
     assert.match(await get('scan-stage').innerText(),/Write barrier/);
   }
+  await next.scrollIntoViewIfNeeded();
+  await next.focus();
+  const beforeStore=(await get('scan-lanes').boundingBox()).y;
   await next.press('Enter');
+  assert.equal((await get('scan-lanes').boundingBox()).y,beforeStore);
   assert.match(await get('scan-selected').innerText(),/out\[6\] = 4/);
   assert.match(await lane(7).getAttribute('aria-label'),/Skip store Pad/);
   assert.equal(await next.getAttribute('aria-disabled'),'true');
