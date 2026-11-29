@@ -134,6 +134,7 @@ const page=await ctx.newPage();
     return (await(await caches.open(name)).keys()).map(entry=>new URL(entry.url).pathname.split('/').at(-1)).filter(name=>/^tiled-transpose(?:-model)?\.mjs$/.test(name)).sort();
   },next.id);
   assert.deepEqual(tileModules,['tiled-transpose-model.mjs','tiled-transpose.mjs']);
+  await page.locator('#tile-owner-check summary').press('Enter');
   assert.equal(await page.locator('#tile-count').innerText(),'1 / 3');
   await page.locator('#tile-model [data-next]').press('Enter');
   assert.equal(await page.locator('#tile-stage').innerText(),'Wait at the barrier');

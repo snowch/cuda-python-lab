@@ -29,6 +29,8 @@ try{
       const tile=(name,index)=>get('tile-'+name).locator(`[data-index="${index}"]`);
       const worked=get('tile-model').locator('.worked-example');
       const next=worked.locator('[data-next]'),prev=worked.locator('[data-prev]');
+      const ownerReveal=get('tile-owner-check').locator('summary');
+      const bankReveal=get('tile-bank-check').locator('summary');
       const capture=comparisons.some(([w])=>width===w);
       const snap=async (name,target,block='start')=>{
         await target.evaluate((el,block)=>el.scrollIntoView({block}),block);
@@ -42,7 +44,7 @@ try{
         await snap('lesson1',first);
       }
       await page.goto(url+route);
-      await worked.waitFor();
+      await ownerReveal.waitFor();
       assert.equal(await page.locator('.tiled-trace select').count(),1);
       assert.equal(await worked.locator('[data-next]').count(),1);
       assert.equal(await worked.locator('[data-prev]').count(),1);
@@ -50,7 +52,38 @@ try{
       assert.ok(await get('run').evaluate(el=>el.closest('.workbench-controls').previousElementSibling.matches('.prediction')));
       assert.equal(await get('tile-owner-check').evaluate(el=>el.open),false);
       assert.equal(await get('tile-bank-check').evaluate(el=>el.open),false);
+      assert.equal(await worked.isVisible(),false);
+      assert.equal(await get('tile-selected').isVisible(),false);
+      assert.equal(await get('tile-input').getByRole('button').count(),0);
+      assert.equal(await get('tile-pitches').isVisible(),false);
+      assert.equal(await get('tile-bank-takeaway').isVisible(),false);
+      assert.equal(await get('tile-bank-lanes').getByRole('button').count(),0);
+      assert.equal(await get('prediction').inputValue(),'');
+      if(capture){
+        await snap('prediction',get('tile-title'));
+        await snap('bank-prediction',get('tile-banks-title'));
+      }
+      async function reveal(summary,key,content){
+        await summary.scrollIntoViewIfNeeded();
+        await summary.focus();
+        const y=await page.evaluate(()=>scrollY);
+        await summary.press(key);
+        await content.waitFor();
+        assert.equal(await page.evaluate(()=>scrollY),y);
+        assert.ok(await summary.evaluate(el=>el===document.activeElement));
+      }
+      await reveal(ownerReveal,'Enter',worked);
       const code=get('tile-code-panel');
+      const activeCodeFits=panel=>{
+        const r=panel.getBoundingClientRect();
+        const active=[...panel.querySelectorAll('.current-line')];
+        return active.length>0&&active.every(el=>{
+          const a=el.getBoundingClientRect();
+          return a.top>=r.top-1&&a.bottom<=r.bottom+1&&a.left>=r.left-1&&a.right<=r.right+1;
+        });
+      };
+      await settle(page);
+      assert.ok(await code.evaluate(activeCodeFits));
       async function step(button=next){
         await button.scrollIntoViewIfNeeded();
         await button.focus();
@@ -60,14 +93,7 @@ try{
         assert.equal((await get('tile-input').boundingBox()).y,before.y);
         assert.equal((await button.boundingBox()).y,pos.y);
         assert.equal(await button.evaluate(el=>el===document.activeElement),true);
-        assert.ok(await code.evaluate(panel=>{
-          const r=panel.getBoundingClientRect();
-          const active=[...panel.querySelectorAll('.current-line')];
-          return active.length>0&&active.every(el=>{
-            const a=el.getBoundingClientRect();
-            return a.top>=r.top-1&&a.bottom<=r.bottom+1&&a.left>=r.left-1&&a.right<=r.right+1;
-          });
-        }));
+        assert.ok(await code.evaluate(activeCodeFits));
       }
       async function tap(tile){
         await tile.scrollIntoViewIfNeeded();
@@ -78,7 +104,6 @@ try{
         assert.equal(await tile.getAttribute('aria-pressed'),'true');
       }
       if(capture){
-        await snap('prediction',get('tile-title'));
         await snap('load',code);
         await snap('input-and-shared',get('tile-input'),'center');
       }
@@ -99,21 +124,29 @@ try{
       }
       await step(prev);
       assert.equal(await get('tile-count').innerText(),'2 / 3');
+      assert.equal(await get('tile-pitches').isVisible(),false);
+      await reveal(bankReveal,'Space',get('tile-pitches'));
+      assert.equal(await get('tile-bank-write').innerText(),'Shared write (tile load)');
+      assert.equal(await get('tile-bank-read').innerText(),'Transposed shared read');
       assert.match(await get('tile-pitch-8').innerText(),/16 banks · max 2/);
       assert.match(await get('tile-pitch-9').innerText(),/29 banks · max 2/);
+      const takeaway=await get('tile-bank-takeaway').innerText();
+      assert.match(takeaway,/29 banks instead of 16.*two distinct words per bank at either pitch/);
+      assert.match(takeaway,/shared write, the maximum rises from one to two/);
+      assert.match(takeaway,/does not by itself establish less contention or faster execution/);
       await tap(get('tile-pitch-8'));
       await tap(tile('bank-lanes',2));
       assert.match(await get('tile-bank-selected').innerText(),/word 16.*Bank 16.*2 distinct words/);
       await tap(tile('bank-groups',16));
       assert.equal(await get('tile-bank-lanes').locator('[aria-pressed=true]').count(),2);
       if(capture){
-        await snap('actual-pitches',get('tile-bank-load'),'center');
+        await snap('actual-pitches',get('tile-pitches'),'center');
         await snap('bank-selection',get('tile-bank-selected'),'center');
       }
-      await get('tile-bank-load').press('Enter');
+      await get('tile-bank-write').press('Enter');
       assert.match(await get('tile-pitch-8').innerText(),/32 banks · max 1/);
       assert.match(await get('tile-pitch-9').innerText(),/29 banks · max 2/);
-      if(capture)await snap('load-pitches',get('tile-bank-load'),'center');
+      if(capture)await snap('write-pitches',get('tile-pitches'),'center');
       await get('tile-warp-1').press('Enter');
       assert.match(await get('tile-active-lanes').innerText(),/Warp 1 · 32\/32/);
       await get('case').selectOption('1');
@@ -134,6 +167,7 @@ try{
       if(capture)await snap('wide-32',get('tile-wide-title'));
       await tap(get('tile-wide-33'));
       assert.match(await get('tile-wide-summary').innerText(),/32 banks used.*1 distinct word/);
+      assert.match(await get('tile-wide-takeaway').innerText(),/modeled maximum from 32 distinct words per bank to one/);
       if(capture)await snap('wide-33',get('tile-wide-title'));
       const geometry=await page.evaluate(()=>{
         const cells=[...document.querySelectorAll('.tile-grid button,#tile-bank-lanes button,#tile-bank-groups button')];
@@ -150,7 +184,7 @@ try{
       });
       assert.deepEqual(violations,[]);
       assert.deepEqual(errors,[]);
-      matrix.push({width,height,theme,geometry,violations,touch:true,keyboard:true,reducedMotion:true,focusAndLocalScroll:true});
+      matrix.push({width,height,theme,geometry,violations,touch:true,keyboard:true,reducedMotion:true,focusAndLocalScroll:true,answersHiddenBeforeReveal:true});
       await page.close();
     }
   }
@@ -230,6 +264,7 @@ try{
     const page=await context.newPage();
     await page.emulateMedia({colorScheme:theme,reducedMotion:'reduce'});
     await page.goto(url+route);await page.waitForFunction(()=>devicePixelRatio===2);
+    await page.locator('#tile-owner-check summary').press('Enter');
     await page.locator('#tile-model [data-next]').press('Enter');
     const geometry=await page.evaluate(()=>({width:document.documentElement.clientWidth,content:document.documentElement.scrollWidth,scale:devicePixelRatio}));
     assert.equal(geometry.width,geometry.content);

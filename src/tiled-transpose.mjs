@@ -8,13 +8,13 @@ import {tileThreads,tileBanks,wideReadBanks} from './tiled-transpose-model.mjs';
 
 const stages=[
   {title:'Load the tile',lines:['if row < rows and col < cols:','tile[ty, tx] = values[row, col]'],
-    what:'Each thread within the input bounds stages one value in tile[ty, tx]. Threads outside the input skip the load.',
+    what:'Each thread within the input bounds reads one value from global memory and writes it to shared memory at tile[ty, tx]. Threads outside the input skip both accesses.',
     why:'Neighboring threads along x load neighboring columns. A skipped load leaves the corresponding slot unset.'},
   {title:'Wait at the barrier',lines:['cuda.syncthreads()'],
     what:'All 64 threads in the block reach the barrier, including threads that skipped their load.',
     why:'A writer may need a slot loaded by another thread. The barrier makes those shared writes visible before the reads.'},
   {title:'Read and write',lines:['if out_row < cols and out_col < rows:','out[out_row, out_col] = tile[tx, ty]'],
-    what:'A valid output thread swaps its local coordinates when reading shared memory, then writes its output value.',
+    what:'A valid output thread reads tile[tx, ty] from shared memory with its local coordinates swapped, then writes the value to global memory.',
     why:'The input is transposed, and neighboring output threads along x write neighboring output columns.'},
 ];
 
@@ -26,44 +26,51 @@ export const tiledMarkup=`<section class="value-trace tiled-trace" aria-labelled
   <p id="case-note" class="editor-note">Each case saves its host code and prediction. Kernel edits are shared.</p>
   <p id="tile-identity" role="status"></p>
   <div id="tile-model">
-    <p>A tile is a rectangular part of a matrix. Each block stages an 8 × 8 tile in its own shared array. Select a block, then select a cell to follow one value from input through shared memory to output. Use the arrow keys to move within a tile.</p>
+    <p>A tile is a rectangular part of a matrix. Each block stages an 8 × 8 tile in its own shared array.</p>
     <p>In Block (0, 0), Thread (2, 0) writes <code>out[0, 2]</code>. Which thread loaded that value?</p>
-    <details id="tile-owner-check"><summary>Check the loader</summary><p>Thread (0, 2) loads input [2, 0] into tile[2, 0]. After the barrier, Thread (2, 0) reads that slot and writes output [0, 2]. Thread coordinates are (x, y). Array indices are [row, column].</p></details>
-    <div class="worked-example">
-      <pre class="worked-source" id="tile-code-panel" tabindex="0" aria-label="Worked tiled transpose kernel and launch"><code id="tiled-transpose-code"></code></pre>
-      ${workedToolbar('tile','Previous transpose step','Next transpose step')}
-      <div class="worked-body">
-        <div class="worked-explanations" id="tile-explanations"></div>
-        <div class="logical-tiles" id="tile-blocks" role="group" aria-label="Select a block"></div>
-        <p id="tile-block-note"></p>
-        <div class="tile-matrices">
-          ${[['input','Input tile'],['shared','Shared tile'],['output','Output tile']].map(([id,label])=>`<section><h3>${label}</h3><div id="tile-${id}" class="tile-grid" role="group" aria-label="${label}"></div></section>`).join('')}
+    <details id="tile-owner-check">
+      <summary>Reveal and explore the tile</summary>
+      <p>Select a block and then a cell to follow a value. Use the arrow keys to move within a tile. Thread coordinates are (x, y). Array indices are [row, column].</p>
+      <div class="worked-example">
+        <pre class="worked-source" id="tile-code-panel" tabindex="0" aria-label="Worked tiled transpose kernel and launch"><code id="tiled-transpose-code"></code></pre>
+        ${workedToolbar('tile','Previous transpose step','Next transpose step')}
+        <div class="worked-body">
+          <div class="worked-explanations" id="tile-explanations"></div>
+          <div class="logical-tiles" id="tile-blocks" role="group" aria-label="Select a block"></div>
+          <p id="tile-block-note"></p>
+          <div class="tile-matrices">
+            ${[['input','Input tile'],['shared','Shared tile'],['output','Output tile']].map(([id,label])=>`<section><h3>${label}</h3><div id="tile-${id}" class="tile-grid" role="group" aria-label="${label}"></div></section>`).join('')}
+          </div>
+          <p class="editor-note">A dash marks a cell outside the array. A question mark marks a shared slot with no load. A dot marks a pending output. Pad marks an unused word at the end of a shared row.</p>
+          <p id="tile-selected" aria-live="polite"></p>
         </div>
-        <p class="editor-note">A dash marks a cell outside the array. A question mark marks a shared slot with no load. A dot marks a pending output. Pad marks an unused word at the end of a shared row.</p>
-        <p id="tile-selected" aria-live="polite"></p>
       </div>
-    </div>
+    </details>
 
     <section class="logical-block tile-banks" aria-labelledby="tile-banks-title">
       <h3 id="tile-banks-title">Compare shared-memory banks for a whole warp</h3>
       <p>Coalescing describes how global-memory requests group by address. Here we model shared-memory banks. In this simplified 32-bank model, aligned FP32 values occupy one four-byte word. A slot’s word offset is row × pitch + column. Its bank is that offset modulo 32. Pitch is the number of words per row, including padding.</p>
       <p>Distinct words in the same bank compete during one warp instruction. A read of the same word by several lanes can be broadcast. The number of banks used and the largest number of distinct words in one bank describe different aspects of the pattern.</p>
-      <p>Predict what padding changes in the first warp of Block (0, 0). Compare both pitches for the same instruction and note the maximum.</p>
-      <details id="tile-bank-check"><summary>Check the first warp</summary><p>For a transposed read, pitch 8 uses 16 banks and pitch 9 uses 29. Both have at most two distinct words in a bank. For a load, pitch 8 uses 32 banks with one word each. Pitch 9 uses 29 and reaches two words in a bank.</p></details>
-      ${buttons('Select an instruction',[['bank-load','Shared load'],['bank-read','Transposed read']])}
-      ${buttons('Select a warp',[['warp-0','Warp 0'],['warp-1','Warp 1']])}
-      <p class="editor-note">The lane order advances x first. Select a pitch to inspect its lane and bank map. This comparison changes only the model. The editor identity above shows the program’s padding.</p>
-      <div id="tile-pitches" class="tile-switch" role="group" aria-label="Choose a modeled row pitch">
-        <button class="button" id="tile-pitch-8" type="button" aria-pressed="false"><strong></strong> <small></small></button>
-        <button class="button" id="tile-pitch-9" type="button" aria-pressed="false"><strong></strong> <small></small></button>
-      </div>
-      <p id="tile-active-lanes"></p>
-      <h4>Lanes and word offsets</h4>
-      <div class="logical-tiles" id="tile-bank-lanes" role="group" aria-label="Lanes and word offsets"></div>
-      <h4>Banks and distinct words</h4>
-      <div class="logical-tiles" id="tile-bank-groups" role="group" aria-label="Banks and distinct word counts"></div>
-      <p id="tile-bank-selected" aria-live="polite"></p>
-      <p class="editor-note">These counts describe modeled addresses and guards. The browser Console reports program values.</p>
+      <p>While loading the tile, the kernel writes <code>tile[ty, tx]</code> in shared memory. After the barrier, it reads <code>tile[tx, ty]</code> in shared memory before storing the result in global memory.</p>
+      <p>For Warp 0 of Block (0, 0), predict how adding one padding word per row changes the number of banks used and the maximum distinct words per bank. Consider the shared write and the transposed shared read separately.</p>
+      <details id="tile-bank-check">
+        <summary>Reveal and explore the first warp</summary>
+        ${buttons('Select a shared-memory instruction',[['bank-write','Shared write (tile load)'],['bank-read','Transposed shared read']])}
+        ${buttons('Select a warp',[['warp-0','Warp 0'],['warp-1','Warp 1']])}
+        <p class="editor-note">The lane order advances x first. Select a pitch to inspect its lane and bank map. This comparison changes only the model. The editor identity above shows the program’s padding.</p>
+        <div id="tile-pitches" class="tile-switch" role="group" aria-label="Choose a modeled row pitch">
+          <button class="button" id="tile-pitch-8" type="button" aria-pressed="false"><strong></strong> <small></small></button>
+          <button class="button" id="tile-pitch-9" type="button" aria-pressed="false"><strong></strong> <small></small></button>
+        </div>
+        <p id="tile-bank-takeaway">For Warp 0 of Block (0, 0) in the 8-wide tile, padding spreads the transposed shared read across 29 banks instead of 16, with a maximum of two distinct words per bank at either pitch. For the shared write, the maximum rises from one to two. A larger number of banks used does not by itself establish less contention or faster execution.</p>
+        <p id="tile-active-lanes"></p>
+        <h4>Lanes and word offsets</h4>
+        <div class="logical-tiles" id="tile-bank-lanes" role="group" aria-label="Lanes and word offsets"></div>
+        <h4>Banks and distinct words</h4>
+        <div class="logical-tiles" id="tile-bank-groups" role="group" aria-label="Banks and distinct word counts"></div>
+        <p id="tile-bank-selected" aria-live="polite"></p>
+        <p class="editor-note">These counts describe modeled addresses and guards. The browser Console reports program values.</p>
+      </details>
     </section>
   </div>
   <section class="logical-block tile-wide" aria-labelledby="tile-wide-title">
@@ -71,14 +78,15 @@ export const tiledMarkup=`<section class="value-trace tiled-trace" aria-labelled
     <p>In this separate example, one warp reads a column of a 32-wide tile. Compare where its 32 addresses land. The browser starter uses an 8-wide tile.</p>
     ${buttons('Illustrative pitch',[['wide-32','Pitch 32'],['wide-33','Pitch 33']])}
     <p id="tile-wide-summary" aria-live="polite"></p>
+    <p id="tile-wide-takeaway">Here, adding one padding word per row reduces the modeled maximum from 32 distinct words per bank to one.</p>
     <ol id="tile-wide-banks" class="tile-wide-banks" aria-label="Distinct words at each illustrative bank"></ol>
   </section>
 </section>`;
 
 export const tiledPractical=`<ol id="tile-experiment">
   <li>Choose <strong>8 rows × 8 columns</strong>. Start with <code>PADDING = 1</code>. In <code>main()</code>, insert <code>print(result[0, 2])</code> just before <code>return result</code>, with the same indentation. Predict the value and select <strong>Run</strong>.</li>
-  <li>Keep Block (0, 0) and choose Warp 0. Compare both pitches for the transposed read and the load. Then change <code>PADDING = 1</code> to <code>PADDING = 0</code> in the editor and run again. Compare the printed value and the model's bank counts.</li>
-  <li>Choose <strong>11 rows × 13 columns</strong> and use <strong>Editor tools → Restore starter</strong> to open the padded version. Select Block (1, 1), find <code>out[12, 10]</code> in the output tile, then run and check that value.</li>
+  <li>Open <strong>Reveal and explore the first warp</strong>. Keep Block (0, 0) and choose Warp 0. Compare both pitches for <strong>Shared write (tile load)</strong> and <strong>Transposed shared read</strong>. Then change <code>PADDING = 1</code> to <code>PADDING = 0</code> in the editor and run again. Compare the printed values and check what changed in the bank model.</li>
+  <li>Choose <strong>11 rows × 13 columns</strong> and use <strong>Editor tools → Restore starter</strong> to open the padded version. Open <strong>Reveal and explore the tile</strong> if closed. Select Block (1, 1) and step to <strong>Read and write</strong>. Select <code>out[12, 10]</code> in the output tile, then run and check that value.</li>
 </ol>`;
 export const tiledConsole='<p id="tile-observed" role="status" hidden></p>';
 
@@ -123,6 +131,14 @@ export function mountTiled({find,lesson,fixture,starter,source,runState}){
   let threads,config,identity,currentPad,condition,lines,descriptions,tiles={};
   const panel=find('tile-code-panel');
   const code=find('tiled-transpose-code');
+  const owner=find('tile-owner-check');
+  function scrollActiveCode(){
+    if(!owner.open||!panel.clientHeight)return;
+    const active=code.querySelectorAll('.current-line');
+    const rect=panel.getBoundingClientRect(),top=active[0].getBoundingClientRect().top-rect.top;
+    if(top<0||active[active.length-1].getBoundingClientRect().bottom>rect.bottom)panel.scrollTop+=top-8;
+  }
+  owner.addEventListener('toggle',scrollActiveCode);
   const blockSelection=visualSelection(find('tile-blocks'),index=>{block=index;drawBlock();});
   const tileSelections=Object.fromEntries(cells.map(id=>[id,visualSelection(find('tile-'+id),index=>{
     if(id==='shared'&&index%(8+currentPad)===8)return;
@@ -132,12 +148,11 @@ export function mountTiled({find,lesson,fixture,starter,source,runState}){
   const laneTiles=grid(find('tile-bank-lanes'),32), bankTiles=grid(find('tile-bank-groups'),32);
   const laneSelection=visualSelection(find('tile-bank-lanes'),index=>{chosenLane=index;chosenBank=null;showBanks();});
   const bankSelection=visualSelection(find('tile-bank-groups'),index=>{chosenBank=index;chosenLane=null;showBanks();});
-  const controller=mountSteps(find('tile-model'),[],index=>{
+  const controller=mountSteps(owner,[],index=>{
     stage=index;
     const active=lines.filter(line=>stages[stage].lines.includes(line.textContent.trim()));
     lines.forEach(line=>line.classList.toggle('current-line',active.includes(line)));
-    const rect=panel.getBoundingClientRect(),top=active[0].getBoundingClientRect().top-rect.top;
-    if(top<0||active.at(-1).getBoundingClientRect().bottom>rect.bottom)panel.scrollTop+=top-8;
+    scrollActiveCode();
     descriptions.forEach((element,i)=>element.setAttribute('aria-hidden',String(i!==index)));
     showTiles();
   });
@@ -185,7 +200,7 @@ export function mountTiled({find,lesson,fixture,starter,source,runState}){
       control('tile-pitch-'+rowPitch,pitch===rowPitch);
     });
     control('tile-warp-0',warp===0);control('tile-warp-1',warp===1);
-    control('tile-bank-load',phase==='load');control('tile-bank-read',phase==='read');
+    control('tile-bank-write',phase==='load');control('tile-bank-read',phase==='read');
     const active=selected.lanes.filter(({word})=>word!==null).length;
     show('tile-active-lanes',`Block (${block%config.gridX}, ${Math.floor(block/config.gridX)}) · Warp ${warp} · ${active}/32 active.`);
     selected.lanes.forEach(({word,bank},lane)=>{
@@ -226,7 +241,9 @@ export function mountTiled({find,lesson,fixture,starter,source,runState}){
   [32,33].forEach(value=>find('tile-wide-'+value).onclick=()=>{wide=value;renderWide();});
   [8,9].forEach(value=>find('tile-pitch-'+value).onclick=()=>{pitch=value;showBanks();});
   [0,1].forEach(value=>find('tile-warp-'+value).onclick=()=>{warp=value;showBanks();});
-  ['load','read'].forEach(value=>find('tile-bank-'+value).onclick=()=>{phase=value;showBanks();});
+  for(const [id,value] of [['write','load'],['read','read']]){
+    find('tile-bank-'+id).onclick=()=>{phase=value;showBanks();};
+  }
   renderWide();
 
   function draw(f,known){
