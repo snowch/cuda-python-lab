@@ -164,7 +164,7 @@ export function mountHistogram({find,lesson,fixture,starter,source,runState}) {
     binSelection.refresh([bin]);
     show('histogram-selection',token
       ? `Thread ${token.index} (block ${token.block}, lane ${token.lane}) reads tokens[${token.index}] = ${bin} and targets counts[${bin}].`
-      : `Bin ${bin} receives ${indices.length} ${indices.length===1?'increment':'increments'}. Input indices ${indices.length?indices.join(', '):'none'}.`);
+      : `Bin ${bin} is targeted by ${indices.length} ${indices.length===1?'thread':'threads'}. Input indices ${indices.length?indices.join(', '):'none'}.`);
   }
   function update() {
     const f=fixture(), program=source(), original=starter();

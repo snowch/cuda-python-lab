@@ -96,7 +96,7 @@ test('direct mapping, legal actions, local focus and authored-source recovery wo
   await bin(2).tap();
   assert.equal(await get('histogram-tokens').locator('[aria-pressed="true"]').count(),32);
   await bin(1).tap();
-  assert.match(await get('histogram-selection').innerText(),/0 increments.*none/);
+  assert.match(await get('histogram-selection').innerText(),/0 threads.*none/);
   const write=action(0,'write');
   assert.equal(await write.getAttribute('aria-disabled'),'true');
   assert.match(await get('histogram-next-0').innerText(),/Read before writing/);
