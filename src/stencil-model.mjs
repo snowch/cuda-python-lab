@@ -21,7 +21,9 @@ export function stencilAccesses({values,n,threads,blocks,shared,omitLeft=false})
       const neighbors=slots.slice(lane,lane+3);
       for(const entry of neighbors)entry.consumers.push(index);
       const [left,center,right]=neighbors.map(entry=>entry.value);
-      return {lane,index,active:true,slots:neighbors.map(entry=>entry.slot),output:Math.fround(Math.fround(left+center)+right)};
+      // The direct branch's literals promote the additions to float64. The shared branch adds float32 slots.
+      const firstSum=shared?Math.fround(left+center):left+center;
+      return {lane,index,active:true,slots:neighbors.map(entry=>entry.slot),output:Math.fround(firstSum+right)};
     });
     return {block,first,lanes,slots};
   });

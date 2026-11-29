@@ -70,6 +70,9 @@ test('the one-element model covers both boundary neighbors and rejects invalid i
     }
   }
   assert.equal(stencilAccesses({...input(16,false),omitLeft:true}),null);
+  const rounding=[2**24,1,-(2**24)];
+  assert.equal(stencilAccesses({...input(3,false),values:rounding}).output[1],1);
+  assert.equal(stencilAccesses({...input(3,true),values:rounding}).output[1],0);
 });
 
 test('stencil source identity distinguishes three starters and the exact shared edit',()=>{
