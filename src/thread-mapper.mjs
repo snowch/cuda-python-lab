@@ -57,7 +57,7 @@ export function mountThreadMapper({root,practical,observation,starter,fixture,so
       const button=document.createElement('button'),label=document.createElement('strong'),state=document.createElement('small');
       button.type='button';button.dataset.index=i;button.dataset.guard=i<p.blocks*p.width?'active':'skip';
       label.textContent=i;state.textContent=i<p.blocks*p.width?'covered':'uncovered';
-      button.setAttribute('aria-label',`Output index ${i}, ${state.textContent}`);
+      button.setAttribute('aria-label',`${i} ${state.textContent} · Output index`);
       button.append(label,state);grid.append(button);
     }
     const code=el('map-code');code.replaceChildren();

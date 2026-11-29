@@ -58,12 +58,12 @@ test('the mapper protects source identity, host-only ownership and scoped predic
   },other);
   await page.goto(url+'#lesson/vector-add');
   const id=s=>page.locator('#'+s), editor=page.getByRole('textbox',{name:'Python program source'});
-  const thread=page.getByRole('button',{name:'Block 0, thread 7, global 7, active',exact:true});
+  const thread=page.getByRole('button',{name:'7 i 7 · Block 0, thread 7, global 7, active',exact:true});
   await thread.press('Enter');
   assert.equal(await thread.getAttribute('aria-pressed'),'true');
   assert.equal(await id('map-array').locator('[data-index="7"]').getAttribute('aria-pressed'),'true');
   assert.match(await id('map-equation').innerText(),/0 × 32 \+ 7 = 7/);
-  await page.getByRole('button',{name:'Block 1, thread 1, global 33, skips access',exact:true}).press('Enter');
+  await page.getByRole('button',{name:'1 i 33 · Block 1, thread 1, global 33, skips access',exact:true}).press('Enter');
   assert.match(await id('map-guard').innerText(),/false.*skips both reads/);
   assert.equal(await id('map-array').locator('[aria-pressed="true"]').count(),0);
   await id('map-array').locator('[data-index="32"]').press('Enter');

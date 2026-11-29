@@ -170,7 +170,7 @@ export function mountGridStride({root,practical,observation,starter,fixture,sour
     cells=p.model.counts.map((count,i)=>{
       const button=document.createElement('button'), caption=document.createElement('strong'), countLabel=document.createElement('small');
       button.type='button'; button.dataset.index=i; button.dataset.visits=count===0?'none':count>1?'repeated':'once';
-      button.setAttribute('aria-label',`Index ${i}, ${count} modeled ${count===1?'visit':'visits'}`);
+      button.setAttribute('aria-label',`${i} ×${count} · Index ${i}, ${count} modeled ${count===1?'visit':'visits'}`);
       caption.textContent=i; countLabel.textContent=`×${count}`; button.append(caption,countLabel);
       return button;
     });
