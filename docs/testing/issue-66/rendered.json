@@ -1,0 +1,259 @@
+{
+  "commit": "a9e9a05df56d595b5c9769e6ddcaee3d211b3574",
+  "checks": [
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "light",
+      "slug": "vector-add",
+      "violations": []
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "light",
+      "slug": "grid-stride",
+      "violations": []
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "light",
+      "slug": "transfers",
+      "violations": []
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "dark",
+      "slug": "vector-add",
+      "violations": []
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "dark",
+      "slug": "grid-stride",
+      "violations": []
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "dark",
+      "slug": "transfers",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "slug": "vector-add",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "slug": "grid-stride",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "slug": "transfers",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "slug": "vector-add",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "slug": "grid-stride",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "slug": "transfers",
+      "violations": []
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "theme": "light",
+      "slug": "vector-add",
+      "violations": []
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "theme": "light",
+      "slug": "grid-stride",
+      "violations": []
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "theme": "light",
+      "slug": "transfers",
+      "violations": []
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "theme": "dark",
+      "slug": "vector-add",
+      "violations": []
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "theme": "dark",
+      "slug": "grid-stride",
+      "violations": []
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "theme": "dark",
+      "slug": "transfers",
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "height": 1366,
+      "theme": "light",
+      "slug": "vector-add",
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "height": 1366,
+      "theme": "light",
+      "slug": "grid-stride",
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "height": 1366,
+      "theme": "light",
+      "slug": "transfers",
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "height": 1366,
+      "theme": "dark",
+      "slug": "vector-add",
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "height": 1366,
+      "theme": "dark",
+      "slug": "grid-stride",
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "height": 1366,
+      "theme": "dark",
+      "slug": "transfers",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "height": 960,
+      "theme": "light",
+      "slug": "vector-add",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "height": 960,
+      "theme": "light",
+      "slug": "grid-stride",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "height": 960,
+      "theme": "light",
+      "slug": "transfers",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "slug": "vector-add",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "slug": "grid-stride",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "slug": "transfers",
+      "violations": []
+    }
+  ],
+  "zoom": [
+    {
+      "slug": "vector-add",
+      "theme": "light",
+      "width": 720,
+      "content": 720,
+      "scale": 2
+    },
+    {
+      "slug": "grid-stride",
+      "theme": "light",
+      "width": 720,
+      "content": 720,
+      "scale": 2
+    },
+    {
+      "slug": "transfers",
+      "theme": "light",
+      "width": 720,
+      "content": 720,
+      "scale": 2
+    },
+    {
+      "slug": "vector-add",
+      "theme": "dark",
+      "width": 720,
+      "content": 720,
+      "scale": 2
+    },
+    {
+      "slug": "grid-stride",
+      "theme": "dark",
+      "width": 720,
+      "content": 720,
+      "scale": 2
+    },
+    {
+      "slug": "transfers",
+      "theme": "dark",
+      "width": 720,
+      "content": 720,
+      "scale": 2
+    }
+  ]
+}

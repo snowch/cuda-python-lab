@@ -1,7 +1,7 @@
 import {coalescingMarkup,coalescingPractical,mountCoalescing} from './coalescing.mjs';
 import {transferTrace,transferPractical,mountTransferTrace} from './transfer-trace.mjs';
 import {strideMarkup,stridePractical,mountGridStride} from './grid-stride-map.mjs';
-import {mapperMarkup,mountThreadMapper} from './thread-mapper.mjs';
+import {mapperMarkup,mapperPractical,mountThreadMapper} from './thread-mapper.mjs';
 import {traceMarkup, firstValueExercises, firstValueInterpretation, firstValueRunNote, mountFirstValueTrace, mountFirstValueInterpretation} from './first-value-trace.mjs';
 import {firstValuePrograms, firstValuePrediction} from './first-value-model.mjs';
 import {mountGuide, guidedMarkup} from './guided-panel.mjs';
@@ -388,9 +388,9 @@ function showLesson(slug) {
       <div class="reading lesson-context">
         ${firstValue ? `<p>The CPU runs Python. We call it the <strong>host</strong>. The GPU is the <strong>device</strong>. A function the host launches on the GPU is called a <strong>kernel</strong>. Each thread runs one instance of that function. Here you can follow a single thread from launch to result.</p>
           <p>NumPy creates the arrays. Numba defines and compiles the kernel. The course runs the compiled instructions in GPGPU-Sim, a GPU simulator in your browser.</p>` : `
-          ${coalescing ? "" : formatLessonIntro(lesson.intro.slice(0,1), defaultProgram)}
-          ${vectorAdd?'<button type="button" id="skip-to-task" class="trace-link">Go to the experiment</button>':''}
-          ${gridStride || transfers || coalescing ? '' : `<details id="starter-notes"><summary>Read the starter program</summary>
+          ${coalescing || vectorAdd ? "" : formatLessonIntro(lesson.intro.slice(0,1), defaultProgram)}
+
+          ${mapped || transfers || coalescing ? '' : `<details id="starter-notes"><summary>Read the starter program</summary>
             ${formatLessonIntro(lesson.intro.slice(1), defaultProgram)}</details>`}`}
       </div>
     </header>
@@ -404,11 +404,11 @@ function showLesson(slug) {
         <label class="case-control" for="case" ${lesson.cases.length === 1 ? "hidden" : ""}>Starter case
             <select id="case" ${lesson.cases.length > 1 ? 'aria-describedby="case-note"' : ""}>${lesson.cases.map(({label,scalars,blocks,threads}, i) => `<option value="${i}">${escape(gridStride ? `${scalars.n} elements · starts with ${blocks[0]*threads[0]} threads` : label)}</option>`).join("")}</select>
         </label>
-        ${firstValue || gridStride || transfers || coalescing ? "" : '<label for="guided-task">Guided task<select id="guided-task"></select></label>'}
+        ${firstValue || mapped || transfers || coalescing ? "" : '<label for="guided-task">Guided task<select id="guided-task"></select></label>'}
       </div>
-      ${gridStride ? stridePractical : transfers ? transferPractical : coalescing ? coalescingPractical : ""}
+      ${vectorAdd ? mapperPractical : gridStride ? stridePractical : transfers ? transferPractical : coalescing ? coalescingPractical : ""}
       ${guidedMarkup(firstValue ? '<label for="guided-task">Starting point<select id="guided-task"></select></label>' :
-        gridStride || transfers || coalescing ? '<p id="case-note">Cases share kernel edits and keep separate host code and predictions.</p><label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' : "")}
+        mapped || transfers || coalescing ? '<p id="case-note">Cases share kernel edits and keep separate host code and predictions.</p><label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' : "")}
     </section>
     <section class="prediction">
       <label for="prediction" id="prediction-label">Predict before you run</label>
@@ -461,12 +461,12 @@ function showLesson(slug) {
         ${firstValue ? '<p id="first-run-empty" class="editor-note">Run your program to see what it prints here.</p>' : ""}
         <p class="editor-note" id="runtime-previous-note" hidden>Previous program output is shown. The current program has not run.</p>
         <pre id="run-output" tabindex="0" aria-label="Program output" hidden></pre>
-        ${gridStride ? '<p id="stride-observed" role="status" hidden></p>' : transfers ? '<p id="transfer-observed" role="status" hidden></p>' : coalescing ? '<p id="coalescing-observed" role="status" hidden></p>' : ""}
+        ${vectorAdd ? '<p id="map-observed" role="status" hidden></p>' : gridStride ? '<p id="stride-observed" role="status" hidden></p>' : transfers ? '<p id="transfer-observed" role="status" hidden></p>' : coalescing ? '<p id="coalescing-observed" role="status" hidden></p>' : ""}
         <div id="runtime-recovery" hidden><p class="editor-note" id="runtime-recovery-note">Choose Reload lesson while online to load the current runner files. The page saves your code and prediction first. After the lesson reloads, click Run.</p><button class="button primary" id="reload-runner-files" type="button">Reload lesson</button><details id="runtime-error-details"><summary>File download details</summary><pre id="runtime-error" tabindex="0" role="region" aria-label="Runner file error"></pre></details></div>
         ${firstValue ? "" : `<div class="result-links" role="group" aria-label="Experiment context">
           <button type="button" class="trace-link" id="compare-prediction" aria-controls="prediction">Review prediction</button>
-          ${gridStride || transfers || coalescing ? "" : '<button type="button" class="trace-link" id="change-task" aria-controls="guided-task">Task · <span id="brief-title"></span></button>'}
-          ${vectorAdd ? '<button type="button" class="trace-link" id="brief-trace" aria-controls="trace-title">Revisit the thread map</button>' : ''}
+          ${mapped || transfers || coalescing ? "" : '<button type="button" class="trace-link" id="change-task" aria-controls="guided-task">Task · <span id="brief-title"></span></button>'}
+
         </div>`}
         <details id="ptx-panel" hidden><summary>Inspect compiled PTX</summary><pre id="ptx-output" tabindex="0" role="region" aria-label="Compiled PTX instructions"></pre></details>
       </section>
@@ -691,8 +691,8 @@ function showLesson(slug) {
     },
     reveal:line=>{if(!editor.reveal(line)) {find('editor-tools').open=true;showLine(line);}},
     inline:firstValue,
-    choicesLabel:gridStride || transfers || coalescing ? 'Other guided tasks' : undefined,
-    readingTask:savedReadingState()?.controls.find(([id])=>id==='guided-task')?.[1] ?? (gridStride || transfers || coalescing ? 'explore' : undefined),
+    choicesLabel:mapped || transfers || coalescing ? 'Other guided tasks' : undefined,
+    readingTask:savedReadingState()?.controls.find(([id])=>id==='guided-task')?.[1] ?? (mapped || transfers || coalescing ? 'explore' : undefined),
   });
 
   find('change-task')?.addEventListener('click',()=>find('guided-task').focus());
@@ -745,10 +745,9 @@ function showLesson(slug) {
     viewTrace=mountCoalescing({find,starter:()=>starter,fixture:()=>fixture,source:()=>editor.source,runState:runner.read});
     view.trace=viewTrace;
   } else if (mapped) {
-    find('skip-to-task')?.addEventListener('click',()=>find('guided-task').focus());
     const mountMap = gridStride ? mountGridStride : mountThreadMapper;
     viewTrace=mountMap({root:find('trace-title').closest('section'),starter:()=>starter,
-      practical:find('stride-proposal'),observation:find('stride-observed'),
+      practical:find(gridStride?'stride-proposal':'map-inputs'),observation:find(gridStride?'stride-observed':'map-observed'),
       source:()=>editor.source,fixture:()=>fixture,runState:runner.read,
       canApply:view.guide.canApply,apply:view.guide.applyProgram,undoControl:find('undo-prepare'),
       onApplied:()=>view.guide.forCase('explore'),
@@ -760,7 +759,6 @@ function showLesson(slug) {
       },
       reveal:(line,options)=>editor.reveal(line,options),predict:focusPrediction,consoleFocus:()=>find('console-title').focus()});
     view.trace=viewTrace;
-    find('brief-trace')?.addEventListener('click',()=>{find('trace-title').focus();find('trace-title').scrollIntoView({block:'start'});});
   }
   find("download-notebook").addEventListener("click", () => {
     const source = editor.source;

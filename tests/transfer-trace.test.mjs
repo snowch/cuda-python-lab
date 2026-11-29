@@ -51,7 +51,7 @@ test('walkthrough and preparation track current case and preserve edited program
     assert.equal(await id('transfer-total').innerText(),total);
   }
   assert.equal(await page.evaluate(()=>scrollY),before,'Keyboard stepping leaves the page in place');
-  await page.getByRole('button',{name:'Back one transfer step'}).press('Enter');
+  await page.getByRole('button',{name:'Previous transfer step'}).press('Enter');
   assert.match(await id('transfer-code').locator('.current-line').textContent(),/copy_to_host/);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),320);
   assert.ok(await id('transfer-apply').isVisible());
@@ -96,23 +96,27 @@ test('host creation, directional copies and source highlights follow the starter
     {title:'Allocate out',host:['x_host','y_host'],device:['x','y','out'],up:2,down:0,anchor:/^out = cuda\.device_array/},
   ];
   const next=page.getByRole('button',{name:'Next transfer step'});
-  const back=page.getByRole('button',{name:'Back one transfer step'});
-  await id('transfer-step').waitFor();
+  const back=page.getByRole('button',{name:'Previous transfer step'});
+  await id('transfer-stage').waitFor();
+  assert.equal(await page.locator('.transfer-trace select').count(),0);
   for(const [index,fixture] of fixtures.entries()){
     await id('case').selectOption(String(index));
     const bytes=fixture.scalars.n*4;
-    const membership=names=>names.map(name=>`${name} (${bytes} bytes)`).join(', ') || 'No buffers yet';
+    const membership=async idName=>id(idName).locator('[data-allocated="true"]').evaluateAll(els=>els.map(e=>({name:e.dataset.buffer,bytes:e.querySelector('small').textContent})));
     async function check(stage,index){
-      assert.equal(await id('transfer-step').inputValue(),String(index));
-      assert.equal(await id('transfer-step').locator('option:checked').innerText(),`${index+1} / 10 · ${stage.title}`);
-      assert.equal(await id('transfer-host').innerText(),membership(stage.host));
-      assert.equal(await id('transfer-device').innerText(),membership(stage.device));
+      assert.equal(await id('transfer-count').innerText(),`${index+1} / 10`);
+      assert.equal(await id('transfer-stage').innerText(),stage.title);
+      assert.deepEqual(await membership('transfer-host'),stage.host.map(name=>({name,bytes:bytes+' bytes'})));
+      assert.deepEqual(await membership('transfer-device'),stage.device.map(name=>({name,bytes:bytes+' bytes'})));
       assert.equal(await id('transfer-h2d').innerText(),stage.up*bytes+' bytes');
       assert.equal(await id('transfer-d2h').innerText(),stage.down*bytes+' bytes');
       assert.equal(await id('transfer-total').innerText(),(stage.up+stage.down)*bytes+' bytes');
       const lines=await id('transfer-code').locator('.current-line').allTextContents();
-      assert.equal(lines.length,1);
+      assert.ok(lines.length>=1);
       assert.match(lines[0].trim(),stage.anchor);
+      if(stage.title.startsWith('Create')&&fixture.scalars.n===33)assert.match(lines.at(-1).trim(),/dtype=np.float32/);
+      if(stage.title==='Copy x')assert.match(await id('transfer-direction').innerText(),/Host → device: x_host → x/);
+      if(stage.title==='Allocate out')assert.match(await id('transfer-direction').innerText(),/Allocation only · 0 copied bytes/);
     }
     for(const [step,stage] of stages.entries()){
       if(step)await next.press('Enter');

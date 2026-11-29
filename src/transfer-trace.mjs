@@ -1,5 +1,5 @@
 import {renderPythonLines} from './editor.mjs';
-import {mountSteps} from './step-controller.mjs';
+import {mountSteps,workedToolbar} from './step-controller.mjs';
 import {splitProgram} from './host-program.mjs';
 import {supportedTransfers, transferCounts, transferObservation} from './transfer-model.mjs';
 
@@ -9,18 +9,24 @@ export const transferTrace = `<section class="reading transfer-trace" aria-label
   <p>The host is the CPU running Python. The device is the GPU running the kernel. Each <code>float32</code> element occupies four bytes. The trace counts requested array payload and source-level accesses. Physical memory traffic and timing require separate measurement.</p>
   <div class="worked-example">
     <pre id="transfer-code-panel" class="worked-source" tabindex="0" aria-label="Complete worked affine program"><code id="transfer-code"></code></pre>
-    <div class="stride-controls">
-      <button class="button" data-prev type="button" aria-label="Back one transfer step">Back</button>
-      <label>Operation<select id="transfer-step" data-step-select></select></label>
-      <button class="button primary" data-next type="button" aria-label="Next transfer step">Next</button>
-    </div>
+    ${workedToolbar('transfer','Previous transfer step','Next transfer step')}
     <div class="worked-body" aria-live="polite">
-      <p><strong>What</strong> <span id="transfer-what"></span></p>
-      <p><strong>Why</strong> <span id="transfer-why"></span></p>
-      <div class="transfer-memory">
-        <section><h3>Host · CPU memory</h3><p id="transfer-host"></p></section>
-        <section><h3>Device · GPU buffers</h3><p id="transfer-device"></p></section>
-      </div>
+      <p><strong>What happens?</strong> <span id="transfer-what"></span></p>
+      <p><strong>Why?</strong> <span id="transfer-why"></span></p>
+      <figure class="transfer-architecture" aria-label="Modeled host and device allocations">
+        <div class="transfer-memory">
+          <section><h3>CPU / Host</h3><div class="transfer-compute"><strong>CPU cores</strong><span>main()</span></div>
+            <div class="transfer-slots" id="transfer-host"><h4>Host memory</h4>
+              ${['x_host','y_host','result'].map(name=>`<div class="transfer-slot" data-buffer="${name}"><span class="transfer-buffer-name"></span><small></small></div>`).join('')}
+            </div></section>
+          <section><h3>GPU / Device</h3><div class="transfer-compute"><strong>GPU compute</strong><span id="transfer-compute-state"></span></div>
+            <div class="transfer-slots" id="transfer-device"><h4>Device memory</h4>
+              ${['x','y','out'].map(name=>`<div class="transfer-slot" data-buffer="${name}"><span class="transfer-buffer-name"></span><small></small></div>`).join('')}
+            </div></section>
+        </div>
+        <p class="transfer-direction" id="transfer-direction"></p>
+        <figcaption>Logical allocations and requested copies, not a physical memory-bus or timing trace.</figcaption>
+      </figure>
       <dl class="transfer-totals">
         <div><dt>Host to device</dt><dd id="transfer-h2d"></dd></div>
         <div><dt>Device to host</dt><dd id="transfer-d2h"></dd></div>
@@ -55,12 +61,18 @@ function traceStages(code, fixture) {
   const n = fixture.scalars.n, bytes = n*4;
   const launch = fixture.blocks[0]*fixture.threads[0];
   const line = text => code.findIndex(line=>line.trim().startsWith(text));
+  const statement = text => {
+    const start=line(text);
+    if(!code[start].trimEnd().endsWith('(['))return [start];
+    const end=code.findIndex((l,i)=>i>start&&l.trim().startsWith('], dtype='));
+    return Array.from({length:end-start+1},(_,i)=>start+i);
+  };
   return [
-    {title:'Create x_host', lines:[line('x_host =')], host:1, device:0, uploaded:0, downloaded:0,
+    {title:'Create x_host', lines:statement('x_host ='), host:1, device:0, uploaded:0, downloaded:0,
       what:'Python creates x_host in CPU memory.',why:'The host prepares the first input.'},
     {title:'Copy x',lines:[line('x = cuda.to_device')],host:1,device:1,uploaded:1,downloaded:0,
       what:`cuda.to_device allocates x and copies ${bytes} bytes from x_host.`,why:'The kernel reads x from a device buffer.'},
-    {title:'Create y_host',lines:[line('y_host =')],host:2,device:1,uploaded:1,downloaded:0,
+    {title:'Create y_host',lines:statement('y_host ='),host:2,device:1,uploaded:1,downloaded:0,
       what:'Python creates y_host in CPU memory. The earlier x copy remains on the device.',why:'The host prepares the second input.'},
     {title:'Copy y',lines:[line('y = cuda.to_device')],host:2,device:2,uploaded:2,downloaded:0,
       what:`cuda.to_device allocates y and copies ${bytes} bytes from y_host.`,why:'The kernel also needs the y input.'},
@@ -95,14 +107,30 @@ export function mountTransferTrace({find,starter,fixture,source,runState,canAppl
     const stage = stages[index];
     const bytes = activeFixture.scalars.n*4;
     for (const [number,line] of lines.entries()) line.classList.toggle('current-line',stage.lines.includes(number));
-    const line = lines[stage.lines[0]];
-    const offset = line.getBoundingClientRect().top - panel.getBoundingClientRect().top;
-    if (offset<0 || offset+line.offsetHeight>panel.clientHeight) panel.scrollTop += offset-10;
+    const first=lines[stage.lines[0]],last=lines[stage.lines.at(-1)];
+    const top=first.getBoundingClientRect().top-panel.getBoundingClientRect().top;
+    const bottom=last.getBoundingClientRect().bottom-panel.getBoundingClientRect().top;
+    if(top<0||bottom>panel.clientHeight)panel.scrollTop+=top-8;
     show('transfer-what',stage.what);
     show('transfer-why',stage.why);
-    const buffers = (names,count) => names.slice(0,count).map(name=>`${name} (${bytes} bytes)`).join(', ') || 'No buffers yet';
-    show('transfer-host',buffers(['x_host','y_host','result'],stage.host));
-    show('transfer-device',buffers(['x','y','out'],stage.device));
+    for(const [id,count] of [['transfer-host',stage.host],['transfer-device',stage.device]]){
+      find(id).querySelectorAll('.transfer-slot').forEach((slot,i)=>{
+        const exists=i<count,name=slot.dataset.buffer;
+        slot.dataset.allocated=String(exists);
+        const touched=[['x_host'],['x_host','x'],['y_host'],['y_host','y'],['out'],[],[],['x','y','out'],['out','result'],['result']][index];
+        slot.dataset.active=String(exists&&touched.includes(name));
+        slot.querySelector('span').textContent=exists?name:'Not allocated';
+        slot.querySelector('small').textContent=exists?`${bytes} bytes`:'—';
+      });
+    }
+    show('transfer-compute-state',index<5?'Waiting for launch':index<8?'Kernel work': 'Kernel complete');
+    const direction=index===1?`Host → device: x_host → x · ${bytes} bytes`:
+      index===3?`Host → device: y_host → y · ${bytes} bytes`:
+      index===8?`Device → host: out → result · ${bytes} bytes`:
+      index===4?'Allocation only · 0 copied bytes':
+      index===7?`Device accesses: ${2*activeFixture.scalars.n} reads + ${activeFixture.scalars.n} writes; no host/device copy`:
+      'No host/device copy requested in this step.';
+    show('transfer-direction',direction);
     show('transfer-h2d',stage.uploaded*bytes+' bytes');
     show('transfer-d2h',stage.downloaded*bytes+' bytes');
     show('transfer-total',(stage.uploaded+stage.downloaded)*bytes+' bytes');

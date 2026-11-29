@@ -358,14 +358,6 @@ html:has(.lab-layout) { scroll-padding-top:12px; }
 .map-selectors { display:flex; flex-wrap:wrap; gap:.55rem 1rem; margin:.85rem 0; }
 .map-selectors label { max-width:100%; }
 .map-selectors select { display:block; width:100%; }
-#map-blocks { display:grid; gap:.35rem; margin:1rem 0 .4rem; }
-.map-block { display:grid; grid-template-columns:4rem minmax(0,1fr) 6rem; align-items:center; gap:.6rem; width:100%; min-height:44px; padding:.5rem; background:var(--soft); color:var(--ink); border:1px solid var(--line); border-radius:6px; text-align:left; cursor:pointer; }
-.map-block.map-selected { border-left:4px solid var(--accent); }
-.map-strip { display:grid; gap:2px; }
-.map-strip i { height:1rem; background:var(--accent); border-radius:1px; }
-.map-strip i.skip { background:repeating-linear-gradient(135deg,transparent 0 2px,var(--muted) 2px 3px); }
-.map-strip i.selected { outline:2px solid var(--ink); outline-offset:1px; }
-.map-block small { text-align:right; }
 #map-counts { color:var(--muted); font-size:.93rem; }
 #map-inspection { padding-left:.8rem; border-left:3px solid var(--accent); }
 #map-equation,#map-preview { font-family:var(--mono); overflow-wrap:anywhere; }
@@ -374,11 +366,7 @@ html:has(.lab-layout) { scroll-padding-top:12px; }
 #map-cells th,#map-cells td { white-space:normal; text-align:left; padding:.4rem; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
 #map-cells td { font-family:var(--mono); }
 #map-cells caption { text-align:left; color:var(--muted); font-size:.9rem; }
-@media(max-width:550px) {
-  .map-block { grid-template-columns:1fr auto; gap:.35rem; }
-  .map-strip { grid-column:1/-1; grid-row:2; }
-  .map-block small { grid-column:2;grid-row:1; }
-}
+
 
 .stride-map { max-width: 53rem; }
 .stride-map select { width: 100%; }
@@ -467,3 +455,54 @@ html:has(.lab-layout) { scroll-padding-top:12px; }
   .sector-layout, .sector-group { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .sector-schedule { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
+
+/* Shared logical maps: visible objects are selectable; layout is not a
+   physical GPU placement diagram. Native buttons preserve touch/focus. */
+.logical-block { border:1px solid var(--line); border-radius:6px; padding:.5rem; margin:.55rem 0; }
+.logical-block h4 { font-size:.9rem; margin:0 0 .35rem; }
+.logical-tiles { display:grid; grid-template-columns:repeat(auto-fill,minmax(52px,1fr)); gap:4px; margin:.4rem 0 .65rem; }
+.logical-tiles button { min-width:0; min-height:44px; padding:.2rem; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.1rem; border:1px solid var(--line); border-radius:4px; background:var(--soft); color:var(--ink); font: .9rem var(--mono); cursor:pointer; }
+.logical-tiles small { font: .68rem/1.25 var(--mono); color:var(--muted); white-space:normal; overflow-wrap:anywhere; }
+.logical-tiles button[data-guard="skip"] { border-style:dashed; background:var(--paper); }
+.logical-tiles button[aria-pressed="true"] { outline:2px solid var(--accent); outline-offset:-2px; background:var(--accent-soft); }
+.logical-tiles button:focus-visible { outline:3px solid var(--ink); outline-offset:1px; }
+#map-array { grid-template-columns:repeat(auto-fill,minmax(64px,1fr)); }
+.thread-map .worked-source code { min-width:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+.thread-map .worked-line { max-width:100%; }
+.thread-map .worked-body > p,.stride-map .worked-body > p { margin:.35rem 0 .65rem; }
+.thread-map .worked-body > p strong,.stride-map .worked-body > div > p strong { color:var(--accent); }
+[data-step-title] { font-size:.9rem; }
+[data-step-count] { font-size:.78rem; color:var(--muted); white-space:nowrap; }
+#map-observed { border-left:2px solid var(--accent); padding-inline-start:.65rem; }
+#map-inputs .map-selectors > label { flex:1 1 11rem; }
+#map-preview { padding:.65rem; background:var(--soft); }
+.transfer-architecture { margin:.85rem 0; }
+.transfer-memory { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; align-items:stretch; }
+.transfer-memory section { min-width:0; background:var(--paper); border:1px solid var(--line); padding:.55rem; border-radius:5px; }
+.transfer-memory h3 { text-align:center; margin:0 0 .5rem; font-size:1rem; }
+.transfer-compute { border:1px solid var(--line); border-radius:4px; min-height:3.55rem; padding:.35rem; text-align:center; margin-bottom:.65rem; display:flex; flex-direction:column; justify-content:center; }
+.transfer-compute span { font-size:.8rem; }
+.transfer-slots { border:1px solid var(--line); border-radius:4px; padding:.4rem; }
+.transfer-slots h4 { margin:0 0 .35rem; font-size:.85rem; font-weight:500; text-align:center; }
+.transfer-slot { border:1px dashed var(--line); min-height:3rem; margin:.22rem 0; padding:.25rem; display:flex; flex-direction:column; justify-content:center; text-align:center; border-radius:4px; font:.83rem var(--mono); color:var(--muted); overflow-wrap:anywhere; }
+.transfer-slot[data-allocated="true"] { border-style:solid; background:var(--accent-soft); color:var(--ink); }
+.transfer-slot small { font-size:.75rem; }
+.transfer-direction { min-height:2.6rem; margin:.5rem 0; font-weight:650; text-align:center; }
+.transfer-architecture figcaption { color:var(--muted); font-size:.85rem; text-align:center; }
+@media(max-width:520px) {
+  .thread-map .worked-line-number { display:none; }
+  .transfer-memory { grid-template-columns:1fr; }
+}
+
+.logical-map-pair { display:grid; gap:1rem; }
+.logical-map-pair > div { min-width:0; }
+.logical-map-pair h3 { margin-top:.55rem; }
+@media(min-width:800px) { .logical-map-pair { grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); align-items:start; } }
+
+.transfer-slot[data-active="true"] { outline:2px solid var(--accent); outline-offset:-2px; }
+
+/* Dynamic instructional states expand locally without moving the reader's page. */
+html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
+
+/* The sticky walkthrough panel must not hide a focused or inspected tile. */
+.stride-map .logical-tiles button, .stride-map #stride-blocks, .stride-map #stride-array { scroll-margin-top:5rem; }
