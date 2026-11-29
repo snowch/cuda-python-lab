@@ -21,10 +21,12 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/87-timing-build-infra')
     runs-on: ubuntu-24.04
     timeout-minutes: 55
-    env:
-      EVIDENCE: ${{ runner.temp }}/gpu-timing-evidence
-      SCRATCH: ${{ runner.temp }}/gpu-timing-scratch
     steps:
+      - name: Set runner-local research paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'EVIDENCE=%s/gpu-timing-evidence\nSCRATCH=%s/gpu-timing-scratch\n' "$RUNNER_TEMP" "$RUNNER_TEMP" >> "$GITHUB_ENV"
       - name: Checkout research scripts
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -59,6 +61,6 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: gpu-timing-gate1-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ env.EVIDENCE }}
+          path: ${{ runner.temp }}/gpu-timing-evidence
           if-no-files-found: warn
           retention-days: 14
