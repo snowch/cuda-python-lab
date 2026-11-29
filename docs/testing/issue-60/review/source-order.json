@@ -1,0 +1,1061 @@
+{
+  "commit": "72f0f44aeaeb00d5fb1a98e316dbf0abb232022b",
+  "observations": [
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "light",
+      "n": 33,
+      "stages": [
+        {
+          "step": 1,
+          "source": "x_host = np.array([",
+          "host": "x_host (132 bytes)",
+          "device": "No buffers yet",
+          "up": "0 bytes",
+          "down": "0 bytes",
+          "total": "0 bytes",
+          "screenshot": "320-light-33-step-1.jpg",
+          "crop": {
+            "x": 16,
+            "y": 1095.203125,
+            "width": 288,
+            "height": 884.296875
+          }
+        },
+        {
+          "step": 2,
+          "source": "x = cuda.to_device(x_host)",
+          "host": "x_host (132 bytes)",
+          "device": "x (132 bytes)",
+          "up": "132 bytes",
+          "down": "0 bytes",
+          "total": "132 bytes",
+          "screenshot": "320-light-33-step-2.jpg",
+          "crop": {
+            "x": 16,
+            "y": 1095.203125,
+            "width": 288,
+            "height": 884.296875
+          }
+        },
+        {
+          "step": 3,
+          "source": "y_host = np.array([",
+          "host": "x_host (132 bytes), y_host (132 bytes)",
+          "device": "x (132 bytes)",
+          "up": "132 bytes",
+          "down": "0 bytes",
+          "total": "132 bytes",
+          "screenshot": "320-light-33-step-3.jpg",
+          "crop": {
+            "x": 16,
+            "y": 1095.203125,
+            "width": 288,
+            "height": 940.390625
+          }
+        },
+        {
+          "step": 4,
+          "source": "y = cuda.to_device(y_host)",
+          "host": "x_host (132 bytes), y_host (132 bytes)",
+          "device": "x (132 bytes), y (132 bytes)",
+          "up": "264 bytes",
+          "down": "0 bytes",
+          "total": "264 bytes",
+          "screenshot": "320-light-33-step-4.jpg",
+          "crop": {
+            "x": 16,
+            "y": 1095.203125,
+            "width": 288,
+            "height": 912.34375
+          }
+        },
+        {
+          "step": 5,
+          "source": "out = cuda.device_array(33, dtype=np.float32)",
+          "host": "x_host (132 bytes), y_host (132 bytes)",
+          "device": "x (132 bytes), y (132 bytes), out (132 bytes)",
+          "up": "264 bytes",
+          "down": "0 bytes",
+          "total": "264 bytes",
+          "screenshot": "320-light-33-step-5.jpg",
+          "crop": {
+            "x": 16,
+            "y": 1095.203125,
+            "width": 288,
+            "height": 996.484375
+          }
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "light",
+      "n": 8,
+      "stages": [
+        {
+          "step": 1,
+          "source": "x_host = np.array([0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5], dtype=np.float32)",
+          "host": "x_host (32 bytes)",
+          "device": "No buffers yet",
+          "up": "0 bytes",
+          "down": "0 bytes",
+          "total": "0 bytes",
+          "screenshot": "320-light-8-step-1.jpg",
+          "crop": {
+            "x": 16,
+            "y": 1095.203125,
+            "width": 288,
+            "height": 884.296875
+          }
+        },
+        {
+          "step": 2,
+          "source": "x = cuda.to_device(x_host)",
+          "host": "x_host (32 bytes)",
+          "device": "x (32 bytes)",
+          "up": "32 bytes",
+          "down": "0 bytes",
+          "total": "32 bytes",
+          "screenshot": "320-light-8-step-2.jpg",
+          "crop": {
+            "x": 16,
+            "y": 1095.203125,
+            "width": 288,
+            "height": 884.296875
+          }
+        },
+        {
+          "step": 3,
+          "source": "y_host = np.array([1, 0.5, 0, -0.5, -1, -1.5, -2, -2.5], dtype=np.float32)",
+          "host": "x_host (32 bytes), y_host (32 bytes)",
+          "device": "x (32 bytes)",
+          "up": "32 bytes",
+          "down": "0 bytes",
+          "total": "32 bytes",
+          "screenshot": "320-light-8-step-3.jpg",
+          "crop": {
+            "x": 16,
+            "y": 1095.203125,
+            "width": 288,
+            "height": 940.390625
+          }
+        },
+        {
+          "step": 4,
+          "source": "y = cuda.to_device(y_host)",
+          "host": "x_host (32 bytes), y_host (32 bytes)",
+          "device": "x (32 bytes), y (32 bytes)",
+          "up": "64 bytes",
+          "down": "0 bytes",
+          "total": "64 bytes",
+          "screenshot": "320-light-8-step-4.jpg",
+          "crop": {
+            "x": 16,
+            "y": 1095.203125,
+            "width": 288,
+            "height": 912.34375
+          }
+        },
+        {
+          "step": 5,
+          "source": "out = cuda.device_array(8, dtype=np.float32)",
+          "host": "x_host (32 bytes), y_host (32 bytes)",
+          "device": "x (32 bytes), y (32 bytes), out (32 bytes)",
+          "up": "64 bytes",
+          "down": "0 bytes",
+          "total": "64 bytes",
+          "screenshot": "320-light-8-step-5.jpg",
+          "crop": {
+            "x": 16,
+            "y": 1095.203125,
+            "width": 288,
+            "height": 996.484375
+          }
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "dark",
+      "n": 33,
+      "stages": [
+        {
+          "step": 1,
+          "source": "x_host = np.array([",
+          "host": "x_host (132 bytes)",
+          "device": "No buffers yet",
+          "up": "0 bytes",
+          "down": "0 bytes",
+          "total": "0 bytes",
+          "screenshot": "320-dark-33-step-1.jpg",
+          "crop": {
+            "x": 16,
+            "y": 1095.203125,
+            "width": 288,
+            "height": 884.296875
+          }
+        },
+        {
+          "step": 2,
+          "source": "x = cuda.to_device(x_host)",
+          "host": "x_host (132 bytes)",
+          "device": "x (132 bytes)",
+          "up": "132 bytes",
+          "down": "0 bytes",
+          "total": "132 bytes",
+          "screenshot": "320-dark-33-step-2.jpg",
+          "crop": {
+            "x": 16,
+            "y": 1095.203125,
+            "width": 288,
+            "height": 884.296875
+          }
+        },
+        {
+          "step": 3,
+          "source": "y_host = np.array([",
+          "host": "x_host (132 bytes), y_host (132 bytes)",
+          "device": "x (132 bytes)",
+          "up": "132 bytes",
+          "down": "0 bytes",
+          "total": "132 bytes",
+          "screenshot": "320-dark-33-step-3.jpg",
+          "crop": {
+            "x": 16,
+            "y": 1095.203125,
+            "width": 288,
+            "height": 940.390625
+          }
+        },
+        {
+          "step": 4,
+          "source": "y = cuda.to_device(y_host)",
+          "host": "x_host (132 bytes), y_host (132 bytes)",
+          "device": "x (132 bytes), y (132 bytes)",
+          "up": "264 bytes",
+          "down": "0 bytes",
+          "total": "264 bytes",
+          "screenshot": "320-dark-33-step-4.jpg",
+          "crop": {
+            "x": 16,
+            "y": 1095.203125,
+            "width": 288,
+            "height": 912.34375
+          }
+        },
+        {
+          "step": 5,
+          "source": "out = cuda.device_array(33, dtype=np.float32)",
+          "host": "x_host (132 bytes), y_host (132 bytes)",
+          "device": "x (132 bytes), y (132 bytes), out (132 bytes)",
+          "up": "264 bytes",
+          "down": "0 bytes",
+          "total": "264 bytes",
+          "screenshot": "320-dark-33-step-5.jpg",
+          "crop": {
+            "x": 16,
+            "y": 1095.203125,
+            "width": 288,
+            "height": 996.484375
+          }
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "dark",
+      "n": 8,
+      "stages": [
+        {
+          "step": 1,
+          "source": "x_host = np.array([0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5], dtype=np.float32)",
+          "host": "x_host (32 bytes)",
+          "device": "No buffers yet",
+          "up": "0 bytes",
+          "down": "0 bytes",
+          "total": "0 bytes",
+          "screenshot": "320-dark-8-step-1.jpg",
+          "crop": {
+            "x": 16,
+            "y": 1095.203125,
+            "width": 288,
+            "height": 884.296875
+          }
+        },
+        {
+          "step": 2,
+          "source": "x = cuda.to_device(x_host)",
+          "host": "x_host (32 bytes)",
+          "device": "x (32 bytes)",
+          "up": "32 bytes",
+          "down": "0 bytes",
+          "total": "32 bytes",
+          "screenshot": "320-dark-8-step-2.jpg",
+          "crop": {
+            "x": 16,
+            "y": 1095.203125,
+            "width": 288,
+            "height": 884.296875
+          }
+        },
+        {
+          "step": 3,
+          "source": "y_host = np.array([1, 0.5, 0, -0.5, -1, -1.5, -2, -2.5], dtype=np.float32)",
+          "host": "x_host (32 bytes), y_host (32 bytes)",
+          "device": "x (32 bytes)",
+          "up": "32 bytes",
+          "down": "0 bytes",
+          "total": "32 bytes",
+          "screenshot": "320-dark-8-step-3.jpg",
+          "crop": {
+            "x": 16,
+            "y": 1095.203125,
+            "width": 288,
+            "height": 940.390625
+          }
+        },
+        {
+          "step": 4,
+          "source": "y = cuda.to_device(y_host)",
+          "host": "x_host (32 bytes), y_host (32 bytes)",
+          "device": "x (32 bytes), y (32 bytes)",
+          "up": "64 bytes",
+          "down": "0 bytes",
+          "total": "64 bytes",
+          "screenshot": "320-dark-8-step-4.jpg",
+          "crop": {
+            "x": 16,
+            "y": 1095.203125,
+            "width": 288,
+            "height": 912.34375
+          }
+        },
+        {
+          "step": 5,
+          "source": "out = cuda.device_array(8, dtype=np.float32)",
+          "host": "x_host (32 bytes), y_host (32 bytes)",
+          "device": "x (32 bytes), y (32 bytes), out (32 bytes)",
+          "up": "64 bytes",
+          "down": "0 bytes",
+          "total": "64 bytes",
+          "screenshot": "320-dark-8-step-5.jpg",
+          "crop": {
+            "x": 16,
+            "y": 1095.203125,
+            "width": 288,
+            "height": 996.484375
+          }
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "n": 33,
+      "stages": [
+        {
+          "step": 1,
+          "source": "x_host = np.array([",
+          "host": "x_host (132 bytes)",
+          "device": "No buffers yet",
+          "up": "0 bytes",
+          "down": "0 bytes",
+          "total": "0 bytes",
+          "screenshot": "390-light-33-step-1.jpg",
+          "crop": {
+            "x": 16,
+            "y": 955.140625,
+            "width": 358,
+            "height": 856.25
+          }
+        },
+        {
+          "step": 2,
+          "source": "x = cuda.to_device(x_host)",
+          "host": "x_host (132 bytes)",
+          "device": "x (132 bytes)",
+          "up": "132 bytes",
+          "down": "0 bytes",
+          "total": "132 bytes",
+          "screenshot": "390-light-33-step-2.jpg",
+          "crop": {
+            "x": 16,
+            "y": 955.140625,
+            "width": 358,
+            "height": 884.296875
+          }
+        },
+        {
+          "step": 3,
+          "source": "y_host = np.array([",
+          "host": "x_host (132 bytes), y_host (132 bytes)",
+          "device": "x (132 bytes)",
+          "up": "132 bytes",
+          "down": "0 bytes",
+          "total": "132 bytes",
+          "screenshot": "390-light-33-step-3.jpg",
+          "crop": {
+            "x": 16,
+            "y": 955.140625,
+            "width": 358,
+            "height": 884.296875
+          }
+        },
+        {
+          "step": 4,
+          "source": "y = cuda.to_device(y_host)",
+          "host": "x_host (132 bytes), y_host (132 bytes)",
+          "device": "x (132 bytes), y (132 bytes)",
+          "up": "264 bytes",
+          "down": "0 bytes",
+          "total": "264 bytes",
+          "screenshot": "390-light-33-step-4.jpg",
+          "crop": {
+            "x": 16,
+            "y": 955.140625,
+            "width": 358,
+            "height": 856.25
+          }
+        },
+        {
+          "step": 5,
+          "source": "out = cuda.device_array(33, dtype=np.float32)",
+          "host": "x_host (132 bytes), y_host (132 bytes)",
+          "device": "x (132 bytes), y (132 bytes), out (132 bytes)",
+          "up": "264 bytes",
+          "down": "0 bytes",
+          "total": "264 bytes",
+          "screenshot": "390-light-33-step-5.jpg",
+          "crop": {
+            "x": 16,
+            "y": 955.140625,
+            "width": 358,
+            "height": 940.390625
+          }
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "n": 8,
+      "stages": [
+        {
+          "step": 1,
+          "source": "x_host = np.array([0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5], dtype=np.float32)",
+          "host": "x_host (32 bytes)",
+          "device": "No buffers yet",
+          "up": "0 bytes",
+          "down": "0 bytes",
+          "total": "0 bytes",
+          "screenshot": "390-light-8-step-1.jpg",
+          "crop": {
+            "x": 16,
+            "y": 955.140625,
+            "width": 358,
+            "height": 856.25
+          }
+        },
+        {
+          "step": 2,
+          "source": "x = cuda.to_device(x_host)",
+          "host": "x_host (32 bytes)",
+          "device": "x (32 bytes)",
+          "up": "32 bytes",
+          "down": "0 bytes",
+          "total": "32 bytes",
+          "screenshot": "390-light-8-step-2.jpg",
+          "crop": {
+            "x": 16,
+            "y": 955.140625,
+            "width": 358,
+            "height": 884.296875
+          }
+        },
+        {
+          "step": 3,
+          "source": "y_host = np.array([1, 0.5, 0, -0.5, -1, -1.5, -2, -2.5], dtype=np.float32)",
+          "host": "x_host (32 bytes), y_host (32 bytes)",
+          "device": "x (32 bytes)",
+          "up": "32 bytes",
+          "down": "0 bytes",
+          "total": "32 bytes",
+          "screenshot": "390-light-8-step-3.jpg",
+          "crop": {
+            "x": 16,
+            "y": 955.140625,
+            "width": 358,
+            "height": 884.296875
+          }
+        },
+        {
+          "step": 4,
+          "source": "y = cuda.to_device(y_host)",
+          "host": "x_host (32 bytes), y_host (32 bytes)",
+          "device": "x (32 bytes), y (32 bytes)",
+          "up": "64 bytes",
+          "down": "0 bytes",
+          "total": "64 bytes",
+          "screenshot": "390-light-8-step-4.jpg",
+          "crop": {
+            "x": 16,
+            "y": 955.140625,
+            "width": 358,
+            "height": 856.25
+          }
+        },
+        {
+          "step": 5,
+          "source": "out = cuda.device_array(8, dtype=np.float32)",
+          "host": "x_host (32 bytes), y_host (32 bytes)",
+          "device": "x (32 bytes), y (32 bytes), out (32 bytes)",
+          "up": "64 bytes",
+          "down": "0 bytes",
+          "total": "64 bytes",
+          "screenshot": "390-light-8-step-5.jpg",
+          "crop": {
+            "x": 16,
+            "y": 955.140625,
+            "width": 358,
+            "height": 912.34375
+          }
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "n": 33,
+      "stages": [
+        {
+          "step": 1,
+          "source": "x_host = np.array([",
+          "host": "x_host (132 bytes)",
+          "device": "No buffers yet",
+          "up": "0 bytes",
+          "down": "0 bytes",
+          "total": "0 bytes",
+          "screenshot": "390-dark-33-step-1.jpg",
+          "crop": {
+            "x": 16,
+            "y": 955.140625,
+            "width": 358,
+            "height": 856.25
+          }
+        },
+        {
+          "step": 2,
+          "source": "x = cuda.to_device(x_host)",
+          "host": "x_host (132 bytes)",
+          "device": "x (132 bytes)",
+          "up": "132 bytes",
+          "down": "0 bytes",
+          "total": "132 bytes",
+          "screenshot": "390-dark-33-step-2.jpg",
+          "crop": {
+            "x": 16,
+            "y": 955.140625,
+            "width": 358,
+            "height": 884.296875
+          }
+        },
+        {
+          "step": 3,
+          "source": "y_host = np.array([",
+          "host": "x_host (132 bytes), y_host (132 bytes)",
+          "device": "x (132 bytes)",
+          "up": "132 bytes",
+          "down": "0 bytes",
+          "total": "132 bytes",
+          "screenshot": "390-dark-33-step-3.jpg",
+          "crop": {
+            "x": 16,
+            "y": 955.140625,
+            "width": 358,
+            "height": 884.296875
+          }
+        },
+        {
+          "step": 4,
+          "source": "y = cuda.to_device(y_host)",
+          "host": "x_host (132 bytes), y_host (132 bytes)",
+          "device": "x (132 bytes), y (132 bytes)",
+          "up": "264 bytes",
+          "down": "0 bytes",
+          "total": "264 bytes",
+          "screenshot": "390-dark-33-step-4.jpg",
+          "crop": {
+            "x": 16,
+            "y": 955.140625,
+            "width": 358,
+            "height": 856.25
+          }
+        },
+        {
+          "step": 5,
+          "source": "out = cuda.device_array(33, dtype=np.float32)",
+          "host": "x_host (132 bytes), y_host (132 bytes)",
+          "device": "x (132 bytes), y (132 bytes), out (132 bytes)",
+          "up": "264 bytes",
+          "down": "0 bytes",
+          "total": "264 bytes",
+          "screenshot": "390-dark-33-step-5.jpg",
+          "crop": {
+            "x": 16,
+            "y": 955.140625,
+            "width": 358,
+            "height": 940.390625
+          }
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "n": 8,
+      "stages": [
+        {
+          "step": 1,
+          "source": "x_host = np.array([0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5], dtype=np.float32)",
+          "host": "x_host (32 bytes)",
+          "device": "No buffers yet",
+          "up": "0 bytes",
+          "down": "0 bytes",
+          "total": "0 bytes",
+          "screenshot": "390-dark-8-step-1.jpg",
+          "crop": {
+            "x": 16,
+            "y": 955.140625,
+            "width": 358,
+            "height": 856.25
+          }
+        },
+        {
+          "step": 2,
+          "source": "x = cuda.to_device(x_host)",
+          "host": "x_host (32 bytes)",
+          "device": "x (32 bytes)",
+          "up": "32 bytes",
+          "down": "0 bytes",
+          "total": "32 bytes",
+          "screenshot": "390-dark-8-step-2.jpg",
+          "crop": {
+            "x": 16,
+            "y": 955.140625,
+            "width": 358,
+            "height": 884.296875
+          }
+        },
+        {
+          "step": 3,
+          "source": "y_host = np.array([1, 0.5, 0, -0.5, -1, -1.5, -2, -2.5], dtype=np.float32)",
+          "host": "x_host (32 bytes), y_host (32 bytes)",
+          "device": "x (32 bytes)",
+          "up": "32 bytes",
+          "down": "0 bytes",
+          "total": "32 bytes",
+          "screenshot": "390-dark-8-step-3.jpg",
+          "crop": {
+            "x": 16,
+            "y": 955.140625,
+            "width": 358,
+            "height": 884.296875
+          }
+        },
+        {
+          "step": 4,
+          "source": "y = cuda.to_device(y_host)",
+          "host": "x_host (32 bytes), y_host (32 bytes)",
+          "device": "x (32 bytes), y (32 bytes)",
+          "up": "64 bytes",
+          "down": "0 bytes",
+          "total": "64 bytes",
+          "screenshot": "390-dark-8-step-4.jpg",
+          "crop": {
+            "x": 16,
+            "y": 955.140625,
+            "width": 358,
+            "height": 856.25
+          }
+        },
+        {
+          "step": 5,
+          "source": "out = cuda.device_array(8, dtype=np.float32)",
+          "host": "x_host (32 bytes), y_host (32 bytes)",
+          "device": "x (32 bytes), y (32 bytes), out (32 bytes)",
+          "up": "64 bytes",
+          "down": "0 bytes",
+          "total": "64 bytes",
+          "screenshot": "390-dark-8-step-5.jpg",
+          "crop": {
+            "x": 16,
+            "y": 955.140625,
+            "width": 358,
+            "height": 912.34375
+          }
+        }
+      ]
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "theme": "light",
+      "n": 33,
+      "stages": [
+        {
+          "step": 1,
+          "source": "x_host = np.array([",
+          "host": "x_host (132 bytes)",
+          "device": "No buffers yet",
+          "up": "0 bytes",
+          "down": "0 bytes",
+          "total": "0 bytes",
+          "screenshot": "820-light-33-step-1.jpg",
+          "crop": {
+            "x": 32.796875,
+            "y": 528.390625,
+            "width": 754.40625,
+            "height": 678.890625
+          }
+        },
+        {
+          "step": 2,
+          "source": "x = cuda.to_device(x_host)",
+          "host": "x_host (132 bytes)",
+          "device": "x (132 bytes)",
+          "up": "132 bytes",
+          "down": "0 bytes",
+          "total": "132 bytes",
+          "screenshot": "820-light-33-step-2.jpg",
+          "crop": {
+            "x": 32.796875,
+            "y": 528.390625,
+            "width": 754.40625,
+            "height": 678.890625
+          }
+        },
+        {
+          "step": 3,
+          "source": "y_host = np.array([",
+          "host": "x_host (132 bytes), y_host (132 bytes)",
+          "device": "x (132 bytes)",
+          "up": "132 bytes",
+          "down": "0 bytes",
+          "total": "132 bytes",
+          "screenshot": "820-light-33-step-3.jpg",
+          "crop": {
+            "x": 32.796875,
+            "y": 528.390625,
+            "width": 754.40625,
+            "height": 678.890625
+          }
+        },
+        {
+          "step": 4,
+          "source": "y = cuda.to_device(y_host)",
+          "host": "x_host (132 bytes), y_host (132 bytes)",
+          "device": "x (132 bytes), y (132 bytes)",
+          "up": "264 bytes",
+          "down": "0 bytes",
+          "total": "264 bytes",
+          "screenshot": "820-light-33-step-4.jpg",
+          "crop": {
+            "x": 32.796875,
+            "y": 528.390625,
+            "width": 754.40625,
+            "height": 678.890625
+          }
+        },
+        {
+          "step": 5,
+          "source": "out = cuda.device_array(33, dtype=np.float32)",
+          "host": "x_host (132 bytes), y_host (132 bytes)",
+          "device": "x (132 bytes), y (132 bytes), out (132 bytes)",
+          "up": "264 bytes",
+          "down": "0 bytes",
+          "total": "264 bytes",
+          "screenshot": "820-light-33-step-5.jpg",
+          "crop": {
+            "x": 32.796875,
+            "y": 528.390625,
+            "width": 754.40625,
+            "height": 706.9375
+          }
+        }
+      ]
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "theme": "light",
+      "n": 8,
+      "stages": [
+        {
+          "step": 1,
+          "source": "x_host = np.array([0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5], dtype=np.float32)",
+          "host": "x_host (32 bytes)",
+          "device": "No buffers yet",
+          "up": "0 bytes",
+          "down": "0 bytes",
+          "total": "0 bytes",
+          "screenshot": "820-light-8-step-1.jpg",
+          "crop": {
+            "x": 32.796875,
+            "y": 528.390625,
+            "width": 754.40625,
+            "height": 678.890625
+          }
+        },
+        {
+          "step": 2,
+          "source": "x = cuda.to_device(x_host)",
+          "host": "x_host (32 bytes)",
+          "device": "x (32 bytes)",
+          "up": "32 bytes",
+          "down": "0 bytes",
+          "total": "32 bytes",
+          "screenshot": "820-light-8-step-2.jpg",
+          "crop": {
+            "x": 32.796875,
+            "y": 528.390625,
+            "width": 754.40625,
+            "height": 678.890625
+          }
+        },
+        {
+          "step": 3,
+          "source": "y_host = np.array([1, 0.5, 0, -0.5, -1, -1.5, -2, -2.5], dtype=np.float32)",
+          "host": "x_host (32 bytes), y_host (32 bytes)",
+          "device": "x (32 bytes)",
+          "up": "32 bytes",
+          "down": "0 bytes",
+          "total": "32 bytes",
+          "screenshot": "820-light-8-step-3.jpg",
+          "crop": {
+            "x": 32.796875,
+            "y": 528.390625,
+            "width": 754.40625,
+            "height": 678.890625
+          }
+        },
+        {
+          "step": 4,
+          "source": "y = cuda.to_device(y_host)",
+          "host": "x_host (32 bytes), y_host (32 bytes)",
+          "device": "x (32 bytes), y (32 bytes)",
+          "up": "64 bytes",
+          "down": "0 bytes",
+          "total": "64 bytes",
+          "screenshot": "820-light-8-step-4.jpg",
+          "crop": {
+            "x": 32.796875,
+            "y": 528.390625,
+            "width": 754.40625,
+            "height": 678.890625
+          }
+        },
+        {
+          "step": 5,
+          "source": "out = cuda.device_array(8, dtype=np.float32)",
+          "host": "x_host (32 bytes), y_host (32 bytes)",
+          "device": "x (32 bytes), y (32 bytes), out (32 bytes)",
+          "up": "64 bytes",
+          "down": "0 bytes",
+          "total": "64 bytes",
+          "screenshot": "820-light-8-step-5.jpg",
+          "crop": {
+            "x": 32.796875,
+            "y": 528.390625,
+            "width": 754.40625,
+            "height": 678.890625
+          }
+        }
+      ]
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "theme": "dark",
+      "n": 33,
+      "stages": [
+        {
+          "step": 1,
+          "source": "x_host = np.array([",
+          "host": "x_host (132 bytes)",
+          "device": "No buffers yet",
+          "up": "0 bytes",
+          "down": "0 bytes",
+          "total": "0 bytes",
+          "screenshot": "820-dark-33-step-1.jpg",
+          "crop": {
+            "x": 32.796875,
+            "y": 528.390625,
+            "width": 754.40625,
+            "height": 678.890625
+          }
+        },
+        {
+          "step": 2,
+          "source": "x = cuda.to_device(x_host)",
+          "host": "x_host (132 bytes)",
+          "device": "x (132 bytes)",
+          "up": "132 bytes",
+          "down": "0 bytes",
+          "total": "132 bytes",
+          "screenshot": "820-dark-33-step-2.jpg",
+          "crop": {
+            "x": 32.796875,
+            "y": 528.390625,
+            "width": 754.40625,
+            "height": 678.890625
+          }
+        },
+        {
+          "step": 3,
+          "source": "y_host = np.array([",
+          "host": "x_host (132 bytes), y_host (132 bytes)",
+          "device": "x (132 bytes)",
+          "up": "132 bytes",
+          "down": "0 bytes",
+          "total": "132 bytes",
+          "screenshot": "820-dark-33-step-3.jpg",
+          "crop": {
+            "x": 32.796875,
+            "y": 528.390625,
+            "width": 754.40625,
+            "height": 678.890625
+          }
+        },
+        {
+          "step": 4,
+          "source": "y = cuda.to_device(y_host)",
+          "host": "x_host (132 bytes), y_host (132 bytes)",
+          "device": "x (132 bytes), y (132 bytes)",
+          "up": "264 bytes",
+          "down": "0 bytes",
+          "total": "264 bytes",
+          "screenshot": "820-dark-33-step-4.jpg",
+          "crop": {
+            "x": 32.796875,
+            "y": 528.390625,
+            "width": 754.40625,
+            "height": 678.890625
+          }
+        },
+        {
+          "step": 5,
+          "source": "out = cuda.device_array(33, dtype=np.float32)",
+          "host": "x_host (132 bytes), y_host (132 bytes)",
+          "device": "x (132 bytes), y (132 bytes), out (132 bytes)",
+          "up": "264 bytes",
+          "down": "0 bytes",
+          "total": "264 bytes",
+          "screenshot": "820-dark-33-step-5.jpg",
+          "crop": {
+            "x": 32.796875,
+            "y": 528.390625,
+            "width": 754.40625,
+            "height": 706.9375
+          }
+        }
+      ]
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "theme": "dark",
+      "n": 8,
+      "stages": [
+        {
+          "step": 1,
+          "source": "x_host = np.array([0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5], dtype=np.float32)",
+          "host": "x_host (32 bytes)",
+          "device": "No buffers yet",
+          "up": "0 bytes",
+          "down": "0 bytes",
+          "total": "0 bytes",
+          "screenshot": "820-dark-8-step-1.jpg",
+          "crop": {
+            "x": 32.796875,
+            "y": 528.390625,
+            "width": 754.40625,
+            "height": 678.890625
+          }
+        },
+        {
+          "step": 2,
+          "source": "x = cuda.to_device(x_host)",
+          "host": "x_host (32 bytes)",
+          "device": "x (32 bytes)",
+          "up": "32 bytes",
+          "down": "0 bytes",
+          "total": "32 bytes",
+          "screenshot": "820-dark-8-step-2.jpg",
+          "crop": {
+            "x": 32.796875,
+            "y": 528.390625,
+            "width": 754.40625,
+            "height": 678.890625
+          }
+        },
+        {
+          "step": 3,
+          "source": "y_host = np.array([1, 0.5, 0, -0.5, -1, -1.5, -2, -2.5], dtype=np.float32)",
+          "host": "x_host (32 bytes), y_host (32 bytes)",
+          "device": "x (32 bytes)",
+          "up": "32 bytes",
+          "down": "0 bytes",
+          "total": "32 bytes",
+          "screenshot": "820-dark-8-step-3.jpg",
+          "crop": {
+            "x": 32.796875,
+            "y": 528.390625,
+            "width": 754.40625,
+            "height": 678.890625
+          }
+        },
+        {
+          "step": 4,
+          "source": "y = cuda.to_device(y_host)",
+          "host": "x_host (32 bytes), y_host (32 bytes)",
+          "device": "x (32 bytes), y (32 bytes)",
+          "up": "64 bytes",
+          "down": "0 bytes",
+          "total": "64 bytes",
+          "screenshot": "820-dark-8-step-4.jpg",
+          "crop": {
+            "x": 32.796875,
+            "y": 528.390625,
+            "width": 754.40625,
+            "height": 678.890625
+          }
+        },
+        {
+          "step": 5,
+          "source": "out = cuda.device_array(8, dtype=np.float32)",
+          "host": "x_host (32 bytes), y_host (32 bytes)",
+          "device": "x (32 bytes), y (32 bytes), out (32 bytes)",
+          "up": "64 bytes",
+          "down": "0 bytes",
+          "total": "64 bytes",
+          "screenshot": "820-dark-8-step-5.jpg",
+          "crop": {
+            "x": 32.796875,
+            "y": 528.390625,
+            "width": 754.40625,
+            "height": 678.890625
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+Browser: 156.0.8078.79
+Verified fresh and saved journeys, two actual comparisons, stale and failed runs, save recovery, ten viewport/theme pairs and native 200% zoom.

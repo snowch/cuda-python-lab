@@ -1,5 +1,7 @@
 # Transfer trace and resident affine work
 
+[Round 1 corrections and updated rendered evidence](review/README.md) cover the host creation order and the complete proposed source block. This page records the initial implementation evidence.
+
 The trace follows the selected case’s complete starter. The source highlight moves between the Python setup, each upload, output allocation, launch, guard, assignment, download and print. The host and device buffer lists show capacity. The three counters show logical bytes requested by the copy calls. The memory panels use headings and text in reading order, without drawing physical connector routes. [Issue #60](https://github.com/snowch/cuda-python-lab/issues/60)
 
 The old explanation started with “In main(), cuda.to_device copies x and y to the GPU.” The trace answers which arrays exist after each source line and which operation changes the copy counts. It replaces the separate collapsed starter excerpt with the complete worked source and a single step controller. The editor still accepts arbitrary programs. The starter display stays labelled when custom code is open, and predictions and run interpretation follow the current source.

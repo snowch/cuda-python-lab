@@ -39,8 +39,12 @@ try {
         assert.equal(readable,true);
         assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
         const screenshot=`${width}-${theme}-${n}-step-${step+1}.jpg`;
-        await page.locator('.transfer-trace .worked-example').screenshot({path:join(out,screenshot),type:'jpeg',quality:82});
-        stages.push({step:step+1,source:source[0].trim(),host,device,up,down,total,screenshot});
+        // Capture from the document top so fixed navigation is outside the
+        // worked-example crop, rather than overlapping the highlighted line.
+        await page.evaluate(()=>window.scrollTo(0,0));
+        const crop=await page.locator('.transfer-trace .worked-example').boundingBox();
+        await page.screenshot({path:join(out,screenshot),type:'jpeg',quality:82,fullPage:true});
+        stages.push({step:step+1,source:source[0].trim(),host,device,up,down,total,screenshot,crop});
       }
       observations.push({width,height,theme,n,stages});
     }

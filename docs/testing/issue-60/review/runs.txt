@@ -1,0 +1,17 @@
+Browser: 156.0.8078.79
+33-array-1-resident.py [array only]
+33-sizes-1-resident.py 132 132 132
+33-counts-1-resident.py logical bytes = 264 132
+33-counts-1-every.py logical bytes = 264 132
+33-counts-2-resident.py logical bytes = 264 132
+33-counts-2-every.py logical bytes = 528 264
+33-counts-3-resident.py logical bytes = 264 132
+33-counts-3-every.py logical bytes = 792 396
+8-array-1-resident.py [array only]
+8-sizes-1-resident.py 32 32 32
+8-counts-1-resident.py logical bytes = 64 32
+8-counts-1-every.py logical bytes = 64 32
+8-counts-2-resident.py logical bytes = 64 32
+8-counts-2-every.py logical bytes = 128 64
+8-counts-3-resident.py logical bytes = 64 32
+8-counts-3-every.py logical bytes = 192 96
