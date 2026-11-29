@@ -146,12 +146,24 @@ const questions = {
   matmul:{square:'What value will the 4 × 4 starter print at out[0, 0]?'},
   softmax:{'wide-37':'For the 37 columns case, will both printed probability rows be finite? What should each row sum to?'},
   gather:{consecutive:'In Consecutive positions, what number will the program print at out[1]? Use the second entry in indices_host to look up the value.'},
-  stencil:{direct:'At out[8], which three values does the direct-read kernel add?',tail:'With 13 inputs and eight threads per block, which input supplies the left halo for out[8]? Which neighbor is missing at the last output?'},
+  stencil:{direct:'In 16 values · direct reads, what sum will the program print at out[8]? Add the values at positions 7, 8 and 9.',tail:'In 13 values · partial tile, what sums will the program print at out[8] and out[12]? Use zero for the neighbor outside the array.'},
   precision:{small:'For a = 100 and 1000, does float32 preserve the added 1 before subtracting a?'},
   'sync-debug':{full:'In two full four-thread blocks, which lane provides the value read at out[6]?'},
   fusion:{local:'With eight active threads keeping the intermediate local, how many temporary-array accesses do they perform?',tail:'For thirteen active threads, how many temporary reads and writes does keeping intermediates local avoid?'},
 };
 export const caseQuestion = (slug,lesson,fixture) => questions[slug]?.[fixture.id] ?? lesson.predict;
+
+export function stencilVariant(program,starter,caseId){
+  if(program===starter)return caseId;
+  if(caseId==='shared'&&program===variant(starter,['halo']))return 'omitted';
+  return null;
+}
+
+export function stencilQuestion(kind,lesson,fixture){
+  if(kind==='omitted')return 'With tile[0] = 0.0, what sum will the program print at out[8]? Which term becomes zero?';
+  if(kind)return caseQuestion('stencil',lesson,fixture);
+  return 'What will your edited program print? Use the code and inputs currently open.';
+}
 
 export function gatherVariant(program,starter){
   if(program===starter)return 'gather';
