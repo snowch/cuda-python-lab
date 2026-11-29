@@ -1,0 +1,49 @@
+{
+  "commit": "3acf80d6a0d4389d759784297db9448877962af8",
+  "results": [
+    {
+      "width": 390,
+      "theme": "light",
+      "currentLesson": "stencil",
+      "rootWidth": 390,
+      "keyboardFocusRestored": true,
+      "case": "shared",
+      "step": "2 / 4",
+      "prediction": "Block 1 stages values[7] in its own tile.",
+      "seam": "Lane 0 writes tile[0] with 8. values[7] = 8. out[8] uses this slot."
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "currentLesson": "stencil",
+      "rootWidth": 390,
+      "keyboardFocusRestored": true,
+      "case": "shared",
+      "step": "2 / 4",
+      "prediction": "Block 1 stages values[7] in its own tile.",
+      "seam": "Lane 0 writes tile[0] with 8. values[7] = 8. out[8] uses this slot."
+    },
+    {
+      "width": 820,
+      "theme": "light",
+      "currentLesson": "stencil",
+      "rootWidth": 820,
+      "keyboardFocusRestored": true,
+      "case": "shared",
+      "step": "2 / 4",
+      "prediction": "Block 1 stages values[7] in its own tile.",
+      "seam": "Lane 0 writes tile[0] with 8. values[7] = 8. out[8] uses this slot."
+    },
+    {
+      "width": 820,
+      "theme": "dark",
+      "currentLesson": "stencil",
+      "rootWidth": 820,
+      "keyboardFocusRestored": true,
+      "case": "shared",
+      "step": "2 / 4",
+      "prediction": "Block 1 stages values[7] in its own tile.",
+      "seam": "Lane 0 writes tile[0] with 8. values[7] = 8. out[8] uses this slot."
+    }
+  ]
+}

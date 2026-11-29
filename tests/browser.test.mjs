@@ -118,8 +118,8 @@ test("every case exports a CUDA notebook containing its complete program", async
       } else if (slug === "grid-stride") {
         const loop=await page.locator("#stride-code").textContent();
         assert.ok(starter.includes(loop.split("\n").map(line=>"    "+line).join("\n")),slug);
-      } else if (slug === "gather") {
-        assert.equal(await page.locator("#gather-code").textContent(), kernel.trimEnd());
+      } else if (["gather","stencil"].includes(slug)) {
+        assert.equal(await page.locator(`#${slug}-code`).textContent(), kernel.trimEnd());
       } else assert.ok(excerpts.length > 0, slug);
       for (const excerpt of excerpts) {
         const lines = excerpt.split("\n");
@@ -134,8 +134,8 @@ test("every case exports a CUDA notebook containing its complete program", async
           const program = standaloneProgram(kernel, fixture);
           const launch = program.split("\n").find(line => line.trim().startsWith("kernel[")).trim();
           assert.equal(await page.locator(`#${slug}-code`).textContent(), kernel.trimEnd()+"\n\n# Host launch\n"+launch, fixture.id);
-        } else if (slug === "gather") {
-          assert.equal(await page.locator("#gather-code").textContent(), kernel.trimEnd(), fixture.id);
+        } else if (["gather","stencil"].includes(slug)) {
+          assert.equal(await page.locator(`#${slug}-code`).textContent(), kernel.trimEnd(), fixture.id);
         }
         const file = await downloadFile(page, page.getByRole("button", { name: "Download notebook" }));
         const notebook = JSON.parse(file.contents);

@@ -1,0 +1,1006 @@
+{
+  "commit": "0e049a9e276a63b16fce3461f9fc09559da25dcb",
+  "matrix": [
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "light",
+      "fresh": {
+        "width": 320,
+        "root": 320,
+        "cellOverflow": [],
+        "minimumWidth": null,
+        "minimumHeight": null,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "direct": {
+        "width": 320,
+        "root": 320,
+        "cellOverflow": [],
+        "minimumWidth": 51.125,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "stages": [
+        {
+          "width": 320,
+          "root": 320,
+          "cellOverflow": [],
+          "minimumWidth": 51.125,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 320,
+          "root": 320,
+          "cellOverflow": [],
+          "minimumWidth": 51.125,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 320,
+          "root": 320,
+          "cellOverflow": [],
+          "minimumWidth": 51.125,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 320,
+          "root": 320,
+          "cellOverflow": [],
+          "minimumWidth": 51.125,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        }
+      ],
+      "omitted": {
+        "width": 320,
+        "root": 320,
+        "cellOverflow": [],
+        "minimumWidth": 51.125,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "tail": {
+        "width": 320,
+        "root": 320,
+        "cellOverflow": [],
+        "minimumWidth": 51.125,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "localFocus": true,
+      "localScroll": true,
+      "reducedMotion": true
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "dark",
+      "fresh": {
+        "width": 320,
+        "root": 320,
+        "cellOverflow": [],
+        "minimumWidth": null,
+        "minimumHeight": null,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "direct": {
+        "width": 320,
+        "root": 320,
+        "cellOverflow": [],
+        "minimumWidth": 51.125,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "stages": [
+        {
+          "width": 320,
+          "root": 320,
+          "cellOverflow": [],
+          "minimumWidth": 51.125,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 320,
+          "root": 320,
+          "cellOverflow": [],
+          "minimumWidth": 51.125,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 320,
+          "root": 320,
+          "cellOverflow": [],
+          "minimumWidth": 51.125,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 320,
+          "root": 320,
+          "cellOverflow": [],
+          "minimumWidth": 51.125,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        }
+      ],
+      "omitted": {
+        "width": 320,
+        "root": 320,
+        "cellOverflow": [],
+        "minimumWidth": 51.125,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "tail": {
+        "width": 320,
+        "root": 320,
+        "cellOverflow": [],
+        "minimumWidth": 51.125,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "localFocus": true,
+      "localScroll": true,
+      "reducedMotion": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "fresh": {
+        "width": 390,
+        "root": 390,
+        "cellOverflow": [],
+        "minimumWidth": null,
+        "minimumHeight": null,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "direct": {
+        "width": 390,
+        "root": 390,
+        "cellOverflow": [],
+        "minimumWidth": 65.125,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "stages": [
+        {
+          "width": 390,
+          "root": 390,
+          "cellOverflow": [],
+          "minimumWidth": 65.125,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 390,
+          "root": 390,
+          "cellOverflow": [],
+          "minimumWidth": 65.125,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 390,
+          "root": 390,
+          "cellOverflow": [],
+          "minimumWidth": 65.125,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 390,
+          "root": 390,
+          "cellOverflow": [],
+          "minimumWidth": 65.125,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        }
+      ],
+      "omitted": {
+        "width": 390,
+        "root": 390,
+        "cellOverflow": [],
+        "minimumWidth": 65.125,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "tail": {
+        "width": 390,
+        "root": 390,
+        "cellOverflow": [],
+        "minimumWidth": 65.125,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "localFocus": true,
+      "localScroll": true,
+      "reducedMotion": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "fresh": {
+        "width": 390,
+        "root": 390,
+        "cellOverflow": [],
+        "minimumWidth": null,
+        "minimumHeight": null,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "direct": {
+        "width": 390,
+        "root": 390,
+        "cellOverflow": [],
+        "minimumWidth": 65.125,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "stages": [
+        {
+          "width": 390,
+          "root": 390,
+          "cellOverflow": [],
+          "minimumWidth": 65.125,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 390,
+          "root": 390,
+          "cellOverflow": [],
+          "minimumWidth": 65.125,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 390,
+          "root": 390,
+          "cellOverflow": [],
+          "minimumWidth": 65.125,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 390,
+          "root": 390,
+          "cellOverflow": [],
+          "minimumWidth": 65.125,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        }
+      ],
+      "omitted": {
+        "width": 390,
+        "root": 390,
+        "cellOverflow": [],
+        "minimumWidth": 65.125,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "tail": {
+        "width": 390,
+        "root": 390,
+        "cellOverflow": [],
+        "minimumWidth": 65.125,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "localFocus": true,
+      "localScroll": true,
+      "reducedMotion": true
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "theme": "light",
+      "fresh": {
+        "width": 820,
+        "root": 820,
+        "cellOverflow": [],
+        "minimumWidth": null,
+        "minimumHeight": null,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "direct": {
+        "width": 820,
+        "root": 820,
+        "cellOverflow": [],
+        "minimumWidth": 68.75,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "stages": [
+        {
+          "width": 820,
+          "root": 820,
+          "cellOverflow": [],
+          "minimumWidth": 68.75,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 820,
+          "root": 820,
+          "cellOverflow": [],
+          "minimumWidth": 68.75,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 820,
+          "root": 820,
+          "cellOverflow": [],
+          "minimumWidth": 68.75,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 820,
+          "root": 820,
+          "cellOverflow": [],
+          "minimumWidth": 68.75,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        }
+      ],
+      "omitted": {
+        "width": 820,
+        "root": 820,
+        "cellOverflow": [],
+        "minimumWidth": 68.75,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "tail": {
+        "width": 820,
+        "root": 820,
+        "cellOverflow": [],
+        "minimumWidth": 68.75,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "localFocus": true,
+      "localScroll": true,
+      "reducedMotion": true
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "theme": "dark",
+      "fresh": {
+        "width": 820,
+        "root": 820,
+        "cellOverflow": [],
+        "minimumWidth": null,
+        "minimumHeight": null,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "direct": {
+        "width": 820,
+        "root": 820,
+        "cellOverflow": [],
+        "minimumWidth": 68.75,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "stages": [
+        {
+          "width": 820,
+          "root": 820,
+          "cellOverflow": [],
+          "minimumWidth": 68.75,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 820,
+          "root": 820,
+          "cellOverflow": [],
+          "minimumWidth": 68.75,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 820,
+          "root": 820,
+          "cellOverflow": [],
+          "minimumWidth": 68.75,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 820,
+          "root": 820,
+          "cellOverflow": [],
+          "minimumWidth": 68.75,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        }
+      ],
+      "omitted": {
+        "width": 820,
+        "root": 820,
+        "cellOverflow": [],
+        "minimumWidth": 68.75,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "tail": {
+        "width": 820,
+        "root": 820,
+        "cellOverflow": [],
+        "minimumWidth": 68.75,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "localFocus": true,
+      "localScroll": true,
+      "reducedMotion": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "theme": "light",
+      "fresh": {
+        "width": 1024,
+        "root": 1024,
+        "cellOverflow": [],
+        "minimumWidth": null,
+        "minimumHeight": null,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "direct": {
+        "width": 1024,
+        "root": 1024,
+        "cellOverflow": [],
+        "minimumWidth": 87.53125,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "stages": [
+        {
+          "width": 1024,
+          "root": 1024,
+          "cellOverflow": [],
+          "minimumWidth": 87.53125,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 1024,
+          "root": 1024,
+          "cellOverflow": [],
+          "minimumWidth": 87.53125,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 1024,
+          "root": 1024,
+          "cellOverflow": [],
+          "minimumWidth": 87.53125,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 1024,
+          "root": 1024,
+          "cellOverflow": [],
+          "minimumWidth": 87.53125,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        }
+      ],
+      "omitted": {
+        "width": 1024,
+        "root": 1024,
+        "cellOverflow": [],
+        "minimumWidth": 87.53125,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "tail": {
+        "width": 1024,
+        "root": 1024,
+        "cellOverflow": [],
+        "minimumWidth": 87.53125,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "localFocus": true,
+      "localScroll": true,
+      "reducedMotion": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "theme": "dark",
+      "fresh": {
+        "width": 1024,
+        "root": 1024,
+        "cellOverflow": [],
+        "minimumWidth": null,
+        "minimumHeight": null,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "direct": {
+        "width": 1024,
+        "root": 1024,
+        "cellOverflow": [],
+        "minimumWidth": 87.53125,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "stages": [
+        {
+          "width": 1024,
+          "root": 1024,
+          "cellOverflow": [],
+          "minimumWidth": 87.53125,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 1024,
+          "root": 1024,
+          "cellOverflow": [],
+          "minimumWidth": 87.53125,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 1024,
+          "root": 1024,
+          "cellOverflow": [],
+          "minimumWidth": 87.53125,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 1024,
+          "root": 1024,
+          "cellOverflow": [],
+          "minimumWidth": 87.53125,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        }
+      ],
+      "omitted": {
+        "width": 1024,
+        "root": 1024,
+        "cellOverflow": [],
+        "minimumWidth": 87.53125,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "tail": {
+        "width": 1024,
+        "root": 1024,
+        "cellOverflow": [],
+        "minimumWidth": 87.53125,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "localFocus": true,
+      "localScroll": true,
+      "reducedMotion": true
+    },
+    {
+      "width": 1440,
+      "height": 960,
+      "theme": "light",
+      "fresh": {
+        "width": 1440,
+        "root": 1440,
+        "cellOverflow": [],
+        "minimumWidth": null,
+        "minimumHeight": null,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "direct": {
+        "width": 1440,
+        "root": 1440,
+        "cellOverflow": [],
+        "minimumWidth": 96.515625,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "stages": [
+        {
+          "width": 1440,
+          "root": 1440,
+          "cellOverflow": [],
+          "minimumWidth": 96.515625,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 1440,
+          "root": 1440,
+          "cellOverflow": [],
+          "minimumWidth": 96.515625,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 1440,
+          "root": 1440,
+          "cellOverflow": [],
+          "minimumWidth": 96.515625,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 1440,
+          "root": 1440,
+          "cellOverflow": [],
+          "minimumWidth": 96.515625,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        }
+      ],
+      "omitted": {
+        "width": 1440,
+        "root": 1440,
+        "cellOverflow": [],
+        "minimumWidth": 96.515625,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "tail": {
+        "width": 1440,
+        "root": 1440,
+        "cellOverflow": [],
+        "minimumWidth": 96.515625,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "localFocus": true,
+      "localScroll": true,
+      "reducedMotion": true
+    },
+    {
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "fresh": {
+        "width": 1440,
+        "root": 1440,
+        "cellOverflow": [],
+        "minimumWidth": null,
+        "minimumHeight": null,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "direct": {
+        "width": 1440,
+        "root": 1440,
+        "cellOverflow": [],
+        "minimumWidth": 96.515625,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "stages": [
+        {
+          "width": 1440,
+          "root": 1440,
+          "cellOverflow": [],
+          "minimumWidth": 96.515625,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 1440,
+          "root": 1440,
+          "cellOverflow": [],
+          "minimumWidth": 96.515625,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 1440,
+          "root": 1440,
+          "cellOverflow": [],
+          "minimumWidth": 96.515625,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        },
+        {
+          "width": 1440,
+          "root": 1440,
+          "cellOverflow": [],
+          "minimumWidth": 96.515625,
+          "minimumHeight": 44,
+          "sourceOverflow": 0,
+          "activeFits": true
+        }
+      ],
+      "omitted": {
+        "width": 1440,
+        "root": 1440,
+        "cellOverflow": [],
+        "minimumWidth": 96.515625,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "tail": {
+        "width": 1440,
+        "root": 1440,
+        "cellOverflow": [],
+        "minimumWidth": 96.515625,
+        "minimumHeight": 44,
+        "sourceOverflow": 0,
+        "activeFits": true
+      },
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "localFocus": true,
+      "localScroll": true,
+      "reducedMotion": true
+    }
+  ],
+  "zoom": [
+    {
+      "theme": "light",
+      "dpr": 2,
+      "width": 720,
+      "root": 720,
+      "cellOverflow": [],
+      "minimumWidth": 59.5546875,
+      "minimumHeight": 44,
+      "sourceOverflow": 0,
+      "activeFits": true
+    },
+    {
+      "theme": "dark",
+      "dpr": 2,
+      "width": 720,
+      "root": 720,
+      "cellOverflow": [],
+      "minimumWidth": 59.5546875,
+      "minimumHeight": 44,
+      "sourceOverflow": 0,
+      "activeFits": true
+    }
+  ],
+  "runs": [
+    {
+      "name": "direct",
+      "source": "from numba_cuda_mlir import cuda\nfrom numba_cuda_mlir.types import float32\n\nWIDTH = 8\nTILE_WIDTH = WIDTH + 2\n\n\n@cuda.jit\ndef kernel(values, out, n, use_shared):\n    i = cuda.grid(1)\n    lane = cuda.threadIdx.x\n    if use_shared:\n        tile = cuda.shared.array(TILE_WIDTH, dtype=float32)\n        tile[lane + 1] = values[i] if i < n else 0.0\n        if lane == 0:\n            tile[0] = values[i - 1] if i > 0 else 0.0\n        if lane == WIDTH - 1:\n            tile[WIDTH + 1] = values[i + 1] if i + 1 < n else 0.0\n        cuda.syncthreads()\n        if i < n:\n            out[i] = tile[lane] + tile[lane + 1] + tile[lane + 2]\n    elif i < n:\n        left = values[i - 1] if i > 0 else 0.0\n        right = values[i + 1] if i + 1 < n else 0.0\n        out[i] = left + values[i] + right\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    values_host = np.array([\n        1, 2, 3, 4, 5, 6, 7, 8,\n        9, 10, 11, 12, 13, 14, 15, 16,\n    ], dtype=np.float32)\n    values = cuda.to_device(values_host)\n\n    out_host = np.zeros(16, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[2, 8](values, out, 16, 0)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n",
+      "stdout": "out = [3.0, 6.0, 9.0, 12.0, 15.0, 18.0, 21.0, 24.0, 27.0, 30.0, 33.0, 36.0, 39.0, 42.0, 45.0, 31.0]",
+      "ptx": "//\n// Generated by LLVM NVPTX Back-End\n//\n\n.version 6.0\n.target sm_70\n.address_size 64\n\n\t// .globl\t_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx\n.common .global .align 8 .u64 _ZN08NumbaEnv10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx;\n.visible .shared .align 4 .b8 _cudapy_smem_1[40];\n\n.visible .entry _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx(\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_0,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_1,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_2,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_3,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_4,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_5,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_6,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_7,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_8,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_9,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_10,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_11,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_12,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_13,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_14,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_15\n)\n{\n\t.reg .pred \t%p<10>;\n\t.reg .b32 \t%r<19>;\n\t.reg .b64 \t%rd<41>;\n\n\tld.param.b64 \t%rd8, [_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_14];\n\tld.param.b64 \t%rd7, [_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_11];\n\tld.param.b64 \t%rd6, [_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_4];\n\tld.param.b64 \t%rd9, [_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_15];\n\tmov.u32 \t%r1, %tid.x;\n\tcvt.u64.u32 \t%rd1, %r1;\n\tmov.u32 \t%r2, %ntid.x;\n\tmov.u32 \t%r3, %ctaid.x;\n\tmul.wide.u32 \t%rd10, %r2, %r3;\n\tadd.s64 \t%rd2, %rd10, %rd1;\n\tsetp.eq.b64 \t%p1, %rd9, 0;\n\t@%p1 bra \t$L__BB0_14;\n\tsetp.ge.s64 \t%p5, %rd2, %rd8;\n\tmov.b64 \t%rd36, 0d0000000000000000;\n\t@%p5 bra \t$L__BB0_3;\n\tshl.b64 \t%rd19, %rd2, 2;\n\tadd.s64 \t%rd20, %rd6, %rd19;\n\tld.b32 \t%r8, [%rd20];\n\tcvt.f64.f32 \t%rd36, %r8;\n$L__BB0_3:\n\tshl.b64 \t%rd21, %rd1, 2;\n\tmov.b64 \t%rd22, _cudapy_smem_1;\n\tcvta.shared.u64 \t%rd23, %rd22;\n\tadd.s64 \t%rd24, %rd21, %rd23;\n\tcvt.rn.f32.f64 \t%r9, %rd36;\n\tst.b32 \t[%rd24+4], %r9;\n\tsetp.ne.b64 \t%p6, %rd1, 0;\n\t@%p6 bra \t$L__BB0_7;\n\tsetp.lt.s64 \t%p7, %rd2, 1;\n\tmov.b64 \t%rd37, 0d0000000000000000;\n\t@%p7 bra \t$L__BB0_6;\n\tshl.b64 \t%rd25, %rd2, 2;\n\tadd.s64 \t%rd26, %rd25, %rd6;\n\tld.b32 \t%r10, [%rd26+-4];\n\tcvt.f64.f32 \t%rd37, %r10;\n$L__BB0_6:\n\tcvt.rn.f32.f64 \t%r11, %rd37;\n\tcvta.shared.u64 \t%rd27, %rd22;\n\tst.b32 \t[%rd27], %r11;\n$L__BB0_7:\n\tsetp.ne.b64 \t%p8, %rd1, 7;\n\t@%p8 bra \t$L__BB0_12;\n\tadd.s64 \t%rd4, %rd2, 1;\n\tsetp.ge.s64 \t%p9, %rd4, %rd8;\n\t@%p9 bra \t$L__BB0_10;\n\tshl.b64 \t%rd28, %rd4, 2;\n\tadd.s64 \t%rd29, %rd6, %rd28;\n\tld.b32 \t%r12, [%rd29];\n\tcvt.f64.f32 \t%rd38, %r12;\n\tbra.uni \t$L__BB0_11;\n$L__BB0_14:\n\tsetp.ge.s64 \t%p2, %rd2, %rd8;\n\t@%p2 bra \t$L__BB0_20;\n\tsetp.lt.s64 \t%p3, %rd2, 1;\n\tmov.b64 \t%rd40, 0d0000000000000000;\n\tshl.b64 \t%rd35, %rd2, 2;\n\tmov.b64 \t%rd39, %rd40;\n\t@%p3 bra \t$L__BB0_17;\n\tadd.s64 \t%rd11, %rd35, %rd6;\n\tld.b32 \t%r4, [%rd11+-4];\n\tcvt.f64.f32 \t%rd39, %r4;\n$L__BB0_17:\n\tadd.s64 \t%rd5, %rd2, 1;\n\tsetp.ge.s64 \t%p4, %rd5, %rd8;\n\t@%p4 bra \t$L__BB0_19;\n\tshl.b64 \t%rd12, %rd5, 2;\n\tadd.s64 \t%rd13, %rd6, %rd12;\n\tld.b32 \t%r5, [%rd13];\n\tcvt.f64.f32 \t%rd40, %r5;\n$L__BB0_19:\n\tadd.s64 \t%rd14, %rd6, %rd35;\n\tld.b32 \t%r6, [%rd14];\n\tcvt.f64.f32 \t%rd15, %r6;\n\tadd.rn.f64 \t%rd16, %rd39, %rd15;\n\tadd.rn.f64 \t%rd17, %rd16, %rd40;\n\tadd.s64 \t%rd18, %rd7, %rd35;\n\tcvt.rn.f32.f64 \t%r7, %rd17;\n\tst.b32 \t[%rd18], %r7;\n\tret;\n$L__BB0_20:\n\tret;\n$L__BB0_10:\n\tmov.b64 \t%rd38, 0d0000000000000000;\n$L__BB0_11:\n\tcvt.rn.f32.f64 \t%r13, %rd38;\n\tcvta.shared.u64 \t%rd30, %rd22;\n\tst.b32 \t[%rd30+36], %r13;\n$L__BB0_12:\n\tbar.sync \t0;\n\t@%p5 bra \t$L__BB0_13;\n\tadd.s64 \t%rd3, %rd24, 4;\n\tcvta.shared.u64 \t%rd31, %rd22;\n\tadd.s64 \t%rd32, %rd31, %rd21;\n\tld.b32 \t%r14, [%rd32];\n\tld.b32 \t%r15, [%rd3];\n\tadd.rn.f32 \t%r16, %r14, %r15;\n\tld.b32 \t%r17, [%rd32+8];\n\tadd.rn.f32 \t%r18, %r16, %r17;\n\tshl.b64 \t%rd33, %rd2, 2;\n\tadd.s64 \t%rd34, %rd7, %rd33;\n\tst.b32 \t[%rd34], %r18;\n\tret;\n$L__BB0_13:\n\tret;\n\n}\n",
+      "instructions": {
+        "barriers": 1,
+        "sharedAddressConversions": 4,
+        "wordLoadsAfterBarrier": 3,
+        "sharedDeclarations": 1
+      },
+      "reference": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        30,
+        33,
+        36,
+        39,
+        42,
+        45,
+        31
+      ],
+      "observation": "All 16 printed values match the CPU reference. The run printed out[8] = 27.",
+      "prediction": "In 16 values · direct reads, what sum will the program print at out[8]? Add the values at positions 7, 8 and 9."
+    },
+    {
+      "name": "shared",
+      "source": "from numba_cuda_mlir import cuda\nfrom numba_cuda_mlir.types import float32\n\nWIDTH = 8\nTILE_WIDTH = WIDTH + 2\n\n\n@cuda.jit\ndef kernel(values, out, n, use_shared):\n    i = cuda.grid(1)\n    lane = cuda.threadIdx.x\n    if use_shared:\n        tile = cuda.shared.array(TILE_WIDTH, dtype=float32)\n        tile[lane + 1] = values[i] if i < n else 0.0\n        if lane == 0:\n            tile[0] = values[i - 1] if i > 0 else 0.0\n        if lane == WIDTH - 1:\n            tile[WIDTH + 1] = values[i + 1] if i + 1 < n else 0.0\n        cuda.syncthreads()\n        if i < n:\n            out[i] = tile[lane] + tile[lane + 1] + tile[lane + 2]\n    elif i < n:\n        left = values[i - 1] if i > 0 else 0.0\n        right = values[i + 1] if i + 1 < n else 0.0\n        out[i] = left + values[i] + right\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    values_host = np.array([\n        1, 2, 3, 4, 5, 6, 7, 8,\n        9, 10, 11, 12, 13, 14, 15, 16,\n    ], dtype=np.float32)\n    values = cuda.to_device(values_host)\n\n    out_host = np.zeros(16, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[2, 8](values, out, 16, 1)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n",
+      "stdout": "out = [3.0, 6.0, 9.0, 12.0, 15.0, 18.0, 21.0, 24.0, 27.0, 30.0, 33.0, 36.0, 39.0, 42.0, 45.0, 31.0]",
+      "ptx": "//\n// Generated by LLVM NVPTX Back-End\n//\n\n.version 6.0\n.target sm_70\n.address_size 64\n\n\t// .globl\t_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx\n.common .global .align 8 .u64 _ZN08NumbaEnv10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx;\n.visible .shared .align 4 .b8 _cudapy_smem_2[40];\n\n.visible .entry _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx(\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_0,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_1,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_2,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_3,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_4,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_5,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_6,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_7,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_8,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_9,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_10,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_11,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_12,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_13,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_14,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_15\n)\n{\n\t.reg .pred \t%p<10>;\n\t.reg .b32 \t%r<19>;\n\t.reg .b64 \t%rd<41>;\n\n\tld.param.b64 \t%rd8, [_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_14];\n\tld.param.b64 \t%rd7, [_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_11];\n\tld.param.b64 \t%rd6, [_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_4];\n\tld.param.b64 \t%rd9, [_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_15];\n\tmov.u32 \t%r1, %tid.x;\n\tcvt.u64.u32 \t%rd1, %r1;\n\tmov.u32 \t%r2, %ntid.x;\n\tmov.u32 \t%r3, %ctaid.x;\n\tmul.wide.u32 \t%rd10, %r2, %r3;\n\tadd.s64 \t%rd2, %rd10, %rd1;\n\tsetp.eq.b64 \t%p1, %rd9, 0;\n\t@%p1 bra \t$L__BB0_14;\n\tsetp.ge.s64 \t%p5, %rd2, %rd8;\n\tmov.b64 \t%rd36, 0d0000000000000000;\n\t@%p5 bra \t$L__BB0_3;\n\tshl.b64 \t%rd19, %rd2, 2;\n\tadd.s64 \t%rd20, %rd6, %rd19;\n\tld.b32 \t%r8, [%rd20];\n\tcvt.f64.f32 \t%rd36, %r8;\n$L__BB0_3:\n\tshl.b64 \t%rd21, %rd1, 2;\n\tmov.b64 \t%rd22, _cudapy_smem_2;\n\tcvta.shared.u64 \t%rd23, %rd22;\n\tadd.s64 \t%rd24, %rd21, %rd23;\n\tcvt.rn.f32.f64 \t%r9, %rd36;\n\tst.b32 \t[%rd24+4], %r9;\n\tsetp.ne.b64 \t%p6, %rd1, 0;\n\t@%p6 bra \t$L__BB0_7;\n\tsetp.lt.s64 \t%p7, %rd2, 1;\n\tmov.b64 \t%rd37, 0d0000000000000000;\n\t@%p7 bra \t$L__BB0_6;\n\tshl.b64 \t%rd25, %rd2, 2;\n\tadd.s64 \t%rd26, %rd25, %rd6;\n\tld.b32 \t%r10, [%rd26+-4];\n\tcvt.f64.f32 \t%rd37, %r10;\n$L__BB0_6:\n\tcvt.rn.f32.f64 \t%r11, %rd37;\n\tcvta.shared.u64 \t%rd27, %rd22;\n\tst.b32 \t[%rd27], %r11;\n$L__BB0_7:\n\tsetp.ne.b64 \t%p8, %rd1, 7;\n\t@%p8 bra \t$L__BB0_12;\n\tadd.s64 \t%rd4, %rd2, 1;\n\tsetp.ge.s64 \t%p9, %rd4, %rd8;\n\t@%p9 bra \t$L__BB0_10;\n\tshl.b64 \t%rd28, %rd4, 2;\n\tadd.s64 \t%rd29, %rd6, %rd28;\n\tld.b32 \t%r12, [%rd29];\n\tcvt.f64.f32 \t%rd38, %r12;\n\tbra.uni \t$L__BB0_11;\n$L__BB0_14:\n\tsetp.ge.s64 \t%p2, %rd2, %rd8;\n\t@%p2 bra \t$L__BB0_20;\n\tsetp.lt.s64 \t%p3, %rd2, 1;\n\tmov.b64 \t%rd40, 0d0000000000000000;\n\tshl.b64 \t%rd35, %rd2, 2;\n\tmov.b64 \t%rd39, %rd40;\n\t@%p3 bra \t$L__BB0_17;\n\tadd.s64 \t%rd11, %rd35, %rd6;\n\tld.b32 \t%r4, [%rd11+-4];\n\tcvt.f64.f32 \t%rd39, %r4;\n$L__BB0_17:\n\tadd.s64 \t%rd5, %rd2, 1;\n\tsetp.ge.s64 \t%p4, %rd5, %rd8;\n\t@%p4 bra \t$L__BB0_19;\n\tshl.b64 \t%rd12, %rd5, 2;\n\tadd.s64 \t%rd13, %rd6, %rd12;\n\tld.b32 \t%r5, [%rd13];\n\tcvt.f64.f32 \t%rd40, %r5;\n$L__BB0_19:\n\tadd.s64 \t%rd14, %rd6, %rd35;\n\tld.b32 \t%r6, [%rd14];\n\tcvt.f64.f32 \t%rd15, %r6;\n\tadd.rn.f64 \t%rd16, %rd39, %rd15;\n\tadd.rn.f64 \t%rd17, %rd16, %rd40;\n\tadd.s64 \t%rd18, %rd7, %rd35;\n\tcvt.rn.f32.f64 \t%r7, %rd17;\n\tst.b32 \t[%rd18], %r7;\n\tret;\n$L__BB0_20:\n\tret;\n$L__BB0_10:\n\tmov.b64 \t%rd38, 0d0000000000000000;\n$L__BB0_11:\n\tcvt.rn.f32.f64 \t%r13, %rd38;\n\tcvta.shared.u64 \t%rd30, %rd22;\n\tst.b32 \t[%rd30+36], %r13;\n$L__BB0_12:\n\tbar.sync \t0;\n\t@%p5 bra \t$L__BB0_13;\n\tadd.s64 \t%rd3, %rd24, 4;\n\tcvta.shared.u64 \t%rd31, %rd22;\n\tadd.s64 \t%rd32, %rd31, %rd21;\n\tld.b32 \t%r14, [%rd32];\n\tld.b32 \t%r15, [%rd3];\n\tadd.rn.f32 \t%r16, %r14, %r15;\n\tld.b32 \t%r17, [%rd32+8];\n\tadd.rn.f32 \t%r18, %r16, %r17;\n\tshl.b64 \t%rd33, %rd2, 2;\n\tadd.s64 \t%rd34, %rd7, %rd33;\n\tst.b32 \t[%rd34], %r18;\n\tret;\n$L__BB0_13:\n\tret;\n\n}\n",
+      "instructions": {
+        "barriers": 1,
+        "sharedAddressConversions": 4,
+        "wordLoadsAfterBarrier": 3,
+        "sharedDeclarations": 1
+      },
+      "reference": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        30,
+        33,
+        36,
+        39,
+        42,
+        45,
+        31
+      ],
+      "observation": "All 16 printed values match the CPU reference. The run printed out[8] = 27.",
+      "prediction": "In 16 values · shared tile, what sum will the program print at out[8]? Use the three consecutive inputs around position 8."
+    },
+    {
+      "name": "omitted",
+      "source": "from numba_cuda_mlir import cuda\nfrom numba_cuda_mlir.types import float32\n\nWIDTH = 8\nTILE_WIDTH = WIDTH + 2\n\n\n@cuda.jit\ndef kernel(values, out, n, use_shared):\n    i = cuda.grid(1)\n    lane = cuda.threadIdx.x\n    if use_shared:\n        tile = cuda.shared.array(TILE_WIDTH, dtype=float32)\n        tile[lane + 1] = values[i] if i < n else 0.0\n        if lane == 0:\n            tile[0] = 0.0\n        if lane == WIDTH - 1:\n            tile[WIDTH + 1] = values[i + 1] if i + 1 < n else 0.0\n        cuda.syncthreads()\n        if i < n:\n            out[i] = tile[lane] + tile[lane + 1] + tile[lane + 2]\n    elif i < n:\n        left = values[i - 1] if i > 0 else 0.0\n        right = values[i + 1] if i + 1 < n else 0.0\n        out[i] = left + values[i] + right\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    values_host = np.array([\n        1, 2, 3, 4, 5, 6, 7, 8,\n        9, 10, 11, 12, 13, 14, 15, 16,\n    ], dtype=np.float32)\n    values = cuda.to_device(values_host)\n\n    out_host = np.zeros(16, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[2, 8](values, out, 16, 1)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n",
+      "stdout": "out = [3.0, 6.0, 9.0, 12.0, 15.0, 18.0, 21.0, 24.0, 19.0, 30.0, 33.0, 36.0, 39.0, 42.0, 45.0, 31.0]",
+      "ptx": "//\n// Generated by LLVM NVPTX Back-End\n//\n\n.version 6.0\n.target sm_70\n.address_size 64\n\n\t// .globl\t_ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx\n.common .global .align 8 .u64 _ZN08NumbaEnv10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx;\n.visible .shared .align 4 .b8 _cudapy_smem_3[40];\n\n.visible .entry _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx(\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_0,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_1,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_2,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_3,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_4,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_5,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_6,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_7,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_8,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_9,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_10,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_11,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_12,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_13,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_14,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_15\n)\n{\n\t.reg .pred \t%p<9>;\n\t.reg .b32 \t%r<17>;\n\t.reg .b64 \t%rd<38>;\n\n\tld.param.b64 \t%rd8, [_ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_14];\n\tld.param.b64 \t%rd7, [_ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_11];\n\tld.param.b64 \t%rd6, [_ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_4];\n\tld.param.b64 \t%rd9, [_ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_15];\n\tmov.u32 \t%r1, %tid.x;\n\tcvt.u64.u32 \t%rd1, %r1;\n\tmov.u32 \t%r2, %ntid.x;\n\tmov.u32 \t%r3, %ctaid.x;\n\tmul.wide.u32 \t%rd10, %r2, %r3;\n\tadd.s64 \t%rd2, %rd10, %rd1;\n\tsetp.eq.b64 \t%p1, %rd9, 0;\n\t@%p1 bra \t$L__BB0_12;\n\tsetp.ge.s64 \t%p5, %rd2, %rd8;\n\tmov.b64 \t%rd34, 0d0000000000000000;\n\t@%p5 bra \t$L__BB0_3;\n\tshl.b64 \t%rd19, %rd2, 2;\n\tadd.s64 \t%rd20, %rd6, %rd19;\n\tld.b32 \t%r8, [%rd20];\n\tcvt.f64.f32 \t%rd34, %r8;\n$L__BB0_3:\n\tshl.b64 \t%rd21, %rd1, 2;\n\tmov.b64 \t%rd22, _cudapy_smem_3;\n\tcvta.shared.u64 \t%rd23, %rd22;\n\tadd.s64 \t%rd24, %rd21, %rd23;\n\tcvt.rn.f32.f64 \t%r9, %rd34;\n\tst.b32 \t[%rd24+4], %r9;\n\tsetp.ne.b64 \t%p6, %rd1, 0;\n\t@%p6 bra \t$L__BB0_5;\n\tcvta.shared.u64 \t%rd25, %rd22;\n\tst.b32 \t[%rd25], 0;\n$L__BB0_5:\n\tsetp.ne.b64 \t%p7, %rd1, 7;\n\t@%p7 bra \t$L__BB0_10;\n\tadd.s64 \t%rd4, %rd2, 1;\n\tsetp.ge.s64 \t%p8, %rd4, %rd8;\n\t@%p8 bra \t$L__BB0_8;\n\tshl.b64 \t%rd26, %rd4, 2;\n\tadd.s64 \t%rd27, %rd6, %rd26;\n\tld.b32 \t%r10, [%rd27];\n\tcvt.f64.f32 \t%rd35, %r10;\n\tbra.uni \t$L__BB0_9;\n$L__BB0_12:\n\tsetp.ge.s64 \t%p2, %rd2, %rd8;\n\t@%p2 bra \t$L__BB0_18;\n\tsetp.lt.s64 \t%p3, %rd2, 1;\n\tmov.b64 \t%rd37, 0d0000000000000000;\n\tshl.b64 \t%rd33, %rd2, 2;\n\tmov.b64 \t%rd36, %rd37;\n\t@%p3 bra \t$L__BB0_15;\n\tadd.s64 \t%rd11, %rd33, %rd6;\n\tld.b32 \t%r4, [%rd11+-4];\n\tcvt.f64.f32 \t%rd36, %r4;\n$L__BB0_15:\n\tadd.s64 \t%rd5, %rd2, 1;\n\tsetp.ge.s64 \t%p4, %rd5, %rd8;\n\t@%p4 bra \t$L__BB0_17;\n\tshl.b64 \t%rd12, %rd5, 2;\n\tadd.s64 \t%rd13, %rd6, %rd12;\n\tld.b32 \t%r5, [%rd13];\n\tcvt.f64.f32 \t%rd37, %r5;\n$L__BB0_17:\n\tadd.s64 \t%rd14, %rd6, %rd33;\n\tld.b32 \t%r6, [%rd14];\n\tcvt.f64.f32 \t%rd15, %r6;\n\tadd.rn.f64 \t%rd16, %rd36, %rd15;\n\tadd.rn.f64 \t%rd17, %rd16, %rd37;\n\tadd.s64 \t%rd18, %rd7, %rd33;\n\tcvt.rn.f32.f64 \t%r7, %rd17;\n\tst.b32 \t[%rd18], %r7;\n\tret;\n$L__BB0_18:\n\tret;\n$L__BB0_8:\n\tmov.b64 \t%rd35, 0d0000000000000000;\n$L__BB0_9:\n\tcvt.rn.f32.f64 \t%r11, %rd35;\n\tcvta.shared.u64 \t%rd28, %rd22;\n\tst.b32 \t[%rd28+36], %r11;\n$L__BB0_10:\n\tbar.sync \t0;\n\t@%p5 bra \t$L__BB0_11;\n\tadd.s64 \t%rd3, %rd24, 4;\n\tcvta.shared.u64 \t%rd29, %rd22;\n\tadd.s64 \t%rd30, %rd29, %rd21;\n\tld.b32 \t%r12, [%rd30];\n\tld.b32 \t%r13, [%rd3];\n\tadd.rn.f32 \t%r14, %r12, %r13;\n\tld.b32 \t%r15, [%rd30+8];\n\tadd.rn.f32 \t%r16, %r14, %r15;\n\tshl.b64 \t%rd31, %rd2, 2;\n\tadd.s64 \t%rd32, %rd7, %rd31;\n\tst.b32 \t[%rd32], %r16;\n\tret;\n$L__BB0_11:\n\tret;\n\n}\n",
+      "instructions": {
+        "barriers": 1,
+        "sharedAddressConversions": 4,
+        "wordLoadsAfterBarrier": 3,
+        "sharedDeclarations": 1
+      },
+      "reference": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        19,
+        30,
+        33,
+        36,
+        39,
+        42,
+        45,
+        31
+      ],
+      "observation": "All 16 printed values match the CPU reference. The run printed out[8] = 19. Only out[8] changes from the shared starter, which prints 27 at that position.",
+      "prediction": "With tile[0] = 0.0, what sum will the program print at out[8]? Which term becomes zero?"
+    },
+    {
+      "name": "partial",
+      "source": "from numba_cuda_mlir import cuda\nfrom numba_cuda_mlir.types import float32\n\nWIDTH = 8\nTILE_WIDTH = WIDTH + 2\n\n\n@cuda.jit\ndef kernel(values, out, n, use_shared):\n    i = cuda.grid(1)\n    lane = cuda.threadIdx.x\n    if use_shared:\n        tile = cuda.shared.array(TILE_WIDTH, dtype=float32)\n        tile[lane + 1] = values[i] if i < n else 0.0\n        if lane == 0:\n            tile[0] = values[i - 1] if i > 0 else 0.0\n        if lane == WIDTH - 1:\n            tile[WIDTH + 1] = values[i + 1] if i + 1 < n else 0.0\n        cuda.syncthreads()\n        if i < n:\n            out[i] = tile[lane] + tile[lane + 1] + tile[lane + 2]\n    elif i < n:\n        left = values[i - 1] if i > 0 else 0.0\n        right = values[i + 1] if i + 1 < n else 0.0\n        out[i] = left + values[i] + right\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    values_host = np.array([\n        1, 2, 3, 4, 5, 6, 7, 8,\n        9, 10, 11, 12, 13,\n    ], dtype=np.float32)\n    values = cuda.to_device(values_host)\n\n    out_host = np.zeros(13, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[2, 8](values, out, 13, 1)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n",
+      "stdout": "out = [3.0, 6.0, 9.0, 12.0, 15.0, 18.0, 21.0, 24.0, 27.0, 30.0, 33.0, 36.0, 25.0]",
+      "ptx": "//\n// Generated by LLVM NVPTX Back-End\n//\n\n.version 6.0\n.target sm_70\n.address_size 64\n\n\t// .globl\t_ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx\n.common .global .align 8 .u64 _ZN08NumbaEnv10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx;\n.visible .shared .align 4 .b8 _cudapy_smem_4[40];\n\n.visible .entry _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx(\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_0,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_1,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_2,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_3,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_4,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_5,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_6,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_7,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_8,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_9,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_10,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_11,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_12,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_13,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_14,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_15\n)\n{\n\t.reg .pred \t%p<10>;\n\t.reg .b32 \t%r<19>;\n\t.reg .b64 \t%rd<41>;\n\n\tld.param.b64 \t%rd8, [_ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_14];\n\tld.param.b64 \t%rd7, [_ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_11];\n\tld.param.b64 \t%rd6, [_ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_4];\n\tld.param.b64 \t%rd9, [_ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedExx_param_15];\n\tmov.u32 \t%r1, %tid.x;\n\tcvt.u64.u32 \t%rd1, %r1;\n\tmov.u32 \t%r2, %ntid.x;\n\tmov.u32 \t%r3, %ctaid.x;\n\tmul.wide.u32 \t%rd10, %r2, %r3;\n\tadd.s64 \t%rd2, %rd10, %rd1;\n\tsetp.eq.b64 \t%p1, %rd9, 0;\n\t@%p1 bra \t$L__BB0_14;\n\tsetp.ge.s64 \t%p5, %rd2, %rd8;\n\tmov.b64 \t%rd36, 0d0000000000000000;\n\t@%p5 bra \t$L__BB0_3;\n\tshl.b64 \t%rd19, %rd2, 2;\n\tadd.s64 \t%rd20, %rd6, %rd19;\n\tld.b32 \t%r8, [%rd20];\n\tcvt.f64.f32 \t%rd36, %r8;\n$L__BB0_3:\n\tshl.b64 \t%rd21, %rd1, 2;\n\tmov.b64 \t%rd22, _cudapy_smem_4;\n\tcvta.shared.u64 \t%rd23, %rd22;\n\tadd.s64 \t%rd24, %rd21, %rd23;\n\tcvt.rn.f32.f64 \t%r9, %rd36;\n\tst.b32 \t[%rd24+4], %r9;\n\tsetp.ne.b64 \t%p6, %rd1, 0;\n\t@%p6 bra \t$L__BB0_7;\n\tsetp.lt.s64 \t%p7, %rd2, 1;\n\tmov.b64 \t%rd37, 0d0000000000000000;\n\t@%p7 bra \t$L__BB0_6;\n\tshl.b64 \t%rd25, %rd2, 2;\n\tadd.s64 \t%rd26, %rd25, %rd6;\n\tld.b32 \t%r10, [%rd26+-4];\n\tcvt.f64.f32 \t%rd37, %r10;\n$L__BB0_6:\n\tcvt.rn.f32.f64 \t%r11, %rd37;\n\tcvta.shared.u64 \t%rd27, %rd22;\n\tst.b32 \t[%rd27], %r11;\n$L__BB0_7:\n\tsetp.ne.b64 \t%p8, %rd1, 7;\n\t@%p8 bra \t$L__BB0_12;\n\tadd.s64 \t%rd4, %rd2, 1;\n\tsetp.ge.s64 \t%p9, %rd4, %rd8;\n\t@%p9 bra \t$L__BB0_10;\n\tshl.b64 \t%rd28, %rd4, 2;\n\tadd.s64 \t%rd29, %rd6, %rd28;\n\tld.b32 \t%r12, [%rd29];\n\tcvt.f64.f32 \t%rd38, %r12;\n\tbra.uni \t$L__BB0_11;\n$L__BB0_14:\n\tsetp.ge.s64 \t%p2, %rd2, %rd8;\n\t@%p2 bra \t$L__BB0_20;\n\tsetp.lt.s64 \t%p3, %rd2, 1;\n\tmov.b64 \t%rd40, 0d0000000000000000;\n\tshl.b64 \t%rd35, %rd2, 2;\n\tmov.b64 \t%rd39, %rd40;\n\t@%p3 bra \t$L__BB0_17;\n\tadd.s64 \t%rd11, %rd35, %rd6;\n\tld.b32 \t%r4, [%rd11+-4];\n\tcvt.f64.f32 \t%rd39, %r4;\n$L__BB0_17:\n\tadd.s64 \t%rd5, %rd2, 1;\n\tsetp.ge.s64 \t%p4, %rd5, %rd8;\n\t@%p4 bra \t$L__BB0_19;\n\tshl.b64 \t%rd12, %rd5, 2;\n\tadd.s64 \t%rd13, %rd6, %rd12;\n\tld.b32 \t%r5, [%rd13];\n\tcvt.f64.f32 \t%rd40, %r5;\n$L__BB0_19:\n\tadd.s64 \t%rd14, %rd6, %rd35;\n\tld.b32 \t%r6, [%rd14];\n\tcvt.f64.f32 \t%rd15, %r6;\n\tadd.rn.f64 \t%rd16, %rd39, %rd15;\n\tadd.rn.f64 \t%rd17, %rd16, %rd40;\n\tadd.s64 \t%rd18, %rd7, %rd35;\n\tcvt.rn.f32.f64 \t%r7, %rd17;\n\tst.b32 \t[%rd18], %r7;\n\tret;\n$L__BB0_20:\n\tret;\n$L__BB0_10:\n\tmov.b64 \t%rd38, 0d0000000000000000;\n$L__BB0_11:\n\tcvt.rn.f32.f64 \t%r13, %rd38;\n\tcvta.shared.u64 \t%rd30, %rd22;\n\tst.b32 \t[%rd30+36], %r13;\n$L__BB0_12:\n\tbar.sync \t0;\n\t@%p5 bra \t$L__BB0_13;\n\tadd.s64 \t%rd3, %rd24, 4;\n\tcvta.shared.u64 \t%rd31, %rd22;\n\tadd.s64 \t%rd32, %rd31, %rd21;\n\tld.b32 \t%r14, [%rd32];\n\tld.b32 \t%r15, [%rd3];\n\tadd.rn.f32 \t%r16, %r14, %r15;\n\tld.b32 \t%r17, [%rd32+8];\n\tadd.rn.f32 \t%r18, %r16, %r17;\n\tshl.b64 \t%rd33, %rd2, 2;\n\tadd.s64 \t%rd34, %rd7, %rd33;\n\tst.b32 \t[%rd34], %r18;\n\tret;\n$L__BB0_13:\n\tret;\n\n}\n",
+      "instructions": {
+        "barriers": 1,
+        "sharedAddressConversions": 4,
+        "wordLoadsAfterBarrier": 3,
+        "sharedDeclarations": 1
+      },
+      "reference": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        30,
+        33,
+        36,
+        25
+      ],
+      "observation": "All 13 printed values match the CPU reference. The run printed out[8] = 27 and out[12] = 25.",
+      "prediction": "In 13 values · partial tile, what sums will the program print at out[8] and out[12]? Use zero for the neighbor outside the array."
+    }
+  ]
+}

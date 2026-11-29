@@ -1,0 +1,19 @@
+✔ the bare homepage orients visitors and the start link preserves saved lesson work (2737.241912ms)
+ℹ Browser: 156.0.8078.79
+✔ all lesson topic references and shared ending components are present (6458.345509ms)
+ℹ Browser: 156.0.8078.79
+✔ completion survives stale snapshots and concurrent edits in another tab (6372.303441ms)
+ℹ Browser: 156.0.8078.79
+✔ stencil validates every output, staged slot, consumer and barrier lane (3.984794ms)
+✔ the one-element model covers both boundary neighbors and rejects invalid input (0.895161ms)
+✔ stencil source identity distinguishes three starters and the exact shared edit (0.967741ms)
+✔ stencil step, direct selection, source gate and draft recovery work on a phone (5053.898359ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16226.601841
