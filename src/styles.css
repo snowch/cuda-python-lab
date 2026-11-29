@@ -613,3 +613,38 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
   .scan-trace .worked-toolbar { display:grid; grid-template:1.4rem auto / minmax(0,1fr); }
   .scan-trace .worked-controls { justify-self:end; }
 }
+
+#tile-code-panel { height:15rem; }
+#tile-code-panel code { min-width:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+#tile-code-panel .worked-line { max-width:100%; }
+.tiled-trace .worked-toolbar { min-height:4.8rem; }
+#tile-count { min-width:5ch; text-align:center; }
+.tile-matrices { display:grid; gap:1rem; }
+.tile-matrices section { min-width:0; }
+.tile-matrices h3 { margin:.25rem 0; font-size:1rem; }
+.tile-grid { display:grid; grid-template-columns:repeat(var(--columns,8),minmax(24px,1fr)); gap:2px; }
+.tile-grid button { min-width:0; min-height:32px; padding:1px; background:var(--soft); color:var(--ink); border:1px solid var(--line); border-radius:3px; font:.68rem var(--mono); }
+.tile-grid button[aria-pressed="true"] { outline:2px solid var(--accent); outline-offset:-2px; background:var(--accent-soft); }
+.tile-grid button:focus-visible { outline:3px solid var(--ink); outline-offset:-2px; }
+.tile-grid button[aria-disabled="true"],.tile-grid button[data-kind^="Unset"],.tile-grid button[data-kind="Outside array"] { border-style:dashed; }
+#tile-blocks { grid-template-columns:repeat(auto-fit,minmax(7rem,1fr)); }
+.tile-banks>p,.tile-wide>p { max-width:72ch; overflow-wrap:anywhere; }
+.tile-switch { display:flex; flex-wrap:wrap; gap:.4rem; margin:.5rem 0; }
+.tile-switch .button { min-height:44px; }
+.tile-switch .button[aria-pressed="true"] { border-color:var(--accent); background:var(--accent-soft); }
+#tile-pitches button { display:flex; flex-direction:column; gap:.15rem; align-items:flex-start; flex:1 1 13rem; white-space:normal; text-align:start; }
+#tile-bank-lanes,#tile-bank-groups { grid-template-columns:repeat(4,minmax(0,1fr)); }
+#tile-bank-lanes button,#tile-bank-groups button { height:62px; }
+.tile-wide-banks { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); list-style:none; padding:0; gap:3px; }
+.tile-wide-banks li { padding:.2rem; border:1px solid var(--line); border-radius:4px; font:.71rem var(--mono); text-align:center; }
+.tile-wide-banks [data-used="true"] { background:var(--accent-soft); }
+#tile-observed { border-inline-start:2px solid var(--accent); padding-inline-start:.65rem; }
+@media(min-width:800px){
+  .tile-matrices { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.55rem; }
+  #tile-bank-lanes,#tile-bank-groups,.tile-wide-banks { grid-template-columns:repeat(8,minmax(0,1fr)); }
+}
+@media(max-width:520px){#tile-code-panel .worked-line-number { display:none; }}
+@media(max-width:450px){
+  .tiled-trace .worked-toolbar { display:grid; grid-template:1.4rem auto / minmax(0,1fr); }
+  .tiled-trace .worked-controls { justify-self:end; }
+}
