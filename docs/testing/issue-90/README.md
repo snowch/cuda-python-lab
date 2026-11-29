@@ -1,6 +1,6 @@
 # Lesson 15 precision verification
 
-[Issue #90](https://github.com/snowch/cuda-python-lab/issues/90). Application build `02257c939e23b3b0587c38451a07fa5652fcf2cb`; upgrade baseline `e321dba7a39cacc10f3503a445664d5fafc2376c` (merged main after stencil). The evidence-only commit carries these results and does not alter the app.
+[Issue #90](https://github.com/snowch/cuda-python-lab/issues/90). Application build `02257c939e23b3b0587c38451a07fa5652fcf2cb`; upgrade baseline `e321dba7a39cacc10f3503a445664d5fafc2376c` (merged main after stencil). Subsequent commits add evidence and synchronize browser assertions with asynchronous UI transitions; they do not alter the app.
 
 ## Learning design and acceptance
 
@@ -45,7 +45,7 @@ Chromium 156 and Playwright exercised 320/390/820/1024/1440 in both themes, redu
 
 The saved draft, prediction, selected case, completion and real prior stdout survive an upgrade from merged main. Both new modules are cached and all 42 media hashes match. The release adds 13,697 bytes (57,480,440 → 57,494,137 bytes in the precache manifest). Restore and Undo work; the starter runs offline and the recording shows its caption. [Offline record](offline.json) · [Saved draft](screens/old-draft-after-upgrade.jpg) · [Offline Console](screens/new-starter-offline.jpg).
 
-The [96-record guide replay](guided-replay.log) against app commit `de3127f799bb37198930cb0e2ba06afff68a14be` was byte-identical to the accepted ledger SHA256 `4682b8e9de6fdd35bc809546c6524d7d412971612212080575403bd04626f3cc`. Only prediction copy and browser test initialization changed afterward. Final build focused tests, full suite, runner and native export/CPU checks are recorded separately: [focused](focused.log) · [full](npm-test.log) · [runner](runner.log) · [native](native.log).
+The [96-record guide replay](guided-replay.log) against app commit `de3127f799bb37198930cb0e2ba06afff68a14be` was byte-identical to the accepted ledger SHA256 `4682b8e9de6fdd35bc809546c6524d7d412971612212080575403bd04626f3cc`. Only prediction copy and browser test initialization changed afterward. The [initial full suite](npm-test-initial.log) passed 100/100 on that initial application commit. The [second full suite](npm-test.log) on the final application code passed 97/100: I had copied untracked evidence scripts into the clean worktree while the suite ran (changed release identity, deployment stability assertion), and two browser tests asserted immediately before asynchronous UI updates (divergence initial select count and precision Undo prompt). The clean rechecks passed [deployment and divergence 5/5](clean-build-recheck.log) and [precision 4/4](clean-focused.log). The test-only follow-up waits for the asserted DOM state, keeping every existing assertion and test case. [Final targeted rechecks](final-rechecks.log) cover all three affected suites. The exact-head full suite remains subject to CI; no claim of a clean single-run full pass on the final head. [Focused](focused.log) · [Runner](runner.log) · [Native](native.log).
 
 ## Reproduce
 
