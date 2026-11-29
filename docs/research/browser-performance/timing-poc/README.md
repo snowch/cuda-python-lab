@@ -2,7 +2,7 @@
 
 ## Status and decision (29 November 2026)
 
-**Blocked on execution environment; conditional feasibility only.** Upstream source exposes a real timing-engine lifecycle and reports candidate statistics. The shipped course ABI is explicitly functional; no actual timing-mode launch, new binary, validated counter, browser overhead or hardware measurement has been produced for #87. Do not integrate this backend yet. This is a research-only draft, not READY_FOR_REVIEW.
+**Blocked at Gate 1 in both available execution environments; conditional feasibility only.** Upstream source exposes a real timing-engine lifecycle and reports candidate statistics. The shipped course ABI is explicitly functional; no actual timing-mode launch, new binary, validated counter, browser overhead or hardware measurement has been produced for #87. Do not integrate this backend yet. This is a research-only draft, not READY_FOR_REVIEW.
 
 Base: [bc08dd70bbf02bed6da6ef4bc9fd6b1b18a8adf5](https://github.com/snowch/cuda-python-lab/tree/bc08dd70bbf02bed6da6ef4bc9fd6b1b18a8adf5). Read AGENTS.md, vendor/README.md, accepted [#59 report](../README.md) and its pinned evidence index. #59/PR #63 are complete; do not rerun the functional suite simply to reproduce that evidence. The only other open PR at start, #86, has no overlap with this directory. Actual model: GPT-6.2; selected Astra variant and effort unknown.
 
@@ -41,7 +41,24 @@ ls -ld /workspace /opt/emsdk /usr/local/emsdk -> all absent
 
 Previous #59 attempt to obtain the checkout failed DNS resolution; no repeated clone attempts this run. GitHub source access works but does not supply a native compiler environment. No configure, compilation, native timing execution, WASM instantiation or browser benchmark performed. No claimed execution of #87 tests.
 
-## Bounded execution handoff (requested, not performed)
+## Checkout-capable verifier preflight (29 November 2026, 22:10:05 UTC)
+
+[Execution-only handoff result, role A](https://github.com/snowch/cuda-python-lab/pull/89#issuecomment-7263462554), explicitly scoped to research head `c02c7ad481e806a653c67625e906c09fd549ab1d`. This is verifier-reported command evidence, not a C rerun or archived raw build log. Role D subsequently confirmed the evidence gap on the [coordination board](https://github.com/snowch/cuda-python-lab/issues/88#issuecomment-7261810295). No branch takeover or repeated #59 experiments.
+
+| Check | Reported observation |
+|---|---|
+| `gh api repos/snowch/cuda-sim-wasm/commits/49e8f59dbfbf6fe35635fcfa6379d2a13b67da7f --jq .sha` | Exact candidate SHA returned. |
+| `git ls-remote https://github.com/snowch/cuda-sim-wasm.git HEAD` | Succeeded; remote HEAD f50069617ef63f33322a074faec7a01277689b19 is **not** the candidate. |
+| `command -v emcc emcmake bison flex ninja cmake clang` | None found on PATH. |
+| `ls -ld /opt/emsdk /usr/local/emsdk /usr/bin/cmake` | All absent. |
+| Available tools | GCC/G++ 14.2.0, Node v24.22.3, Chromium 156.0.8078.79. |
+| `df -h /workspace` | Overlay 32G total, 29G used, 1.1G available (97% used). |
+
+Gate 1 stopped **before checkout, dependency installation, configuration or compilation**. The verifier's existing lesson worktrees were left intact. Remote access is no longer the blocker in that workspace; a provisioned toolchain and sufficient isolated scratch are. Neither the required exact Emscripten version nor a minimum disk requirement has been measured; do not invent either. There are no new timing binaries, actual timing launches, correctness results, simulated counter values, browser performance samples or raw build logs. Gates 2–4 remain unattempted. Existing course [CI on the original research head](https://github.com/snowch/cuda-python-lab/actions/runs/46308653826) passed but does not execute a timing prototype.
+
+**Decision:** conditional feasibility at source level; execution blocked at Gate 1 in both available environments. No-go for course integration now, not evidence that a WASM timing backend is technically impossible or too slow. Retain the existing functional/analytic course. To reopen the experiment, supply an isolated network-enabled checkout environment with Emscripten/emcmake, CMake, Bison/Flex, the pinned build dependencies and sufficient scratch (measure actual availability before installation), then resume Gate 1 and advance only on genuine evidence. Do not repeat identical preflight requests without a material environment change. Independent reviewer may assess the bounded blocked report; no READY_FOR_REVIEW or approval is implied by this update. Actual model GPT-6.2; variant/effort unknown.
+
+## Bounded execution handoff (preflight returned; build and experiments not performed)
 
 Use a checkout-capable, network-enabled isolated environment with the actual toolchain. No writes to other repositories, shared CI or production course files. Use a disposable local checkout of the pinned candidate and upstream dependencies as build inputs only. Return immutable evidence (raw logs/config/input/output, hashes, exact source/patch diff, commands and exit statuses) to research owner for incorporation on this branch. Do not edit this branch without ownership authorization. Start by reporting checkout/toolchain availability; stop on a reproducible blocker.
 
