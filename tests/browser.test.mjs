@@ -105,8 +105,8 @@ test("every case exports a CUDA notebook containing its complete program", async
       const starter = standaloneProgram(kernel, lesson.cases[0]);
       const excerpts = await page.locator(".lesson-excerpt code").allTextContents();
       if (slug === "first-value") assert.equal(await page.locator("#worked-python").textContent(),starter.trimEnd());
-      else if (slug === "divergence" || slug === "reduction") {
-        assert.equal(await page.locator(slug === "reduction" ? "#reduction-code" : "#divergence-code").textContent(),kernel.trimEnd()+"\n\n# Host launch\n"+starter.split("\n").find(line=>line.trim().startsWith("kernel[")).trim());
+      else if (["divergence","reduction","histogram"].includes(slug)) {
+        assert.equal(await page.locator(`#${slug}-code`).textContent(),kernel.trimEnd()+"\n\n# Host launch\n"+starter.split("\n").find(line=>line.trim().startsWith("kernel[")).trim());
       } else if (slug === "vector-add") {
         const code=await page.locator("#map-code").textContent();
         assert.equal(code,kernel.trimEnd()+"\n\n# Host launch\n"+starter.split("\n").find(line=>line.trim().startsWith("kernel[")).trim());
@@ -128,10 +128,10 @@ test("every case exports a CUDA notebook containing its complete program", async
       }
       for (const [index, fixture] of lesson.cases.entries()) {
         if (lesson.cases.length > 1) await page.getByRole("combobox", { name: "Starter case", exact: true }).selectOption(String(index));
-        if (slug === "reduction") {
+        if (slug === "reduction" || slug === "histogram") {
           const program = standaloneProgram(kernel, fixture);
           const launch = program.split("\n").find(line => line.trim().startsWith("kernel[")).trim();
-          assert.equal(await page.locator("#reduction-code").textContent(), kernel.trimEnd()+"\n\n# Host launch\n"+launch, fixture.id);
+          assert.equal(await page.locator(`#${slug}-code`).textContent(), kernel.trimEnd()+"\n\n# Host launch\n"+launch, fixture.id);
         }
         const file = await downloadFile(page, page.getByRole("button", { name: "Download notebook" }));
         const notebook = JSON.parse(file.contents);

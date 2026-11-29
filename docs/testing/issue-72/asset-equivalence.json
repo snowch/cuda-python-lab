@@ -1,0 +1,11 @@
+{
+  "renderedCommit": null,
+  "applicationCommit": "3bd9d65928846a534c49f9feb1246bfce15553b6",
+  "renderedRelease": "37737b8c9dba6825718ff8bf5688c053bc61a65bea11fc7986493cab66377a31",
+  "cleanRelease": "073e8cd52c26a2a3d7654c0c23042cc00a432838e06f1e7b7769bbb09432b988",
+  "identicalFiles": 138,
+  "changed": {
+    "editor.LICENSE.txt": "Dependency path headings differ because the visual-test worktree uses a node_modules symlink.",
+    "index.html": "Build provenance and release metadata differ because the visual-test worktree has untracked harness files."
+  }
+}
