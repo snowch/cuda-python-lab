@@ -1,0 +1,568 @@
+[
+  {
+    "label": "merged-57",
+    "mode": "natural-immediate",
+    "browser": "159.0.8154.6",
+    "commit": "0fe3126a994580be3a40bb035face9df106cf95b",
+    "after": {
+      "value": "Saved before flight",
+      "status": "Learner work saved in this browser.",
+      "mirror": "Saved before flight",
+      "revision": 1,
+      "journal": [
+        {
+          "phase": "input",
+          "status": "Saving learner work…",
+          "value": "Saved before flight",
+          "mirror": "",
+          "revision": null,
+          "prevented": null,
+          "activation": true
+        },
+        {
+          "phase": "beforeunload",
+          "status": "Saving learner work…",
+          "value": "Saved before flight",
+          "mirror": "Saved before flight",
+          "revision": 1,
+          "prevented": true,
+          "activation": true
+        }
+      ]
+    },
+    "confirmedAfter": {
+      "revision": 1,
+      "value": "Saved before flight"
+    },
+    "dialogs": [
+      {
+        "event": "opened",
+        "type": "beforeunload"
+      },
+      {
+        "event": "closed",
+        "accepted": true
+      }
+    ]
+  },
+  {
+    "label": "merged-57",
+    "mode": "forced-automation-reload",
+    "browser": "159.0.8154.6",
+    "commit": "0fe3126a994580be3a40bb035face9df106cf95b",
+    "confirmedBefore": {
+      "revision": 1,
+      "value": "Previously confirmed prediction"
+    },
+    "before": {
+      "value": "Pending prediction before reload",
+      "status": "Saving learner work…",
+      "mirror": "Previously confirmed prediction",
+      "revision": 1,
+      "journal": [
+        {
+          "phase": "input",
+          "status": "Saving learner work…",
+          "value": "Previously confirmed prediction",
+          "mirror": "",
+          "revision": null,
+          "prevented": null,
+          "activation": true
+        },
+        {
+          "phase": "input",
+          "status": "Saving learner work…",
+          "value": "Pending prediction before reload",
+          "mirror": "Previously confirmed prediction",
+          "revision": 1,
+          "prevented": null,
+          "activation": true
+        }
+      ]
+    },
+    "after": {
+      "value": "Previously confirmed prediction",
+      "status": "Learner work saved in this browser.",
+      "mirror": "Previously confirmed prediction",
+      "revision": 1,
+      "journal": [
+        {
+          "phase": "input",
+          "status": "Saving learner work…",
+          "value": "Previously confirmed prediction",
+          "mirror": "",
+          "revision": null,
+          "prevented": null,
+          "activation": true
+        },
+        {
+          "phase": "input",
+          "status": "Saving learner work…",
+          "value": "Pending prediction before reload",
+          "mirror": "Previously confirmed prediction",
+          "revision": 1,
+          "prevented": null,
+          "activation": true
+        },
+        {
+          "phase": "beforeunload",
+          "status": "Saving learner work…",
+          "value": "Pending prediction before reload",
+          "mirror": "Previously confirmed prediction",
+          "revision": 1,
+          "prevented": false,
+          "activation": true
+        },
+        {
+          "phase": "beforeunload",
+          "status": "Saving learner work…",
+          "value": "Pending prediction before reload",
+          "mirror": "Previously confirmed prediction",
+          "revision": 1,
+          "prevented": true,
+          "activation": true
+        }
+      ]
+    },
+    "confirmedAfter": {
+      "revision": 1,
+      "value": "Previously confirmed prediction"
+    },
+    "dialogs": [
+      {
+        "event": "opened",
+        "type": "beforeunload"
+      },
+      {
+        "event": "closed",
+        "accepted": true
+      }
+    ]
+  },
+  {
+    "label": "merged-57",
+    "mode": "protected-pending",
+    "browser": "159.0.8154.6",
+    "commit": "0fe3126a994580be3a40bb035face9df106cf95b",
+    "confirmedBefore": {
+      "revision": 1,
+      "value": "Previously confirmed prediction"
+    },
+    "before": {
+      "value": "Pending prediction before reload",
+      "status": "Saving learner work…",
+      "mirror": "Previously confirmed prediction",
+      "revision": 1,
+      "journal": [
+        {
+          "phase": "input",
+          "status": "Saving learner work…",
+          "value": "Previously confirmed prediction",
+          "mirror": "",
+          "revision": null,
+          "prevented": null,
+          "activation": true
+        },
+        {
+          "phase": "input",
+          "status": "Saving learner work…",
+          "value": "Pending prediction before reload",
+          "mirror": "Previously confirmed prediction",
+          "revision": 1,
+          "prevented": null,
+          "activation": true
+        }
+      ]
+    },
+    "userDecision": "dismiss",
+    "afterDismiss": {
+      "value": "Pending prediction before reload",
+      "status": "Saving learner work…",
+      "mirror": "Previously confirmed prediction",
+      "revision": 1,
+      "journal": [
+        {
+          "phase": "input",
+          "status": "Saving learner work…",
+          "value": "Previously confirmed prediction",
+          "mirror": "",
+          "revision": null,
+          "prevented": null,
+          "activation": true
+        },
+        {
+          "phase": "input",
+          "status": "Saving learner work…",
+          "value": "Pending prediction before reload",
+          "mirror": "Previously confirmed prediction",
+          "revision": 1,
+          "prevented": null,
+          "activation": true
+        },
+        {
+          "phase": "beforeunload",
+          "status": "Saving learner work…",
+          "value": "Pending prediction before reload",
+          "mirror": "Previously confirmed prediction",
+          "revision": 1,
+          "prevented": false,
+          "activation": true
+        },
+        {
+          "phase": "beforeunload",
+          "status": "Saving learner work…",
+          "value": "Pending prediction before reload",
+          "mirror": "Previously confirmed prediction",
+          "revision": 1,
+          "prevented": true,
+          "activation": true
+        }
+      ]
+    },
+    "confirmedAfterRecovery": {
+      "revision": 2,
+      "value": "Pending prediction before reload"
+    },
+    "after": {
+      "value": "Pending prediction before reload",
+      "status": "Learner work saved in this browser.",
+      "mirror": "Pending prediction before reload",
+      "revision": 2,
+      "journal": [
+        {
+          "phase": "input",
+          "status": "Saving learner work…",
+          "value": "Previously confirmed prediction",
+          "mirror": "",
+          "revision": null,
+          "prevented": null,
+          "activation": true
+        },
+        {
+          "phase": "input",
+          "status": "Saving learner work…",
+          "value": "Pending prediction before reload",
+          "mirror": "Previously confirmed prediction",
+          "revision": 1,
+          "prevented": null,
+          "activation": true
+        },
+        {
+          "phase": "beforeunload",
+          "status": "Saving learner work…",
+          "value": "Pending prediction before reload",
+          "mirror": "Previously confirmed prediction",
+          "revision": 1,
+          "prevented": false,
+          "activation": true
+        },
+        {
+          "phase": "beforeunload",
+          "status": "Saving learner work…",
+          "value": "Pending prediction before reload",
+          "mirror": "Previously confirmed prediction",
+          "revision": 1,
+          "prevented": true,
+          "activation": true
+        }
+      ]
+    },
+    "confirmedAfter": {
+      "revision": 2,
+      "value": "Pending prediction before reload"
+    },
+    "dialogs": [
+      {
+        "event": "opened",
+        "type": "beforeunload"
+      },
+      {
+        "event": "closed",
+        "accepted": false
+      }
+    ]
+  },
+  {
+    "label": "pr-61",
+    "mode": "natural-immediate",
+    "browser": "159.0.8154.6",
+    "commit": "c38d24c5aff283c7f27b3d7a06a09ced498336f5",
+    "after": {
+      "value": "Saved before flight",
+      "status": "Learner work saved in this browser.",
+      "mirror": "Saved before flight",
+      "revision": 1,
+      "journal": [
+        {
+          "phase": "input",
+          "status": "Saving learner work…",
+          "value": "Saved before flight",
+          "mirror": "",
+          "revision": null,
+          "prevented": null,
+          "activation": true
+        },
+        {
+          "phase": "beforeunload",
+          "status": "Saving learner work…",
+          "value": "Saved before flight",
+          "mirror": "",
+          "revision": null,
+          "prevented": true,
+          "activation": true
+        }
+      ]
+    },
+    "confirmedAfter": {
+      "revision": 1,
+      "value": "Saved before flight"
+    },
+    "dialogs": [
+      {
+        "event": "opened",
+        "type": "beforeunload"
+      },
+      {
+        "event": "closed",
+        "accepted": true
+      }
+    ]
+  },
+  {
+    "label": "pr-61",
+    "mode": "forced-automation-reload",
+    "browser": "159.0.8154.6",
+    "commit": "c38d24c5aff283c7f27b3d7a06a09ced498336f5",
+    "confirmedBefore": {
+      "revision": 1,
+      "value": "Previously confirmed prediction"
+    },
+    "before": {
+      "value": "Pending prediction before reload",
+      "status": "Saving learner work…",
+      "mirror": "Previously confirmed prediction",
+      "revision": 1,
+      "journal": [
+        {
+          "phase": "input",
+          "status": "Saving learner work…",
+          "value": "Previously confirmed prediction",
+          "mirror": "",
+          "revision": null,
+          "prevented": null,
+          "activation": true
+        },
+        {
+          "phase": "input",
+          "status": "Saving learner work…",
+          "value": "Pending prediction before reload",
+          "mirror": "Previously confirmed prediction",
+          "revision": 1,
+          "prevented": null,
+          "activation": true
+        }
+      ]
+    },
+    "after": {
+      "value": "Previously confirmed prediction",
+      "status": "Learner work saved in this browser.",
+      "mirror": "Previously confirmed prediction",
+      "revision": 1,
+      "journal": [
+        {
+          "phase": "input",
+          "status": "Saving learner work…",
+          "value": "Previously confirmed prediction",
+          "mirror": "",
+          "revision": null,
+          "prevented": null,
+          "activation": true
+        },
+        {
+          "phase": "input",
+          "status": "Saving learner work…",
+          "value": "Pending prediction before reload",
+          "mirror": "Previously confirmed prediction",
+          "revision": 1,
+          "prevented": null,
+          "activation": true
+        },
+        {
+          "phase": "beforeunload",
+          "status": "Saving learner work…",
+          "value": "Pending prediction before reload",
+          "mirror": "Previously confirmed prediction",
+          "revision": 1,
+          "prevented": false,
+          "activation": true
+        },
+        {
+          "phase": "beforeunload",
+          "status": "Saving learner work…",
+          "value": "Pending prediction before reload",
+          "mirror": "Previously confirmed prediction",
+          "revision": 1,
+          "prevented": true,
+          "activation": true
+        }
+      ]
+    },
+    "confirmedAfter": {
+      "revision": 1,
+      "value": "Previously confirmed prediction"
+    },
+    "dialogs": [
+      {
+        "event": "opened",
+        "type": "beforeunload"
+      },
+      {
+        "event": "closed",
+        "accepted": true
+      }
+    ]
+  },
+  {
+    "label": "pr-61",
+    "mode": "protected-pending",
+    "browser": "159.0.8154.6",
+    "commit": "c38d24c5aff283c7f27b3d7a06a09ced498336f5",
+    "confirmedBefore": {
+      "revision": 1,
+      "value": "Previously confirmed prediction"
+    },
+    "before": {
+      "value": "Pending prediction before reload",
+      "status": "Saving learner work…",
+      "mirror": "Previously confirmed prediction",
+      "revision": 1,
+      "journal": [
+        {
+          "phase": "input",
+          "status": "Saving learner work…",
+          "value": "Previously confirmed prediction",
+          "mirror": "",
+          "revision": null,
+          "prevented": null,
+          "activation": true
+        },
+        {
+          "phase": "input",
+          "status": "Saving learner work…",
+          "value": "Pending prediction before reload",
+          "mirror": "Previously confirmed prediction",
+          "revision": 1,
+          "prevented": null,
+          "activation": true
+        }
+      ]
+    },
+    "userDecision": "dismiss",
+    "afterDismiss": {
+      "value": "Pending prediction before reload",
+      "status": "Saving learner work…",
+      "mirror": "Previously confirmed prediction",
+      "revision": 1,
+      "journal": [
+        {
+          "phase": "input",
+          "status": "Saving learner work…",
+          "value": "Previously confirmed prediction",
+          "mirror": "",
+          "revision": null,
+          "prevented": null,
+          "activation": true
+        },
+        {
+          "phase": "input",
+          "status": "Saving learner work…",
+          "value": "Pending prediction before reload",
+          "mirror": "Previously confirmed prediction",
+          "revision": 1,
+          "prevented": null,
+          "activation": true
+        },
+        {
+          "phase": "beforeunload",
+          "status": "Saving learner work…",
+          "value": "Pending prediction before reload",
+          "mirror": "Previously confirmed prediction",
+          "revision": 1,
+          "prevented": false,
+          "activation": true
+        },
+        {
+          "phase": "beforeunload",
+          "status": "Saving learner work…",
+          "value": "Pending prediction before reload",
+          "mirror": "Previously confirmed prediction",
+          "revision": 1,
+          "prevented": true,
+          "activation": true
+        }
+      ]
+    },
+    "confirmedAfterRecovery": {
+      "revision": 2,
+      "value": "Pending prediction before reload"
+    },
+    "after": {
+      "value": "Pending prediction before reload",
+      "status": "Learner work saved in this browser.",
+      "mirror": "Pending prediction before reload",
+      "revision": 2,
+      "journal": [
+        {
+          "phase": "input",
+          "status": "Saving learner work…",
+          "value": "Previously confirmed prediction",
+          "mirror": "",
+          "revision": null,
+          "prevented": null,
+          "activation": true
+        },
+        {
+          "phase": "input",
+          "status": "Saving learner work…",
+          "value": "Pending prediction before reload",
+          "mirror": "Previously confirmed prediction",
+          "revision": 1,
+          "prevented": null,
+          "activation": true
+        },
+        {
+          "phase": "beforeunload",
+          "status": "Saving learner work…",
+          "value": "Pending prediction before reload",
+          "mirror": "Previously confirmed prediction",
+          "revision": 1,
+          "prevented": false,
+          "activation": true
+        },
+        {
+          "phase": "beforeunload",
+          "status": "Saving learner work…",
+          "value": "Pending prediction before reload",
+          "mirror": "Previously confirmed prediction",
+          "revision": 1,
+          "prevented": true,
+          "activation": true
+        }
+      ]
+    },
+    "confirmedAfter": {
+      "revision": 2,
+      "value": "Pending prediction before reload"
+    },
+    "dialogs": [
+      {
+        "event": "opened",
+        "type": "beforeunload"
+      },
+      {
+        "event": "closed",
+        "accepted": false
+      }
+    ]
+  }
+]

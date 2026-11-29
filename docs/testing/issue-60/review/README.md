@@ -1,5 +1,7 @@
 # Transfer source-order and preview review
 
+[Follow-up preservation evidence](../preservation/README.md) documents the CI-matching Chromium investigation and the narrow test-only correction requested after the teaching review.
+
 [Independent review of 9f12d8b](https://github.com/snowch/cuda-python-lab/pull/61#issuecomment-7247670859) · [Issue #60](https://github.com/snowch/cuda-python-lab/issues/60)
 
 Application source tested at `72f0f44aeaeb00d5fb1a98e316dbf0abb232022b`. The original recording remains available.
