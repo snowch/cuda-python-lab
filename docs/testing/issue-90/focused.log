@@ -1,0 +1,13 @@
+✔ FP32 local spacing and both choices at a midpoint follow ties to even (2.296224ms)
+✔ precision model matches both additions and the exact sum for the authored cases (0.724336ms)
+✔ the source gate distinguishes both groupings in both cases (4.47394ms)
+✔ precision selects threads and rounds in two steps while retaining notes and drafts (8887.48502ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10227.921226

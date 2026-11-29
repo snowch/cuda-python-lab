@@ -1,0 +1,20 @@
+✔ unchanged builds keep compiler and GPU archive bytes stable across build times (2998.592017ms)
+✔ retention verifies prior bytes, keeps a bounded history and rejects corruption (15.988209ms)
+✔ an open lesson runs after deployment; an expired runtime recovers without losing 43 or the prior result (29036.547745ms)
+ℹ Browser: 156.0.8078.79
+✔ equal signed multisets, all lane memberships, full warps, masks and output values (3.1645ms)
+✔ direct lane selection, source identity, preparation and exact run evidence at tablet width (12859.985939ms)
+ℹ Browser: 156.0.8078.79
+✔ FP32 local spacing and both choices at a midpoint follow ties to even (1.561694ms)
+✔ precision model matches both additions and the exact sum for the authored cases (0.484193ms)
+✔ the source gate distinguishes both groupings in both cases (0.487087ms)
+✔ precision selects threads and rounds in two steps while retaining notes and drafts (2037.258817ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 47945.458196

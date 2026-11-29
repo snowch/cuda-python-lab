@@ -1,0 +1,9 @@
+Browser: 156.0.8078.79
+Course outline links to Precision.
+stencil Share neighboring values across threads
+precision See how rounding changes a sum
+sync-debug Keep edge threads at the barrier
+Guided tasks: Free exploration | 1. Observe float32 rounding | 2. Change the grouping | 3. Check the original grouping
+Edit focus: float32(a[i] + b[i])
+Precision recording: Trace precision on the GPU
+41 sec · Starter walkthrough, captions and transcript
