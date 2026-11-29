@@ -92,10 +92,10 @@ test('the mapper protects source identity, host-only ownership and scoped predic
 
 test('the retired player leaves the first lesson, its complete worked program and every other recording available',async t=>{
   const release=JSON.parse(await readFile(new URL('../dist/release.json',import.meta.url),'utf8'));
-  for (const retired of ['first-value','vector-add'])
+  for (const retired of ['first-value','vector-add','grid-stride'])
     assert.equal(release.files.filter(f=>f.path.startsWith('media/'+retired+'/')).length,0);
 
-  for(const lesson of Object.keys(lessons).filter(s=>s!=='first-value' && s!=='vector-add'))
+  for(const lesson of Object.keys(lessons).filter(s=>!['first-value','vector-add','grid-stride'].includes(s)))
     for(const name of ['walkthrough.mp4','poster.webp','captions.vtt'])assert.ok(release.files.some(f=>f.path==='media/'+lesson+'/'+name));
   const url=await serveBuild(t), browser=await launchChromium(t), page=await browser.newPage();
   await page.goto(url+'#lesson/first-value');await page.locator('#worked-architecture').waitFor();
@@ -108,4 +108,9 @@ test('the retired player leaves the first lesson, its complete worked program an
   assert.equal(await page.locator('video').count(),0);
   assert.equal(await page.locator('#walkthrough-transcript h3:visible').count(),4);
   assert.match(await page.locator('#walkthrough-transcript').innerText(),/writes ninety-nine at index thirty-two/);
+  await page.goto(url+'#lesson/grid-stride');
+  await page.locator('#walkthrough > summary').press('Enter');
+  assert.equal(await page.locator('video').count(),0);
+  assert.equal(await page.locator('#walkthrough-transcript h3:visible').count(),4);
+  assert.match(await page.locator('#walkthrough-transcript').innerText(),/visits indices three and nineteen/);
 });

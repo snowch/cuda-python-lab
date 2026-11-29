@@ -1,0 +1,91 @@
+{
+  "commit": "72f0f44aeaeb00d5fb1a98e316dbf0abb232022b",
+  "checks": [
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "height": 1366,
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "height": 1366,
+      "theme": "dark",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "height": 960,
+      "theme": "light",
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "violations": []
+    }
+  ],
+  "zoom": [
+    {
+      "theme": "light",
+      "width": 720,
+      "content": 720,
+      "scale": 2
+    },
+    {
+      "theme": "dark",
+      "width": 720,
+      "content": 720,
+      "scale": 2
+    }
+  ],
+  "comparisons": [
+    {
+      "policy": "resident",
+      "stdout": "out = [1.0, 1.75, 2.5, 3.25, 4.0, 4.75, 5.5, 6.25, 7.0, 7.75, 8.5, 9.25, 10.0, 10.75, 11.5, 12.25, 13.0, 13.75, 14.5, 15.25, 16.0, 16.75, 17.5, 18.25, 19.0, 19.75, 20.5, 21.25, 22.0, 22.75, 23.5, 24.25, 25.0]\nlogical bytes = 264 132",
+      "note": "The final array matches the affine calculation. The program counted 264 logical bytes host to device and 132 device to host (396 total). 2 launches request 132 source-level reads and 66 writes."
+    },
+    {
+      "policy": "every",
+      "stdout": "out = [1.0, 1.75, 2.5, 3.25, 4.0, 4.75, 5.5, 6.25, 7.0, 7.75, 8.5, 9.25, 10.0, 10.75, 11.5, 12.25, 13.0, 13.75, 14.5, 15.25, 16.0, 16.75, 17.5, 18.25, 19.0, 19.75, 20.5, 21.25, 22.0, 22.75, 23.5, 24.25, 25.0]\nlogical bytes = 528 264",
+      "note": "The final array matches the affine calculation. The program counted 528 logical bytes host to device and 264 device to host (792 total). 2 launches request 132 source-level reads and 66 writes."
+    }
+  ]
+}

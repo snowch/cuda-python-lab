@@ -1,0 +1,18 @@
+[
+  {
+    "hash": "#course",
+    "title": "CUDA Python Lab"
+  },
+  {
+    "hash": "#lesson/grid-stride",
+    "title": "Let each thread do more work"
+  },
+  {
+    "hash": "#lesson/transfers",
+    "title": "Count bytes moved between host and GPU"
+  },
+  {
+    "hash": "#lesson/coalescing",
+    "title": "See how threads group memory accesses"
+  }
+]

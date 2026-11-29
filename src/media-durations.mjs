@@ -1,6 +1,5 @@
 // Measured from the published MP4 files with ffprobe.
 export const mediaDurations={
-  "grid-stride": 51.973,
   "transfers": 54.3,
   "divergence": 50.3,
   "histogram": 47.0,

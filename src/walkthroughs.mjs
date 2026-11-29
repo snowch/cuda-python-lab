@@ -39,8 +39,7 @@ export const vectorAddTranscript = {
       },
     ],};
 
-export const walkthroughs = {
-  "grid-stride": {
+export const gridStrideTranscript = {
     title: "Follow one thread through a grid-stride loop",
     stages: [
       {
@@ -80,7 +79,9 @@ export const walkthroughs = {
         hold: 4,
       },
     ],
-  },
+};
+
+export const walkthroughs = {
   transfers: {
     title: "Follow arrays between CPU and GPU",
     stages: [

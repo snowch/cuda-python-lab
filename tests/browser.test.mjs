@@ -105,6 +105,7 @@ test("every case exports a CUDA notebook containing its complete program", async
       const starter = standaloneProgram(kernel, lesson.cases[0]);
       const excerpts = await page.locator(".lesson-excerpt code").allTextContents();
       if (slug === "first-value") assert.equal(await page.locator("#worked-python").textContent(),starter.trimEnd());
+      else if (slug === "transfers") assert.equal(await page.locator("#transfer-code").textContent(),starter.trimEnd());
       else if (slug === "grid-stride") {
         const loop=await page.locator("#stride-code").textContent();
         assert.ok(starter.includes(loop.split("\n").map(line=>"    "+line).join("\n")),slug);

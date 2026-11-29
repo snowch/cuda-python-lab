@@ -1,0 +1,2 @@
+Browser: 156.0.8078.79
+Verified both old tabs, explicit offline restart, exact learner work, actual offline comparison, retained captions and clean media.
