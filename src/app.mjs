@@ -479,7 +479,7 @@ function showLesson(slug) {
         <p>The host prepares data, launches the kernel and retrieves the result. The device runs the kernel using its own array. Compiling and loading make the instructions available. The launch submits the work. In the next lesson, several threads will share the work by writing to different elements.</p>
       </section>` : `<section class="reading lesson-explanation">
         ${transfers ? '<h2>When does a result need to come back?</h2><p>If another kernel will use out, it can read the same device buffer. Copy out back when Python needs to read it.</p>'
-          : coalescing ? '<h2>Why layout matters</h2><p>The transpose produces the same values regardless of how its lanes group addresses. A different kernel can change that grouping while preserving the result. Compare real hardware traffic in the optional GPU investigation.</p>' : `<h2>Explain the authored examples</h2><p>${escape(lesson.explain)}</p>`}
+          : coalescing ? '<h2>Why layout matters</h2><p>Coalescing is about how lanes group memory accesses, not the values they calculate. A different kernel can improve the modeled grouping while preserving the transpose. Compare real hardware traffic in the optional GPU investigation.</p>' : `<h2>Explain the authored examples</h2><p>${escape(lesson.explain)}</p>`}
         ${diagrams[slug] && !gridStride && !transfers && !coalescing ? '<p class="editor-note">Illustration of the starter program.</p>' + diagrams[slug] : ""}
         ${hardwareLocation(slug)}
       </section>`}
@@ -742,7 +742,7 @@ function showLesson(slug) {
       onApplied:()=>view.guide.forCase('explore'),casePrompt:()=>caseQuestion(slug,lesson,fixture)});
     view.trace=viewTrace;
   } else if (coalescing) {
-    viewTrace=mountCoalescing({find,starter:()=>starter,fixture:()=>fixture,source:()=>editor.source,runState:runner.read,casePrompt:()=>caseQuestion(slug,lesson,fixture)});
+    viewTrace=mountCoalescing({find,starter:()=>starter,fixture:()=>fixture,source:()=>editor.source,runState:runner.read});
     view.trace=viewTrace;
   } else if (mapped) {
     find('skip-to-task')?.addEventListener('click',()=>find('guided-task').focus());

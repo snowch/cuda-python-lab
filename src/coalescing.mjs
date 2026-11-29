@@ -1,4 +1,4 @@
-import {address,sectors,laneAccesses,transposeWarp,checkTranspose} from './coalescing-model.mjs';
+import {address,sectors,laneAccesses,transposeWarp,transposePrediction,transposeObservation} from './coalescing-model.mjs';
 import {lessons} from './course.mjs';
 import {variant} from './guided-experiments.mjs';
 import {renderPythonLines} from './editor.mjs';
@@ -25,7 +25,7 @@ export const coalescingMarkup = `<section class="reading sector-lesson" aria-lab
   </div>
   <p>Warps resident on an SM have resources assigned to them. The scheduler can issue an instruction from an eligible warp while another waits. This is one possible choice, not a timeline or a fixed latency model.</p>
   <h2>Group one instruction's addresses</h2>
-  <p>A sector is an aligned range of 32 bytes. Eight adjacent float32 values can fit in one sector. Count distinct sector numbers: round down (base address + byte offset) / 32. Try changing the stride (distance in words between neighboring lanes) or the base.</p>
+  <p>A sector is an aligned range of 32 bytes. Eight adjacent float32 values can fit in one sector. <strong>Coalescing</strong> groups a warp's memory accesses so an instruction can use fewer sectors when addresses are close together. Count distinct sector numbers: round down (base address + byte offset) / 32. Try changing the stride (distance in words between neighboring lanes) or the base.</p>
   <div class="sector-controls">
     ${select('linear-count','Active lanes',[8,32])}
     ${select('linear-stride','Stride (words)',[1,2,4,8,32])}
@@ -51,7 +51,7 @@ export const coalescingMarkup = `<section class="reading sector-lesson" aria-lab
     <label>Count lanes<select id="sector-group"><option value="8">First 8</option><option value="32">All 32</option></select></label>
   </div>
   <p id="sector-shapes"></p>
-  <p>For the 8 × 32 case, choose block (0, 0) and compare lanes 0 and 7. For the 5 × 13 case, choose block (1, 1) and inspect lanes 0–7. A dashed border means the guard prevents access. Predict the write count before showing the writes.</p>
+  <p>For the 8 × 32 case, choose block (0, 0) and compare lanes 0 and 7. Predict which access will touch more sectors before revealing the writes. For the 5 × 13 case, predict how many read sectors contain words 60–64, then choose block (1, 1) and compare the read count. A dashed border means the guard prevents access.</p>
   <div class="sector-lanes" id="sector-lanes" role="group" aria-label="Inspect warp lane">${laneButtons}</div>
   <p id="sector-lane" aria-live="polite"></p>
   <p id="sector-why"></p>
@@ -63,10 +63,10 @@ export const coalescingMarkup = `<section class="reading sector-lesson" aria-lab
   <details><summary>All selected lane addresses</summary><pre id="sector-all" class="sector-address-list" tabindex="0"></pre></details>
 </section>`;
 
-export const coalescingPractical = `<p>Choose <strong>8 rows × 32 columns</strong>. Predict which access touches more sectors, then run the complete program. Compare the reads and writes in the model using block (0, 0) with the first eight lanes and then all 32. In <code>main()</code>, add <code>print(result[:8, 0])</code> just before <code>return result</code> and run again. The slice selects the first eight elements of input row 0, now in output column 0.</p>
-<p>Choose <strong>5 rows × 13 columns</strong>, predict the read-sector count for block (1, 1) using the model, then run the starter. Check the transposed values in Console. The model's case selector does not edit the program; use the starter case here to switch the actual experiment.</p>`;
+export const coalescingPractical = `<p>Choose <strong>8 rows × 32 columns</strong>. Predict where the chosen input value will appear, then run the complete program and check the printed matrix. In <code>main()</code>, add <code>print(result[:8, 0])</code> just before <code>return result</code> and run again. The slice selects the first eight elements of input row 0, now in output column 0.</p>
+<p>Choose <strong>5 rows × 13 columns</strong>, predict the output coordinate and value for this case, then run the starter and check the printed matrix. Sector predictions are checked in the model above, not in Console. The model’s case selector does not edit the program; use the starter case here to switch the actual experiment.</p>`;
 
-export function mountCoalescing({find,starter,fixture,source,runState,casePrompt}) {
+export function mountCoalescing({find,starter,fixture,source,runState}) {
   const show=(id,value)=>{if(find(id).textContent!==value)find(id).textContent=value;};
   const val=id=>Number(find(id).value);
   const fill=(id,count)=>{
@@ -190,13 +190,11 @@ export function mountCoalescing({find,starter,fixture,source,runState,casePrompt
     }
     const program=source(), base=starter(), slice=program===variant(base,['column']), known=program===base||slice;
     show('sector-case',known?'Model of the supplied starter kernel. Choose either authored shape independently of the editable program below.':'Fixed starter model: your edited program may use different addresses, launch settings or output.');
-    show('prediction-prompt',known?casePrompt()+(slice?' What values will the additional slice print?':''):'What will your edited program print? Derive its addresses from the current source.');
+    show('prediction-prompt',transposePrediction(current.scalars.rows,current.scalars.cols,known?(slice?'slice':'starter'):'custom'));
     const {busy,failure,result}=runState();
     const valid=known&&!busy&&!failure&&!result?.error&&result?.source===program&&result.caseId===current.id&&result.status==='Ran in GPGPU-Sim.';
     find('coalescing-observed').hidden=!valid;
-    show('coalescing-observed',valid?(checkTranspose(result.output,current.scalars.rows,current.scalars.cols,slice)?
-      'The printed '+(slice?'transpose and column slice match':'transpose matches')+' the independent CPU reference. Every input [row, col] appears at output [col, row]. The Console verifies values, not the modeled sector counts.':
-      'The printed values differ from the independent CPU transpose reference. Check the output above. Sector counts are modeled, not measured.'):'');
+    show('coalescing-observed',valid?transposeObservation(result.output,current.scalars.rows,current.scalars.cols,slice):'');
   }
   update();
   return {update};

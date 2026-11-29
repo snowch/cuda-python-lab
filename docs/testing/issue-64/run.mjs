@@ -25,7 +25,7 @@ try {
     for(const slice of [false,true]){
       const source=variant(standaloneProgram(kernel,fixture),slice?['column']:[]);
       await editor.press('Control+a');await page.keyboard.insertText(source);
-      await id('prediction').fill(index?'Five active reads cover two sectors.':'Writes reach more sectors; row 0 becomes column 0.');
+      await id('prediction').fill((index?'out[12, 4] = 65.':'out[7, 1] = 40.')+(slice?' Additional slice: 1 through 8.':''));
       await id('run').click();
       await id('run-status').filter({hasText:'Ran in GPGPU-Sim.'}).waitFor({timeout:90000});
       const stdout=await id('run-output').textContent(),lines=stdout.split('\n');

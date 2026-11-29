@@ -1,3 +1,4 @@
+import {transposePrediction} from "./coalescing-model.mjs";
 import {caseQuestion, edits, guides, variant} from "./guided-experiments.mjs";
 import {standaloneProgram} from "./host-program.mjs";
 import {migrateCudaImports} from "./source-migration.mjs";
@@ -71,8 +72,12 @@ export function makeNotebook({slug, lesson, kernel, source, fixture, selectedTas
   function program(caseId, taskId, body) {
     return code(`%%experiment ${slug} ${caseId} ${taskId}\n${body}`, {cuda_lab:{case:caseId, task:taskId}});
   }
-  const exportedSlice = slug === "coalescing" && source === variant(standaloneProgram(kernel,fixture),["column"]);
-  const exportedPrediction = predict(fixture) + (exportedSlice ? " What values will the additional slice print?" : "");
+  const exportedStarter = standaloneProgram(kernel,fixture);
+  const exportedPrediction = slug === "coalescing"
+    ? '**Predict the output of your exported program.** ' + transposePrediction(fixture.scalars.rows,fixture.scalars.cols,
+      source===exportedStarter?"starter":source===variant(exportedStarter,["column"])?"slice":"custom") +
+      " The printed values do not measure memory sectors."
+    : predict(fixture);
   function predict(f) { return '**Predict for the starter case.** ' + caseQuestion(slug,lesson,f); }
   const tolerance = slug === "softmax"
     ? "Float32 exponentials and parallel sums can round slightly differently. Each probability has absolute tolerance 1e-7 plus relative tolerance 1e-5 times the reference magnitude. Stable row sums must be within 2e-6 of one."
@@ -89,8 +94,14 @@ export function makeNotebook({slug, lesson, kernel, source, fixture, selectedTas
     const f = lesson.cases.find(c => c.id === task.fixture);
     const start = variant(catalog.cases[f.id].starter,task.before);
     const prior = task.before.length ? "This copy includes the prerequisite edit." : "Start with the supplied case program.";
-    const heading = `## ${task.step}. ${task.title}\n\n**Starter case** · ${f.label}\n\n${predict(f)}\n\n`;
-    const action = nativeText(task.instruction ?? lesson.exercise[task.step - 1]);
+    const taskPrediction = slug === "coalescing" && task.kind === "reason"
+      ? "**Predict from addresses.** Calculate sectors from the supplied word offsets, not the program output."
+      : predict(f);
+    const heading = `## ${task.step}. ${task.title}\n\n**Starter case** · ${f.label}\n\n${taskPrediction}\n\n`;
+    const action = nativeText(task.instruction ?? lesson.exercise[task.step - 1]) +
+      (slug === "coalescing" && task.kind === "run"
+        ? (task.after.includes("column") ? " Before rerunning the edit, predict what the additional slice prints." : " Calculate the sectors on paper; the printed matrix checks the transpose values, not sectors.")
+        : "");
     if (task.kind === "reason") {
       cells.push(markdown(heading + '**Source reasoning.** ' + action + '\n\n' + nativeText(task.evidence) +
         '\n\nInspect this starting source. Work out the answer on paper.\n\n```python\n' + start.trimEnd() + '\n```'));

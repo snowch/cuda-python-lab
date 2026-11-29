@@ -32,7 +32,7 @@ try{
   await view(id('linear-count'));await snap('390-alignment');
   await id('sector-quiz').getByRole('button',{name:'1',exact:true}).press('Enter');
   await view(id('sector-quiz'));await snap('390-address-prediction');
-  await id('prediction').fill('Writes cover more sectors. The printed first column begins 1 through 8.');
+  await id('prediction').fill('Input [1, 7] becomes out[7, 1] = 40.');
   await id('run').click();await id('coalescing-observed').filter({hasText:/match(?:es)? the independent/}).waitFor({timeout:90000});
   await editor.press('Control+End');await page.keyboard.insertText('# My saved draft\n');await saved();
   assert.equal(await id('coalescing-observed').isVisible(),false);
@@ -44,8 +44,8 @@ try{
   assert.match(await readFile(await download.path(),'utf8'),/My saved draft/);
   await id('editor-tools').evaluate(el=>el.open=false);
   await page.reload();await id('prediction-prompt').filter({hasText:'edited program'}).waitFor();
-  assert.match(await id('prediction').inputValue(),/Writes cover/);
-  await id('case').selectOption('1');await id('prediction').fill('Block 1,1 reads words 60–64 in two sectors.');await saved();
+  assert.match(await id('prediction').inputValue(),/out\[7, 1\] = 40/);
+  await id('case').selectOption('1');await id('prediction').fill('Input [4, 12] becomes out[12, 4] = 65.');await saved();
   await id('run').click();await id('coalescing-observed').filter({hasText:/match(?:es)? the independent/}).waitFor({timeout:90000});
   for(const [width,height] of [[320,740],[390,844],[820,1180],[1024,1366],[1440,960]])for(const theme of ['light','dark']){
     await page.setViewportSize({width,height});await page.emulateMedia({colorScheme:theme,reducedMotion:'reduce'});

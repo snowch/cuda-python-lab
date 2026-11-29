@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {address,sectors,laneAccesses,transposeWarp,checkTranspose} from '../src/coalescing-model.mjs';
+import {address,sectors,laneAccesses,transposeWarp,checkTranspose,transposePrediction,transposeObservation} from '../src/coalescing-model.mjs';
 import {launchChromium,serveBuild,reviewPreparation} from './browser-support.mjs';
 import {readFile} from 'node:fs/promises';
 import {standaloneProgram} from '../src/host-program.mjs';
 import {lessons} from '../src/course.mjs';
-import {variant} from '../src/guided-experiments.mjs';
+import {variant,caseQuestion} from '../src/guided-experiments.mjs';
+import {makeNotebook} from '../src/notebook.mjs';
 
 test('row-major offsets and aligned versus shifted sectors',()=>{
   assert.deepEqual(address(1,2,4),{word:6,byte:24,sector:0});
@@ -48,6 +49,36 @@ test('complete printed values and original slice match independent CPU oracle',(
   }
 });
 
+test('actual output probes and notebook questions distinguish starter, slice, custom and analytical reasoning',async()=>{
+  const kernel=await readFile(new URL('../src/kernels/coalescing.py',import.meta.url),'utf8');
+  const lesson=lessons.coalescing;
+  for(const [index,fixture] of lesson.cases.entries()) {
+    const {rows,cols}=fixture.scalars;
+    const expectedInput=index?'[4, 12]':'[1, 7]', expectedOutput=index?'out[12, 4] = 65':'out[7, 1] = 40';
+    const starter=standaloneProgram(kernel,fixture),slice=variant(starter,['column']);
+    const programOutput='out = '+JSON.stringify(Array.from({length:cols},(_,c)=>Array.from({length:rows},(_,r)=>r*cols+c+1)));
+    assert.ok(transposeObservation(programOutput,rows,cols,false).includes(expectedOutput));
+    assert.match(transposeObservation(programOutput+'\n[1. 2. 3. 4. 5. 6. 7. 8.]',rows,cols,true),/additional slice prints 1 through 8/);
+    assert.match(transposeObservation('out = []',rows,cols,false),/differ from the independent/);
+    for(const [kind,source] of [['starter',starter],['slice',slice],['custom',starter+'# learner edit\n']]){
+      const prompt=transposePrediction(rows,cols,kind);
+      if(kind==='custom')assert.match(prompt,/edited program.*current source/);
+      else assert.ok(prompt.includes(expectedInput)&&prompt.includes('printed output'));
+      assert.equal(prompt.includes('additional slice'),kind==='slice');
+      assert.doesNotMatch(prompt,/how many.*sectors|which access.*sectors/i);
+      const book=makeNotebook({slug:'coalescing',lesson,kernel,source,fixture,runtime:''});
+      const intro=book.cells[0].source;
+      assert.ok(intro.includes(prompt));
+      assert.match(intro,/printed values do not measure memory sectors/);
+      assert.equal(intro.includes('additional slice'),kind==='slice');
+      assert.ok(book.cells.some(c=>c.cell_type==='markdown'&&c.source.includes('Predict from addresses.')&&c.source.includes('not the program output')));
+      assert.ok(book.cells.some(c=>c.cell_type==='markdown'&&c.source.includes('Before rerunning the edit, predict what the additional slice prints')));
+      assert.ok(book.cells.some(c=>c.cell_type==='markdown'&&c.source.includes('printed matrix checks the transpose values, not sectors')));
+      if(kind==='starter') assert.equal(prompt,caseQuestion('coalescing',lesson,fixture));
+    }
+  }
+});
+
 test('accessible model controls, case independence, prediction and real simulator interpretation',async t=>{
   const url=await serveBuild(t),browser=await launchChromium(t);
   const page=await browser.newPage({viewport:{width:320,height:844},hasTouch:true,reducedMotion:'reduce'});
@@ -56,6 +87,8 @@ test('accessible model controls, case independence, prediction and real simulato
   const id=name=>page.locator('#'+name);
   const editor=page.getByRole('textbox',{name:'Python program source'});
   await id('layout-address').filter({hasText:'24 bytes'}).waitFor();
+  assert.match(await id('linear-count').locator('xpath=ancestor::section[1]').innerText(),/Coalescing groups a warp/);
+  assert.match(await id('prediction-prompt').innerText(),/printed output receives input \[1, 7\]/);
   await page.getByRole('button',{name:'4, cell 0, 3',exact:true}).tap();
   assert.match(await id('layout-address').innerText(),/12 bytes/);
   assert.equal(await id('linear-lanes').getByRole('button').count(),8);
@@ -103,17 +136,23 @@ test('accessible model controls, case independence, prediction and real simulato
   const kernel=await readFile(new URL('../src/kernels/coalescing.py',import.meta.url),'utf8');
   const starter=standaloneProgram(kernel,lessons.coalescing.cases[0]);
   const edited=variant(starter,['column']);
-  await id('prediction').fill('Writes touch more sectors; the slice prints 1–8.');
+  assert.match(await id('prediction-prompt').innerText(),/input \[1, 7\]/,'analytical case switch does not change the actual program prompt');
+  await id('prediction').fill('out[7, 1] = 40; the slice prints 1–8.');
   await editor.press('Control+a');await page.keyboard.insertText(edited);
   await id('prediction-prompt').filter({hasText:'additional slice'}).waitFor();
   await id('run').click();
   await id('coalescing-observed').filter({hasText:/match(?:es)? the independent CPU reference/}).waitFor({timeout:90000});
+  assert.match(await id('coalescing-observed').innerText(),/out\[7, 1\] = 40.*additional slice prints 1 through 8/);
   await editor.press('Control+a');await page.keyboard.insertText(edited+'# my program\n');
   await id('coalescing-observed').waitFor({state:'hidden'});
   assert.match(await id('sector-case').innerText(),/Fixed starter model/);
+  assert.match(await id('prediction-prompt').innerText(),/edited program.*current source/);
   await id('case').selectOption('1');
   assert.equal(await id('prediction').inputValue(),'');
+  assert.match(await id('prediction-prompt').innerText(),/input \[4, 12\]/);
+  await id('run').click();await id('coalescing-observed').filter({hasText:'out[12, 4] = 65'}).waitFor({timeout:90000});
   await id('case').selectOption('0');
   assert.match(await id('prediction').inputValue(),/slice prints/);
+  assert.match(await id('prediction-prompt').innerText(),/edited program/);
   assert.match(await editor.textContent(),/my program/);
 });

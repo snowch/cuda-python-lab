@@ -44,3 +44,27 @@ export function checkTranspose(output, rows, cols, slice) {
       JSON.stringify(expected.slice(0,8).map(row=>row[0]));
   } catch { return false; }
 }
+
+// A concrete output probe for each authored shape; it is independent of the
+// selected analytical warp, and the predicted coordinate swaps row/column.
+export function transposeProbe(rows, cols) {
+  const row = rows === 8 ? 1 : rows - 1;
+  const col = cols === 32 ? 7 : cols - 1;
+  return {row,col,value:row*cols+col+1};
+}
+
+export function transposePrediction(rows, cols, kind = 'starter') {
+  if (kind === 'custom') return 'What will your edited program print? Work from the current source; the starter model may not apply.';
+  const {row,col}=transposeProbe(rows,cols);
+  return `Which coordinate in the printed output receives input [${row}, ${col}], and what value will appear there?`+
+    (kind==='slice'?' What values will the additional slice print?':'');
+}
+
+export function transposeObservation(output, rows, cols, slice) {
+  const {row,col,value}=transposeProbe(rows,cols);
+  const expected=`Input [${row}, ${col}] should become out[${col}, ${row}] = ${value}.`;
+  if (!checkTranspose(output,rows,cols,slice)) return `The printed values differ from the independent CPU transpose reference. ${expected} Check the output above. Sector counts are modeled, not measured.`;
+  return `In the printed matrix, out[${col}, ${row}] = ${value}, from input [${row}, ${col}]. `+
+    (slice?'The additional slice prints 1 through 8. The printed transpose and column slice match':'The printed transpose matches')+
+    ' the independent CPU reference. The Console verifies values, not the modeled sector counts.';
+}
