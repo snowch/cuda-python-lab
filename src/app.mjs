@@ -485,7 +485,7 @@ function showLesson(slug) {
       </section>`}
     <section class="lesson-resources" aria-label="Optional lesson resources">
       ${retiredTranscript ? `<details id="walkthrough" class="resource-details resource-row">
-        ${resourceSummary("menu_book",retiredTranscript.title,"Read the original walkthrough")}
+        ${resourceSummary("menu_book",retiredTranscript.title,retiredTranscript.description)}
         <div id="walkthrough-transcript" class="resource-body">${retiredTranscript.stages.map(({title,narration})=>`<h3>${escape(title)}</h3><p>${escape(narration)}</p>`).join('')}</div>
       </details>` : ''}
       ${walkthrough ? `<details id="walkthrough" class="walkthrough resource-details resource-row">

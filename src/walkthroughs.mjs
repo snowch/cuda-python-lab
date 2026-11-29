@@ -1,5 +1,6 @@
 export const vectorAddTranscript = {
     title: "Follow two threads through vector addition",
+    description: "Optional reading · Why one thread skips the write",
     stages: [
       {
         title: "Launch two blocks",
@@ -41,6 +42,7 @@ export const vectorAddTranscript = {
 
 export const gridStrideTranscript = {
     title: "Follow one thread through a grid-stride loop",
+    description: "Optional reading · How a thread finds its next index",
     stages: [
       {
         title: "Start with a global index",
