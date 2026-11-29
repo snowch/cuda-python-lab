@@ -377,13 +377,13 @@ export const lessons = {
       { label: "Write a probability from the shifted score", from: "out[row, col] = math.exp(values[row, col] - row_max) / scratch[0]" },
       "Subtracting the row maximum makes every shifted score zero or negative, so every exponential is at most one. The common shift preserves the probability ratios. One block handles each row and stores the sum of the shifted exponentials in scratch[0]. A thread with no column contributes −∞ to the maximum and zero to the sum.",
     ],
-    predict: "Row 0 is [1000, 999, 1000, 997, −1000]. What is the exponential of the largest score after subtracting the row maximum? Which two columns should have equal probabilities?",
+    predict: "Which two values printed in row 0 will be equal? What will the finiteness flag print after you remove the maximum shift?",
     exercise: [
       "Run Extreme and equal logits. Compare the first and third probabilities in row 0. In main(), add print(result.sum(axis=1)) just before return result and check how close both row sums are to 1.",
       "Replace both math.exp(values[row, col] - row_max) calls with math.exp(values[row, col]). In main(), add print(np.isfinite(result).all()) just before return result and rerun. Does the result still contain only finite values?",
       "Run Two rows · 37 columns with the starter. In the final loop, list the columns where Lane 0 writes. How does the number of threads per block set their spacing?",
     ],
-    explain: "Removing the shift makes exp(1000) overflow. Dividing an infinite exponential by an infinite total can produce NaN. Columns 0 and 2 get equal probabilities in the stable version because they start at the same score and share the divisor. With 37 columns, Lane 0 visits columns 0 and 32.",
+    explain: "Equal scores in a row use equal exponentials and the same denominator. The shift preserves their proportions in exact arithmetic. Use the printed row sums to see how close the finite-precision results come to one.",
     native: "In Appendix A, run the softmax investigation against torch.softmax on the same float32 buffers. Check the probabilities before comparing CUDA event times.",
     cases: [
       caseOf("extreme", "Extreme and equal logits", softmax([[1000, 999, 1000, 997, -1000], [-1002, -1001, -1000, -1000, -1004]])),
