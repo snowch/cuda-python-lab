@@ -58,6 +58,14 @@ try{
       await settle(page);
       await page.screenshot({path:join(out,`${width}-${theme}-${name}.jpg`),type:'jpeg',quality:82});
     }
+    async function checkPrediction(){
+      const rule=get(page,'soft-shift-rule');
+      assert.ok(await rule.isVisible());
+      assert.match(await rule.innerText(),/subtracts the largest score.*exp\(0\) = 1/);
+      assert.equal(await rule.evaluate(el=>el.nextElementSibling.id),'soft-question');
+      assert.equal(await get(page,'soft-normalization').isVisible(),false);
+      assert.equal(await get(page,'soft-probabilities').isVisible(),false);
+    }
     if(captures){
       await page.goto(base+'#lesson/first-value');
       const worked=page.locator('#walkthrough .worked-example');
@@ -66,14 +74,14 @@ try{
     }
     await page.goto(origin+route);
     await summary(page).waitFor();
-    assert.equal(await get(page,'soft-normalization').isVisible(),false);
+    await checkPrediction();
     assert.equal(await get(page,'soft-scratch').getByRole('button').count(),0);
     assert.equal(await get(page,'prediction').inputValue(),'');
     assert.ok(await get(page,'run').isVisible());
     assert.equal(await page.locator('.softmax-trace select').count(),1);
     assert.equal(await page.locator('#soft-reveal [data-next], #soft-reveal [data-prev]').count(),2);
     const fresh=await checkGeometry();
-    await snap('prediction',get(page,'soft-question'));
+    await snap('prediction',get(page,'soft-shift-rule'));
     await summary(page).scrollIntoViewIfNeeded();
     await summary(page).focus();
     const startY=await page.evaluate(()=>scrollY);
@@ -138,7 +146,11 @@ try{
     await snap('negative-raw',get(page,'soft-raw'));
     const extreme=await checkGeometry();
 
+    await summary(page).press('Enter');
     await get(page,'case').selectOption('1');
+    await checkPrediction();
+    await snap('wide-prediction',get(page,'soft-shift-rule'));
+    await summary(page).press('Enter');
     await cell(page,'columns',0).press('End');
     assert.ok(await cell(page,'columns',36).evaluate(el=>el===document.activeElement));
     assert.match(await get(page,'soft-lane-note').innerText(),/Lane 4 visits columns 4 and 36/);
@@ -147,7 +159,10 @@ try{
     await snap('wide-lanes',get(page,'soft-lanes'));
     await snap('wide-visits',get(page,'soft-lane-note'));
     const wide=await checkGeometry();
-    for(let i=0;i<13;i++)await step();
+    for(let i=0;i<13;i++){
+      await step();
+      if(i===7)await snap('wide-sum',get(page,'soft-scratch-note'));
+    }
     await page.addScriptTag({path:axe});
     const violations=await page.evaluate(async()=>{
       const {violations}=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});
@@ -155,7 +170,7 @@ try{
     });
     assert.deepEqual(violations,[]);
     assert.deepEqual(errors,[]);
-    matrix.push({width,height,theme,fresh,extreme,wide,violations,stageGeometry:true,predictionHidden:true,localFocus:true,keyboard:true,touch:true,reducedMotion:true});
+    matrix.push({width,height,theme,fresh,extreme,wide,violations,stageGeometry:true,shiftRuleBeforePrediction:true,predictionHidden:true,localFocus:true,keyboard:true,touch:true,reducedMotion:true});
     await page.close();
   }
 
@@ -230,7 +245,8 @@ try{
     }
     const ptx=await get(page,'ptx-output').textContent();
     assert.ok((ptx.match(/\bbar\.sync\b/g)||[]).length>=5);
-    runs.push({name,source,stdout,ptx,reference,shape:[rows,cols],outputType:'float32',observation,
+    const prediction=await get(page,'prediction-prompt').innerText();
+    runs.push({name,source,stdout,ptx,reference,shape:[rows,cols],outputType:'float32',observation,prediction,
       nonfinite:actual.flat().filter(value=>typeof value!=='number')});
     if(name==='unshifted-finite'||name==='wide-restored')for(const [width,height] of sizes.filter(([w])=>[390,820].includes(w)))for(const theme of themes){
       await page.setViewportSize({width,height});

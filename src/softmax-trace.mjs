@@ -1,6 +1,6 @@
 import {renderPythonLines} from './editor.mjs';
 import {splitProgram} from './host-program.mjs';
-import {caseQuestion,variant} from './guided-experiments.mjs';
+import {softmaxQuestion,softmaxVariant} from './guided-experiments.mjs';
 import {mountSteps,workedToolbar} from './step-controller.mjs';
 import {visualSelection} from './visual-selection.mjs';
 import {laneCount,softmaxRow,unshiftedRow} from './softmax-model.mjs';
@@ -17,10 +17,11 @@ export const softmaxMarkup=`<section class="value-trace softmax-trace" aria-labe
     ${grid('rows','Input rows')}
     <p>Choose a column to follow its score. Use the arrow keys to move within a grid.</p>
     ${grid('columns','Input columns and logits')}
+    <p id="soft-shift-rule">The maximum shift subtracts the largest score in the selected row from each score. An exponential of zero is 1 (<code>exp(0) = 1</code>).</p>
     <p id="soft-question"></p>
     <details id="soft-reveal">
       <summary>Reveal the probabilities and trace the kernel</summary>
-      <p>Subtract the row maximum from every score. In exact arithmetic, each exponential is scaled by the same factor, which cancels in the division.</p>
+      <p>In exact arithmetic, the shift scales each exponential by the same factor. That factor cancels when you divide by their sum.</p>
       <p>For a nonempty row of finite logits, the shifted scores are nonpositive. The maximum shifts to zero, so its exponential is 1 and the denominator is positive. In FP32, a very negative difference can round to −Inf, and a very small exponential or probability can round to zero.</p>
       <p class="editor-note">The model uses FP32 rounding with JavaScript’s exponential. The table follows the selected column. The Console shows the compiled program’s output.</p>
       <p id="soft-normalization" aria-live="polite"></p>
@@ -75,15 +76,6 @@ const fmt=(value,digits=5)=>{
   if(Number.isInteger(value))return String(value).replace('-','−');
   return (value!==0&&Math.abs(value)<.001?value.toExponential(Math.min(digits-1,3)):String(Number(value.toPrecision(digits)))).replaceAll('-','−');
 };
-
-export function softmaxVariant(program,starter){
-  if(program===starter)return 'stable';
-  if(program===variant(starter,['sumRows']))return 'sums';
-  for(const edits of [[],['sumRows'],['finite'],['sumRows','finite']]){
-    if(program===variant(starter,['unshift',...edits]))return 'raw';
-  }
-  return null;
-}
 
 export function parseSoftmaxOutput(output){
   try {
@@ -237,13 +229,13 @@ export function mountSoftmax({find,lesson,fixture,starter,source,runState}){
     config=fixture();
     const program=source(),kind=softmaxVariant(program,starter()),stable=kind==='stable'||kind==='sums';
     const state=stable?(kind==='sums'?'Stable Python with row-sum print.':'Stable starter Python.'):
-      kind==='raw'?'Unshifted Python is open. Use Editor tools → Restore starter to see the stable trace.':
+      kind?'Unshifted Python is open. Use Editor tools → Restore starter to see the stable trace.':
         'Custom Python is open. Use Editor tools → Restore starter to see the matching trace.';
     show('identity',`${config.label} · ${state}`);
     get('model').hidden=!stable;
     if(stable&&lastProgram!==program){lastProgram=program;draw();}
     if(!stable)lastProgram=undefined;
-    find('prediction-prompt').textContent=kind?caseQuestion('softmax',lesson,config):'What probabilities or flags will your edited program print?';
+    find('prediction-prompt').textContent=softmaxQuestion(kind,lesson,config);
 
     const {busy,failure,result}=runState();
     const current=kind&&!busy&&!failure&&!result?.error&&result?.source===program&&result.caseId===config.id&&result.status==='Ran in GPGPU-Sim.';

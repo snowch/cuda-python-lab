@@ -1,5 +1,5 @@
 import {transposePrediction} from "./coalescing-model.mjs";
-import {caseQuestion, edits, guides, variant} from "./guided-experiments.mjs";
+import {caseQuestion, edits, guides, softmaxQuestion, softmaxVariant, variant} from "./guided-experiments.mjs";
 import {standaloneProgram} from "./host-program.mjs";
 import {migrateCudaImports} from "./source-migration.mjs";
 
@@ -73,7 +73,7 @@ export function makeNotebook({slug, lesson, kernel, source, fixture, selectedTas
     return code(`%%experiment ${slug} ${caseId} ${taskId}\n${body}`, {cuda_lab:{case:caseId, task:taskId}});
   }
   const exportedStarter = standaloneProgram(kernel,fixture);
-  const exportedPrediction = slug === "coalescing"
+  let exportedPrediction = slug === "coalescing"
     ? '**Predict the output of your exported program.** ' + transposePrediction(fixture.scalars.rows,fixture.scalars.cols,
       source===exportedStarter?"starter":source===variant(exportedStarter,["column"])?"slice":"custom") +
       " The printed values do not measure memory sectors."
@@ -82,6 +82,10 @@ export function makeNotebook({slug, lesson, kernel, source, fixture, selectedTas
       : slug === "reduction" && source !== exportedStarter
         ? "**Predict the output of your exported program.** Does your edited program still produce one partial per block? Inspect its inputs, launch and synchronization before predicting its result."
         : predict(fixture);
+  if (slug === "softmax" && source !== exportedStarter) {
+    exportedPrediction = "**Predict the output of your exported program.** " +
+      softmaxQuestion(softmaxVariant(source,exportedStarter),lesson,fixture) + "\n\n" + predict(fixture);
+  }
   function predict(f) { return '**Predict for the starter case.** ' + caseQuestion(slug,lesson,f); }
   const tolerance = slug === "softmax"
     ? "Float32 exponentials and parallel sums can round slightly differently. Each probability has absolute tolerance 1e-7 plus relative tolerance 1e-5 times the reference magnitude. Stable row sums must be within 2e-6 of one."

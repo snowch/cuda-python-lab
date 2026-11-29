@@ -152,3 +152,24 @@ const questions = {
   fusion:{local:'With eight active threads keeping the intermediate local, how many temporary-array accesses do they perform?',tail:'For thirteen active threads, how many temporary reads and writes does keeping intermediates local avoid?'},
 };
 export const caseQuestion = (slug,lesson,fixture) => questions[slug]?.[fixture.id] ?? lesson.predict;
+
+export function softmaxVariant(program,starter){
+  if(program===starter)return 'stable';
+  if(program===variant(starter,['sumRows']))return 'sums';
+  for(const printEdits of [[],['sumRows'],['finite'],['sumRows','finite']]){
+    if(program===variant(starter,['unshift',...printEdits])){
+      return printEdits.includes('finite')?'raw-finite':'raw';
+    }
+  }
+  return null;
+}
+
+export function softmaxQuestion(kind,lesson,fixture){
+  switch(kind){
+    case 'stable': return caseQuestion('softmax',lesson,fixture);
+    case 'sums': return 'What two row sums will the program print after the probabilities? How close will each sum be to 1?';
+    case 'raw': return 'Which rows or columns, if any, will print nonfinite probabilities when the program takes the exponential of the original scores?';
+    case 'raw-finite': return 'Which rows or columns, if any, will print nonfinite probabilities? Will the finiteness check print True or False?';
+    default: return 'What do you expect your edited program to print?';
+  }
+}
