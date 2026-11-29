@@ -1,0 +1,46 @@
+{
+  "batches": {
+    "baseline-a": {
+      "records": 24,
+      "images": 72
+    },
+    "baseline-b": {
+      "records": 32,
+      "images": 96
+    },
+    "baseline-c": {
+      "records": 24,
+      "images": 72
+    },
+    "baseline-d": {
+      "records": 24,
+      "images": 72
+    },
+    "baseline-pilot": {
+      "records": 2,
+      "images": 6
+    },
+    "main-a": {
+      "records": 32,
+      "images": 96
+    },
+    "main-b": {
+      "records": 32,
+      "images": 96
+    },
+    "main-c": {
+      "records": 24,
+      "images": 72
+    },
+    "main-d": {
+      "records": 24,
+      "images": 72
+    },
+    "transfers-rest": {
+      "records": 6,
+      "images": 18
+    }
+  },
+  "paired_configurations": 112,
+  "different_console_output": []
+}

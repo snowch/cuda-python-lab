@@ -1,0 +1,100 @@
+[
+  {
+    "route": "transfers",
+    "expression": "x_host.nbytes, y_host.nbytes, result.nbytes",
+    "outputs_equal": true,
+    "baseline_console_without_stdout": "Console\nGPGPU-Sim\n\nRan in GPGPU-Sim.\n\n<stdout>\nReview prediction\nTask · Measure the three array sizes\nInspect compiled PTX",
+    "main_console_without_stdout": "Console\nGPGPU-Sim\n\nRan in GPGPU-Sim.\n\n<stdout>\n\nThe final array matches the affine calculation. The printed array sizes account for 264 logical bytes host to device and 132 device to host (396 total). One launch requests 66 source-level reads and 33 writes.\n\nReview prediction\nInspect compiled PTX"
+  },
+  {
+    "route": "coalescing",
+    "expression": "result[:8, 0]",
+    "outputs_equal": true,
+    "baseline_console_without_stdout": "Console\nGPGPU-Sim\n\nRan in GPGPU-Sim.\n\n<stdout>\nReview prediction\nTask · Read a transposed column\nInspect compiled PTX",
+    "main_console_without_stdout": "Console\nGPGPU-Sim\n\nRan in GPGPU-Sim.\n\n<stdout>\n\nIn the printed matrix, out[7, 1] = 40, from input [1, 7]. The additional slice prints 1 through 8. The printed transpose and column slice match the independent CPU reference. The Console verifies values, not the modeled sector counts.\n\nReview prediction\nInspect compiled PTX"
+  },
+  {
+    "route": "divergence",
+    "expression": "np.count_nonzero(result[:32] < 0), np.count_nonzero(result[32:] < 0)",
+    "outputs_equal": true,
+    "baseline_console_without_stdout": "Console\nGPGPU-Sim\n\nRan in GPGPU-Sim.\n\n<stdout>\nReview prediction\nTask · Trace the first negative value\nInspect compiled PTX",
+    "main_console_without_stdout": "Console\nGPGPU-Sim\n\nRan in GPGPU-Sim.\n\n<stdout>\n\nActual output matches the independent per-element reference. First two values: -0.25, 2. The printed counts are 16 and 16 for Blocks 0 and 1. Use the lane model above to check which warps are mixed.\n\nWhat did the compiler emit?\n\nThese are actual predicate/branch lines from this exact run. A branch instruction appears; the excerpt includes any guarded branch and bounds predicates.\n\nsetp.ge.s64 \t%p1, %rd1, %rd5;\n@%p1 bra \t$L__BB0_3;\nsetp.geu.f64 \t%p2, %rd2, 0d0000000000000000;\n@%p2 bra \t$L__BB0_2;\n\nPTX is a virtual GPU instruction set. A conditional branch can change control flow; a predicated instruction runs only for lanes whose predicate allows it. Some predicates can implement the bounds check. Native GPU machine instructions (SASS) may differ. Neither this excerpt nor functional simulator output measures timing or reconvergence.\n\nReview prediction\nInspect compiled PTX"
+  },
+  {
+    "route": "reduction",
+    "expression": "f\"First saved result: {result.flat[0]}\"",
+    "outputs_equal": true,
+    "baseline_console_without_stdout": "Console\nGPGPU-Sim\n\nRan in GPGPU-Sim.\n\n<stdout>\nReview prediction\nTask · Check two block sums\nInspect compiled PTX",
+    "main_console_without_stdout": "Console\nGPGPU-Sim\n\nRan in GPGPU-Sim.\n\n<stdout>\nReview prediction\nInspect compiled PTX"
+  },
+  {
+    "route": "histogram",
+    "expression": "f\"First saved result: {result.flat[0]}\"",
+    "outputs_equal": true,
+    "baseline_console_without_stdout": "Console\nGPGPU-Sim\n\nRan in GPGPU-Sim.\n\n<stdout>\nReview prediction\nTask · Count the balanced bins\nInspect compiled PTX",
+    "main_console_without_stdout": "Console\nGPGPU-Sim\n\nRan in GPGPU-Sim.\n\n<stdout>\nReview prediction\nInspect compiled PTX"
+  },
+  {
+    "route": "scan",
+    "expression": "f\"First saved result: {result.flat[0]}\"",
+    "outputs_equal": true,
+    "baseline_console_without_stdout": "Console\nGPGPU-Sim\n\nRan in GPGPU-Sim.\n\n<stdout>\nReview prediction\nTask · Find the final destination\nInspect compiled PTX",
+    "main_console_without_stdout": "Console\nGPGPU-Sim\n\nRan in GPGPU-Sim.\n\n<stdout>\nReview prediction\nInspect compiled PTX"
+  },
+  {
+    "route": "tiled-transpose",
+    "expression": "result[0, 2]",
+    "outputs_equal": true,
+    "baseline_console_without_stdout": "Console\nGPGPU-Sim\n\nRan in GPGPU-Sim.\n\n<stdout>\nReview prediction\nTask · Trace one transposed value\nInspect compiled PTX",
+    "main_console_without_stdout": "Console\nGPGPU-Sim\n\nRan in GPGPU-Sim.\n\n<stdout>\n\nThe full 8 × 8 output matches the CPU transpose. The extra line prints out[0, 2] = 17. The bank view calculates addresses separately.\n\nReview prediction\nInspect compiled PTX"
+  },
+  {
+    "route": "matmul",
+    "expression": "f\"First saved result: {result.flat[0]}\"",
+    "outputs_equal": true,
+    "baseline_console_without_stdout": "Console\nGPGPU-Sim\n\nRan in GPGPU-Sim.\n\n<stdout>\nReview prediction\nTask · List the inner passes\nInspect compiled PTX",
+    "main_console_without_stdout": "Console\nGPGPU-Sim\n\nRan in GPGPU-Sim.\n\n<stdout>\nReview prediction\nInspect compiled PTX"
+  },
+  {
+    "route": "softmax",
+    "expression": "result.sum(axis=1)",
+    "outputs_equal": true,
+    "baseline_console_without_stdout": "Console\nGPGPU-Sim\n\nRan in GPGPU-Sim.\n\n<stdout>\nReview prediction\nTask · Check row normalization\nInspect compiled PTX",
+    "main_console_without_stdout": "Console\nGPGPU-Sim\n\nRan in GPGPU-Sim.\n\n<stdout>\nReview prediction\nTask · Check row normalization\nInspect compiled PTX"
+  },
+  {
+    "route": "gather",
+    "expression": "f\"First saved result: {result.flat[0]}\"",
+    "outputs_equal": true,
+    "baseline_console_without_stdout": "Console\nGPGPU-Sim\n\nRan in GPGPU-Sim.\n\n<stdout>\nReview prediction\nTask · Match a consecutive index\nInspect compiled PTX",
+    "main_console_without_stdout": "Console\nGPGPU-Sim\n\nRan in GPGPU-Sim.\n\n<stdout>\nReview prediction\nTask · Match a consecutive index\nInspect compiled PTX"
+  },
+  {
+    "route": "stencil",
+    "expression": "f\"First saved result: {result.flat[0]}\"",
+    "outputs_equal": true,
+    "baseline_console_without_stdout": "Console\nGPGPU-Sim\n\nRan in GPGPU-Sim.\n\n<stdout>\nReview prediction\nTask · Count direct neighbor reads\nInspect compiled PTX",
+    "main_console_without_stdout": "Console\nGPGPU-Sim\n\nRan in GPGPU-Sim.\n\n<stdout>\nReview prediction\nTask · Count direct neighbor reads\nInspect compiled PTX"
+  },
+  {
+    "route": "precision",
+    "expression": "f\"First saved result: {result.flat[0]}\"",
+    "outputs_equal": true,
+    "baseline_console_without_stdout": "Console\nGPGPU-Sim\n\nRan in GPGPU-Sim.\n\n<stdout>\nReview prediction\nTask · Observe float32 rounding\nInspect compiled PTX",
+    "main_console_without_stdout": "Console\nGPGPU-Sim\n\nRan in GPGPU-Sim.\n\n<stdout>\nReview prediction\nTask · Observe float32 rounding\nInspect compiled PTX"
+  },
+  {
+    "route": "sync-debug",
+    "expression": "f\"First saved result: {result.flat[0]}\"",
+    "outputs_equal": true,
+    "baseline_console_without_stdout": "Console\nGPGPU-Sim\n\nRan in GPGPU-Sim.\n\n<stdout>\nReview prediction\nTask · Read from a partial block\nInspect compiled PTX",
+    "main_console_without_stdout": "Console\nGPGPU-Sim\n\nRan in GPGPU-Sim.\n\n<stdout>\nReview prediction\nTask · Read from a partial block\nInspect compiled PTX"
+  },
+  {
+    "route": "fusion",
+    "expression": "f\"First saved result: {result.flat[0]}\"",
+    "outputs_equal": true,
+    "baseline_console_without_stdout": "Console\nGPGPU-Sim\n\nRan in GPGPU-Sim.\n\n<stdout>\nReview prediction\nTask · Count temporary traffic\nInspect compiled PTX",
+    "main_console_without_stdout": "Console\nGPGPU-Sim\n\nRan in GPGPU-Sim.\n\n<stdout>\nReview prediction\nTask · Count temporary traffic\nInspect compiled PTX"
+  }
+]
