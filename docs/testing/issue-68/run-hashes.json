@@ -1,0 +1,30 @@
+[
+  {
+    "caseId": "alternating",
+    "counted": false,
+    "sourceSha256": "f5b88bc7d19a11634206e52680c3544c843f8e5ec1b5e718ce1b26eff18e5042",
+    "ptxSha256": "9b2767cf0e95a317dc2b9e78195c13e871511999ea4fa4759827073b704ffdba",
+    "outputSha256": "4f7dc757027c41ae03cbfe3ee3c42e8ed56d3caa1b07211ee04972414e168cc4"
+  },
+  {
+    "caseId": "alternating",
+    "counted": true,
+    "sourceSha256": "d765b5f0a9b7f05460d13579ec7c9b42186538c39e0ca636607172985a0d32c0",
+    "ptxSha256": "c5f0015d98fdac8b725b17e3bc27ee554270423777d5ca554ca2b890e9a37725",
+    "outputSha256": "09b9ed857898fbd9aaad05a7b228893d24e5c8810692baadecc7101d12ed6e75"
+  },
+  {
+    "caseId": "grouped",
+    "counted": false,
+    "sourceSha256": "b93d6f7b9ec62c2ac9c5fba3eb4c617945cc24de81176f8ee4ccbe0ed0378de7",
+    "ptxSha256": "51112b6830be6e032da713179dbe97a8f60bac33fd77dc33d3ffef2687d9c38e",
+    "outputSha256": "fbe177d65b7173d29e5ff62f605833cc8eb5bd6dcba90cda17be555d5abe44d7"
+  },
+  {
+    "caseId": "grouped",
+    "counted": true,
+    "sourceSha256": "e987721d9162865b5724954c1a8b1e92c29475b01952c07821d136e690f7fe75",
+    "ptxSha256": "482e300615f74f6a2934b7dd19c7b165f19c1b4695d039862e37804218a78fd7",
+    "outputSha256": "633bcb2b4f336646ebfab577da7fb98141993ad6fed09d8a500a7c99fb01224b"
+  }
+]
