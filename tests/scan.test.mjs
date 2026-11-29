@@ -108,6 +108,7 @@ test('scan phases, padding, flag selection and recovery agree with the source on
   assert.equal((await get('scan-lanes').boundingBox()).y,beforeStore);
   assert.match(await get('scan-selected').innerText(),/out\[6\] = 4/);
   assert.match(await lane(7).getAttribute('aria-label'),/Skip store Pad/);
+  assert.ok(await get('scan-lanes').getByRole('button').evaluateAll(tiles=>tiles.every(tile=>tile.scrollWidth<=tile.clientWidth+1&&tile.scrollHeight<=tile.clientHeight+1)));
   assert.equal(await next.getAttribute('aria-disabled'),'true');
   await prev.press('Enter');
   assert.match(await get('scan-stage').innerText(),/Write barrier/);
