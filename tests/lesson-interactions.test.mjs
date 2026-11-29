@@ -47,6 +47,15 @@ test('direct tablet exploration highlights actual relationships without menu or 
   await page.getByRole('button',{name:'Next visit'}).press('Enter');
   assert.equal(await id('stride-array').locator('.stride-current').getAttribute('data-index'),'7');
   assert.equal(await id('stride-count').innerText(),'2 / 9');
+  // Put the next focus target behind the sticky toolbar, then navigate by key.
+  // An already-visible target must not scroll, but an obscured target must.
+  const nextTarget=tiles('stride-blocks',4),from=tiles('stride-blocks',3);
+  await from.evaluate(el=>el.focus({preventScroll:true}));
+  await nextTarget.evaluate(el=>window.scrollBy(0,el.getBoundingClientRect().top-5));
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await nextTarget.evaluate(el=>el===document.activeElement),true);
+  const geometry=await nextTarget.evaluate(el=>({tile:el.getBoundingClientRect().top,toolbar:el.closest('.worked-example').querySelector('.worked-toolbar').getBoundingClientRect().bottom}));
+  assert.ok(geometry.tile>=geometry.toolbar,'keyboard focus is not concealed by the sticky toolbar');
 });
 
 test('transfer allocations stay in fixed positions and local active statement is fully shown',async t=>{

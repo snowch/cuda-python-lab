@@ -28,8 +28,16 @@ export function visualSelection(root,select) {
     const target=e.key==='Home'?0:e.key==='End'?items.length-1:Object.hasOwn(delta,e.key)?Math.max(0,Math.min(items.length-1,i+delta[e.key])):null;
     if(target===null)return;
     e.preventDefault();cursor=Number(items[target].dataset.index);select(cursor);
-    const rect=items[target].getBoundingClientRect();
-    items[target].focus({preventScroll:rect.top>=0&&rect.bottom<=innerHeight});
+    const next=items[target];next.focus({preventScroll:true});
+    // The local walkthrough toolbar stays visible while its diagram scrolls.
+    // Keep keyboard focus below it, moving the page only when a target would
+    // otherwise be obscured or outside the viewport.
+    const rect=next.getBoundingClientRect(),toolbar=root.closest('.worked-example')?.querySelector('.worked-toolbar');
+    const obstruction=toolbar?.getBoundingClientRect();
+    const top=obstruction&&obstruction.top<=1?Math.max(0,obstruction.bottom):0;
+    const gap=4;
+    if(rect.top<top+gap)window.scrollBy(0,rect.top-top-gap);
+    else if(rect.bottom>innerHeight-gap)window.scrollBy(0,rect.bottom-innerHeight+gap);
   };
   return {refresh};
 }

@@ -503,3 +503,6 @@ html:has(.lab-layout) { scroll-padding-top:12px; }
 
 /* Dynamic instructional states expand locally without moving the reader's page. */
 html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
+
+/* The sticky walkthrough panel must not hide a focused or inspected tile. */
+.stride-map .logical-tiles button, .stride-map #stride-blocks, .stride-map #stride-array { scroll-margin-top:5rem; }
