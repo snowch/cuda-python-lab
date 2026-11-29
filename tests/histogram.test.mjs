@@ -78,7 +78,7 @@ test('every authored token maps to its expected bin, address and scalar tally',(
 
 test('direct mapping, legal actions, local focus and authored-source recovery work through the lesson',async t=>{
   const [browser,url]=await Promise.all([launchChromium(t),serveBuild(t)]);
-  const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,reducedMotion:'reduce'});
+  const page=await browser.newPage({viewport:{width:320,height:740},hasTouch:true,reducedMotion:'reduce'});
   await page.goto(url+'#lesson/histogram');
   const get=id=>page.locator('#'+id);
   const token=index=>get('histogram-tokens').locator(`[data-index="${index}"]`);

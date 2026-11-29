@@ -33,9 +33,7 @@ export const histogramMarkup = `<section class="value-trace histogram-trace" ari
   <details><summary>Check your prediction</summary><p>Both threads compute one and write it to the same counter. The second write stores the same value as the first. One increment disappears. That is a <strong>lost update</strong>.</p></details>
   <div class="worked-example histogram-schedule" aria-labelledby="histogram-schedule-title">
     <p class="histogram-mode-note">Hypothetical model of two threads updating bin 2. The actions you choose set the order.</p>
-    <pre class="worked-source" tabindex="0" aria-label="Modelled update"><code id="histogram-schedule-code"><span class="worked-line" data-phase="read">local = counts[2] + 1</span>
-<span class="worked-line" data-phase="write">counts[2] = local</span>
-<span class="worked-line" data-phase="add" hidden>cuda.atomic.add(counts, 2, 1)</span></code></pre>
+    <pre class="worked-source" tabindex="0" aria-label="Modelled update"><code id="histogram-schedule-code"><span class="worked-line" data-phase="read">local = counts[2] + 1</span><span class="worked-line" data-phase="write">counts[2] = local</span><span class="worked-line" data-phase="add" hidden>cuda.atomic.add(counts, 2, 1)</span></code></pre>
     <div class="worked-body">
       <div class="histogram-controls" role="group" aria-label="Update operation">
         <button class="button" type="button" id="histogram-plain" aria-pressed="true">Plain increment</button>
