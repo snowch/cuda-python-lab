@@ -141,7 +141,7 @@ const questions = {
   'grid-stride': {'stride-8':'With eight threads and 35 elements, which indices does global thread 3 visit?', 'short-7':'With seven elements and sixteen launched threads, how many threads enter the loop?'},
   transfers:{'affine-33':'With 33 float32 values per array, how many logical bytes do the two input copies and one output copy request?', 'affine-8':'For eight float32 elements in each of x, y and out, how many bytes cross between host and device in total?'},
   coalescing:{narrow:transposePrediction(5,13)},
-  scan:{weights:'For the thirteen weights in values_host, what should the final inclusive total equal?'},
+  scan:{weights:'What final running total will the program print at out[12]? Check it by adding the thirteen input weights.'},
   'tiled-transpose':{edges:'Which input value appears at out[12, 10] when the 11 × 13 input is transposed?'},
   matmul:{square:'How many four-wide inner passes are needed for two 4 × 4 matrices?'},
   softmax:{'wide-37':'With 37 columns and 32 threads per row, which columns does Lane 0 write? What should each stable probability row sum to?'},

@@ -1,0 +1,309 @@
+{
+  "commit": "3d9f168834a872cd042b158c4b839711f51a4fd4",
+  "checks": [
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "light",
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "stableGeometry": true,
+      "reducedMotion": true,
+      "overflow": false,
+      "measured": [
+        {
+          "caseId": "flags",
+          "lanes": 8,
+          "minWidth": 58.796875,
+          "steps": 15
+        },
+        {
+          "caseId": "weights",
+          "lanes": 16,
+          "minWidth": 58.796875,
+          "steps": 19
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "height": 740,
+      "theme": "dark",
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "stableGeometry": true,
+      "reducedMotion": true,
+      "overflow": false,
+      "measured": [
+        {
+          "caseId": "flags",
+          "lanes": 8,
+          "minWidth": 58.796875,
+          "steps": 15
+        },
+        {
+          "caseId": "weights",
+          "lanes": 16,
+          "minWidth": 58.796875,
+          "steps": 19
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "stableGeometry": true,
+      "reducedMotion": true,
+      "overflow": false,
+      "measured": [
+        {
+          "caseId": "flags",
+          "lanes": 8,
+          "minWidth": 76.296875,
+          "steps": 15
+        },
+        {
+          "caseId": "weights",
+          "lanes": 16,
+          "minWidth": 76.296875,
+          "steps": 19
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "stableGeometry": true,
+      "reducedMotion": true,
+      "overflow": false,
+      "measured": [
+        {
+          "caseId": "flags",
+          "lanes": 8,
+          "minWidth": 76.296875,
+          "steps": 15
+        },
+        {
+          "caseId": "weights",
+          "lanes": 16,
+          "minWidth": 76.296875,
+          "steps": 19
+        }
+      ]
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "theme": "light",
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "stableGeometry": true,
+      "reducedMotion": true,
+      "overflow": false,
+      "measured": [
+        {
+          "caseId": "flags",
+          "lanes": 8,
+          "minWidth": 84.703125,
+          "steps": 15
+        },
+        {
+          "caseId": "weights",
+          "lanes": 16,
+          "minWidth": 84.703125,
+          "steps": 19
+        }
+      ]
+    },
+    {
+      "width": 820,
+      "height": 1180,
+      "theme": "dark",
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "stableGeometry": true,
+      "reducedMotion": true,
+      "overflow": false,
+      "measured": [
+        {
+          "caseId": "flags",
+          "lanes": 8,
+          "minWidth": 84.703125,
+          "steps": 15
+        },
+        {
+          "caseId": "weights",
+          "lanes": 16,
+          "minWidth": 84.703125,
+          "steps": 19
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "theme": "light",
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "stableGeometry": true,
+      "reducedMotion": true,
+      "overflow": false,
+      "measured": [
+        {
+          "caseId": "flags",
+          "lanes": 8,
+          "minWidth": 108.15625,
+          "steps": 15
+        },
+        {
+          "caseId": "weights",
+          "lanes": 16,
+          "minWidth": 108.15625,
+          "steps": 19
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "theme": "dark",
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "stableGeometry": true,
+      "reducedMotion": true,
+      "overflow": false,
+      "measured": [
+        {
+          "caseId": "flags",
+          "lanes": 8,
+          "minWidth": 108.15625,
+          "steps": 15
+        },
+        {
+          "caseId": "weights",
+          "lanes": 16,
+          "minWidth": 108.15625,
+          "steps": 19
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 960,
+      "theme": "light",
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "stableGeometry": true,
+      "reducedMotion": true,
+      "overflow": false,
+      "measured": [
+        {
+          "caseId": "flags",
+          "lanes": 8,
+          "minWidth": 119.390625,
+          "steps": 15
+        },
+        {
+          "caseId": "weights",
+          "lanes": 16,
+          "minWidth": 119.390625,
+          "steps": 19
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 960,
+      "theme": "dark",
+      "violations": [],
+      "keyboard": true,
+      "touch": true,
+      "stableGeometry": true,
+      "reducedMotion": true,
+      "overflow": false,
+      "measured": [
+        {
+          "caseId": "flags",
+          "lanes": 8,
+          "minWidth": 119.390625,
+          "steps": 15
+        },
+        {
+          "caseId": "weights",
+          "lanes": 16,
+          "minWidth": 119.390625,
+          "steps": 19
+        }
+      ]
+    }
+  ],
+  "zoom": [
+    {
+      "theme": "light",
+      "width": 720,
+      "content": 720,
+      "scale": 2
+    },
+    {
+      "theme": "dark",
+      "width": 720,
+      "content": 720,
+      "scale": 2
+    }
+  ],
+  "runs": [
+    {
+      "caseId": "flags",
+      "source": "from numba_cuda_mlir import cuda\nfrom numba_cuda_mlir.types import int32\n\n\n@cuda.jit\ndef kernel(values, out, n):\n    scratch = cuda.shared.array(32, dtype=int32)\n    lane = cuda.threadIdx.x\n    scratch[lane] = values[lane] if lane < n else 0\n    cuda.syncthreads()\n\n    distance = 1\n    while distance < cuda.blockDim.x:\n        previous = scratch[lane - distance] if lane >= distance else 0\n        cuda.syncthreads()\n        if lane >= distance:\n            scratch[lane] += previous\n        cuda.syncthreads()\n        distance *= 2\n\n    if lane < n:\n        out[lane] = scratch[lane]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    values_host = np.array([1, 0, 1, 1, 0, 0, 1], dtype=np.int32)\n    values = cuda.to_device(values_host)\n\n    out_host = np.zeros(7, dtype=np.int32)\n    out = cuda.to_device(out_host)\n\n    kernel[1, 8](values, out, 7)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n",
+      "output": "out = [1, 1, 2, 3, 3, 3, 4]",
+      "ptx": "//\n// Generated by LLVM NVPTX Back-End\n//\n\n.version 6.0\n.target sm_70\n.address_size 64\n\n\t// .globl\t_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx\n.common .global .align 8 .u64 _ZN08NumbaEnv10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx;\n.visible .shared .align 4 .b8 _cudapy_smem_1[128];\n\n.visible .entry _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx(\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_0,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_1,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_2,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_3,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_4,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_5,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_6,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_7,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_8,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_9,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_10,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_11,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_12,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_13,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_14\n)\n{\n\t.reg .pred \t%p<5>;\n\t.reg .b32 \t%r<4>;\n\t.reg .b64 \t%rd<21>;\n\n\tld.param.b64 \t%rd6, [_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_14];\n\tmov.u32 \t%r1, %tid.x;\n\tcvt.u64.u32 \t%rd1, %r1;\n\tsetp.ge.s64 \t%p1, %rd1, %rd6;\n\tshl.b64 \t%rd17, %rd1, 2;\n\t@%p1 bra \t$L__BB0_2;\n\tld.param.b64 \t%rd4, [_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_4];\n\tadd.s64 \t%rd7, %rd4, %rd17;\n\tld.s32 \t%rd18, [%rd7];\n\tbra.uni \t$L__BB0_3;\n$L__BB0_2:\n\tmov.b64 \t%rd18, 0;\n$L__BB0_3:\n\tmov.b64 \t%rd8, _cudapy_smem_1;\n\tcvta.shared.u64 \t%rd9, %rd8;\n\tadd.s64 \t%rd2, %rd9, %rd17;\n\tst.b32 \t[%rd2], %rd18;\n\tbar.sync \t0;\n\tmov.u32 \t%r2, %ntid.x;\n\tcvt.u64.u32 \t%rd3, %r2;\n\tsetp.lt.s64 \t%p2, %rd3, 2;\n\t@%p2 bra \t$L__BB0_10;\n\tmov.b64 \t%rd19, 1;\n\tbra.uni \t$L__BB0_5;\n$L__BB0_9:\n\tbar.sync \t0;\n\tshl.b64 \t%rd19, %rd19, 1;\n\tsetp.lt.s64 \t%p4, %rd19, %rd3;\n\t@!%p4 bra \t$L__BB0_10;\n$L__BB0_5:\n\tsetp.lt.s64 \t%p3, %rd1, %rd19;\n\tmov.b64 \t%rd20, 0;\n\t@%p3 bra \t$L__BB0_7;\n\tsub.s64 \t%rd10, %rd1, %rd19;\n\tshl.b64 \t%rd11, %rd10, 2;\n\tcvta.shared.u64 \t%rd12, %rd8;\n\tadd.s64 \t%rd13, %rd12, %rd11;\n\tld.s32 \t%rd20, [%rd13];\n$L__BB0_7:\n\tbar.sync \t0;\n\t@%p3 bra \t$L__BB0_9;\n\tld.b32 \t%rd14, [%rd2];\n\tadd.s64 \t%rd15, %rd14, %rd20;\n\tst.b32 \t[%rd2], %rd15;\n\tbra.uni \t$L__BB0_9;\n$L__BB0_10:\n\t@%p1 bra \t$L__BB0_12;\n\tld.param.b64 \t%rd5, [_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_11];\n\tld.b32 \t%r3, [%rd2];\n\tadd.s64 \t%rd16, %rd5, %rd17;\n\tst.b32 \t[%rd16], %r3;\n\tret;\n$L__BB0_12:\n\tret;\n\n}\n",
+      "reference": [
+        1,
+        1,
+        2,
+        3,
+        3,
+        3,
+        4
+      ],
+      "interpretation": "The running totals match the CPU reference [1, 1, 2, 3, 3, 3, 4]. The last value, 4, sums all 7 inputs."
+    },
+    {
+      "caseId": "weights",
+      "source": "from numba_cuda_mlir import cuda\nfrom numba_cuda_mlir.types import int32\n\n\n@cuda.jit\ndef kernel(values, out, n):\n    scratch = cuda.shared.array(32, dtype=int32)\n    lane = cuda.threadIdx.x\n    scratch[lane] = values[lane] if lane < n else 0\n    cuda.syncthreads()\n\n    distance = 1\n    while distance < cuda.blockDim.x:\n        previous = scratch[lane - distance] if lane >= distance else 0\n        cuda.syncthreads()\n        if lane >= distance:\n            scratch[lane] += previous\n        cuda.syncthreads()\n        distance *= 2\n\n    if lane < n:\n        out[lane] = scratch[lane]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    values_host = np.array([\n        2, 4, 0, 3, 1, 5, 0, 0,\n        1, 2, 3, 4, 1,\n    ], dtype=np.int32)\n    values = cuda.to_device(values_host)\n\n    out_host = np.zeros(13, dtype=np.int32)\n    out = cuda.to_device(out_host)\n\n    kernel[1, 16](values, out, 13)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n",
+      "output": "out = [2, 6, 6, 9, 10, 15, 15, 15, 16, 18, 21, 25, 26]",
+      "ptx": "//\n// Generated by LLVM NVPTX Back-End\n//\n\n.version 6.0\n.target sm_70\n.address_size 64\n\n\t// .globl\t_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx\n.common .global .align 8 .u64 _ZN08NumbaEnv10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx;\n.visible .shared .align 4 .b8 _cudapy_smem_2[128];\n\n.visible .entry _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx(\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_0,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_1,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_2,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_3,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_4,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_5,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_6,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_7,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_8,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_9,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_10,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_11,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_12,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_13,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_14\n)\n{\n\t.reg .pred \t%p<5>;\n\t.reg .b32 \t%r<4>;\n\t.reg .b64 \t%rd<21>;\n\n\tld.param.b64 \t%rd6, [_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_14];\n\tmov.u32 \t%r1, %tid.x;\n\tcvt.u64.u32 \t%rd1, %r1;\n\tsetp.ge.s64 \t%p1, %rd1, %rd6;\n\tshl.b64 \t%rd17, %rd1, 2;\n\t@%p1 bra \t$L__BB0_2;\n\tld.param.b64 \t%rd4, [_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_4];\n\tadd.s64 \t%rd7, %rd4, %rd17;\n\tld.s32 \t%rd18, [%rd7];\n\tbra.uni \t$L__BB0_3;\n$L__BB0_2:\n\tmov.b64 \t%rd18, 0;\n$L__BB0_3:\n\tmov.b64 \t%rd8, _cudapy_smem_2;\n\tcvta.shared.u64 \t%rd9, %rd8;\n\tadd.s64 \t%rd2, %rd9, %rd17;\n\tst.b32 \t[%rd2], %rd18;\n\tbar.sync \t0;\n\tmov.u32 \t%r2, %ntid.x;\n\tcvt.u64.u32 \t%rd3, %r2;\n\tsetp.lt.s64 \t%p2, %rd3, 2;\n\t@%p2 bra \t$L__BB0_10;\n\tmov.b64 \t%rd19, 1;\n\tbra.uni \t$L__BB0_5;\n$L__BB0_9:\n\tbar.sync \t0;\n\tshl.b64 \t%rd19, %rd19, 1;\n\tsetp.lt.s64 \t%p4, %rd19, %rd3;\n\t@!%p4 bra \t$L__BB0_10;\n$L__BB0_5:\n\tsetp.lt.s64 \t%p3, %rd1, %rd19;\n\tmov.b64 \t%rd20, 0;\n\t@%p3 bra \t$L__BB0_7;\n\tsub.s64 \t%rd10, %rd1, %rd19;\n\tshl.b64 \t%rd11, %rd10, 2;\n\tcvta.shared.u64 \t%rd12, %rd8;\n\tadd.s64 \t%rd13, %rd12, %rd11;\n\tld.s32 \t%rd20, [%rd13];\n$L__BB0_7:\n\tbar.sync \t0;\n\t@%p3 bra \t$L__BB0_9;\n\tld.b32 \t%rd14, [%rd2];\n\tadd.s64 \t%rd15, %rd14, %rd20;\n\tst.b32 \t[%rd2], %rd15;\n\tbra.uni \t$L__BB0_9;\n$L__BB0_10:\n\t@%p1 bra \t$L__BB0_12;\n\tld.param.b64 \t%rd5, [_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIiLi1E1C7mutable7alignedE5ArrayIiLi1E1C7mutable7alignedEx_param_11];\n\tld.b32 \t%r3, [%rd2];\n\tadd.s64 \t%rd16, %rd5, %rd17;\n\tst.b32 \t[%rd16], %r3;\n\tret;\n$L__BB0_12:\n\tret;\n\n}\n",
+      "reference": [
+        2,
+        6,
+        6,
+        9,
+        10,
+        15,
+        15,
+        15,
+        16,
+        18,
+        21,
+        25,
+        26
+      ],
+      "interpretation": "The running totals match the CPU reference [2, 6, 6, 9, 10, 15, 15, 15, 16, 18, 21, 25, 26]. The last value, 26, sums all 13 inputs."
+    }
+  ]
+}
