@@ -774,3 +774,28 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
   .stencil-trace .worked-controls { justify-self:end; }
   .stencil-trace .worked-body { padding:.7rem .45rem; }
 }
+
+.precision-threads { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
+.precision-threads button { min-height:44px; min-width:0; padding:.55rem; color:var(--ink); background:var(--soft); border:1px solid var(--line); border-radius:5px; font:inherit; text-align:left; overflow-wrap:anywhere; }
+.precision-threads button[aria-pressed="true"] { background:var(--accent-soft); outline:2px solid var(--accent); outline-offset:-2px; }
+.precision-threads button:focus-visible { outline:2px solid var(--ink); outline-offset:-2px; }
+.precision-trace .worked-source code { min-width:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+.precision-trace .worked-toolbar { min-height:4.8rem; }
+.precision-line { position:relative; height:2.8rem; margin-inline:.65rem; }
+.precision-line i { position:absolute; top:1.4rem; left:0; width:100%; border-top:2px solid var(--ink); }
+.precision-line i:before,.precision-line i:after { content:""; position:absolute; height:.7rem; top:-.4rem; border-left:2px solid var(--ink); }
+.precision-line i:before { left:0; }
+.precision-line i:after { right:0; }
+.precision-line b { position:absolute; transform:translateX(-50%); width:.8rem; height:.8rem; border:2px solid var(--accent); box-sizing:border-box; }
+#precision-exact-marker { top:.4rem; background:var(--paper); transform:translateX(-50%) rotate(45deg); }
+#precision-result-marker { top:1.75rem; background:var(--accent); border-radius:50%; }
+.precision-labels { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; font:.8rem/1.4 var(--mono); overflow-wrap:anywhere; }
+.precision-labels :last-child { text-align:right; }
+#precision-chosen,#precision-observed { border-inline-start:2px solid var(--accent); padding-inline-start:.65rem; overflow-wrap:anywhere; }
+@media(max-width:520px){
+  .precision-threads { grid-template-columns:1fr; }
+  .precision-trace .worked-source .worked-line-number { display:none; }
+  .precision-trace .worked-toolbar { display:grid; grid-template:minmax(1.5rem,auto) auto / minmax(0,1fr); }
+  .precision-trace .worked-controls { justify-self:end; }
+  .precision-trace .worked-body { padding:.7rem .45rem; }
+}

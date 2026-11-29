@@ -147,11 +147,23 @@ const questions = {
   softmax:{'wide-37':'For the 37 columns case, will both printed probability rows be finite? What should each row sum to?'},
   gather:{consecutive:'In Consecutive positions, what number will the program print at out[1]? Use the second entry in indices_host to look up the value.'},
   stencil:{direct:'In 16 values · direct reads, what sum will the program print at out[8]? Add the values at positions 7, 8 and 9.',tail:'In 13 values · partial tile, what sums will the program print at out[8] and out[12]? Use zero for the neighbor outside the array.'},
-  precision:{small:'For a = 100 and 1000, does float32 preserve the added 1 before subtracting a?'},
+  precision:{small:'In Smaller integers, what values will the original grouping print at out[0] and out[1]?'},
   'sync-debug':{full:'In two full four-thread blocks, which lane provides the value read at out[6]?'},
   fusion:{local:'With eight active threads keeping the intermediate local, how many temporary-array accesses do they perform?',tail:'For thirteen active threads, how many temporary reads and writes does keeping intermediates local avoid?'},
 };
 export const caseQuestion = (slug,lesson,fixture) => questions[slug]?.[fixture.id] ?? lesson.predict;
+
+export function precisionVariant(program,starter){
+  if(program===starter)return 'starter';
+  if(program===variant(starter,['regroup']))return 'regrouped';
+  return null;
+}
+
+export function precisionQuestion(kind,lesson,fixture){
+  if(kind==='regrouped')return `In ${fixture.label}, after adding a[i] and c[i] first, what values will the program print at out[0] and out[1]?`;
+  if(kind==='starter')return caseQuestion('precision',lesson,fixture);
+  return 'What will your edited program print? Use the code and inputs currently open.';
+}
 
 export function stencilVariant(program,starter,caseId){
   if(program===starter)return caseId;
