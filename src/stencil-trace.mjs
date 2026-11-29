@@ -40,7 +40,7 @@ export const stencilMarkup=`<section class="value-trace stencil-trace" aria-labe
         ${workedToolbar('stencil','Previous stencil step','Next stencil step')}
         <div class="worked-body">
           <div class="worked-explanations" id="stencil-explanations"></div>
-          <p>Select a block, lane or array entry. Use the arrow keys within a row or grid.</p>
+          <p>Select a block, lane or array entry. Use the arrow keys within a grid. “Out” marks a position outside the array.</p>
           ${grid('blocks','Blocks by output range')}
           <h3 id="stencil-block"></h3>
           <p id="stencil-path" role="status"></p>
@@ -137,7 +137,7 @@ export function mountStencil({find,lesson,fixture,starter,source,runState}){
     slots.forEach(slot=>{
       const {index,reason,value}=slot;
       const inside=index>=0&&index<values.length;
-      label(tiles['inputs-grid'][slot.slot],String(index),inside?String(values[index]):'Outside',
+      label(tiles['inputs-grid'][slot.slot],String(index),inside?String(values[index]):'Out',
         inside?`${position(slot)} holds ${values[index]}`:`Input index ${index} is outside the array`);
       const available=ready(slot);
       const display=available?String(value):'—';
@@ -150,8 +150,8 @@ export function mountStencil({find,lesson,fixture,starter,source,runState}){
       const laneState=item.active?'Output lane':'No output';
       label(tiles.lanes[item.lane],String(item.lane),item.active?'':'No out',
         `Lane ${item.lane}, ${laneState}${shared()?', participates in the barrier':''}`);
-      const value=item.active?(written()?String(item.output):'Pending'):'Outside';
-      label(tiles.outputs[item.lane],String(item.index),value,`out[${item.index}], ${value}`);
+      const value=item.active?(written()?String(item.output):'Pending'):'Out';
+      label(tiles.outputs[item.lane],String(item.index),value,`out[${item.index}], ${item.active?value:'outside the array'}`);
     });
     const relatedSlots=[...new Set([...selectedSlots,...produced])];
     selectors['inputs-grid'].refresh(id==='inputs-grid'?[index]:relatedSlots.filter(slot=>!slots[slot].reason));
