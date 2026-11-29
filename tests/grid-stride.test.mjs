@@ -88,7 +88,7 @@ test('the visit map, preview, shared kernel, prediction and undo agree with the 
   await id('prediction-prompt').filter({hasText:'stride 4'}).waitFor();
   await saved();
   assert.match(await id('stride-counts').textContent(),/4 visited once, 31 visited more than once.*66 modeled visits/);
-  await page.getByRole('button',{name:'Index 7, 2 modeled visits'}).press('Enter');
+  await page.getByRole('button',{name:'7 ×2 · Index 7, 2 modeled visits',exact:true}).press('Enter');
   assert.match(await id('stride-owners').textContent(),/first index shared by these threads is 7/);
   assert.deepEqual(await id('stride-owner-paths').locator('li').allTextContents(),[
     'Block 0, thread 3 (global 3) visits 3, 7, 11, 15, 19, 23, 27, 31.',

@@ -43,7 +43,7 @@ export function drawThreads(root,blocks,width,guard) {
       const i=block*width+local,button=document.createElement('button'),number=document.createElement('strong'),global=document.createElement('small');
       button.type='button';button.dataset.index=i;button.dataset.guard=guard(i)?'active':'skip';
       button.setAttribute('aria-label',`${local} i ${i} · Block ${block}, thread ${local}, global ${i}, ${guard(i)?'active':'skips access'}`);
-      number.textContent=local;global.textContent='i '+i;button.append(number,global);grid.append(button);
+      number.textContent=local;global.textContent='i '+i;button.append(number," ",global);grid.append(button);
     }
     section.append(label,grid);root.append(section);
   }

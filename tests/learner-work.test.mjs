@@ -475,6 +475,7 @@ test('guided preparation preserves dirty work across contention, storage denial,
   const a = await open(context,url), b = await open(context,url);
   const draft = '# my grid calculation\n' + original(0) + '# my host result\n';
   await replace(a,draft); await saved(a);
+  await reviewPreparation(a);
   await a.locator('#guided-task').selectOption('narrow');
   assert.equal(await source(a),draft);
   const prepare=a.locator('#prepare-task'), undo=a.locator('#undo-prepare');
