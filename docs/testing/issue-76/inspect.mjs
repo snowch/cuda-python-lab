@@ -234,7 +234,10 @@ try{
     const geometry=await page.evaluate(()=>({width:document.documentElement.clientWidth,content:document.documentElement.scrollWidth,scale:devicePixelRatio}));
     assert.equal(geometry.width,geometry.content);
     zoom.push({theme,...geometry});
-    await page.locator('#tile-input').evaluate(el=>el.scrollIntoView({block:'center'}));
+    await page.locator('#tile-input').evaluate(el=>{
+      el.scrollIntoView({block:'center'});
+      window.scrollBy(0,-28);
+    });
     await settle(page);await page.bringToFront();
     const cdp=await context.newCDPSession(page);
     const shot=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:82,fromSurface:false});

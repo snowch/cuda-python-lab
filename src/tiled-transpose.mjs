@@ -181,7 +181,7 @@ export function mountTiled({find,lesson,fixture,starter,source,runState}){
     const selected=models[pitch-8];
     [8,9].forEach((rowPitch,index)=>{
       const button=find('tile-pitch-'+rowPitch),model=models[index];
-      label(button,`Pitch ${rowPitch} · pad ${rowPitch-8}`,`${model.used} banks · max ${model.max} words per bank`);
+      label(button,`Pitch ${rowPitch} · pad ${rowPitch-8}`,`${model.used} ${model.used===1?'bank':'banks'} · max ${model.max} ${model.max===1?'word':'words'} per bank`);
       control('tile-pitch-'+rowPitch,pitch===rowPitch);
     });
     control('tile-warp-0',warp===0);control('tile-warp-1',warp===1);
