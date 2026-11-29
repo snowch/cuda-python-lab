@@ -1,5 +1,5 @@
 {
-  "commit": "3fb99365ece2c1ec9c4eeff027aaf1033d75204a",
+  "commit": "a558b9fff7fab622b2ab8e30035fbcd1dc0f89b6",
   "matrix": [
     {
       "width": 320,
@@ -14,7 +14,8 @@
       "touch": true,
       "keyboard": true,
       "reducedMotion": true,
-      "focusAndLocalScroll": true
+      "focusAndLocalScroll": true,
+      "answersHiddenBeforeReveal": true
     },
     {
       "width": 320,
@@ -29,7 +30,8 @@
       "touch": true,
       "keyboard": true,
       "reducedMotion": true,
-      "focusAndLocalScroll": true
+      "focusAndLocalScroll": true,
+      "answersHiddenBeforeReveal": true
     },
     {
       "width": 390,
@@ -44,7 +46,8 @@
       "touch": true,
       "keyboard": true,
       "reducedMotion": true,
-      "focusAndLocalScroll": true
+      "focusAndLocalScroll": true,
+      "answersHiddenBeforeReveal": true
     },
     {
       "width": 390,
@@ -59,7 +62,8 @@
       "touch": true,
       "keyboard": true,
       "reducedMotion": true,
-      "focusAndLocalScroll": true
+      "focusAndLocalScroll": true,
+      "answersHiddenBeforeReveal": true
     },
     {
       "width": 820,
@@ -74,7 +78,8 @@
       "touch": true,
       "keyboard": true,
       "reducedMotion": true,
-      "focusAndLocalScroll": true
+      "focusAndLocalScroll": true,
+      "answersHiddenBeforeReveal": true
     },
     {
       "width": 820,
@@ -89,7 +94,8 @@
       "touch": true,
       "keyboard": true,
       "reducedMotion": true,
-      "focusAndLocalScroll": true
+      "focusAndLocalScroll": true,
+      "answersHiddenBeforeReveal": true
     },
     {
       "width": 1024,
@@ -104,7 +110,8 @@
       "touch": true,
       "keyboard": true,
       "reducedMotion": true,
-      "focusAndLocalScroll": true
+      "focusAndLocalScroll": true,
+      "answersHiddenBeforeReveal": true
     },
     {
       "width": 1024,
@@ -119,7 +126,8 @@
       "touch": true,
       "keyboard": true,
       "reducedMotion": true,
-      "focusAndLocalScroll": true
+      "focusAndLocalScroll": true,
+      "answersHiddenBeforeReveal": true
     },
     {
       "width": 1440,
@@ -134,7 +142,8 @@
       "touch": true,
       "keyboard": true,
       "reducedMotion": true,
-      "focusAndLocalScroll": true
+      "focusAndLocalScroll": true,
+      "answersHiddenBeforeReveal": true
     },
     {
       "width": 1440,
@@ -149,7 +158,8 @@
       "touch": true,
       "keyboard": true,
       "reducedMotion": true,
-      "focusAndLocalScroll": true
+      "focusAndLocalScroll": true,
+      "answersHiddenBeforeReveal": true
     }
   ],
   "zoom": [

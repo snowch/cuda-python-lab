@@ -61,7 +61,7 @@ try{
       assert.equal(await get('prediction').inputValue(),'');
       if(capture){
         await snap('prediction',get('tile-title'));
-        await snap('bank-prediction',get('tile-banks-title'));
+        await snap('bank-prediction',bankReveal,'center');
       }
       async function reveal(summary,key,content){
         await summary.scrollIntoViewIfNeeded();
