@@ -77,7 +77,7 @@ try{
     const tab=await full.newPage();await tab.emulateMedia({colorScheme:theme,reducedMotion:'reduce'});
     await tab.goto(url+'?zoom='+theme+'#lesson/coalescing');await tab.locator('#layout-address').waitFor();await tab.waitForFunction(()=>devicePixelRatio===2);
     const dimensions=await tab.evaluate(()=>({width:innerWidth,content:document.documentElement.scrollWidth,scale:devicePixelRatio}));assert.equal(dimensions.width,dimensions.content);
-    await tab.getByRole('button',{name:'7, cell 1, 2',exact:true}).focus();await tab.keyboard.press('Tab');await tab.keyboard.press('Enter');
+    await tab.getByRole('button',{name:'7, cell 1, 2',exact:true}).focus();await tab.keyboard.press('ArrowRight');
     assert.match(await tab.locator('#layout-address').innerText(),/28 bytes/);
     await tab.locator('#layout-title').evaluate(el=>el.scrollIntoView({block:'start'}));await tab.bringToFront();
     const cdp=await full.newCDPSession(tab);const shot=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:80,fromSurface:false});

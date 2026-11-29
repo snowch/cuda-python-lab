@@ -5,6 +5,7 @@ import {renderPythonLines} from './editor.mjs';
 
 const options = numbers => numbers.map(n=>'<option>'+n+'</option>').join('');
 const select = (id,label,numbers) => '<label>'+label+'<select id="'+id+'">'+options(numbers)+'</select></label>';
+const laneButtons = Array.from({length:32},(_,i)=>'<button type="button" aria-pressed="false" data-index="'+i+'">'+i+'</button>').join('');
 const buttons = Array.from({length:12},(_,i)=>'<button type="button" aria-label="'+(i+1)+', cell '+Math.floor(i/4)+', '+i%4+'" aria-pressed="false" data-index="'+i+'">'+(i+1)+'</button>').join('');
 
 export const coalescingMarkup = `<section class="reading sector-lesson" aria-labelledby="layout-title">
@@ -29,8 +30,9 @@ export const coalescingMarkup = `<section class="reading sector-lesson" aria-lab
     ${select('linear-count','Active lanes',[8,32])}
     ${select('linear-stride','Stride (words)',[1,2,4,8,32])}
     <label>Illustrative base<select id="linear-base"><option value="0">Aligned (0)</option><option value="4">Offset by 4 bytes</option></select></label>
-    <label>Inspect lane<select id="linear-lane"></select></label>
   </div>
+  <p>Select a lane to inspect its address. With the keyboard, use arrow keys between tiles.</p>
+  <div class="sector-lanes" id="linear-lanes" role="group" aria-label="Inspect instruction lane">${laneButtons}</div>
   <p id="linear-address" aria-live="polite"></p>
   <p class="sector-count" id="linear-total" aria-live="polite"></p>
   <div class="sector-chips" id="linear-sectors" aria-label="Touched sectors"></div>
@@ -50,11 +52,11 @@ export const coalescingMarkup = `<section class="reading sector-lesson" aria-lab
   </div>
   <p id="sector-shapes"></p>
   <p>For the 8 × 32 case, choose block (0, 0) and compare lanes 0 and 7. For the 5 × 13 case, choose block (1, 1) and inspect lanes 0–7. A dashed border means the guard prevents access. Predict the write count before showing the writes.</p>
-  <div class="sector-lanes" id="sector-lanes" role="group" aria-label="Inspect warp lane">${Array.from({length:32},(_,i)=>'<button type="button" aria-pressed="false" data-index="'+i+'">'+i+'</button>').join('')}</div>
+  <div class="sector-lanes" id="sector-lanes" role="group" aria-label="Inspect warp lane">${laneButtons}</div>
   <p id="sector-lane" aria-live="polite"></p>
-  <div class="actions"><button type="button" class="button" id="sector-reveal" aria-expanded="false" aria-controls="sector-write">Show writes</button></div>
+  <p id="sector-why"></p>
   <div class="sector-group">
-    <div><h3>Read values</h3><p id="sector-read-address"></p><strong id="sector-read-count"></strong><div id="sector-read-chips" class="sector-chips"></div></div>
+    <div><h3>Read values</h3><p id="sector-read-address"></p><strong id="sector-read-count"></strong><div id="sector-read-chips" class="sector-chips"></div><div class="actions"><button type="button" class="button" id="sector-reveal" aria-expanded="false" aria-controls="sector-write">Show writes</button></div></div>
     <div id="sector-write" hidden><h3>Write out</h3><p id="sector-write-address"></p><strong id="sector-write-count"></strong><div id="sector-write-chips" class="sector-chips"></div></div>
   </div>
   <p>Both buffers are assumed sector-aligned. Count distinct sector numbers separately for each instruction and buffer. The first eight lanes are a subset of the warp, not a separately issued instruction. Different addresses can share a sector. Actual traffic depends on compiled instructions and caches; these counts are not GPGPU-Sim measurements.</p>
@@ -79,23 +81,55 @@ export function mountCoalescing({find,starter,fixture,source,runState,casePrompt
       return el;
     }));
   };
+  // One selected item is the tab stop. Arrow keys move through the visible
+  // objects, matching the actual grid column count after responsive reflow.
+  function selectGrid(id,selected) {
+    find(id).querySelectorAll('button').forEach((b,j)=>{
+      b.setAttribute('aria-pressed',String(selected===j));
+      b.tabIndex=selected===j?0:-1;
+    });
+  }
+  function bindGrid(id,selectItem) {
+    const root=find(id);
+    root.onclick=e=>{if(e.target.matches('button:not([hidden])'))selectItem(Number(e.target.dataset.index));};
+    root.onkeydown=e=>{
+      if(!e.target.matches('button'))return;
+      const visible=[...root.querySelectorAll('button:not([hidden])')];
+      const i=visible.indexOf(e.target),cols=getComputedStyle(root).gridTemplateColumns.split(' ').length;
+      const offsets={ArrowLeft:-1,ArrowRight:1,ArrowUp:-cols,ArrowDown:cols};
+      const next=e.key==='Home'?0:e.key==='End'?visible.length-1:
+        Object.hasOwn(offsets,e.key)?Math.max(0,Math.min(visible.length-1,i+offsets[e.key])):null;
+      if(next===null)return;
+      e.preventDefault();
+      selectItem(Number(visible[next].dataset.index));
+      const bounds=visible[next].getBoundingClientRect();
+      visible[next].focus({preventScroll:bounds.top>=0 && bounds.bottom<=window.innerHeight});
+    };
+  }
   function cell(i) {
-    find('sector-matrix').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+    selectGrid('sector-matrix',i);
     const r=Math.floor(i/4),c=i%4,a=address(r,c,4);
     show('layout-address',`[${r}, ${c}]: ${r} × 4 + ${c} = ${a.word} words; ${a.word} × 4 = ${a.byte} bytes.`);
     chips('layout-bytes',Array.from({length:4},(_,j)=>a.byte+j));
   }
-  find('sector-matrix').onclick=e=>{if(e.target.matches('button'))cell(Number(e.target.dataset.index));};
+  bindGrid('sector-matrix',cell);
   cell(6);
+  let linearLane=0;
   function linear() {
     const count=val('linear-count'), stride=val('linear-stride'),base=val('linear-base');
-    if(find('linear-lane').options.length!==count)fill('linear-lane',count);
-    const accesses=laneAccesses(count,stride,base), a=accesses[val('linear-lane')], touched=sectors(accesses);
+    linearLane=Math.min(linearLane,count-1);
+    find('linear-lanes').querySelectorAll('button').forEach((b,i)=>{
+      b.hidden=i>=count;
+      b.setAttribute('aria-label','Lane '+i);
+    });
+    selectGrid('linear-lanes',linearLane);
+    const accesses=laneAccesses(count,stride,base), a=accesses[linearLane], touched=sectors(accesses);
     show('linear-address',`Lane ${a.lane}: word ${a.word}, byte offset ${a.byte}, address ${base+a.byte}, sector ${a.sector}.`);
     show('linear-total',`${count} active lanes · ${touched.length} distinct sector${touched.length===1?'':'s'}`);
     chips('linear-sectors',touched,a.sector);
   }
-  ['linear-count','linear-stride','linear-base','linear-lane'].forEach(id=>find(id).onchange=linear);
+  ['linear-count','linear-stride','linear-base'].forEach(id=>find(id).onchange=linear);
+  bindGrid('linear-lanes',i=>{linearLane=i;linear();});
   linear();
   find('sector-quiz').onclick=e=>{
     if(!e.target.matches('button'))return;
@@ -116,13 +150,17 @@ export function mountCoalescing({find,starter,fixture,source,runState,casePrompt
     const a=lanes[selected], active=lanes.slice(0,count).filter(l=>l.active);
     rendered?.forEach((line,i)=>line.classList.toggle('current-line',i===(a.active?2:1)));
     show('sector-shapes',`Input ${rows} × ${cols} (pitch ${cols} words); output ${cols} × ${rows} (pitch ${rows} words). Block ${width} × ${height}, warp 0.`);
+    selectGrid('sector-lanes',selected);
     find('sector-lanes').querySelectorAll('button').forEach((b,i)=>{
-      const l=lanes[i]; b.textContent=i; b.setAttribute('aria-pressed',String(i===selected));
+      const l=lanes[i]; b.textContent=i;
       b.setAttribute('aria-label',`Lane ${i}, ${l.active?'active':'guarded'}${i>=count?', outside counted group':''}`);
       b.classList.toggle('sector-inactive',!l.active); b.classList.toggle('sector-outside',i>=count);
     });
     show('sector-lane',`Lane ${selected}: local (${a.x}, ${a.y}), global column ${a.col}, row ${a.row}. `+
       (a.active?'Passes guard.':'Fails guard: no read or write.')+(selected>=count?' Outside counted group.':''));
+    show('sector-why',a.active
+      ? 'Why? The assignment swaps indices. Neighboring input columns become different output rows.'
+      : 'Why? The guard prevents memory accesses outside the input and transposed output.');
     for(const [kind,pitch,row,col] of [['read',cols,a.row,a.col],['write',rows,a.col,a.row]]) {
       const access=a[kind], touched=sectors(active.map(l=>l[kind]));
       show('sector-'+kind+'-address',access?`[${row}, ${col}]: ${row} × ${pitch} + ${col} = word ${access.word}; byte ${access.byte}; sector ${access.sector}.`:'No access.');
@@ -133,7 +171,7 @@ export function mountCoalescing({find,starter,fixture,source,runState,casePrompt
   }
   find('sector-example').onchange=modelCase;
   ['sector-block-x','sector-block-y','sector-group'].forEach(id=>find(id).onchange=model);
-  find('sector-lanes').onclick=e=>{if(e.target.matches('button')){selected=Number(e.target.dataset.index);model();}};
+  bindGrid('sector-lanes',i=>{selected=i;model();});
   find('sector-reveal').onclick=()=>{
     const hidden=find('sector-write').hidden;
     find('sector-write').hidden=!hidden;
