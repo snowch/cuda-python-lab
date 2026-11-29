@@ -27,6 +27,7 @@ test('direct lane selection, source identity, preparation and exact run evidence
   const url=await serveBuild(t),browser=await launchChromium(t),page=await browser.newPage({viewport:{width:820,height:1180},hasTouch:true,reducedMotion:'reduce'});
   await page.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));await page.goto(url+'#lesson/divergence');const id=x=>page.locator('#'+x),tile=i=>id('divergence-warps').locator(`button[data-index="${i}"]`),editor=page.getByRole('textbox',{name:'Python program source'});
   const saved=()=>id('work-status').filter({hasText:'Learner work saved'}).waitFor();const source=async()=>{await id('editor-tools').evaluate(el=>el.open=true);const d=page.waitForEvent('download');await id('download-source').click();return readFile(await(await d).path(),'utf8');};
+  await page.locator('.divergence-map select').waitFor({state:'attached'});
   assert.equal(await page.locator('.divergence-map select').count(),1);assert.equal(await id('divergence-model').locator('button[data-index]').count(),64);assert.equal(await id('divergence-model').locator('[data-prev],[data-next],select').count(),0);
   const check=id('divergence-check'), reveal=check.locator('summary'), total=id('divergence-total');
   assert.match(await id('divergence-predict').innerText(),/How many lanes take the negative path in each block/);

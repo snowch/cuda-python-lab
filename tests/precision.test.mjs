@@ -95,9 +95,11 @@ test('precision selects threads and rounds in two steps while retaining notes an
   assert.equal(await get('case').inputValue(),'1');
   assert.match(await get('prediction-prompt').innerText(),/Smaller integers/);
   await reviewPreparation(page);await get('undo-prepare').click();
+  await get('prediction-prompt').filter({hasText:/adding a\[i\] and c\[i\] first/}).waitFor();
   await get('precision-model').waitFor();
   assert.match(await get('prediction-prompt').innerText(),/adding a\[i\] and c\[i\] first/);
   await get('case').selectOption('0');
+  await get('precision-model').waitFor({state:'hidden'});
   assert.equal(await get('precision-model').isVisible(),false);
   await get('editor-tools').evaluate(el=>el.open=true);await get('restore').click();
   await get('precision-model').waitFor();
