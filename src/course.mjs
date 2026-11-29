@@ -253,7 +253,7 @@ export const lessons = {
     title: "When threads take different branches",
     summary: "Reorder the same 64 signed values and compare which lanes take each path.",
     intro: [
-      "A warp is a group of 32 CUDA threads on NVIDIA GPUs. A lane is a thread’s position within its warp. Each 32-thread block in this example contains one warp.",
+      "A warp is a group of 32 CUDA threads on NVIDIA GPUs. A lane is a thread’s position within its warp. Each 32-thread block in this example contains one warp. A branch chooses a path through code. Warp divergence occurs when lanes in the same warp choose different paths.",
       { label: "Choose a path for each input", from: "x = values[i]", through: "out[i] = x" },
       "The kernel scales negative inputs by 0.25 and leaves positive inputs unchanged, so the output sign indicates the source-level path for these inputs.",
     ],
