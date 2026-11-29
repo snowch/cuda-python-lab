@@ -108,7 +108,15 @@ try{
       await step();assert.match(await id('reduction-stage').innerText(),/Initial barrier/);
       assert.equal(await id('reduction-slots').locator('[data-role="Barrier"]').count(),widthOfCase);
       assert.deepEqual(await id('reduction-code').locator('.current-line').allTextContents(),['    cuda.syncthreads()']);
+      const definition=id('reduction-explanations').locator('.worked-explanation[aria-hidden="false"]');
+      assert.ok(await definition.isVisible());
+      const text=await definition.innerText();
+      assert.match(text,/each thread waits until every thread in its block arrives/);
+      assert.ok(text.includes(`All ${widthOfCase} lanes participate`));
+      assert.match(text,/Afterward, threads in this block can see the earlier shared-memory writes/);
+      assert.match(text,/Each block has its own barrier/);
       await recordState(config.id+'-first-barrier');
+      if(important&&i===0){await view(definition);await snap('barrier-definition');}
       if(i===0){await tapStable(slot(1));}
       await step();assert.match(await id('reduction-stage').innerText(),new RegExp('distance '+widthOfCase/2));
       assert.equal(await id('reduction-slots').locator('[data-role="Add"]').count(),widthOfCase/2);

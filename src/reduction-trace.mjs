@@ -52,7 +52,21 @@ function explanation(stage,width) {
     case 'allocate':return ['Each block reserves space for 32 float32 values. None of the slots has been written yet.', 'Threads within the same block can read and write this shared array. Every block has its own copy.'];
     case 'load':return [`Each lane writes its own slot from values[i], or writes 0.0 if i is beyond the input array.`, 'Zero is the additive identity. It contributes nothing to a sum and gives every lane a valid starting value.'];
     case 'add':return [`Lanes 0–${stage.distance-1} add the value ${stage.distance} slots away, using the values from before this step. The other lanes retain their slots.`, 'Only the low slots need a new sum. Retained high slots may already have contributed to a low slot.'];
-    case 'barrier':return [`All ${width} lanes must reach the block barrier, including padded and non-adding lanes.`,stage.distance===1?'The loop still contains this barrier at the final distance. After it, distance becomes zero and Lane 0 stores the partial.':stage.distance?'Every addition at this distance must finish before a lane reads a result at the next distance.':'Every starting slot must be written before any lane reads its partner.'];
+    case 'barrier': {
+      const participation = `All ${width} lanes participate, including padded and non-adding lanes.`;
+      if (stage.distance === undefined) {
+        return [
+          `At cuda.syncthreads(), each thread waits until every thread in its block arrives. ${participation}`,
+          'Afterward, threads in this block can see the earlier shared-memory writes. A lane that adds can now read its partner’s starting value. Each block has its own barrier.',
+        ];
+      }
+      return [
+        participation,
+        stage.distance === 1
+          ? 'The loop still contains this barrier at the final distance. After it, distance becomes zero and Lane 0 stores the partial.'
+          : 'Every addition at this distance must finish before a lane reads a result at the next distance.',
+      ];
+    }
     case 'store':return ['Lane 0 in each block writes scratch[0] to the output at its block index.', 'The kernel has reduced each block independently. The output contains block partials. A separate CPU sum or a globally coordinated GPU operation combines them.'];
   }
 }

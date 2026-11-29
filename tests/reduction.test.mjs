@@ -83,6 +83,14 @@ test('direct selection, phase barriers, real partials, learner notes, source wit
   assert.match(await id('reduction-selected').innerText(),/values\[1\] = 2/);
   await next.press('Enter');assert.equal(await id('reduction-slots').locator('[data-role="Barrier"]').count(),8);
   assert.deepEqual(await id('reduction-code').locator('.current-line').allTextContents(),['    cuda.syncthreads()']);
+  const initialBarrier = id('reduction-explanations').locator('.worked-explanation[aria-hidden="false"]');
+  assert.ok(await initialBarrier.isVisible());
+  const definition = await initialBarrier.innerText();
+  assert.match(definition,/each thread waits until every thread in its block arrives/);
+  assert.match(definition,/All 8 lanes participate, including padded and non-adding lanes/);
+  assert.match(definition,/Afterward, threads in this block can see the earlier shared-memory writes/);
+  assert.match(definition,/read its partner’s starting value/);
+  assert.match(definition,/Each block has its own barrier/);
   await next.press('Enter');assert.match(await id('reduction-selected').innerText(),/scratch\[1\] = 2 and scratch\[5\] = 6.*2 \+ 6 = 8/);
   assert.equal(await slot(5).getAttribute('data-partner'),'true');
   assert.match(await id('reduction-origins').innerText(),/1, 5/);
