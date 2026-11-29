@@ -144,7 +144,7 @@ const questions = {
   scan:{weights:'What final running total will the program print at out[12]? Check it by adding the thirteen input weights.'},
   'tiled-transpose':{edges:'Which input value appears at out[12, 10] when the 11 × 13 input is transposed?'},
   matmul:{square:'What value will the 4 × 4 starter print at out[0, 0]?'},
-  softmax:{'wide-37':'With 37 columns and 32 threads per row, which columns does Lane 0 write? What should each stable probability row sum to?'},
+  softmax:{'wide-37':'For the 37 columns case, will both printed probability rows be finite? What should each row sum to?'},
   gather:{consecutive:'With indices 0–7 and eight float32 words per aligned sector, how many sectors contain the gathered values?'},
   stencil:{direct:'At out[8], which three values does the direct-read kernel add?',tail:'With 13 inputs and eight threads per block, which input supplies the left halo for out[8]? Which neighbor is missing at the last output?'},
   precision:{small:'For a = 100 and 1000, does float32 preserve the added 1 before subtracting a?'},
@@ -152,3 +152,24 @@ const questions = {
   fusion:{local:'With eight active threads keeping the intermediate local, how many temporary-array accesses do they perform?',tail:'For thirteen active threads, how many temporary reads and writes does keeping intermediates local avoid?'},
 };
 export const caseQuestion = (slug,lesson,fixture) => questions[slug]?.[fixture.id] ?? lesson.predict;
+
+export function softmaxVariant(program,starter){
+  if(program===starter)return 'stable';
+  if(program===variant(starter,['sumRows']))return 'sums';
+  for(const printEdits of [[],['sumRows'],['finite'],['sumRows','finite']]){
+    if(program===variant(starter,['unshift',...printEdits])){
+      return printEdits.includes('finite')?'raw-finite':'raw';
+    }
+  }
+  return null;
+}
+
+export function softmaxQuestion(kind,lesson,fixture){
+  switch(kind){
+    case 'stable': return caseQuestion('softmax',lesson,fixture);
+    case 'sums': return 'What two row sums will the program print after the probabilities? How close will each sum be to 1?';
+    case 'raw': return 'Which rows or columns, if any, will print nonfinite probabilities when the program takes the exponential of the original scores?';
+    case 'raw-finite': return 'Which rows or columns, if any, will print nonfinite probabilities? Will the finiteness check print True or False?';
+    default: return 'What do you expect your edited program to print?';
+  }
+}
