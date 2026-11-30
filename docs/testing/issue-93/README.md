@@ -8,7 +8,7 @@ Lesson 1 actually teaches CPU host, GPU device, a CUDA kernel called from `main(
 
 | Dependency / first new concept | First visible explanation (in reading order) | First use / check |
 | --- | --- | --- |
-| One thread, one copy of kernel (recall Lesson 1) | “In Lesson 1, kernel[1, 1](out) ran one thread: one copy of the GPU function.” | Three independent additions need separate positions. |
+| One thread, one copy of kernel (recall Lesson 1) | “In Lesson 1, `kernel[1, 1](out)` ran one thread: one copy of the GPU function.” | Three independent additions need separate positions. |
 | Block, grid and bracket notation, local numbering | “A block is a group of threads. The first number in the launch brackets counts blocks; the second counts threads per block. The grid is all the blocks in one launch.” Block/thread numbers start at zero; local numbers restart in each block. | Actual launch `kernel[2, 2](a, b, out, 3)`, 2 × 2 = 4 threads. |
 | Launch arguments | Before the launch code, actual supplied a=[1,2,3], b=[10,20,30], out=[0,0,0]; the launch passes the device arrays and their length. | Read the same `kernel[2, 2](a, b, out, 3)` used by the actual editor. |
 | SM, block assignment and residency | “The GPU contains streaming multiprocessors (SMs), hardware units that execute threads. Each block is assigned to one SM for execution.” Several resident blocks subject to resources; different times possible. | CPU host card plus two nested GPU/SM/block schematics. Both blocks on one SM or split, explicitly illustrative. No observed SM IDs, hardware core/lane count or ordering. |
