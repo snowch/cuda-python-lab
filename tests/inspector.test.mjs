@@ -47,6 +47,11 @@ test('tiny notebook prerequisite order and single actual-source prediction cover
     if(!variants.has(program))assert.match(first.slice(prediction),/outside the ownership model/);
     else {const v=variants.get(program);assert.ok(first.slice(prediction).includes(`${v.blocks} ${v.blocks===1?'block':'blocks'} × ${v.width} threads`));assert.ok(first.slice(prediction).includes(`Output starts at ${v.initial}`));}
     assert.equal(book.cells.filter(c=>c.cell_type==='markdown'&&c.source.includes('From Lesson 1 to three additions')).length,1);
+    const prose=book.cells.filter(c=>c.cell_type==='markdown').map(c=>c.source).join('\n');
+    assert.doesNotMatch(prose,/To switch cases|Other saved case edits|Legacy extension|33-element case/);
+    assert.match(prose,/Predict after the edit.*1 block × 4 threads/);
+    assert.match(prose,/Predict after the edit.*1 block × 2 threads/);
+    assert.match(prose,/np.full\(3, -1, dtype=np.float32\)/);
   }
 });
 
