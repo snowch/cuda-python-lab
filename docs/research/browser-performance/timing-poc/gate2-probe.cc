@@ -10,6 +10,7 @@
 #include "cuda-sim/cuda-sim.h"
 #include "cuda-sim/ptx_ir.h"
 #include "gpgpu-sim/gpu-sim.h"
+#include "gpgpu-sim/shader.h"
 #include "gpgpu_context.h"
 static const char ptx[] = R"PTX(.version 6.4
 .target sm_70
@@ -40,6 +41,31 @@ static const char ptx[] = R"PTX(.version 6.4
 )PTX";
 static int fail(const char *stage) {
   std::fprintf(stderr,"GATE2_FAIL %s\n",stage); std::fflush(stderr); return 1;
+}
+// Bounded liveness diagnostics; these snapshots are not completed-kernel metrics.
+static int progress(gpgpu_sim *gpu, kernel_info_t *grid, unsigned ticks) {
+  unsigned threads=0, ctas=0;
+  int first_core=-1;
+  auto clusters=gpu->get_simt_core_clusters();
+  for (unsigned i=0;i<gpu->get_n_simt_core_clusters();++i) {
+    threads+=clusters[i]->get_not_completed();
+    ctas+=clusters[i]->get_n_active_cta();
+    if (first_core<0 && clusters[i]->get_not_completed()) {
+      auto cores=clusters[i]->get_shader_cores();
+      const auto *cfg=gpu->getShaderCoreConfig();
+      for (unsigned j=0;j<cfg->n_simt_cores_per_cluster;++j)
+        if (cores[j]->get_not_completed()) {
+          first_core=static_cast<int>(cfg->cid_to_sid(j,i)); break;
+        }
+    }
+  }
+  std::printf("GATE2_PROGRESS ticks=%u core_cycles=%llu committed_insns=%llu active_ctas=%u unfinished_threads=%u next_cta=%u grid_running=%d grid_done=%d tb_latency=%u first_core=%d\n",
+      ticks,(unsigned long long)gpu->global_cycle(),
+      (unsigned long long)gpu->gpu_sim_insn,ctas,threads,
+      grid->get_next_cta_id_single(),(int)grid->running(),(int)grid->done(),
+      (unsigned)grid->m_kernel_TB_latency,first_core);
+  std::fflush(stdout);
+  return first_core;
 }
 int main(int argc, char **argv) {
   if (argc != 2) return fail("resource-argument");
@@ -87,9 +113,15 @@ int main(int argc, char **argv) {
   args.emplace_back(&output_ptr,8,8);
   args.emplace_back(&input_ptr,8,0);
   // Process is disposable; on early failure do not delete an in-flight grid.
-  auto *grid=context->func_sim->gpgpu_opencl_ptx_sim_init_grid(
-      entry,args,dim3(1,1,1),dim3(32,1,1),gpu);
-  if (!grid) return fail("grid");
+  // The upstream OpenCL helper selects a constructor that leaves m_streamID
+  // uninitialized at this pinned revision. Timing launch uses it as a map key.
+  // This probe has no texture bindings; use the explicit-stream constructor
+  // and preserve the helper's reverse argument binding/finalization and count.
+  auto *grid=new kernel_info_t(dim3(1,1,1),dim3(32,1,1),entry,0ULL);
+  unsigned argn=static_cast<unsigned>(args.size());
+  for (auto &arg:args) entry->add_param_data(--argn,&arg);
+  entry->finalize(grid->get_param_memory());
+  ++context->func_sim->g_ptx_kernel_count;
   const auto uid=grid->get_uid();
   const auto stream=grid->get_streamID();
   if (!uid || gpu->finished_kernel()!=0) return fail("initial-uid");
@@ -101,11 +133,19 @@ int main(int argc, char **argv) {
   gpu->launch(grid);
   std::printf("GATE2_LAUNCHED uid=%u\n",uid);
   unsigned ticks=0;
+  progress(gpu,grid,0);
   while (gpu->active()) {
-    if (++ticks>100000u) return fail("event-loop-limit");
+    if (ticks>=100000u) {
+      int core=progress(gpu,grid,ticks);
+      if (core>=0) gpu->dump_pipeline(0x2f,core,0);
+      return fail("event-loop-limit");
+    }
+    ++ticks;
     gpu->cycle();
     gpu->deadlock_check();
     if (gpu->cycle_insn_cta_max_hit()) return fail("configured-limit");
+    if (ticks==1 || ticks==10 || ticks==100 || ticks==1000 || ticks==10000)
+      progress(gpu,grid,ticks);
   }
   gpu->deadlock_check();
   if (gpu->cycle_insn_cta_max_hit()) return fail("configured-limit-after");

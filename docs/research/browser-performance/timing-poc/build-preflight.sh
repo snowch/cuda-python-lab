@@ -20,6 +20,19 @@ avail=$(df -Pk "$scratch" | awk 'NR==2 {print $4}')
 if (( avail < 8 * 1024 * 1024 )); then echo 'Less than provisional 8 GiB free scratch; stop before build.'; exit 2; fi
 for tool in git cmake ninja bison flex m4 gcc g++ python3 node emcc emcmake; do command -v "$tool"; done
 { emcc --version; cmake --version; ninja --version; bison --version; flex --version; gcc --version; g++ --version; python3 --version; node --version; } > "$evidence/versions.txt"
+stage=checkout-identity
+# Record the actual checked-out merge ref and the PR head separately.
+git -C "$here" show -s --format='checkout=%H%nparents=%P' HEAD > "$evidence/course-checkout.txt"
+if [[ -n "${GITHUB_EVENT_PATH:-}" && -f "$GITHUB_EVENT_PATH" ]]; then
+  python3 - "$GITHUB_EVENT_PATH" >> "$evidence/course-checkout.txt" <<'PY'
+import json,sys
+event=json.load(open(sys.argv[1]))
+pr=event.get("pull_request")
+if pr:
+    print("pr_head="+pr["head"]["sha"])
+    print("pr_base="+pr["base"]["sha"])
+PY
+fi
 stage=checkout
 checkout() {
   local dir="$1" url="$2" sha="$3"
