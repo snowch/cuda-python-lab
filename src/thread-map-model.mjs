@@ -51,7 +51,7 @@ export function vectorPrograms(starter,fixture) {
 export function mapPrediction(p) {
   if (!p) return {question:'What do you expect your edited vector program to print?',
     evidence:'These edits are outside the ownership model. Follow the Python code and compare your prediction with its printed output.'};
-  return {question:`With 3 elements, ${p.blocks} ${p.blocks===1?'block':'blocks'} × ${p.width} ${p.width===1?'thread':'threads'}, what will out print? Which index, if any, has no launched owner?`,
+  return {question:`With 3 elements, ${p.blocks} ${p.blocks===1?'block':'blocks'} × ${p.width} ${p.width===1?'thread':'threads'}, what will out print? Which output positions, if any, have no launched owner?`,
     evidence:`The inputs are [${p.a.join(', ')}] and [${p.b.join(', ')}]. Output starts at ${p.initial}. Use the logical indices and bounds guard to predict the actual result.`};
 }
 

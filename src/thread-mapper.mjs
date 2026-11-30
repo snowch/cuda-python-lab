@@ -53,7 +53,7 @@ export const mapperPractical=`<div id="map-inputs">
   </ol>
   <div id="map-small-launch" class="inspector-launch-options" role="group" aria-label="Choose a launch to prepare"></div>
   <div class="map-selectors">
-    <details id="map-diagnostic"><summary>Optional · can zero hide a missing write?</summary><p id="map-diagnostic-note">Zero can be a correct sum or an unchanged initial value. After trying the insufficient launch, make the last input pair sum to zero. Run with output starting at zero, then use −1 as a marker (sentinel). Compare with a launch that covers all three positions.</p><label>Last input pair<select id="map-pair"><option value="starter">Starter values</option><option value="cancel">Opposite values (sum zero)</option></select></label>
+    <details id="map-diagnostic"><summary>Optional · can zero hide a missing write?</summary><p id="map-diagnostic-note">Zero can be a correct sum or an unchanged initial value. Choose 1 × 2 and make the last input pair sum to zero. Apply those edits. Run with output starting at zero, then use −1 as a marker (sentinel). Compare with a launch that covers all three positions.</p><label>Last input pair<select id="map-pair"><option value="starter">Starter values</option><option value="cancel">Opposite values (sum zero)</option></select></label>
     <label>Initial output per element<select id="map-initial"><option value="0">0</option><option value="-1">−1 (sentinel)</option></select></label></details></div>
   <p id="map-preview" tabindex="-1"></p><button class="button" type="button" id="map-apply">Apply edits to Python</button>
   <p>Choosing a launch previews the proposed edit; Python is unchanged until you select Apply edits to Python. Undo preparation can reopen your previous program.</p>
