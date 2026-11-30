@@ -1,0 +1,433 @@
+{
+  "commit": "34e26b9123a4d6325e70b083545deb5e84684a02",
+  "matrix": [
+    {
+      "width": 320,
+      "theme": "light",
+      "fresh": {
+        "width": 320,
+        "root": 320,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 286,
+        "sourceWidth": 286
+      },
+      "regroup": {
+        "width": 320,
+        "root": 320,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 286,
+        "sourceWidth": 286
+      },
+      "missing": {
+        "width": 320,
+        "root": 320,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 286,
+        "sourceWidth": 286
+      },
+      "violations": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "fresh": {
+        "width": 320,
+        "root": 320,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 286,
+        "sourceWidth": 286
+      },
+      "regroup": {
+        "width": 320,
+        "root": 320,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 286,
+        "sourceWidth": 286
+      },
+      "missing": {
+        "width": 320,
+        "root": 320,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 286,
+        "sourceWidth": 286
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "fresh": {
+        "width": 390,
+        "root": 390,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 356,
+        "sourceWidth": 356
+      },
+      "regroup": {
+        "width": 390,
+        "root": 390,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 356,
+        "sourceWidth": 356
+      },
+      "missing": {
+        "width": 390,
+        "root": 390,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 356,
+        "sourceWidth": 356
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "fresh": {
+        "width": 390,
+        "root": 390,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 356,
+        "sourceWidth": 356
+      },
+      "regroup": {
+        "width": 390,
+        "root": 390,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 356,
+        "sourceWidth": 356
+      },
+      "missing": {
+        "width": 390,
+        "root": 390,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 356,
+        "sourceWidth": 356
+      },
+      "violations": []
+    },
+    {
+      "width": 820,
+      "theme": "light",
+      "fresh": {
+        "width": 820,
+        "root": 820,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 752,
+        "sourceWidth": 752
+      },
+      "regroup": {
+        "width": 820,
+        "root": 820,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 752,
+        "sourceWidth": 752
+      },
+      "missing": {
+        "width": 820,
+        "root": 820,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 752,
+        "sourceWidth": 752
+      },
+      "violations": []
+    },
+    {
+      "width": 820,
+      "theme": "dark",
+      "fresh": {
+        "width": 820,
+        "root": 820,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 752,
+        "sourceWidth": 752
+      },
+      "regroup": {
+        "width": 820,
+        "root": 820,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 752,
+        "sourceWidth": 752
+      },
+      "missing": {
+        "width": 820,
+        "root": 820,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 752,
+        "sourceWidth": 752
+      },
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "fresh": {
+        "width": 1024,
+        "root": 1024,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 940,
+        "sourceWidth": 940
+      },
+      "regroup": {
+        "width": 1024,
+        "root": 1024,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 940,
+        "sourceWidth": 940
+      },
+      "missing": {
+        "width": 1024,
+        "root": 1024,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 940,
+        "sourceWidth": 940
+      },
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "fresh": {
+        "width": 1024,
+        "root": 1024,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 940,
+        "sourceWidth": 940
+      },
+      "regroup": {
+        "width": 1024,
+        "root": 1024,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 940,
+        "sourceWidth": 940
+      },
+      "missing": {
+        "width": 1024,
+        "root": 1024,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 940,
+        "sourceWidth": 940
+      },
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "fresh": {
+        "width": 1440,
+        "root": 1440,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 1030,
+        "sourceWidth": 1030
+      },
+      "regroup": {
+        "width": 1440,
+        "root": 1440,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 1030,
+        "sourceWidth": 1030
+      },
+      "missing": {
+        "width": 1440,
+        "root": 1440,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 1030,
+        "sourceWidth": 1030
+      },
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "fresh": {
+        "width": 1440,
+        "root": 1440,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 1030,
+        "sourceWidth": 1030
+      },
+      "regroup": {
+        "width": 1440,
+        "root": 1440,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 1030,
+        "sourceWidth": 1030
+      },
+      "missing": {
+        "width": 1440,
+        "root": 1440,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 1030,
+        "sourceWidth": 1030
+      },
+      "violations": []
+    }
+  ],
+  "zoom": [
+    {
+      "theme": "light",
+      "dpr": 2,
+      "width": 720,
+      "root": 720,
+      "minTarget": 44,
+      "labelOverflow": [],
+      "sourceLineOverflow": 660,
+      "sourceWidth": 660
+    },
+    {
+      "theme": "dark",
+      "dpr": 2,
+      "width": 720,
+      "root": 720,
+      "minTarget": 44,
+      "labelOverflow": [],
+      "sourceLineOverflow": 660,
+      "sourceWidth": 660
+    }
+  ],
+  "runs": [
+    {
+      "name": "starter",
+      "source": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(a, b, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        out[i] = a[i] + b[i]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    a_host = np.array([1, 2, 3], dtype=np.float32)\n    a = cuda.to_device(a_host)\n\n    b_host = np.array([10, 20, 30], dtype=np.float32)\n    b = cuda.to_device(b_host)\n\n    out_host = np.zeros(3, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[2, 2](a, b, out, 3)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n",
+      "sourceSha256": "e1144f020192bb79efa11280419aa14b7e791edd7582bf404dfff3c530e0326c",
+      "stdout": "out = [11.0, 22.0, 33.0]",
+      "ptx": "//\n// Generated by LLVM NVPTX Back-End\n//\n\n.version 6.0\n.target sm_70\n.address_size 64\n\n\t// .globl\t_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx\n.common .global .align 8 .u64 _ZN08NumbaEnv10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx;\n\n.visible .entry _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx(\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_0,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_1,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_2,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_3,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_5,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_6,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_7,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_8,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_9,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_10,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_12,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_13,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_14,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_15,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_16,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_17,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_19,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_20,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21\n)\n{\n\t.reg .pred \t%p<2>;\n\t.reg .b32 \t%r<7>;\n\t.reg .b64 \t%rd<12>;\n\n\tld.param.b64 \t%rd5, [_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21];\n\tld.param.b64 \t%rd4, [_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18];\n\tld.param.b64 \t%rd3, [_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11];\n\tld.param.b64 \t%rd2, [_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4];\n\tmov.u32 \t%r1, %tid.x;\n\tcvt.u64.u32 \t%rd6, %r1;\n\tmov.u32 \t%r2, %ntid.x;\n\tmov.u32 \t%r3, %ctaid.x;\n\tmul.wide.u32 \t%rd7, %r2, %r3;\n\tadd.s64 \t%rd1, %rd7, %rd6;\n\tsetp.ge.s64 \t%p1, %rd1, %rd5;\n\t@%p1 bra \t$L__BB0_2;\n\tshl.b64 \t%rd8, %rd1, 2;\n\tadd.s64 \t%rd9, %rd2, %rd8;\n\tld.b32 \t%r4, [%rd9];\n\tadd.s64 \t%rd10, %rd3, %rd8;\n\tld.b32 \t%r5, [%rd10];\n\tadd.rn.f32 \t%r6, %r4, %r5;\n\tadd.s64 \t%rd11, %rd4, %rd8;\n\tst.b32 \t[%rd11], %r6;\n\tret;\n$L__BB0_2:\n\tret;\n\n}\n",
+      "expected": [
+        11,
+        22,
+        33
+      ],
+      "observation": "GPGPU-Sim printed out[2] = 33. The input sum is 33. The source maps this element to block 1, thread 0. GPGPU-Sim printed out[0] = 11. The input sum is 11. The source maps this element to block 0, thread 0.",
+      "launch": [
+        2,
+        2
+      ],
+      "cancel": false,
+      "initial": 0
+    },
+    {
+      "name": "regroup",
+      "source": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(a, b, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        out[i] = a[i] + b[i]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    a_host = np.array([1, 2, 3], dtype=np.float32)\n    a = cuda.to_device(a_host)\n\n    b_host = np.array([10, 20, 30], dtype=np.float32)\n    b = cuda.to_device(b_host)\n\n    out_host = np.zeros(3, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[1, 4](a, b, out, 3)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n",
+      "sourceSha256": "610c761974201f393061f67eb32c418542638e603e5d3670da76947d9853ac15",
+      "stdout": "out = [11.0, 22.0, 33.0]",
+      "ptx": "//\n// Generated by LLVM NVPTX Back-End\n//\n\n.version 6.0\n.target sm_70\n.address_size 64\n\n\t// .globl\t_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx\n.common .global .align 8 .u64 _ZN08NumbaEnv10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx;\n\n.visible .entry _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx(\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_0,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_1,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_2,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_3,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_5,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_6,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_7,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_8,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_9,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_10,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_12,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_13,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_14,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_15,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_16,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_17,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_19,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_20,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21\n)\n{\n\t.reg .pred \t%p<2>;\n\t.reg .b32 \t%r<7>;\n\t.reg .b64 \t%rd<12>;\n\n\tld.param.b64 \t%rd5, [_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21];\n\tld.param.b64 \t%rd4, [_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18];\n\tld.param.b64 \t%rd3, [_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11];\n\tld.param.b64 \t%rd2, [_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4];\n\tmov.u32 \t%r1, %tid.x;\n\tcvt.u64.u32 \t%rd6, %r1;\n\tmov.u32 \t%r2, %ntid.x;\n\tmov.u32 \t%r3, %ctaid.x;\n\tmul.wide.u32 \t%rd7, %r2, %r3;\n\tadd.s64 \t%rd1, %rd7, %rd6;\n\tsetp.ge.s64 \t%p1, %rd1, %rd5;\n\t@%p1 bra \t$L__BB0_2;\n\tshl.b64 \t%rd8, %rd1, 2;\n\tadd.s64 \t%rd9, %rd2, %rd8;\n\tld.b32 \t%r4, [%rd9];\n\tadd.s64 \t%rd10, %rd3, %rd8;\n\tld.b32 \t%r5, [%rd10];\n\tadd.rn.f32 \t%r6, %r4, %r5;\n\tadd.s64 \t%rd11, %rd4, %rd8;\n\tst.b32 \t[%rd11], %r6;\n\tret;\n$L__BB0_2:\n\tret;\n\n}\n",
+      "expected": [
+        11,
+        22,
+        33
+      ],
+      "observation": "GPGPU-Sim printed out[2] = 33. The input sum is 33. The source maps this element to block 0, thread 2. GPGPU-Sim printed out[0] = 11. The input sum is 11. The source maps this element to block 0, thread 0.",
+      "launch": [
+        1,
+        4
+      ],
+      "cancel": false,
+      "initial": 0
+    },
+    {
+      "name": "insufficient",
+      "source": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(a, b, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        out[i] = a[i] + b[i]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    a_host = np.array([1, 2, 3], dtype=np.float32)\n    a = cuda.to_device(a_host)\n\n    b_host = np.array([10, 20, 30], dtype=np.float32)\n    b = cuda.to_device(b_host)\n\n    out_host = np.zeros(3, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[1, 2](a, b, out, 3)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n",
+      "sourceSha256": "57ee3039a41247063b9ee001ea180f0a021a0e18f635ca18e2c57c7e57ff3ffe",
+      "stdout": "out = [11.0, 22.0, 0.0]",
+      "ptx": "//\n// Generated by LLVM NVPTX Back-End\n//\n\n.version 6.0\n.target sm_70\n.address_size 64\n\n\t// .globl\t_ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx\n.common .global .align 8 .u64 _ZN08NumbaEnv10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx;\n\n.visible .entry _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx(\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_0,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_1,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_2,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_3,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_5,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_6,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_7,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_8,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_9,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_10,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_12,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_13,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_14,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_15,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_16,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_17,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_19,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_20,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21\n)\n{\n\t.reg .pred \t%p<2>;\n\t.reg .b32 \t%r<7>;\n\t.reg .b64 \t%rd<12>;\n\n\tld.param.b64 \t%rd5, [_ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21];\n\tld.param.b64 \t%rd4, [_ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18];\n\tld.param.b64 \t%rd3, [_ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11];\n\tld.param.b64 \t%rd2, [_ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4];\n\tmov.u32 \t%r1, %tid.x;\n\tcvt.u64.u32 \t%rd6, %r1;\n\tmov.u32 \t%r2, %ntid.x;\n\tmov.u32 \t%r3, %ctaid.x;\n\tmul.wide.u32 \t%rd7, %r2, %r3;\n\tadd.s64 \t%rd1, %rd7, %rd6;\n\tsetp.ge.s64 \t%p1, %rd1, %rd5;\n\t@%p1 bra \t$L__BB0_2;\n\tshl.b64 \t%rd8, %rd1, 2;\n\tadd.s64 \t%rd9, %rd2, %rd8;\n\tld.b32 \t%r4, [%rd9];\n\tadd.s64 \t%rd10, %rd3, %rd8;\n\tld.b32 \t%r5, [%rd10];\n\tadd.rn.f32 \t%r6, %r4, %r5;\n\tadd.s64 \t%rd11, %rd4, %rd8;\n\tst.b32 \t[%rd11], %r6;\n\tret;\n$L__BB0_2:\n\tret;\n\n}\n",
+      "expected": [
+        11,
+        22,
+        0
+      ],
+      "observation": "GPGPU-Sim printed out[2] = 0. The input sum is 33. No thread covers this index in the open launch. The unchanged initial value differs from the sum. GPGPU-Sim printed out[0] = 11. The input sum is 11. The source maps this element to block 0, thread 0.",
+      "launch": [
+        1,
+        2
+      ],
+      "cancel": false,
+      "initial": 0
+    },
+    {
+      "name": "zero-missing",
+      "source": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(a, b, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        out[i] = a[i] + b[i]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    a_host = np.array([1, 2, 3], dtype=np.float32)\n    a = cuda.to_device(a_host)\n\n    b_host = np.array([10, 20, 30], dtype=np.float32)\n    b_host[-1] = -a_host[-1]\n    b = cuda.to_device(b_host)\n\n    out_host = np.zeros(3, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[1, 2](a, b, out, 3)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n",
+      "sourceSha256": "722648476e6199f16d165c1cb721ab57643684a5f47ea1c3d3305be88cc37cf1",
+      "stdout": "out = [11.0, 22.0, 0.0]",
+      "ptx": "//\n// Generated by LLVM NVPTX Back-End\n//\n\n.version 6.0\n.target sm_70\n.address_size 64\n\n\t// .globl\t_ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx\n.common .global .align 8 .u64 _ZN08NumbaEnv10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx;\n\n.visible .entry _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx(\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_0,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_1,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_2,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_3,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_5,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_6,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_7,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_8,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_9,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_10,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_12,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_13,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_14,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_15,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_16,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_17,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_19,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_20,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21\n)\n{\n\t.reg .pred \t%p<2>;\n\t.reg .b32 \t%r<7>;\n\t.reg .b64 \t%rd<12>;\n\n\tld.param.b64 \t%rd5, [_ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21];\n\tld.param.b64 \t%rd4, [_ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18];\n\tld.param.b64 \t%rd3, [_ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11];\n\tld.param.b64 \t%rd2, [_ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4];\n\tmov.u32 \t%r1, %tid.x;\n\tcvt.u64.u32 \t%rd6, %r1;\n\tmov.u32 \t%r2, %ntid.x;\n\tmov.u32 \t%r3, %ctaid.x;\n\tmul.wide.u32 \t%rd7, %r2, %r3;\n\tadd.s64 \t%rd1, %rd7, %rd6;\n\tsetp.ge.s64 \t%p1, %rd1, %rd5;\n\t@%p1 bra \t$L__BB0_2;\n\tshl.b64 \t%rd8, %rd1, 2;\n\tadd.s64 \t%rd9, %rd2, %rd8;\n\tld.b32 \t%r4, [%rd9];\n\tadd.s64 \t%rd10, %rd3, %rd8;\n\tld.b32 \t%r5, [%rd10];\n\tadd.rn.f32 \t%r6, %r4, %r5;\n\tadd.s64 \t%rd11, %rd4, %rd8;\n\tst.b32 \t[%rd11], %r6;\n\tret;\n$L__BB0_2:\n\tret;\n\n}\n",
+      "expected": [
+        11,
+        22,
+        0
+      ],
+      "observation": "GPGPU-Sim printed out[2] = 0. The input sum is 0. No thread covers this index in the open launch. The unchanged initial value matches the sum, so comparing this element alone would pass. GPGPU-Sim printed out[0] = 11. The input sum is 11. The source maps this element to block 0, thread 0.",
+      "launch": [
+        1,
+        2
+      ],
+      "cancel": true,
+      "initial": 0
+    },
+    {
+      "name": "sentinel-missing",
+      "source": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(a, b, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        out[i] = a[i] + b[i]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    a_host = np.array([1, 2, 3], dtype=np.float32)\n    a = cuda.to_device(a_host)\n\n    b_host = np.array([10, 20, 30], dtype=np.float32)\n    b_host[-1] = -a_host[-1]\n    b = cuda.to_device(b_host)\n\n    out_host = np.full(3, -1, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[1, 2](a, b, out, 3)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n",
+      "sourceSha256": "a8d26899c02b200d58304ac23be95415b2a03add2e6eefa7b77ea3aa2fed3181",
+      "stdout": "out = [11.0, 22.0, -1.0]",
+      "ptx": "//\n// Generated by LLVM NVPTX Back-End\n//\n\n.version 6.0\n.target sm_70\n.address_size 64\n\n\t// .globl\t_ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx\n.common .global .align 8 .u64 _ZN08NumbaEnv10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx;\n\n.visible .entry _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx(\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_0,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_1,\n\t.param .u64 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_2,\n\t.param .u64 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_3,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4,\n\t.param .u64 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_5,\n\t.param .u64 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_6,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_7,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_8,\n\t.param .u64 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_9,\n\t.param .u64 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_10,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11,\n\t.param .u64 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_12,\n\t.param .u64 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_13,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_14,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_15,\n\t.param .u64 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_16,\n\t.param .u64 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_17,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18,\n\t.param .u64 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_19,\n\t.param .u64 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_20,\n\t.param .u64 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21\n)\n{\n\t.reg .pred \t%p<2>;\n\t.reg .b32 \t%r<7>;\n\t.reg .b64 \t%rd<12>;\n\n\tld.param.b64 \t%rd5, [_ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21];\n\tld.param.b64 \t%rd4, [_ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18];\n\tld.param.b64 \t%rd3, [_ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11];\n\tld.param.b64 \t%rd2, [_ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4];\n\tmov.u32 \t%r1, %tid.x;\n\tcvt.u64.u32 \t%rd6, %r1;\n\tmov.u32 \t%r2, %ntid.x;\n\tmov.u32 \t%r3, %ctaid.x;\n\tmul.wide.u32 \t%rd7, %r2, %r3;\n\tadd.s64 \t%rd1, %rd7, %rd6;\n\tsetp.ge.s64 \t%p1, %rd1, %rd5;\n\t@%p1 bra \t$L__BB0_2;\n\tshl.b64 \t%rd8, %rd1, 2;\n\tadd.s64 \t%rd9, %rd2, %rd8;\n\tld.b32 \t%r4, [%rd9];\n\tadd.s64 \t%rd10, %rd3, %rd8;\n\tld.b32 \t%r5, [%rd10];\n\tadd.rn.f32 \t%r6, %r4, %r5;\n\tadd.s64 \t%rd11, %rd4, %rd8;\n\tst.b32 \t[%rd11], %r6;\n\tret;\n$L__BB0_2:\n\tret;\n\n}\n",
+      "expected": [
+        11,
+        22,
+        -1
+      ],
+      "observation": "GPGPU-Sim printed out[2] = -1. The input sum is 0. No thread covers this index in the open launch. The unchanged initial value differs from the sum. GPGPU-Sim printed out[0] = 11. The input sum is 11. The source maps this element to block 0, thread 0.",
+      "launch": [
+        1,
+        2
+      ],
+      "cancel": true,
+      "initial": -1
+    },
+    {
+      "name": "sentinel-covered",
+      "source": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(a, b, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        out[i] = a[i] + b[i]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    a_host = np.array([1, 2, 3], dtype=np.float32)\n    a = cuda.to_device(a_host)\n\n    b_host = np.array([10, 20, 30], dtype=np.float32)\n    b_host[-1] = -a_host[-1]\n    b = cuda.to_device(b_host)\n\n    out_host = np.full(3, -1, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[2, 2](a, b, out, 3)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n",
+      "sourceSha256": "ee4f4da7841c4c82e344a88e0f4752731f57084e08ac20822026022d73720e8c",
+      "stdout": "out = [11.0, 22.0, 0.0]",
+      "ptx": "//\n// Generated by LLVM NVPTX Back-End\n//\n\n.version 6.0\n.target sm_70\n.address_size 64\n\n\t// .globl\t_ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx\n.common .global .align 8 .u64 _ZN08NumbaEnv10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx;\n\n.visible .entry _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx(\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_0,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_1,\n\t.param .u64 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_2,\n\t.param .u64 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_3,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4,\n\t.param .u64 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_5,\n\t.param .u64 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_6,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_7,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_8,\n\t.param .u64 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_9,\n\t.param .u64 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_10,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11,\n\t.param .u64 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_12,\n\t.param .u64 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_13,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_14,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_15,\n\t.param .u64 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_16,\n\t.param .u64 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_17,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18,\n\t.param .u64 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_19,\n\t.param .u64 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_20,\n\t.param .u64 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21\n)\n{\n\t.reg .pred \t%p<2>;\n\t.reg .b32 \t%r<7>;\n\t.reg .b64 \t%rd<12>;\n\n\tld.param.b64 \t%rd5, [_ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21];\n\tld.param.b64 \t%rd4, [_ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18];\n\tld.param.b64 \t%rd3, [_ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11];\n\tld.param.b64 \t%rd2, [_ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4];\n\tmov.u32 \t%r1, %tid.x;\n\tcvt.u64.u32 \t%rd6, %r1;\n\tmov.u32 \t%r2, %ntid.x;\n\tmov.u32 \t%r3, %ctaid.x;\n\tmul.wide.u32 \t%rd7, %r2, %r3;\n\tadd.s64 \t%rd1, %rd7, %rd6;\n\tsetp.ge.s64 \t%p1, %rd1, %rd5;\n\t@%p1 bra \t$L__BB0_2;\n\tshl.b64 \t%rd8, %rd1, 2;\n\tadd.s64 \t%rd9, %rd2, %rd8;\n\tld.b32 \t%r4, [%rd9];\n\tadd.s64 \t%rd10, %rd3, %rd8;\n\tld.b32 \t%r5, [%rd10];\n\tadd.rn.f32 \t%r6, %r4, %r5;\n\tadd.s64 \t%rd11, %rd4, %rd8;\n\tst.b32 \t[%rd11], %r6;\n\tret;\n$L__BB0_2:\n\tret;\n\n}\n",
+      "expected": [
+        11,
+        22,
+        0
+      ],
+      "observation": "GPGPU-Sim printed out[2] = 0. The input sum is 0. The source maps this element to block 1, thread 0. GPGPU-Sim printed out[0] = 11. The input sum is 11. The source maps this element to block 0, thread 0.",
+      "launch": [
+        2,
+        2
+      ],
+      "cancel": true,
+      "initial": -1
+    }
+  ]
+}
