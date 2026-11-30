@@ -1,0 +1,8 @@
+"name","ts","dur","tid"
+"Run request",0,97700000,1
+"Reuse toolchain",1000000,0,2
+"Device-array request",2400000,0,2
+"Copy-to-device request",2900000,0,2
+"Copy-to-host request",3000000,0,2
+"Worker finished",95500000,0,2
+"Run completed",97700000,0,1

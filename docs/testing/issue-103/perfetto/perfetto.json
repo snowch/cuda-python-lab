@@ -1,0 +1,97 @@
+{
+  "version": "Perfetto v59.1-1e9c61e98 (1e9c61e9844affd7dccd3d42d9ea9f3a3d10cf6d)\nTrace Processor RPC API version: 14",
+  "binarySha256": "2434129a3af4dc9e2034a476f7b76447b490975213e301769310d3bd0d5d6458",
+  "sql": "SELECT s.name,s.ts,s.dur,t.tid FROM slice s LEFT JOIN thread_track tt ON s.track_id=tt.id LEFT JOIN thread t ON tt.utid=t.utid ORDER BY s.ts,s.id",
+  "imports": [
+    {
+      "file": "cancelled.json",
+      "sha256": "a03a53e208ef602d1c31319d57b3e701448fb34f5a403c72856070a4d028cbf7",
+      "status": "cancelled",
+      "complete": false,
+      "slices": 17,
+      "windowUs": 1350300,
+      "allSliceTimesAndTracksMatch": true,
+      "exit": 0
+    },
+    {
+      "file": "caught-compile-failure.json",
+      "sha256": "be2c250bb4a6c4ec6e13fa760c93fdec23142141ec658bf2080161e1e9eae73e",
+      "status": "completed",
+      "complete": true,
+      "slices": 19,
+      "windowUs": 1609800,
+      "allSliceTimesAndTracksMatch": true,
+      "exit": 0
+    },
+    {
+      "file": "changed.json",
+      "sha256": "7c22dcd841ef3175ef01bcb4353eae7d6f666dfad0e92f9f04491de12535c0e6",
+      "status": "completed",
+      "complete": true,
+      "slices": 18,
+      "windowUs": 476700,
+      "allSliceTimesAndTracksMatch": true,
+      "exit": 0
+    },
+    {
+      "file": "cold.json",
+      "sha256": "7732a6f1069b2f6e852feb0b27f92c9af044d730b94b9d83b38210603f7a89ea",
+      "status": "completed",
+      "complete": true,
+      "slices": 18,
+      "windowUs": 7277900,
+      "allSliceTimesAndTracksMatch": true,
+      "exit": 0
+    },
+    {
+      "file": "failure.json",
+      "sha256": "cc7dfd2b3f16e4dc844acffb7edf9899735cac0a9cd9532b74998a5375c715a4",
+      "status": "failed",
+      "complete": true,
+      "slices": 18,
+      "windowUs": 469600,
+      "allSliceTimesAndTracksMatch": true,
+      "exit": 0
+    },
+    {
+      "file": "recovered.json",
+      "sha256": "d32f46c439be1201c2bf444ce548960ae516b85d0f8b50a8d74217874bf19347",
+      "status": "completed",
+      "complete": true,
+      "slices": 18,
+      "windowUs": 6939300,
+      "allSliceTimesAndTracksMatch": true,
+      "exit": 0
+    },
+    {
+      "file": "repeated.json",
+      "sha256": "8783c32ee0dc1502102d0729754b66653f8424e1c234d945aef7fe5d173360c6",
+      "status": "completed",
+      "complete": true,
+      "slices": 20,
+      "windowUs": 2153400,
+      "allSliceTimesAndTracksMatch": true,
+      "exit": 0
+    },
+    {
+      "file": "staged-no-launch.json",
+      "sha256": "efc13cc2ca1b3dcad7cf1e0c984aafd7f8893955169aad6dd0fa425f76d06127",
+      "status": "completed",
+      "complete": true,
+      "slices": 7,
+      "windowUs": 97700,
+      "allSliceTimesAndTracksMatch": true,
+      "exit": 0
+    },
+    {
+      "file": "warm.json",
+      "sha256": "723eab6f686163fd3bbcd1502f281d66ec51e65bc1e5b78a71e9e1e6ac7aa925",
+      "status": "completed",
+      "complete": true,
+      "slices": 18,
+      "windowUs": 1140100,
+      "allSliceTimesAndTracksMatch": true,
+      "exit": 0
+    }
+  ]
+}

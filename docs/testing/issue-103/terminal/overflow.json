@@ -1,0 +1,1355 @@
+{
+  "traceEvents": [
+    {
+      "ph": "M",
+      "name": "process_name",
+      "pid": 1,
+      "tid": 0,
+      "args": {
+        "name": "CUDA Python Lab"
+      }
+    },
+    {
+      "ph": "M",
+      "name": "thread_name",
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "name": "Browser window"
+      }
+    },
+    {
+      "ph": "M",
+      "name": "thread_name",
+      "pid": 1,
+      "tid": 2,
+      "args": {
+        "name": "Python / functional simulator worker"
+      }
+    },
+    {
+      "ph": "X",
+      "name": "Run request",
+      "cat": "window",
+      "pid": 1,
+      "tid": 1,
+      "ts": 0,
+      "dur": 9548600,
+      "args": {
+        "version": 1,
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "caseId": "three",
+        "sourceSha256": "94e4bc58464d8c449a8b7eae02dc1d19313ddde1618dae9ae908f002602a51b8",
+        "status": "completed",
+        "complete": false,
+        "overflow": true,
+        "clock": "performance-time-origin-relative-us",
+        "provenance": "Browser monotonic clock; worker functional simulator calls. Not GPU timestamps, physical DMA or simulated cycles."
+      }
+    },
+    {
+      "ph": "i",
+      "s": "t",
+      "name": "Run completed",
+      "cat": "window",
+      "pid": 1,
+      "tid": 1,
+      "ts": 9548600,
+      "args": {
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "complete": false
+      }
+    },
+    {
+      "name": "Load toolchain",
+      "cat": "runtime",
+      "pid": 1,
+      "tid": 2,
+      "ts": 219400,
+      "ph": "X",
+      "dur": 9206900,
+      "args": {
+        "seq": 1,
+        "kind": "runtimeLoad",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "outcome": "ok"
+      }
+    },
+    {
+      "name": "Device-array request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9428900,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 2,
+        "kind": "allocate",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9429400,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 3,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9429600,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 4,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9429600,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 5,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9433800,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 6,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9434100,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 7,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9434100,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 8,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9434300,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 9,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9434400,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 10,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9434400,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 11,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9434500,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 12,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9434500,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 13,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9434600,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 14,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9434600,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 15,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9434700,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 16,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9434800,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 17,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9434900,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 18,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9435000,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 19,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9435000,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 20,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9435100,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 21,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9435100,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 22,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9435100,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 23,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9435200,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 24,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9435200,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 25,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9435300,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 26,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9435300,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 27,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9435300,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 28,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9435400,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 29,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9435500,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 30,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9435500,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 31,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9435600,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 32,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9435600,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 33,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9435700,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 34,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9435800,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 35,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9435800,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 36,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9435800,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 37,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9435900,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 38,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9436000,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 39,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9436000,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 40,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9436100,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 41,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9436200,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 42,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9436200,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 43,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9436300,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 44,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9436400,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 45,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9436500,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 46,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9436500,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 47,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9436600,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 48,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9436600,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 49,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9436700,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 50,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9436700,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 51,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9436900,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 52,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9436900,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 53,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9436900,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 54,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9437000,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 55,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9437000,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 56,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9437100,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 57,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9437100,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 58,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9437200,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 59,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9437300,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 60,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9437300,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 61,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9437400,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 62,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9437400,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 63,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9437500,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 64,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9437600,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 65,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9437700,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 66,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9446200,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 67,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9446200,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 68,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9446200,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 69,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9446300,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 70,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9446500,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 71,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9446500,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 72,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9446500,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 73,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9446600,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 74,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9446700,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 75,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9446700,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 76,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9446700,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 77,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9446700,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 78,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9446700,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 79,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 9446800,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 80,
+        "kind": "uploadRequest",
+        "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+        "bytes": 12,
+        "buffer": 0
+      }
+    }
+  ],
+  "displayTimeUnit": "ms",
+  "metadata": {
+    "version": 1,
+    "runId": "f7ae4183-c97b-44bf-a0c5-09ffefc7995e",
+    "caseId": "three",
+    "sourceSha256": "94e4bc58464d8c449a8b7eae02dc1d19313ddde1618dae9ae908f002602a51b8",
+    "status": "completed",
+    "complete": false,
+    "overflow": true,
+    "clock": "performance-time-origin-relative-us",
+    "provenance": "Browser monotonic clock; worker functional simulator calls. Not GPU timestamps, physical DMA or simulated cycles."
+  }
+}

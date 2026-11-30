@@ -1,0 +1,37 @@
+{
+  "version": "Perfetto v59.1-1e9c61e98 (1e9c61e9844affd7dccd3d42d9ea9f3a3d10cf6d)\nTrace Processor RPC API version: 14",
+  "binarySha256": "2434129a3af4dc9e2034a476f7b76447b490975213e301769310d3bd0d5d6458",
+  "sql": "SELECT s.name,s.ts,s.dur,t.tid FROM slice s LEFT JOIN thread_track tt ON s.track_id=tt.id LEFT JOIN thread t ON tt.utid=t.utid ORDER BY s.ts,s.id",
+  "imports": [
+    {
+      "file": "cancelled.json",
+      "sha256": "6e246a1e535813f5b3296ea0a0af8f6a88554afc111def21be266504cef6c3db",
+      "status": "cancelled",
+      "complete": false,
+      "slices": 3,
+      "windowUs": 471900,
+      "allSliceTimesAndTracksMatch": true,
+      "exit": 0
+    },
+    {
+      "file": "failed.json",
+      "sha256": "3d5251a287722f41168682160e45863763ee40f608d3eb564888c89d9cef23d1",
+      "status": "failed",
+      "complete": true,
+      "slices": 4,
+      "windowUs": 217100,
+      "allSliceTimesAndTracksMatch": true,
+      "exit": 0
+    },
+    {
+      "file": "overflow.json",
+      "sha256": "1c2658f72e8e1e62b7786b83f4f2ed62061b4a2fcde663756148253461e874ba",
+      "status": "completed",
+      "complete": false,
+      "slices": 82,
+      "windowUs": 9548600,
+      "allSliceTimesAndTracksMatch": true,
+      "exit": 0
+    }
+  ]
+}

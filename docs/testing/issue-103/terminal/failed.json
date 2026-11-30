@@ -1,0 +1,105 @@
+{
+  "traceEvents": [
+    {
+      "ph": "M",
+      "name": "process_name",
+      "pid": 1,
+      "tid": 0,
+      "args": {
+        "name": "CUDA Python Lab"
+      }
+    },
+    {
+      "ph": "M",
+      "name": "thread_name",
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "name": "Browser window"
+      }
+    },
+    {
+      "ph": "M",
+      "name": "thread_name",
+      "pid": 1,
+      "tid": 2,
+      "args": {
+        "name": "Python / functional simulator worker"
+      }
+    },
+    {
+      "ph": "X",
+      "name": "Run request",
+      "cat": "window",
+      "pid": 1,
+      "tid": 1,
+      "ts": 0,
+      "dur": 217100,
+      "args": {
+        "version": 1,
+        "runId": "e5abc33a-4115-4442-9f6a-f9b48b667fdc",
+        "caseId": "three",
+        "sourceSha256": "f0c075c21ce596a180ad9dd9b1fa171be23ef16d5b0006a88464b269649dc6b0",
+        "status": "failed",
+        "complete": true,
+        "overflow": false,
+        "clock": "performance-time-origin-relative-us",
+        "provenance": "Browser monotonic clock; worker functional simulator calls. Not GPU timestamps, physical DMA or simulated cycles."
+      }
+    },
+    {
+      "ph": "i",
+      "s": "t",
+      "name": "Run failed",
+      "cat": "window",
+      "pid": 1,
+      "tid": 1,
+      "ts": 217100,
+      "args": {
+        "runId": "e5abc33a-4115-4442-9f6a-f9b48b667fdc",
+        "complete": true
+      }
+    },
+    {
+      "name": "Reuse toolchain",
+      "cat": "runtime",
+      "pid": 1,
+      "tid": 2,
+      "ts": 6000,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 1,
+        "kind": "runtimeReuse",
+        "runId": "e5abc33a-4115-4442-9f6a-f9b48b667fdc"
+      }
+    },
+    {
+      "name": "Worker finished",
+      "cat": "runtime",
+      "pid": 1,
+      "tid": 2,
+      "ts": 213400,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 2,
+        "kind": "finish",
+        "runId": "e5abc33a-4115-4442-9f6a-f9b48b667fdc",
+        "outcome": "failed"
+      }
+    }
+  ],
+  "displayTimeUnit": "ms",
+  "metadata": {
+    "version": 1,
+    "runId": "e5abc33a-4115-4442-9f6a-f9b48b667fdc",
+    "caseId": "three",
+    "sourceSha256": "f0c075c21ce596a180ad9dd9b1fa171be23ef16d5b0006a88464b269649dc6b0",
+    "status": "failed",
+    "complete": true,
+    "overflow": false,
+    "clock": "performance-time-origin-relative-us",
+    "provenance": "Browser monotonic clock; worker functional simulator calls. Not GPU timestamps, physical DMA or simulated cycles."
+  }
+}

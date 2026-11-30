@@ -1,0 +1,153 @@
+{
+  "traceEvents": [
+    {
+      "ph": "M",
+      "name": "process_name",
+      "pid": 1,
+      "tid": 0,
+      "args": {
+        "name": "CUDA Python Lab"
+      }
+    },
+    {
+      "ph": "M",
+      "name": "thread_name",
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "name": "Browser window"
+      }
+    },
+    {
+      "ph": "M",
+      "name": "thread_name",
+      "pid": 1,
+      "tid": 2,
+      "args": {
+        "name": "Python / functional simulator worker"
+      }
+    },
+    {
+      "ph": "X",
+      "name": "Run request",
+      "cat": "window",
+      "pid": 1,
+      "tid": 1,
+      "ts": 0,
+      "dur": 97700,
+      "args": {
+        "version": 1,
+        "runId": "7af4f46a-567a-4ed7-a485-0b9c966f21ad",
+        "caseId": "three",
+        "sourceSha256": "565d3249cf16c4a847d71db5210ef51dad452069fd83819b181e8ac8e056a423",
+        "status": "completed",
+        "complete": true,
+        "overflow": false,
+        "clock": "performance-time-origin-relative-us",
+        "provenance": "Browser monotonic clock; worker functional simulator calls. Not GPU timestamps, physical DMA or simulated cycles."
+      }
+    },
+    {
+      "ph": "i",
+      "s": "t",
+      "name": "Run completed",
+      "cat": "window",
+      "pid": 1,
+      "tid": 1,
+      "ts": 97700,
+      "args": {
+        "runId": "7af4f46a-567a-4ed7-a485-0b9c966f21ad",
+        "complete": true
+      }
+    },
+    {
+      "name": "Reuse toolchain",
+      "cat": "runtime",
+      "pid": 1,
+      "tid": 2,
+      "ts": 1000,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 1,
+        "kind": "runtimeReuse",
+        "runId": "7af4f46a-567a-4ed7-a485-0b9c966f21ad"
+      }
+    },
+    {
+      "name": "Device-array request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 2400,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 2,
+        "kind": "allocate",
+        "runId": "7af4f46a-567a-4ed7-a485-0b9c966f21ad",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 2900,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 3,
+        "kind": "uploadRequest",
+        "runId": "7af4f46a-567a-4ed7-a485-0b9c966f21ad",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-host request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 3000,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 4,
+        "kind": "readRequest",
+        "runId": "7af4f46a-567a-4ed7-a485-0b9c966f21ad",
+        "bytes": 12,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Worker finished",
+      "cat": "runtime",
+      "pid": 1,
+      "tid": 2,
+      "ts": 95500,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 5,
+        "kind": "finish",
+        "runId": "7af4f46a-567a-4ed7-a485-0b9c966f21ad",
+        "outcome": "ok"
+      }
+    }
+  ],
+  "displayTimeUnit": "ms",
+  "metadata": {
+    "version": 1,
+    "runId": "7af4f46a-567a-4ed7-a485-0b9c966f21ad",
+    "caseId": "three",
+    "sourceSha256": "565d3249cf16c4a847d71db5210ef51dad452069fd83819b181e8ac8e056a423",
+    "status": "completed",
+    "complete": true,
+    "overflow": false,
+    "clock": "performance-time-origin-relative-us",
+    "provenance": "Browser monotonic clock; worker functional simulator calls. Not GPU timestamps, physical DMA or simulated cycles."
+  }
+}

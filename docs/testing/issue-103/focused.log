@@ -1,0 +1,11 @@
+✔ bounded, ordered traces have actual measured intervals, identities and terminal status (6.218502ms)
+✔ real Lesson 2 timeline: cold/warm, launch edit, requests, cache reuse, failures, cancellation and local JSON (26605.154266ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 26920.13766
