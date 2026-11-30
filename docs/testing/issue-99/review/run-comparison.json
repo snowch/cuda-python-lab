@@ -1,0 +1,220 @@
+{
+  "validRuns": 5,
+  "independentOutputCount": 37,
+  "results": [
+    {
+      "caseId": "full",
+      "fallback": -1,
+      "sourceSha256": "7414e63617c90a626fc3898681633908ee5344e5c6fa69c30f913f538bb92101",
+      "expected": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        7,
+        4
+      ],
+      "actual": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        7,
+        4
+      ],
+      "newRunId": "d6164330-94c4-4448-a6d8-ceb69d71e0c2",
+      "launch": {
+        "ordinal": 1,
+        "kernel": "kernel",
+        "grid": [
+          2,
+          1,
+          1
+        ],
+        "block": [
+          4,
+          1,
+          1
+        ],
+        "totalThreads": 8
+      },
+      "ptxSha256": "affdb26a2f52e13a8166afc8ca7212cf49a76d300ac7ad0fe72096482fe54329",
+      "priorPtxIdentical": true,
+      "unchangedSourceAndStdout": true
+    },
+    {
+      "caseId": "partial",
+      "fallback": -1,
+      "sourceSha256": "50bf050636641f0db1fc2d69c46ad453bfe0782fc698fda2fae552b2efd871e4",
+      "expected": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        -1
+      ],
+      "actual": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        -1
+      ],
+      "newRunId": "55d628ba-7350-4bbb-9351-0bb0d49e4f8b",
+      "launch": {
+        "ordinal": 1,
+        "kernel": "kernel",
+        "grid": [
+          2,
+          1,
+          1
+        ],
+        "block": [
+          4,
+          1,
+          1
+        ],
+        "totalThreads": 8
+      },
+      "ptxSha256": "2f5e3efd1419852e85fa665c86607980a82b4997cc68912a7e3c6ca532994adb",
+      "priorPtxIdentical": true,
+      "unchangedSourceAndStdout": true
+    },
+    {
+      "caseId": "partial",
+      "fallback": -9,
+      "sourceSha256": "ad16bd1ae6edbde755b509b8ce1281fe449a7ff9a164a6998f7174d48ab0f7c0",
+      "expected": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        -9
+      ],
+      "actual": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        -9
+      ],
+      "newRunId": "b9709593-77b6-44b0-8223-3051cb543321",
+      "launch": {
+        "ordinal": 1,
+        "kernel": "kernel",
+        "grid": [
+          2,
+          1,
+          1
+        ],
+        "block": [
+          4,
+          1,
+          1
+        ],
+        "totalThreads": 8
+      },
+      "ptxSha256": "2174244f8c9219b906544c8828f692f05b33b1099b73174e1e9662f8765ab92e",
+      "priorPtxIdentical": true,
+      "unchangedSourceAndStdout": true
+    },
+    {
+      "caseId": "full",
+      "fallback": -9,
+      "sourceSha256": "64c52004902574347f879a27944243a6b9b84acee771737b02b87195efaaf9dd",
+      "expected": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        7,
+        4
+      ],
+      "actual": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        7,
+        4
+      ],
+      "newRunId": "cdd7d8a0-608e-44e5-8c69-11b99097ce3b",
+      "launch": {
+        "ordinal": 1,
+        "kernel": "kernel",
+        "grid": [
+          2,
+          1,
+          1
+        ],
+        "block": [
+          4,
+          1,
+          1
+        ],
+        "totalThreads": 8
+      },
+      "ptxSha256": "ba9a0e62b7dec352998829d1cc198ab9f464cac5850cfe16bec246562421b1b5",
+      "priorPtxIdentical": true,
+      "unchangedSourceAndStdout": true
+    },
+    {
+      "caseId": "partial",
+      "fallback": -1,
+      "sourceSha256": "50bf050636641f0db1fc2d69c46ad453bfe0782fc698fda2fae552b2efd871e4",
+      "expected": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        -1
+      ],
+      "actual": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        -1
+      ],
+      "newRunId": "4f19af70-762a-4fdd-bd10-cad24442e05a",
+      "launch": {
+        "ordinal": 1,
+        "kernel": "kernel",
+        "grid": [
+          2,
+          1,
+          1
+        ],
+        "block": [
+          4,
+          1,
+          1
+        ],
+        "totalThreads": 8
+      },
+      "ptxSha256": "0686fcda8473ec3af647976300aa444f36437a25a37fdf60bc0fd5cb162113ce",
+      "priorPtxIdentical": true,
+      "unchangedSourceAndStdout": true
+    }
+  ]
+}

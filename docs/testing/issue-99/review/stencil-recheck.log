@@ -1,0 +1,13 @@
+✔ stencil validates every output, staged slot, consumer and barrier lane (3.394813ms)
+✔ the one-element model covers both boundary neighbors and rejects invalid input (0.470637ms)
+✔ stencil source identity distinguishes three starters and the exact shared edit (0.501794ms)
+✔ stencil step, direct selection, source gate and draft recovery work on a phone (2975.78209ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3323.463559

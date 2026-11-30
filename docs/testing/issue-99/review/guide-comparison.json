@@ -1,0 +1,26 @@
+{
+  "recordCount": 96,
+  "baselineSha256": "ec6b9f8291579dae1f752384dc20fafcb88667cdd298d6dd5b6c9b0a2557a306",
+  "replaySha256": "bd9be19a99059acd00727e6ea99bdcb5a43536c9fc4fa0c2916e6966b30e9c7e",
+  "stableFieldsMatch": true,
+  "changes": [
+    {
+      "record": 90,
+      "task": "barrier",
+      "changes": {
+        "action": {
+          "before": "Use the conceptual counterexample, not an executable edit. Identify the missing shared producer and absent barrier participant separately. Do not predict a defined faulty output.",
+          "after": "Use the conceptual examples, not executable edits. Identify the missing producer when lane 3 exits; compare a separate conditional barrier bypass by a still-live lane. Do not predict a barrier outcome or defined faulty output."
+        },
+        "evidence": {
+          "before": "Identify the missing producer and absent barrier participant separately. Do not run the invalid variant.",
+          "after": "Identify the missing producer when lane 3 exits. Contrast a still-live lane bypassing the common barrier with all slots written. Do not run the hypothetical variants."
+        },
+        "reasoning": {
+          "before": "Block 1 lane 3 would skip the write of slot[3] and the barrier. Lane 2 consumes that slot. No invalid kernel was executed.",
+          "after": "Block 1 lane 3 exits before writing slot[3], leaving lane 2 without its source value. Exit alone does not establish an invalid barrier. Separately a still-live lane bypassing the common barrier is a synchronization hazard even with all slots written. No hypothetical kernel was executed."
+        }
+      }
+    }
+  ]
+}

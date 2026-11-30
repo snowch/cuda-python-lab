@@ -1,5 +1,7 @@
 # Issue 99 — shared-slot producer, barrier, and consumer
 
+> **Historical submitted-revision evidence.** The independent reviewer corrected an oversimplification about exited threads versus live threads bypassing a barrier. See [the review correction and refreshed evidence](review/README.md) for the current technical explanation. The original raw evidence and screenshots below are preserved as an archive of the reviewed revision, not current guidance about barrier semantics.
+
 Application revision: `c856b8fb3d6ffb4dda89968cffde260ecb805b8d`. Baseline merged main: `e4b22acdb8cd0a64320024af90e8ad68932906b8` (#97). All code and UI changes are bounded to sync-debug except shared registration and a stronger existing notebook test for the new worked kernel.
 
 ## Acceptance evidence
