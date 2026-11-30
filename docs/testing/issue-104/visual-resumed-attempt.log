@@ -1,0 +1,17 @@
+Browser: 156.0.8078.79
+390-light journey complete
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.evaluate: TypeError: Cannot read properties of null (reading 'results')
+    at eval (eval at evaluate (:370:30), <anonymous>:1:59)
+    at UtilityScript.evaluate (<anonymous>:372:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at saved (/tmp/cuda104-visual.mjs:16:18)
+    at run (/tmp/cuda104-visual.mjs:18:21)
+    at /tmp/cuda104-visual.mjs:40:9 {
+  log: []
+}
+
+Node.js v24.22.3
