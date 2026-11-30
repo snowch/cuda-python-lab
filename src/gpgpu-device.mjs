@@ -1,5 +1,5 @@
 import createModuleSimulator from "./runtime/gpgpu-sim.mjs";
-import {launchRecord,snapshotLaunches} from "./launch-observation.mjs";
+import {normalizeDimensions,launchRecord,snapshotLaunches} from "./launch-observation.mjs";
 
 const encode = (value) => new TextEncoder().encode(value + "\0");
 const bufferLimit = 8 * 1024 * 1024;
@@ -140,12 +140,12 @@ export function openDevice(wasmModule, compile, status, createSimulator=createMo
     },
     launch(json) {
       const { source, kernel, signature, args, grid:requestedGrid, block:requestedBlock } = JSON.parse(json);
-      const record = launchRecord(launches.length+1,kernel,requestedGrid,requestedBlock);
-      const {grid,block,totalThreads} = record;
+      const grid = normalizeDimensions(requestedGrid), block = normalizeDimensions(requestedBlock);
       const product = (values) => values.reduce((n, part) => n * part, 1);
-      if (product(block) > 1024 || totalThreads > maxThreads) {
+      if (product(block) > 1024 || product(grid) * product(block) > maxThreads) {
         throw new Error("Launch up to 1,024 threads per block and 4,096 threads per browser launch.");
       }
+      const record = launchRecord(launches.length+1,kernel,grid,block);
       try {
         const entry = linked({ source, kernel, signature });
         const slots = args.flatMap((arg) => arg.buffer === undefined ? [arg] : [

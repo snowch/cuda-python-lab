@@ -40,7 +40,8 @@ test('device records only successful actual ABI arguments, in order, with defens
   assert.deepEqual(device.report(),{ptx:'',launched:0,launchReport:{version:1,launches:[]}});
   compileFail=true;assert.throws(()=>run('bad',2,2),/compile failed/);compileFail=false;
   linkFail=true;assert.throws(()=>run('bad',2,2),/rejected/);linkFail=false;
-  assert.throws(()=>run('bad',2,2048),/1,024/);assert.equal(actual.length,0);
+  assert.throws(()=>run('bad',2,2048),/1,024/);
+  assert.throws(()=>run('huge',[4096,4096,4096],[4096,4096,4096]),/1,024/);assert.equal(actual.length,0);
   run('add',2,2);fail=true;assert.throws(()=>run('bad',1,4),/could not launch/);fail=false;
   run('next',[1,2,1],[2,1]);
   const report=device.report();
