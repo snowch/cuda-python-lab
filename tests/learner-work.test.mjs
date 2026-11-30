@@ -296,10 +296,17 @@ test('legacy v1 work and stale per-window handoff import once without replacing 
 
 test('full history leaves the next edit pending until a learner frees space', async t => {
   const url = await serveBuild(t), browser = await launchChromium(t), context = await browser.newContext();
-  const a = await open(context,url), b = await open(context,url);
   const path = ['caseAnswers','vector-add','partial-32'];
   const history = Array.from({length:16}, (_,i) => ({path, id:String(i), value:'earlier '+i, savedAt:'2025-01-01T00:00:00Z'}));
-  await a.evaluate(({key,history}) => localStorage.setItem(key,JSON.stringify({recoveryCopies:history})), {key:workKey,history});
+  // Seed the old selected case and full history before the first transaction.
+  // Selecting a legacy case in a fresh fixture creates a durable case write;
+  // injecting raw v1 data after that write no longer represents a full history.
+  await context.addInitScript(({key,history})=>{
+    if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({cases:{'vector-add':0},recoveryCopies:history}));
+  },{key:workKey,history});
+  const a = await open(context,url), b = await open(context,url);
+  assert.equal(await a.locator('#case').inputValue(),'0');
+  assert.deepEqual((await durable(a)).recoveryCopies,history);
   await answer(a).fill('Already durable'); await saved(a);
   await answer(b).fill('Incoming edit');
   await status(b).filter({hasText:'Recovery copies are full'}).waitFor();
