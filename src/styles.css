@@ -823,3 +823,10 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
 @media(min-width:800px) { .inspector-placement { grid-template-columns:repeat(2,minmax(0,1fr)); } .inspector-values { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 
 .inspector-host { display:grid; gap:.2rem; padding:.55rem; border:1px solid var(--line); border-radius:6px; margin:.65rem 0 .45rem; background:var(--soft); }
+
+/* Compact logical focus; keep the separate launch-wide statistics disclosure. */
+.inspector-values.inspector-local { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.15rem .65rem; margin:.35rem 0; }
+.inspector-local > div { display:flex; align-items:baseline; justify-content:space-between; gap:.3rem; padding:.22rem 0; font-size:.9rem; }
+.inspector-local dt { min-width:0; overflow-wrap:anywhere; }
+.inspector-local dd { font-weight:600; flex-shrink:0; }
+@media(min-width:800px) { .inspector-values.inspector-local { grid-template-columns:repeat(3,minmax(0,1fr)); } }

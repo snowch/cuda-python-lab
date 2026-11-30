@@ -33,9 +33,10 @@ export const inspectorIntroduction=`<div id="map-foundations" class="inspector-f
 </div>`;
 
 export const inspectorFields=`<div id="inspector-fields" hidden>
-  <h3>Selected logical thread · source-level model</h3>
-  <dl id="inspector-values" class="inspector-values"></dl>
-  <p class="editor-note">These local values follow the open Python and selected thread. They are not values captured by a debugger; the highlighted line is a source explanation, not instruction stepping.</p>
+  <h3 id="inspector-focus-title">Selected logical thread · source-level model</h3>
+  <dl id="inspector-values" class="inspector-values inspector-local" aria-labelledby="inspector-focus-title"></dl>
+  <p id="inspector-no-owner" hidden></p>
+  <p class="editor-note">Source model, not captured debugger state. The highlighted line explains the source, not instruction stepping.</p>
   <details id="inspector-statistics"><summary>Launch Statistics · source-derived</summary>
     <p>The launch uses only x. CUDA also has y and z dimensions; unused dimensions have size 1. Dimensions are shown as (x, y, z).</p>
     <dl id="inspector-launch-values" class="inspector-values"></dl>
@@ -66,5 +67,11 @@ export function renderInspector(root,p,cell){
   get('inspector-inputs').textContent=`The open program supplies a = [${p.a.join(', ')}], b = [${p.b.join(', ')}], and out initially [${Array(p.n).fill(p.initial).join(', ')}].`;
   get('inspector-coverage').textContent=stats.launched>p.n?`There are ${stats.launched} launched threads but only ${p.n} positions; the last thread (index ${stats.launched-1}) has no valid destination.`:stats.launched<p.n?`Only ${stats.launched} threads launch. The last position is missing a writer; unlike a thread whose guard is false, no thread even reaches its guard.`:`Every launched thread has a valid destination.`;
   fields(get('inspector-launch-values'),[['Kernel',stats.kernel],['Grid dimensions',`(${stats.grid.join(', ')})`],['Block dimensions',`(${stats.block.join(', ')})`],['Threads per block',stats.threadsPerBlock],['Total launched threads',stats.launched],['In bounds',stats.inBounds],['Skip access',stats.skips]]);
-  if(cell)fields(get('inspector-values'),[['blockIdx.x',cell.block??'No owner'],['blockDim.x',p.width],['threadIdx.x',cell.local??'No owner'],['i / cuda.grid(1)',cell.block===null?'Not evaluated':cell.index],['n',p.n],['i < n',cell.guard===null?'Not evaluated':String(cell.guard)],['Read / write',cell.guard?`a[${cell.index}] + b[${cell.index}] → out[${cell.index}]`:cell.guard===null?'No launched thread':'No read or write']]);
+  if (!cell) return;
+  const owner=cell.block!==null;
+  get('inspector-focus-title').textContent=owner?'Selected logical thread · source-level model':`Selected output ${cell.index} · no launched owner`;
+  get('inspector-values').hidden=!owner;
+  get('inspector-no-owner').hidden=owner;
+  get('inspector-no-owner').textContent=owner?'':`No thread-local coordinates or guard were evaluated for this position. The launch-wide dimensions are in Launch Statistics.`;
+  fields(get('inspector-values'),owner?[['blockIdx.x',cell.block],['blockDim.x',p.width],['threadIdx.x',cell.local],['i / cuda.grid(1)',cell.index],['n',p.n],['i < n',String(cell.guard)]]:[]);
 }

@@ -31,7 +31,7 @@ export const mapperMarkup=`<section class="value-trace thread-map" aria-labelled
 
 export const mapperPractical=`<div id="map-inputs">
   <h3>Change the launch and test a missing write</h3>
-  <ol id="map-small-tasks" hidden><li>Run the three-element starter. Predict the three sums first.</li><li>Apply 1 × 4, then Run. The same four global indices are grouped differently. Does the printed array change?</li><li>Apply 1 × 2, then Run. Which output still has its initial value because it has no launched owner?</li></ol>
+  <ol id="map-small-tasks" hidden><li>Predict the three sums, then Run the three-element starter.</li><li>Choose <strong>1 × 4</strong>, select <strong>Apply edits to Python</strong>, predict the output, then select <strong>Run</strong>. The same four global indices are grouped differently. Does the printed array change?</li><li>Choose <strong>1 × 2</strong>, select <strong>Apply edits to Python</strong>, predict the output, then select <strong>Run</strong>. Which output still has its initial value because it has no launched owner?</li></ol>
   <div id="map-small-launch" class="inspector-launch-options" role="group" aria-label="Choose a launch to prepare" hidden></div>
   <ol id="map-legacy-tasks"><li>Choose a 33-element starter case. Compare 2 × 32 with 3 × 16. Apply each launch, predict the last output value and its source owner, then run it.</li>
   <li>Try 1 × 32. Choose opposite last inputs so their sum is zero. Start output at zero, apply and run. Can the printed zero alone prove a write?</li>
@@ -40,7 +40,7 @@ export const mapperPractical=`<div id="map-inputs">
     <details id="map-diagnostic"><summary>Optional · can zero hide a missing write?</summary><p id="map-diagnostic-note">Zero can be a correct sum or an unchanged initial value. After trying the insufficient launch, make the last input pair sum to zero. Run with output starting at zero, then use −1 as a marker (sentinel). Compare with a launch that covers all three positions.</p><label>Last input pair<select id="map-pair"><option value="starter">Starter values</option><option value="cancel">Opposite values (sum zero)</option></select></label>
     <label>Initial output per element<select id="map-initial"><option value="0">0</option><option value="-1">−1 (sentinel)</option></select></label></details></div>
   <p id="map-preview" tabindex="-1"></p><button class="button" type="button" id="map-apply">Apply edits to Python</button>
-  <p>The preview changes Python only when you apply it. Undo preparation can reopen your previous program.</p>
+  <p>Choosing a launch previews the proposed edit; Python is unchanged until you select Apply edits to Python. Undo preparation can reopen your previous program.</p>
   <button type="button" class="trace-link" id="map-undo" hidden>Review undo scope</button>
 </div>`;
 

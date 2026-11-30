@@ -52,7 +52,7 @@ export function mapPrediction(p) {
   if (!p) return {question:'What do you expect your edited vector program to print?',
     evidence:'These edits are outside the ownership model. Follow the Python code and compare your prediction with its printed output.'};
   if(p.n===3)return {question:`With 3 elements, ${p.blocks} ${p.blocks===1?'block':'blocks'} × ${p.width} threads, what will out print? Which index, if any, has no launched owner?`,
-    evidence:`The inputs are [${p.a.join(', ')}] and [${p.b.join(', ')}]. Output starts at ${p.initial}. Use the logical indices and bounds check above; Run prints the actual result.`};
+    evidence:`The inputs are [${p.a.join(', ')}] and [${p.b.join(', ')}]. Output starts at ${p.initial}. Use the logical indices and bounds guard to predict the actual result.`};
   const last=p.n-1;
   return {question:'With '+p.n+' elements, '+p.blocks+' '+(p.blocks===1?'block':'blocks')+' × '+p.width+' threads, who can write out['+last+']? How many threads skip the store?',
     evidence:'The last inputs are '+p.a[last]+' and '+p.b[last]+'. Output starts at '+p.initial+'. Predict the last value, then Run. The Console prints the array. Ownership and coverage come from the source.'};
