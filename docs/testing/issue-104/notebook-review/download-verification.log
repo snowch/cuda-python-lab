@@ -1,0 +1,37 @@
+custom-uninferred.ipynb source SHA256 d26b14d0b01bdef15fbe1887a6949c0d1151892b144986ea79739b62a12a29c1
+  cell 0: **Starter case (reference only)** · Three elements · 2 blocks of 2 · `three`
+  cell 0: **Current exported launch (from source)** · Not inferred for custom Python. Inspect the launch in your exported program.
+  cell 3: **Starter case (reference only)** · Three elements · 2 blocks of 2 · `three`
+  cell 3: **Current exported launch (from source)** · Not inferred for custom Python. Inspect the launch in your exported program.
+  CPU-only assessment of supplied reference array: unassessed
+insufficient-1x2.ipynb source SHA256 57ee3039a41247063b9ee001ea180f0a021a0e18f635ca18e2c57c7e57ff3ffe
+  cell 0: **Starter case (reference only)** · Three elements · 2 blocks of 2 · `three`
+  cell 0: **Current exported launch (from source)** · 1 block × 2 threads
+  cell 3: **Starter case (reference only)** · Three elements · 2 blocks of 2 · `three`
+  cell 3: **Current exported launch (from source)** · 1 block × 2 threads
+regrouped-1x4.ipynb source SHA256 610c761974201f393061f67eb32c418542638e603e5d3670da76947d9853ac15
+  cell 0: **Starter case (reference only)** · Three elements · 2 blocks of 2 · `three`
+  cell 0: **Current exported launch (from source)** · 1 block × 4 threads
+  cell 3: **Starter case (reference only)** · Three elements · 2 blocks of 2 · `three`
+  cell 3: **Current exported launch (from source)** · 1 block × 4 threads
+restored-2x2.ipynb source SHA256 e1144f020192bb79efa11280419aa14b7e791edd7582bf404dfff3c530e0326c
+  cell 0: **Starter case (reference only)** · Three elements · 2 blocks of 2 · `three`
+  cell 0: **Current exported launch (from source)** · 2 blocks × 2 threads
+  cell 3: **Starter case (reference only)** · Three elements · 2 blocks of 2 · `three`
+  cell 3: **Current exported launch (from source)** · 2 blocks × 2 threads
+starter-2x2.ipynb source SHA256 e1144f020192bb79efa11280419aa14b7e791edd7582bf404dfff3c530e0326c
+  cell 0: **Starter case (reference only)** · Three elements · 2 blocks of 2 · `three`
+  cell 0: **Current exported launch (from source)** · 2 blocks × 2 threads
+  cell 3: **Starter case (reference only)** · Three elements · 2 blocks of 2 · `three`
+  cell 3: **Current exported launch (from source)** · 2 blocks × 2 threads
+undo-1x4.ipynb source SHA256 610c761974201f393061f67eb32c418542638e603e5d3670da76947d9853ac15
+  cell 0: **Starter case (reference only)** · Three elements · 2 blocks of 2 · `three`
+  cell 0: **Current exported launch (from source)** · 1 block × 4 threads
+  cell 3: **Starter case (reference only)** · Three elements · 2 blocks of 2 · `three`
+  cell 3: **Current exported launch (from source)** · 1 block × 4 threads
+unseen-1x1.ipynb source SHA256 b7613a0a2a12737e3d6419b98b63c998e9a7abff681b23bc23d83a4c2b5ef8f6
+  cell 0: **Starter case (reference only)** · Three elements · 2 blocks of 2 · `three`
+  cell 0: **Current exported launch (from source)** · 1 block × 1 thread
+  cell 3: **Starter case (reference only)** · Three elements · 2 blocks of 2 · `three`
+  cell 3: **Current exported launch (from source)** · 1 block × 1 thread
+7/7 actual browser downloads validated; Python sources compile; no physical CUDA execution claimed

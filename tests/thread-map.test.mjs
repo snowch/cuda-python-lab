@@ -3,7 +3,7 @@ import test from 'node:test';
 import {readFile} from 'node:fs/promises';
 import {standaloneProgram} from '../src/host-program.mjs';
 import {lessons} from '../src/course.mjs';
-import {coverage,describeCellObservation,locateThread,vectorPrograms} from '../src/thread-map-model.mjs';
+import {debugComparison,coverage,describeCellObservation,locateThread,vectorPrograms} from '../src/thread-map-model.mjs';
 import {launchChromium,serveBuild} from './browser-support.mjs';
 
 const slug='vector-add', fixtures=lessons[slug].cases;
@@ -12,7 +12,7 @@ const kernel=await readFile(new URL('../src/kernels/vector-add.py',import.meta.u
 test('logical owners agree with an independent enumeration of every block, local thread and cell',()=>{
   for(const f of fixtures) {
     const starter=standaloneProgram(kernel,f), programs=vectorPrograms(starter,f);
-    assert.equal(programs.size,12);
+    assert.equal(programs.size,16);
     assert.ok(programs.has(starter));
     assert.ok(!programs.has(starter+'# unknown'));
     for(const p of programs.values()){
@@ -36,6 +36,26 @@ test('logical owners agree with an independent enumeration of every block, local
       assert.throws(()=>locateThread(p,'thread',visits.length),RangeError);
       assert.throws(()=>locateThread(p,'element',-1),RangeError);
     }
+  }
+});
+
+test('debug reference is independent of coverage and binds only a successful current run',()=>{
+  const f=fixtures[0],starter=standaloneProgram(kernel,f),programs=vectorPrograms(starter,f);
+  for(const p of programs.values()){
+    const reference=p.a.map((a,i)=>a+p.b[i]);
+    const printed=reference.map((v,i)=>i<p.blocks*p.width?v:p.initial);
+    const result={source:p.source,caseId:f.id,runId:'run-abc',status:'Ran in GPGPU-Sim.',output:'out = '+JSON.stringify(printed)};
+    const compare=(state={result},source=p.source,caseId=f.id)=>debugComparison(p,state,source,caseId);
+    const actual=compare();
+    assert.deepEqual(actual,{state:'compared',expected:reference,actual:printed,first:reference.findIndex((v,i)=>v!==printed[i]),uncovered:[0,1,2].filter(i=>i>=p.blocks*p.width)});
+    assert.equal(compare({result,busy:true}).state,'pending');
+    assert.equal(compare({result,failure:true}).state,'failed');
+    assert.equal(compare({result,cancelled:true}).state,'cancelled');
+    assert.equal(compare({result},p.source+'# edit').state,'stale');
+    assert.equal(compare({result},p.source,'old').state,'stale');
+    for(const change of [{output:'out = [1,2]'}, {output:'out = [1,2,null]'}, {runId:undefined},{status:'Python finished'}])assert.equal(compare({result:{...result,...change}}).state,'unavailable');
+    assert.equal(compare({result:{...result,error:true}}).state,'failed');
+    assert.equal(debugComparison(null,{result},p.source,f.id).state,'custom');
   }
 });
 

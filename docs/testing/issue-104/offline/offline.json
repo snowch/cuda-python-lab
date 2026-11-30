@@ -1,0 +1,1781 @@
+{
+  "commit": "4678f63054e7e0a1815c6fba9b51521f9670ee53",
+  "release": "50548a7ef956a1e19e2577969756d05b03de0ccbe43e3a501efb2574735d043e",
+  "runs": [
+    {
+      "source": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(a, b, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        out[i] = a[i] + b[i]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    a_host = np.array([1, 2, 3], dtype=np.float32)\n    a = cuda.to_device(a_host)\n\n    b_host = np.array([10, 20, 30], dtype=np.float32)\n    b = cuda.to_device(b_host)\n\n    out_host = np.zeros(3, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[2, 2](a, b, out, 3)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n",
+      "caseId": "three",
+      "runId": "c3dfb9a7-ccb2-49b8-ae85-88eab2b833c0",
+      "executionTrace": {
+        "version": 1,
+        "runId": "c3dfb9a7-ccb2-49b8-ae85-88eab2b833c0",
+        "caseId": "three",
+        "clock": "performance-time-origin-relative-us",
+        "elapsedUs": 6569900,
+        "status": "completed",
+        "complete": true,
+        "overflow": false,
+        "events": [
+          {
+            "seq": 1,
+            "kind": "runtimeLoad",
+            "ts": 67100,
+            "dur": 4550200,
+            "outcome": "ok"
+          },
+          {
+            "seq": 2,
+            "kind": "toDevice",
+            "ts": 4622100,
+            "bytes": 12,
+            "buffer": 0
+          },
+          {
+            "seq": 3,
+            "kind": "toDevice",
+            "ts": 4622600,
+            "bytes": 12,
+            "buffer": 1
+          },
+          {
+            "seq": 4,
+            "kind": "toDevice",
+            "ts": 4622800,
+            "bytes": 12,
+            "buffer": 2
+          },
+          {
+            "seq": 5,
+            "kind": "compile",
+            "ts": 4624400,
+            "dur": 686800,
+            "outcome": "ok",
+            "compileId": 1
+          },
+          {
+            "seq": 6,
+            "kind": "load",
+            "ts": 5311400,
+            "dur": 1123900,
+            "outcome": "ok",
+            "compileId": 1
+          },
+          {
+            "seq": 7,
+            "kind": "allocateSim",
+            "ts": 6435600,
+            "dur": 0,
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 0
+          },
+          {
+            "seq": 8,
+            "kind": "uploadSim",
+            "ts": 6435700,
+            "dur": 1200,
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 0
+          },
+          {
+            "seq": 9,
+            "kind": "allocateSim",
+            "ts": 6437000,
+            "dur": 0,
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 1
+          },
+          {
+            "seq": 10,
+            "kind": "uploadSim",
+            "ts": 6437200,
+            "dur": 0,
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 1
+          },
+          {
+            "seq": 11,
+            "kind": "allocateSim",
+            "ts": 6437300,
+            "dur": 0,
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 2
+          },
+          {
+            "seq": 12,
+            "kind": "uploadSim",
+            "ts": 6437300,
+            "dur": 0,
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 2
+          },
+          {
+            "seq": 13,
+            "kind": "launch",
+            "ts": 6437700,
+            "dur": 25400,
+            "outcome": "ok",
+            "compileId": 1,
+            "launch": 1,
+            "grid": [
+              2,
+              1,
+              1
+            ],
+            "block": [
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "seq": 14,
+            "kind": "readRequest",
+            "ts": 6463900,
+            "bytes": 12,
+            "buffer": 2
+          },
+          {
+            "seq": 15,
+            "kind": "downloadSim",
+            "ts": 6464100,
+            "dur": 100,
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 2
+          },
+          {
+            "seq": 16,
+            "kind": "finish",
+            "ts": 6565800,
+            "outcome": "ok"
+          }
+        ]
+      },
+      "launchReport": {
+        "version": 1,
+        "launches": [
+          {
+            "ordinal": 1,
+            "kernel": "kernel",
+            "grid": [
+              2,
+              1,
+              1
+            ],
+            "block": [
+              2,
+              1,
+              1
+            ],
+            "totalThreads": 4
+          }
+        ],
+        "runId": "c3dfb9a7-ccb2-49b8-ae85-88eab2b833c0"
+      },
+      "output": "out = [11.0, 22.0, 33.0]",
+      "ptx": "//\n// Generated by LLVM NVPTX Back-End\n//\n\n.version 6.0\n.target sm_70\n.address_size 64\n\n\t// .globl\t_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx\n.common .global .align 8 .u64 _ZN08NumbaEnv10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx;\n\n.visible .entry _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx(\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_0,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_1,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_2,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_3,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_5,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_6,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_7,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_8,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_9,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_10,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_12,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_13,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_14,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_15,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_16,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_17,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_19,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_20,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21\n)\n{\n\t.reg .pred \t%p<2>;\n\t.reg .b32 \t%r<7>;\n\t.reg .b64 \t%rd<12>;\n\n\tld.param.b64 \t%rd5, [_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21];\n\tld.param.b64 \t%rd4, [_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18];\n\tld.param.b64 \t%rd3, [_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11];\n\tld.param.b64 \t%rd2, [_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4];\n\tmov.u32 \t%r1, %tid.x;\n\tcvt.u64.u32 \t%rd6, %r1;\n\tmov.u32 \t%r2, %ntid.x;\n\tmov.u32 \t%r3, %ctaid.x;\n\tmul.wide.u32 \t%rd7, %r2, %r3;\n\tadd.s64 \t%rd1, %rd7, %rd6;\n\tsetp.ge.s64 \t%p1, %rd1, %rd5;\n\t@%p1 bra \t$L__BB0_2;\n\tshl.b64 \t%rd8, %rd1, 2;\n\tadd.s64 \t%rd9, %rd2, %rd8;\n\tld.b32 \t%r4, [%rd9];\n\tadd.s64 \t%rd10, %rd3, %rd8;\n\tld.b32 \t%r5, [%rd10];\n\tadd.rn.f32 \t%r6, %r4, %r5;\n\tadd.s64 \t%rd11, %rd4, %rd8;\n\tst.b32 \t[%rd11], %r6;\n\tret;\n$L__BB0_2:\n\tret;\n\n}\n",
+      "error": false,
+      "status": "Ran in GPGPU-Sim.",
+      "sourceSha256": "e1144f020192bb79efa11280419aa14b7e791edd7582bf404dfff3c530e0326c",
+      "debugStatus": "All printed values match the independent reference.",
+      "reference": [
+        11,
+        22,
+        33
+      ]
+    },
+    {
+      "source": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(a, b, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        out[i] = a[i] + b[i]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    a_host = np.array([1, 2, 3], dtype=np.float32)\n    a = cuda.to_device(a_host)\n\n    b_host = np.array([10, 20, 30], dtype=np.float32)\n    b = cuda.to_device(b_host)\n\n    out_host = np.zeros(3, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[1, 2](a, b, out, 3)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n",
+      "caseId": "three",
+      "runId": "afba839f-16e8-49fc-b63c-5407638937ad",
+      "executionTrace": {
+        "version": 1,
+        "runId": "afba839f-16e8-49fc-b63c-5407638937ad",
+        "caseId": "three",
+        "clock": "performance-time-origin-relative-us",
+        "elapsedUs": 2183800,
+        "status": "completed",
+        "complete": true,
+        "overflow": false,
+        "events": [
+          {
+            "seq": 1,
+            "kind": "runtimeReuse",
+            "ts": 8600
+          },
+          {
+            "seq": 2,
+            "kind": "toDevice",
+            "ts": 12300,
+            "bytes": 12,
+            "buffer": 0
+          },
+          {
+            "seq": 3,
+            "kind": "toDevice",
+            "ts": 12500,
+            "bytes": 12,
+            "buffer": 1
+          },
+          {
+            "seq": 4,
+            "kind": "toDevice",
+            "ts": 16900,
+            "bytes": 12,
+            "buffer": 2
+          },
+          {
+            "seq": 5,
+            "kind": "compile",
+            "ts": 17300,
+            "dur": 174000,
+            "outcome": "ok",
+            "compileId": 1
+          },
+          {
+            "seq": 6,
+            "kind": "load",
+            "ts": 198800,
+            "dur": 1913400,
+            "outcome": "ok",
+            "compileId": 1
+          },
+          {
+            "seq": 7,
+            "kind": "allocateSim",
+            "ts": 2112300,
+            "dur": 0,
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 0
+          },
+          {
+            "seq": 8,
+            "kind": "uploadSim",
+            "ts": 2112400,
+            "dur": 100,
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 0
+          },
+          {
+            "seq": 9,
+            "kind": "allocateSim",
+            "ts": 2112500,
+            "dur": 0,
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 1
+          },
+          {
+            "seq": 10,
+            "kind": "uploadSim",
+            "ts": 2112500,
+            "dur": 0,
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 1
+          },
+          {
+            "seq": 11,
+            "kind": "allocateSim",
+            "ts": 2112600,
+            "dur": 0,
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 2
+          },
+          {
+            "seq": 12,
+            "kind": "uploadSim",
+            "ts": 2112600,
+            "dur": 0,
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 2
+          },
+          {
+            "seq": 13,
+            "kind": "launch",
+            "ts": 2126300,
+            "dur": 900,
+            "outcome": "ok",
+            "compileId": 1,
+            "launch": 1,
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "seq": 14,
+            "kind": "readRequest",
+            "ts": 2127400,
+            "bytes": 12,
+            "buffer": 2
+          },
+          {
+            "seq": 15,
+            "kind": "downloadSim",
+            "ts": 2127400,
+            "dur": 100,
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 2
+          },
+          {
+            "seq": 16,
+            "kind": "finish",
+            "ts": 2181200,
+            "outcome": "ok"
+          }
+        ]
+      },
+      "launchReport": {
+        "version": 1,
+        "launches": [
+          {
+            "ordinal": 1,
+            "kernel": "kernel",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              2,
+              1,
+              1
+            ],
+            "totalThreads": 2
+          }
+        ],
+        "runId": "afba839f-16e8-49fc-b63c-5407638937ad"
+      },
+      "output": "out = [11.0, 22.0, 0.0]",
+      "ptx": "//\n// Generated by LLVM NVPTX Back-End\n//\n\n.version 6.0\n.target sm_70\n.address_size 64\n\n\t// .globl\t_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx\n.common .global .align 8 .u64 _ZN08NumbaEnv10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx;\n\n.visible .entry _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx(\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_0,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_1,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_2,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_3,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_5,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_6,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_7,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_8,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_9,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_10,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_12,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_13,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_14,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_15,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_16,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_17,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_19,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_20,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21\n)\n{\n\t.reg .pred \t%p<2>;\n\t.reg .b32 \t%r<7>;\n\t.reg .b64 \t%rd<12>;\n\n\tld.param.b64 \t%rd5, [_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21];\n\tld.param.b64 \t%rd4, [_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18];\n\tld.param.b64 \t%rd3, [_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11];\n\tld.param.b64 \t%rd2, [_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4];\n\tmov.u32 \t%r1, %tid.x;\n\tcvt.u64.u32 \t%rd6, %r1;\n\tmov.u32 \t%r2, %ntid.x;\n\tmov.u32 \t%r3, %ctaid.x;\n\tmul.wide.u32 \t%rd7, %r2, %r3;\n\tadd.s64 \t%rd1, %rd7, %rd6;\n\tsetp.ge.s64 \t%p1, %rd1, %rd5;\n\t@%p1 bra \t$L__BB0_2;\n\tshl.b64 \t%rd8, %rd1, 2;\n\tadd.s64 \t%rd9, %rd2, %rd8;\n\tld.b32 \t%r4, [%rd9];\n\tadd.s64 \t%rd10, %rd3, %rd8;\n\tld.b32 \t%r5, [%rd10];\n\tadd.rn.f32 \t%r6, %r4, %r5;\n\tadd.s64 \t%rd11, %rd4, %rd8;\n\tst.b32 \t[%rd11], %r6;\n\tret;\n$L__BB0_2:\n\tret;\n\n}\n",
+      "error": false,
+      "status": "Ran in GPGPU-Sim.",
+      "sourceSha256": "57ee3039a41247063b9ee001ea180f0a021a0e18f635ca18e2c57c7e57ff3ffe",
+      "debugStatus": "First disagreement: out[2] = 0, expected 33. Select that output tile above to inspect its owner.",
+      "reference": [
+        11,
+        22,
+        33
+      ]
+    },
+    {
+      "source": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(a, b, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        out[i] = a[i] + b[i]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    a_host = np.array([1, 2, 3], dtype=np.float32)\n    a = cuda.to_device(a_host)\n\n    b_host = np.array([10, 20, 30], dtype=np.float32)\n    b = cuda.to_device(b_host)\n\n    out_host = np.zeros(3, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[1, 2](a, b, out, 3)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n",
+      "caseId": "three",
+      "runId": "4bf755b9-beb1-45ea-b57e-cfdb5a1753cf",
+      "executionTrace": {
+        "version": 1,
+        "runId": "4bf755b9-beb1-45ea-b57e-cfdb5a1753cf",
+        "caseId": "three",
+        "clock": "performance-time-origin-relative-us",
+        "elapsedUs": 7963000,
+        "status": "completed",
+        "complete": true,
+        "overflow": false,
+        "events": [
+          {
+            "seq": 1,
+            "kind": "runtimeLoad",
+            "ts": 44400,
+            "dur": 5062100,
+            "outcome": "ok"
+          },
+          {
+            "seq": 2,
+            "kind": "toDevice",
+            "ts": 5128100,
+            "bytes": 12,
+            "buffer": 0
+          },
+          {
+            "seq": 3,
+            "kind": "toDevice",
+            "ts": 5128800,
+            "bytes": 12,
+            "buffer": 1
+          },
+          {
+            "seq": 4,
+            "kind": "toDevice",
+            "ts": 5129000,
+            "bytes": 12,
+            "buffer": 2
+          },
+          {
+            "seq": 5,
+            "kind": "compile",
+            "ts": 5130000,
+            "dur": 1118500,
+            "outcome": "ok",
+            "compileId": 1
+          },
+          {
+            "seq": 6,
+            "kind": "load",
+            "ts": 6248600,
+            "dur": 1482900,
+            "outcome": "ok",
+            "compileId": 1
+          },
+          {
+            "seq": 7,
+            "kind": "allocateSim",
+            "ts": 7751900,
+            "dur": 200,
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 0
+          },
+          {
+            "seq": 8,
+            "kind": "uploadSim",
+            "ts": 7752200,
+            "dur": 700,
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 0
+          },
+          {
+            "seq": 9,
+            "kind": "allocateSim",
+            "ts": 7752900,
+            "dur": 100,
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 1
+          },
+          {
+            "seq": 10,
+            "kind": "uploadSim",
+            "ts": 7753000,
+            "dur": 0,
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 1
+          },
+          {
+            "seq": 11,
+            "kind": "allocateSim",
+            "ts": 7753000,
+            "dur": 0,
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 2
+          },
+          {
+            "seq": 12,
+            "kind": "uploadSim",
+            "ts": 7753000,
+            "dur": 0,
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 2
+          },
+          {
+            "seq": 13,
+            "kind": "launch",
+            "ts": 7753500,
+            "dur": 14100,
+            "outcome": "ok",
+            "compileId": 1,
+            "launch": 1,
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              2,
+              1,
+              1
+            ]
+          },
+          {
+            "seq": 14,
+            "kind": "readRequest",
+            "ts": 7767900,
+            "bytes": 12,
+            "buffer": 2
+          },
+          {
+            "seq": 15,
+            "kind": "downloadSim",
+            "ts": 7768000,
+            "dur": 0,
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 2
+          },
+          {
+            "seq": 16,
+            "kind": "finish",
+            "ts": 7958500,
+            "outcome": "ok"
+          }
+        ]
+      },
+      "launchReport": {
+        "version": 1,
+        "launches": [
+          {
+            "ordinal": 1,
+            "kernel": "kernel",
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              2,
+              1,
+              1
+            ],
+            "totalThreads": 2
+          }
+        ],
+        "runId": "4bf755b9-beb1-45ea-b57e-cfdb5a1753cf"
+      },
+      "output": "out = [11.0, 22.0, 0.0]",
+      "ptx": "//\n// Generated by LLVM NVPTX Back-End\n//\n\n.version 6.0\n.target sm_70\n.address_size 64\n\n\t// .globl\t_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx\n.common .global .align 8 .u64 _ZN08NumbaEnv10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx;\n\n.visible .entry _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx(\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_0,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_1,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_2,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_3,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_5,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_6,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_7,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_8,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_9,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_10,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_12,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_13,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_14,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_15,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_16,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_17,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_19,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_20,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21\n)\n{\n\t.reg .pred \t%p<2>;\n\t.reg .b32 \t%r<7>;\n\t.reg .b64 \t%rd<12>;\n\n\tld.param.b64 \t%rd5, [_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21];\n\tld.param.b64 \t%rd4, [_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18];\n\tld.param.b64 \t%rd3, [_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11];\n\tld.param.b64 \t%rd2, [_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4];\n\tmov.u32 \t%r1, %tid.x;\n\tcvt.u64.u32 \t%rd6, %r1;\n\tmov.u32 \t%r2, %ntid.x;\n\tmov.u32 \t%r3, %ctaid.x;\n\tmul.wide.u32 \t%rd7, %r2, %r3;\n\tadd.s64 \t%rd1, %rd7, %rd6;\n\tsetp.ge.s64 \t%p1, %rd1, %rd5;\n\t@%p1 bra \t$L__BB0_2;\n\tshl.b64 \t%rd8, %rd1, 2;\n\tadd.s64 \t%rd9, %rd2, %rd8;\n\tld.b32 \t%r4, [%rd9];\n\tadd.s64 \t%rd10, %rd3, %rd8;\n\tld.b32 \t%r5, [%rd10];\n\tadd.rn.f32 \t%r6, %r4, %r5;\n\tadd.s64 \t%rd11, %rd4, %rd8;\n\tst.b32 \t[%rd11], %r6;\n\tret;\n$L__BB0_2:\n\tret;\n\n}\n",
+      "error": false,
+      "status": "Ran in GPGPU-Sim.",
+      "sourceSha256": "57ee3039a41247063b9ee001ea180f0a021a0e18f635ca18e2c57c7e57ff3ffe",
+      "debugStatus": "First disagreement: out[2] = 0, expected 33. Select that output tile above to inspect its owner.",
+      "reference": [
+        11,
+        22,
+        33
+      ]
+    }
+  ],
+  "traces": [
+    {
+      "traceEvents": [
+        {
+          "ph": "M",
+          "name": "process_name",
+          "pid": 1,
+          "tid": 0,
+          "args": {
+            "name": "CUDA Python Lab"
+          }
+        },
+        {
+          "ph": "M",
+          "name": "thread_name",
+          "pid": 1,
+          "tid": 1,
+          "args": {
+            "name": "Browser window"
+          }
+        },
+        {
+          "ph": "M",
+          "name": "thread_name",
+          "pid": 1,
+          "tid": 2,
+          "args": {
+            "name": "Python / functional simulator worker"
+          }
+        },
+        {
+          "ph": "X",
+          "name": "Run request",
+          "cat": "window",
+          "pid": 1,
+          "tid": 1,
+          "ts": 0,
+          "dur": 6569900,
+          "args": {
+            "version": 1,
+            "runId": "c3dfb9a7-ccb2-49b8-ae85-88eab2b833c0",
+            "caseId": "three",
+            "sourceSha256": "e1144f020192bb79efa11280419aa14b7e791edd7582bf404dfff3c530e0326c",
+            "status": "completed",
+            "complete": true,
+            "overflow": false,
+            "clock": "performance-time-origin-relative-us",
+            "provenance": "Browser monotonic clock; worker functional simulator calls. Not GPU timestamps, physical DMA or simulated cycles."
+          }
+        },
+        {
+          "ph": "i",
+          "s": "t",
+          "name": "Run completed",
+          "cat": "window",
+          "pid": 1,
+          "tid": 1,
+          "ts": 6569900,
+          "args": {
+            "runId": "c3dfb9a7-ccb2-49b8-ae85-88eab2b833c0",
+            "complete": true
+          }
+        },
+        {
+          "name": "Load toolchain",
+          "cat": "runtime",
+          "pid": 1,
+          "tid": 2,
+          "ts": 67100,
+          "ph": "X",
+          "dur": 4550200,
+          "args": {
+            "seq": 1,
+            "kind": "runtimeLoad",
+            "runId": "c3dfb9a7-ccb2-49b8-ae85-88eab2b833c0",
+            "outcome": "ok"
+          }
+        },
+        {
+          "name": "Copy-to-device request",
+          "cat": "request",
+          "pid": 1,
+          "tid": 2,
+          "ts": 4622100,
+          "ph": "i",
+          "s": "t",
+          "args": {
+            "seq": 2,
+            "kind": "toDevice",
+            "runId": "c3dfb9a7-ccb2-49b8-ae85-88eab2b833c0",
+            "bytes": 12,
+            "buffer": 0
+          }
+        },
+        {
+          "name": "Copy-to-device request",
+          "cat": "request",
+          "pid": 1,
+          "tid": 2,
+          "ts": 4622600,
+          "ph": "i",
+          "s": "t",
+          "args": {
+            "seq": 3,
+            "kind": "toDevice",
+            "runId": "c3dfb9a7-ccb2-49b8-ae85-88eab2b833c0",
+            "bytes": 12,
+            "buffer": 1
+          }
+        },
+        {
+          "name": "Copy-to-device request",
+          "cat": "request",
+          "pid": 1,
+          "tid": 2,
+          "ts": 4622800,
+          "ph": "i",
+          "s": "t",
+          "args": {
+            "seq": 4,
+            "kind": "toDevice",
+            "runId": "c3dfb9a7-ccb2-49b8-ae85-88eab2b833c0",
+            "bytes": 12,
+            "buffer": 2
+          }
+        },
+        {
+          "name": "Compile kernel",
+          "cat": "compiler",
+          "pid": 1,
+          "tid": 2,
+          "ts": 4624400,
+          "ph": "X",
+          "dur": 686800,
+          "args": {
+            "seq": 5,
+            "kind": "compile",
+            "runId": "c3dfb9a7-ccb2-49b8-ae85-88eab2b833c0",
+            "outcome": "ok",
+            "compileId": 1
+          }
+        },
+        {
+          "name": "Load PTX",
+          "cat": "simulator",
+          "pid": 1,
+          "tid": 2,
+          "ts": 5311400,
+          "ph": "X",
+          "dur": 1123900,
+          "args": {
+            "seq": 6,
+            "kind": "load",
+            "runId": "c3dfb9a7-ccb2-49b8-ae85-88eab2b833c0",
+            "outcome": "ok",
+            "compileId": 1
+          }
+        },
+        {
+          "name": "Allocate simulator buffer",
+          "cat": "simulator",
+          "pid": 1,
+          "tid": 2,
+          "ts": 6435600,
+          "ph": "X",
+          "dur": 0,
+          "args": {
+            "seq": 7,
+            "kind": "allocateSim",
+            "runId": "c3dfb9a7-ccb2-49b8-ae85-88eab2b833c0",
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 0
+          }
+        },
+        {
+          "name": "Upload simulator bytes",
+          "cat": "simulator",
+          "pid": 1,
+          "tid": 2,
+          "ts": 6435700,
+          "ph": "X",
+          "dur": 1200,
+          "args": {
+            "seq": 8,
+            "kind": "uploadSim",
+            "runId": "c3dfb9a7-ccb2-49b8-ae85-88eab2b833c0",
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 0
+          }
+        },
+        {
+          "name": "Allocate simulator buffer",
+          "cat": "simulator",
+          "pid": 1,
+          "tid": 2,
+          "ts": 6437000,
+          "ph": "X",
+          "dur": 0,
+          "args": {
+            "seq": 9,
+            "kind": "allocateSim",
+            "runId": "c3dfb9a7-ccb2-49b8-ae85-88eab2b833c0",
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 1
+          }
+        },
+        {
+          "name": "Upload simulator bytes",
+          "cat": "simulator",
+          "pid": 1,
+          "tid": 2,
+          "ts": 6437200,
+          "ph": "X",
+          "dur": 0,
+          "args": {
+            "seq": 10,
+            "kind": "uploadSim",
+            "runId": "c3dfb9a7-ccb2-49b8-ae85-88eab2b833c0",
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 1
+          }
+        },
+        {
+          "name": "Allocate simulator buffer",
+          "cat": "simulator",
+          "pid": 1,
+          "tid": 2,
+          "ts": 6437300,
+          "ph": "X",
+          "dur": 0,
+          "args": {
+            "seq": 11,
+            "kind": "allocateSim",
+            "runId": "c3dfb9a7-ccb2-49b8-ae85-88eab2b833c0",
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 2
+          }
+        },
+        {
+          "name": "Upload simulator bytes",
+          "cat": "simulator",
+          "pid": 1,
+          "tid": 2,
+          "ts": 6437300,
+          "ph": "X",
+          "dur": 0,
+          "args": {
+            "seq": 12,
+            "kind": "uploadSim",
+            "runId": "c3dfb9a7-ccb2-49b8-ae85-88eab2b833c0",
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 2
+          }
+        },
+        {
+          "name": "Execute simulator launch",
+          "cat": "simulator",
+          "pid": 1,
+          "tid": 2,
+          "ts": 6437700,
+          "ph": "X",
+          "dur": 25400,
+          "args": {
+            "seq": 13,
+            "kind": "launch",
+            "runId": "c3dfb9a7-ccb2-49b8-ae85-88eab2b833c0",
+            "outcome": "ok",
+            "compileId": 1,
+            "launch": 1,
+            "grid": [
+              2,
+              1,
+              1
+            ],
+            "block": [
+              2,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "name": "Copy-to-host request",
+          "cat": "request",
+          "pid": 1,
+          "tid": 2,
+          "ts": 6463900,
+          "ph": "i",
+          "s": "t",
+          "args": {
+            "seq": 14,
+            "kind": "readRequest",
+            "runId": "c3dfb9a7-ccb2-49b8-ae85-88eab2b833c0",
+            "bytes": 12,
+            "buffer": 2
+          }
+        },
+        {
+          "name": "Download simulator bytes",
+          "cat": "simulator",
+          "pid": 1,
+          "tid": 2,
+          "ts": 6464100,
+          "ph": "X",
+          "dur": 100,
+          "args": {
+            "seq": 15,
+            "kind": "downloadSim",
+            "runId": "c3dfb9a7-ccb2-49b8-ae85-88eab2b833c0",
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 2
+          }
+        },
+        {
+          "name": "Worker finished",
+          "cat": "runtime",
+          "pid": 1,
+          "tid": 2,
+          "ts": 6565800,
+          "ph": "i",
+          "s": "t",
+          "args": {
+            "seq": 16,
+            "kind": "finish",
+            "runId": "c3dfb9a7-ccb2-49b8-ae85-88eab2b833c0",
+            "outcome": "ok"
+          }
+        }
+      ],
+      "displayTimeUnit": "ms",
+      "metadata": {
+        "version": 1,
+        "runId": "c3dfb9a7-ccb2-49b8-ae85-88eab2b833c0",
+        "caseId": "three",
+        "sourceSha256": "e1144f020192bb79efa11280419aa14b7e791edd7582bf404dfff3c530e0326c",
+        "status": "completed",
+        "complete": true,
+        "overflow": false,
+        "clock": "performance-time-origin-relative-us",
+        "provenance": "Browser monotonic clock; worker functional simulator calls. Not GPU timestamps, physical DMA or simulated cycles."
+      }
+    },
+    {
+      "traceEvents": [
+        {
+          "ph": "M",
+          "name": "process_name",
+          "pid": 1,
+          "tid": 0,
+          "args": {
+            "name": "CUDA Python Lab"
+          }
+        },
+        {
+          "ph": "M",
+          "name": "thread_name",
+          "pid": 1,
+          "tid": 1,
+          "args": {
+            "name": "Browser window"
+          }
+        },
+        {
+          "ph": "M",
+          "name": "thread_name",
+          "pid": 1,
+          "tid": 2,
+          "args": {
+            "name": "Python / functional simulator worker"
+          }
+        },
+        {
+          "ph": "X",
+          "name": "Run request",
+          "cat": "window",
+          "pid": 1,
+          "tid": 1,
+          "ts": 0,
+          "dur": 2183800,
+          "args": {
+            "version": 1,
+            "runId": "afba839f-16e8-49fc-b63c-5407638937ad",
+            "caseId": "three",
+            "sourceSha256": "57ee3039a41247063b9ee001ea180f0a021a0e18f635ca18e2c57c7e57ff3ffe",
+            "status": "completed",
+            "complete": true,
+            "overflow": false,
+            "clock": "performance-time-origin-relative-us",
+            "provenance": "Browser monotonic clock; worker functional simulator calls. Not GPU timestamps, physical DMA or simulated cycles."
+          }
+        },
+        {
+          "ph": "i",
+          "s": "t",
+          "name": "Run completed",
+          "cat": "window",
+          "pid": 1,
+          "tid": 1,
+          "ts": 2183800,
+          "args": {
+            "runId": "afba839f-16e8-49fc-b63c-5407638937ad",
+            "complete": true
+          }
+        },
+        {
+          "name": "Reuse toolchain",
+          "cat": "runtime",
+          "pid": 1,
+          "tid": 2,
+          "ts": 8600,
+          "ph": "i",
+          "s": "t",
+          "args": {
+            "seq": 1,
+            "kind": "runtimeReuse",
+            "runId": "afba839f-16e8-49fc-b63c-5407638937ad"
+          }
+        },
+        {
+          "name": "Copy-to-device request",
+          "cat": "request",
+          "pid": 1,
+          "tid": 2,
+          "ts": 12300,
+          "ph": "i",
+          "s": "t",
+          "args": {
+            "seq": 2,
+            "kind": "toDevice",
+            "runId": "afba839f-16e8-49fc-b63c-5407638937ad",
+            "bytes": 12,
+            "buffer": 0
+          }
+        },
+        {
+          "name": "Copy-to-device request",
+          "cat": "request",
+          "pid": 1,
+          "tid": 2,
+          "ts": 12500,
+          "ph": "i",
+          "s": "t",
+          "args": {
+            "seq": 3,
+            "kind": "toDevice",
+            "runId": "afba839f-16e8-49fc-b63c-5407638937ad",
+            "bytes": 12,
+            "buffer": 1
+          }
+        },
+        {
+          "name": "Copy-to-device request",
+          "cat": "request",
+          "pid": 1,
+          "tid": 2,
+          "ts": 16900,
+          "ph": "i",
+          "s": "t",
+          "args": {
+            "seq": 4,
+            "kind": "toDevice",
+            "runId": "afba839f-16e8-49fc-b63c-5407638937ad",
+            "bytes": 12,
+            "buffer": 2
+          }
+        },
+        {
+          "name": "Compile kernel",
+          "cat": "compiler",
+          "pid": 1,
+          "tid": 2,
+          "ts": 17300,
+          "ph": "X",
+          "dur": 174000,
+          "args": {
+            "seq": 5,
+            "kind": "compile",
+            "runId": "afba839f-16e8-49fc-b63c-5407638937ad",
+            "outcome": "ok",
+            "compileId": 1
+          }
+        },
+        {
+          "name": "Load PTX",
+          "cat": "simulator",
+          "pid": 1,
+          "tid": 2,
+          "ts": 198800,
+          "ph": "X",
+          "dur": 1913400,
+          "args": {
+            "seq": 6,
+            "kind": "load",
+            "runId": "afba839f-16e8-49fc-b63c-5407638937ad",
+            "outcome": "ok",
+            "compileId": 1
+          }
+        },
+        {
+          "name": "Allocate simulator buffer",
+          "cat": "simulator",
+          "pid": 1,
+          "tid": 2,
+          "ts": 2112300,
+          "ph": "X",
+          "dur": 0,
+          "args": {
+            "seq": 7,
+            "kind": "allocateSim",
+            "runId": "afba839f-16e8-49fc-b63c-5407638937ad",
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 0
+          }
+        },
+        {
+          "name": "Upload simulator bytes",
+          "cat": "simulator",
+          "pid": 1,
+          "tid": 2,
+          "ts": 2112400,
+          "ph": "X",
+          "dur": 100,
+          "args": {
+            "seq": 8,
+            "kind": "uploadSim",
+            "runId": "afba839f-16e8-49fc-b63c-5407638937ad",
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 0
+          }
+        },
+        {
+          "name": "Allocate simulator buffer",
+          "cat": "simulator",
+          "pid": 1,
+          "tid": 2,
+          "ts": 2112500,
+          "ph": "X",
+          "dur": 0,
+          "args": {
+            "seq": 9,
+            "kind": "allocateSim",
+            "runId": "afba839f-16e8-49fc-b63c-5407638937ad",
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 1
+          }
+        },
+        {
+          "name": "Upload simulator bytes",
+          "cat": "simulator",
+          "pid": 1,
+          "tid": 2,
+          "ts": 2112500,
+          "ph": "X",
+          "dur": 0,
+          "args": {
+            "seq": 10,
+            "kind": "uploadSim",
+            "runId": "afba839f-16e8-49fc-b63c-5407638937ad",
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 1
+          }
+        },
+        {
+          "name": "Allocate simulator buffer",
+          "cat": "simulator",
+          "pid": 1,
+          "tid": 2,
+          "ts": 2112600,
+          "ph": "X",
+          "dur": 0,
+          "args": {
+            "seq": 11,
+            "kind": "allocateSim",
+            "runId": "afba839f-16e8-49fc-b63c-5407638937ad",
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 2
+          }
+        },
+        {
+          "name": "Upload simulator bytes",
+          "cat": "simulator",
+          "pid": 1,
+          "tid": 2,
+          "ts": 2112600,
+          "ph": "X",
+          "dur": 0,
+          "args": {
+            "seq": 12,
+            "kind": "uploadSim",
+            "runId": "afba839f-16e8-49fc-b63c-5407638937ad",
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 2
+          }
+        },
+        {
+          "name": "Execute simulator launch",
+          "cat": "simulator",
+          "pid": 1,
+          "tid": 2,
+          "ts": 2126300,
+          "ph": "X",
+          "dur": 900,
+          "args": {
+            "seq": 13,
+            "kind": "launch",
+            "runId": "afba839f-16e8-49fc-b63c-5407638937ad",
+            "outcome": "ok",
+            "compileId": 1,
+            "launch": 1,
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              2,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "name": "Copy-to-host request",
+          "cat": "request",
+          "pid": 1,
+          "tid": 2,
+          "ts": 2127400,
+          "ph": "i",
+          "s": "t",
+          "args": {
+            "seq": 14,
+            "kind": "readRequest",
+            "runId": "afba839f-16e8-49fc-b63c-5407638937ad",
+            "bytes": 12,
+            "buffer": 2
+          }
+        },
+        {
+          "name": "Download simulator bytes",
+          "cat": "simulator",
+          "pid": 1,
+          "tid": 2,
+          "ts": 2127400,
+          "ph": "X",
+          "dur": 100,
+          "args": {
+            "seq": 15,
+            "kind": "downloadSim",
+            "runId": "afba839f-16e8-49fc-b63c-5407638937ad",
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 2
+          }
+        },
+        {
+          "name": "Worker finished",
+          "cat": "runtime",
+          "pid": 1,
+          "tid": 2,
+          "ts": 2181200,
+          "ph": "i",
+          "s": "t",
+          "args": {
+            "seq": 16,
+            "kind": "finish",
+            "runId": "afba839f-16e8-49fc-b63c-5407638937ad",
+            "outcome": "ok"
+          }
+        }
+      ],
+      "displayTimeUnit": "ms",
+      "metadata": {
+        "version": 1,
+        "runId": "afba839f-16e8-49fc-b63c-5407638937ad",
+        "caseId": "three",
+        "sourceSha256": "57ee3039a41247063b9ee001ea180f0a021a0e18f635ca18e2c57c7e57ff3ffe",
+        "status": "completed",
+        "complete": true,
+        "overflow": false,
+        "clock": "performance-time-origin-relative-us",
+        "provenance": "Browser monotonic clock; worker functional simulator calls. Not GPU timestamps, physical DMA or simulated cycles."
+      }
+    },
+    {
+      "traceEvents": [
+        {
+          "ph": "M",
+          "name": "process_name",
+          "pid": 1,
+          "tid": 0,
+          "args": {
+            "name": "CUDA Python Lab"
+          }
+        },
+        {
+          "ph": "M",
+          "name": "thread_name",
+          "pid": 1,
+          "tid": 1,
+          "args": {
+            "name": "Browser window"
+          }
+        },
+        {
+          "ph": "M",
+          "name": "thread_name",
+          "pid": 1,
+          "tid": 2,
+          "args": {
+            "name": "Python / functional simulator worker"
+          }
+        },
+        {
+          "ph": "X",
+          "name": "Run request",
+          "cat": "window",
+          "pid": 1,
+          "tid": 1,
+          "ts": 0,
+          "dur": 7963000,
+          "args": {
+            "version": 1,
+            "runId": "4bf755b9-beb1-45ea-b57e-cfdb5a1753cf",
+            "caseId": "three",
+            "sourceSha256": "57ee3039a41247063b9ee001ea180f0a021a0e18f635ca18e2c57c7e57ff3ffe",
+            "status": "completed",
+            "complete": true,
+            "overflow": false,
+            "clock": "performance-time-origin-relative-us",
+            "provenance": "Browser monotonic clock; worker functional simulator calls. Not GPU timestamps, physical DMA or simulated cycles."
+          }
+        },
+        {
+          "ph": "i",
+          "s": "t",
+          "name": "Run completed",
+          "cat": "window",
+          "pid": 1,
+          "tid": 1,
+          "ts": 7963000,
+          "args": {
+            "runId": "4bf755b9-beb1-45ea-b57e-cfdb5a1753cf",
+            "complete": true
+          }
+        },
+        {
+          "name": "Load toolchain",
+          "cat": "runtime",
+          "pid": 1,
+          "tid": 2,
+          "ts": 44400,
+          "ph": "X",
+          "dur": 5062100,
+          "args": {
+            "seq": 1,
+            "kind": "runtimeLoad",
+            "runId": "4bf755b9-beb1-45ea-b57e-cfdb5a1753cf",
+            "outcome": "ok"
+          }
+        },
+        {
+          "name": "Copy-to-device request",
+          "cat": "request",
+          "pid": 1,
+          "tid": 2,
+          "ts": 5128100,
+          "ph": "i",
+          "s": "t",
+          "args": {
+            "seq": 2,
+            "kind": "toDevice",
+            "runId": "4bf755b9-beb1-45ea-b57e-cfdb5a1753cf",
+            "bytes": 12,
+            "buffer": 0
+          }
+        },
+        {
+          "name": "Copy-to-device request",
+          "cat": "request",
+          "pid": 1,
+          "tid": 2,
+          "ts": 5128800,
+          "ph": "i",
+          "s": "t",
+          "args": {
+            "seq": 3,
+            "kind": "toDevice",
+            "runId": "4bf755b9-beb1-45ea-b57e-cfdb5a1753cf",
+            "bytes": 12,
+            "buffer": 1
+          }
+        },
+        {
+          "name": "Copy-to-device request",
+          "cat": "request",
+          "pid": 1,
+          "tid": 2,
+          "ts": 5129000,
+          "ph": "i",
+          "s": "t",
+          "args": {
+            "seq": 4,
+            "kind": "toDevice",
+            "runId": "4bf755b9-beb1-45ea-b57e-cfdb5a1753cf",
+            "bytes": 12,
+            "buffer": 2
+          }
+        },
+        {
+          "name": "Compile kernel",
+          "cat": "compiler",
+          "pid": 1,
+          "tid": 2,
+          "ts": 5130000,
+          "ph": "X",
+          "dur": 1118500,
+          "args": {
+            "seq": 5,
+            "kind": "compile",
+            "runId": "4bf755b9-beb1-45ea-b57e-cfdb5a1753cf",
+            "outcome": "ok",
+            "compileId": 1
+          }
+        },
+        {
+          "name": "Load PTX",
+          "cat": "simulator",
+          "pid": 1,
+          "tid": 2,
+          "ts": 6248600,
+          "ph": "X",
+          "dur": 1482900,
+          "args": {
+            "seq": 6,
+            "kind": "load",
+            "runId": "4bf755b9-beb1-45ea-b57e-cfdb5a1753cf",
+            "outcome": "ok",
+            "compileId": 1
+          }
+        },
+        {
+          "name": "Allocate simulator buffer",
+          "cat": "simulator",
+          "pid": 1,
+          "tid": 2,
+          "ts": 7751900,
+          "ph": "X",
+          "dur": 200,
+          "args": {
+            "seq": 7,
+            "kind": "allocateSim",
+            "runId": "4bf755b9-beb1-45ea-b57e-cfdb5a1753cf",
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 0
+          }
+        },
+        {
+          "name": "Upload simulator bytes",
+          "cat": "simulator",
+          "pid": 1,
+          "tid": 2,
+          "ts": 7752200,
+          "ph": "X",
+          "dur": 700,
+          "args": {
+            "seq": 8,
+            "kind": "uploadSim",
+            "runId": "4bf755b9-beb1-45ea-b57e-cfdb5a1753cf",
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 0
+          }
+        },
+        {
+          "name": "Allocate simulator buffer",
+          "cat": "simulator",
+          "pid": 1,
+          "tid": 2,
+          "ts": 7752900,
+          "ph": "X",
+          "dur": 100,
+          "args": {
+            "seq": 9,
+            "kind": "allocateSim",
+            "runId": "4bf755b9-beb1-45ea-b57e-cfdb5a1753cf",
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 1
+          }
+        },
+        {
+          "name": "Upload simulator bytes",
+          "cat": "simulator",
+          "pid": 1,
+          "tid": 2,
+          "ts": 7753000,
+          "ph": "X",
+          "dur": 0,
+          "args": {
+            "seq": 10,
+            "kind": "uploadSim",
+            "runId": "4bf755b9-beb1-45ea-b57e-cfdb5a1753cf",
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 1
+          }
+        },
+        {
+          "name": "Allocate simulator buffer",
+          "cat": "simulator",
+          "pid": 1,
+          "tid": 2,
+          "ts": 7753000,
+          "ph": "X",
+          "dur": 0,
+          "args": {
+            "seq": 11,
+            "kind": "allocateSim",
+            "runId": "4bf755b9-beb1-45ea-b57e-cfdb5a1753cf",
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 2
+          }
+        },
+        {
+          "name": "Upload simulator bytes",
+          "cat": "simulator",
+          "pid": 1,
+          "tid": 2,
+          "ts": 7753000,
+          "ph": "X",
+          "dur": 0,
+          "args": {
+            "seq": 12,
+            "kind": "uploadSim",
+            "runId": "4bf755b9-beb1-45ea-b57e-cfdb5a1753cf",
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 2
+          }
+        },
+        {
+          "name": "Execute simulator launch",
+          "cat": "simulator",
+          "pid": 1,
+          "tid": 2,
+          "ts": 7753500,
+          "ph": "X",
+          "dur": 14100,
+          "args": {
+            "seq": 13,
+            "kind": "launch",
+            "runId": "4bf755b9-beb1-45ea-b57e-cfdb5a1753cf",
+            "outcome": "ok",
+            "compileId": 1,
+            "launch": 1,
+            "grid": [
+              1,
+              1,
+              1
+            ],
+            "block": [
+              2,
+              1,
+              1
+            ]
+          }
+        },
+        {
+          "name": "Copy-to-host request",
+          "cat": "request",
+          "pid": 1,
+          "tid": 2,
+          "ts": 7767900,
+          "ph": "i",
+          "s": "t",
+          "args": {
+            "seq": 14,
+            "kind": "readRequest",
+            "runId": "4bf755b9-beb1-45ea-b57e-cfdb5a1753cf",
+            "bytes": 12,
+            "buffer": 2
+          }
+        },
+        {
+          "name": "Download simulator bytes",
+          "cat": "simulator",
+          "pid": 1,
+          "tid": 2,
+          "ts": 7768000,
+          "ph": "X",
+          "dur": 0,
+          "args": {
+            "seq": 15,
+            "kind": "downloadSim",
+            "runId": "4bf755b9-beb1-45ea-b57e-cfdb5a1753cf",
+            "outcome": "ok",
+            "bytes": 12,
+            "buffer": 2
+          }
+        },
+        {
+          "name": "Worker finished",
+          "cat": "runtime",
+          "pid": 1,
+          "tid": 2,
+          "ts": 7958500,
+          "ph": "i",
+          "s": "t",
+          "args": {
+            "seq": 16,
+            "kind": "finish",
+            "runId": "4bf755b9-beb1-45ea-b57e-cfdb5a1753cf",
+            "outcome": "ok"
+          }
+        }
+      ],
+      "displayTimeUnit": "ms",
+      "metadata": {
+        "version": 1,
+        "runId": "4bf755b9-beb1-45ea-b57e-cfdb5a1753cf",
+        "caseId": "three",
+        "sourceSha256": "57ee3039a41247063b9ee001ea180f0a021a0e18f635ca18e2c57c7e57ff3ffe",
+        "status": "completed",
+        "complete": true,
+        "overflow": false,
+        "clock": "performance-time-origin-relative-us",
+        "provenance": "Browser monotonic clock; worker functional simulator calls. Not GPU timestamps, physical DMA or simulated cycles."
+      }
+    }
+  ],
+  "cache": [
+    "app-status.css",
+    "app.mjs",
+    "browser-runner.mjs",
+    "coalescing-model.mjs",
+    "coalescing.mjs",
+    "code-runner-host.mjs",
+    "code-runner-settings.mjs",
+    "code-runner.css",
+    "code-runner.mjs",
+    "fonts/plex-mono-600.woff2",
+    "compiler-lab.mjs",
+    "course.mjs",
+    "cuda-inspector.mjs",
+    "diagrams.mjs",
+    "divergence-model.mjs",
+    "divergence.mjs",
+    "editor.mjs",
+    "execution-timeline.css",
+    "execution-timeline.mjs",
+    "execution-trace.mjs",
+    "experiment-state.mjs",
+    "first-value-model.mjs",
+    "first-value-trace.mjs",
+    "first-value.css",
+    "fonts/plex-mono-400.woff2",
+    "fonts/plex-sans.woff2",
+    "gather-model.mjs",
+    "gather-trace.mjs",
+    "grid-stride-map.mjs",
+    "grid-stride-model.mjs",
+    "guided-experiments.mjs",
+    "guided-panel.mjs",
+    "header-controls.mjs",
+    "histogram-model.mjs",
+    "histogram.mjs",
+    "home-architecture.css",
+    "home-architecture.mjs",
+    "host-program.mjs",
+    "index.html",
+    "launch-observation.mjs",
+    "learner-work.mjs",
+    "lesson-resources.mjs",
+    "material-symbols.css",
+    "material-symbols.mjs",
+    "matmul-model.mjs",
+    "matmul-trace.mjs",
+    "media-durations.mjs",
+    "notebook-support.mjs",
+    "notebook.mjs",
+    "offline.mjs",
+    "precision-model.mjs",
+    "precision-trace.mjs",
+    "reduction-model.mjs",
+    "reduction-trace.mjs",
+    "release-contract.mjs",
+    "release-metadata.mjs",
+    "runtime-recovery.css",
+    "runtime-recovery.mjs",
+    "saved-version.mjs",
+    "scan-model.mjs",
+    "scan-trace.mjs",
+    "softmax-model.mjs",
+    "softmax-trace.mjs",
+    "source-migration.mjs",
+    "starters.json",
+    "stencil-model.mjs",
+    "stencil-trace.mjs",
+    "step-controller.mjs",
+    "styles.css",
+    "sync-debug-model.mjs",
+    "sync-debug-trace.mjs",
+    "thread-map-model.mjs",
+    "thread-mapper.mjs",
+    "tiled-transpose-model.mjs",
+    "tiled-transpose.mjs",
+    "transfer-model.mjs",
+    "transfer-trace.mjs",
+    "visual-selection.mjs",
+    "walkthroughs.mjs",
+    "__release_manifest__",
+    "compile_kernel.py",
+    "editor.LICENSE.txt",
+    "icons/material/README.md",
+    "icons/material/check.svg",
+    "icons/material/chevron_right.svg",
+    "icons/material/expand_more.svg",
+    "icons/material/explore.svg",
+    "icons/material/memory.svg",
+    "icons/material/menu_book.svg",
+    "icons/material/play_circle.svg",
+    "icons/material/science.svg",
+    "icons/material/smart_display.svg",
+    "fonts/README.txt",
+    "icons/material/terminal.svg",
+    "media-range.mjs",
+    "media/coalescing/captions.vtt",
+    "media/coalescing/poster.webp",
+    "media/divergence/captions.vtt",
+    "media/coalescing/walkthrough.mp4",
+    "media/divergence/poster.webp",
+    "media/divergence/walkthrough.mp4",
+    "media/fusion/captions.vtt",
+    "media/fusion/poster.webp",
+    "fonts/ibmplexmono-OFL.txt",
+    "media/fusion/walkthrough.mp4",
+    "media/gather/captions.vtt",
+    "media/gather/poster.webp",
+    "media/histogram/captions.vtt",
+    "media/gather/walkthrough.mp4",
+    "media/histogram/poster.webp",
+    "media/histogram/walkthrough.mp4",
+    "media/matmul/captions.vtt",
+    "media/matmul/poster.webp",
+    "fonts/ibmplexsans-OFL.txt",
+    "media/matmul/walkthrough.mp4",
+    "media/precision/captions.vtt",
+    "media/precision/poster.webp",
+    "media/reduction/captions.vtt",
+    "media/precision/walkthrough.mp4",
+    "media/reduction/poster.webp",
+    "media/reduction/walkthrough.mp4",
+    "media/scan/captions.vtt",
+    "media/scan/poster.webp",
+    "media/scan/walkthrough.mp4",
+    "media/softmax/captions.vtt",
+    "gpgpu-device.mjs",
+    "media/softmax/poster.webp",
+    "media/stencil/captions.vtt",
+    "media/softmax/walkthrough.mp4",
+    "media/stencil/poster.webp",
+    "media/stencil/walkthrough.mp4",
+    "media/sync-debug/captions.vtt",
+    "media/sync-debug/poster.webp",
+    "media/sync-debug/walkthrough.mp4",
+    "media/tiled-transpose/captions.vtt",
+    "media/tiled-transpose/poster.webp",
+    "gpu/cuda-python-investigations.zip",
+    "media/tiled-transpose/walkthrough.mp4",
+    "media/transfers/captions.vtt",
+    "media/transfers/poster.webp",
+    "media/transfers/walkthrough.mp4",
+    "run-worker.mjs",
+    "runner_host.py",
+    "runtime/gpgpu-sim-LICENSE.txt",
+    "runtime/gpgpu-sim.mjs",
+    "runtime/gpgpu-sim.wasm",
+    "runtime/llvmlite.zip",
+    "gpu/requirements.txt",
+    "runtime/numba-0.68.1-cp312-cp312-pyodide_2024_0_wasm32.whl",
+    "runtime/numpy-2.0.2-cp312-cp312-pyodide_2024_0_wasm32.whl",
+    "runtime/nvptx.mjs",
+    "runtime/pyodide-LICENSE.txt",
+    "runtime/pyodide-lock.json",
+    "runtime/nvptx.wasm",
+    "runtime/pyodide.asm.js",
+    "runtime/pyodide.mjs",
+    "runtime/python_stdlib.zip",
+    "runtime/pyodide.asm.wasm",
+    "header-controls.LICENSE.txt",
+    "wasm-compiler.mjs",
+    "wasm-numba.py",
+    "icons/material/LICENSE.txt"
+  ],
+  "prediction": "Three sums; fourth thread skips",
+  "undoPreparation": true,
+  "undoRestore": true,
+  "unrelatedNote": true
+}

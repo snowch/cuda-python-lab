@@ -855,3 +855,12 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
 }
 
 .sync-debug-blocks, #sync-debug-slots, #sync-debug-selected { scroll-margin-top:7rem; }
+
+/* Local debugging comparison uses the existing console and logical map. */
+.debug-vocabulary { padding: .65rem .9rem; }
+.debug-vocabulary h3,.debug-comparison h3 { margin: .2rem 0 .45rem; font-size: 1.05rem; }
+.debug-vocabulary p,.debug-comparison p { margin: .4rem 0; }
+.debug-comparison { border-block-start: 1px solid var(--line); padding-block: .75rem; }
+.debug-comparison dd { font-family: 'IBM Plex Mono', monospace; font-weight: 600; }
+.debug-comparison #debug-status { font-weight: 600; overflow-wrap: anywhere; }
+#map-small-tasks li { margin-block: .55rem; }

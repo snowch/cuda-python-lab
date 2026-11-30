@@ -1,0 +1,36 @@
+{
+  "originalTestedApp": "4678f63054e7e0a1815c6fba9b51521f9670ee53",
+  "revisionApp": "be92717956d9fbb7c88a51be3c5bac7dc7064625",
+  "originalRelease": "50548a7ef956a1e19e2577969756d05b03de0ccbe43e3a501efb2574735d043e",
+  "revisionRelease": "ed929baaf69e3e60f3ed2721dc7488293b0bc19f5d1b18c6562caee7fe33ed23",
+  "fileCount": 161,
+  "unchanged": 159,
+  "changed": [
+    {
+      "path": "index.html",
+      "before": {
+        "path": "index.html",
+        "bytes": 6511,
+        "sha256": "a5ccb8e56ce133de642dfa1f3785065183df32b3fb947fca22230066b30aa922"
+      },
+      "after": {
+        "path": "index.html",
+        "bytes": 6511,
+        "sha256": "cc1eff38a219d6b64b15204a7a617f80c5336d6df597fd49874dffdafa0e9fde"
+      }
+    },
+    {
+      "path": "notebook.mjs",
+      "before": {
+        "path": "notebook.mjs",
+        "bytes": 19166,
+        "sha256": "7fbe1add17233d96d726f2e933e6c648fd063f613863e54a65e08ae8b9925caa"
+      },
+      "after": {
+        "path": "notebook.mjs",
+        "bytes": 19755,
+        "sha256": "5cb97e8775138fb2ff21105e0c35f9e73995eb7f7f96fd81a182c51885d6b944"
+      }
+    }
+  ]
+}

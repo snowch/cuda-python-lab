@@ -31,7 +31,7 @@ export function describeCellObservation(cell, printed) {
 
 export function vectorPrograms(starter,fixture) {
   const programs=new Map(), n=fixture.scalars.n;
-  const launches=[[2,2],[1,4],[1,2]];
+  const launches=[[2,2],[1,4],[1,2],[1,1]];
   const oldLaunch='kernel['+fixture.blocks[0]+', '+fixture.threads[0]+']';
   for (const [blocks,width] of launches) for (const cancel of [false,true]) for (const initial of [0,-1]) {
     const launch='kernel['+blocks+', '+width+'](a, b, out, '+n+')';
@@ -51,6 +51,27 @@ export function vectorPrograms(starter,fixture) {
 export function mapPrediction(p) {
   if (!p) return {question:'What do you expect your edited vector program to print?',
     evidence:'These edits are outside the ownership model. Follow the Python code and compare your prediction with its printed output.'};
-  return {question:`With 3 elements, ${p.blocks} ${p.blocks===1?'block':'blocks'} × ${p.width} threads, what will out print? Which index, if any, has no launched owner?`,
+  return {question:`With 3 elements, ${p.blocks} ${p.blocks===1?'block':'blocks'} × ${p.width} ${p.width===1?'thread':'threads'}, what will out print? Which output positions, if any, have no launched owner?`,
     evidence:`The inputs are [${p.a.join(', ')}] and [${p.b.join(', ')}]. Output starts at ${p.initial}. Use the logical indices and bounds guard to predict the actual result.`};
+}
+
+
+/* Compare the printed program result to a CPU-style reference independent of
+   launch coverage. Never label a previous or failed attempt as verified. */
+export function debugComparison(program,{busy,failure,cancelled,result},source,caseId) {
+  if(busy)return {state:'pending'};
+  if(failure||cancelled)return {state:failure?'failed':'cancelled'};
+  if(!result)return {state:'empty'};
+  if(result.source!==source||result.caseId!==caseId)return {state:'stale'};
+  if(result.error)return {state:'failed'};
+  if(!program)return {state:'custom'};
+  if(program.source!==source||!result.runId||result.status!=='Ran in GPGPU-Sim.')return {state:'unavailable'};
+  const match=/^out = (\[[^\n]*\])$/.exec(result.output);
+  let actual;
+  try{if(match)actual=JSON.parse(match[1]);}catch{}
+  if(!Array.isArray(actual)||actual.length!==program.n||!actual.every(Number.isFinite))return {state:'unavailable'};
+  const expected=program.a.map((a,i)=>a+program.b[i]);
+  const first=expected.findIndex((v,i)=>actual[i]!==v);
+  const uncovered=expected.map((_,i)=>i).filter(i=>i>=program.blocks*program.width);
+  return {state:'compared',expected,actual,first,uncovered};
 }

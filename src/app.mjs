@@ -14,7 +14,7 @@ import {divergenceMarkup,divergencePractical,divergenceConsole,mountDivergence} 
 import {coalescingMarkup,coalescingPractical,mountCoalescing} from './coalescing.mjs';
 import {transferTrace,transferPractical,mountTransferTrace} from './transfer-trace.mjs';
 import {strideMarkup,stridePractical,mountGridStride} from './grid-stride-map.mjs';
-import {mapperMarkup,mapperPractical,mountThreadMapper} from './thread-mapper.mjs';
+import {mapperMarkup,mapperPractical,debugConsole,mountThreadMapper} from './thread-mapper.mjs';
 import {traceMarkup, firstValueExercises, firstValueInterpretation, firstValueRunNote, mountFirstValueTrace, mountFirstValueInterpretation} from './first-value-trace.mjs';
 import {firstValuePrograms, firstValuePrediction} from './first-value-model.mjs';
 import {mountGuide, guidedMarkup} from './guided-panel.mjs';
@@ -489,7 +489,7 @@ function showLesson(slug) {
         ${firstValue ? '<p id="first-run-empty" class="editor-note">Run your program to see what it prints here.</p>' : ""}
         <p class="editor-note" id="runtime-previous-note" hidden>Previous program output is shown. The current program has not run.</p>
         <pre id="run-output" tabindex="0" aria-label="Program output" hidden></pre>
-        ${vectorAdd ? '<p id="map-observed" role="status" hidden></p>' : gridStride ? '<p id="stride-observed" role="status" hidden></p>' : transfers ? '<p id="transfer-observed" role="status" hidden></p>' : coalescing ? '<p id="coalescing-observed" role="status" hidden></p>' : divergence ? divergenceConsole : reduction ? reductionConsole : histogram ? histogramConsole : scan ? scanConsole : tiled ? tiledConsole : matmul ? matmulConsole : softmax ? softmaxConsole : gather ? gatherConsole : stencil ? stencilConsole : precision ? precisionConsole : syncDebug ? syncDebugConsole : ""}
+        ${vectorAdd ? debugConsole + '<p id="map-observed" role="status" hidden></p>' : gridStride ? '<p id="stride-observed" role="status" hidden></p>' : transfers ? '<p id="transfer-observed" role="status" hidden></p>' : coalescing ? '<p id="coalescing-observed" role="status" hidden></p>' : divergence ? divergenceConsole : reduction ? reductionConsole : histogram ? histogramConsole : scan ? scanConsole : tiled ? tiledConsole : matmul ? matmulConsole : softmax ? softmaxConsole : gather ? gatherConsole : stencil ? stencilConsole : precision ? precisionConsole : syncDebug ? syncDebugConsole : ""}
         ${vectorAdd ? observedLaunchMarkup + timelineMarkup : ""}
         <div id="runtime-recovery" hidden><p class="editor-note" id="runtime-recovery-note">Choose Reload lesson while online to load the current runner files. The page saves your code and prediction first. After the lesson reloads, click Run.</p><button class="button primary" id="reload-runner-files" type="button">Reload lesson</button><details id="runtime-error-details"><summary>File download details</summary><pre id="runtime-error" tabindex="0" role="region" aria-label="Runner file error"></pre></details></div>
         ${firstValue ? "" : `<div class="result-links" role="group" aria-label="Experiment context">
@@ -510,6 +510,7 @@ function showLesson(slug) {
         ${transfers ? '<h2>When does a result need to come back?</h2><p>If another kernel will use out, it can read the same device buffer. Copy out back when Python needs to read it.</p>'
           : coalescing ? '<h2>Why layout matters</h2><p>Coalescing is about how lanes group memory accesses, not the values they calculate. A different kernel can improve the modeled grouping while preserving the transpose. Compare real hardware traffic in the optional GPU investigation.</p>' : `<h2>${divergence ? "Why mixed paths matter" : reduction ? "From partials to one sum" : histogram ? "What counts as evidence of a race?" : scan ? "From a running total to a destination" : tiled ? "What padding changes" : matmul ? "What the tiles reuse" : softmax ? "What the maximum shift preserves" : stencil ? "How each block supplies its own neighbors" : precision ? "Why addition order matters" : syncDebug ? "Separate missing values from barrier participation" : "Explain the authored examples"}</h2><p>${escape(lesson.explain)}</p>`}
         ${diagrams[slug] && !gridStride && !transfers && !coalescing && !localPrediction && !softmax && !gather && !stencil && !precision && !syncDebug ? '<p class="editor-note">Illustration of the starter program.</p>' + diagrams[slug] : ""}
+        ${vectorAdd ? '<p>Next debugging challenge: <a href="#lesson/sync-debug">inspect a missing shared value and block synchronization</a> after you have learnt how threads cooperate.</p>' : ""}
         ${hardwareLocation(slug)}
       </section>`}
     <section class="lesson-resources" aria-label="Optional lesson resources">
@@ -814,7 +815,7 @@ function showLesson(slug) {
   } else if (mapped) {
     const mountMap = gridStride ? mountGridStride : mountThreadMapper;
     viewTrace=mountMap({root:find('trace-title').closest('section'),starter:()=>starter,
-      practical:find(gridStride?'stride-proposal':'map-inputs'),observation:find(gridStride?'stride-observed':'map-observed'),launchPanel:find('observed-launch-panel'),
+      practical:find(gridStride?'stride-proposal':'map-inputs'),debugPanel:find('debug-comparison'),observation:find(gridStride?'stride-observed':'map-observed'),launchPanel:find('observed-launch-panel'),
       source:()=>editor.source,fixture:()=>fixture,runState:runner.read,
       canApply:view.guide.canApply,apply:view.guide.applyProgram,undoControl:find('undo-prepare'),
       onApplied:()=>view.guide.forCase('explore'),
