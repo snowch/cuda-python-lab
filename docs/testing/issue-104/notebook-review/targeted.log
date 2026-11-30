@@ -1,0 +1,34 @@
+✔ course location shares the outline row across routes, sizes and themes (11253.894078ms)
+ℹ Browser: 156.0.8078.79
+✔ every case exports a CUDA notebook containing its complete program (13993.378909ms)
+ℹ Browser: 156.0.8078.79
+✔ the full first program is keyboard accessible and edits reach both exports (1632.730375ms)
+ℹ Browser: 156.0.8078.79
+✔ notebook and whole-work backup preserve independent and shared programs (2210.937904ms)
+ℹ Browser: 156.0.8078.79
+✔ case changes preserve the shared kernel and the host draft for each case (1852.050262ms)
+ℹ Browser: 156.0.8078.79
+✔ kernel-only drafts reopen with main and can still be restored (1647.073795ms)
+ℹ Browser: 156.0.8078.79
+✔ architecture walkthroughs play with captions and expose transcripts by keyboard (6411.978827ms)
+ℹ Browser: 156.0.8078.79
+✔ the GPU appendix gives notebook setup, investigations and the occupancy worksheet (1314.153361ms)
+ℹ Browser: 156.0.8078.79
+✔ optional compiler lab exports an MLIR notebook and names the quantities to compare (972.77592ms)
+ℹ Browser: 156.0.8078.79
+✔ three-element inspector has one fixture and enumerates all logical owners independently (8.158327ms)
+✔ tiny notebook prerequisite order and single actual-source prediction cover every recognized launch and custom edits (52.297933ms)
+✔ fresh tiny lesson teaches before inspection; changing launch, notes and source gate remain exact (3623.744314ms)
+ℹ Browser: 156.0.8078.79
+✔ dimensions, schema, safe counts, identity, snapshots and terminal states (2.321113ms)
+✔ device records only successful actual ABI arguments, in order, with defensive reports (1.713323ms)
+✔ real tiny functional runs and exact source/case/run identity, including custom, error, cancel and zero (21715.518631ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 67765.884794
