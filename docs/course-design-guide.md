@@ -601,3 +601,33 @@ claim from source inspection alone. The inspector may later add warps, barriers,
 shared memory, memory traffic, resource limits and timelines when taught; actual
 runner launch capture, instrumented variant and validated timing counters are
 separate bounded follow-ups, not fabricated values in the first inspector.
+
+
+### Functional runner launch observations
+
+The optional Lesson 2 Console disclosure follows the source-derived Launch
+Statistics and the learner's prediction. It reports completed functional launch
+arguments, not derived source guesses, a physical GPU placement, debugger
+capture, occupancy, timing, instruction counts or proof of numerical correctness.
+Compare grid and block separately: 2 × 2 and 1 × 4 both launch four logical
+threads, but in different groups. Use the actual printed array for the numerical
+comparison. Custom Python can have observed launches without a recognized map.
+
+The reusable v1 contract is `launchReport: {version: 1, launches: [{ordinal,
+kernel, grid: [x,y,z], block: [x,y,z], totalThreads}]}`. The functional device
+captures from the actual arguments to the successful `_launch_kernel` call;
+ordinal starts at 1 per program, dimensions are positive normalized integers,
+and totalThreads is the safe integer product. Each report owns defensive array
+copies. The worker preserves existing PTX, stdout and launch count; it includes
+the observation only for a successful whole program (zero launches is an empty
+array). A failed whole program may retain partial stdout/PTX/count for existing
+consumers, but not a launch observation. Cancellation never produces a new
+report.
+
+Worker requests and terminal replies carry a unique runId. The lesson result
+stores its executed source, stable caseId, runId and the validated report with
+matching runId. Consumers must check all three identities before showing
+observations as current, and distinguish pending, stale, failed, cancelled,
+no result, zero launches and unavailable legacy/malformed reports. Existing
+saved results without the new contract remain readable. Do not rewrite the
+historical guide ledger or infer per-thread state from launch metadata.

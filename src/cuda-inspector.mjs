@@ -75,3 +75,44 @@ export function renderInspector(root,p,cell){
   get('inspector-no-owner').textContent=owner?'':`No thread-local coordinates or guard were evaluated for this position. The launch-wide dimensions are in Launch Statistics.`;
   fields(get('inspector-values'),owner?[['blockIdx.x',cell.block],['blockDim.x',p.width],['threadIdx.x',cell.local],['i / cuda.grid(1)',cell.index],['n',p.n],['i < n',String(cell.guard)]]:[]);
 }
+
+// Actual runner records are independent of the recognized source model.
+export const observedLaunchMarkup=`<details id="observed-launch-panel">
+  <summary>Launches observed by the functional runner</summary>
+  <p id="observed-launch-status" role="status"></p>
+  <ol id="observed-launch-list" class="observed-launch-list" hidden></ol>
+  <p id="observed-launch-comparison" hidden></p>
+  <p class="editor-note">These are the launch arguments accepted by the functional simulator, not physical SM placement, occupancy, instruction counts or elapsed time. A completed launch does not prove the output is correct; inspect the printed array.</p>
+</details>`;
+
+export function renderObservedLaunches(panel, state, model) {
+  const status=panel.querySelector('#observed-launch-status'),list=panel.querySelector('#observed-launch-list'),
+    compare=panel.querySelector('#observed-launch-comparison');
+  const messages={
+    pending:'Run in progress. Waiting for completed launch observations.',
+    failed:'The run failed. No completed-program launch observations are shown.',
+    cancelled:'Run stopped. No new launch observations; previous program output may remain.',
+    empty:'Run Python to observe its completed CUDA launches.',
+    stale:'The previous run belongs to different Python or a different case. Run the open program to observe its launches.',
+    unavailable:'Launch observations are unavailable for this saved result. Run again to capture them.',
+    zero:'Python finished without a completed CUDA launch.',
+    observed:`${state.launches?.length} completed CUDA launch${state.launches?.length===1?'':'es'} in this run. Dimensions are (x, y, z).`
+  };
+  if(status.textContent!==messages[state.state])status.textContent=messages[state.state];
+  const launches=state.launches??[];
+  list.hidden=!launches.length;
+  list.replaceChildren(...launches.map(r=>{
+    const li=document.createElement('li'),title=document.createElement('strong'),values=document.createElement('span');
+    title.textContent=r.kernel;
+    values.textContent=`Grid (${r.grid.join(', ')}); block (${r.block.join(', ')}); ${r.totalThreads} logical threads.`;
+    li.append(title,values);return li;
+  }));
+  compare.hidden=!launches.length;
+  if(!launches.length){compare.textContent='';return;}
+  if(!model){compare.textContent='The open Python has no recognized source map. These launch records still come from its actual run.';return;}
+  const expected=launchStatistics(model),r=launches[0];
+  const same=launches.length===1&&r.kernel===expected.kernel&&r.grid.every((n,i)=>n===expected.grid[i])&&r.block.every((n,i)=>n===expected.block[i]);
+  compare.textContent=same
+    ? `Matches the source prediction: ${model.blocks} block${model.blocks===1?'':'s'} × ${model.width} threads per block = ${r.totalThreads} logical threads. Equal totals (2 × 2 and 1 × 4) can have different groups.`
+    : 'The observed launches differ from the source prediction. Compare the kernel, grid and block dimensions separately, not only the total.';
+}
