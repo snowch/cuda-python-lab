@@ -132,7 +132,7 @@ export const guides = {
     phase(1,'full','full','Read from a full block','Record out[6] and identify its producer.',{instruction:'Run 8 outputs · two full blocks. Follow the shared read that supplies out[6].'}),
     phase(1,'partial','partial','Read from a partial block','Compare out[6] and its producer with the full block.',{instruction:'Run 7 outputs · partial block. Compare out[6] with the full-block run and identify the supplying thread.'}),
     phase(2,'sentinel','partial','Change the fallback value','Locate every changed output.',{after:['sentinel']}),
-    phase(3,'barrier','partial','Reason about an early return','Identify the missing producer and absent barrier participant separately. Do not run the invalid variant.',{...read,before:['sentinel'],anchor:'cuda.syncthreads()'}),
+    phase(3,'barrier','partial','Reason about an early return','Identify the missing producer when lane 3 exits. Contrast a still-live lane bypassing the common barrier with all slots written. Do not run the hypothetical variants.',{...read,before:['sentinel'],anchor:'cuda.syncthreads()'}),
   ],
   fusion: [
     phase(1,'store','temporary','Count temporary traffic','Count the logical array operations per active thread.'),
@@ -223,5 +223,5 @@ export function syncDebugVariant(program,starter){
 export function syncDebugQuestion(kind,lesson,fixture){
   if(!kind)return 'What will your edited program print? Use the code and inputs currently open.';
   if(kind==='starter'||fixture.id==='full')return caseQuestion('sync-debug',lesson,fixture);
-  return `In Block 1, which thread writes slot[3] = ${kind==='fallback'?'−9':'−1'}? Which surviving thread reads it? What would be missing if lane 3 returned before the write and barrier?`;
+  return `In Block 1, which thread writes slot[3] = ${kind==='fallback'?'−9':'−1'}? Which surviving thread reads it? What would be missing if lane 3 exited before writing?`;
 }

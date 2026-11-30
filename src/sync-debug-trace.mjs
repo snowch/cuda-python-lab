@@ -29,11 +29,18 @@ export const syncDebugMarkup=`<section class="value-trace sync-debug-trace" aria
         <dl id="sync-debug-detail" class="inspector-values"></dl>
       </div>
     </div>
-    <h3>Conceptual counterexample — early return before the write</h3>
-    <p class="editor-note">Reason about this hypothetical change only; it is not an executed program or a predicted faulty output.</p>
+    <h3>Conceptual examples — do not run</h3>
+    <h4>1. Exit before the shared write</h4>
+    <p class="editor-note">Reason about these hypothetical changes only; none is an executed program or a predicted faulty output.</p>
     <p id="sync-debug-counterexample"></p>
-    <div id="sync-debug-hazards" class="sync-debug-slots" hidden><div><strong>Block 1 · lane 3</strong><span>slot[3]: missing producer</span><small>i = 7 · absent from barrier</small></div><div data-selected="true"><strong>Block 1 · lane 2</strong><span>Dependent read: slot[3]</span><small>i = 6 · no defined faulty result</small></div></div>
-    <p id="sync-debug-missing-only"></p>
+    <div id="sync-debug-hazards" class="sync-debug-slots" hidden><div><strong>Block 1 · lane 3</strong><span>slot[3]: missing producer</span><small>i = 7 · exited before the common barrier</small></div><div data-selected="true"><strong>Block 1 · lane 2</strong><span>Dependent read: slot[3]</span><small>i = 6 · no defined faulty result</small></div></div>
+    <div id="sync-debug-contrasts" hidden>
+      <h4>2. Omit a write but all four arrive</h4>
+      <p id="sync-debug-missing-only"></p>
+      <h4>3. Write every slot, but a live thread bypasses the barrier</h4>
+      <p id="sync-debug-live-only"></p>
+      <div class="sync-debug-slots"><div><strong>Block 1 · lanes 0–2</strong><span>Reach the common barrier</span><small>All four slots have been written</small></div><div data-selected="true"><strong>Block 1 · lane 3</strong><span>Still live, skips the common barrier</span><small>Separate synchronization hazard</small></div></div>
+    </div>
   </div>
 </section>`;
 
@@ -91,10 +98,12 @@ export function mountSyncDebug({find,lesson,fixture,starter,source,runState}){
         const code=get('code');code.replaceChildren();get('code-panel').scrollTop=0;
         lines=renderPythonLines(splitProgram(program).kernel.trimEnd(),code);
         steps.setSteps(['Write four shared slots','Reach the block barrier','Read the next slot and store']);
-        const early=syncDebugTrace(trace.n,trace.fallback,'early-return'),missing=syncDebugTrace(trace.n,trace.fallback,'missing-write');
-        show('counterexample',early.defined?'With n = 8, all eight indices are valid. The early-return condition never fires, so this full case cannot expose either boundary defect. Choose the seven-output case.':'With n = 7, Block 1 lane 3 would return for i = 7. Missing producer: slot[3] was never written; lane 2 (i = 6) needs it. Separate barrier defect: lane 3 would not arrive while lanes 0–2 do. Stop here; no defined output is predicted.');
+        const early=syncDebugTrace(trace.n,trace.fallback,'early-return'),missing=syncDebugTrace(trace.n,trace.fallback,'missing-write'),live=syncDebugTrace(trace.n,trace.fallback,'live-bypass');
+        show('counterexample',early.defined?'With n = 8, all eight indices are valid. The boundary condition never fires, so this full case cannot expose these defects. Choose the seven-output case.':'With n = 7, Block 1 lane 3 would return for i = 7 and exit before writing slot[3]. Lane 2 (i = 6) needs that missing value. CUDA block barriers wait for non-exited threads to reach the same call or exit. Exit alone does not establish an invalid barrier. We do not predict whether this unexecuted barrier completes or what out[6] would contain.');
         get('hazards').hidden=early.defined;
+        get('contrasts').hidden=missing.defined&&live.defined;
         show('missing-only',missing.defined?'':'If lane 3 skipped just its shared write but still reached the barrier, all four lanes would arrive. Slot[3] would still lack a defined value for lane 2. A barrier cannot initialize missing data.');
+        show('live-only',live.defined?'':`Suppose all four lanes write their slots (slot[3] = ${trace.fallback}), then only lanes with i < n call the common barrier. Lane 3 remains live and does other work instead of reaching that call. The slots are all supplied, but live threads participate nonuniformly: a separate synchronization hazard. No barrier outcome or faulty output is predicted.`);
       }
     }
     const {busy,failure,result}=runState();
