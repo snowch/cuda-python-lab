@@ -56,8 +56,8 @@ function matches(view, target) {
 }
 
 export function mountGuide({slug, lesson, work, find, snapshot, selectCase, replace, reveal, active, readingTask, inline = false, choicesLabel, undoOnly = false}) {
-  const tasks = guides[slug], select = find('guided-task');
-  select.add(new Option('Free exploration','explore'));
+  const tasks = undoOnly ? [] : guides[slug], select = find('guided-task');
+  if(!undoOnly)select.add(new Option('Free exploration','explore'));
   for (const t of tasks) {
     const option = new Option(t.step + '. ' + t.title,t.id);
     option.title = lesson.cases.find(c => c.id === t.fixture).label;
@@ -76,7 +76,7 @@ export function mountGuide({slug, lesson, work, find, snapshot, selectCase, repl
     end = task && (task.returnsStarter ? view.starter : variant(start,task.after));
     find('task-action').hidden=undoOnly;
     find('task-line').hidden=undoOnly;
-    find('task-action').textContent = task ? task.instruction ?? lesson.exercise[task.step - 1]
+    find('task-action').textContent = undoOnly ? '' : task ? task.instruction ?? lesson.exercise[task.step - 1]
       : 'Edit and run freely. Switching cases keeps your kernel and opens that case’s host draft.';
     find('task-evidence').textContent = task?.evidence ?? '';
     const brief = find('brief-title');

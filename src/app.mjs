@@ -442,7 +442,7 @@ function showLesson(slug) {
         ${firstValue || mapped || transfers || coalescing || localPrediction ? "" : '<label for="guided-task">Guided task<select id="guided-task"></select></label>'}
       </div>
       ${vectorAdd ? mapperPractical : gridStride ? stridePractical : transfers ? transferPractical : coalescing ? coalescingPractical : divergence ? divergencePractical : reduction ? reductionPractical : histogram ? histogramPractical : scan ? scanPractical : tiled ? tiledPractical : matmul ? matmulPractical : syncDebug ? syncDebugPractical : ""}
-      ${guidedMarkup(vectorAdd ? '<select id="guided-task" hidden></select>' : firstValue ? '<label for="guided-task">Starting point<select id="guided-task"></select></label>' :
+      ${guidedMarkup(vectorAdd ? '<input type="hidden" id="guided-task" value="explore">' : firstValue ? '<label for="guided-task">Starting point<select id="guided-task"></select></label>' :
         localPrediction ? '<label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' :
         mapped || transfers || coalescing ? '<p id="case-note">Cases share kernel edits and keep separate host code and predictions.</p><label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' : "")}
     </section>
