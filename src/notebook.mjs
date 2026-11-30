@@ -115,7 +115,11 @@ This is the fixed 2 × 2 starter example, not a description of your exported pro
     exportedPrediction = "**Predict the output of your exported program.** " +
       precisionQuestion(precisionVariant(source,exportedStarter),lesson,fixture) + "\n\n" + predict(fixture);
   }
-  if (slug === "sync-debug") exportedPrediction = "**Predict the output of your exported program.** " + syncDebugQuestion(syncDebugVariant(source,exportedStarter),lesson,fixture);
+  if (slug === "sync-debug") {
+    const kind=syncDebugVariant(source,exportedStarter);
+    exportedPrediction = "**Predict the output of your exported program.** " + syncDebugQuestion(kind,lesson,fixture);
+    if(kind!=="starter")exportedPrediction += "\n\n" + predict(fixture);
+  }
   const syncFoundations = slug === "sync-debug" ? "Two blocks of four threads launch. Each block owns four private shared slots. Local lane 2 in Block 1 has global i = 4 × 1 + 2 = 6: it writes slot[2]. The next slot is (2 + 1) % 4 = 3; lane 3 wraps to slot[0]. Threads with i >= n write a fallback and reach cuda.syncthreads() before skipping their output store. All four threads must reach the barrier in this algorithm; the barrier orders writes before reads within their block, not between blocks. A missing shared write and a missing barrier participant are separate hazards. A barrier cannot initialize a missing value. The early-return counterexample is conceptual only; do not execute it or predict a defined faulty result.\n\n" : "";
   function predict(f) { return '**Predict for the starter case.** ' + caseQuestion(slug,lesson,f); }
   const tolerance = slug === "softmax"

@@ -222,6 +222,6 @@ export function syncDebugVariant(program,starter){
 }
 export function syncDebugQuestion(kind,lesson,fixture){
   if(!kind)return 'What will your edited program print? Use the code and inputs currently open.';
-  if(fixture.id==='full')return 'In Block 1, which lane writes slot[3]? Which thread reads it into out[6]? What does lane 3 read after wraparound?';
+  if(kind==='starter'||fixture.id==='full')return caseQuestion('sync-debug',lesson,fixture);
   return `In Block 1, which thread writes slot[3] = ${kind==='fallback'?'−9':'−1'}? Which surviving thread reads it? What would be missing if lane 3 returned before the write and barrier?`;
 }
