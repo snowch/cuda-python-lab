@@ -98,7 +98,9 @@ class Recorder:
         return False
 
     def run(self, name, argv, seconds=30):
-        if not shutil.which(str(argv[0])):
+        executable = str(argv[0])
+        found = (self.out / executable).is_file() if executable.startswith("./") else shutil.which(executable)
+        if not found:
             return self.skip(name, "executable not on PATH")
         argv = list(map(str, argv))
         record = {"name": name, "argv": [redact(x.replace(str(self.out), "<output>")) for x in argv],
@@ -112,7 +114,10 @@ class Recorder:
                 stdout, stderr = proc.communicate(timeout=seconds)
                 record["status"] = "exited"
             except subprocess.TimeoutExpired:
-                os.killpg(proc.pid, signal.SIGKILL)
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
                 stdout, stderr = proc.communicate()
                 record["status"] = "timeout"
             record["exit_code"] = proc.returncode
@@ -132,10 +137,14 @@ class Recorder:
 
     def manifest(self):
         hashes = {}
-        for path in sorted(self.out.iterdir()):
-            if path.is_file() and path.name != "sha256.json":
-                hashes[path.name] = {"bytes": path.stat().st_size,
-                                     "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+        for path in sorted(self.out.rglob("*")):
+            if path.is_file() and not path.is_symlink() and path != self.out / "sha256.json":
+                digest = hashlib.sha256()
+                with path.open("rb") as stream:
+                    for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                        digest.update(chunk)
+                hashes[str(path.relative_to(self.out))] = {"bytes": path.stat().st_size,
+                                                          "sha256": digest.hexdigest()}
         self.put("sha256.json", hashes)
 
 
@@ -272,6 +281,14 @@ def experiment(rec, meta, stage, target):
                                        "--export", "launch", *cmd], 120)
                 and rec.run("profile-csv", ["ncu", "--import", "launch.ncu-rep", "--page", "raw", "--csv"]))
     if stage == "nsys":
+        if target == "python":
+            # Optional annotation, not a requirement to install another package.
+            wrapper = "import sys, contextlib\nsys.path.insert(0, " + repr(str(HERE)) + ")\n"
+            wrapper += "from vector_add import main\n"
+            wrapper += "try:\n    import nvtx\n    scope = nvtx.annotate('three-element vector add')\n    print('NVTX annotation requested')\nexcept ImportError:\n    scope = contextlib.nullcontext()\n    print('NVTX package unavailable; CUDA-only evidence')\n"
+            wrapper += "with scope:\n    result = main()\nif result.tolist() != [11., 22., 33.]:\n    raise SystemExit('CPU oracle mismatch')\n"
+            (rec.out / "trace_target.py").write_text(wrapper)
+            cmd = [sys.executable, "trace_target.py"]
         return (rec.run("profile", ["nsys", "profile", "--trace=cuda,nvtx", "--sample=none",
                                    "--cpuctxsw=none", "--output=trace", *cmd], 120)
                 and rec.run("export", ["nsys", "export", "--type=sqlite", "--output=trace.sqlite",
