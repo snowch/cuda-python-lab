@@ -50,7 +50,7 @@ export class CodeRunner extends EventTarget {
     }
     if(this.busy) { emit({error:'Another compile or run is in progress. Wait for it to finish, then try again.'}); return; }
     this.configure(text,data); this.cancel(this.idleTimer); this.deadline=0;
-    this.job={client,emit,requestedAt,preparing:data.type==='prepare'};
+    this.job={client,emit,requestedAt,preparing:data.type==='prepare',runId:data.runId};
     try {
       if(!this.worker) {
         const worker=this.makeWorker(text);this.worker=worker;this.boots++;
@@ -58,6 +58,10 @@ export class CodeRunner extends EventTarget {
           if(this.worker!==worker)return;
           if(reply.telemetry){this.measure(reply.telemetry.wasmBytes);this.notify();return;}
           if(!this.job)return;
+          if(reply.traceEvent||reply.traceOverflow){
+            if(!this.job.preparing&&reply.runId===this.job.runId)this.job.emit(reply);
+            return;
+          }
           if(Object.hasOwn(reply,'wasmBytes'))this.measure(reply.wasmBytes);
           if(reply.stage) {
             this.set(reply.phase??(reply.stage.startsWith('Loading')?'starting':reply.stage.startsWith('Running')?'running':'compiling'));

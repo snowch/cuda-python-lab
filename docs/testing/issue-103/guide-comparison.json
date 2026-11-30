@@ -1,0 +1,12 @@
+{
+  "previousSha256": "0be88f22d33a9bd1038af4da7ee9a26c2bd576924cbb77adc1f0e944d353fa9a",
+  "currentSha256": "0be88f22d33a9bd1038af4da7ee9a26c2bd576924cbb77adc1f0e944d353fa9a",
+  "records": 94,
+  "allKeysAndSourceHashesMatch": true,
+  "rawOutputDifferences": [],
+  "counts": {
+    "pristine": 36,
+    "reason": 11,
+    "run": 47
+  }
+}

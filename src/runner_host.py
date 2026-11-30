@@ -54,11 +54,11 @@ def kernel_source(tree, name):
 
 
 class DeviceArray:
-    def __init__(self, bridge, data):
+    def __init__(self, bridge, data, purpose="toDevice"):
         if data.dtype.name not in DTYPES or not data.dtype.isnative or not 1 <= data.ndim <= 3:
             raise TypeError("Use a one- to three-dimensional device array of a supported numeric dtype.")
         self.bridge = bridge
-        self.handle = bridge.allocate(to_js(data.tobytes()))
+        self.handle = bridge.allocate(to_js(data.tobytes()), purpose)
         self.dtype, self.shape, self.size, self.strides = data.dtype, data.shape, data.size, data.strides
         self.ndim = data.ndim
         self.nbytes = data.nbytes
@@ -127,7 +127,7 @@ def run_program(source, filename, bridge):
         numba.cuda = SimpleNamespace(
             jit=jit,
             to_device=lambda array: DeviceArray(bridge, np.ascontiguousarray(array)),
-            device_array=lambda shape, dtype=np.float64: DeviceArray(bridge, np.empty(shape, dtype=dtype)),
+            device_array=lambda shape, dtype=np.float64: DeviceArray(bridge, np.empty(shape, dtype=dtype), "allocate"),
             synchronize=lambda: None,
         )
         for name in DTYPES:

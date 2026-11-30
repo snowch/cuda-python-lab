@@ -1,0 +1,19 @@
+"name","ts","dur","tid"
+"Run request",0,1140100000,1
+"Reuse toolchain",500000,0,2
+"Copy-to-device request",3200000,0,2
+"Copy-to-device request",3300000,0,2
+"Copy-to-device request",3300000,0,2
+"Compile kernel",3700000,38200000,2
+"Load PTX",42100000,1023300000,2
+"Allocate simulator buffer",1065600000,0,2
+"Upload simulator bytes",1065700000,0,2
+"Allocate simulator buffer",1065700000,0,2
+"Upload simulator bytes",1065700000,0,2
+"Allocate simulator buffer",1065800000,0,2
+"Upload simulator bytes",1065900000,0,2
+"Execute simulator launch",1083500000,1300000,2
+"Copy-to-host request",1085200000,0,2
+"Download simulator bytes",1085200000,0,2
+"Worker finished",1137300000,0,2
+"Run completed",1140100000,0,1

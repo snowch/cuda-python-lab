@@ -1,0 +1,23 @@
+{
+  "previousTestedCommit": "b3288c9c9bb35efe06720dd468c86230ebf22cd4",
+  "testedCommit": "c7575bc5413c15ec2c1463c42593bbe1ed052a38",
+  "added": [
+    "execution-timeline.css",
+    "execution-timeline.mjs",
+    "execution-trace.mjs"
+  ],
+  "removed": [],
+  "changed": [
+    "app.mjs",
+    "browser-runner.mjs",
+    "code-runner.mjs",
+    "gpgpu-device.mjs",
+    "index.html",
+    "run-worker.mjs",
+    "runner_host.py"
+  ],
+  "unchangedMedia": 42,
+  "unchangedRuntime": 14,
+  "newManifestFiles": 161,
+  "bytesDelta": 19984
+}
