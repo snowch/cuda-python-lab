@@ -8,9 +8,10 @@ import {syncDebugTrace,syncOutputMatches} from './sync-debug-model.mjs';
 export const syncDebugMarkup=`<section class="value-trace sync-debug-trace" aria-labelledby="sync-debug-title">
   <h2 id="sync-debug-title">Follow a shared value across the barrier</h2>
   <p>Each block has four threads. The local thread number is called <strong>lane</strong> here (not a hardware warp lane). The global index is <code>i = 4 × block + lane</code>. Block 1, lane 2 therefore has index 6.</p>
-  <p>Each block owns its own four shared-memory slots. A producer writes <code>slot[lane]</code>; a consumer reads <code>slot[(lane + 1) % 4]</code>. For lane 2, (2 + 1) % 4 = 3. For lane 3, (3 + 1) % 4 = 0, wrapping to the first slot of the same block.</p>
+  <p>Each block owns its own four shared-memory slots. A producer writes <code>slot[lane]</code>; a consumer reads <code>slot[(lane + 1) % 4]</code>. For lane 2, (2 + 1) % 4 = 3. For lane 3, (3 + 1) % 4 = 0, wrapping to the first slot of the same block. A thread with i ≥ n still writes a fallback (−1 in the starter) instead of its index, but has no output element.</p>
   <p>The barrier <code>cuda.syncthreads()</code> orders the shared writes before the dependent reads within a block. In this program all four launched threads must reach it, even when one has no output index. It does not synchronize the two blocks or create missing values.</p>
   <div id="sync-debug-choice"></div>
+  <p class="editor-note">Each case keeps its host code and prediction; kernel edits are shared.</p>
   <p id="sync-debug-identity" role="status"></p>
   <div id="sync-debug-model">
     <div class="worked-example" id="sync-debug-worked">
@@ -39,7 +40,7 @@ export const syncDebugMarkup=`<section class="value-trace sync-debug-trace" aria
 export const syncDebugPractical=`<h3>Compare the full and partial blocks</h3>
   <ol><li>Choose <strong>8 outputs · two full blocks</strong>. Select Block 1, lane 2 in the map. Predict out[6] and Run. Inspect the printed array.</li>
   <li>Choose <strong>7 outputs · partial block</strong>. Select Block 1, lane 3, then lane 2. Predict and Run. Compare out[6] with the full block.</li>
-  <li>Keep the seven-output case. Change <code>else -1</code> to <code>else -9</code> in the editor. Predict out[6], Run, and compare all output positions. Use Restore starter if you need the original fallback. The guided tasks below offer the same comparisons and preparation/recovery.</li></ol>`;
+  <li>Keep the seven-output case. Change <code>else -1</code> to <code>else -9</code> in the editor. Predict out[6], Run, and compare all output positions. Use Restore starter if you need the original fallback. The Guided task control offers the same comparisons and preparation/recovery.</li></ol>`;
 export const syncDebugConsole=`<p id="sync-debug-observed" role="status" hidden></p>`;
 
 export function mountSyncDebug({find,lesson,fixture,starter,source,runState}){

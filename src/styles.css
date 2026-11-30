@@ -853,3 +853,5 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
   .sync-debug-trace .worked-controls { justify-self:end; }
   .sync-debug-trace .worked-body { padding:.7rem .45rem; }
 }
+
+.sync-debug-blocks, #sync-debug-slots, #sync-debug-selected { scroll-margin-top:7rem; }
