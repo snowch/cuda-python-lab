@@ -12,7 +12,7 @@ const kernel=await readFile(new URL('../src/kernels/vector-add.py',import.meta.u
 test('logical owners agree with an independent enumeration of every block, local thread and cell',()=>{
   for(const f of fixtures) {
     const starter=standaloneProgram(kernel,f), programs=vectorPrograms(starter,f);
-    assert.equal(programs.size,f.scalars.n===33?12:4);
+    assert.equal(programs.size,f.scalars.n===33||f.scalars.n===3?12:4);
     assert.ok(programs.has(starter));
     assert.ok(!programs.has(starter+'# unknown'));
     for(const p of programs.values()){
@@ -28,7 +28,7 @@ test('logical owners agree with an independent enumeration of every block, local
       const active=owners.filter(Boolean).length;
       assert.deepEqual(coverage(p),{launched:visits.length,active,skipped:visits.length-active,covered:active,uncovered:p.n-active});
       for(const [i,owner] of owners.entries()){
-        const cell=locateThread(p,'element',i),sum=p.cancel&&i===p.n-1?0:3*(i+1);
+        const cell=locateThread(p,'element',i),sum=p.cancel&&i===p.n-1?0:(p.n===3?11:3)*(i+1);
         assert.deepEqual([cell.block,cell.local],owner??[null,null]);
         assert.equal(cell.expected,sum);assert.equal(cell.modeled,owner?sum:p.initial);
         assert.equal(cell.guard,owner?true:null);

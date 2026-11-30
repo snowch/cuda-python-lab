@@ -7,7 +7,7 @@ import {mountSteps,workedToolbar} from './step-controller.mjs';
 export const strideMarkup = `<section class="value-trace stride-map" aria-labelledby="trace-title">
   <header>
     <h2 id="trace-title" tabindex="-1">Follow a thread through the loop</h2>
-    <p>The stride is the distance between successive indices. With a stride equal to the launch size, dividing an index by that size leaves a remainder equal to its owning global thread index.</p>
+    <p>In Lesson 2, cuda.grid(1) gave each thread its own global index. Here each thread starts at that index, then visits more positions. cuda.gridDim.x counts blocks and cuda.blockDim.x counts threads per block. Their product is the total launched threads. The stride is the distance between successive indices; adding the total thread count keeps the threads on separate positions.</p>
   </header>
   <p id="stride-context"></p>
   <p class="editor-note">Visits are calculated from the open Python. The map gives no timing or order between threads.</p>

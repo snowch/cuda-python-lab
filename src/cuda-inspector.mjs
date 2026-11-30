@@ -1,0 +1,66 @@
+// Source-derived fields, not a debugger capture or a simulator scheduling trace.
+// Keep dimensions and logical focus separate from physical schematic and stdout.
+export function launchStatistics({blocks,width,n}) {
+  return {kernel:'kernel',grid:[blocks,1,1],block:[width,1,1],threadsPerBlock:width,
+    launched:blocks*width,inBounds:Math.min(n,blocks*width),skips:Math.max(0,blocks*width-n)};
+}
+
+export const inspectorIntroduction=`<div id="map-foundations" class="inspector-foundations" hidden>
+  <h3>From one thread to many</h3>
+  <p>In Lesson 1, <code>kernel[1, 1](out)</code> ran one thread: one copy of the GPU function. Now each of three array positions needs its own addition. All threads run the same kernel; each needs a different position to work on.</p>
+  <p>A <strong>block</strong> is a group of threads. The first number in the launch brackets counts blocks; the second counts threads per block. The <strong>grid</strong> is all the blocks in one launch.</p>
+  <p class="editor-note">Launch from the open Python · source-derived, not captured runner metadata</p>
+  <pre class="inspector-launch"><code id="inspector-launch"></code></pre>
+  <p><strong>What happens?</strong> <span id="inspector-total"></span> <strong>Why?</strong> We want a thread for each array position.</p>
+  <h3>Where blocks can run</h3>
+  <p>The CPU (host) launches the grid on the GPU (device). The GPU contains streaming multiprocessors (<strong>SMs</strong>), hardware units that execute threads. Each block is assigned to one SM for execution. Several blocks can be resident on an SM if its resources allow; blocks may also execute at different times.</p>
+  <div id="inspector-placement" class="inspector-placement" aria-label="Illustrative alternative placements of the open launch"></div>
+  <p class="editor-note">Physical placement schematic only: these are possible placements, not observed SM numbers or execution order. The threads drawn here are logical threads, not one thread per physical CUDA core. Moving a block does not change its logical numbers.</p>
+  <h3>Give each thread its own index</h3>
+  <p>Block numbers start at zero. Within each block, local thread numbers also start at zero. Using the local number alone would make threads in different blocks add the same array positions.</p>
+  <dl class="inspector-definitions"><div><dt><code>cuda.blockIdx.x</code></dt><dd>The block's number.</dd></div><div><dt><code>cuda.blockDim.x</code></dt><dd>The number of threads per block.</dd></div><div><dt><code>cuda.threadIdx.x</code></dt><dd>The thread's number within its block.</dd></div></dl>
+  <p>To count threads in earlier blocks, multiply the block number by the block width. Add the local thread number. This gives a unique zero-based index across the whole grid, independent of SM placement.</p>
+  <pre class="inspector-launch"><code>i = cuda.blockIdx.x * cuda.blockDim.x + cuda.threadIdx.x</code></pre>
+  <p>CUDA provides <code>cuda.grid(1)</code> as shorthand for that calculation. The <code>1</code> means one-dimensional indexing (the x direction), not one thread or one block.</p>
+  <h3>Match threads to array positions</h3>
+  <p id="inspector-inputs"></p>
+  <p><code>n</code> is the number of array elements, so valid indices are 0 through n − 1. <span id="inspector-coverage"></span> The test <code>if i &lt; n:</code> (the bounds guard) allows only valid threads to read <code>a[i]</code> and <code>b[i]</code> and store their sum in <code>out[i]</code>.</p>
+  <p>Now select a thread or an output position in the logical grid. Compare its coordinate values to the source line and the array values.</p>
+</div>`;
+
+export const inspectorFields=`<div id="inspector-fields" hidden>
+  <h3>Selected logical thread · source-level model</h3>
+  <dl id="inspector-values" class="inspector-values"></dl>
+  <p class="editor-note">These local values follow the open Python and selected thread. They are not values captured by a debugger; the highlighted line is a source explanation, not instruction stepping.</p>
+  <details id="inspector-statistics"><summary>Launch Statistics · source-derived</summary>
+    <p>The launch uses only x. CUDA also has y and z dimensions; unused dimensions have size 1. Dimensions are shown as (x, y, z).</p>
+    <dl id="inspector-launch-values" class="inspector-values"></dl>
+    <p>Counts are calculated from the recognized source, not captured by the runner. The bounds-true count is a source-level count, not a hardware measurement.</p>
+  </details>
+  <details><summary>Use the same information on a real GPU (optional)</summary>
+    <p>CUDA-GDB displays logical block and thread coordinates and can inspect variables in a supported debug build. Nsight Compute Launch Statistics reports Grid Size (number of blocks) and Block Size (threads per block). Compare those counts with the dimensions above; a profiler measures more than this browser model.</p>
+    <p>See <a href="https://docs.nvidia.com/cuda/archive/12.8.1/cuda-gdb/index.html">CUDA-GDB 12.8.1</a> (CUDA thread focus and info cuda threads) and <a href="https://docs.nvidia.com/nsight-compute/2025.1/ProfilingGuide/index.html">Nsight Compute 2025.1 Profiling Guide</a> (Launch Statistics). Native availability depends on GPU, driver, OS, toolkit and target support; Jetson/ARM64 support is version- and platform-specific. The browser path needs none of these tools. No native run is verified here.</p>
+  </details>
+</div>`;
+
+const escapeHTML=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function fields(root,rows){root.innerHTML=rows.map(([label,value])=>`<div><dt>${escapeHTML(label)}</dt><dd>${escapeHTML(value)}</dd></div>`).join('');}
+function blockCard(block,width){return `<div class="inspector-block"><strong>Block ${block}</strong><span>Local threads ${Array.from({length:width},(_,i)=>i).join(', ')}</span></div>`;}
+function placement(p,grouped){
+  const ids=Array.from({length:p.blocks},(_,i)=>i);
+  const places=grouped?[ids,[]]:p.blocks===1?[[],ids]:[[ids[0]],ids.slice(1)];
+  return `<div class="inspector-gpu"><strong>GPU · possibility ${grouped?'A':'B'}</strong><div class="inspector-sms">${places.map(blocks=>`<div class="inspector-sm"><strong>SM</strong>${blocks.length?blocks.map(i=>blockCard(i,p.width)).join(''):'<span>Other work / idle</span>'}</div>`).join('')}</div></div>`;
+}
+export function renderInspector(root,p,cell){
+  const get=id=>root.querySelector('#'+id),tiny=p?.n===3;
+  get('map-foundations').hidden=!tiny;get('inspector-fields').hidden=!tiny;
+  if(!tiny)return;
+  const stats=launchStatistics(p);
+  get('inspector-launch').textContent=p.launch;
+  get('inspector-total').textContent=`${p.blocks} × ${p.width} = ${stats.launched} launched threads for ${p.n} elements.`;
+  get('inspector-placement').innerHTML=placement(p,true)+placement(p,false);
+  get('inspector-inputs').textContent=`The open program supplies a = [${p.a.join(', ')}], b = [${p.b.join(', ')}], and out initially [${Array(p.n).fill(p.initial).join(', ')}].`;
+  get('inspector-coverage').textContent=stats.launched>p.n?`There are ${stats.launched} launched threads but only ${p.n} positions; the last thread (index ${stats.launched-1}) has no valid destination.`:stats.launched<p.n?`Only ${stats.launched} threads launch. The last position is missing a writer; unlike a thread whose guard is false, no thread even reaches its guard.`:`Every launched thread has a valid destination.`;
+  fields(get('inspector-launch-values'),[['Kernel',stats.kernel],['Grid dimensions',`(${stats.grid.join(', ')})`],['Block dimensions',`(${stats.block.join(', ')})`],['Threads per block',stats.threadsPerBlock],['Total launched threads',stats.launched],['In bounds',stats.inBounds],['Skip access',stats.skips]]);
+  if(cell)fields(get('inspector-values'),[['blockIdx.x',cell.block??'No owner'],['blockDim.x',p.width],['threadIdx.x',cell.local??'No owner'],['i / cuda.grid(1)',cell.block===null?'Not evaluated':cell.index],['n',p.n],['i < n',cell.guard===null?'Not evaluated':String(cell.guard)],['Read / write',cell.guard?`a[${cell.index}] + b[${cell.index}] → out[${cell.index}]`:cell.guard===null?'No launched thread':'No read or write']]);
+}

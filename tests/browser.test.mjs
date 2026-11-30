@@ -102,7 +102,7 @@ test("every case exports a CUDA notebook containing its complete program", async
       await openLesson(page, slug);
       assert.ok(await page.getByRole("button", { name: "Run", exact: true }).isVisible());
       const kernel = await readFile(new URL(`../src/kernels/${slug}.py`, import.meta.url), "utf8");
-      const starter = standaloneProgram(kernel, lesson.cases[0]);
+      const starter = standaloneProgram(kernel, lesson.cases.find(c=>c.id===lesson.defaultCaseId)??lesson.cases[0]);
       const excerpts = await page.locator(".lesson-excerpt code").allTextContents();
       if (slug === "first-value") assert.equal(await page.locator("#worked-python").textContent(),starter.trimEnd());
       else if (["divergence","reduction","histogram","scan","tiled-transpose","matmul","softmax"].includes(slug)) {
@@ -210,6 +210,7 @@ test("case changes preserve the shared kernel and the host draft for each case",
   await runBrowser(t, { width: 390, height: 850 }, async (page) => {
     await openLesson(page, "vector-add");
     const input = page.getByRole("combobox", { name: "Starter case", exact: true });
+    await input.selectOption("0");
     const editor = sourceEditor(page);
     const first = await readSource(editor);
     const edited = first.replace("a[i] + b[i]", "a[i] - b[i]").replace("kernel[2, 32]", "kernel[3, 16]");

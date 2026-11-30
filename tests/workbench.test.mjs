@@ -123,14 +123,14 @@ test('portrait lessons present one task and prediction before the full-width edi
   for(const slug of ['first-value','vector-add','softmax']){
     await page.goto(url+'#lesson/'+slug);
     await page.locator('.cm-content').waitFor();
-    const task=page.locator(slug==='first-value'?'.first-value-exercises li:first-child':slug==='vector-add'?'#map-inputs ol li:first-child':'#task-action'),question=page.locator('#prediction-prompt');
+    const task=page.locator(slug==='first-value'?'.first-value-exercises li:first-child':slug==='vector-add'?'#map-inputs ol:not([hidden]) li:first-child':'#task-action'),question=page.locator('#prediction-prompt');
     assert.equal(await page.getByText(await task.innerText(),{exact:true}).count(),1);
     assert.equal(await page.getByText(await question.innerText(),{exact:true}).count(),1);
     const flow=await page.evaluate(()=>{
       const pos=id=>document.querySelector(id).getBoundingClientRect().top;
       return {
         model:document.querySelector('.value-trace, #worked-python')?pos('.value-trace, #worked-python'):null,
-        task:pos(document.querySelector('#map-inputs')?'#map-inputs ol li:first-child':'#task-action'),prediction:pos('#prediction'),code:pos('#source'),console:pos('#console-title'),
+        task:pos(document.querySelector('#map-inputs')?'#map-inputs ol:not([hidden]) li:first-child':'#task-action'),prediction:pos('#prediction'),code:pos('#source'),console:pos('#console-title'),
         codeWidth:document.querySelector('.cm-scroller').clientWidth,
         lessonWidth:document.querySelector('.lab-layout').clientWidth
       };

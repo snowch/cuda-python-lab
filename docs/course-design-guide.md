@@ -564,3 +564,40 @@ The accepted Lesson 1 reference is the actual merged `src/first-value-trace.mjs`
 If an object is represented visually, prefer direct manipulation of that object for exploration; use dropdowns for configuration or a justified accessible alternative. Avoid parallel controls that make learners mentally map a menu selection back to the diagram. Use local, stable feedback and one navigation scheme. Select any represented thread or array element directly; show all owners for reverse relationships, rather than silently selecting one. Use readable native touch targets and a single selection model with efficient keyboard focus. Keep essential teachings and experiments visible; disclosures may contain optional details or learner-work recovery, not required experiments. Independent address/ownership exploration needs no artificial chronological sequence; explain the deviation.
 
 Acceptance for every new or changed lesson: compare actual rendered interaction with Lesson 1 side by side at 390 and 820 CSS px in both themes, plus established responsive checks. Follow the whole learner journey; verify direct touch and keyboard selection, stable local scroll/focus, one local step pair/count where a temporal sequence teaches something, no redundant exploration dropdowns, visible required work and evidence-matched feedback. Record justified deviations and inspect screenshots. Retain connector painted-stroke and label clearance tests where applicable. Zero root overflow, axe, and unit success alone are insufficient.
+
+## Concept dependencies and CUDA inspector
+
+Before a lesson change, make a table of concepts from preceding lessons, every
+new API/symbol/hardware term/reasoning step, the first visible definition and the
+first use. Review the continuous novice path in the built DOM including hidden
+states, actual source, tasks, results and notebook. If a visual replaces an
+intro, record where each required explanation remains visible. One entity →
+small real example → larger optional case; define before asking the learner to
+calculate. Use the Lesson 1 worked-code and What/Why pattern; do not force
+navigation or reproduce a professional debugger dashboard. Passing geometry and
+CI checks alone are not evidence that a novice understands the explanation.
+
+The reusable inspector starts with source-derived, recognized 1D launch metadata
+and logical coordinates. The separate physical placement schematic is illustrative
+only. Explicitly label actual program stdout, observed runner launch metadata
+(if captured), source-level model, instrumented diagnostic output (if explicitly
+applied), timing-model counters only after measurement and native hardware
+measurement. A logical selection or code highlight is not debugger state or
+a real instruction step. Keep future fields out of the initial view until taught.
+
+| Course concept | Professional tool correspondence (not equivalent measurements) |
+| --- | --- |
+| Logical block/thread coordinates and local variables | [CUDA-GDB 12.8.1](https://docs.nvidia.com/cuda/archive/12.8.1/cuda-gdb/index.html), CUDA thread focus, `info cuda threads`, variable inspection in debug-capable builds |
+| Grid/block dimensions, threads per block | [Nsight Compute 2025.1 Profiling Guide](https://docs.nvidia.com/nsight-compute/2025.1/ProfilingGuide/index.html), Launch Statistics |
+| Warps/lanes, register and shared-memory resource limits, occupancy | Nsight Compute Occupancy; distinguish theoretical limits and measured occupancy, introduce only after teaching resources and scheduling |
+| Logical memory requests, transfers and transactions | Nsight Compute Memory Workload Analysis, not the course's analytic sector counts |
+| CPU/GPU transfers, kernels and chronology | [Nsight Systems 2025.1 User Guide](https://docs.nvidia.com/nsight-systems/2025.1/UserGuide/index.html), timeline; not simulated placement or elapsed host time |
+| Invalid accesses and synchronization | [Compute Sanitizer documentation](https://docs.nvidia.com/compute-sanitizer/ComputeSanitizer/index.html), memcheck/racecheck/synccheck; model explanations are not sanitizer output |
+
+Native availability depends on driver, toolkit, GPU, OS, host/target and version;
+check current NVIDIA platform support, especially Jetson/ARM64. Provide optional
+native mapping, not a prerequisite for browser lessons. No support or performance
+claim from source inspection alone. The inspector may later add warps, barriers,
+shared memory, memory traffic, resource limits and timelines when taught; actual
+runner launch capture, instrumented variant and validated timing counters are
+separate bounded follow-ups, not fabricated values in the first inspector.

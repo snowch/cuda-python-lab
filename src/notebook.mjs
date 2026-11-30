@@ -1,3 +1,4 @@
+import {mapPrediction,vectorPrograms} from "./thread-map-model.mjs";
 import {transposePrediction} from "./coalescing-model.mjs";
 import {caseQuestion, edits, gatherQuestion, gatherVariant, guides, precisionQuestion, precisionVariant, softmaxQuestion, softmaxVariant, stencilQuestion, stencilVariant, variant} from "./guided-experiments.mjs";
 import {standaloneProgram} from "./host-program.mjs";
@@ -14,6 +15,7 @@ function objective(slug, fixture, changes) {
   const prints = [];
   for (const edit of changes) {
     switch (edit) {
+      case "tinyTwo": values = [11,22,0]; break;
       case "write73": values = [73]; break;
       case "originalHost": prints.push(buffers.out.values); break;
       case "bytes": prints.push([buffers.x.values.length * 4, buffers.y.values.length * 4, expected.length * 4]); break;
@@ -82,6 +84,10 @@ export function makeNotebook({slug, lesson, kernel, source, fixture, selectedTas
       : slug === "reduction" && source !== exportedStarter
         ? "**Predict the output of your exported program.** Does your edited program still produce one partial per block? Inspect its inputs, launch and synchronization before predicting its result."
         : predict(fixture);
+  if (slug === "vector-add" && fixture.id === "three") {
+    const context = mapPrediction(vectorPrograms(exportedStarter,fixture).get(source));
+    exportedPrediction = "**Predict the output of your exported program.** " + context.question + " " + context.evidence + "\n\n" + predict(fixture);
+  }
   if (slug === "softmax" && source !== exportedStarter) {
     exportedPrediction = "**Predict the output of your exported program.** " +
       softmaxQuestion(softmaxVariant(source,exportedStarter),lesson,fixture) + "\n\n" + predict(fixture);
@@ -107,6 +113,7 @@ export function makeNotebook({slug, lesson, kernel, source, fixture, selectedTas
     markdown(`## Set up this notebook\n\nUse a Python 3 IPython kernel in Jupyter or Colab. Reading the file and inspecting the references work offline. Executing CUDA programs needs an NVIDIA GPU and a working native backend. In Colab, choose **Runtime → Change runtime type → GPU** if one is available. For local Linux or Jetson, select the kernel for your CUDA environment.\n\nRun the setup cell below to see the Python, architecture, compiler, driver, runtime and device it detects. For a fresh compatible CUDA 12 environment, review the package plan first in a separate cell:\n\n\`\`\`python\n%pip install --dry-run "numba-cuda-mlir[cu12]==0.6.0" "numpy>=1.26,<2.5"\n\`\`\`\n\nIf the plan fits your environment, repeat without \`--dry-run\`, restart the kernel and rerun setup. Installation needs package access or an offline wheelhouse. On Jetson, record JetPack and check the ARM64 wheels against your Python and system CUDA versions before installing. A compatible wheel alone does not establish device support.\n\nTo recover a starting program, run \`print(lab_start("CASE", "TASK"))\` in a new cell, using the two IDs after the lesson name on its first line. Copy the printed Python into a duplicate of the program cell. Your original edits stay in place.`),
     code(`# Register the offline experiment runner and check this environment.\n${runtime.trimEnd()}\n\nLAB = json.loads(${JSON.stringify(JSON.stringify(catalog))})\nget_ipython().register_magic_function(run_experiment, "cell", "experiment")\nNATIVE_READY = lab_preflight()\n`, {jupyter:{source_hidden:true}, collapsed:true, tags:["setup"]}),
     markdown(`## Your exported program\n\n**${fixture.label}** · \`${fixture.id}\`\n\n${catalog.selectedTask ? "Selected task at export: **" + phases.find(t => t.id === catalog.selectedTask).title + "**. " : ""}This copy contains the open editor text, including host changes. Recognized legacy CUDA imports are adapted for the native backend. The numbered experiments and starter cases use course source. Other saved case edits stay in your browser. Use **Editor tools → Export all learner work** there for a full backup.\n\nThe checker compares a recognized program with its case reference. For custom code it shows a starter comparison and leaves the custom objective unassessed. Shape and dtype must match exactly. ${tolerance} To supply a result, assign the returned NumPy array to \`actual\` in the program.`),
+    ...(slug === "vector-add" && fixture.id === "three" ? [markdown("## From Lesson 1 to three additions\n\nA block groups threads; the grid contains all blocks in one launch. `kernel[2, 2](a, b, out, 3)` launches 2 blocks of 2 threads. GPU streaming multiprocessors (SMs) execute blocks; more than one block can be resident if resources permit. Placement does not determine logical indices. Each block's local numbers restart at zero. `cuda.blockIdx.x` is the block number, `cuda.blockDim.x` the threads per block, and `cuda.threadIdx.x` the local thread number. Count earlier threads and add the local number: `blockIdx.x * blockDim.x + threadIdx.x`. `cuda.grid(1)` calculates this one-dimensional global index. Four launched threads have indices 0–3; three input/output positions have indices 0–2. `n` is the array length, and `i < n` prevents index 3 from reading or writing. A missing launched owner is different from a launched thread whose guard is false. Predict the output before running the actual program below.")] : []),
     program(fixture.id, "exported", catalog.exported),
   ];
   const covered = new Set();

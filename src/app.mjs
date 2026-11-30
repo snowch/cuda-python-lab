@@ -400,7 +400,8 @@ function showLesson(slug) {
   const mapped = vectorAdd || gridStride;
   const modeled = firstValue || mapped || transfers || coalescing || localPrediction || softmax || gather || stencil || precision;
   const retiredTranscript = vectorAdd ? vectorAddTranscript : gridStride ? gridStrideTranscript : undefined;
-  const defaultProgram = standaloneProgram(starters[slug], lesson.cases[0]);
+  const defaultCaseIndex = Math.max(0,lesson.cases.findIndex(c=>c.id===lesson.defaultCaseId));
+  const defaultProgram = standaloneProgram(starters[slug], lesson.cases[defaultCaseIndex]);
   const predictionMarkup = `<section class="prediction">
       <label for="prediction" id="prediction-label">Predict before you run</label>
       <p id="prediction-prompt"></p>
@@ -433,7 +434,7 @@ function showLesson(slug) {
       ${firstValue ? firstValueExercises : ""}
       <div class="experiment-choices">
         <label class="case-control" for="case" ${lesson.cases.length === 1 ? "hidden" : ""}>Starter case
-            <select id="case" ${lesson.cases.length > 1 ? 'aria-describedby="case-note"' : ""}>${lesson.cases.map(({label,scalars,blocks,threads}, i) => `<option value="${i}">${escape(gridStride ? `${scalars.n} elements · starts with ${blocks[0]*threads[0]} threads` : label)}</option>`).join("")}</select>
+            <select id="case" ${lesson.cases.length > 1 ? 'aria-describedby="case-note"' : ""}>${lesson.cases.map(({label,scalars,blocks,threads}, i) => ({i,label:gridStride ? `${scalars.n} elements · starts with ${blocks[0]*threads[0]} threads` : vectorAdd && i!==defaultCaseIndex ? `Legacy extension · ${label}` : label})).sort((a,b)=>Number(b.i===defaultCaseIndex)-Number(a.i===defaultCaseIndex)).map(({i,label})=>`<option value="${i}">${escape(label)}</option>`).join("")}</select>
         </label>
         ${firstValue || mapped || transfers || coalescing || localPrediction ? "" : '<label for="guided-task">Guided task<select id="guided-task"></select></label>'}
       </div>
@@ -508,7 +509,7 @@ function showLesson(slug) {
       </section>`}
     <section class="lesson-resources" aria-label="Optional lesson resources">
       ${retiredTranscript ? `<details id="walkthrough" class="resource-details resource-row">
-        ${resourceSummary("menu_book",retiredTranscript.title,"Read the original walkthrough")}
+        ${resourceSummary("menu_book",vectorAdd?"Legacy extension · original 33-element walkthrough":retiredTranscript.title,"Read the original walkthrough")}
         <div id="walkthrough-transcript" class="resource-body">${retiredTranscript.stages.map(({title,narration})=>`<h3>${escape(title)}</h3><p>${escape(narration)}</p>`).join('')}</div>
       </details>` : ''}
       ${walkthrough ? `<details id="walkthrough" class="walkthrough resource-details resource-row">
@@ -547,7 +548,12 @@ function showLesson(slug) {
   const readingCase = savedReadingState()?.controls.find(([id]) => id === 'case')?.[1];
   const selectedCase = readingCase ?? state.cases[slug];
   if(localPrediction || softmax || gather || stencil || precision) find(slug+'-choice').append(input.closest('label'));
-  input.value = lesson.cases[selectedCase] ? selectedCase : 0;
+  // Never reorder legacy numeric case slots. Users with old saved work but no
+  // explicit case selection keep the former default; new learners start small.
+  const legacyVector = vectorAdd && (['programs','results','restoredPrograms'].some(key=>Object.keys(state[key]?.[slug]??{}).some(i=>Number(i)<defaultCaseIndex)) ||
+    Object.keys(state.caseAnswers?.[slug]??{}).some(id=>id!==lesson.defaultCaseId) ||
+    ((state.drafts[slug]!==undefined || state.predictions[slug] || state.completed[slug]) && !state.programs[slug]?.[defaultCaseIndex] && !state.caseAnswers?.[slug]?.[lesson.defaultCaseId] && !state.results[slug]?.[defaultCaseIndex]));
+  input.value = lesson.cases[selectedCase] ? selectedCase : legacyVector ? 0 : defaultCaseIndex;
   let caseIndex = Number(input.value);
   let fixture = lesson.cases[caseIndex];
   let starter = standaloneProgram(starters[slug], fixture);

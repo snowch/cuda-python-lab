@@ -31,7 +31,7 @@ export function describeCellObservation(cell, printed) {
 
 export function vectorPrograms(starter,fixture) {
   const programs=new Map(), n=fixture.scalars.n;
-  const launches=n===33?[[2,32],[3,16],[1,32]]:[[1,32]];
+  const launches=n===3?[[2,2],[1,4],[1,2]]:n===33?[[2,32],[3,16],[1,32]]:[[1,32]];
   const oldLaunch='kernel['+fixture.blocks[0]+', '+fixture.threads[0]+']';
   for (const [blocks,width] of launches) for (const cancel of [false,true]) for (const initial of [0,-1]) {
     const launch='kernel['+blocks+', '+width+'](a, b, out, '+n+')';
@@ -51,6 +51,8 @@ export function vectorPrograms(starter,fixture) {
 export function mapPrediction(p) {
   if (!p) return {question:'What do you expect your edited vector program to print?',
     evidence:'These edits are outside the ownership model. Follow the Python code and compare your prediction with its printed output.'};
+  if(p.n===3)return {question:`With 3 elements, ${p.blocks} ${p.blocks===1?'block':'blocks'} × ${p.width} threads, what will out print? Which index, if any, has no launched owner?`,
+    evidence:`The inputs are [${p.a.join(', ')}] and [${p.b.join(', ')}]. Output starts at ${p.initial}. Use the logical indices and bounds check above; Run prints the actual result.`};
   const last=p.n-1;
   return {question:'With '+p.n+' elements, '+p.blocks+' '+(p.blocks===1?'block':'blocks')+' × '+p.width+' threads, who can write out['+last+']? How many threads skip the store?',
     evidence:'The last inputs are '+p.a[last]+' and '+p.b[last]+'. Output starts at '+p.initial+'. Predict the last value, then Run. The Console prints the array. Ownership and coverage come from the source.'};

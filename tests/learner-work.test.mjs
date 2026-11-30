@@ -17,6 +17,8 @@ async function open(context, url, slug = 'vector-add') {
   const page = await context.newPage();
   await page.goto(url + '#lesson/' + slug);
   await editor(page).waitFor();
+  // These historical concurrency assertions target the unchanged legacy slots.
+  if(slug==='vector-add' && await page.locator('#case').inputValue()==='3') await page.locator('#case').selectOption('0');
   return page;
 }
 
