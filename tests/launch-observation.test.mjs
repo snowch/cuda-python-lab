@@ -88,9 +88,16 @@ test('real tiny functional runs and exact source/case/run identity, including cu
   assert.equal(await get('observed-launch-list').isVisible(),false);assert.match(await get('run-output').innerText(),/after launch/);
   await page.waitForFunction(()=>JSON.parse(localStorage.getItem('cuda-python-lab-v1')).results?.['vector-add']?.[3]?.error);
   assert.equal((await saved()).launchReport,undefined);
+  if(process.env.LAUNCH_EVIDENCE)t.diagnostic(JSON.stringify({failed:await saved()}));
   const zero='print("no CUDA")\n';await edit(zero);await execute([],'no CUDA',zero);
   await edit('while True:\n    pass\n');await get('run').click();assert.match(await get('observed-launch-status').textContent(),/Run in progress/);
   await get('stop').click();assert.match(await get('observed-launch-status').textContent(),/Run stopped/);
   assert.equal(await get('observed-launch-list').isVisible(),false);
   assert.equal((await saved()).source,zero);
+  if(process.env.LAUNCH_EVIDENCE)t.diagnostic(JSON.stringify({cancelled:{source:'while True:\n    pass\n',status:await get('observed-launch-status').innerText(),retained:await saved()}}));
+  await get('case').selectOption('0');await get('map-legacy-intro').waitFor();
+  await panel.locator('summary').evaluate(el=>el.parentElement.open=true);
+  assert.match(await get('observed-launch-status').innerText(),/Run Python/);
+  await get('case').selectOption('3');await get('map-unavailable').waitFor();
+  assert.match(await get('observed-launch-status').textContent(),/different Python|Run stopped/);
 });

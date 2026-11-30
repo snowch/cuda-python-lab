@@ -96,7 +96,7 @@ export function renderObservedLaunches(panel, state, model) {
     stale:'The previous run belongs to different Python or a different case. Run the open program to observe its launches.',
     unavailable:'Launch observations are unavailable for this saved result. Run again to capture them.',
     zero:'Python finished without a completed CUDA launch.',
-    observed:`${state.launches?.length} completed CUDA launch${state.launches?.length===1?'':'es'} in this run. Dimensions are (x, y, z).`
+    observed:`${state.launches?.length} completed CUDA launch${state.launches?.length===1?'':'es'} in this run. Grid counts blocks; block counts threads per block. Dimensions are (x, y, z); unused directions have size 1.`
   };
   if(status.textContent!==messages[state.state])status.textContent=messages[state.state];
   const launches=state.launches??[];
