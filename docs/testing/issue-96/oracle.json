@@ -1,0 +1,158 @@
+{
+  "oracle": "Start [0,0,0]; for each recorded one-dimensional launch, write a[i]+b[i] only for i < 3 and i < totalThreads. Independently compute products from x/y/z dimensions.",
+  "a": [
+    1,
+    2,
+    3
+  ],
+  "b": [
+    10,
+    20,
+    30
+  ],
+  "results": [
+    {
+      "sourceSha256": "e1144f020192bb79efa11280419aa14b7e791edd7582bf404dfff3c530e0326c",
+      "runId": "158495d4-7d5a-4210-9575-e4aa45a815a2",
+      "caseId": "three",
+      "launches": [
+        {
+          "ordinal": 1,
+          "kernel": "kernel",
+          "grid": [
+            2,
+            1,
+            1
+          ],
+          "block": [
+            2,
+            1,
+            1
+          ],
+          "totalThreads": 4
+        }
+      ],
+      "expected": [
+        11,
+        22,
+        33
+      ],
+      "actual": [
+        11.0,
+        22.0,
+        33.0
+      ]
+    },
+    {
+      "sourceSha256": "610c761974201f393061f67eb32c418542638e603e5d3670da76947d9853ac15",
+      "runId": "ec9717b0-90bf-4cc0-9450-1e7eaa45fbd7",
+      "caseId": "three",
+      "launches": [
+        {
+          "ordinal": 1,
+          "kernel": "kernel",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            4,
+            1,
+            1
+          ],
+          "totalThreads": 4
+        }
+      ],
+      "expected": [
+        11,
+        22,
+        33
+      ],
+      "actual": [
+        11.0,
+        22.0,
+        33.0
+      ]
+    },
+    {
+      "sourceSha256": "57ee3039a41247063b9ee001ea180f0a021a0e18f635ca18e2c57c7e57ff3ffe",
+      "runId": "d395e539-b52d-4baa-956c-45b37bdad1e5",
+      "caseId": "three",
+      "launches": [
+        {
+          "ordinal": 1,
+          "kernel": "kernel",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            2,
+            1,
+            1
+          ],
+          "totalThreads": 2
+        }
+      ],
+      "expected": [
+        11,
+        22,
+        0
+      ],
+      "actual": [
+        11.0,
+        22.0,
+        0.0
+      ]
+    },
+    {
+      "sourceSha256": "69d383b4dad454189b3329d3418f59e2d079f016815de452b8d6bdca9dd855ce",
+      "runId": "7547e03b-4b59-4dd4-9155-246f93453e25",
+      "caseId": "three",
+      "launches": [
+        {
+          "ordinal": 1,
+          "kernel": "add_values",
+          "grid": [
+            2,
+            1,
+            1
+          ],
+          "block": [
+            2,
+            1,
+            1
+          ],
+          "totalThreads": 4
+        },
+        {
+          "ordinal": 2,
+          "kernel": "add_values",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            4,
+            1,
+            1
+          ],
+          "totalThreads": 4
+        }
+      ],
+      "expected": [
+        11,
+        22,
+        33
+      ],
+      "actual": [
+        11.0,
+        22.0,
+        33.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "commit": "cfc5ee3094a25d28e5a4d587199ac2d3784d50c2",
+  "matrix": [
+    {
+      "width": 320,
+      "theme": "light",
+      "fresh": {
+        "width": 320,
+        "dpr": 1,
+        "root": 320,
+        "panel": 288,
+        "content": 288,
+        "focus": "SUMMARY"
+      },
+      "observed": {
+        "width": 320,
+        "dpr": 1,
+        "root": 320,
+        "panel": 288,
+        "content": 288,
+        "focus": "BUTTON"
+      },
+      "stale": {
+        "width": 320,
+        "dpr": 1,
+        "root": 320,
+        "panel": 288,
+        "content": 288,
+        "focus": "P"
+      },
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "fresh": {
+        "width": 320,
+        "dpr": 1,
+        "root": 320,
+        "panel": 288,
+        "content": 288,
+        "focus": "SUMMARY"
+      },
+      "observed": {
+        "width": 320,
+        "dpr": 1,
+        "root": 320,
+        "panel": 288,
+        "content": 288,
+        "focus": "BUTTON"
+      },
+      "stale": {
+        "width": 320,
+        "dpr": 1,
+        "root": 320,
+        "panel": 288,
+        "content": 288,
+        "focus": "P"
+      },
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "fresh": {
+        "width": 390,
+        "dpr": 1,
+        "root": 390,
+        "panel": 358,
+        "content": 358,
+        "focus": "SUMMARY"
+      },
+      "observed": {
+        "width": 390,
+        "dpr": 1,
+        "root": 390,
+        "panel": 358,
+        "content": 358,
+        "focus": "BUTTON"
+      },
+      "stale": {
+        "width": 390,
+        "dpr": 1,
+        "root": 390,
+        "panel": 358,
+        "content": 358,
+        "focus": "P"
+      },
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "fresh": {
+        "width": 390,
+        "dpr": 1,
+        "root": 390,
+        "panel": 358,
+        "content": 358,
+        "focus": "SUMMARY"
+      },
+      "observed": {
+        "width": 390,
+        "dpr": 1,
+        "root": 390,
+        "panel": 358,
+        "content": 358,
+        "focus": "BUTTON"
+      },
+      "stale": {
+        "width": 390,
+        "dpr": 1,
+        "root": 390,
+        "panel": 358,
+        "content": 358,
+        "focus": "P"
+      },
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 820,
+      "theme": "light",
+      "fresh": {
+        "width": 820,
+        "dpr": 1,
+        "root": 820,
+        "panel": 754,
+        "content": 754,
+        "focus": "SUMMARY"
+      },
+      "observed": {
+        "width": 820,
+        "dpr": 1,
+        "root": 820,
+        "panel": 754,
+        "content": 754,
+        "focus": "BUTTON"
+      },
+      "stale": {
+        "width": 820,
+        "dpr": 1,
+        "root": 820,
+        "panel": 754,
+        "content": 754,
+        "focus": "P"
+      },
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 820,
+      "theme": "dark",
+      "fresh": {
+        "width": 820,
+        "dpr": 1,
+        "root": 820,
+        "panel": 754,
+        "content": 754,
+        "focus": "SUMMARY"
+      },
+      "observed": {
+        "width": 820,
+        "dpr": 1,
+        "root": 820,
+        "panel": 754,
+        "content": 754,
+        "focus": "BUTTON"
+      },
+      "stale": {
+        "width": 820,
+        "dpr": 1,
+        "root": 820,
+        "panel": 754,
+        "content": 754,
+        "focus": "P"
+      },
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "fresh": {
+        "width": 1024,
+        "dpr": 1,
+        "root": 1024,
+        "panel": 942,
+        "content": 942,
+        "focus": "SUMMARY"
+      },
+      "observed": {
+        "width": 1024,
+        "dpr": 1,
+        "root": 1024,
+        "panel": 942,
+        "content": 942,
+        "focus": "BUTTON"
+      },
+      "stale": {
+        "width": 1024,
+        "dpr": 1,
+        "root": 1024,
+        "panel": 942,
+        "content": 942,
+        "focus": "P"
+      },
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "fresh": {
+        "width": 1024,
+        "dpr": 1,
+        "root": 1024,
+        "panel": 942,
+        "content": 942,
+        "focus": "SUMMARY"
+      },
+      "observed": {
+        "width": 1024,
+        "dpr": 1,
+        "root": 1024,
+        "panel": 942,
+        "content": 942,
+        "focus": "BUTTON"
+      },
+      "stale": {
+        "width": 1024,
+        "dpr": 1,
+        "root": 1024,
+        "panel": 942,
+        "content": 942,
+        "focus": "P"
+      },
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "fresh": {
+        "width": 1440,
+        "dpr": 1,
+        "root": 1440,
+        "panel": 1032,
+        "content": 1032,
+        "focus": "SUMMARY"
+      },
+      "observed": {
+        "width": 1440,
+        "dpr": 1,
+        "root": 1440,
+        "panel": 1032,
+        "content": 1032,
+        "focus": "BUTTON"
+      },
+      "stale": {
+        "width": 1440,
+        "dpr": 1,
+        "root": 1440,
+        "panel": 1032,
+        "content": 1032,
+        "focus": "P"
+      },
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "fresh": {
+        "width": 1440,
+        "dpr": 1,
+        "root": 1440,
+        "panel": 1032,
+        "content": 1032,
+        "focus": "SUMMARY"
+      },
+      "observed": {
+        "width": 1440,
+        "dpr": 1,
+        "root": 1440,
+        "panel": 1032,
+        "content": 1032,
+        "focus": "BUTTON"
+      },
+      "stale": {
+        "width": 1440,
+        "dpr": 1,
+        "root": 1440,
+        "panel": 1032,
+        "content": 1032,
+        "focus": "P"
+      },
+      "violations": [],
+      "errors": []
+    }
+  ],
+  "zoom": [
+    {
+      "theme": "light",
+      "dimensions": {
+        "width": 720,
+        "dpr": 2,
+        "root": 720,
+        "panel": 662,
+        "content": 662,
+        "focus": "BUTTON"
+      }
+    },
+    {
+      "theme": "dark",
+      "dimensions": {
+        "width": 720,
+        "dpr": 2,
+        "root": 720,
+        "panel": 662,
+        "content": 662,
+        "focus": "BUTTON"
+      }
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+[
+  {
+    "width": 390,
+    "theme": "light",
+    "name": "fresh",
+    "layout": {
+      "viewport": 390,
+      "root": 390,
+      "local": 358,
+      "content": 358
+    },
+    "status": "Run Python to observe its completed CUDA launches.",
+    "list": "",
+    "stdout": "",
+    "comparison": ""
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "name": "2x2",
+    "layout": {
+      "viewport": 390,
+      "root": 390,
+      "local": 358,
+      "content": 358
+    },
+    "status": "1 completed CUDA launch in this run. Grid counts blocks; block counts threads per block. Dimensions are (x, y, z); unused directions have size 1.",
+    "list": "kernelGrid (2, 1, 1); block (2, 1, 1); 4 logical threads.",
+    "stdout": "out = [11.0, 22.0, 33.0]",
+    "comparison": "Matches the source prediction: 2 blocks × 2 threads per block = 4 logical threads. Equal totals (2 × 2 and 1 × 4) can have different groups."
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "name": "1x4",
+    "layout": {
+      "viewport": 390,
+      "root": 390,
+      "local": 358,
+      "content": 358
+    },
+    "status": "1 completed CUDA launch in this run. Grid counts blocks; block counts threads per block. Dimensions are (x, y, z); unused directions have size 1.",
+    "list": "kernelGrid (1, 1, 1); block (4, 1, 1); 4 logical threads.",
+    "stdout": "out = [11.0, 22.0, 33.0]",
+    "comparison": "Matches the source prediction: 1 block × 4 threads per block = 4 logical threads. Equal totals (2 × 2 and 1 × 4) can have different groups."
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "name": "1x2",
+    "layout": {
+      "viewport": 390,
+      "root": 390,
+      "local": 358,
+      "content": 358
+    },
+    "status": "1 completed CUDA launch in this run. Grid counts blocks; block counts threads per block. Dimensions are (x, y, z); unused directions have size 1.",
+    "list": "kernelGrid (1, 1, 1); block (2, 1, 1); 2 logical threads.",
+    "stdout": "out = [11.0, 22.0, 0.0]",
+    "comparison": "Matches the source prediction: 1 block × 2 threads per block = 2 logical threads. Equal totals (2 × 2 and 1 × 4) can have different groups."
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "name": "custom-two",
+    "layout": {
+      "viewport": 390,
+      "root": 390,
+      "local": 358,
+      "content": 358
+    },
+    "status": "2 completed CUDA launches in this run. Grid counts blocks; block counts threads per block. Dimensions are (x, y, z); unused directions have size 1.",
+    "list": "sum_valuesGrid (2, 1, 1); block (2, 1, 1); 4 logical threads.sum_valuesGrid (1, 1, 1); block (4, 1, 1); 4 logical threads.",
+    "stdout": "out = [11.0, 22.0, 33.0]",
+    "comparison": "The open Python has no recognized source map. These launch records still come from its actual run."
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "name": "failed",
+    "layout": {
+      "viewport": 390,
+      "root": 390,
+      "local": 358,
+      "content": 358
+    },
+    "status": "The run failed. No completed-program launch observations are shown.",
+    "list": "",
+    "stdout": "Traceback (most recent call last):\n  File \"<exec>\", line 143, in run_program\n  File \"vector-add.py\", line 34, in <module>\n  File \"vector-add.py\", line 27, in main\nValueError: after launch\n",
+    "comparison": ""
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "name": "zero",
+    "layout": {
+      "viewport": 390,
+      "root": 390,
+      "local": 358,
+      "content": 358
+    },
+    "status": "Python finished without a completed CUDA launch.",
+    "list": "",
+    "stdout": "no CUDA",
+    "comparison": ""
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "name": "pending",
+    "layout": {
+      "viewport": 390,
+      "root": 390,
+      "local": 358,
+      "content": 358
+    },
+    "status": "Run in progress. Waiting for completed launch observations.",
+    "list": "",
+    "stdout": "no CUDA",
+    "comparison": ""
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "name": "cancelled",
+    "layout": {
+      "viewport": 390,
+      "root": 390,
+      "local": 358,
+      "content": 358
+    },
+    "status": "Run stopped. No new launch observations; previous program output may remain.",
+    "list": "",
+    "stdout": "no CUDA",
+    "comparison": ""
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "name": "fresh",
+    "layout": {
+      "viewport": 820,
+      "root": 820,
+      "local": 754,
+      "content": 754
+    },
+    "status": "Run Python to observe its completed CUDA launches.",
+    "list": "",
+    "stdout": "",
+    "comparison": ""
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "name": "2x2",
+    "layout": {
+      "viewport": 820,
+      "root": 820,
+      "local": 754,
+      "content": 754
+    },
+    "status": "1 completed CUDA launch in this run. Grid counts blocks; block counts threads per block. Dimensions are (x, y, z); unused directions have size 1.",
+    "list": "kernelGrid (2, 1, 1); block (2, 1, 1); 4 logical threads.",
+    "stdout": "out = [11.0, 22.0, 33.0]",
+    "comparison": "Matches the source prediction: 2 blocks × 2 threads per block = 4 logical threads. Equal totals (2 × 2 and 1 × 4) can have different groups."
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "name": "1x4",
+    "layout": {
+      "viewport": 820,
+      "root": 820,
+      "local": 754,
+      "content": 754
+    },
+    "status": "1 completed CUDA launch in this run. Grid counts blocks; block counts threads per block. Dimensions are (x, y, z); unused directions have size 1.",
+    "list": "kernelGrid (1, 1, 1); block (4, 1, 1); 4 logical threads.",
+    "stdout": "out = [11.0, 22.0, 33.0]",
+    "comparison": "Matches the source prediction: 1 block × 4 threads per block = 4 logical threads. Equal totals (2 × 2 and 1 × 4) can have different groups."
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "name": "1x2",
+    "layout": {
+      "viewport": 820,
+      "root": 820,
+      "local": 754,
+      "content": 754
+    },
+    "status": "1 completed CUDA launch in this run. Grid counts blocks; block counts threads per block. Dimensions are (x, y, z); unused directions have size 1.",
+    "list": "kernelGrid (1, 1, 1); block (2, 1, 1); 2 logical threads.",
+    "stdout": "out = [11.0, 22.0, 0.0]",
+    "comparison": "Matches the source prediction: 1 block × 2 threads per block = 2 logical threads. Equal totals (2 × 2 and 1 × 4) can have different groups."
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "name": "custom-two",
+    "layout": {
+      "viewport": 820,
+      "root": 820,
+      "local": 754,
+      "content": 754
+    },
+    "status": "2 completed CUDA launches in this run. Grid counts blocks; block counts threads per block. Dimensions are (x, y, z); unused directions have size 1.",
+    "list": "sum_valuesGrid (2, 1, 1); block (2, 1, 1); 4 logical threads.sum_valuesGrid (1, 1, 1); block (4, 1, 1); 4 logical threads.",
+    "stdout": "out = [11.0, 22.0, 33.0]",
+    "comparison": "The open Python has no recognized source map. These launch records still come from its actual run."
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "name": "failed",
+    "layout": {
+      "viewport": 820,
+      "root": 820,
+      "local": 754,
+      "content": 754
+    },
+    "status": "The run failed. No completed-program launch observations are shown.",
+    "list": "",
+    "stdout": "Traceback (most recent call last):\n  File \"<exec>\", line 143, in run_program\n  File \"vector-add.py\", line 34, in <module>\n  File \"vector-add.py\", line 27, in main\nValueError: after launch\n",
+    "comparison": ""
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "name": "zero",
+    "layout": {
+      "viewport": 820,
+      "root": 820,
+      "local": 754,
+      "content": 754
+    },
+    "status": "Python finished without a completed CUDA launch.",
+    "list": "",
+    "stdout": "no CUDA",
+    "comparison": ""
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "name": "pending",
+    "layout": {
+      "viewport": 820,
+      "root": 820,
+      "local": 754,
+      "content": 754
+    },
+    "status": "Run in progress. Waiting for completed launch observations.",
+    "list": "",
+    "stdout": "no CUDA",
+    "comparison": ""
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "name": "cancelled",
+    "layout": {
+      "viewport": 820,
+      "root": 820,
+      "local": 754,
+      "content": 754
+    },
+    "status": "Run stopped. No new launch observations; previous program output may remain.",
+    "list": "",
+    "stdout": "no CUDA",
+    "comparison": ""
+  }
+]
