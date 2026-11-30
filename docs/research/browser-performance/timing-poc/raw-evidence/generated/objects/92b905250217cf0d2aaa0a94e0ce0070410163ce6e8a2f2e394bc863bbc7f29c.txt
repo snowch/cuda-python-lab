@@ -1,0 +1,1326 @@
+Research mode: gate4
+Linux runnervm0j63q 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root       145G   62G   83G  43% /
+/usr/bin/git
+/usr/local/bin/cmake
+/usr/local/bin/ninja
+/usr/bin/bison
+/usr/bin/flex
+/usr/bin/m4
+/usr/bin/gcc
+/usr/bin/g++
+/usr/bin/python3
+/usr/local/bin/node
+/home/runner/work/_temp/emsdk/upstream/emscripten/emcc
+/home/runner/work/_temp/emsdk/upstream/emscripten/emcmake
+From https://github.com/snowch/cuda-sim-wasm
+ * branch            49e8f59dbfbf6fe35635fcfa6379d2a13b67da7f -> FETCH_HEAD
+HEAD is now at 49e8f59 Compile and run editable CUDA modules with the NVPTX backend
+From https://github.com/accel-sim/accel-sim-framework
+ * branch            7ba54ded60c4ba0083410c37d22d719166acd6dc -> FETCH_HEAD
+HEAD is now at 7ba54de Job monitor: an unreadable procman pickle no longer fails a job (#573)
+From https://github.com/accel-sim/gpgpu-sim_distribution
+ * branch            4195dd4f229cbf03f4f38c49139ae94d01d23f03 -> FETCH_HEAD
+HEAD is now at 4195dd4 Fix the build on aarch64 and CUDA 13 (#150)
+From https://github.com/facebook/zstd
+ * branch            f8745da6ff1ad1e7bab384bd1f9d742439278e99 -> FETCH_HEAD
+HEAD is now at f8745da Merge pull request #4298 from facebook/dev
+Amalgamating files...
+Processing: zstddeclib-in.c
+Processing: common/zstd_deps.h
+Processing: common/debug.c
+Processing: debug.h
+Processing: common/entropy_common.c
+Processing: mem.h
+Processing: compiler.h
+Processing: portability_macros.h
+Processing: error_private.h
+Processing: ../zstd_errors.h
+Processing: fse.h
+Processing: bitstream.h
+Processing: bits.h
+Processing: huf.h
+Processing: common/error_private.c
+Processing: common/fse_decompress.c
+Processing: common/zstd_common.c
+Processing: zstd_internal.h
+Processing: cpu.h
+Processing: ../zstd.h
+Processing: xxhash.h
+Processing: zstd_trace.h
+Processing: decompress/huf_decompress.c
+Processing: decompress/zstd_ddict.c
+Processing: ../common/allocations.h
+Processing: zstd_decompress_internal.h
+Processing: zstd_ddict.h
+Excluding: ../legacy/zstd_legacy.h
+Processing: decompress/zstd_decompress.c
+Processing: zstd_decompress_block.h
+Excluding: ../legacy/zstd_legacy.h
+Processing: decompress/zstd_decompress_block.c
+Combine script: PASSED
+Collecting nvidia-cuda-runtime-cu12==12.8.90
+  Downloading nvidia_cuda_runtime_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cuda-nvcc-cu12==12.8.93
+  Downloading nvidia_cuda_nvcc_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.7 kB)
+Downloading nvidia_cuda_runtime_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (954 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 954.8/954.8 kB 30.8 MB/s eta 0:00:00
+Downloading nvidia_cuda_nvcc_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (40.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.1/40.1 MB 98.6 MB/s eta 0:00:00
+Installing collected packages: nvidia-cuda-runtime-cu12, nvidia-cuda-nvcc-cu12
+Successfully installed nvidia-cuda-nvcc-cu12-12.8.93 nvidia-cuda-runtime-cu12-12.8.90
+--- seeded
++++ no-seed
+@@ -114,7 +114,7 @@
+ -gpgpu_cache:dl2 S:128:128:16,L:B:m:L:X,A:192:4,32:0,32
+ -gpgpu_cache:dl2_texture_only 0
+ -gpgpu_dram_partition_queues 64:64:64:64
+--gpgpu_perf_sim_memcpy 1
++-gpgpu_perf_sim_memcpy 0
+ -gpgpu_memory_partition_indexing 0
+ 
+ # 128 KB Inst.
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function 'probe' for 'sm_80'
+ptxas info    : Function properties for probe
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 12 registers, used 0 barriers, 376 bytes cmem[0]
+ptxas info    : Compile time = 1.415 ms
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function 'probe' for 'sm_80'
+ptxas info    : Function properties for probe
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 12 registers, used 0 barriers, 376 bytes cmem[0]
+ptxas info    : Compile time = 1.397 ms
+gpgpusim.seeded.config: OK
+gpgpusim.config: OK
+emcmake: cmake -S /home/runner/work/_temp/gpu-timing-scratch/candidate/experiment -G Ninja -DACCEL_ROOT=/home/runner/work/_temp/gpu-timing-scratch/accel -DGPGPU_ROOT=/home/runner/work/_temp/gpu-timing-scratch/gpgpu -DZSTD_ROOT=/home/runner/work/_temp/gpu-timing-scratch/zstd -DTRACE_FIXTURE=/home/runner/work/_temp/gpu-timing-scratch/fixture -DCOALESCING_FIXTURE=/home/runner/work/_temp/gpu-timing-scratch/fixture -DCUDA_HEADERS=/home/runner/work/_temp/gpu-timing-scratch/cuda/nvidia/cuda_runtime/include -DCUDA_CRT_HEADERS=/home/runner/work/_temp/gpu-timing-scratch/cuda/nvidia/cuda_nvcc/include -DCMAKE_CXX_FLAGS=-O1 -B /home/runner/work/_temp/gpu-timing-scratch/wasm -DCMAKE_TOOLCHAIN_FILE=/home/runner/work/_temp/emsdk/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake -DCMAKE_CROSSCOMPILING_EMULATOR=/home/runner/work/_temp/emsdk/node/22.16.0_64bit/bin/node in directory /home/runner/work/cuda-python-lab/cuda-python-lab
+-- Found BISON: /usr/bin/bison (found version "3.8.2")
+-- Found FLEX: /usr/bin/flex (found version "2.6.4")
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/runner/work/_temp/gpu-timing-scratch/wasm
+[0/2] Re-checking globbed directories...
+[1/158] cd /home/runner/work/_temp/gpu-timing-scratch/wasm && /usr/local/bin/cmake -D INPUT_DIR=/home/runner/work/_temp/gpu-timing-scratch/gpgpu -D OUTPUT_DIR=/home/runner/work/_temp/gpu-timing-scratch/wasm -P /home/runner/work/_temp/gpu-timing-scratch/gpgpu/gpgpusim_gen_build_string.cmake
+[2/158] Generating instructions.h
+[3/158] [BISON][intersim_config_parser] Building parser with bison 3.8.2
+[4/158] [FLEX][intersim_config_lexer] Building scanner with flex 2.6.4
+[5/158] [BISON][cuobjdump_parser] Building parser with bison 3.8.2
+[6/158] [FLEX][cuobjdump_lexer] Building scanner with flex 2.6.4
+[7/158] [BISON][ptx_parser] Building parser with bison 3.8.2
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx.y: warning: 1 reduce/reduce conflict [-Wconflicts-rr]
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx.y: note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+[8/158] Generating ptx_parser_decode.def
+[9/158] [FLEX][ptx_lexer] Building scanner with flex 2.6.4
+[10/158] [BISON][ptxinfo_parser] Building parser with bison 3.8.2
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptxinfo.y: warning: 2 reduce/reduce conflicts [-Wconflicts-rr]
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptxinfo.y: note: rerun with option '-Wcounterexamples' to generate conflict counterexamples
+[11/158] [FLEX][ptxinfo_lexer] Building scanner with flex 2.6.4
+[12/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/cacti/Ucache.cc.o
+ports:INFO: retrieving port: zlib from https://github.com/madler/zlib/archive/refs/tags/v1.3.1.tar.gz
+ports:INFO: unpacking port: zlib
+cache:INFO: generating port: sysroot/lib/wasm32-emscripten/libz.a... (this will be cached in "/home/runner/work/_temp/emsdk/upstream/emscripten/cache/sysroot/lib/wasm32-emscripten/libz.a" for subsequent builds)
+system_libs:INFO: compiled 15 inputs in 1.20s
+cache:INFO:  - ok
+[13/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/cacti/arbiter.cc.o
+[14/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/cacti/area.cc.o
+[15/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/array.cc.o
+[16/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/cacti/bank.cc.o
+[17/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/cacti/basic_circuit.cc.o
+[18/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/basic_components.cc.o
+[19/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/XML_Parse.cc.o
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/XML_Parse.cc:4705:5: warning: array index 20 is past the end of the array (that has type 'int[20]') [-Warray-bounds]
+ 4705 |     sys.L1Directory[i].ports[20] = 1;
+      |     ^                        ~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/XML_Parse.h:382:3: note: array 'ports' declared here
+  382 |   int ports[20];
+      |   ^
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/XML_Parse.cc:4718:5: warning: array index 20 is past the end of the array (that has type 'int[20]') [-Warray-bounds]
+ 4718 |     sys.L2Directory[i].ports[20] = 1;
+      |     ^                        ~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/XML_Parse.h:402:3: note: array 'ports' declared here
+  402 |   int ports[20];
+      |   ^
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/XML_Parse.cc:4826:5: warning: array index 20 is past the end of the array (that has type 'int[20]') [-Warray-bounds]
+ 4826 |     sys.NoC[i].xbar0.ports_of_input_buffer[20] = 1;
+      |     ^                                      ~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/XML_Parse.h:506:3: note: array 'ports_of_input_buffer' declared here
+  506 |   int ports_of_input_buffer[20];
+      |   ^
+3 warnings generated.
+[20/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/cacti/cacti_interface.cc.o
+[21/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/cacti/component.cc.o
+[22/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/cacti/crossbar.cc.o
+[23/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/core.cc.o
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/core.cc:2460:34: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+ 2460 |       } else if ((coredynp.rm_ty == CAMbased)) {
+      |                   ~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/core.cc:2460:34: note: remove extraneous parentheses around the comparison to silence this warning
+ 2460 |       } else if ((coredynp.rm_ty == CAMbased)) {
+      |                  ~               ^          ~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/core.cc:2460:34: note: use '=' to turn this equality comparison into an assignment
+ 2460 |       } else if ((coredynp.rm_ty == CAMbased)) {
+      |                                  ^~
+      |                                  =
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/core.cc:2746:34: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+ 2746 |       } else if ((coredynp.rm_ty == CAMbased)) {
+      |                   ~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/core.cc:2746:34: note: remove extraneous parentheses around the comparison to silence this warning
+ 2746 |       } else if ((coredynp.rm_ty == CAMbased)) {
+      |                  ~               ^          ~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/core.cc:2746:34: note: use '=' to turn this equality comparison into an assignment
+ 2746 |       } else if ((coredynp.rm_ty == CAMbased)) {
+      |                                  ^~
+      |                                  =
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/core.cc:3602:36: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+ 3602 |         } else if ((coredynp.rm_ty == CAMbased)) {
+      |                     ~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/core.cc:3602:36: note: remove extraneous parentheses around the comparison to silence this warning
+ 3602 |         } else if ((coredynp.rm_ty == CAMbased)) {
+      |                    ~               ^          ~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/core.cc:3602:36: note: use '=' to turn this equality comparison into an assignment
+ 3602 |         } else if ((coredynp.rm_ty == CAMbased)) {
+      |                                    ^~
+      |                                    =
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/core.cc:3643:36: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+ 3643 |         } else if ((coredynp.rm_ty == CAMbased)) {
+      |                     ~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/core.cc:3643:36: note: remove extraneous parentheses around the comparison to silence this warning
+ 3643 |         } else if ((coredynp.rm_ty == CAMbased)) {
+      |                    ~               ^          ~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/core.cc:3643:36: note: use '=' to turn this equality comparison into an assignment
+ 3643 |         } else if ((coredynp.rm_ty == CAMbased)) {
+      |                                    ^~
+      |                                    =
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/core.cc:3684:36: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+ 3684 |         } else if ((coredynp.rm_ty == CAMbased)) {
+      |                     ~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/core.cc:3684:36: note: remove extraneous parentheses around the comparison to silence this warning
+ 3684 |         } else if ((coredynp.rm_ty == CAMbased)) {
+      |                    ~               ^          ~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/core.cc:3684:36: note: use '=' to turn this equality comparison into an assignment
+ 3684 |         } else if ((coredynp.rm_ty == CAMbased)) {
+      |                                    ^~
+      |                                    =
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/core.cc:3734:36: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+ 3734 |         } else if ((coredynp.rm_ty == CAMbased)) {
+      |                     ~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/core.cc:3734:36: note: remove extraneous parentheses around the comparison to silence this warning
+ 3734 |         } else if ((coredynp.rm_ty == CAMbased)) {
+      |                    ~               ^          ~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/core.cc:3734:36: note: use '=' to turn this equality comparison into an assignment
+ 3734 |         } else if ((coredynp.rm_ty == CAMbased)) {
+      |                                    ^~
+      |                                    =
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/core.cc:3791:34: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+ 3791 |       } else if ((coredynp.rm_ty == CAMbased)) {
+      |                   ~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/core.cc:3791:34: note: remove extraneous parentheses around the comparison to silence this warning
+ 3791 |       } else if ((coredynp.rm_ty == CAMbased)) {
+      |                  ~               ^          ~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/core.cc:3791:34: note: use '=' to turn this equality comparison into an assignment
+ 3791 |       } else if ((coredynp.rm_ty == CAMbased)) {
+      |                                  ^~
+      |                                  =
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/core.cc:3855:34: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+ 3855 |       } else if ((coredynp.rm_ty == CAMbased)) {
+      |                   ~~~~~~~~~~~~~~~^~~~~~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/core.cc:3855:34: note: remove extraneous parentheses around the comparison to silence this warning
+ 3855 |       } else if ((coredynp.rm_ty == CAMbased)) {
+      |                  ~               ^          ~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/core.cc:3855:34: note: use '=' to turn this equality comparison into an assignment
+ 3855 |       } else if ((coredynp.rm_ty == CAMbased)) {
+      |                                  ^~
+      |                                  =
+8 warnings generated.
+[24/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/cacti/decoder.cc.o
+[25/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/cacti/htree2.cc.o
+[26/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/interconnect.cc.o
+[27/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/iocontrollers.cc.o
+[28/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/cacti/io.cc.o
+[29/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/main.cc.o
+[30/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/logic.cc.o
+[31/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/cacti/mat.cc.o
+[32/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/memoryctrl.cc.o
+[33/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/noc.cc.o
+[34/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/cacti/nuca.cc.o
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/cacti/nuca.cc:379:13: warning: array index 7 is past the end of the array (that has type 'int[7][8]') [-Warray-bounds]
+  379 |             cont_stats[l2_c][core_in][ro][7][num_cyc/2-1];
+      |             ^                             ~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/cacti/nuca.cc:43:1: note: array 'cont_stats' declared here
+   43 | int cont_stats[2 /*l2 or l3*/][5/* cores */][ROUTER_TYPES][7 /*banks*/][8 /* cycle time */];
+      | ^
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/cacti/nuca.cc:381:13: warning: array index 7 is past the end of the array (that has type 'int[7][8]') [-Warray-bounds]
+  381 |             cont_stats[l2_c][core_in][ro][7][num_cyc/2-1];
+      |             ^                             ~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/cacti/nuca.cc:43:1: note: array 'cont_stats' declared here
+   43 | int cont_stats[2 /*l2 or l3*/][5/* cores */][ROUTER_TYPES][7 /*banks*/][8 /* cycle time */];
+      | ^
+2 warnings generated.
+[35/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/cacti/parameter.cc.o
+[36/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/processor.cc.o
+[37/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/cacti/router.cc.o
+[38/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/sharedcache.cc.o
+[39/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/cacti/subarray.cc.o
+[40/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/cacti/technology.cc.o
+[41/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/cacti/uca.cc.o
+[42/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/xmlParser.cc.o
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/xmlParser.cc:2380:16: warning: first argument in call to 'memmove' is a pointer to non-trivially copyable type 'XMLNode' [-Wnontrivial-memcall]
+ 2380 |     memmove(pa + i, pa + i + 1, (d->pParent->nChild - i) * sizeof(XMLNode));
+      |                ^
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/xmlParser.cc:2380:16: note: explicitly cast the pointer to silence this warning
+ 2380 |     memmove(pa + i, pa + i + 1, (d->pParent->nChild - i) * sizeof(XMLNode));
+      |                ^
+      |             (void*)
+1 warning generated.
+[43/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/cacti/wire.cc.o
+[44/158] Building CXX object gpgpu/accelwattch/CMakeFiles/accelwattch.dir/gpgpu_sim_wrapper.cc.o
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/gpgpu_sim_wrapper.cc:230:38: warning: equality comparison with extraneous parentheses [-Wparentheses-equality]
+  230 |       if ((steady_state_tacking_file == NULL)) {
+      |            ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/gpgpu_sim_wrapper.cc:230:38: note: remove extraneous parentheses around the comparison to silence this warning
+  230 |       if ((steady_state_tacking_file == NULL)) {
+      |           ~                          ^      ~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/accelwattch/gpgpu_sim_wrapper.cc:230:38: note: use '=' to turn this equality comparison into an assignment
+  230 |       if ((steady_state_tacking_file == NULL)) {
+      |                                      ^~
+      |                                      =
+1 warning generated.
+[45/158] Building CXX object gpgpu/cuda-sim/CMakeFiles/ptxsim.dir/cuda_device_printf.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda_device_printf.cc:30:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_ir.h:32:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda_device_printf.cc:30:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_ir.h:43:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_sim.h:34:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/half.h:285:17: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+  285 | half operator"" _h(long double);
+      |      ~~~~~~~~~~~^~
+      |      operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/half.h:1479:35: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1479 |   friend half literal::operator"" _h(long double);
+      |                        ~~~~~~~~~~~^~
+      |                        operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/half.h:1635:24: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1635 | inline half operator"" _h(long double value) {
+      |             ~~~~~~~~~~~^~
+      |             operator""_h
+4 warnings generated.
+[46/158] Building CXX object gpgpu/cuda-sim/CMakeFiles/ptxsim.dir/cuda_device_runtime.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda_device_runtime.cc:12:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/gpgpu_context.h:3:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/cuda-sim.h:36:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda_device_runtime.cc:12:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/gpgpu_context.h:3:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/cuda-sim.h:38:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/ptx_sim.h:34:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/half.h:285:17: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+  285 | half operator"" _h(long double);
+      |      ~~~~~~~~~~~^~
+      |      operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/half.h:1479:35: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1479 |   friend half literal::operator"" _h(long double);
+      |                        ~~~~~~~~~~~^~
+      |                        operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/half.h:1635:24: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1635 | inline half operator"" _h(long double value) {
+      |             ~~~~~~~~~~~^~
+      |             operator""_h
+4 warnings generated.
+[47/158] Building CXX object gpgpu/cuda-sim/CMakeFiles/ptxsim.dir/cuda-sim.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.cc:33:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.h:36:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.cc:33:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.h:38:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_sim.h:34:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/half.h:285:17: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+  285 | half operator"" _h(long double);
+      |      ~~~~~~~~~~~^~
+      |      operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/half.h:1479:35: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1479 |   friend half literal::operator"" _h(long double);
+      |                        ~~~~~~~~~~~^~
+      |                        operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/half.h:1635:24: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1635 | inline half operator"" _h(long double value) {
+      |             ~~~~~~~~~~~^~
+      |             operator""_h
+4 warnings generated.
+[48/158] Building CXX object gpgpu/cuda-sim/CMakeFiles/ptxsim.dir/instructions.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/instructions.cc:33:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/wasm/gpgpu/cuda-sim/instructions.h:2:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_ir.h:32:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/instructions.cc:33:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/wasm/gpgpu/cuda-sim/instructions.h:2:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_ir.h:43:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_sim.h:34:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/half.h:285:17: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+  285 | half operator"" _h(long double);
+      |      ~~~~~~~~~~~^~
+      |      operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/half.h:1479:35: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1479 |   friend half literal::operator"" _h(long double);
+      |                        ~~~~~~~~~~~^~
+      |                        operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/half.h:1635:24: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1635 | inline half operator"" _h(long double value) {
+      |             ~~~~~~~~~~~^~
+      |             operator""_h
+4 warnings generated.
+[49/158] Building CXX object gpgpu/cuda-sim/CMakeFiles/ptxsim.dir/memory.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/memory.cc:29:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/memory.h:32:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/memory.cc:31:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/gpgpu_context.h:3:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/cuda-sim.h:38:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/ptx_sim.h:34:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/half.h:285:17: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+  285 | half operator"" _h(long double);
+      |      ~~~~~~~~~~~^~
+      |      operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/half.h:1479:35: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1479 |   friend half literal::operator"" _h(long double);
+      |                        ~~~~~~~~~~~^~
+      |                        operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/half.h:1635:24: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1635 | inline half operator"" _h(long double value) {
+      |             ~~~~~~~~~~~^~
+      |             operator""_h
+4 warnings generated.
+[50/158] Building CXX object gpgpu/cuda-sim/CMakeFiles/ptxsim.dir/ptx_loader.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_loader.cc:35:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/gpgpu_context.h:3:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/cuda-sim.h:36:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_loader.cc:35:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/gpgpu_context.h:3:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/cuda-sim.h:38:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/ptx_sim.h:34:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/half.h:285:17: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+  285 | half operator"" _h(long double);
+      |      ~~~~~~~~~~~^~
+      |      operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/half.h:1479:35: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1479 |   friend half literal::operator"" _h(long double);
+      |                        ~~~~~~~~~~~^~
+      |                        operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/half.h:1635:24: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1635 | inline half operator"" _h(long double value) {
+      |             ~~~~~~~~~~~^~
+      |             operator""_h
+4 warnings generated.
+[51/158] Building CXX object gpgpu/cuda-sim/CMakeFiles/ptxsim.dir/ptx_ir.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_ir.cc:33:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_ir.h:32:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_ir.cc:33:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_ir.h:43:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_sim.h:34:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/half.h:285:17: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+  285 | half operator"" _h(long double);
+      |      ~~~~~~~~~~~^~
+      |      operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/half.h:1479:35: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1479 |   friend half literal::operator"" _h(long double);
+      |                        ~~~~~~~~~~~^~
+      |                        operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/half.h:1635:24: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1635 | inline half operator"" _h(long double value) {
+      |             ~~~~~~~~~~~^~
+      |             operator""_h
+4 warnings generated.
+[52/158] Building CXX object gpgpu/cuda-sim/CMakeFiles/ptxsim.dir/ptx_parser.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_parser.cc:29:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_parser.h:32:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_parser.cc:29:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_parser.h:33:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_ir.h:43:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_sim.h:34:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/half.h:285:17: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+  285 | half operator"" _h(long double);
+      |      ~~~~~~~~~~~^~
+      |      operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/half.h:1479:35: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1479 |   friend half literal::operator"" _h(long double);
+      |                        ~~~~~~~~~~~^~
+      |                        operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/half.h:1635:24: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1635 | inline half operator"" _h(long double value) {
+      |             ~~~~~~~~~~~^~
+      |             operator""_h
+4 warnings generated.
+[53/158] Building CXX object gpgpu/cuda-sim/CMakeFiles/ptxsim.dir/ptx_sim.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_sim.cc:29:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_sim.h:32:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_sim.cc:29:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_sim.h:34:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/half.h:285:17: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+  285 | half operator"" _h(long double);
+      |      ~~~~~~~~~~~^~
+      |      operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/half.h:1479:35: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1479 |   friend half literal::operator"" _h(long double);
+      |                        ~~~~~~~~~~~^~
+      |                        operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/half.h:1635:24: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1635 | inline half operator"" _h(long double value) {
+      |             ~~~~~~~~~~~^~
+      |             operator""_h
+4 warnings generated.
+[54/158] Building CXX object gpgpu/cuda-sim/CMakeFiles/ptxsim.dir/decuda_pred_table/decuda_pred_table.cc.o
+[55/158] Building CXX object gpgpu/cuda-sim/CMakeFiles/ptxsim.dir/ptx-stats.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx-stats.cc:32:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/gpgpu_context.h:3:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/cuda-sim.h:36:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx-stats.cc:32:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/gpgpu_context.h:3:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/cuda-sim.h:38:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/ptx_sim.h:34:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/half.h:285:17: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+  285 | half operator"" _h(long double);
+      |      ~~~~~~~~~~~^~
+      |      operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/half.h:1479:35: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1479 |   friend half literal::operator"" _h(long double);
+      |                        ~~~~~~~~~~~^~
+      |                        operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/half.h:1635:24: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1635 | inline half operator"" _h(long double value) {
+      |             ~~~~~~~~~~~^~
+      |             operator""_h
+4 warnings generated.
+[56/158] Building CXX object gpgpu/cuda-sim/CMakeFiles/ptxsim.dir/ptx.tab.c.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx.y:33:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/gpgpu_context.h:3:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/cuda-sim.h:36:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx.y:33:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/gpgpu_context.h:3:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/cuda-sim.h:38:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/ptx_sim.h:34:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/half.h:285:17: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+  285 | half operator"" _h(long double);
+      |      ~~~~~~~~~~~^~
+      |      operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/half.h:1479:35: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1479 |   friend half literal::operator"" _h(long double);
+      |                        ~~~~~~~~~~~^~
+      |                        operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/half.h:1635:24: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1635 | inline half operator"" _h(long double value) {
+      |             ~~~~~~~~~~~^~
+      |             operator""_h
+4 warnings generated.
+[57/158] Building CXX object gpgpu/cuda-sim/CMakeFiles/ptxsim.dir/ptxinfo.tab.c.o
+[58/158] Building CXX object gpgpu/cuda-sim/CMakeFiles/ptxsim.dir/lex.ptx_.c.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx.l:43:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_parser.h:32:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx.l:43:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_parser.h:33:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_ir.h:43:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_sim.h:34:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/half.h:285:17: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+  285 | half operator"" _h(long double);
+      |      ~~~~~~~~~~~^~
+      |      operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/half.h:1479:35: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1479 |   friend half literal::operator"" _h(long double);
+      |                        ~~~~~~~~~~~^~
+      |                        operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/half.h:1635:24: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1635 | inline half operator"" _h(long double value) {
+      |             ~~~~~~~~~~~^~
+      |             operator""_h
+4 warnings generated.
+[59/158] Building CXX object gpgpu/cuda-sim/CMakeFiles/ptxsim.dir/lex.ptxinfo_.c.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptxinfo.l:42:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/gpgpu_context.h:3:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/cuda-sim.h:36:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptxinfo.l:42:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/gpgpu_context.h:3:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/cuda-sim.h:38:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/ptx_sim.h:34:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/half.h:285:17: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+  285 | half operator"" _h(long double);
+      |      ~~~~~~~~~~~^~
+      |      operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/half.h:1479:35: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1479 |   friend half literal::operator"" _h(long double);
+      |                        ~~~~~~~~~~~^~
+      |                        operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/../../libcuda/../src/cuda-sim/half.h:1635:24: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1635 | inline half operator"" _h(long double value) {
+      |             ~~~~~~~~~~~^~
+      |             operator""_h
+4 warnings generated.
+[60/158] Building CXX object gpgpu/gpgpu-sim/CMakeFiles/gpgpusim.dir/addrdec.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/addrdec.cc:29:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/addrdec.h:37:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+1 warning generated.
+[61/158] Building CXX object gpgpu/gpgpu-sim/CMakeFiles/gpgpusim.dir/dram.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/dram.cc:34:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/dram_sched.h:36:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h:40:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+1 warning generated.
+[62/158] Building CXX object gpgpu/gpgpu-sim/CMakeFiles/gpgpusim.dir/dram_sched.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/dram_sched.cc:29:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/dram_sched.h:36:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h:40:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+1 warning generated.
+[63/158] Building CXX object gpgpu/gpgpu-sim/CMakeFiles/gpgpusim.dir/gpu-misc.cc.o
+[64/158] Building CXX object gpgpu/gpgpu-sim/CMakeFiles/gpgpusim.dir/gpu-cache.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-cache.cc:33:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-cache.h:37:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+1 warning generated.
+[65/158] Building CXX object gpgpu/gpgpu-sim/CMakeFiles/gpgpusim.dir/hashing.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/hashing.cc:6:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+1 warning generated.
+[66/158] Building CXX object gpgpu/gpgpu-sim/CMakeFiles/gpgpusim.dir/histogram.cc.o
+[67/158] Building CXX object gpgpu/gpgpu-sim/CMakeFiles/gpgpusim.dir/gpu-sim.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.cc:33:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h:40:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.cc:63:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../../libcuda/gpgpu_context.h:3:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../../libcuda/../src/cuda-sim/cuda-sim.h:38:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../../libcuda/../src/cuda-sim/ptx_sim.h:34:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../../libcuda/../src/cuda-sim/half.h:285:17: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+  285 | half operator"" _h(long double);
+      |      ~~~~~~~~~~~^~
+      |      operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../../libcuda/../src/cuda-sim/half.h:1479:35: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1479 |   friend half literal::operator"" _h(long double);
+      |                        ~~~~~~~~~~~^~
+      |                        operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../../libcuda/../src/cuda-sim/half.h:1635:24: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1635 | inline half operator"" _h(long double value) {
+      |             ~~~~~~~~~~~^~
+      |             operator""_h
+4 warnings generated.
+[68/158] Building CXX object gpgpu/gpgpu-sim/CMakeFiles/gpgpusim.dir/icnt_wrapper.cc.o
+[69/158] Building CXX object gpgpu/gpgpu-sim/CMakeFiles/gpgpusim.dir/local_interconnect.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/local_interconnect.cc:38:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/mem_fetch.h:35:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+1 warning generated.
+[70/158] Building CXX object gpgpu/gpgpu-sim/CMakeFiles/gpgpusim.dir/l2cache.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/l2cache.cc:40:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+1 warning generated.
+[71/158] Building CXX object gpgpu/gpgpu-sim/CMakeFiles/gpgpusim.dir/mem_fetch.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/mem_fetch.cc:29:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/mem_fetch.h:35:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+1 warning generated.
+[72/158] Building CXX object gpgpu/gpgpu-sim/CMakeFiles/gpgpusim.dir/mem_latency_stat.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/mem_latency_stat.cc:31:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/mem_latency_stat.cc:48:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../../libcuda/gpgpu_context.h:3:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../../libcuda/../src/cuda-sim/cuda-sim.h:38:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../../libcuda/../src/cuda-sim/ptx_sim.h:34:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../../libcuda/../src/cuda-sim/half.h:285:17: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+  285 | half operator"" _h(long double);
+      |      ~~~~~~~~~~~^~
+      |      operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../../libcuda/../src/cuda-sim/half.h:1479:35: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1479 |   friend half literal::operator"" _h(long double);
+      |                        ~~~~~~~~~~~^~
+      |                        operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../../libcuda/../src/cuda-sim/half.h:1635:24: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1635 | inline half operator"" _h(long double value) {
+      |             ~~~~~~~~~~~^~
+      |             operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/mem_latency_stat.cc:654:48: warning: format specifies type 'unsigned long' but the argument has type 'unsigned long long' [-Wformat]
+  654 |   printf("Number of LRC to L2 sectors: %lu\n", lrc_to_l2_sectors_sum.value());
+      |                                        ~~~     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |                                        %llu
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/mem_latency_stat.cc:656:10: warning: format specifies type 'unsigned long' but the argument has type 'unsigned long long' [-Wformat]
+  655 |   printf("Number of ICNT to LRC sectors: %lu\n",
+      |                                          ~~~
+      |                                          %llu
+  656 |          icnt_to_lrc_sectors_sum.value());
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/mem_latency_stat.cc:658:10: warning: format specifies type 'unsigned long' but the argument has type 'unsigned long long' [-Wformat]
+  657 |   printf("Number of LRC to L2 bytes: %lu\n",
+      |                                      ~~~
+      |                                      %llu
+  658 |          lrc_to_l2_sectors_sum.value() * 32);
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/mem_latency_stat.cc:660:10: warning: format specifies type 'unsigned long' but the argument has type 'unsigned long long' [-Wformat]
+  659 |   printf("Number of ICNT to LRC bytes: %lu\n",
+      |                                        ~~~
+      |                                        %llu
+  660 |          icnt_to_lrc_sectors_sum.value() * 32);
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/mem_latency_stat.cc:676:10: warning: format specifies type 'unsigned long' but the argument has type 'unsigned long long' [-Wformat]
+  675 |   printf("Total inter-chiplet requests: %lu\n",
+      |                                         ~~~
+      |                                         %llu
+  676 |          interchip_read_requests.value() + interchip_write_requests.value());
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+9 warnings generated.
+[73/158] Building CXX object gpgpu/gpgpu-sim/CMakeFiles/gpgpusim.dir/power_interface.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/power_interface.cc:32:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/power_interface.h:35:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h:40:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+1 warning generated.
+[74/158] Building CXX object gpgpu/gpgpu-sim/CMakeFiles/gpgpusim.dir/power_stat.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/power_stat.cc:32:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/power_stat.h:37:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h:40:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+1 warning generated.
+[75/158] Building CXX object gpgpu/gpgpu-sim/CMakeFiles/gpgpusim.dir/scoreboard.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/scoreboard.cc:29:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/scoreboard.h:39:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/scoreboard.cc:30:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../cuda-sim/ptx_sim.h:34:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../cuda-sim/half.h:285:17: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+  285 | half operator"" _h(long double);
+      |      ~~~~~~~~~~~^~
+      |      operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../cuda-sim/half.h:1479:35: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1479 |   friend half literal::operator"" _h(long double);
+      |                        ~~~~~~~~~~~^~
+      |                        operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../cuda-sim/half.h:1635:24: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1635 | inline half operator"" _h(long double value) {
+      |             ~~~~~~~~~~~^~
+      |             operator""_h
+4 warnings generated.
+[76/158] Building CXX object gpgpu/gpgpu-sim/CMakeFiles/gpgpusim.dir/stack.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/stack.cc:29:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/stack.h:32:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+1 warning generated.
+[77/158] Building CXX object gpgpu/gpgpu-sim/CMakeFiles/gpgpusim.dir/stat-tool.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/stat-tool.cc:29:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/stat-tool.h:32:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/stat-tool.cc:40:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../../libcuda/gpgpu_context.h:3:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../../libcuda/../src/cuda-sim/cuda-sim.h:38:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../../libcuda/../src/cuda-sim/ptx_sim.h:34:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../../libcuda/../src/cuda-sim/half.h:285:17: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+  285 | half operator"" _h(long double);
+      |      ~~~~~~~~~~~^~
+      |      operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../../libcuda/../src/cuda-sim/half.h:1479:35: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1479 |   friend half literal::operator"" _h(long double);
+      |                        ~~~~~~~~~~~^~
+      |                        operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../../libcuda/../src/cuda-sim/half.h:1635:24: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1635 | inline half operator"" _h(long double value) {
+      |             ~~~~~~~~~~~^~
+      |             operator""_h
+4 warnings generated.
+[78/158] Building CXX object gpgpu/gpgpu-sim/CMakeFiles/gpgpusim.dir/shader.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/shader.cc:33:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/shader.h:56:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/shader.cc:39:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../../libcuda/gpgpu_context.h:3:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../../libcuda/../src/cuda-sim/cuda-sim.h:38:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../../libcuda/../src/cuda-sim/ptx_sim.h:34:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../../libcuda/../src/cuda-sim/half.h:285:17: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+  285 | half operator"" _h(long double);
+      |      ~~~~~~~~~~~^~
+      |      operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../../libcuda/../src/cuda-sim/half.h:1479:35: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1479 |   friend half literal::operator"" _h(long double);
+      |                        ~~~~~~~~~~~^~
+      |                        operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../../libcuda/../src/cuda-sim/half.h:1635:24: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1635 | inline half operator"" _h(long double value) {
+      |             ~~~~~~~~~~~^~
+      |             operator""_h
+4 warnings generated.
+[79/158] Building CXX object gpgpu/gpgpu-sim/CMakeFiles/gpgpusim.dir/traffic_breakdown.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/traffic_breakdown.cc:2:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/mem_fetch.h:35:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+1 warning generated.
+[80/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/y.tab.c.o
+[81/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/lex.yy.c.o
+[82/158] Building CXX object gpgpu/gpgpu-sim/CMakeFiles/gpgpusim.dir/visualizer.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/visualizer.cc:32:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h:40:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+1 warning generated.
+[83/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/allocators/allocator.cpp.o
+[84/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/allocators/islip.cpp.o
+[85/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/allocators/loa.cpp.o
+[86/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/allocators/maxsize.cpp.o
+[87/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/allocators/pim.cpp.o
+[88/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/allocators/selalloc.cpp.o
+[89/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/allocators/separable.cpp.o
+[90/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/allocators/separable_input_first.cpp.o
+[91/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/allocators/separable_output_first.cpp.o
+[92/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/allocators/wavefront.cpp.o
+[93/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/arbiters/arbiter.cpp.o
+[94/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/arbiters/matrix_arb.cpp.o
+[95/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/arbiters/prio_arb.cpp.o
+[96/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/arbiters/roundrobin_arb.cpp.o
+[97/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/arbiters/tree_arb.cpp.o
+[98/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/batchtrafficmanager.cpp.o
+[99/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/booksim_config.cpp.o
+[100/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/buffer.cpp.o
+[101/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/buffer_state.cpp.o
+[102/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/config_utils.cpp.o
+[103/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/credit.cpp.o
+[104/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/flitchannel.cpp.o
+[105/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/flit.cpp.o
+[106/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/injection.cpp.o
+[107/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/gputrafficmanager.cpp.o
+[108/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/intersim_config.cpp.o
+[109/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/interconnect_interface.cpp.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/intersim2/interconnect_interface.cpp:41:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/mem_fetch.h:35:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/../abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+1 warning generated.
+[110/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/main.cpp.o
+[111/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/misc_utils.cpp.o
+[112/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/module.cpp.o
+[113/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/networks/cmesh.cpp.o
+[114/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/networks/anynet.cpp.o
+[115/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/networks/fattree.cpp.o
+[116/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/networks/dragonfly.cpp.o
+[117/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/networks/fly.cpp.o
+[118/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/networks/flatfly_onchip.cpp.o
+[119/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/networks/kncube.cpp.o
+[120/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/networks/network.cpp.o
+[121/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/networks/qtree.cpp.o
+[122/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/networks/tree4.cpp.o
+[123/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/outputset.cpp.o
+[124/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/packet_reply_info.cpp.o
+[125/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/power/buffer_monitor.cpp.o
+[126/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/power/power_module.cpp.o
+[127/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/power/switch_monitor.cpp.o
+[128/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/rng_double_wrapper.cpp.o
+[129/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/rng_wrapper.cpp.o
+[130/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/routefunc.cpp.o
+[131/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/routers/chaos_router.cpp.o
+[132/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/routers/event_router.cpp.o
+[133/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/routers/iq_router.cpp.o
+[134/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/routers/router.cpp.o
+[135/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/stats.cpp.o
+[136/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/traffic.cpp.o
+[137/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/vc.cpp.o
+[138/158] Building CXX object gpgpu/intersim2/CMakeFiles/intersim.dir/trafficmanager.cpp.o
+[139/158] Building CXX object libcuda/CMakeFiles/cuda.dir/cuobjdump_parser.c.o
+[140/158] Building CXX object libcuda/CMakeFiles/cuda.dir/cuobjdump_lexer.c.o
+[141/158] Building CXX object libcuda/CMakeFiles/cuda.dir/cuda_runtime_api.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/libcuda/cuda_runtime_api.cc:145:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/libcuda/../src/abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/libcuda/../src/abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/libcuda/../src/abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/libcuda/cuda_runtime_api.cc:146:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/libcuda/../src/cuda-sim/cuda-sim.h:38:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/libcuda/../src/cuda-sim/ptx_sim.h:34:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/libcuda/../src/cuda-sim/half.h:285:17: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+  285 | half operator"" _h(long double);
+      |      ~~~~~~~~~~~^~
+      |      operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/libcuda/../src/cuda-sim/half.h:1479:35: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1479 |   friend half literal::operator"" _h(long double);
+      |                        ~~~~~~~~~~~^~
+      |                        operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/libcuda/../src/cuda-sim/half.h:1635:24: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1635 | inline half operator"" _h(long double value) {
+      |             ~~~~~~~~~~~^~
+      |             operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/libcuda/cuda_runtime_api.cc:2617:11: warning: implicit conversion from 'long long' to 'size_t' (aka 'unsigned long') changes value from 10000000000 to 1410065408 [-Wconstant-conversion]
+ 2617 |   *free = 10000000000;
+      |         ~ ^~~~~~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/libcuda/cuda_runtime_api.cc:2618:12: warning: implicit conversion from 'long long' to 'size_t' (aka 'unsigned long') changes value from 10000000000 to 1410065408 [-Wconstant-conversion]
+ 2618 |   *total = 10000000000;
+      |          ~ ^~~~~~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/libcuda/cuda_runtime_api.cc:4543:12: warning: implicit conversion from 'long long' to 'size_t' (aka 'unsigned long') changes value from 20000000000 to 2820130816 [-Wconstant-conversion]
+ 4543 |   *bytes = 20000000000;  // dummy value
+      |          ~ ^~~~~~~~~~~
+7 warnings generated.
+[142/158] Building CXX object CMakeFiles/run-ptx.dir/home/runner/work/_temp/gpu-timing-scratch/candidate/workbench/run-ptx.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/candidate/workbench/run-ptx.cc:10:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+In file included from /home/runner/work/_temp/gpu-timing-scratch/candidate/workbench/run-ptx.cc:11:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.h:38:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_sim.h:34:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/half.h:285:17: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+  285 | half operator"" _h(long double);
+      |      ~~~~~~~~~~~^~
+      |      operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/half.h:1479:35: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1479 |   friend half literal::operator"" _h(long double);
+      |                        ~~~~~~~~~~~^~
+      |                        operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/half.h:1635:24: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1635 | inline half operator"" _h(long double value) {
+      |             ~~~~~~~~~~~^~
+      |             operator""_h
+4 warnings generated.
+[143/158] Building CXX object CMakeFiles/run-ptx.dir/home/runner/work/_temp/gpu-timing-scratch/candidate/workbench/lower-ptx.cc.o
+[144/158] Building CXX object gpgpu/CMakeFiles/gpgpusim_entrypoint.dir/debug.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/debug.cc:29:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/debug.h:32:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/debug.cc:30:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.h:38:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/ptx_sim.h:34:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/half.h:285:17: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+  285 | half operator"" _h(long double);
+      |      ~~~~~~~~~~~^~
+      |      operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/half.h:1479:35: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1479 |   friend half literal::operator"" _h(long double);
+      |                        ~~~~~~~~~~~^~
+      |                        operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/half.h:1635:24: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1635 | inline half operator"" _h(long double value) {
+      |             ~~~~~~~~~~~^~
+      |             operator""_h
+4 warnings generated.
+[145/158] Building CXX object gpgpu/CMakeFiles/gpgpusim_entrypoint.dir/abstract_hardware_model.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/abstract_hardware_model.cc:32:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/abstract_hardware_model.cc:38:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/../libcuda/gpgpu_context.h:3:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/../libcuda/../src/cuda-sim/cuda-sim.h:38:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/../libcuda/../src/cuda-sim/ptx_sim.h:34:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/../libcuda/../src/cuda-sim/half.h:285:17: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+  285 | half operator"" _h(long double);
+      |      ~~~~~~~~~~~^~
+      |      operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/../libcuda/../src/cuda-sim/half.h:1479:35: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1479 |   friend half literal::operator"" _h(long double);
+      |                        ~~~~~~~~~~~^~
+      |                        operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/../libcuda/../src/cuda-sim/half.h:1635:24: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1635 | inline half operator"" _h(long double value) {
+      |             ~~~~~~~~~~~^~
+      |             operator""_h
+4 warnings generated.
+[146/158] Building CXX object gpgpu/CMakeFiles/gpgpusim_entrypoint.dir/option_parser.cc.o
+[147/158] Building CXX object gpgpu/CMakeFiles/gpgpusim_entrypoint.dir/statwrapper.cc.o
+[148/158] Building CXX object gpgpu/CMakeFiles/gpgpusim_entrypoint.dir/gpgpusim_entrypoint.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpusim_entrypoint.cc:29:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpusim_entrypoint.h:35:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpusim_entrypoint.cc:32:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/../libcuda/gpgpu_context.h:3:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/../libcuda/../src/cuda-sim/cuda-sim.h:38:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/../libcuda/../src/cuda-sim/ptx_sim.h:34:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/../libcuda/../src/cuda-sim/half.h:285:17: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+  285 | half operator"" _h(long double);
+      |      ~~~~~~~~~~~^~
+      |      operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/../libcuda/../src/cuda-sim/half.h:1479:35: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1479 |   friend half literal::operator"" _h(long double);
+      |                        ~~~~~~~~~~~^~
+      |                        operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/../libcuda/../src/cuda-sim/half.h:1635:24: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1635 | inline half operator"" _h(long double value) {
+      |             ~~~~~~~~~~~^~
+      |             operator""_h
+4 warnings generated.
+[149/158] Building CXX object gpgpu/CMakeFiles/gpgpusim_entrypoint.dir/trace.cc.o
+[150/158] Building CXX object gpgpu/CMakeFiles/gpgpusim_entrypoint.dir/utils.cc.o
+[151/158] Linking CXX static library gpgpu/accelwattch/libaccelwattch.a
+[152/158] Linking CXX static library gpgpu/cuda-sim/libptxsim.a
+[153/158] Linking CXX static library gpgpu/gpgpu-sim/libgpgpusim.a
+[154/158] Linking CXX static library gpgpu/intersim2/libintersim.a
+[155/158] Linking CXX static library libcuda/libcuda.a
+[156/158] Building CXX object gpgpu/CMakeFiles/gpgpusim_entrypoint.dir/stream_manager.cc.o
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/stream_manager.cc:29:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/stream_manager.h:35:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/abstract_hardware_model.h:253:15: warning: anonymous non-C-compatible type given name for linkage purposes by typedef declaration; add a tag name here [-Wnon-c-typedef-for-linkage]
+  253 | typedef struct {
+      |               ^
+      |                syncs_operand
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/abstract_hardware_model.h:278:37: note: type is not C-compatible due to this default member initializer
+  278 |   bool init_as_one[MAX_WARP_SIZE] = {false};
+      |                                     ^~~~~~~
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/abstract_hardware_model.h:279:3: note: type is given name 'syncs_operand' for linkage purposes by this typedef declaration
+  279 | } syncs_operand;
+      |   ^
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/stream_manager.cc:30:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/../libcuda/gpgpu_context.h:3:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/../libcuda/../src/cuda-sim/cuda-sim.h:38:
+In file included from /home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/../libcuda/../src/cuda-sim/ptx_sim.h:34:
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/../libcuda/../src/cuda-sim/half.h:285:17: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+  285 | half operator"" _h(long double);
+      |      ~~~~~~~~~~~^~
+      |      operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/../libcuda/../src/cuda-sim/half.h:1479:35: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1479 |   friend half literal::operator"" _h(long double);
+      |                        ~~~~~~~~~~~^~
+      |                        operator""_h
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/../libcuda/../src/cuda-sim/half.h:1635:24: warning: identifier '_h' preceded by whitespace in a literal operator declaration is deprecated [-Wdeprecated-literal-operator]
+ 1635 | inline half operator"" _h(long double value) {
+      |             ~~~~~~~~~~~^~
+      |             operator""_h
+4 warnings generated.
+[157/158] Linking CXX executable run-ptx.js
+
+added 1 package in 1s
+Google Chrome 158.0.8127.36 
+{"id":"contiguous-32-1","type":"complete","init_ms":81.80000000001746,"execution_ms":1063.7999999999884,"cycles":5804,"verified_outputs":32,"heartbeat_max_gap_ms":20.79999999998836,"heap_after_bytes":640548864}
+{"id":"contiguous-32-2","type":"complete","init_ms":38.10000000000582,"execution_ms":1043.8999999999942,"cycles":5804,"verified_outputs":32,"heartbeat_max_gap_ms":22.39999999999418,"heap_after_bytes":640548864}
+{"id":"contiguous-32-3","type":"complete","init_ms":38.29999999998836,"execution_ms":1012.7000000000116,"cycles":5804,"verified_outputs":32,"heartbeat_max_gap_ms":21.60000000000582,"heap_after_bytes":640548864}
+{"id":"strided-32-1","type":"complete","init_ms":37.70000000001164,"execution_ms":1035.3999999999942,"cycles":5856,"verified_outputs":32,"heartbeat_max_gap_ms":20.900000000023283,"heap_after_bytes":640548864}
+{"id":"strided-32-2","type":"complete","init_ms":37.10000000000582,"execution_ms":1067.5,"cycles":5856,"verified_outputs":32,"heartbeat_max_gap_ms":23.800000000017462,"heap_after_bytes":640548864}
+{"id":"strided-32-3","type":"complete","init_ms":42.60000000000582,"execution_ms":1067.7999999999884,"cycles":5856,"verified_outputs":32,"heartbeat_max_gap_ms":24.60000000000582,"heap_after_bytes":640548864}
+{"id":"contiguous-128-1","type":"complete","init_ms":46.90000000002328,"execution_ms":1088.7999999999884,"cycles":5833,"verified_outputs":128,"heartbeat_max_gap_ms":27.89999999999418,"heap_after_bytes":640548864}
+{"id":"contiguous-128-2","type":"complete","init_ms":41.19999999998254,"execution_ms":1082.5,"cycles":5833,"verified_outputs":128,"heartbeat_max_gap_ms":22.5,"heap_after_bytes":640548864}
+{"id":"contiguous-128-3","type":"complete","init_ms":42.89999999999418,"execution_ms":1086.1999999999825,"cycles":5833,"verified_outputs":128,"heartbeat_max_gap_ms":20.60000000000582,"heap_after_bytes":640548864}
+{"id":"contiguous-32-4-cancel","type":"cancelled","heartbeat_max_gap_ms":20.5}
+{"id":"contiguous-32-5","type":"complete","init_ms":46.5,"execution_ms":1634.8999999999942,"cycles":5804,"verified_outputs":32,"heartbeat_max_gap_ms":23.70000000001164,"heap_after_bytes":640548864}
+Browser Worker experiments completed; review raw evidence and limitations before disposition.

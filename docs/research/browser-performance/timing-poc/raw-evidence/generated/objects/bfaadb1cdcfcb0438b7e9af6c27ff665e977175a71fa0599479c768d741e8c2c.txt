@@ -1,0 +1,83 @@
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.cc-486-  char *src_data = (char *)src;
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.cc-487-  for (unsigned n = 0; n < count; n++)
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.cc-488-    m_global_mem->write(dst_start_addr + n, 1, src_data + n, NULL, NULL);
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.cc-489-
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.cc-490-  // Copy into the performance model.
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.cc-491-  // extern gpgpu_sim* g_the_gpu;
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.cc:492:  gpgpu_ctx->the_gpgpusim->g_the_gpu->perf_memcpy_to_gpu(dst_start_addr, count);
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.cc-493-  if (g_debug_execution >= 3) {
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.cc-494-    printf(" done.\n");
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.cc-495-    fflush(stdout);
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.cc-496-  }
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.cc-497-}
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.cc-498-
+--
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.cc-505-  unsigned char *dst_data = (unsigned char *)dst;
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.cc-506-  for (unsigned n = 0; n < count; n++)
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.cc-507-    m_global_mem->read(src_start_addr + n, 1, dst_data + n);
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.cc-508-
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.cc-509-  // Copy into the performance model.
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.cc-510-  // extern gpgpu_sim* g_the_gpu;
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.cc:511:  gpgpu_ctx->the_gpgpusim->g_the_gpu->perf_memcpy_to_gpu(src_start_addr, count);
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.cc-512-  if (g_debug_execution >= 3) {
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.cc-513-    printf(" done.\n");
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.cc-514-    fflush(stdout);
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.cc-515-  }
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.cc-516-}
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/cuda-sim/cuda-sim.cc-517-
+--
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h-655-  void decrement_kernel_latency();
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h-656-
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h-657-  const gpgpu_sim_config &get_config() const { return m_config; }
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h-658-  void gpu_print_stat(unsigned long long streamID);
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h-659-  void dump_pipeline(int mask, int s, int m) const;
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h-660-
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h:661:  void perf_memcpy_to_gpu(new_addr_type dst_start_addr,
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h-662-                          unsigned long long count);
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h-663-
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h-664-  // The next three functions added to be used by the functional simulation
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h-665-  // function
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h-666-
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h-667-  //! Get shader core configuration
+--
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h-939-   * @brief SST mode use SST memory system instead, so the memcpy
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h-940-   *        is empty here
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h-941-   *
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h-942-   * @param dst_start_addr
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h-943-   * @param count
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h-944-   */
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h:945:  void perf_memcpy_to_gpu(new_addr_type dst_start_addr,
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h-946-                          unsigned long long count){};
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h-947-
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h-948-  /**
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h-949-   * @brief Check if the SST config matches up with the
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h-950-   *        gpgpusim.config in core number
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.h-951-   *
+--
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.cc-236-  option_parser_register(opp, "-steady_state_definition", OPT_CSTR,
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.cc-237-                         &gpu_steady_state_definition,
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.cc-238-                         "allowed deviation:number of samples", "8:4");
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.cc-239-}
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.cc-240-
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.cc-241-void memory_config::reg_options(class OptionParser *opp) {
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.cc:242:  option_parser_register(opp, "-gpgpu_perf_sim_memcpy", OPT_BOOL,
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.cc-243-                         &m_perf_sim_memcpy, "Fill the L2 cache on memcpy",
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.cc-244-                         "1");
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.cc-245-  option_parser_register(opp, "-gpgpu_simple_dram_model", OPT_BOOL,
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.cc-246-                         &simple_dram_model,
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.cc-247-                         "simple_dram_model with fixed latency and BW", "0");
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.cc-248-  option_parser_register(opp, "-gpgpu_simple_dram_clock_multiplier", OPT_UINT32,
+--
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.cc-2532-  fprintf(fout, "\n");
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.cc-2533-  fprintf(fout, "per warp functional simulation status:\n");
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.cc-2534-  for (unsigned w = 0; w < m_config->max_warps_per_shader; w++)
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.cc-2535-    m_warp[w]->print(fout);
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.cc-2536-}
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.cc-2537-
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.cc:2538:void gpgpu_sim::perf_memcpy_to_gpu(new_addr_type dst_start_addr,
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.cc-2539-                                  unsigned long long count) {
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.cc-2540-  if (m_memory_config->m_perf_sim_memcpy) {
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.cc-2541-    // if(!m_config.trace_driven_mode)    //in trace-driven mode, CUDA runtime
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.cc-2542-    // can start nre data structure at any position 	assert (dst_start_addr %
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.cc-2543-    // 32
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu/src/gpgpu-sim/gpu-sim.cc-2544-    //== 0);

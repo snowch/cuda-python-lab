@@ -1,0 +1,16 @@
+{
+  "chrome": "158.0.8127.36",
+  "executable": "/usr/bin/google-chrome",
+  "node": "v22.23.5",
+  "os": "7.0.0-1018-aws",
+  "arch": "x64",
+  "cpus": 4,
+  "total_memory_bytes": 16464277504,
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "memory_method": "CDP SystemInfo process ids, /proc VmRSS sampled ~100ms; aggregate includes shared pages and all Chromium processes. Not isolated worker RSS. Linear-memory buffer size is capacity, not resident bytes.",
+  "limits": {
+    "worker_timeout_ms": 45000,
+    "linear_memory_cap_bytes": 1073741824,
+    "stdout_chars": 4000000
+  }
+}
