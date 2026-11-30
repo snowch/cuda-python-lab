@@ -1,0 +1,14 @@
+390-light CPU-only assessment with supplied reference array: unassessed
+Starter comparison
+  Shape: (35,); expected (35,) · match
+  Dtype: float32; expected float32 · match
+  Finiteness: 35/35 finite; expected NaNs 0 · match
+  Values: 35/35 match (rtol=0, atol=0).
+Objective unassessed: this custom program has no matching authored reference.
+820-dark CPU-only assessment with supplied reference array: unassessed
+Starter comparison
+  Shape: (35,); expected (35,) · match
+  Dtype: float32; expected float32 · match
+  Finiteness: 35/35 finite; expected NaNs 0 · match
+  Values: 35/35 match (rtol=0, atol=0).
+Objective unassessed: this custom program has no matching authored reference.

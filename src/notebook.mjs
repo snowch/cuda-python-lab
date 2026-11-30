@@ -1,4 +1,5 @@
 import {mapPrediction,vectorPrograms} from "./thread-map-model.mjs";
+import {stridePrediction, stridePrograms} from "./grid-stride-model.mjs";
 import {transposePrediction} from "./coalescing-model.mjs";
 import {caseQuestion, edits, gatherQuestion, gatherVariant, guides, precisionQuestion, precisionVariant, softmaxQuestion, softmaxVariant, stencilQuestion, stencilVariant, syncDebugQuestion, syncDebugVariant, variant} from "./guided-experiments.mjs";
 import {standaloneProgram} from "./host-program.mjs";
@@ -51,6 +52,30 @@ function nativeText(text) {
     .replaceAll("In the same program, change", "In this cell, change");
 }
 
+function gridStrideExport(program, fixture) {
+  const reference = `**Starter case (reference only)** · ${fixture.label} · \`${fixture.id}\``;
+  const heading = "**Current exported launch (from source)**";
+  const {question} = stridePrediction(program);
+  if (!program) {
+    return {
+      identity: `${reference}\n\n${heading} · Inspect the launch in your custom Python.`,
+      prediction: question,
+    };
+  }
+
+  const {n, blocks, width, stride, rule, launch, kind, model} = program;
+  const strideRule = rule === "grid" ? "total threads in the grid" : "threads per block";
+  const purpose = kind === "count" ? "counts visits to each index" : "multiplies each input by two";
+  const identity = `${reference}\n\n${heading} · ${n} elements · ${blocks} blocks × ${width} threads · stride ${stride} (${strideRule}). \`${launch}\` ${purpose}.`;
+  const loop = "Each thread starts at its global index. The stride is the step to the next index. The loop visits indices below the array length.";
+  const operation = kind === "count"
+    ? "The output starts at zero. Each visit uses `cuda.atomic.add` to add one and preserve increments from different threads. The printed counts describe this separate run of the counting kernel."
+    : "Each visit writes twice the input at that index." +
+      (model.repeated ? " Repeated writes of the same value can hide overlapping visits in the printed array." : "");
+  const outputQuestion = kind === "multiply" ? ` What value will the program print at out[${n === 7 ? 6 : 7}]?` : "";
+  return {identity, introduction: `${loop} ${operation}\n\n`, prediction: question + outputQuestion};
+}
+
 export function makeNotebook({slug, lesson, kernel, source, fixture, selectedTask, runtime}) {
   const phases = guides[slug];
   const catalog = {lesson:slug, exportedCase:fixture.id, exported:migrateCudaImports(source),
@@ -81,6 +106,10 @@ export function makeNotebook({slug, lesson, kernel, source, fixture, selectedTas
       ? `${vectorProgram.blocks} ${vectorProgram.blocks===1?'block':'blocks'} × ${vectorProgram.width} ${vectorProgram.width===1?'thread':'threads'}`
       : 'Not inferred for custom Python. Inspect the launch in your exported program.'}`
     : undefined;
+  const strideExport = slug === "grid-stride"
+    ? gridStrideExport(stridePrograms(exportedStarter, fixture).get(source), fixture)
+    : undefined;
+  const exportIdentity = vectorExportIdentity ?? strideExport?.identity;
   const vectorFoundations = slug === "vector-add" ? `## From Lesson 1 to three additions (fixed worked example)
 
 In Lesson 1, one GPU thread ran the kernel. For three additions, use input arrays a = [1, 2, 3] and b = [10, 20, 30], output out initially [0, 0, 0], and array length n = 3. A block groups threads; the grid is all blocks in a launch. The first launch bracket counts blocks and the second counts threads per block: \`kernel[2, 2](a, b, out, 3)\` launches 2 blocks of 2 threads. The CPU launches the grid on the GPU. Streaming multiprocessors (SMs) execute blocks; more than one block can be resident on one SM if resources permit. Blocks may execute at different times. Placement does not determine logical indices.
@@ -107,6 +136,10 @@ This is the fixed 2 × 2 starter example, not a description of your exported pro
   if (slug === "vector-add") {
     const context = mapPrediction(vectorProgram);
     exportedPrediction = "**Predict the output of your exported program.** " + context.question + " " + context.evidence;
+  }
+  if (strideExport) {
+    exportedPrediction = (strideExport.introduction ?? "") +
+      "**Predict the output of your exported program.** " + strideExport.prediction;
   }
   if (slug === "softmax" && source !== exportedStarter) {
     exportedPrediction = "**Predict the output of your exported program.** " +
@@ -135,10 +168,10 @@ This is the fixed 2 × 2 starter example, not a description of your exported pro
     ? "Float32 exponentials and parallel sums can round slightly differently. Each probability has absolute tolerance 1e-7 plus relative tolerance 1e-5 times the reference magnitude. Stable row sums must be within 2e-6 of one."
     : "These small integer or exactly representable float32 fixture results use zero absolute and relative tolerance.";
   const cells = [
-    markdown(`# ${lesson.title}\n\n${lesson.summary}\n\n${vectorExportIdentity ?? `**Your exported case** · ${fixture.label}`}\n\n${vectorFoundations}${syncFoundations}${exportedPrediction}\n\nRun **Set up this notebook** once per kernel session. Then run **Your exported program**, or go straight to a numbered experiment. Each program cell contains its own kernel, inputs and launch. Shift+Enter runs that cell and checks that run’s returned array. The first line names the lesson, case and task. Leave it in place when editing Python below it.\n\nEach numbered task opens with its own starting code, including any required earlier edits. If the task calls for a change, running this code checks the starting result. Make the edit and rerun the cell to check the changed program. ${slug !== "vector-add" ? 'To switch cases, run the cell under that case’s heading. ' : ''}To keep two versions, duplicate the cell before editing. Output belongs to the last execution of that cell. Rerun after each edit.`),
+    markdown(`# ${lesson.title}\n\n${lesson.summary}\n\n${exportIdentity ?? `**Your exported case** · ${fixture.label}`}\n\n${vectorFoundations}${syncFoundations}${exportedPrediction}\n\nRun **Set up this notebook** once per kernel session. Then run **Your exported program**, or go straight to a numbered experiment. Each program cell contains its own kernel, inputs and launch. Shift+Enter runs that cell and checks that run’s returned array. The first line names the lesson, case and task. Leave it in place when editing Python below it.\n\nEach numbered task opens with its own starting code, including any required earlier edits. If the task calls for a change, running this code checks the starting result. Make the edit and rerun the cell to check the changed program. ${slug !== "vector-add" ? 'To switch cases, run the cell under that case’s heading. ' : ''}To keep two versions, duplicate the cell before editing. Output belongs to the last execution of that cell. Rerun after each edit.`),
     markdown(`## Set up this notebook\n\nUse a Python 3 IPython kernel in Jupyter or Colab. Reading the file and inspecting the references work offline. Executing CUDA programs needs an NVIDIA GPU and a working native backend. In Colab, choose **Runtime → Change runtime type → GPU** if one is available. For local Linux or Jetson, select the kernel for your CUDA environment.\n\nRun the setup cell below to see the Python, architecture, compiler, driver, runtime and device it detects. For a fresh compatible CUDA 12 environment, review the package plan first in a separate cell:\n\n\`\`\`python\n%pip install --dry-run "numba-cuda-mlir[cu12]==0.6.0" "numpy>=1.26,<2.5"\n\`\`\`\n\nIf the plan fits your environment, repeat without \`--dry-run\`, restart the kernel and rerun setup. Installation needs package access or an offline wheelhouse. On Jetson, record JetPack and check the ARM64 wheels against your Python and system CUDA versions before installing. A compatible wheel alone does not establish device support.\n\nTo recover a starting program, run \`print(lab_start("CASE", "TASK"))\` in a new cell, using the two IDs after the lesson name on its first line. Copy the printed Python into a duplicate of the program cell. Your original edits stay in place.`),
     code(`# Register the offline experiment runner and check this environment.\n${runtime.trimEnd()}\n\nLAB = json.loads(${JSON.stringify(JSON.stringify(catalog))})\nget_ipython().register_magic_function(run_experiment, "cell", "experiment")\nNATIVE_READY = lab_preflight()\n`, {jupyter:{source_hidden:true}, collapsed:true, tags:["setup"]}),
-    markdown(`## Your exported program\n\n${vectorExportIdentity ?? `**${fixture.label}** · \`${fixture.id}\``}\n\n${catalog.selectedTask ? "Selected task at export: **" + phases.find(t => t.id === catalog.selectedTask).title + "**. " : ""}This copy contains the open editor text, including host changes. Recognized legacy CUDA imports are adapted for the native backend. ${slug !== "vector-add" ? 'The numbered experiments and starter cases use course source. Other saved case edits stay in your browser.' : 'The numbered experiments use course source.'} Use **Editor tools → Export all learner work** there for a full backup.\n\nThe checker compares a recognized program with its case reference. For custom code it shows a starter comparison and leaves the custom objective unassessed. Shape and dtype must match exactly. ${tolerance} To supply a result, assign the returned NumPy array to \`actual\` in the program.`),
+    markdown(`## Your exported program\n\n${exportIdentity ?? `**${fixture.label}** · \`${fixture.id}\``}\n\n${catalog.selectedTask ? "Selected task at export: **" + phases.find(t => t.id === catalog.selectedTask).title + "**. " : ""}This copy contains the open editor text, including host changes. Recognized legacy CUDA imports are adapted for the native backend. ${slug !== "vector-add" ? 'The numbered experiments and starter cases use course source. Other saved case edits stay in your browser.' : 'The numbered experiments use course source.'} Use **Editor tools → Export all learner work** there for a full backup.\n\nThe checker compares a recognized program with its case reference. For custom code it shows a starter comparison and leaves the custom objective unassessed. Shape and dtype must match exactly. ${tolerance} To supply a result, assign the returned NumPy array to \`actual\` in the program.`),
     program(fixture.id, "exported", catalog.exported),
   ];
   const covered = new Set();

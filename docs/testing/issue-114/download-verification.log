@@ -1,0 +1,21 @@
+390-light count.ipynb source SHA256 cf1b6f057d8caecee50c2c5ac29dfa1ee6f25717f9b7715d905032c55457a53a
+390-light custom.ipynb source SHA256 3f805a962fad36e3c1bf076d5793da239934707ee5f765f45b63f2016c5cc645
+390-light multiply.ipynb source SHA256 8dacba048ff6f5a66fb5e74bc901806b3136e53dd0bedd61b40dd7f301b2d227
+390-light preview-count.ipynb source SHA256 8dacba048ff6f5a66fb5e74bc901806b3136e53dd0bedd61b40dd7f301b2d227
+390-light preview-multiply.ipynb source SHA256 453edc0fbfb467d8d197dab28d11507112f23e92a1abee980d34208b72f8921f
+390-light restore.ipynb source SHA256 453edc0fbfb467d8d197dab28d11507112f23e92a1abee980d34208b72f8921f
+390-light starter.ipynb source SHA256 453edc0fbfb467d8d197dab28d11507112f23e92a1abee980d34208b72f8921f
+390-light undo.ipynb source SHA256 8dacba048ff6f5a66fb5e74bc901806b3136e53dd0bedd61b40dd7f301b2d227
+390-light multiply run 84978ee5-6552-4ee4-822a-e2348f47ded5 matched all 35 values out[7] = 16.0
+390-light count run 8ce6b583-45ed-44ef-8fce-ae4c922f0feb matched all 35 values out[7] = 2
+820-dark count.ipynb source SHA256 cf1b6f057d8caecee50c2c5ac29dfa1ee6f25717f9b7715d905032c55457a53a
+820-dark custom.ipynb source SHA256 3f805a962fad36e3c1bf076d5793da239934707ee5f765f45b63f2016c5cc645
+820-dark multiply.ipynb source SHA256 8dacba048ff6f5a66fb5e74bc901806b3136e53dd0bedd61b40dd7f301b2d227
+820-dark preview-count.ipynb source SHA256 8dacba048ff6f5a66fb5e74bc901806b3136e53dd0bedd61b40dd7f301b2d227
+820-dark preview-multiply.ipynb source SHA256 453edc0fbfb467d8d197dab28d11507112f23e92a1abee980d34208b72f8921f
+820-dark restore.ipynb source SHA256 453edc0fbfb467d8d197dab28d11507112f23e92a1abee980d34208b72f8921f
+820-dark starter.ipynb source SHA256 453edc0fbfb467d8d197dab28d11507112f23e92a1abee980d34208b72f8921f
+820-dark undo.ipynb source SHA256 8dacba048ff6f5a66fb5e74bc901806b3136e53dd0bedd61b40dd7f301b2d227
+820-dark multiply run d61360d0-a567-4d55-84eb-c3cd24c7c11c matched all 35 values out[7] = 16.0
+820-dark count run 48786957-8b1f-4daa-a0c8-a0574aa82d8a matched all 35 values out[7] = 2
+16 downloads validated. All 140 simulator values match independent CPU calculations.

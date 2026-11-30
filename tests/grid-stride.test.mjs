@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {join} from 'node:path';
 import {lessons} from '../src/course.mjs';
+import {makeNotebook} from '../src/notebook.mjs';
 import {splitProgram, standaloneProgram} from '../src/host-program.mjs';
 import {strideObservation, stridePrograms, visitsForLaunch} from '../src/grid-stride-model.mjs';
 import {launchChromium,reviewPreparation,serveBuild} from './browser-support.mjs';
@@ -9,6 +12,69 @@ import {launchChromium,reviewPreparation,serveBuild} from './browser-support.mjs
 const kernel=await readFile(new URL('../src/kernels/grid-stride.py',import.meta.url),'utf8');
 const fixtures=lessons['grid-stride'].cases;
 const fixture=fixtures[0], starter=standaloneProgram(kernel,fixture);
+
+function assertNotebookExport(book, f, source, metadata) {
+  const intro=book.cells[0].source;
+  const details=book.cells.find(cell=>cell.source.startsWith('## Your exported program\n')).source;
+  const reference=`**Starter case (reference only)** · ${f.label} · \`${f.id}\``;
+  const current='**Current exported launch (from source)** · ';
+  const expected=metadata ? `${metadata.n} elements · ${metadata.blocks} blocks × ${metadata.width} threads · stride ${metadata.stride} (${metadata.rule}). \`${metadata.launch}\` ${metadata.purpose}.`
+    : 'Inspect the launch in your custom Python.';
+  for(const prose of [intro,details]){
+    const lines=prose.split('\n');
+    assert.deepEqual(lines.filter(line=>line.startsWith('**Starter case')),[reference]);
+    assert.deepEqual(lines.filter(line=>line.startsWith(current)),[current+expected]);
+    assert.ok(prose.indexOf(reference)<prose.indexOf(current));
+    assert.doesNotMatch(prose,/\*\*Your exported case\*\*|\*\*Predict for the starter case\*\*/);
+  }
+  const prediction=intro.split('**Predict the output of your exported program.** ')[1].split('\n\n')[0];
+  if(metadata){
+    assert.ok(prediction.startsWith(`With ${metadata.n} elements, ${metadata.blocks} blocks × ${metadata.width} threads and stride ${metadata.stride}`));
+    assert.ok(prediction.includes(`out[${metadata.n===7?6:7}]`));
+    if(metadata.launch.startsWith('count_visits')){
+      assert.match(prediction,/visit counter print.*Which threads reach/);
+      assert.match(intro,/output starts at zero.*cuda\.atomic\.add.*separate run of the counting kernel/);
+    }else{
+      assert.match(prediction,/What value will the program print/);
+      assert.match(intro,/Each visit writes twice the input/);
+      assert.doesNotMatch(prediction,/visit counter/);
+    }
+    assert.ok(intro.indexOf('The stride is the step')<intro.indexOf('**Predict the output'));
+  }else{
+    assert.equal(prediction,'What do you expect your edited program to print?');
+    assert.match(details,/custom objective unassessed/);
+  }
+  const exported=book.cells.find(cell=>cell.metadata.cuda_lab?.task==='exported');
+  assert.deepEqual(exported.metadata.cuda_lab,{case:f.id,task:'exported'});
+  assert.equal(exported.source,`%%experiment grid-stride ${f.id} exported\n${source}`);
+}
+
+test('notebook headings and predictions describe all exact grid-stride programs',async()=>{
+  const lesson=lessons['grid-stride'];
+  const runtime=await readFile(new URL('../src/notebook-runtime.py',import.meta.url),'utf8');
+  for(const f of fixtures){
+    const clean=standaloneProgram(kernel,f);
+    const bookFor=source=>makeNotebook({slug:'grid-stride',lesson,kernel,source,fixture:f,runtime});
+    const authored=bookFor(clean).cells.slice(5);
+    for(const source of stridePrograms(clean,f).keys()){
+      const {kernel:shared,host}=splitProgram(source);
+      const [launch,name,blocks,width]=host.match(/(\b(count_visits|kernel)\[(\d+), (\d+)\])\(/).slice(1);
+      const counting=name==='count_visits';
+      const loop=counting?host:shared;
+      const grid=loop.includes('stride = cuda.gridDim.x * cuda.blockDim.x');
+      const rule=grid?'total threads in the grid':'threads per block';
+      const purpose=counting?'counts visits to each index':'multiplies each input by two';
+      const book=bookFor(source);
+      assertNotebookExport(book,f,source,{n:f.scalars.n,blocks:Number(blocks),width:Number(width),
+        stride:(grid?Number(blocks):1)*Number(width),rule,launch,purpose});
+      assert.deepEqual(book.cells.slice(5),authored);
+    }
+    const custom=clean.replace(/kernel\[\d+, \d+\]/,'kernel[3, 5]')+'# Arbitrary edit\n';
+    const book=bookFor(custom);
+    assertNotebookExport(book,f,custom,null);
+    assert.deepEqual(book.cells.slice(5),authored);
+  }
+});
 
 test('grid and block-width stride agree with independent modular arithmetic for every thread and element',()=>{
   for(const f of fixtures){
@@ -166,4 +232,121 @@ test('the visit map, preview, shared kernel, prediction and undo agree with the 
   const [download]=await Promise.all([page.waitForEvent('download'),id('download-source').click()]);
   assert.equal(await readFile(await download.path(),'utf8'),starter+'# A custom edit\n');
   assert.equal(await id('prediction').inputValue(),note);
+});
+
+test('actual grid-stride notebook downloads follow the applied program and its simulator output',async t=>{
+  const url=await serveBuild(t),browser=await launchChromium(t);
+  const programs=[...stridePrograms(starter,fixture).values()];
+  const multiply=programs.find(p=>p.kind==='multiply'&&p.width===4&&p.rule==='block');
+  const count=programs.find(p=>p.kind==='count'&&p.width===4&&p.rule==='block'&&p.sharedRule==='block');
+  const metadata=(p,rule,purpose)=>({
+    n:35,blocks:2,width:p.width,stride:p.stride,rule,launch:p.launch,purpose,
+  });
+  const initial=metadata(programs.find(p=>p.source===starter),'total threads in the grid','multiplies each input by two');
+  const multiplyHeading=metadata(multiply,'threads per block','multiplies each input by two');
+  const countHeading=metadata(count,'threads per block','counts visits to each index');
+  const values=Array.from({length:35},(_,i)=>2*(i+1));
+  const owners=Array.from({length:35},(_,i)=>
+    Array.from({length:8},(_,thread)=>thread).filter(thread=>thread<=i&&(i-thread)%4===0));
+  assert.deepEqual(owners[7],[3,7]);
+  const visits=owners.map(threads=>threads.length);
+
+  // Each independent context takes eight downloads using default browser permissions.
+  for(const [width,theme] of [[390,'light'],[820,'dark']]){
+    const page=await browser.newPage({viewport:{width,height:900},colorScheme:theme,hasTouch:true,reducedMotion:'reduce'});
+    const id=name=>page.locator('#'+name);
+    const editor=page.getByRole('textbox',{name:'Python program source'});
+    const records=[],errors=[];
+    page.on('pageerror',error=>errors.push(error.message));
+    await page.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
+    const evidenceRoot=process.env.CUDA114_EVIDENCE_DIR;
+    const evidence=evidenceRoot&&join(evidenceRoot,`${width}-${theme}`);
+    if(evidence)await mkdir(evidence,{recursive:true});
+    let authored;
+    async function download(label,source,expected){
+      const [file]=await Promise.all([page.waitForEvent('download'),id('download-notebook').click()]);
+      const raw=await readFile(await file.path()),book=JSON.parse(raw);
+      assertNotebookExport(book,fixture,source,expected);
+      authored??=book.cells.slice(5);
+      assert.deepEqual(book.cells.slice(5),authored);
+      if(evidence)await writeFile(join(evidence,label+'.ipynb'),raw);
+    }
+    async function shot(label,locator){
+      if(!evidence)return;
+      await locator.evaluate(element=>element.scrollIntoView({block:'start'}));
+      await page.screenshot({path:join(evidence,label+'.jpg'),type:'jpeg',quality:83});
+    }
+    async function run(label,program,entry,expected){
+      const cell=id('stride-array').locator('[data-index="7"]');
+      await cell.tap();
+      await cell.press('Enter');
+      assert.equal(await cell.getAttribute('aria-pressed'),'true');
+      assert.match(await id('stride-owner-paths').innerText(),/global 3[\s\S]*global 7/);
+      await id('run').click();
+      await page.waitForFunction(source=>{
+        const result=JSON.parse(localStorage.getItem('cuda-python-lab-v1'))?.results?.['grid-stride']?.[0];
+        return result?.source===source&&result.status==='Ran in GPGPU-Sim.';
+      },program.source,{timeout:90000});
+      const result=await page.evaluate(()=>JSON.parse(localStorage.getItem('cuda-python-lab-v1')).results['grid-stride'][0]);
+      assert.equal(result.caseId,fixture.id);
+      assert.equal(result.runId,result.launchReport.runId);
+      assert.deepEqual(result.launchReport.launches,[{ordinal:1,kernel:entry,grid:[2,1,1],block:[4,1,1],totalThreads:8}]);
+      assert.match(result.output,/^out = \[/);
+      const actual=JSON.parse(result.output.slice(6));
+      assert.deepEqual(actual,expected);
+      assert.match(await id('stride-observed').innerText(),entry==='count_visits'?/printed 2.*index 7/:/out\[7\] = 16/);
+      records.push({
+        label,sourceSha256:createHash('sha256').update(program.source).digest('hex'),
+        prompt:await id('prediction-prompt').innerText(),observed:await id('stride-observed').innerText(),
+        owner7:owners[7],expected,result,
+      });
+      await shot(label,id('console-title'));
+    }
+    await page.goto(url+'#lesson/grid-stride');
+    await id('stride-context').filter({hasText:'stride 16.'}).waitFor();
+    assert.equal(await id('case').inputValue(),'0');
+    const note='Predict the output at index 7 before running.';
+    await id('prediction').fill(note);
+    const saved=()=>id('work-status').filter({hasText:'Learner work saved'}).waitFor();
+    await saved();
+    await download('starter',starter,initial);
+    await id('stride-width').selectOption('4');
+    await id('stride-rule').selectOption('block');
+    assert.match(await id('stride-preview').textContent(),/kernel\[2, 4\].*cuda\.blockDim\.x/s);
+    await download('preview-multiply',starter,initial);
+    await id('stride-apply').click();
+    await id('prediction-prompt').filter({hasText:'stride 4'}).waitFor();
+    await saved();
+    await download('multiply',multiply.source,multiplyHeading);
+    await run('multiply',multiply,'kernel',values);
+    await id('stride-kind').selectOption('count');
+    assert.match(await id('stride-preview').textContent(),/count_visits\[2, 4\]/);
+    await download('preview-count',multiply.source,multiplyHeading);
+    await id('stride-apply').click();
+    await id('prediction-prompt').filter({hasText:'visit counter'}).waitFor();
+    await saved();
+    await run('count',count,'count_visits',visits);
+    await download('count',count.source,countHeading);
+    await shot('count-prediction',id('prediction-prompt'));
+    await reviewPreparation(page);
+    await id('undo-prepare').click();
+    await id('prediction-prompt').filter({hasText:'global thread 7'}).waitFor();
+    await saved();
+    await download('undo',multiply.source,multiplyHeading);
+    await id('editor-tools').evaluate(element=>element.open=true);
+    await id('restore').click();
+    await id('stride-context').filter({hasText:'stride 16.'}).waitFor();
+    await saved();
+    await download('restore',starter,initial);
+    const custom=starter.replace('kernel[2, 8]','kernel[3, 5]')+'# Arbitrary edit\n';
+    await editor.press('Control+a');
+    await page.keyboard.insertText(custom);
+    await id('stride-unavailable').waitFor();
+    await saved();
+    await download('custom',custom,null);
+    assert.equal(await id('prediction').inputValue(),note);
+    assert.deepEqual(errors,[]);
+    if(evidence)await writeFile(join(evidence,'runs.json'),JSON.stringify(records,null,2)+'\n');
+    await page.close();
+  }
 });
