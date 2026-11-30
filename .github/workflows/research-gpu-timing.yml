@@ -1,0 +1,66 @@
+name: Research GPU timing build (Gate 1)
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/research-gpu-timing.yml'
+      - 'docs/research/browser-performance/timing-poc/build-preflight.sh'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gpu-timing-research-gate1
+  cancel-in-progress: false
+
+jobs:
+  pinned-candidate-build:
+    # Only the owner-created infrastructure branch may trigger the initial PR trial.
+    # After review/merge, subsequent experiments use explicit workflow_dispatch.
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/87-timing-build-infra')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - name: Set runner-local research paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf 'EVIDENCE=%s/gpu-timing-evidence\nSCRATCH=%s/gpu-timing-scratch\n' "$RUNNER_TEMP" "$RUNNER_TEMP" >> "$GITHUB_ENV"
+      - name: Checkout research scripts
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Provision isolated toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$EVIDENCE" "$SCRATCH"
+          exec > >(tee "$EVIDENCE/provision.log") 2>&1
+          trap 'code=$?; printf "exit=%s\n" "$code" > "$EVIDENCE/provision-result.txt"; df -h "$SCRATCH" >> "$EVIDENCE/provision.log"; exit "$code"' EXIT
+          git rev-parse HEAD > "$EVIDENCE/course-sha.txt"
+          df -h "$SCRATCH"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends cmake ninja-build bison flex m4 build-essential zlib1g-dev libzstd-dev python3-pip
+          git clone --depth 1 --branch 4.0.23 https://github.com/emscripten-core/emsdk.git "$RUNNER_TEMP/emsdk"
+          git -C "$RUNNER_TEMP/emsdk" rev-parse HEAD > "$EVIDENCE/emsdk-sha.txt"
+          cd "$RUNNER_TEMP/emsdk"
+          ./emsdk install 4.0.23
+          ./emsdk activate 4.0.23
+          source ./emsdk_env.sh
+          emcc --version
+          df -h "$SCRATCH"
+      - name: Configure and compile pinned candidate (functional ABI only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
+          bash docs/research/browser-performance/timing-poc/build-preflight.sh "$EVIDENCE" "$SCRATCH"
+      - name: Retain diagnostics even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: gpu-timing-gate1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/gpu-timing-evidence
+          if-no-files-found: warn
+          retention-days: 14
