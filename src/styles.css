@@ -845,3 +845,11 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
 .sync-debug-slots small { color:var(--muted); }
 @media(max-width:640px) { .sync-debug-blocks { grid-template-columns:1fr; } }
 @media(min-width:800px) { .sync-debug-slots { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+.sync-debug-trace .worked-source code { min-width:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+.sync-debug-trace .worked-toolbar { min-height:4.8rem; }
+@media(max-width:520px) {
+  .sync-debug-trace .worked-line-number { display:none; }
+  .sync-debug-trace .worked-toolbar { display:grid; grid-template:minmax(1.5rem,auto) auto / minmax(0,1fr); }
+  .sync-debug-trace .worked-controls { justify-self:end; }
+  .sync-debug-trace .worked-body { padding:.7rem .45rem; }
+}
