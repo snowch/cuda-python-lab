@@ -76,7 +76,7 @@ test('real tiny functional runs and exact source/case/run identity, including cu
   assert.match(await get('observed-launch-comparison').innerText(),/Matches the source prediction/);
   for(const [label,block,stdout] of [['1 × 4',4,'out = [11.0, 22.0, 33.0]'],['1 × 2',2,'out = [11.0, 22.0, 0.0]']]){
     await get('map-small-launch').getByRole('button',{name:label,exact:true}).tap();await get('map-apply').click();
-    assert.match(await get('observed-launch-status').textContent(),/different Python/);
+    await get('observed-launch-status').filter({hasText:'different Python'}).waitFor();
     assert.equal(await get('observed-launch-list').isVisible(),false);
     await execute([launchRecord(1,'kernel',1,block)],stdout,starter.replace('kernel[2, 2]',`kernel[1, ${block}]`));
   }
