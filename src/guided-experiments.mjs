@@ -132,7 +132,7 @@ export const guides = {
     phase(1,'full','full','Read from a full block','Record out[6] and identify its producer.',{instruction:'Run 8 outputs · two full blocks. Follow the shared read that supplies out[6].'}),
     phase(1,'partial','partial','Read from a partial block','Compare out[6] and its producer with the full block.',{instruction:'Run 7 outputs · partial block. Compare out[6] with the full-block run and identify the supplying thread.'}),
     phase(2,'sentinel','partial','Change the fallback value','Locate every changed output.',{after:['sentinel']}),
-    phase(3,'barrier','partial','Reason about an early return','Trace the missing shared write and barrier participant on paper.',{...read,before:['sentinel'],anchor:'cuda.syncthreads()'}),
+    phase(3,'barrier','partial','Reason about an early return','Identify the missing producer and absent barrier participant separately. Do not run the invalid variant.',{...read,before:['sentinel'],anchor:'cuda.syncthreads()'}),
   ],
   fusion: [
     phase(1,'store','temporary','Count temporary traffic','Count the logical array operations per active thread.'),
@@ -153,7 +153,7 @@ const questions = {
   gather:{consecutive:'In Consecutive positions, what number will the program print at out[1]? Use the second entry in indices_host to look up the value.'},
   stencil:{direct:'In 16 values · direct reads, what sum will the program print at out[8]? Add the values at positions 7, 8 and 9.',tail:'In 13 values · partial tile, what sums will the program print at out[8] and out[12]? Use zero for the neighbor outside the array.'},
   precision:{small:'In Smaller integers, what values will the original grouping print at out[0] and out[1]?'},
-  'sync-debug':{full:'In two full four-thread blocks, which lane provides the value read at out[6]?'},
+  'sync-debug':{full:'In Block 1, which lane writes slot[3]? Which thread reads it into out[6]? What does lane 3 read after wraparound?'},
   fusion:{local:'With eight active threads keeping the intermediate local, how many temporary-array accesses do they perform?',tail:'For thirteen active threads, how many temporary reads and writes does keeping intermediates local avoid?'},
 };
 export const caseQuestion = (slug,lesson,fixture) => questions[slug]?.[fixture.id] ?? lesson.predict;
@@ -213,4 +213,15 @@ export function softmaxQuestion(kind,lesson,fixture){
     case 'raw-finite': return 'Which rows or columns, if any, will print nonfinite probabilities? Will the finiteness check print True or False?';
     default: return 'What do you expect your edited program to print?';
   }
+}
+
+export function syncDebugVariant(program,starter){
+  if(program===starter)return 'starter';
+  if(program===variant(starter,['sentinel']))return 'fallback';
+  return null;
+}
+export function syncDebugQuestion(kind,lesson,fixture){
+  if(!kind)return 'What will your edited program print? Use the code and inputs currently open.';
+  if(fixture.id==='full')return 'In Block 1, which lane writes slot[3]? Which thread reads it into out[6]? What does lane 3 read after wraparound?';
+  return `In Block 1, which thread writes slot[3] = ${kind==='fallback'?'−9':'−1'}? Which surviving thread reads it? What would be missing if lane 3 returned before the write and barrier?`;
 }
