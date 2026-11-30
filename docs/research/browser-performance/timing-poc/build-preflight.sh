@@ -7,7 +7,7 @@ mkdir -p "$evidence" "$scratch"
 evidence=$(cd "$evidence" && pwd)
 scratch=$(cd "$scratch" && pwd)
 mode="${3:-gate1}"
-case "$mode" in gate1|gate2) ;; *) exit 2;; esac
+case "$mode" in gate1|gate2|gate3) ;; *) exit 2;; esac
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 stage=preflight
 trap 'code=$?; printf "stage=%s\nexit=%s\n" "$stage" "$code" > "$evidence/result.txt"; df -h "$scratch" >> "$evidence/disk.txt"; exit "$code"' EXIT
@@ -103,6 +103,52 @@ PY
   git -C "$scratch/candidate" diff --binary > "$evidence/gate2-applied.diff"
   test "$(sha256sum "$evidence/gpgpusim.config" | cut -d' ' -f1)" = 22db9028ce5326ba07ddd7974c9aa996a358cdff395fecaa1ddee5f7f2307ebb
 fi
+if [[ "$mode" == gate3 ]]; then
+  stage=gate3-source-and-resource-metadata
+  cp "$here/gate3-probe.cc" "$here/gate3-evidence.py" "$here/gate3-node.cjs" "$evidence/"
+  python3 "$here/gate3-evidence.py" prepare "$evidence" "$here/gate2-probe.ptx"
+  ptxas="$scratch/cuda/nvidia/cuda_nvcc/bin/ptxas"
+  test -x "$ptxas"
+  "$ptxas" --version > "$evidence/ptxas-version.txt"
+  declare -A case_regs
+  for case in contiguous strided; do
+    "$ptxas" -v -arch=sm_80 "$evidence/$case.ptx" -o "$scratch/$case.cubin" > "$evidence/$case-ptxas.log" 2>&1
+    cat "$evidence/$case-ptxas.log"
+    case_regs[$case]=$(python3 - "$evidence/$case-ptxas.log" <<'PY'
+import pathlib,re,sys
+s=pathlib.Path(sys.argv[1]).read_text()
+r=re.findall(r"Used (\d+) registers",s)
+assert len(r)==1 and 0<int(r[0])<=255, s
+assert re.search(r"0 bytes stack frame,\s*0 bytes spill stores,\s*0 bytes spill loads",s), s
+assert all(int(x)==0 for x in re.findall(r"(\d+) bytes smem",s)), s
+print(r[0])
+PY
+)
+    printf "%s regs=%s\n" "$case" "${case_regs[$case]}" >> "$evidence/resources.txt"
+    sha256sum "$scratch/$case.cubin" >> "$evidence/resources.txt"
+  done
+  cp "$here/gate3-probe.cc" "$scratch/candidate/workbench/run-ptx.cc"
+  cp "$evidence/gate3-variants.h" "$scratch/candidate/workbench/"
+  git -C "$scratch/candidate" diff --binary > "$evidence/gate3-applied.diff"
+  (cd "$evidence" && sha256sum gate3-probe.cc gate3-evidence.py gate3-node.cjs gate3-variants.h contiguous.ptx strided.ptx input-u32le.bin > gate3-inputs.sha256)
+  test "$(sha256sum "$evidence/gpgpusim.config" | cut -d' ' -f1)" = 22db9028ce5326ba07ddd7974c9aa996a358cdff395fecaa1ddee5f7f2307ebb
+  # Archive actual upload/cache paths and relevant configuration; no assumption of cold caches.
+  grep -nEi "cache|memcpy|flush" "$evidence/gpgpusim.config" > "$evidence/cache-config.txt" || true
+  grep -R -n -C 6 -E "gpu_memcpy_to_gpu|gpgpu_sim::memcpy_to_gpu|perf_memcpy_to_gpu|gpgpu_perf_sim_memcpy" "$scratch/gpgpu/src" > "$evidence/upload-cache-source.txt" || true
+  # Each process gets one grid, identical upload procedure, no deliberate warm-up.
+  run_gate3() {
+    local backend="$1" case rep
+    shift
+    for case in contiguous strided; do
+      for rep in 1 2 3; do
+        stage="gate3-$backend-$case-$rep-launch"
+        (cd "$scratch/fixture" && timeout 180s "$@" "${case_regs[$case]}" "$case") > "$evidence/$backend-$case-$rep.log" 2>&1
+        stage="gate3-$backend-$case-$rep-oracle"
+        python3 "$here/gate3-evidence.py" verify "$evidence" "$backend" "$case" "$rep"
+      done
+    done
+  }
+fi
 stage=native-configure
 cmake "${opts[@]}" -B "$scratch/native"
 stage=native-build
@@ -112,6 +158,9 @@ if [[ "$mode" == gate2 ]]; then
   (cd "$scratch/fixture" && timeout 180s "$scratch/native/run-ptx" "$regs") > "$evidence/native-probe.log" 2>&1
   stage=gate2-native-oracle
   python3 "$here/verify-gate2.py" "$evidence/native-probe.log" | tee "$evidence/native-verification.txt"
+fi
+if [[ "$mode" == gate3 ]]; then
+  run_gate3 native "$scratch/native/run-ptx"
 fi
 stage=wasm-configure
 emcmake cmake "${opts[@]}" -B "$scratch/wasm"
@@ -133,6 +182,32 @@ if [[ "$mode" == gate2 ]]; then
   done
   stage=gate2-fixed-native-node-complete
   echo 'Fixed probe validated on native and Node WASM; browser worker and comparative counters remain separate.'
+  exit 0
+fi
+if [[ "$mode" == gate3 ]]; then
+  cmake --build "$scratch/wasm" --target run-ptx --parallel 2
+  run_gate3 wasm node "$here/gate3-node.cjs" "$scratch/wasm/run-ptx.js"
+  stage=gate3-comparison
+  python3 - "$evidence" <<'PY' | tee "$evidence/comparison.json"
+import json,pathlib,sys
+p=pathlib.Path(sys.argv[1])
+data={}
+for case in ("contiguous","strided"):
+    data[case]={}
+    for backend in ("native","wasm"):
+        runs=[json.loads((p/f"{backend}-{case}-{n}.json").read_text()) for n in (1,2,3)]
+        data[case][backend]=[{k:r[k] for k in ("cycles","ticks","gpu_sim_insn")} for r in runs]
+    data[case]["exact_core_counter_parity"]=data[case]["native"]==data[case]["wasm"]
+print(json.dumps(data,indent=2))
+PY
+  stage=gate3-artifact-check
+  for f in "$scratch/native/run-ptx" "$scratch/wasm/run-ptx.js" "$scratch/wasm/run-ptx.wasm"; do
+    test -s "$f"
+    sha256sum "$f" >> "$evidence/artifacts.sha256"
+    printf '%s raw=%s gzip=%s\n' "$(basename "$f")" "$(wc -c < "$f")" "$(gzip -n -c "$f" | wc -c)" >> "$evidence/artifact-sizes.txt"
+  done
+  stage=gate3-fresh-process-probes-complete
+  echo "Twelve oracle-checked timing launches completed; cache-state and counter semantics require analysis."
   exit 0
 fi
 cmake --build "$scratch/wasm" --target run-module --parallel 2
