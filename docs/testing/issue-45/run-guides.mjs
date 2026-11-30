@@ -23,7 +23,7 @@ const labels={
   'gather/adjacent-sectors':'Contiguous indices 0…7 all map to aligned sector 0.',
   'gather/spaced-sectors':'Indices 0,8,…,56 map to eight aligned sectors, 0…7.',
   'stencil/loads':'Sixteen center values and two valid inter-block halos. Block 1 stages input[7] in its own tile[0].',
-  'sync-debug/barrier':'Block 1 lane 3 would skip the write of slot[3] and the barrier. Lane 2 consumes that slot. No invalid kernel was executed.',
+  'sync-debug/barrier':'Block 1 lane 3 exits before writing slot[3], leaving lane 2 without its source value. Exit alone does not establish an invalid barrier. Separately a still-live lane bypassing the common barrier is a synchronization hazard even with all slots written. No hypothetical kernel was executed.',
 };
 // Audit rows are 1-based experiment executions, not authored instruction numbers.
 const auditRuns={

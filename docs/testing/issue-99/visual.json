@@ -1,0 +1,891 @@
+{
+  "commit": "c856b8fb3d6ffb4dda89968cffde260ecb805b8d",
+  "matrix": [
+    {
+      "width": 320,
+      "theme": "light",
+      "write": {
+        "width": 320,
+        "dpr": 1,
+        "root": 320,
+        "panel": 288,
+        "content": 288,
+        "code": 286,
+        "codeContent": 286,
+        "activeWidth": 286
+      },
+      "barrier": {
+        "width": 320,
+        "dpr": 1,
+        "root": 320,
+        "panel": 288,
+        "content": 288,
+        "code": 286,
+        "codeContent": 286,
+        "activeWidth": 286
+      },
+      "read": {
+        "width": 320,
+        "dpr": 1,
+        "root": 320,
+        "panel": 288,
+        "content": 288,
+        "code": 286,
+        "codeContent": 286,
+        "activeWidth": 286
+      },
+      "partial": {
+        "width": 320,
+        "dpr": 1,
+        "root": 320,
+        "panel": 288,
+        "content": 288,
+        "code": 286,
+        "codeContent": 286,
+        "activeWidth": 286
+      },
+      "fallback": {
+        "width": 320,
+        "dpr": 1,
+        "root": 320,
+        "panel": 288,
+        "content": 288,
+        "code": 286,
+        "codeContent": 286,
+        "activeWidth": 286
+      },
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "write": {
+        "width": 320,
+        "dpr": 1,
+        "root": 320,
+        "panel": 288,
+        "content": 288,
+        "code": 286,
+        "codeContent": 286,
+        "activeWidth": 286
+      },
+      "barrier": {
+        "width": 320,
+        "dpr": 1,
+        "root": 320,
+        "panel": 288,
+        "content": 288,
+        "code": 286,
+        "codeContent": 286,
+        "activeWidth": 286
+      },
+      "read": {
+        "width": 320,
+        "dpr": 1,
+        "root": 320,
+        "panel": 288,
+        "content": 288,
+        "code": 286,
+        "codeContent": 286,
+        "activeWidth": 286
+      },
+      "partial": {
+        "width": 320,
+        "dpr": 1,
+        "root": 320,
+        "panel": 288,
+        "content": 288,
+        "code": 286,
+        "codeContent": 286,
+        "activeWidth": 286
+      },
+      "fallback": {
+        "width": 320,
+        "dpr": 1,
+        "root": 320,
+        "panel": 288,
+        "content": 288,
+        "code": 286,
+        "codeContent": 286,
+        "activeWidth": 286
+      },
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "write": {
+        "width": 390,
+        "dpr": 1,
+        "root": 390,
+        "panel": 358,
+        "content": 358,
+        "code": 356,
+        "codeContent": 356,
+        "activeWidth": 356
+      },
+      "barrier": {
+        "width": 390,
+        "dpr": 1,
+        "root": 390,
+        "panel": 358,
+        "content": 358,
+        "code": 356,
+        "codeContent": 356,
+        "activeWidth": 356
+      },
+      "read": {
+        "width": 390,
+        "dpr": 1,
+        "root": 390,
+        "panel": 358,
+        "content": 358,
+        "code": 356,
+        "codeContent": 356,
+        "activeWidth": 356
+      },
+      "partial": {
+        "width": 390,
+        "dpr": 1,
+        "root": 390,
+        "panel": 358,
+        "content": 358,
+        "code": 356,
+        "codeContent": 356,
+        "activeWidth": 356
+      },
+      "fallback": {
+        "width": 390,
+        "dpr": 1,
+        "root": 390,
+        "panel": 358,
+        "content": 358,
+        "code": 356,
+        "codeContent": 356,
+        "activeWidth": 356
+      },
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "write": {
+        "width": 390,
+        "dpr": 1,
+        "root": 390,
+        "panel": 358,
+        "content": 358,
+        "code": 356,
+        "codeContent": 356,
+        "activeWidth": 356
+      },
+      "barrier": {
+        "width": 390,
+        "dpr": 1,
+        "root": 390,
+        "panel": 358,
+        "content": 358,
+        "code": 356,
+        "codeContent": 356,
+        "activeWidth": 356
+      },
+      "read": {
+        "width": 390,
+        "dpr": 1,
+        "root": 390,
+        "panel": 358,
+        "content": 358,
+        "code": 356,
+        "codeContent": 356,
+        "activeWidth": 356
+      },
+      "partial": {
+        "width": 390,
+        "dpr": 1,
+        "root": 390,
+        "panel": 358,
+        "content": 358,
+        "code": 356,
+        "codeContent": 356,
+        "activeWidth": 356
+      },
+      "fallback": {
+        "width": 390,
+        "dpr": 1,
+        "root": 390,
+        "panel": 358,
+        "content": 358,
+        "code": 356,
+        "codeContent": 356,
+        "activeWidth": 356
+      },
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 820,
+      "theme": "light",
+      "write": {
+        "width": 820,
+        "dpr": 1,
+        "root": 820,
+        "panel": 754,
+        "content": 754,
+        "code": 752,
+        "codeContent": 752,
+        "activeWidth": 752.40625
+      },
+      "barrier": {
+        "width": 820,
+        "dpr": 1,
+        "root": 820,
+        "panel": 754,
+        "content": 754,
+        "code": 752,
+        "codeContent": 752,
+        "activeWidth": 752.40625
+      },
+      "read": {
+        "width": 820,
+        "dpr": 1,
+        "root": 820,
+        "panel": 754,
+        "content": 754,
+        "code": 752,
+        "codeContent": 752,
+        "activeWidth": 752.40625
+      },
+      "partial": {
+        "width": 820,
+        "dpr": 1,
+        "root": 820,
+        "panel": 754,
+        "content": 754,
+        "code": 752,
+        "codeContent": 752,
+        "activeWidth": 752.40625
+      },
+      "fallback": {
+        "width": 820,
+        "dpr": 1,
+        "root": 820,
+        "panel": 754,
+        "content": 754,
+        "code": 752,
+        "codeContent": 752,
+        "activeWidth": 752.40625
+      },
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 820,
+      "theme": "dark",
+      "write": {
+        "width": 820,
+        "dpr": 1,
+        "root": 820,
+        "panel": 754,
+        "content": 754,
+        "code": 752,
+        "codeContent": 752,
+        "activeWidth": 752.40625
+      },
+      "barrier": {
+        "width": 820,
+        "dpr": 1,
+        "root": 820,
+        "panel": 754,
+        "content": 754,
+        "code": 752,
+        "codeContent": 752,
+        "activeWidth": 752.40625
+      },
+      "read": {
+        "width": 820,
+        "dpr": 1,
+        "root": 820,
+        "panel": 754,
+        "content": 754,
+        "code": 752,
+        "codeContent": 752,
+        "activeWidth": 752.40625
+      },
+      "partial": {
+        "width": 820,
+        "dpr": 1,
+        "root": 820,
+        "panel": 754,
+        "content": 754,
+        "code": 752,
+        "codeContent": 752,
+        "activeWidth": 752.40625
+      },
+      "fallback": {
+        "width": 820,
+        "dpr": 1,
+        "root": 820,
+        "panel": 754,
+        "content": 754,
+        "code": 752,
+        "codeContent": 752,
+        "activeWidth": 752.40625
+      },
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "write": {
+        "width": 1024,
+        "dpr": 1,
+        "root": 1024,
+        "panel": 942,
+        "content": 942,
+        "code": 940,
+        "codeContent": 940,
+        "activeWidth": 940.09375
+      },
+      "barrier": {
+        "width": 1024,
+        "dpr": 1,
+        "root": 1024,
+        "panel": 942,
+        "content": 942,
+        "code": 940,
+        "codeContent": 940,
+        "activeWidth": 940.09375
+      },
+      "read": {
+        "width": 1024,
+        "dpr": 1,
+        "root": 1024,
+        "panel": 942,
+        "content": 942,
+        "code": 940,
+        "codeContent": 940,
+        "activeWidth": 940.09375
+      },
+      "partial": {
+        "width": 1024,
+        "dpr": 1,
+        "root": 1024,
+        "panel": 942,
+        "content": 942,
+        "code": 940,
+        "codeContent": 940,
+        "activeWidth": 940.09375
+      },
+      "fallback": {
+        "width": 1024,
+        "dpr": 1,
+        "root": 1024,
+        "panel": 942,
+        "content": 942,
+        "code": 940,
+        "codeContent": 940,
+        "activeWidth": 940.09375
+      },
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "write": {
+        "width": 1024,
+        "dpr": 1,
+        "root": 1024,
+        "panel": 942,
+        "content": 942,
+        "code": 940,
+        "codeContent": 940,
+        "activeWidth": 940.09375
+      },
+      "barrier": {
+        "width": 1024,
+        "dpr": 1,
+        "root": 1024,
+        "panel": 942,
+        "content": 942,
+        "code": 940,
+        "codeContent": 940,
+        "activeWidth": 940.09375
+      },
+      "read": {
+        "width": 1024,
+        "dpr": 1,
+        "root": 1024,
+        "panel": 942,
+        "content": 942,
+        "code": 940,
+        "codeContent": 940,
+        "activeWidth": 940.09375
+      },
+      "partial": {
+        "width": 1024,
+        "dpr": 1,
+        "root": 1024,
+        "panel": 942,
+        "content": 942,
+        "code": 940,
+        "codeContent": 940,
+        "activeWidth": 940.09375
+      },
+      "fallback": {
+        "width": 1024,
+        "dpr": 1,
+        "root": 1024,
+        "panel": 942,
+        "content": 942,
+        "code": 940,
+        "codeContent": 940,
+        "activeWidth": 940.09375
+      },
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "write": {
+        "width": 1440,
+        "dpr": 1,
+        "root": 1440,
+        "panel": 1032,
+        "content": 1032,
+        "code": 1030,
+        "codeContent": 1030,
+        "activeWidth": 1030
+      },
+      "barrier": {
+        "width": 1440,
+        "dpr": 1,
+        "root": 1440,
+        "panel": 1032,
+        "content": 1032,
+        "code": 1030,
+        "codeContent": 1030,
+        "activeWidth": 1030
+      },
+      "read": {
+        "width": 1440,
+        "dpr": 1,
+        "root": 1440,
+        "panel": 1032,
+        "content": 1032,
+        "code": 1030,
+        "codeContent": 1030,
+        "activeWidth": 1030
+      },
+      "partial": {
+        "width": 1440,
+        "dpr": 1,
+        "root": 1440,
+        "panel": 1032,
+        "content": 1032,
+        "code": 1030,
+        "codeContent": 1030,
+        "activeWidth": 1030
+      },
+      "fallback": {
+        "width": 1440,
+        "dpr": 1,
+        "root": 1440,
+        "panel": 1032,
+        "content": 1032,
+        "code": 1030,
+        "codeContent": 1030,
+        "activeWidth": 1030
+      },
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "write": {
+        "width": 1440,
+        "dpr": 1,
+        "root": 1440,
+        "panel": 1032,
+        "content": 1032,
+        "code": 1030,
+        "codeContent": 1030,
+        "activeWidth": 1030
+      },
+      "barrier": {
+        "width": 1440,
+        "dpr": 1,
+        "root": 1440,
+        "panel": 1032,
+        "content": 1032,
+        "code": 1030,
+        "codeContent": 1030,
+        "activeWidth": 1030
+      },
+      "read": {
+        "width": 1440,
+        "dpr": 1,
+        "root": 1440,
+        "panel": 1032,
+        "content": 1032,
+        "code": 1030,
+        "codeContent": 1030,
+        "activeWidth": 1030
+      },
+      "partial": {
+        "width": 1440,
+        "dpr": 1,
+        "root": 1440,
+        "panel": 1032,
+        "content": 1032,
+        "code": 1030,
+        "codeContent": 1030,
+        "activeWidth": 1030
+      },
+      "fallback": {
+        "width": 1440,
+        "dpr": 1,
+        "root": 1440,
+        "panel": 1032,
+        "content": 1032,
+        "code": 1030,
+        "codeContent": 1030,
+        "activeWidth": 1030
+      },
+      "violations": [],
+      "errors": []
+    }
+  ],
+  "zoom": [
+    {
+      "theme": "light",
+      "result": {
+        "width": 720,
+        "dpr": 2,
+        "root": 720,
+        "panel": 662,
+        "content": 662,
+        "code": 660,
+        "codeContent": 660,
+        "activeWidth": 660.40625
+      }
+    },
+    {
+      "theme": "dark",
+      "result": {
+        "width": 720,
+        "dpr": 2,
+        "root": 720,
+        "panel": 662,
+        "content": 662,
+        "code": 660,
+        "codeContent": 660,
+        "activeWidth": 660.40625
+      }
+    }
+  ],
+  "context": [
+    {
+      "width": 390,
+      "theme": "light",
+      "route": "course",
+      "headings": [
+        "CUDA Python Lab",
+        "Before you start",
+        "CUDA foundations",
+        "Memory and execution",
+        "Parallel patterns",
+        "Reusing data and computing probabilities",
+        "Design, debug, and tune kernels"
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "route": "lesson/first-value",
+      "headings": [
+        "Write your first GPU value",
+        "Follow the program",
+        "Try it yourself",
+        "Python source",
+        "Console GPGPU-Sim",
+        "Understand your result",
+        "Expected values for the third experiment",
+        "What you have learnt"
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "route": "lesson/vector-add",
+      "headings": [
+        "One thread, one element",
+        "Give each addition a thread",
+        "From one thread to many",
+        "Where blocks can run",
+        "Give each thread its own index",
+        "Match threads to array positions",
+        "Output elements",
+        "Selected logical thread · source-level model",
+        "Run the experiment",
+        "Change the launch and test a missing write",
+        "Python source",
+        "Console GPGPU-Sim",
+        "Explain the authored examples"
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "route": "lesson/precision",
+      "headings": [
+        "See how rounding changes a sum",
+        "Follow each rounded addition",
+        "Run the experiment",
+        "Python source",
+        "Console GPGPU-Sim",
+        "Why addition order matters"
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "route": "lesson/fusion",
+      "headings": [
+        "Remove an intermediate array",
+        "Run the experiment",
+        "Python source",
+        "Console GPGPU-Sim",
+        "Explain the authored examples"
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "route": "course",
+      "headings": [
+        "CUDA Python Lab",
+        "Before you start",
+        "CUDA foundations",
+        "Memory and execution",
+        "Parallel patterns",
+        "Reusing data and computing probabilities",
+        "Design, debug, and tune kernels"
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "route": "lesson/first-value",
+      "headings": [
+        "Write your first GPU value",
+        "Follow the program",
+        "Try it yourself",
+        "Python source",
+        "Console GPGPU-Sim",
+        "Understand your result",
+        "Expected values for the third experiment",
+        "What you have learnt"
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "route": "lesson/vector-add",
+      "headings": [
+        "One thread, one element",
+        "Give each addition a thread",
+        "From one thread to many",
+        "Where blocks can run",
+        "Give each thread its own index",
+        "Match threads to array positions",
+        "Output elements",
+        "Selected logical thread · source-level model",
+        "Run the experiment",
+        "Change the launch and test a missing write",
+        "Python source",
+        "Console GPGPU-Sim",
+        "Explain the authored examples"
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "route": "lesson/precision",
+      "headings": [
+        "See how rounding changes a sum",
+        "Follow each rounded addition",
+        "Run the experiment",
+        "Python source",
+        "Console GPGPU-Sim",
+        "Why addition order matters"
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "route": "lesson/fusion",
+      "headings": [
+        "Remove an intermediate array",
+        "Run the experiment",
+        "Python source",
+        "Console GPGPU-Sim",
+        "Explain the authored examples"
+      ]
+    },
+    {
+      "width": 820,
+      "theme": "light",
+      "route": "course",
+      "headings": [
+        "CUDA Python Lab",
+        "Before you start",
+        "CUDA foundations",
+        "Memory and execution",
+        "Parallel patterns",
+        "Reusing data and computing probabilities",
+        "Design, debug, and tune kernels"
+      ]
+    },
+    {
+      "width": 820,
+      "theme": "light",
+      "route": "lesson/first-value",
+      "headings": [
+        "Write your first GPU value",
+        "Follow the program",
+        "Try it yourself",
+        "Python source",
+        "Console GPGPU-Sim",
+        "Understand your result",
+        "Expected values for the third experiment",
+        "What you have learnt"
+      ]
+    },
+    {
+      "width": 820,
+      "theme": "light",
+      "route": "lesson/vector-add",
+      "headings": [
+        "One thread, one element",
+        "Give each addition a thread",
+        "From one thread to many",
+        "Where blocks can run",
+        "Give each thread its own index",
+        "Match threads to array positions",
+        "Output elements",
+        "Selected logical thread · source-level model",
+        "Run the experiment",
+        "Change the launch and test a missing write",
+        "Python source",
+        "Console GPGPU-Sim",
+        "Explain the authored examples"
+      ]
+    },
+    {
+      "width": 820,
+      "theme": "light",
+      "route": "lesson/precision",
+      "headings": [
+        "See how rounding changes a sum",
+        "Follow each rounded addition",
+        "Run the experiment",
+        "Python source",
+        "Console GPGPU-Sim",
+        "Why addition order matters"
+      ]
+    },
+    {
+      "width": 820,
+      "theme": "light",
+      "route": "lesson/fusion",
+      "headings": [
+        "Remove an intermediate array",
+        "Run the experiment",
+        "Python source",
+        "Console GPGPU-Sim",
+        "Explain the authored examples"
+      ]
+    },
+    {
+      "width": 820,
+      "theme": "dark",
+      "route": "course",
+      "headings": [
+        "CUDA Python Lab",
+        "Before you start",
+        "CUDA foundations",
+        "Memory and execution",
+        "Parallel patterns",
+        "Reusing data and computing probabilities",
+        "Design, debug, and tune kernels"
+      ]
+    },
+    {
+      "width": 820,
+      "theme": "dark",
+      "route": "lesson/first-value",
+      "headings": [
+        "Write your first GPU value",
+        "Follow the program",
+        "Try it yourself",
+        "Python source",
+        "Console GPGPU-Sim",
+        "Understand your result",
+        "Expected values for the third experiment",
+        "What you have learnt"
+      ]
+    },
+    {
+      "width": 820,
+      "theme": "dark",
+      "route": "lesson/vector-add",
+      "headings": [
+        "One thread, one element",
+        "Give each addition a thread",
+        "From one thread to many",
+        "Where blocks can run",
+        "Give each thread its own index",
+        "Match threads to array positions",
+        "Output elements",
+        "Selected logical thread · source-level model",
+        "Run the experiment",
+        "Change the launch and test a missing write",
+        "Python source",
+        "Console GPGPU-Sim",
+        "Explain the authored examples"
+      ]
+    },
+    {
+      "width": 820,
+      "theme": "dark",
+      "route": "lesson/precision",
+      "headings": [
+        "See how rounding changes a sum",
+        "Follow each rounded addition",
+        "Run the experiment",
+        "Python source",
+        "Console GPGPU-Sim",
+        "Why addition order matters"
+      ]
+    },
+    {
+      "width": 820,
+      "theme": "dark",
+      "route": "lesson/fusion",
+      "headings": [
+        "Remove an intermediate array",
+        "Run the experiment",
+        "Python source",
+        "Console GPGPU-Sim",
+        "Explain the authored examples"
+      ]
+    }
+  ]
+}

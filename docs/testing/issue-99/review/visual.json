@@ -1,0 +1,279 @@
+{
+  "commit": "f907202a5d7ddc7fae8ab03140299251c592cd67",
+  "matrix": [
+    {
+      "width": 320,
+      "theme": "light",
+      "dims": {
+        "width": 320,
+        "dpr": 1,
+        "root": 320,
+        "panel": 288,
+        "panelContent": 288,
+        "contrasts": 288,
+        "contrastContent": 288,
+        "code": 286,
+        "codeContent": 286
+      },
+      "semantics": {
+        "early": "With n = 7, Block 1 lane 3 would return for i = 7 and exit before writing slot[3]. Lane 2 (i = 6) needs that missing value. CUDA block barriers wait for non-exited threads to reach the same call or exit. Exit alone does not establish an invalid barrier. We do not predict whether this unexecuted barrier completes or what out[6] would contain.",
+        "missing": "If lane 3 skipped just its shared write but still reached the barrier, all four lanes would arrive. Slot[3] would still lack a defined value for lane 2. A barrier cannot initialize missing data.",
+        "live": "Suppose all four lanes write their slots (slot[3] = -1), then only lanes with i < n call the common barrier. Lane 3 remains live and does other work instead of reaching that call. The slots are all supplied, but live threads participate nonuniformly: a separate synchronization hazard. No barrier outcome or faulty output is predicted."
+      },
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "dims": {
+        "width": 320,
+        "dpr": 1,
+        "root": 320,
+        "panel": 288,
+        "panelContent": 288,
+        "contrasts": 288,
+        "contrastContent": 288,
+        "code": 286,
+        "codeContent": 286
+      },
+      "semantics": {
+        "early": "With n = 7, Block 1 lane 3 would return for i = 7 and exit before writing slot[3]. Lane 2 (i = 6) needs that missing value. CUDA block barriers wait for non-exited threads to reach the same call or exit. Exit alone does not establish an invalid barrier. We do not predict whether this unexecuted barrier completes or what out[6] would contain.",
+        "missing": "If lane 3 skipped just its shared write but still reached the barrier, all four lanes would arrive. Slot[3] would still lack a defined value for lane 2. A barrier cannot initialize missing data.",
+        "live": "Suppose all four lanes write their slots (slot[3] = -1), then only lanes with i < n call the common barrier. Lane 3 remains live and does other work instead of reaching that call. The slots are all supplied, but live threads participate nonuniformly: a separate synchronization hazard. No barrier outcome or faulty output is predicted."
+      },
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "dims": {
+        "width": 390,
+        "dpr": 1,
+        "root": 390,
+        "panel": 358,
+        "panelContent": 358,
+        "contrasts": 358,
+        "contrastContent": 358,
+        "code": 356,
+        "codeContent": 356
+      },
+      "semantics": {
+        "early": "With n = 7, Block 1 lane 3 would return for i = 7 and exit before writing slot[3]. Lane 2 (i = 6) needs that missing value. CUDA block barriers wait for non-exited threads to reach the same call or exit. Exit alone does not establish an invalid barrier. We do not predict whether this unexecuted barrier completes or what out[6] would contain.",
+        "missing": "If lane 3 skipped just its shared write but still reached the barrier, all four lanes would arrive. Slot[3] would still lack a defined value for lane 2. A barrier cannot initialize missing data.",
+        "live": "Suppose all four lanes write their slots (slot[3] = -1), then only lanes with i < n call the common barrier. Lane 3 remains live and does other work instead of reaching that call. The slots are all supplied, but live threads participate nonuniformly: a separate synchronization hazard. No barrier outcome or faulty output is predicted."
+      },
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "dims": {
+        "width": 390,
+        "dpr": 1,
+        "root": 390,
+        "panel": 358,
+        "panelContent": 358,
+        "contrasts": 358,
+        "contrastContent": 358,
+        "code": 356,
+        "codeContent": 356
+      },
+      "semantics": {
+        "early": "With n = 7, Block 1 lane 3 would return for i = 7 and exit before writing slot[3]. Lane 2 (i = 6) needs that missing value. CUDA block barriers wait for non-exited threads to reach the same call or exit. Exit alone does not establish an invalid barrier. We do not predict whether this unexecuted barrier completes or what out[6] would contain.",
+        "missing": "If lane 3 skipped just its shared write but still reached the barrier, all four lanes would arrive. Slot[3] would still lack a defined value for lane 2. A barrier cannot initialize missing data.",
+        "live": "Suppose all four lanes write their slots (slot[3] = -1), then only lanes with i < n call the common barrier. Lane 3 remains live and does other work instead of reaching that call. The slots are all supplied, but live threads participate nonuniformly: a separate synchronization hazard. No barrier outcome or faulty output is predicted."
+      },
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 820,
+      "theme": "light",
+      "dims": {
+        "width": 820,
+        "dpr": 1,
+        "root": 820,
+        "panel": 754,
+        "panelContent": 754,
+        "contrasts": 754,
+        "contrastContent": 754,
+        "code": 752,
+        "codeContent": 752
+      },
+      "semantics": {
+        "early": "With n = 7, Block 1 lane 3 would return for i = 7 and exit before writing slot[3]. Lane 2 (i = 6) needs that missing value. CUDA block barriers wait for non-exited threads to reach the same call or exit. Exit alone does not establish an invalid barrier. We do not predict whether this unexecuted barrier completes or what out[6] would contain.",
+        "missing": "If lane 3 skipped just its shared write but still reached the barrier, all four lanes would arrive. Slot[3] would still lack a defined value for lane 2. A barrier cannot initialize missing data.",
+        "live": "Suppose all four lanes write their slots (slot[3] = -1), then only lanes with i < n call the common barrier. Lane 3 remains live and does other work instead of reaching that call. The slots are all supplied, but live threads participate nonuniformly: a separate synchronization hazard. No barrier outcome or faulty output is predicted."
+      },
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 820,
+      "theme": "dark",
+      "dims": {
+        "width": 820,
+        "dpr": 1,
+        "root": 820,
+        "panel": 754,
+        "panelContent": 754,
+        "contrasts": 754,
+        "contrastContent": 754,
+        "code": 752,
+        "codeContent": 752
+      },
+      "semantics": {
+        "early": "With n = 7, Block 1 lane 3 would return for i = 7 and exit before writing slot[3]. Lane 2 (i = 6) needs that missing value. CUDA block barriers wait for non-exited threads to reach the same call or exit. Exit alone does not establish an invalid barrier. We do not predict whether this unexecuted barrier completes or what out[6] would contain.",
+        "missing": "If lane 3 skipped just its shared write but still reached the barrier, all four lanes would arrive. Slot[3] would still lack a defined value for lane 2. A barrier cannot initialize missing data.",
+        "live": "Suppose all four lanes write their slots (slot[3] = -1), then only lanes with i < n call the common barrier. Lane 3 remains live and does other work instead of reaching that call. The slots are all supplied, but live threads participate nonuniformly: a separate synchronization hazard. No barrier outcome or faulty output is predicted."
+      },
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "dims": {
+        "width": 1024,
+        "dpr": 1,
+        "root": 1024,
+        "panel": 942,
+        "panelContent": 942,
+        "contrasts": 942,
+        "contrastContent": 942,
+        "code": 940,
+        "codeContent": 940
+      },
+      "semantics": {
+        "early": "With n = 7, Block 1 lane 3 would return for i = 7 and exit before writing slot[3]. Lane 2 (i = 6) needs that missing value. CUDA block barriers wait for non-exited threads to reach the same call or exit. Exit alone does not establish an invalid barrier. We do not predict whether this unexecuted barrier completes or what out[6] would contain.",
+        "missing": "If lane 3 skipped just its shared write but still reached the barrier, all four lanes would arrive. Slot[3] would still lack a defined value for lane 2. A barrier cannot initialize missing data.",
+        "live": "Suppose all four lanes write their slots (slot[3] = -1), then only lanes with i < n call the common barrier. Lane 3 remains live and does other work instead of reaching that call. The slots are all supplied, but live threads participate nonuniformly: a separate synchronization hazard. No barrier outcome or faulty output is predicted."
+      },
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "dims": {
+        "width": 1024,
+        "dpr": 1,
+        "root": 1024,
+        "panel": 942,
+        "panelContent": 942,
+        "contrasts": 942,
+        "contrastContent": 942,
+        "code": 940,
+        "codeContent": 940
+      },
+      "semantics": {
+        "early": "With n = 7, Block 1 lane 3 would return for i = 7 and exit before writing slot[3]. Lane 2 (i = 6) needs that missing value. CUDA block barriers wait for non-exited threads to reach the same call or exit. Exit alone does not establish an invalid barrier. We do not predict whether this unexecuted barrier completes or what out[6] would contain.",
+        "missing": "If lane 3 skipped just its shared write but still reached the barrier, all four lanes would arrive. Slot[3] would still lack a defined value for lane 2. A barrier cannot initialize missing data.",
+        "live": "Suppose all four lanes write their slots (slot[3] = -1), then only lanes with i < n call the common barrier. Lane 3 remains live and does other work instead of reaching that call. The slots are all supplied, but live threads participate nonuniformly: a separate synchronization hazard. No barrier outcome or faulty output is predicted."
+      },
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "dims": {
+        "width": 1440,
+        "dpr": 1,
+        "root": 1440,
+        "panel": 1032,
+        "panelContent": 1032,
+        "contrasts": 1032,
+        "contrastContent": 1032,
+        "code": 1030,
+        "codeContent": 1030
+      },
+      "semantics": {
+        "early": "With n = 7, Block 1 lane 3 would return for i = 7 and exit before writing slot[3]. Lane 2 (i = 6) needs that missing value. CUDA block barriers wait for non-exited threads to reach the same call or exit. Exit alone does not establish an invalid barrier. We do not predict whether this unexecuted barrier completes or what out[6] would contain.",
+        "missing": "If lane 3 skipped just its shared write but still reached the barrier, all four lanes would arrive. Slot[3] would still lack a defined value for lane 2. A barrier cannot initialize missing data.",
+        "live": "Suppose all four lanes write their slots (slot[3] = -1), then only lanes with i < n call the common barrier. Lane 3 remains live and does other work instead of reaching that call. The slots are all supplied, but live threads participate nonuniformly: a separate synchronization hazard. No barrier outcome or faulty output is predicted."
+      },
+      "violations": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "dims": {
+        "width": 1440,
+        "dpr": 1,
+        "root": 1440,
+        "panel": 1032,
+        "panelContent": 1032,
+        "contrasts": 1032,
+        "contrastContent": 1032,
+        "code": 1030,
+        "codeContent": 1030
+      },
+      "semantics": {
+        "early": "With n = 7, Block 1 lane 3 would return for i = 7 and exit before writing slot[3]. Lane 2 (i = 6) needs that missing value. CUDA block barriers wait for non-exited threads to reach the same call or exit. Exit alone does not establish an invalid barrier. We do not predict whether this unexecuted barrier completes or what out[6] would contain.",
+        "missing": "If lane 3 skipped just its shared write but still reached the barrier, all four lanes would arrive. Slot[3] would still lack a defined value for lane 2. A barrier cannot initialize missing data.",
+        "live": "Suppose all four lanes write their slots (slot[3] = -1), then only lanes with i < n call the common barrier. Lane 3 remains live and does other work instead of reaching that call. The slots are all supplied, but live threads participate nonuniformly: a separate synchronization hazard. No barrier outcome or faulty output is predicted."
+      },
+      "violations": [],
+      "errors": []
+    }
+  ],
+  "zoom": [
+    {
+      "theme": "light",
+      "dims": {
+        "width": 720,
+        "dpr": 2,
+        "root": 720,
+        "panel": 662,
+        "panelContent": 662,
+        "contrasts": 662,
+        "contrastContent": 662,
+        "code": 660,
+        "codeContent": 660
+      },
+      "semantics": {
+        "early": "With n = 7, Block 1 lane 3 would return for i = 7 and exit before writing slot[3]. Lane 2 (i = 6) needs that missing value. CUDA block barriers wait for non-exited threads to reach the same call or exit. Exit alone does not establish an invalid barrier. We do not predict whether this unexecuted barrier completes or what out[6] would contain.",
+        "missing": "If lane 3 skipped just its shared write but still reached the barrier, all four lanes would arrive. Slot[3] would still lack a defined value for lane 2. A barrier cannot initialize missing data.",
+        "live": "Suppose all four lanes write their slots (slot[3] = -1), then only lanes with i < n call the common barrier. Lane 3 remains live and does other work instead of reaching that call. The slots are all supplied, but live threads participate nonuniformly: a separate synchronization hazard. No barrier outcome or faulty output is predicted."
+      }
+    },
+    {
+      "theme": "dark",
+      "dims": {
+        "width": 720,
+        "dpr": 2,
+        "root": 720,
+        "panel": 662,
+        "panelContent": 662,
+        "contrasts": 662,
+        "contrastContent": 662,
+        "code": 660,
+        "codeContent": 660
+      },
+      "semantics": {
+        "early": "With n = 7, Block 1 lane 3 would return for i = 7 and exit before writing slot[3]. Lane 2 (i = 6) needs that missing value. CUDA block barriers wait for non-exited threads to reach the same call or exit. Exit alone does not establish an invalid barrier. We do not predict whether this unexecuted barrier completes or what out[6] would contain.",
+        "missing": "If lane 3 skipped just its shared write but still reached the barrier, all four lanes would arrive. Slot[3] would still lack a defined value for lane 2. A barrier cannot initialize missing data.",
+        "live": "Suppose all four lanes write their slots (slot[3] = -1), then only lanes with i < n call the common barrier. Lane 3 remains live and does other work instead of reaching that call. The slots are all supplied, but live threads participate nonuniformly: a separate synchronization hazard. No barrier outcome or faulty output is predicted."
+      }
+    }
+  ],
+  "notebooks": [
+    {
+      "label": "full-starter",
+      "caseId": "full",
+      "source": "from numba_cuda_mlir import cuda\nfrom numba_cuda_mlir.types import int32\n\n\n@cuda.jit\ndef kernel(out, n):\n    i = cuda.grid(1)\n    lane = cuda.threadIdx.x\n    slot = cuda.shared.array(4, dtype=int32)\n    slot[lane] = i if i < n else -1\n    cuda.syncthreads()\n    if i < n:\n        out[i] = slot[(lane + 1) % 4]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    out_host = np.zeros(8, dtype=np.int32)\n    out = cuda.to_device(out_host)\n\n    kernel[2, 4](out, 8)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n",
+      "firstCell": "# Keep edge threads at the barrier\n\nCompare a full and partial block to see why every thread reaches the barrier.\n\n**Your exported case** · 8 outputs · two full blocks\n\nTwo blocks of four threads launch. Each block owns four private shared slots. Local lane 2 in Block 1 has global i = 4 × 1 + 2 = 6: it writes slot[2]. The next slot is (2 + 1) % 4 = 3; lane 3 wraps to slot[0]. Threads with i >= n write a fallback and reach cuda.syncthreads() before skipping their output store. All four threads must reach the barrier in this algorithm; the barrier orders writes before reads within their block, not between blocks. A barrier cannot initialize a missing value. If lane 3 exits before writing slot[3] in the partial case, lane 2 lacks its source value. CUDA block barriers wait for non-exited threads to reach the same call or exit; exit alone is not proof of an invalid barrier. Omitting only the write while all four reach the barrier still leaves the value missing. Separately, imagine all four write their slots but only lanes with i < n call the common barrier while lane 3 remains live and does other work instead. That live nonuniform participation is a synchronization hazard even with all slots supplied. These examples are conceptual only; do not execute them or predict a barrier outcome or defined faulty result.\n\n**Predict the output of your exported program.** In Block 1, which lane writes slot[3]? Which thread reads it into out[6]? What does lane 3 read after wraparound?\n\nRun **Set up this notebook** once per kernel session. Then run **Your exported program**, or go straight to a numbered experiment. Each program cell contains its own kernel, inputs and launch. Shift+Enter runs that cell and checks that run’s returned array. The first line names the lesson, case and task. Leave it in place when editing Python below it.\n\nEach numbered task opens with its own starting code, including any required earlier edits. If the task calls for a change, running this code checks the starting result. Make the edit and rerun the cell to check the changed program. To switch cases, run the cell under that case’s heading. To keep two versions, duplicate the cell before editing. Output belongs to the last execution of that cell. Rerun after each edit."
+    },
+    {
+      "label": "partial-edited",
+      "caseId": "partial",
+      "source": "from numba_cuda_mlir import cuda\nfrom numba_cuda_mlir.types import int32\n\n\n@cuda.jit\ndef kernel(out, n):\n    i = cuda.grid(1)\n    lane = cuda.threadIdx.x\n    slot = cuda.shared.array(4, dtype=int32)\n    slot[lane] = i if i < n else -9\n    cuda.syncthreads()\n    if i < n:\n        out[i] = slot[(lane + 1) % 4]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    out_host = np.zeros(7, dtype=np.int32)\n    out = cuda.to_device(out_host)\n\n    kernel[2, 4](out, 7)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n",
+      "firstCell": "# Keep edge threads at the barrier\n\nCompare a full and partial block to see why every thread reaches the barrier.\n\n**Your exported case** · 7 outputs · partial block\n\nTwo blocks of four threads launch. Each block owns four private shared slots. Local lane 2 in Block 1 has global i = 4 × 1 + 2 = 6: it writes slot[2]. The next slot is (2 + 1) % 4 = 3; lane 3 wraps to slot[0]. Threads with i >= n write a fallback and reach cuda.syncthreads() before skipping their output store. All four threads must reach the barrier in this algorithm; the barrier orders writes before reads within their block, not between blocks. A barrier cannot initialize a missing value. If lane 3 exits before writing slot[3] in the partial case, lane 2 lacks its source value. CUDA block barriers wait for non-exited threads to reach the same call or exit; exit alone is not proof of an invalid barrier. Omitting only the write while all four reach the barrier still leaves the value missing. Separately, imagine all four write their slots but only lanes with i < n call the common barrier while lane 3 remains live and does other work instead. That live nonuniform participation is a synchronization hazard even with all slots supplied. These examples are conceptual only; do not execute them or predict a barrier outcome or defined faulty result.\n\n**Predict the output of your exported program.** In Block 1, which thread writes slot[3] = −9? Which surviving thread reads it? What would be missing if lane 3 exited before writing?\n\n**Predict for the starter case.** Which thread writes slot[3] in Block 1? Which surviving thread reads it, and what would be missing if lane 3 exited before writing?\n\nRun **Set up this notebook** once per kernel session. Then run **Your exported program**, or go straight to a numbered experiment. Each program cell contains its own kernel, inputs and launch. Shift+Enter runs that cell and checks that run’s returned array. The first line names the lesson, case and task. Leave it in place when editing Python below it.\n\nEach numbered task opens with its own starting code, including any required earlier edits. If the task calls for a change, running this code checks the starting result. Make the edit and rerun the cell to check the changed program. To switch cases, run the cell under that case’s heading. To keep two versions, duplicate the cell before editing. Output belongs to the last execution of that cell. Rerun after each edit."
+    }
+  ]
+}

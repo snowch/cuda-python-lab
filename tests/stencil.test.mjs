@@ -96,6 +96,7 @@ test('stencil step, direct selection, source gate and draft recovery work on a p
   const next=page.getByRole('button',{name:'Next stencil step'});
   const editor=page.getByRole('textbox',{name:'Python program source'});
   const edit=async text=>{await editor.press('Control+a');await page.keyboard.insertText(text);};
+  await get('stencil-question').waitFor();
   assert.ok(await get('stencil-question').isVisible());
   assert.ok(await get('run').isVisible());
   assert.equal(await tile('outputs',0).isVisible(),false);
