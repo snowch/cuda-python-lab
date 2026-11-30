@@ -1,0 +1,30 @@
+build	Run npm test	2026-11-30T17:08:24.8879739Z # Subtest: fresh tiny lesson teaches before inspection; changing launch, notes and source gate remain exact
+build	Run npm test	2026-11-30T17:08:24.8881492Z not ok 49 - fresh tiny lesson teaches before inspection; changing launch, notes and source gate remain exact
+build	Run npm test	2026-11-30T17:08:24.8881916Z   ---
+build	Run npm test	2026-11-30T17:08:24.8882962Z   duration_ms: 31566.632251
+build	Run npm test	2026-11-30T17:08:24.8883106Z   type: 'test'
+build	Run npm test	2026-11-30T17:08:24.8883379Z   location: '/home/runner/work/cuda-python-lab/cuda-python-lab/tests/inspector.test.mjs:82:1'
+build	Run npm test	2026-11-30T17:08:24.8883738Z   failureType: 'testCodeFailure'
+build	Run npm test	2026-11-30T17:08:24.8883928Z   error: |-
+build	Run npm test	2026-11-30T17:08:24.8884154Z     page.waitForEvent: Timeout 30000ms exceeded while waiting for event "download"
+build	Run npm test	2026-11-30T17:08:24.8884458Z     =========================== logs ===========================
+build	Run npm test	2026-11-30T17:08:24.8884649Z     waiting for event "download"
+build	Run npm test	2026-11-30T17:08:24.8884827Z     ============================================================
+build	Run npm test	2026-11-30T17:08:24.8885026Z   code: 'ERR_TEST_FAILURE'
+build	Run npm test	2026-11-30T17:08:24.8885170Z   name: 'TimeoutError'
+build	Run npm test	2026-11-30T17:08:24.8885510Z   stack: |-
+build	Run npm test	2026-11-30T17:08:24.8885910Z     source (/home/runner/work/cuda-python-lab/cuda-python-lab/tests/inspector.test.mjs:98:113)
+build	Run npm test	2026-11-30T17:08:24.8886625Z     async TestContext.<anonymous> (/home/runner/work/cuda-python-lab/cuda-python-lab/tests/inspector.test.mjs:131:172)
+build	Run npm test	2026-11-30T17:08:24.8887227Z   ...
+build	Run npm test	2026-11-30T17:08:24.8887595Z # Browser: 159.0.8154.6
+build	Run npm test	2026-11-30T17:12:43.4890977Z # Browser: 159.0.8154.6
+build	Run npm test	2026-11-30T17:12:43.5078950Z 1..112
+build	Run npm test	2026-11-30T17:12:43.5079200Z # tests 112
+build	Run npm test	2026-11-30T17:12:43.5079369Z # suites 0
+build	Run npm test	2026-11-30T17:12:43.5079540Z # pass 111
+build	Run npm test	2026-11-30T17:12:43.5079710Z # fail 1
+build	Run npm test	2026-11-30T17:12:43.5079876Z # cancelled 0
+build	Run npm test	2026-11-30T17:12:43.5080042Z # skipped 0
+build	Run npm test	2026-11-30T17:12:43.5080149Z # todo 0
+build	Run npm test	2026-11-30T17:12:43.5080277Z # duration_ms 387563.101697
+build	Run npm test	2026-11-30T17:12:43.5207078Z ##[error]Process completed with exit code 1.

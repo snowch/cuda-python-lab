@@ -1,0 +1,9 @@
+{
+  "priorTestedApp": "be92717956d9fbb7c88a51be3c5bac7dc7064625",
+  "currentTestedCommit": "794809c03d38c062706f7a55e32b1900ac6db707",
+  "files": 161,
+  "unchanged": 160,
+  "changed": [
+    "index.html"
+  ]
+}

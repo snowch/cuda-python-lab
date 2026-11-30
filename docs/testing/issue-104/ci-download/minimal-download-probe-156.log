@@ -1,0 +1,25 @@
+Browser: 156.0.8078.79
+{"id":"save","i":1,"download":true,"clicks":[{"id":"save","tag":"BUTTON","trusted":true,"active":true},{"id":"","tag":"A","trusted":false,"active":true}]}
+{"id":"save","i":2,"download":true,"clicks":[{"id":"save","tag":"BUTTON","trusted":true,"active":true},{"id":"","tag":"A","trusted":false,"active":true}]}
+{"id":"save","i":3,"download":true,"clicks":[{"id":"save","tag":"BUTTON","trusted":true,"active":true},{"id":"","tag":"A","trusted":false,"active":true}]}
+{"id":"save","i":4,"download":true,"clicks":[{"id":"save","tag":"BUTTON","trusted":true,"active":true},{"id":"","tag":"A","trusted":false,"active":true}]}
+{"id":"save","i":5,"download":true,"clicks":[{"id":"save","tag":"BUTTON","trusted":true,"active":true},{"id":"","tag":"A","trusted":false,"active":true}]}
+{"id":"save","i":6,"download":true,"clicks":[{"id":"save","tag":"BUTTON","trusted":true,"active":true},{"id":"","tag":"A","trusted":false,"active":true}]}
+{"id":"save","i":7,"download":true,"clicks":[{"id":"save","tag":"BUTTON","trusted":true,"active":true},{"id":"","tag":"A","trusted":false,"active":true}]}
+{"id":"save","i":8,"download":true,"clicks":[{"id":"save","tag":"BUTTON","trusted":true,"active":true},{"id":"","tag":"A","trusted":false,"active":true}]}
+{"id":"save","i":9,"download":true,"clicks":[{"id":"save","tag":"BUTTON","trusted":true,"active":true},{"id":"","tag":"A","trusted":false,"active":true}]}
+{"id":"save","i":10,"download":true,"clicks":[{"id":"save","tag":"BUTTON","trusted":true,"active":true},{"id":"","tag":"A","trusted":false,"active":true}]}
+{"id":"save","i":11,"download":false,"clicks":[{"id":"save","tag":"BUTTON","trusted":true,"active":true},{"id":"","tag":"A","trusted":false,"active":true}],"error":"page.waitForEvent: Timeout 4000ms exceeded while waiting for event \"download\""}
+{"id":"save","complete":10}
+{"id":"direct","i":1,"download":true,"clicks":[{"id":"direct","tag":"A","trusted":true,"active":true}]}
+{"id":"direct","i":2,"download":true,"clicks":[{"id":"direct","tag":"A","trusted":true,"active":true},{"id":"direct","tag":"A","trusted":true,"active":true}]}
+{"id":"direct","i":3,"download":true,"clicks":[{"id":"direct","tag":"A","trusted":true,"active":true},{"id":"direct","tag":"A","trusted":true,"active":true}]}
+{"id":"direct","i":4,"download":true,"clicks":[{"id":"direct","tag":"A","trusted":true,"active":true},{"id":"direct","tag":"A","trusted":true,"active":true}]}
+{"id":"direct","i":5,"download":true,"clicks":[{"id":"direct","tag":"A","trusted":true,"active":true},{"id":"direct","tag":"A","trusted":true,"active":true}]}
+{"id":"direct","i":6,"download":true,"clicks":[{"id":"direct","tag":"A","trusted":true,"active":true},{"id":"direct","tag":"A","trusted":true,"active":true}]}
+{"id":"direct","i":7,"download":true,"clicks":[{"id":"direct","tag":"A","trusted":true,"active":true},{"id":"direct","tag":"A","trusted":true,"active":true}]}
+{"id":"direct","i":8,"download":true,"clicks":[{"id":"direct","tag":"A","trusted":true,"active":true},{"id":"direct","tag":"A","trusted":true,"active":true}]}
+{"id":"direct","i":9,"download":true,"clicks":[{"id":"direct","tag":"A","trusted":true,"active":true},{"id":"direct","tag":"A","trusted":true,"active":true}]}
+{"id":"direct","i":10,"download":true,"clicks":[{"id":"direct","tag":"A","trusted":true,"active":true},{"id":"direct","tag":"A","trusted":true,"active":true}]}
+{"id":"direct","i":11,"download":false,"clicks":[{"id":"direct","tag":"A","trusted":true,"active":true},{"id":"direct","tag":"A","trusted":true,"active":true}],"error":"page.waitForEvent: Timeout 4000ms exceeded while waiting for event \"download\""}
+{"id":"direct","complete":10}
