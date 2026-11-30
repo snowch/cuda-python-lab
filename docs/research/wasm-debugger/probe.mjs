@@ -109,7 +109,12 @@ async function main() {
     const rc=temp(encode('vector_add'),label=>temp(packet,p=>m._launch_kernel(label,p,p+32,p+48,4,blocks,1,1,2,1,1)));
     emit('launch-return',{rc});assert.equal(rc,0);
     function download(x) {
-      temp(bytes(x.data),p=>{m._download_buffer(p,x.address,x.data.byteLength);bytes(x.data).set(m.HEAPU8.subarray(p,p+x.data.byteLength));});
+      // ABI: host destination first, device source second (pinned production readBack).
+      const hostScratch=new Uint8Array(x.data.byteLength).fill(0xa5);
+      temp(hostScratch,hostDestination=>{
+        m._download_buffer(hostDestination,x.address,x.data.byteLength);
+        bytes(x.data).set(m.HEAPU8.subarray(hostDestination,hostDestination+x.data.byteLength));
+      });
       return Array.from(x.data);
     }
     const actual={output:download(out),trace:download(trace)};
