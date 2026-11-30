@@ -1,0 +1,152 @@
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G   58G   88G  40% /
+Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+Hit:2 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble InRelease
+Get:3 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+Get:4 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+Get:5 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+Get:7 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1501 kB]
+Get:8 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [321 kB]
+Get:9 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1716 kB]
+Get:10 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [1968 kB]
+Get:18 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [882 kB]
+Get:11 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [448 kB]
+Get:12 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1244 kB]
+Get:19 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [804 kB]
+Get:13 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/main Translation-en [243 kB]
+Get:14 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1241 kB]
+Get:15 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [249 kB]
+Get:16 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1874 kB]
+Get:17 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [429 kB]
+Fetched 13.3 MB in 1s (11.0 MB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+bison is already the newest version (2:3.8.2+dfsg-1ubuntu0.24.04.1).
+flex is already the newest version (2.6.4-8.2build1).
+m4 is already the newest version (1.4.19-4build1).
+zlib1g-dev is already the newest version (1:1.3.dfsg-3.1ubuntu2.3).
+libzstd-dev is already the newest version (1.5.5+dfsg2-2build1.1).
+libzstd-dev set to manually installed.
+python3-pip is already the newest version (24.0+dfsg-1ubuntu1.3).
+The following additional packages will be installed:
+  cmake-data libjsoncpp25 librhash0
+Suggested packages:
+  cmake-doc cmake-format elpa-cmake-mode
+The following NEW packages will be installed:
+  build-essential cmake cmake-data libjsoncpp25 librhash0 ninja-build
+0 upgraded, 6 newly installed, 0 to remove and 43 not upgraded.
+Need to get 13.7 MB of archives.
+After this operation, 49.5 MB of additional disk space will be used.
+Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+Get:2 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/main amd64 build-essential amd64 12.10ubuntu1 [4928 B]
+Get:3 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/main amd64 libjsoncpp25 amd64 1.9.5-6build1 [82.8 kB]
+Get:4 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/main amd64 librhash0 amd64 1.4.3-3build1 [129 kB]
+Get:5 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/main amd64 cmake-data all 3.28.3-1build7 [2155 kB]
+Get:6 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/main amd64 cmake amd64 3.28.3-1build7 [11.2 MB]
+Get:7 http://us-west-2.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 ninja-build amd64 1.11.1-2 [129 kB]
+Fetched 13.7 MB in 2s (8509 kB/s)
+Selecting previously unselected package build-essential.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 216824 files and directories currently installed.)
+Preparing to unpack .../0-build-essential_12.10ubuntu1_amd64.deb ...
+Unpacking build-essential (12.10ubuntu1) ...
+Selecting previously unselected package libjsoncpp25:amd64.
+Preparing to unpack .../1-libjsoncpp25_1.9.5-6build1_amd64.deb ...
+Unpacking libjsoncpp25:amd64 (1.9.5-6build1) ...
+Selecting previously unselected package librhash0:amd64.
+Preparing to unpack .../2-librhash0_1.4.3-3build1_amd64.deb ...
+Unpacking librhash0:amd64 (1.4.3-3build1) ...
+Selecting previously unselected package cmake-data.
+Preparing to unpack .../3-cmake-data_3.28.3-1build7_all.deb ...
+Unpacking cmake-data (3.28.3-1build7) ...
+Selecting previously unselected package cmake.
+Preparing to unpack .../4-cmake_3.28.3-1build7_amd64.deb ...
+Unpacking cmake (3.28.3-1build7) ...
+Selecting previously unselected package ninja-build.
+Preparing to unpack .../5-ninja-build_1.11.1-2_amd64.deb ...
+Unpacking ninja-build (1.11.1-2) ...
+Setting up ninja-build (1.11.1-2) ...
+Setting up libjsoncpp25:amd64 (1.9.5-6build1) ...
+Setting up librhash0:amd64 (1.4.3-3build1) ...
+Setting up build-essential (12.10ubuntu1) ...
+Setting up cmake-data (3.28.3-1build7) ...
+Setting up cmake (3.28.3-1build7) ...
+Processing triggers for man-db (2.12.0-4build2) ...
+Not building database; man-db/auto-update is not 'true'.
+Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+
+Running kernel seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+Cloning into '/home/runner/work/_temp/emsdk'...
+Note: switching to 'c0bb220cb6e6f4e0fabb6f6db9efd53390ef5e56'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Resolving SDK version '4.0.23' to 'sdk-releases-aaa43392544d695232b70eda706d751f18980c2a-64bit'
+Installing SDK 'sdk-releases-aaa43392544d695232b70eda706d751f18980c2a-64bit'..
+Installing tool 'node-22.16.0-64bit'..
+Downloading: /home/runner/work/_temp/emsdk/downloads/node-v22.16.0-linux-x64.tar.xz from https://storage.googleapis.com/webassembly/emscripten-releases-builds/deps/node-v22.16.0-linux-x64.tar.xz, 30425588 Bytes
+ [----------------------------------------------------------------------------]
+Unpacking '/home/runner/work/_temp/emsdk/downloads/node-v22.16.0-linux-x64.tar.xz' to '/home/runner/work/_temp/emsdk/node/22.16.0_64bit'
+Done installing tool 'node-22.16.0-64bit'.
+Installing tool 'releases-aaa43392544d695232b70eda706d751f18980c2a-64bit'..
+Downloading: /home/runner/work/_temp/emsdk/downloads/aaa43392544d695232b70eda706d751f18980c2a-wasm-binaries.tar.xz from https://storage.googleapis.com/webassembly/emscripten-releases-builds/linux/aaa43392544d695232b70eda706d751f18980c2a/wasm-binaries.tar.xz, 356114228 Bytes
+ [----------------------------------------------------------------------------]
+Unpacking '/home/runner/work/_temp/emsdk/downloads/aaa43392544d695232b70eda706d751f18980c2a-wasm-binaries.tar.xz' to '/home/runner/work/_temp/emsdk/upstream'
+Done installing tool 'releases-aaa43392544d695232b70eda706d751f18980c2a-64bit'.
+Done installing SDK 'sdk-releases-aaa43392544d695232b70eda706d751f18980c2a-64bit'.
+Resolving SDK version '4.0.23' to 'sdk-releases-aaa43392544d695232b70eda706d751f18980c2a-64bit'
+Setting the following tools as active:
+   node-22.16.0-64bit
+   releases-aaa43392544d695232b70eda706d751f18980c2a-64bit
+
+Next steps:
+- To conveniently access emsdk tools from the command line,
+  consider adding the following directories to your PATH:
+    /home/runner/work/_temp/emsdk
+    /home/runner/work/_temp/emsdk/upstream/emscripten
+- This can be done for the current shell by running:
+    source "/home/runner/work/_temp/emsdk/emsdk_env.sh"
+- Configure emsdk in your shell startup scripts by running:
+    echo 'source "/home/runner/work/_temp/emsdk/emsdk_env.sh"' >> $HOME/.bash_profile
+Setting up EMSDK environment (suppress these messages with EMSDK_QUIET=1)
+Adding directories to PATH:
+PATH += /home/runner/work/_temp/emsdk
+PATH += /home/runner/work/_temp/emsdk/upstream/emscripten
+
+Setting environment variables:
+PATH = /home/runner/work/_temp/emsdk:/home/runner/work/_temp/emsdk/upstream/emscripten:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games
+EMSDK = /home/runner/work/_temp/emsdk
+EMSDK_NODE = /home/runner/work/_temp/emsdk/node/22.16.0_64bit/bin/node
+shared:INFO: (Emscripten: Running sanity checks)
+emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 4.0.23 (7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed)
+Copyright (C) 2026 the Emscripten authors (see AUTHORS.txt)
+This is free and open source software under the MIT license.
+There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G   59G   86G  41% /
+Filesystem            Size  Used Avail Use% Mounted on
+/dev/mapper/cow-root  145G   59G   86G  41% /

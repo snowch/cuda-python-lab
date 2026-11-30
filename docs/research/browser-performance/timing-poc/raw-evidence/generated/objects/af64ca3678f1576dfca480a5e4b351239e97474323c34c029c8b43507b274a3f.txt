@@ -1,0 +1,4 @@
+/home/runner/work/_temp/gpu-timing-scratch/candidate https://github.com/snowch/cuda-sim-wasm.git 49e8f59dbfbf6fe35635fcfa6379d2a13b67da7f
+/home/runner/work/_temp/gpu-timing-scratch/accel https://github.com/accel-sim/accel-sim-framework.git 7ba54ded60c4ba0083410c37d22d719166acd6dc
+/home/runner/work/_temp/gpu-timing-scratch/gpgpu https://github.com/accel-sim/gpgpu-sim_distribution.git 4195dd4f229cbf03f4f38c49139ae94d01d23f03
+/home/runner/work/_temp/gpu-timing-scratch/zstd https://github.com/facebook/zstd.git f8745da6ff1ad1e7bab384bd1f9d742439278e99

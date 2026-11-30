@@ -1,0 +1,11 @@
+{"id":"contiguous-32-1","type":"complete","init_ms":51.69999999998254,"execution_ms":850.1000000000058,"cycles":5804,"verified_outputs":32,"heartbeat_max_gap_ms":53.29999999998836,"heap_after_bytes":640548864}
+{"id":"contiguous-32-2","type":"complete","init_ms":28.60000000000582,"execution_ms":707.1999999999825,"cycles":5804,"verified_outputs":32,"heartbeat_max_gap_ms":20.79999999998836,"heap_after_bytes":640548864}
+{"id":"contiguous-32-3","type":"complete","init_ms":27,"execution_ms":712.5,"cycles":5804,"verified_outputs":32,"heartbeat_max_gap_ms":20.5,"heap_after_bytes":640548864}
+{"id":"strided-32-1","type":"complete","init_ms":28.300000000017462,"execution_ms":716.0999999999767,"cycles":5856,"verified_outputs":32,"heartbeat_max_gap_ms":20.199999999982538,"heap_after_bytes":640548864}
+{"id":"strided-32-2","type":"complete","init_ms":27.20000000001164,"execution_ms":717.7999999999884,"cycles":5856,"verified_outputs":32,"heartbeat_max_gap_ms":21.70000000001164,"heap_after_bytes":640548864}
+{"id":"strided-32-3","type":"complete","init_ms":27.79999999998836,"execution_ms":712.3000000000175,"cycles":5856,"verified_outputs":32,"heartbeat_max_gap_ms":20.10000000000582,"heap_after_bytes":640548864}
+{"id":"contiguous-128-1","type":"complete","init_ms":27.60000000000582,"execution_ms":708.1999999999825,"cycles":5833,"verified_outputs":128,"heartbeat_max_gap_ms":20.89999999999418,"heap_after_bytes":640548864}
+{"id":"contiguous-128-2","type":"complete","init_ms":28,"execution_ms":716.2999999999884,"cycles":5833,"verified_outputs":128,"heartbeat_max_gap_ms":20.5,"heap_after_bytes":640548864}
+{"id":"contiguous-128-3","type":"complete","init_ms":28.300000000017462,"execution_ms":726.6999999999825,"cycles":5833,"verified_outputs":128,"heartbeat_max_gap_ms":20.10000000000582,"heap_after_bytes":640548864}
+{"id":"contiguous-32-4-cancel","type":"cancelled","heartbeat_max_gap_ms":20.199999999982538}
+{"id":"contiguous-32-5","type":"complete","init_ms":31.29999999998836,"execution_ms":687.2000000000116,"cycles":5804,"verified_outputs":32,"heartbeat_max_gap_ms":20.199999999982538,"heap_after_bytes":640548864}

@@ -1,0 +1,3656 @@
+[
+  {
+    "label": "baseline",
+    "time_ms": 10799.02448,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 202240
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 117152
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 144244
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81356
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 120780
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 793876
+  },
+  {
+    "label": "periodic",
+    "time_ms": 10901.022305,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 202884
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 146976
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81364
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123360
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 831980
+  },
+  {
+    "label": "periodic",
+    "time_ms": 11002.63433,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 202904
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 196756
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81364
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123360
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 881780
+  },
+  {
+    "label": "periodic",
+    "time_ms": 11101.858473,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 202996
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 369796
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123360
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1054916
+  },
+  {
+    "label": "periodic",
+    "time_ms": 11202.047857,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 203000
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 508132
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123360
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1193256
+  },
+  {
+    "label": "periodic",
+    "time_ms": 11302.144783,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 203120
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 736984
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123360
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1422228
+  },
+  {
+    "label": "periodic",
+    "time_ms": 11401.036452,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 203120
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 739128
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123360
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1424372
+  },
+  {
+    "label": "periodic",
+    "time_ms": 11501.545425,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 203120
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 739204
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123360
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1424448
+  },
+  {
+    "label": "periodic",
+    "time_ms": 11602.148761,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 203120
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 739320
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123360
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1424564
+  },
+  {
+    "label": "periodic",
+    "time_ms": 11702.032531,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 203120
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 740680
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123360
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1425924
+  },
+  {
+    "label": "periodic",
+    "time_ms": 11800.973765,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 203984
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 165808
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123460
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 852016
+  },
+  {
+    "label": "periodic",
+    "time_ms": 11901.261809,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 203984
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 300128
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123460
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 986336
+  },
+  {
+    "label": "periodic",
+    "time_ms": 12001.81886,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 203984
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 512716
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123460
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1198924
+  },
+  {
+    "label": "periodic",
+    "time_ms": 12101.396307,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 203984
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 744732
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123524
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1431004
+  },
+  {
+    "label": "periodic",
+    "time_ms": 12201.975314,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 203984
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 745436
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123524
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1431708
+  },
+  {
+    "label": "periodic",
+    "time_ms": 12301.43181,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 203984
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 745448
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123524
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1431720
+  },
+  {
+    "label": "periodic",
+    "time_ms": 12402.054218,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 203988
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 745424
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123524
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1431700
+  },
+  {
+    "label": "periodic",
+    "time_ms": 12501.848147,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 203988
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 746940
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123524
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1433216
+  },
+  {
+    "label": "periodic",
+    "time_ms": 12601.513879,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 203980
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 201608
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123548
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 887900
+  },
+  {
+    "label": "periodic",
+    "time_ms": 12703.424412,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204576
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 385000
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123616
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1071956
+  },
+  {
+    "label": "periodic",
+    "time_ms": 12803.143658,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204796
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 608848
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123616
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1296024
+  },
+  {
+    "label": "periodic",
+    "time_ms": 12902.776564,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204796
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 745988
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123616
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1433164
+  },
+  {
+    "label": "periodic",
+    "time_ms": 13002.446187,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204796
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 746480
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123616
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1433656
+  },
+  {
+    "label": "periodic",
+    "time_ms": 13103.162005,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204796
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 746516
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123616
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1433692
+  },
+  {
+    "label": "periodic",
+    "time_ms": 13203.214434,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204800
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 749088
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123616
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1436268
+  },
+  {
+    "label": "periodic",
+    "time_ms": 13302.236423,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204704
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 150136
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123632
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 837236
+  },
+  {
+    "label": "periodic",
+    "time_ms": 13402.262222,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204720
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 259828
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123672
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 946984
+  },
+  {
+    "label": "periodic",
+    "time_ms": 13502.996129,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204720
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 457016
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123672
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1144172
+  },
+  {
+    "label": "periodic",
+    "time_ms": 13603.074394,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204720
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 690668
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123672
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1377824
+  },
+  {
+    "label": "periodic",
+    "time_ms": 13702.869695,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204720
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 747180
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123672
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1434336
+  },
+  {
+    "label": "periodic",
+    "time_ms": 13802.764936,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204724
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 747208
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123672
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1434368
+  },
+  {
+    "label": "periodic",
+    "time_ms": 13902.340652,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204728
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 747240
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123672
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1434404
+  },
+  {
+    "label": "periodic",
+    "time_ms": 14003.003436,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204760
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 748724
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123672
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1435920
+  },
+  {
+    "label": "periodic",
+    "time_ms": 14102.263663,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204528
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 168372
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123704
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 855368
+  },
+  {
+    "label": "periodic",
+    "time_ms": 14203.131258,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204528
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 314064
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123704
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1001060
+  },
+  {
+    "label": "periodic",
+    "time_ms": 14302.74105,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204528
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 527056
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123704
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1214052
+  },
+  {
+    "label": "periodic",
+    "time_ms": 14402.582525,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204528
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 748428
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123704
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1435424
+  },
+  {
+    "label": "periodic",
+    "time_ms": 14503.409404,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204532
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 747656
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123704
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1434656
+  },
+  {
+    "label": "periodic",
+    "time_ms": 14603.217996,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204532
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 747688
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123704
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1434688
+  },
+  {
+    "label": "periodic",
+    "time_ms": 14702.758653,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204536
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 747760
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123704
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1434764
+  },
+  {
+    "label": "periodic",
+    "time_ms": 14802.519159,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204536
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 749456
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123704
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1436460
+  },
+  {
+    "label": "periodic",
+    "time_ms": 14902.235252,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 205000
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 188812
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123748
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 876324
+  },
+  {
+    "label": "periodic",
+    "time_ms": 15003.084642,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 205000
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 373340
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123748
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1060852
+  },
+  {
+    "label": "periodic",
+    "time_ms": 15104.633201,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 205000
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 606952
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123748
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1294464
+  },
+  {
+    "label": "periodic",
+    "time_ms": 15203.546203,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 205000
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 747520
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123748
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1435032
+  },
+  {
+    "label": "periodic",
+    "time_ms": 15304.4051,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 205000
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 748000
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123748
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1435512
+  },
+  {
+    "label": "periodic",
+    "time_ms": 15404.052347,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 205000
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 748052
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123748
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1435564
+  },
+  {
+    "label": "periodic",
+    "time_ms": 15504.89807,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 205000
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 750524
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123748
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1438036
+  },
+  {
+    "label": "periodic",
+    "time_ms": 15603.543603,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204984
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 197392
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123748
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 884888
+  },
+  {
+    "label": "periodic",
+    "time_ms": 15704.059072,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 205008
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 251092
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123784
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 938648
+  },
+  {
+    "label": "periodic",
+    "time_ms": 15804.077459,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204368
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 445776
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123784
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1132692
+  },
+  {
+    "label": "periodic",
+    "time_ms": 15903.6955,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204368
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 678040
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123784
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1364956
+  },
+  {
+    "label": "periodic",
+    "time_ms": 16003.409148,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204368
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 748092
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123784
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1435008
+  },
+  {
+    "label": "periodic",
+    "time_ms": 16104.110903,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204084
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 748096
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123784
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1434728
+  },
+  {
+    "label": "periodic",
+    "time_ms": 16203.810951,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204084
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 748120
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123784
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1434752
+  },
+  {
+    "label": "periodic",
+    "time_ms": 16303.648728,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204084
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 748988
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123784
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1435620
+  },
+  {
+    "label": "periodic",
+    "time_ms": 16404.286493,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204128
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 170740
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123824
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 857456
+  },
+  {
+    "label": "periodic",
+    "time_ms": 16505.088126,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204128
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 327040
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 81368
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123824
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1013756
+  },
+  {
+    "label": "periodic",
+    "time_ms": 16604.823495,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204128
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 538268
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 80788
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123824
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1224404
+  },
+  {
+    "label": "periodic",
+    "time_ms": 16705.792273,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204128
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 752948
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 80788
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123824
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1439084
+  },
+  {
+    "label": "periodic",
+    "time_ms": 16804.474632,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204128
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 748768
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 80788
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123824
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1434904
+  },
+  {
+    "label": "periodic",
+    "time_ms": 16904.689138,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204128
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 748800
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 80788
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123824
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1434936
+  },
+  {
+    "label": "periodic",
+    "time_ms": 17004.422812,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204128
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 748824
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 80788
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123824
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1434960
+  },
+  {
+    "label": "periodic",
+    "time_ms": 17105.061706,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204128
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 749988
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 80788
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123824
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1436124
+  },
+  {
+    "label": "periodic",
+    "time_ms": 17204.750869,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204132
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 200112
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 80788
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123860
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 886288
+  },
+  {
+    "label": "periodic",
+    "time_ms": 17304.789335,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204132
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 377016
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 80788
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123860
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1063192
+  },
+  {
+    "label": "periodic",
+    "time_ms": 17404.698116,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204188
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 600624
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 80788
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123860
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1286856
+  },
+  {
+    "label": "periodic",
+    "time_ms": 17504.385476,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204188
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 748880
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 80788
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123860
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50184
+      }
+    ],
+    "aggregate_rss_kib": 1435112
+  },
+  {
+    "label": "periodic",
+    "time_ms": 17605.091644,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204188
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 749328
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 80788
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123860
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50248
+      }
+    ],
+    "aggregate_rss_kib": 1435624
+  },
+  {
+    "label": "periodic",
+    "time_ms": 17704.647352,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204292
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 749368
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 80788
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123988
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50248
+      }
+    ],
+    "aggregate_rss_kib": 1435896
+  },
+  {
+    "label": "periodic",
+    "time_ms": 17805.274782,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204292
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 749840
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 80788
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 123988
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50248
+      }
+    ],
+    "aggregate_rss_kib": 1436368
+  },
+  {
+    "label": "periodic",
+    "time_ms": 17905.672892,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204304
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 580620
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 80788
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 124004
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50248
+      }
+    ],
+    "aggregate_rss_kib": 1267176
+  },
+  {
+    "label": "periodic",
+    "time_ms": 18005.716481,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204184
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 228532
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 80788
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 124100
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50248
+      }
+    ],
+    "aggregate_rss_kib": 915064
+  },
+  {
+    "label": "periodic",
+    "time_ms": 18105.538161,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204184
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 416356
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 80788
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 124100
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50248
+      }
+    ],
+    "aggregate_rss_kib": 1102888
+  },
+  {
+    "label": "periodic",
+    "time_ms": 18206.503566,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204184
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 638428
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 80788
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 124100
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50248
+      }
+    ],
+    "aggregate_rss_kib": 1324960
+  },
+  {
+    "label": "periodic",
+    "time_ms": 18305.453329,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204184
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 749576
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 80788
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 124100
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50248
+      }
+    ],
+    "aggregate_rss_kib": 1436108
+  },
+  {
+    "label": "periodic",
+    "time_ms": 18405.815954,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204188
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 749800
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 80788
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 124100
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50248
+      }
+    ],
+    "aggregate_rss_kib": 1436336
+  },
+  {
+    "label": "periodic",
+    "time_ms": 18505.330661,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204188
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 749800
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 80788
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 124100
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50248
+      }
+    ],
+    "aggregate_rss_kib": 1436336
+  },
+  {
+    "label": "periodic",
+    "time_ms": 18609.17135,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 203616
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 750016
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 80788
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 124100
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50248
+      }
+    ],
+    "aggregate_rss_kib": 1435980
+  },
+  {
+    "label": "periodic",
+    "time_ms": 18706.013477,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 203796
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 845684
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 80788
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 124160
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50248
+      }
+    ],
+    "aggregate_rss_kib": 1531888
+  },
+  {
+    "label": "periodic",
+    "time_ms": 18805.689236,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 203796
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 1053216
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 80788
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 124160
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50248
+      }
+    ],
+    "aggregate_rss_kib": 1739420
+  },
+  {
+    "label": "periodic",
+    "time_ms": 18905.38409,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 203796
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 1295092
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 80788
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 124160
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50248
+      }
+    ],
+    "aggregate_rss_kib": 1981296
+  },
+  {
+    "label": "periodic",
+    "time_ms": 19005.802912,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 203796
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 1342216
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 80788
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 124160
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50248
+      }
+    ],
+    "aggregate_rss_kib": 2028420
+  },
+  {
+    "label": "periodic",
+    "time_ms": 19105.084539,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 203796
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 1342264
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 80788
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 124160
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50248
+      }
+    ],
+    "aggregate_rss_kib": 2028468
+  },
+  {
+    "label": "periodic",
+    "time_ms": 19205.221188,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 203796
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 1342320
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 80788
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 124160
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50248
+      }
+    ],
+    "aggregate_rss_kib": 2028524
+  },
+  {
+    "label": "periodic",
+    "time_ms": 19305.582045,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 203796
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 1343256
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 80788
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 124160
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50248
+      }
+    ],
+    "aggregate_rss_kib": 2029460
+  },
+  {
+    "label": "after-recovery",
+    "time_ms": 19366.112351,
+    "processes": [
+      {
+        "pid": 3578,
+        "type": "browser",
+        "rss_kib": 204784
+      },
+      {
+        "pid": 3671,
+        "type": "renderer",
+        "rss_kib": 77920
+      },
+      {
+        "pid": 3673,
+        "type": "renderer",
+        "rss_kib": 755500
+      },
+      {
+        "pid": 3662,
+        "type": "renderer",
+        "rss_kib": 149292
+      },
+      {
+        "pid": 3616,
+        "type": "GPU",
+        "rss_kib": 80788
+      },
+      {
+        "pid": 3634,
+        "type": "network.mojom.NetworkService",
+        "rss_kib": 124160
+      },
+      {
+        "pid": 3646,
+        "type": "storage.mojom.StorageService",
+        "rss_kib": 50248
+      }
+    ],
+    "aggregate_rss_kib": 1442692
+  }
+]

@@ -1,0 +1,681 @@
+{
+  "archives": {
+    "15374614626": {
+      "bytes": 1082090,
+      "entries": {
+        "accel-applied.diff": {
+          "bytes": 7875,
+          "object": "objects/c27c47cfd056f7477edb12ff6c0ddc75ce4ea5e62d34604dd68f1dc289a8d0fd.txt",
+          "sha256": "c27c47cfd056f7477edb12ff6c0ddc75ce4ea5e62d34604dd68f1dc289a8d0fd"
+        },
+        "accel-license-paths.txt": {
+          "bytes": 8,
+          "object": "objects/bead537895379e59c408be85aebb08c2f3fc269a132c49ba961aa82a102daf5c.txt",
+          "sha256": "bead537895379e59c408be85aebb08c2f3fc269a132c49ba961aa82a102daf5c"
+        },
+        "artifact-sizes.txt": {
+          "bytes": 70,
+          "object": "objects/d82f1f1651927b88d6e82a19635c29f2c2aeb0924ad878139f7313ce9d2260fa.txt",
+          "sha256": "d82f1f1651927b88d6e82a19635c29f2c2aeb0924ad878139f7313ce9d2260fa"
+        },
+        "artifacts.sha256": {
+          "bytes": 252,
+          "object": "objects/fa329fb139025967e800d2036fe9bfabb4a2076af86bde8ba18d51b825f9bf6b.txt",
+          "sha256": "fa329fb139025967e800d2036fe9bfabb4a2076af86bde8ba18d51b825f9bf6b"
+        },
+        "browser-version.txt": {
+          "bytes": 29,
+          "object": "objects/20cd862bb5018f27c7f276c546b765891e151e678df8cf69e428cd970c9cd626.txt",
+          "sha256": "20cd862bb5018f27c7f276c546b765891e151e678df8cf69e428cd970c9cd626"
+        },
+        "build.log": {
+          "bytes": 111762,
+          "object": "objects/92b905250217cf0d2aaa0a94e0ce0070410163ce6e8a2f2e394bc863bbc7f29c.txt",
+          "sha256": "92b905250217cf0d2aaa0a94e0ce0070410163ce6e8a2f2e394bc863bbc7f29c"
+        },
+        "cache-config.txt": {
+          "bytes": 743,
+          "object": "objects/71745a827ea36e83048b398438d368d53803a4bab66d34a56c435707777169f0.txt",
+          "sha256": "71745a827ea36e83048b398438d368d53803a4bab66d34a56c435707777169f0"
+        },
+        "candidate-license-paths.txt": {
+          "bytes": 0,
+          "object": "objects/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "config.sha256": {
+          "bytes": 133,
+          "object": "objects/b474a8dc179589ee48964c77194769f29a84b622bed02e2ed096f3791589cd6a.txt",
+          "sha256": "b474a8dc179589ee48964c77194769f29a84b622bed02e2ed096f3791589cd6a"
+        },
+        "contiguous-ptxas.log": {
+          "bytes": 313,
+          "object": "objects/cc2681d83ed16530043767fee9a4b33b7b7c6e75825a2d1b7f3f4ec3889e01a8.txt",
+          "sha256": "cc2681d83ed16530043767fee9a4b33b7b7c6e75825a2d1b7f3f4ec3889e01a8"
+        },
+        "contiguous.ptx": {
+          "bytes": 728,
+          "object": "objects/2531d5a8ec063a1ec3f7c81d1817256499fe5d223a1c253ad42d7d447b22ae5a.txt",
+          "sha256": "2531d5a8ec063a1ec3f7c81d1817256499fe5d223a1c253ad42d7d447b22ae5a"
+        },
+        "course-checkout.txt": {
+          "bytes": 157,
+          "object": "objects/0564e9cbf12c87a11bb9588c2a27bf5a1c4608215bd93cdafabe319fd0799316.txt",
+          "sha256": "0564e9cbf12c87a11bb9588c2a27bf5a1c4608215bd93cdafabe319fd0799316"
+        },
+        "course-sha.txt": {
+          "bytes": 41,
+          "object": "objects/2039b26f88ab5f1dced3d58e421866ed4f917ed39d5cb1398bfeb0bb6e3bb4b0.txt",
+          "sha256": "2039b26f88ab5f1dced3d58e421866ed4f917ed39d5cb1398bfeb0bb6e3bb4b0"
+        },
+        "cuda-header-versions.txt": {
+          "bytes": 65,
+          "object": "objects/4768899d04b2f18163d2d802c9a6e5124ea9f844d57646afe7cb4c79cfee4896.txt",
+          "sha256": "4768899d04b2f18163d2d802c9a6e5124ea9f844d57646afe7cb4c79cfee4896"
+        },
+        "disk.txt": {
+          "bytes": 178,
+          "object": "objects/66655c19bb86b67bf62d105ccd789d429babb1244ab9ee3eddd2ec13c46fc918.txt",
+          "sha256": "66655c19bb86b67bf62d105ccd789d429babb1244ab9ee3eddd2ec13c46fc918"
+        },
+        "emsdk-sha.txt": {
+          "bytes": 41,
+          "object": "objects/c28afd225d2b2285993514e4e0f85a439701bb9912c6461a3262370bd9ae2257.txt",
+          "sha256": "c28afd225d2b2285993514e4e0f85a439701bb9912c6461a3262370bd9ae2257"
+        },
+        "gate3-applied.diff": {
+          "bytes": 14352,
+          "object": "objects/8a3e8b1096df790c2eee30aee148683b65e7454ec7f9cf341d7232bc69aceaec.txt",
+          "sha256": "8a3e8b1096df790c2eee30aee148683b65e7454ec7f9cf341d7232bc69aceaec"
+        },
+        "gate3-evidence.py": {
+          "bytes": 2751,
+          "object": "objects/45d8d4378399a6426f01d34d2b84e3bac27c6ebec8e2c7881aeac3501041fca5.txt",
+          "sha256": "45d8d4378399a6426f01d34d2b84e3bac27c6ebec8e2c7881aeac3501041fca5"
+        },
+        "gate3-inputs.sha256": {
+          "bytes": 570,
+          "object": "objects/60060c53ff4071f7ced417cefc51f625f7c2dff23ceeed379fe74096ff8b3347.txt",
+          "sha256": "60060c53ff4071f7ced417cefc51f625f7c2dff23ceeed379fe74096ff8b3347"
+        },
+        "gate3-node.cjs": {
+          "bytes": 406,
+          "object": "objects/5e29b7be2b0f7adf6c009c63a895417c228481500a1814577b339d49456ab937.txt",
+          "sha256": "5e29b7be2b0f7adf6c009c63a895417c228481500a1814577b339d49456ab937"
+        },
+        "gate3-probe.cc": {
+          "bytes": 8773,
+          "object": "objects/e76239103a79312fc6bf5d7c83fa66d22e7019811f6d910cd70d9c3ea8c1cb50.txt",
+          "sha256": "e76239103a79312fc6bf5d7c83fa66d22e7019811f6d910cd70d9c3ea8c1cb50"
+        },
+        "gate3-variants.h": {
+          "bytes": 1554,
+          "object": "objects/197bf6ad0d50b391640f567342fe54e3d4b156c6463b2980ebd352adda341f10.txt",
+          "sha256": "197bf6ad0d50b391640f567342fe54e3d4b156c6463b2980ebd352adda341f10"
+        },
+        "gate4-applied.diff": {
+          "bytes": 15313,
+          "object": "objects/b79fa487dd65f9cb1e7cf74948d96f54be5a67fa59bb6f1b61c9267591ada635.txt",
+          "sha256": "b79fa487dd65f9cb1e7cf74948d96f54be5a67fa59bb6f1b61c9267591ada635"
+        },
+        "gate4-assets/run-ptx.js": {
+          "bytes": 169836,
+          "omitted": "compiled simulator asset",
+          "sha256": "779773dc2b78d939bebb9730794669e76712958904729ea45ed5affabe020abb"
+        },
+        "gate4-assets/run-ptx.wasm": {
+          "bytes": 3719075,
+          "omitted": "compiled simulator asset",
+          "sha256": "215a52a53a0ef205f1828024ae8bd217c8d251d5a2ca104c590801d96f7786ab"
+        },
+        "gate4-browser.cjs": {
+          "bytes": 9288,
+          "object": "objects/79eaa69ea71966be2c0d2901b7d5abf60e7a5129fa539d9ca06ac65c28b8239c.txt",
+          "sha256": "79eaa69ea71966be2c0d2901b7d5abf60e7a5129fa539d9ca06ac65c28b8239c"
+        },
+        "gate4-contiguous-128-1.log": {
+          "bytes": 144135,
+          "object": "objects/3a651730c15ccabbcf19afe461e8194d82801ebd4814c286a7e6149064d30e2b.txt",
+          "sha256": "3a651730c15ccabbcf19afe461e8194d82801ebd4814c286a7e6149064d30e2b"
+        },
+        "gate4-contiguous-128-2.log": {
+          "bytes": 144135,
+          "object": "objects/3a651730c15ccabbcf19afe461e8194d82801ebd4814c286a7e6149064d30e2b.txt",
+          "sha256": "3a651730c15ccabbcf19afe461e8194d82801ebd4814c286a7e6149064d30e2b"
+        },
+        "gate4-contiguous-128-3.log": {
+          "bytes": 144135,
+          "object": "objects/3a651730c15ccabbcf19afe461e8194d82801ebd4814c286a7e6149064d30e2b.txt",
+          "sha256": "3a651730c15ccabbcf19afe461e8194d82801ebd4814c286a7e6149064d30e2b"
+        },
+        "gate4-contiguous-32-1.log": {
+          "bytes": 143413,
+          "object": "objects/959a7ee04df342b46a300f3cd4ab246f7994f88dd81aac4143d605ba3a6df5b6.txt",
+          "sha256": "959a7ee04df342b46a300f3cd4ab246f7994f88dd81aac4143d605ba3a6df5b6"
+        },
+        "gate4-contiguous-32-2.log": {
+          "bytes": 143413,
+          "object": "objects/959a7ee04df342b46a300f3cd4ab246f7994f88dd81aac4143d605ba3a6df5b6.txt",
+          "sha256": "959a7ee04df342b46a300f3cd4ab246f7994f88dd81aac4143d605ba3a6df5b6"
+        },
+        "gate4-contiguous-32-3.log": {
+          "bytes": 143413,
+          "object": "objects/959a7ee04df342b46a300f3cd4ab246f7994f88dd81aac4143d605ba3a6df5b6.txt",
+          "sha256": "959a7ee04df342b46a300f3cd4ab246f7994f88dd81aac4143d605ba3a6df5b6"
+        },
+        "gate4-contiguous-32-4-cancel.log": {
+          "bytes": 29723,
+          "object": "objects/1a0de50ef08bd5d0cb1f8e6e894893eda237c0c48f4a005381d30a09d0673ea6.txt",
+          "sha256": "1a0de50ef08bd5d0cb1f8e6e894893eda237c0c48f4a005381d30a09d0673ea6"
+        },
+        "gate4-contiguous-32-5.log": {
+          "bytes": 143413,
+          "object": "objects/959a7ee04df342b46a300f3cd4ab246f7994f88dd81aac4143d605ba3a6df5b6.txt",
+          "sha256": "959a7ee04df342b46a300f3cd4ab246f7994f88dd81aac4143d605ba3a6df5b6"
+        },
+        "gate4-harness.log": {
+          "bytes": 2138,
+          "object": "objects/1e9189ae9eb9b19928f0def3a9fb3267525bbbd11148f43066ac51d10ff76be9.txt",
+          "sha256": "1e9189ae9eb9b19928f0def3a9fb3267525bbbd11148f43066ac51d10ff76be9"
+        },
+        "gate4-http.json": {
+          "bytes": 596,
+          "object": "objects/9edb0c30c835a5a2c440a29bfc55d92bdc7c16f841b169b8017f4435a5b2b7a9.txt",
+          "sha256": "9edb0c30c835a5a2c440a29bfc55d92bdc7c16f841b169b8017f4435a5b2b7a9"
+        },
+        "gate4-inputs.sha256": {
+          "bytes": 733,
+          "object": "objects/56bead738584adb75dff79f73dd57b06cf2d873485a441fe7231c616ac446868.txt",
+          "sha256": "56bead738584adb75dff79f73dd57b06cf2d873485a441fe7231c616ac446868"
+        },
+        "gate4-memory-samples.json": {
+          "bytes": 105679,
+          "object": "objects/eafa431ccfafa80b2bf4a37214fb885ab59bd5d9c5859302439a657781b6cc90.txt",
+          "sha256": "eafa431ccfafa80b2bf4a37214fb885ab59bd5d9c5859302439a657781b6cc90"
+        },
+        "gate4-plan.md": {
+          "bytes": 2954,
+          "object": "objects/48ea64200887b4734f806e10808b351adaaa51fc4bed861295dcf71267161b6a.txt",
+          "sha256": "48ea64200887b4734f806e10808b351adaaa51fc4bed861295dcf71267161b6a"
+        },
+        "gate4-platform.json": {
+          "bytes": 663,
+          "object": "objects/1cd1b0a71997654693a527903b2c244afb823a72d881cd98c780fb606585bf17.txt",
+          "sha256": "1cd1b0a71997654693a527903b2c244afb823a72d881cd98c780fb606585bf17"
+        },
+        "gate4-probe.cc": {
+          "bytes": 9104,
+          "object": "objects/188bec4cd2bd3174505f0f8c0c66421d112792d4491ba4167742614970cafd90.txt",
+          "sha256": "188bec4cd2bd3174505f0f8c0c66421d112792d4491ba4167742614970cafd90"
+        },
+        "gate4-results.json": {
+          "bytes": 45842,
+          "object": "objects/9df13b9eb029289ed1eaa4c1ee9c2311493c3695f577c48db02095ea02295271.txt",
+          "sha256": "9df13b9eb029289ed1eaa4c1ee9c2311493c3695f577c48db02095ea02295271"
+        },
+        "gate4-strided-32-1.log": {
+          "bytes": 144509,
+          "object": "objects/155883cd4a2df56a820d9f145c3012ddec933baa522efaf0610e85b28a87b982.txt",
+          "sha256": "155883cd4a2df56a820d9f145c3012ddec933baa522efaf0610e85b28a87b982"
+        },
+        "gate4-strided-32-2.log": {
+          "bytes": 144509,
+          "object": "objects/155883cd4a2df56a820d9f145c3012ddec933baa522efaf0610e85b28a87b982.txt",
+          "sha256": "155883cd4a2df56a820d9f145c3012ddec933baa522efaf0610e85b28a87b982"
+        },
+        "gate4-strided-32-3.log": {
+          "bytes": 144509,
+          "object": "objects/155883cd4a2df56a820d9f145c3012ddec933baa522efaf0610e85b28a87b982.txt",
+          "sha256": "155883cd4a2df56a820d9f145c3012ddec933baa522efaf0610e85b28a87b982"
+        },
+        "gate4-verification.json": {
+          "bytes": 87,
+          "object": "objects/ce5101cc0cfd2c2ad9347b897cf6a097c096bd925a720dd4d67ca203d45a9be1.txt",
+          "sha256": "ce5101cc0cfd2c2ad9347b897cf6a097c096bd925a720dd4d67ca203d45a9be1"
+        },
+        "gate4-worker.js": {
+          "bytes": 1835,
+          "object": "objects/4383bc58b9da86d2e5300a91beebd687fc599ec2d7ebcd63143490ebf3a8ef62.txt",
+          "sha256": "4383bc58b9da86d2e5300a91beebd687fc599ec2d7ebcd63143490ebf3a8ef62"
+        },
+        "gpgpu-applied.diff": {
+          "bytes": 11202,
+          "object": "objects/7f1f38235ddc7f27adef67ff857478f9c795b3f793563d17cd2d8c99d4fb8034.txt",
+          "sha256": "7f1f38235ddc7f27adef67ff857478f9c795b3f793563d17cd2d8c99d4fb8034"
+        },
+        "gpgpu-license-paths.txt": {
+          "bytes": 0,
+          "object": "objects/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "gpgpusim.config": {
+          "bytes": 5435,
+          "object": "objects/c948b38eef775f79c89b787540d5086846ca08fb4643539da2b7591e83921728.txt",
+          "sha256": "c948b38eef775f79c89b787540d5086846ca08fb4643539da2b7591e83921728"
+        },
+        "gpgpusim.seeded.config": {
+          "bytes": 5435,
+          "object": "objects/22db9028ce5326ba07ddd7974c9aa996a358cdff395fecaa1ddee5f7f2307ebb.txt",
+          "sha256": "22db9028ce5326ba07ddd7974c9aa996a358cdff395fecaa1ddee5f7f2307ebb"
+        },
+        "input-u32le.bin": {
+          "bytes": 12288,
+          "object": "objects/fac3eb8c4be2c3f65681874976fe5db828590c691fce25185cc2126ef77b0ae5.bin",
+          "sha256": "fac3eb8c4be2c3f65681874976fe5db828590c691fce25185cc2126ef77b0ae5"
+        },
+        "no-seed-config.diff": {
+          "bytes": 281,
+          "object": "objects/83ca61083fbe83ce421c2357c2408fe35eab5f2df83a87f77179e7511c3303e7.txt",
+          "sha256": "83ca61083fbe83ce421c2357c2408fe35eab5f2df83a87f77179e7511c3303e7"
+        },
+        "no-seed-configs.sha256": {
+          "bytes": 171,
+          "object": "objects/a53dd30648ec06d7ca40f66b0537aae5900484284156970c263e5d467af60228.txt",
+          "sha256": "a53dd30648ec06d7ca40f66b0537aae5900484284156970c263e5d467af60228"
+        },
+        "patches.sha256": {
+          "bytes": 308,
+          "object": "objects/128092e584bfa8ac3b914fb9c2da31751083aa32f3f90a4d2f247891d842a11a.txt",
+          "sha256": "128092e584bfa8ac3b914fb9c2da31751083aa32f3f90a4d2f247891d842a11a"
+        },
+        "provision-result.txt": {
+          "bytes": 7,
+          "object": "objects/19eaf43821a7660ec323a87c8457bf74823beb296c39f5e01aa8a683aa50f061.txt",
+          "sha256": "19eaf43821a7660ec323a87c8457bf74823beb296c39f5e01aa8a683aa50f061"
+        },
+        "provision.log": {
+          "bytes": 9685,
+          "object": "objects/fde942227a89b03339a4878424bbe486ef4e03c0d1af9fd7906ddf328412c6ee.txt",
+          "sha256": "fde942227a89b03339a4878424bbe486ef4e03c0d1af9fd7906ddf328412c6ee"
+        },
+        "ptxas-version.txt": {
+          "bytes": 213,
+          "object": "objects/fa907b5b2170c6af98f25e6f8e79e2d273b0985f604c905a42f2a6607a284912.txt",
+          "sha256": "fa907b5b2170c6af98f25e6f8e79e2d273b0985f604c905a42f2a6607a284912"
+        },
+        "resources.txt": {
+          "bytes": 284,
+          "object": "objects/1518db5fa6664eb5b1e5a4cd224726e4b17ab5b5c91064fcd0305ad99208f6a0.txt",
+          "sha256": "1518db5fa6664eb5b1e5a4cd224726e4b17ab5b5c91064fcd0305ad99208f6a0"
+        },
+        "result.txt": {
+          "bytes": 36,
+          "object": "objects/3007be98c517ed33d9359103f8aed6bba2bd83b6fc7f6a01fc83d35a811685b1.txt",
+          "sha256": "3007be98c517ed33d9359103f8aed6bba2bd83b6fc7f6a01fc83d35a811685b1"
+        },
+        "sources.txt": {
+          "bytes": 553,
+          "object": "objects/af64ca3678f1576dfca480a5e4b351239e97474323c34c029c8b43507b274a3f.txt",
+          "sha256": "af64ca3678f1576dfca480a5e4b351239e97474323c34c029c8b43507b274a3f"
+        },
+        "strided-ptxas.log": {
+          "bytes": 313,
+          "object": "objects/18f846d25a7b837729a25d74422b748c13843b81a6cfe22835464d7604a9be89.txt",
+          "sha256": "18f846d25a7b837729a25d74422b748c13843b81a6cfe22835464d7604a9be89"
+        },
+        "strided.ptx": {
+          "bytes": 729,
+          "object": "objects/a5c17834d658564060ba3390da38e05bb92ad35dbcd135a560441738e78f1b69.txt",
+          "sha256": "a5c17834d658564060ba3390da38e05bb92ad35dbcd135a560441738e78f1b69"
+        },
+        "upload-cache-source.txt": {
+          "bytes": 8901,
+          "object": "objects/bfaadb1cdcfcb0438b7e9af6c27ff665e977175a71fa0599479c768d741e8c2c.txt",
+          "sha256": "bfaadb1cdcfcb0438b7e9af6c27ff665e977175a71fa0599479c768d741e8c2c"
+        },
+        "versions.txt": {
+          "bytes": 1229,
+          "object": "objects/d40b3b85ca99b6ecff378d7315dddbdc8d711612579da6cce1d60365f22a7f0b.txt",
+          "sha256": "d40b3b85ca99b6ecff378d7315dddbdc8d711612579da6cce1d60365f22a7f0b"
+        },
+        "zstd-license-paths.txt": {
+          "bytes": 30,
+          "object": "objects/d4a2db33d1d5d5b667b2a4b6169367237031febe761492626a02c36b1d2c7dcd.txt",
+          "sha256": "d4a2db33d1d5d5b667b2a4b6169367237031febe761492626a02c36b1d2c7dcd"
+        }
+      },
+      "head": "664c9a0711b7d6d53103083d00273aded5c4bcbc",
+      "run": "46413849784",
+      "sha256": "3eed2a6ce80a7073638770b85af532db5b3a23f5bf1a110d45dbba483189f879"
+    },
+    "15380236104": {
+      "bytes": 1080636,
+      "entries": {
+        "accel-applied.diff": {
+          "bytes": 7875,
+          "object": "objects/c27c47cfd056f7477edb12ff6c0ddc75ce4ea5e62d34604dd68f1dc289a8d0fd.txt",
+          "sha256": "c27c47cfd056f7477edb12ff6c0ddc75ce4ea5e62d34604dd68f1dc289a8d0fd"
+        },
+        "accel-license-paths.txt": {
+          "bytes": 8,
+          "object": "objects/bead537895379e59c408be85aebb08c2f3fc269a132c49ba961aa82a102daf5c.txt",
+          "sha256": "bead537895379e59c408be85aebb08c2f3fc269a132c49ba961aa82a102daf5c"
+        },
+        "artifact-sizes.txt": {
+          "bytes": 70,
+          "object": "objects/d82f1f1651927b88d6e82a19635c29f2c2aeb0924ad878139f7313ce9d2260fa.txt",
+          "sha256": "d82f1f1651927b88d6e82a19635c29f2c2aeb0924ad878139f7313ce9d2260fa"
+        },
+        "artifacts.sha256": {
+          "bytes": 252,
+          "object": "objects/fa329fb139025967e800d2036fe9bfabb4a2076af86bde8ba18d51b825f9bf6b.txt",
+          "sha256": "fa329fb139025967e800d2036fe9bfabb4a2076af86bde8ba18d51b825f9bf6b"
+        },
+        "browser-version.txt": {
+          "bytes": 29,
+          "object": "objects/20cd862bb5018f27c7f276c546b765891e151e678df8cf69e428cd970c9cd626.txt",
+          "sha256": "20cd862bb5018f27c7f276c546b765891e151e678df8cf69e428cd970c9cd626"
+        },
+        "build.log": {
+          "bytes": 111761,
+          "object": "objects/ee3f5794f33a4d85bd7f086335704532a731d5a98f467fb214a2a5f589af3927.txt",
+          "sha256": "ee3f5794f33a4d85bd7f086335704532a731d5a98f467fb214a2a5f589af3927"
+        },
+        "cache-config.txt": {
+          "bytes": 743,
+          "object": "objects/71745a827ea36e83048b398438d368d53803a4bab66d34a56c435707777169f0.txt",
+          "sha256": "71745a827ea36e83048b398438d368d53803a4bab66d34a56c435707777169f0"
+        },
+        "candidate-license-paths.txt": {
+          "bytes": 0,
+          "object": "objects/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "config.sha256": {
+          "bytes": 133,
+          "object": "objects/b474a8dc179589ee48964c77194769f29a84b622bed02e2ed096f3791589cd6a.txt",
+          "sha256": "b474a8dc179589ee48964c77194769f29a84b622bed02e2ed096f3791589cd6a"
+        },
+        "contiguous-ptxas.log": {
+          "bytes": 313,
+          "object": "objects/2d4fe8b3c19e29da157485b32664ba7c1cbfaef9defd7a2268608ea3a24f3006.txt",
+          "sha256": "2d4fe8b3c19e29da157485b32664ba7c1cbfaef9defd7a2268608ea3a24f3006"
+        },
+        "contiguous.ptx": {
+          "bytes": 728,
+          "object": "objects/2531d5a8ec063a1ec3f7c81d1817256499fe5d223a1c253ad42d7d447b22ae5a.txt",
+          "sha256": "2531d5a8ec063a1ec3f7c81d1817256499fe5d223a1c253ad42d7d447b22ae5a"
+        },
+        "course-checkout.txt": {
+          "bytes": 157,
+          "object": "objects/5717715fbb5c4c4e1d1d5f683c8a5b48d8c4edec26753cc2e43651017c838b7b.txt",
+          "sha256": "5717715fbb5c4c4e1d1d5f683c8a5b48d8c4edec26753cc2e43651017c838b7b"
+        },
+        "course-sha.txt": {
+          "bytes": 41,
+          "object": "objects/4382af203f457b7ac8e096581862c75586df050f6dbdc29eca21eabe44d50f40.txt",
+          "sha256": "4382af203f457b7ac8e096581862c75586df050f6dbdc29eca21eabe44d50f40"
+        },
+        "cuda-header-versions.txt": {
+          "bytes": 65,
+          "object": "objects/4768899d04b2f18163d2d802c9a6e5124ea9f844d57646afe7cb4c79cfee4896.txt",
+          "sha256": "4768899d04b2f18163d2d802c9a6e5124ea9f844d57646afe7cb4c79cfee4896"
+        },
+        "disk.txt": {
+          "bytes": 202,
+          "object": "objects/6536ee552b6d3ce1a14f2003caf1e9be38dead4c4a7eff3d4e77e336e4967f3d.txt",
+          "sha256": "6536ee552b6d3ce1a14f2003caf1e9be38dead4c4a7eff3d4e77e336e4967f3d"
+        },
+        "emsdk-sha.txt": {
+          "bytes": 41,
+          "object": "objects/c28afd225d2b2285993514e4e0f85a439701bb9912c6461a3262370bd9ae2257.txt",
+          "sha256": "c28afd225d2b2285993514e4e0f85a439701bb9912c6461a3262370bd9ae2257"
+        },
+        "gate3-applied.diff": {
+          "bytes": 14352,
+          "object": "objects/8a3e8b1096df790c2eee30aee148683b65e7454ec7f9cf341d7232bc69aceaec.txt",
+          "sha256": "8a3e8b1096df790c2eee30aee148683b65e7454ec7f9cf341d7232bc69aceaec"
+        },
+        "gate3-evidence.py": {
+          "bytes": 2751,
+          "object": "objects/45d8d4378399a6426f01d34d2b84e3bac27c6ebec8e2c7881aeac3501041fca5.txt",
+          "sha256": "45d8d4378399a6426f01d34d2b84e3bac27c6ebec8e2c7881aeac3501041fca5"
+        },
+        "gate3-inputs.sha256": {
+          "bytes": 570,
+          "object": "objects/60060c53ff4071f7ced417cefc51f625f7c2dff23ceeed379fe74096ff8b3347.txt",
+          "sha256": "60060c53ff4071f7ced417cefc51f625f7c2dff23ceeed379fe74096ff8b3347"
+        },
+        "gate3-node.cjs": {
+          "bytes": 406,
+          "object": "objects/5e29b7be2b0f7adf6c009c63a895417c228481500a1814577b339d49456ab937.txt",
+          "sha256": "5e29b7be2b0f7adf6c009c63a895417c228481500a1814577b339d49456ab937"
+        },
+        "gate3-probe.cc": {
+          "bytes": 8773,
+          "object": "objects/e76239103a79312fc6bf5d7c83fa66d22e7019811f6d910cd70d9c3ea8c1cb50.txt",
+          "sha256": "e76239103a79312fc6bf5d7c83fa66d22e7019811f6d910cd70d9c3ea8c1cb50"
+        },
+        "gate3-variants.h": {
+          "bytes": 1554,
+          "object": "objects/197bf6ad0d50b391640f567342fe54e3d4b156c6463b2980ebd352adda341f10.txt",
+          "sha256": "197bf6ad0d50b391640f567342fe54e3d4b156c6463b2980ebd352adda341f10"
+        },
+        "gate4-applied.diff": {
+          "bytes": 15313,
+          "object": "objects/b79fa487dd65f9cb1e7cf74948d96f54be5a67fa59bb6f1b61c9267591ada635.txt",
+          "sha256": "b79fa487dd65f9cb1e7cf74948d96f54be5a67fa59bb6f1b61c9267591ada635"
+        },
+        "gate4-assets/run-ptx.js": {
+          "bytes": 169836,
+          "omitted": "compiled simulator asset",
+          "sha256": "779773dc2b78d939bebb9730794669e76712958904729ea45ed5affabe020abb"
+        },
+        "gate4-assets/run-ptx.wasm": {
+          "bytes": 3719075,
+          "omitted": "compiled simulator asset",
+          "sha256": "215a52a53a0ef205f1828024ae8bd217c8d251d5a2ca104c590801d96f7786ab"
+        },
+        "gate4-browser.cjs": {
+          "bytes": 9288,
+          "object": "objects/79eaa69ea71966be2c0d2901b7d5abf60e7a5129fa539d9ca06ac65c28b8239c.txt",
+          "sha256": "79eaa69ea71966be2c0d2901b7d5abf60e7a5129fa539d9ca06ac65c28b8239c"
+        },
+        "gate4-contiguous-128-1.log": {
+          "bytes": 144135,
+          "object": "objects/3a651730c15ccabbcf19afe461e8194d82801ebd4814c286a7e6149064d30e2b.txt",
+          "sha256": "3a651730c15ccabbcf19afe461e8194d82801ebd4814c286a7e6149064d30e2b"
+        },
+        "gate4-contiguous-128-2.log": {
+          "bytes": 144135,
+          "object": "objects/3a651730c15ccabbcf19afe461e8194d82801ebd4814c286a7e6149064d30e2b.txt",
+          "sha256": "3a651730c15ccabbcf19afe461e8194d82801ebd4814c286a7e6149064d30e2b"
+        },
+        "gate4-contiguous-128-3.log": {
+          "bytes": 144135,
+          "object": "objects/3a651730c15ccabbcf19afe461e8194d82801ebd4814c286a7e6149064d30e2b.txt",
+          "sha256": "3a651730c15ccabbcf19afe461e8194d82801ebd4814c286a7e6149064d30e2b"
+        },
+        "gate4-contiguous-32-1.log": {
+          "bytes": 143413,
+          "object": "objects/959a7ee04df342b46a300f3cd4ab246f7994f88dd81aac4143d605ba3a6df5b6.txt",
+          "sha256": "959a7ee04df342b46a300f3cd4ab246f7994f88dd81aac4143d605ba3a6df5b6"
+        },
+        "gate4-contiguous-32-2.log": {
+          "bytes": 143413,
+          "object": "objects/959a7ee04df342b46a300f3cd4ab246f7994f88dd81aac4143d605ba3a6df5b6.txt",
+          "sha256": "959a7ee04df342b46a300f3cd4ab246f7994f88dd81aac4143d605ba3a6df5b6"
+        },
+        "gate4-contiguous-32-3.log": {
+          "bytes": 143413,
+          "object": "objects/959a7ee04df342b46a300f3cd4ab246f7994f88dd81aac4143d605ba3a6df5b6.txt",
+          "sha256": "959a7ee04df342b46a300f3cd4ab246f7994f88dd81aac4143d605ba3a6df5b6"
+        },
+        "gate4-contiguous-32-4-cancel.log": {
+          "bytes": 29723,
+          "object": "objects/1a0de50ef08bd5d0cb1f8e6e894893eda237c0c48f4a005381d30a09d0673ea6.txt",
+          "sha256": "1a0de50ef08bd5d0cb1f8e6e894893eda237c0c48f4a005381d30a09d0673ea6"
+        },
+        "gate4-contiguous-32-5.log": {
+          "bytes": 143413,
+          "object": "objects/959a7ee04df342b46a300f3cd4ab246f7994f88dd81aac4143d605ba3a6df5b6.txt",
+          "sha256": "959a7ee04df342b46a300f3cd4ab246f7994f88dd81aac4143d605ba3a6df5b6"
+        },
+        "gate4-harness.log": {
+          "bytes": 2126,
+          "object": "objects/e358971a875e757196c5c6340bf0b22a5ac335db0a508a9958ced8dc7f1aca55.txt",
+          "sha256": "e358971a875e757196c5c6340bf0b22a5ac335db0a508a9958ced8dc7f1aca55"
+        },
+        "gate4-http.json": {
+          "bytes": 599,
+          "object": "objects/33e39cc92bce4911017befacaea9d382aa69903a36ec1764c4164295d75d6ed1.txt",
+          "sha256": "33e39cc92bce4911017befacaea9d382aa69903a36ec1764c4164295d75d6ed1"
+        },
+        "gate4-inputs.sha256": {
+          "bytes": 733,
+          "object": "objects/56bead738584adb75dff79f73dd57b06cf2d873485a441fe7231c616ac446868.txt",
+          "sha256": "56bead738584adb75dff79f73dd57b06cf2d873485a441fe7231c616ac446868"
+        },
+        "gate4-memory-samples.json": {
+          "bytes": 69240,
+          "object": "objects/1f2bb1332a611c822efd9481b151e2a7cf8e95f3cf1230797d18d973d481a4b1.txt",
+          "sha256": "1f2bb1332a611c822efd9481b151e2a7cf8e95f3cf1230797d18d973d481a4b1"
+        },
+        "gate4-plan.md": {
+          "bytes": 2954,
+          "object": "objects/48ea64200887b4734f806e10808b351adaaa51fc4bed861295dcf71267161b6a.txt",
+          "sha256": "48ea64200887b4734f806e10808b351adaaa51fc4bed861295dcf71267161b6a"
+        },
+        "gate4-platform.json": {
+          "bytes": 661,
+          "object": "objects/ddc022cca42b59f8571aac44f527c11f98db9ebf6b7290d495b91e10a2401b6e.txt",
+          "sha256": "ddc022cca42b59f8571aac44f527c11f98db9ebf6b7290d495b91e10a2401b6e"
+        },
+        "gate4-probe.cc": {
+          "bytes": 9104,
+          "object": "objects/188bec4cd2bd3174505f0f8c0c66421d112792d4491ba4167742614970cafd90.txt",
+          "sha256": "188bec4cd2bd3174505f0f8c0c66421d112792d4491ba4167742614970cafd90"
+        },
+        "gate4-results.json": {
+          "bytes": 46039,
+          "object": "objects/060d54879af991f40eca99f09965808b36a9f34703ae432a6d228134ed2cdc8d.txt",
+          "sha256": "060d54879af991f40eca99f09965808b36a9f34703ae432a6d228134ed2cdc8d"
+        },
+        "gate4-strided-32-1.log": {
+          "bytes": 144509,
+          "object": "objects/155883cd4a2df56a820d9f145c3012ddec933baa522efaf0610e85b28a87b982.txt",
+          "sha256": "155883cd4a2df56a820d9f145c3012ddec933baa522efaf0610e85b28a87b982"
+        },
+        "gate4-strided-32-2.log": {
+          "bytes": 144509,
+          "object": "objects/155883cd4a2df56a820d9f145c3012ddec933baa522efaf0610e85b28a87b982.txt",
+          "sha256": "155883cd4a2df56a820d9f145c3012ddec933baa522efaf0610e85b28a87b982"
+        },
+        "gate4-strided-32-3.log": {
+          "bytes": 144509,
+          "object": "objects/155883cd4a2df56a820d9f145c3012ddec933baa522efaf0610e85b28a87b982.txt",
+          "sha256": "155883cd4a2df56a820d9f145c3012ddec933baa522efaf0610e85b28a87b982"
+        },
+        "gate4-verification.json": {
+          "bytes": 87,
+          "object": "objects/ce5101cc0cfd2c2ad9347b897cf6a097c096bd925a720dd4d67ca203d45a9be1.txt",
+          "sha256": "ce5101cc0cfd2c2ad9347b897cf6a097c096bd925a720dd4d67ca203d45a9be1"
+        },
+        "gate4-worker.js": {
+          "bytes": 1835,
+          "object": "objects/4383bc58b9da86d2e5300a91beebd687fc599ec2d7ebcd63143490ebf3a8ef62.txt",
+          "sha256": "4383bc58b9da86d2e5300a91beebd687fc599ec2d7ebcd63143490ebf3a8ef62"
+        },
+        "gpgpu-applied.diff": {
+          "bytes": 11202,
+          "object": "objects/7f1f38235ddc7f27adef67ff857478f9c795b3f793563d17cd2d8c99d4fb8034.txt",
+          "sha256": "7f1f38235ddc7f27adef67ff857478f9c795b3f793563d17cd2d8c99d4fb8034"
+        },
+        "gpgpu-license-paths.txt": {
+          "bytes": 0,
+          "object": "objects/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "gpgpusim.config": {
+          "bytes": 5435,
+          "object": "objects/c948b38eef775f79c89b787540d5086846ca08fb4643539da2b7591e83921728.txt",
+          "sha256": "c948b38eef775f79c89b787540d5086846ca08fb4643539da2b7591e83921728"
+        },
+        "gpgpusim.seeded.config": {
+          "bytes": 5435,
+          "object": "objects/22db9028ce5326ba07ddd7974c9aa996a358cdff395fecaa1ddee5f7f2307ebb.txt",
+          "sha256": "22db9028ce5326ba07ddd7974c9aa996a358cdff395fecaa1ddee5f7f2307ebb"
+        },
+        "input-u32le.bin": {
+          "bytes": 12288,
+          "object": "objects/fac3eb8c4be2c3f65681874976fe5db828590c691fce25185cc2126ef77b0ae5.bin",
+          "sha256": "fac3eb8c4be2c3f65681874976fe5db828590c691fce25185cc2126ef77b0ae5"
+        },
+        "no-seed-config.diff": {
+          "bytes": 281,
+          "object": "objects/83ca61083fbe83ce421c2357c2408fe35eab5f2df83a87f77179e7511c3303e7.txt",
+          "sha256": "83ca61083fbe83ce421c2357c2408fe35eab5f2df83a87f77179e7511c3303e7"
+        },
+        "no-seed-configs.sha256": {
+          "bytes": 171,
+          "object": "objects/a53dd30648ec06d7ca40f66b0537aae5900484284156970c263e5d467af60228.txt",
+          "sha256": "a53dd30648ec06d7ca40f66b0537aae5900484284156970c263e5d467af60228"
+        },
+        "patches.sha256": {
+          "bytes": 308,
+          "object": "objects/128092e584bfa8ac3b914fb9c2da31751083aa32f3f90a4d2f247891d842a11a.txt",
+          "sha256": "128092e584bfa8ac3b914fb9c2da31751083aa32f3f90a4d2f247891d842a11a"
+        },
+        "provision-result.txt": {
+          "bytes": 7,
+          "object": "objects/19eaf43821a7660ec323a87c8457bf74823beb296c39f5e01aa8a683aa50f061.txt",
+          "sha256": "19eaf43821a7660ec323a87c8457bf74823beb296c39f5e01aa8a683aa50f061"
+        },
+        "provision.log": {
+          "bytes": 9889,
+          "object": "objects/1921fd82cc18d6ebf0189520f8e6ec825dfc2ab26833059242eaa2616c61de74.txt",
+          "sha256": "1921fd82cc18d6ebf0189520f8e6ec825dfc2ab26833059242eaa2616c61de74"
+        },
+        "ptxas-version.txt": {
+          "bytes": 213,
+          "object": "objects/fa907b5b2170c6af98f25e6f8e79e2d273b0985f604c905a42f2a6607a284912.txt",
+          "sha256": "fa907b5b2170c6af98f25e6f8e79e2d273b0985f604c905a42f2a6607a284912"
+        },
+        "resources.txt": {
+          "bytes": 284,
+          "object": "objects/1518db5fa6664eb5b1e5a4cd224726e4b17ab5b5c91064fcd0305ad99208f6a0.txt",
+          "sha256": "1518db5fa6664eb5b1e5a4cd224726e4b17ab5b5c91064fcd0305ad99208f6a0"
+        },
+        "result.txt": {
+          "bytes": 36,
+          "object": "objects/3007be98c517ed33d9359103f8aed6bba2bd83b6fc7f6a01fc83d35a811685b1.txt",
+          "sha256": "3007be98c517ed33d9359103f8aed6bba2bd83b6fc7f6a01fc83d35a811685b1"
+        },
+        "sources.txt": {
+          "bytes": 553,
+          "object": "objects/af64ca3678f1576dfca480a5e4b351239e97474323c34c029c8b43507b274a3f.txt",
+          "sha256": "af64ca3678f1576dfca480a5e4b351239e97474323c34c029c8b43507b274a3f"
+        },
+        "strided-ptxas.log": {
+          "bytes": 313,
+          "object": "objects/9ffc60a534e162a5fb3e2284eeae217ed1b5f1455ff400d8752b6f59f4f4aad9.txt",
+          "sha256": "9ffc60a534e162a5fb3e2284eeae217ed1b5f1455ff400d8752b6f59f4f4aad9"
+        },
+        "strided.ptx": {
+          "bytes": 729,
+          "object": "objects/a5c17834d658564060ba3390da38e05bb92ad35dbcd135a560441738e78f1b69.txt",
+          "sha256": "a5c17834d658564060ba3390da38e05bb92ad35dbcd135a560441738e78f1b69"
+        },
+        "upload-cache-source.txt": {
+          "bytes": 8901,
+          "object": "objects/73c492c2c48c3b9ae987bd252064443bfaf33b3bfa9d87b8a0d820176425d5c1.txt",
+          "sha256": "73c492c2c48c3b9ae987bd252064443bfaf33b3bfa9d87b8a0d820176425d5c1"
+        },
+        "versions.txt": {
+          "bytes": 1229,
+          "object": "objects/d40b3b85ca99b6ecff378d7315dddbdc8d711612579da6cce1d60365f22a7f0b.txt",
+          "sha256": "d40b3b85ca99b6ecff378d7315dddbdc8d711612579da6cce1d60365f22a7f0b"
+        },
+        "zstd-license-paths.txt": {
+          "bytes": 30,
+          "object": "objects/d4a2db33d1d5d5b667b2a4b6169367237031febe761492626a02c36b1d2c7dcd.txt",
+          "sha256": "d4a2db33d1d5d5b667b2a4b6169367237031febe761492626a02c36b1d2c7dcd"
+        }
+      },
+      "head": "09f41f15388fbab5d07ebc98f8d05ff36beeb93e",
+      "run": "46422344207",
+      "sha256": "94ab932d44f1dd64ac5afbd784da216dee62a065fe82b7d9ee80423809ca4c07"
+    }
+  },
+  "format": 1
+}

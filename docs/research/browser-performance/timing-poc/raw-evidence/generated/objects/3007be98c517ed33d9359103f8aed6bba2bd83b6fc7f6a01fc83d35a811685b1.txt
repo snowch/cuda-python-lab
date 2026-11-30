@@ -1,0 +1,2 @@
+stage=gate4-browser-complete
+exit=0

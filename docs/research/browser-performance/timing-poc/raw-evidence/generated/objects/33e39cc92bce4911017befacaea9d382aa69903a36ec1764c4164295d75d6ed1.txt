@@ -1,0 +1,35 @@
+[
+  {
+    "time_ms": 10645.673706,
+    "url": "/",
+    "status": 200,
+    "body_bytes": 101,
+    "encoding": "identity"
+  },
+  {
+    "url": "/favicon.ico",
+    "status": 404,
+    "body_bytes": 0
+  },
+  {
+    "time_ms": 10837.938811,
+    "url": "/gate4-worker.js",
+    "status": 200,
+    "body_bytes": 927,
+    "encoding": "gzip"
+  },
+  {
+    "time_ms": 10851.77268,
+    "url": "/run-ptx.js",
+    "status": 200,
+    "body_bytes": 38729,
+    "encoding": "gzip"
+  },
+  {
+    "time_ms": 10863.454549,
+    "url": "/run-ptx.wasm",
+    "status": 200,
+    "body_bytes": 819260,
+    "encoding": "gzip"
+  }
+]

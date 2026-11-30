@@ -1,0 +1,15 @@
+88:# In adaptive cache, we adaptively assign the remaining shared memory to L1 cache
+90:-gpgpu_adaptive_cache_config 1
+93:# L1 cache configuration
+95:-gpgpu_cache:dl1 S:4:128:64,L:T:m:L:L,A:512:64,16:0,32
+98:-gpgpu_flush_l1_cache 1
+100:-gpgpu_l1_cache_write_ratio 0
+113:# L2 cache
+114:-gpgpu_cache:dl2 S:128:128:16,L:B:m:L:X,A:192:4,32:0,32
+115:-gpgpu_cache:dl2_texture_only 0
+117:-gpgpu_perf_sim_memcpy 0
+121:-gpgpu_cache:il1 N:64:128:16,L:R:f:N:L,S:2:48,4
+124:# Note, TEX is deprected since Volta, It is used for legacy apps only. Use L1D cache instead with .nc modifier or __ldg mehtod
+125:-gpgpu_tex_cache:l1 N:4:128:256,L:R:m:N:L,T:512:8,128:2
+127:-gpgpu_const_cache:l1 N:128:64:8,L:R:f:N:L,S:2:64,4
+128:-gpgpu_perfect_inst_const_cache 1

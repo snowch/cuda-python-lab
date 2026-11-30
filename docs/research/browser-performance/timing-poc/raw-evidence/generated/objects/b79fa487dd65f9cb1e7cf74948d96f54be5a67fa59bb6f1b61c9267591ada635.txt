@@ -1,0 +1,326 @@
+diff --git a/experiment/CMakeLists.txt b/experiment/CMakeLists.txt
+index 876472d..5232aa2 100644
+--- a/experiment/CMakeLists.txt
++++ b/experiment/CMakeLists.txt
+@@ -93,7 +93,7 @@ if(COALESCING_FIXTURE)
+         target_link_options(run-ptx PRIVATE -fexceptions
+             -sALLOW_MEMORY_GROWTH=1 -sSTACK_SIZE=2097152
+             -sENVIRONMENT=worker,node -sMODULARIZE=1 -sEXPORT_NAME=createPtxSimulator
+-            -sEXPORTED_RUNTIME_METHODS=callMain
++            -sEXPORTED_RUNTIME_METHODS=callMain,HEAPU8 -sMAXIMUM_MEMORY=1073741824
+             "SHELL:--embed-file ${ptx_config}@/gpgpusim.config")
+     endif()
+ endif()
+diff --git a/workbench/run-ptx.cc b/workbench/run-ptx.cc
+index b7bef40..58f61ad 100644
+--- a/workbench/run-ptx.cc
++++ b/workbench/run-ptx.cc
+@@ -1,146 +1,180 @@
+-// Execute a single PTX teaching kernel in GPGPU-Sim's functional model.
+-#include <cmath>
++// Gate 4 browser-only bounded extension of the accepted Gate 3 probe. Fresh Worker/module per launch.
++// Generated header contains the exact two archived PTX sources; no runtime CUDA API.
++#include <array>
++#include <vector>
+ #include <cstdint>
+ #include <cstdio>
+ #include <cstdlib>
+-#include <cstring>
+-#include <exception>
++#include <limits>
+ #include <memory>
+-#include <stdexcept>
+-#include <vector>
+-
+ #include "abstract_hardware_model.h"
+ #include "cuda-sim/cuda-sim.h"
+ #include "cuda-sim/ptx_ir.h"
+ #include "gpgpu-sim/gpu-sim.h"
++#include "gpgpu-sim/shader.h"
+ #include "gpgpu_context.h"
+-#include "lower-ptx.h"
+-
+-namespace {
+-
+-constexpr std::uint32_t unwritten = 0x7FC12345;
+-
+-unsigned parse_dimension(const char *text, unsigned limit) {
+-  std::size_t consumed = 0;
+-  const auto value = std::stoul(text, &consumed);
+-  if (text[consumed] || !value || value > limit)
+-    throw std::runtime_error("Launch dimension out of range.");
+-  return value;
+-}
+-
+-std::vector<float> float_buffer(const std::string &hex) {
+-  if (hex.size() % 8 || hex.size() > 8192)
+-    throw std::runtime_error("Expected up to 1024 FP32 values.");
+-  std::vector<float> values(hex.size() / 8);
+-  for (std::size_t i = 0; i < values.size(); ++i) {
+-    const auto word = hex.substr(i * 8, 8);
+-    std::size_t end = 0;
+-    const std::uint32_t bits = std::stoul(word, &end, 16);
+-    if (end != 8) throw std::runtime_error("Invalid device buffer.");
+-    std::memcpy(&values[i], &bits, sizeof(bits));
+-  }
+-  return values;
++#include <cstring>
++#include "gate3-variants.h"
++static int fail(const char *stage) {
++  std::fprintf(stderr,"GATE3_FAIL %s\n",stage); std::fflush(stderr); return 1;
+ }
+-
+-} // namespace
+-
+-int main(int argc, const char **argv) {
+-  const bool program = argc == 9 && std::strcmp(argv[2], "program") == 0;
+-  const bool hello = (argc == 3 && std::strcmp(argv[2], "hello") == 0) ||
+-                     (program && std::strcmp(argv[3], "hello") == 0);
+-  if (argc != 2 && !hello && !program) {
+-    std::fprintf(stderr, "Usage: run-ptx '<LLVM IR>' [hello or program arguments]\n");
+-    return 2;
+-  }
+-
+-  auto blocks = hello ? 1u : 2u;
+-  auto threads = hello ? 1u : 4u;
+-  std::vector<float> input{1, 2, 3, 4, 5};
+-  std::vector<float> output(hello ? 1 : input.size());
+-  for (auto &value : output) std::memcpy(&value, &unwritten, sizeof(value));
+-  std::int32_t count = input.size();
+-
+-  std::string ptx;
+-  try {
+-    if (program) {
+-      if (!hello && std::strcmp(argv[3], "array") != 0)
+-        throw std::runtime_error("Unknown kernel profile.");
+-      blocks = parse_dimension(argv[4], 128);
+-      threads = parse_dimension(argv[5], 256);
+-      if (blocks * threads > 4096) throw std::runtime_error("Use at most 4096 threads.");
+-      input = float_buffer(argv[7]);
+-      output = float_buffer(argv[8]);
+-      count = hello ? 0 : parse_dimension(argv[6], 1024);
+-      if (output.empty() || (!hello && (count > input.size() || count > output.size())))
+-        throw std::runtime_error("The kernel arguments exceed the allocated arrays.");
++// Bounded liveness diagnostics; these snapshots are not completed-kernel metrics.
++static int progress(gpgpu_sim *gpu, kernel_info_t *grid, unsigned ticks) {
++  unsigned threads=0, ctas=0;
++  int first_core=-1;
++  auto clusters=gpu->get_simt_core_clusters();
++  for (unsigned i=0;i<gpu->get_n_simt_core_clusters();++i) {
++    threads+=clusters[i]->get_not_completed();
++    ctas+=clusters[i]->get_n_active_cta();
++    if (first_core<0 && clusters[i]->get_not_completed()) {
++      auto cores=clusters[i]->get_shader_cores();
++      const auto *cfg=gpu->getShaderCoreConfig();
++      for (unsigned j=0;j<cfg->n_simt_cores_per_cluster;++j)
++        if (cores[j]->get_not_completed()) {
++          first_core=static_cast<int>(cfg->cid_to_sid(j,i)); break;
++        }
+     }
+-    ptx = lower_ptx(argv[1], hello);
+-  } catch (const std::exception &error) {
+-    std::fprintf(stderr, "LOWERING_ERROR %s\n", error.what());
+-    return 2;
+   }
+-  std::puts("PTX_BEGIN");
+-  std::fputs(ptx.c_str(), stdout);
+-  std::puts("PTX_END");
+-
+-  setenv("PTX_SIM_MODE_FUNC", "1", 1);
++  std::printf("GATE3_PROGRESS ticks=%u core_cycles=%llu committed_insns=%llu active_ctas=%u unfinished_threads=%u next_cta=%u grid_running=%d grid_done=%d tb_latency=%u first_core=%d\n",
++      ticks,(unsigned long long)gpu->global_cycle(),
++      (unsigned long long)gpu->gpu_sim_insn,ctas,threads,
++      grid->get_next_cta_id_single(),(int)grid->running(),(int)grid->done(),
++      (unsigned)grid->m_kernel_TB_latency,first_core);
++  std::fflush(stdout);
++  return first_core;
++}
++int main(int argc, char **argv) {
++  if (argc != 4) return fail("resource-case-and-thread-arguments");
++  const bool contiguous=std::strcmp(argv[2],"contiguous")==0;
++  if (!contiguous && std::strcmp(argv[2],"strided")!=0) return fail("case");
++  const unsigned threads=std::strcmp(argv[3],"32")==0 ? 32u : std::strcmp(argv[3],"128")==0 ? 128u : 0u;
++  if (!threads || (threads==128 && !contiguous)) return fail("bounded-geometry");
++  std::printf("GATE4_THREADS %u\n",threads);
++  const char *ptx=contiguous ? contiguous_ptx : strided_ptx;
++  const std::uint32_t expected_stride=contiguous ? 1u : 32u;
++  std::printf("GATE3_CASE %s\n",argv[2]);
++  char *end = nullptr;
++  long regs = std::strtol(argv[1], &end, 10);
++  if (!end || *end || regs <= 0 || regs > 255) return fail("resource-regs");
++  setvbuf(stdout, nullptr, _IOLBF, 0);
++  setenv("PTX_SIM_MODE_FUNC", "0", 1);
+   auto *context = GPGPU_Context();
+   auto *gpu = context->gpgpu_ptx_sim_init_perf();
+-  auto *symbols = context->gpgpu_ptx_sim_load_ptx_from_string(ptx.c_str(), 1);
+-  auto *entry = symbols->lookup_function(hello ? "hello" : "runKernel");
+-  if (!entry) {
+-    std::fprintf(stderr, "The compiled PTX has no teaching kernel entry.\n");
+-    return 2;
++  if (!gpu) return fail("init-device");
++  auto *symbols = context->gpgpu_ptx_sim_load_ptx_from_string(ptx, 1);
++  if (!symbols) return fail("load-ptx");
++  auto *entry = symbols->lookup_function("probe");
++  if (!entry || !entry->is_entry_point()) return fail("entry");
++  // ptxas report for this exact PTX and SM80; zero stack/spills and no shared
++  // memory must be verified by the runner. No occupancy or SASS claims.
++  gpgpu_ptx_sim_info info{};
++  info.regs = static_cast<int>(regs);
++  entry->set_kernel_info(info);
++  // The ordinary CUDA launch performs dynamic postdominator analysis and
++  // predecode before enqueueing a grid (upstream cuda_runtime_api.cc:1020).
++  // Assembly alone does not populate inst_t::isize/op/operand metadata.
++  // This adapter bypasses that launch path, so restore its initialization.
++  const auto start_pc=entry->get_start_PC();
++  const auto *first=entry->get_instruction(start_pc);
++  if (!first) return fail("first-instruction-missing");
++  std::printf("GATE3_PREDECODE before pdom=%d valid=%d decoded_size=%u raw_size=%u\n",
++      (int)entry->is_pdom_set(),(int)first->valid(),first->isize,first->inst_size());
++  if (!entry->is_pdom_set()) {
++    entry->do_pdom();
++    entry->set_pdom();
+   }
+-
+-  // This fixed-ABI launch needs no ptxas resource report for functional execution.
+-  entry->set_kernel_info(gpgpu_ptx_sim_info{});
+-  const auto output_bytes = output.size() * sizeof(float);
+-  const auto output_address = reinterpret_cast<std::uintptr_t>(gpu->gpu_malloc(output_bytes));
+-  gpu->memcpy_to_gpu(output_address, output.data(), output_bytes);
+-
+-  // The nvptx64 ABI uses 64-bit device pointers on every simulator host.
+-  std::uint64_t p_input = 0;
+-  const std::uint64_t p_output = output_address;
+-  gpgpu_ptx_sim_arg_list_t arguments;
+-  if (hello) {
+-    arguments.emplace_back(&p_output, sizeof(p_output), 0);
+-  } else {
+-    const auto input_bytes = input.size() * sizeof(float);
+-    p_input = reinterpret_cast<std::uintptr_t>(gpu->gpu_malloc(input_bytes));
+-    gpu->memcpy_to_gpu(p_input, input.data(), input_bytes);
+-    arguments.emplace_back(&count, sizeof(count), 16);
+-    arguments.emplace_back(&p_output, sizeof(p_output), 8);
+-    arguments.emplace_back(&p_input, sizeof(p_input), 0);
+-  }
+-  auto *simulator = context->func_sim;
+-  std::unique_ptr<kernel_info_t> launch(simulator->gpgpu_opencl_ptx_sim_init_grid(
+-      entry, arguments, dim3(blocks), dim3(threads), gpu));
+-  simulator->gpgpu_cuda_ptx_sim_main_func(*launch, true);
+-  gpu->memcpy_from_gpu(output.data(), output_address, output_bytes);
+-
+-  if (program) {
+-    std::fputs("OUTPUT_HEX ", stdout);
+-    for (const auto value : output) {
+-      std::uint32_t bits;
+-      std::memcpy(&bits, &value, sizeof(bits));
+-      std::printf("%08x", static_cast<unsigned>(bits));
++  // Validate bounded instruction metadata before entering the timing engine.
++  // The first two known instructions are ld.param.u64; decode() uses
++  // pc + isize for the second instruction, so check distinct PCs and sizes.
++  if (!first->valid() || !first->isize || first->isize!=first->inst_size() ||
++      first->pc!=start_pc) return fail("first-instruction-predecode");
++  const auto *second=entry->get_instruction(start_pc+first->isize);
++  if (!second || second==first || !second->valid() || !second->isize ||
++      second->isize!=second->inst_size() ||
++      second->pc!=start_pc+first->isize) return fail("second-instruction-predecode");
++  std::printf("GATE3_PREDECODE after pdom=%d first_pc=%llu first_size=%u first_op=%d first_in=%u first_out=%u second_pc=%llu second_size=%u second_op=%d\n",
++      (int)entry->is_pdom_set(),(unsigned long long)first->pc,first->isize,
++      (int)first->op,(unsigned)first->incount,(unsigned)first->outcount,
++      (unsigned long long)second->pc,second->isize,(int)second->op);
++  std::fflush(stdout);
++  std::array<std::uint32_t,3072> input;
++  // Distinct values at every address expose incorrect source addressing.
++  for (unsigned i=0;i<input.size();++i) input[i]=i+1;
++  std::vector<std::uint32_t> output(threads,0xdeadbeefu);
++  const auto output_bytes=output.size()*sizeof(std::uint32_t);
++  auto a = reinterpret_cast<std::uintptr_t>(gpu->gpu_malloc(sizeof(input)));
++  auto b = reinterpret_cast<std::uintptr_t>(gpu->gpu_malloc(output_bytes));
++  // Same allocation order/size as #59; fail closed if address width or alignment
++  // differs. No memory capacity API or >32-bit device address used in Gate 2.
++  if (!a || !b || a%32 || b%32 ||
++      std::uint64_t(a)+sizeof(input)>std::numeric_limits<std::uint32_t>::max() ||
++      std::uint64_t(b)+output_bytes>std::numeric_limits<std::uint32_t>::max() ||
++      std::uint64_t(a)+sizeof(input)>b) return fail("address-range");
++  std::printf("GATE3_SETUP input=%llu output=%llu regs=%ld size_t=%zu\n",
++      (unsigned long long)a,(unsigned long long)b,regs,sizeof(size_t));
++  gpu->memcpy_to_gpu(a,input.data(),sizeof(input));
++  gpu->memcpy_to_gpu(b,output.data(),output_bytes);
++  const std::uint64_t input_ptr=a, output_ptr=b;
++  // Source literal, not the runtime stride argument, controls addressing.
++  const std::uint32_t stride=1,gap=2048;
++  gpgpu_ptx_sim_arg_list_t args;
++  args.emplace_back(&gap,4,20);
++  args.emplace_back(&stride,4,16);
++  args.emplace_back(&output_ptr,8,8);
++  args.emplace_back(&input_ptr,8,0);
++  // Process is disposable; on early failure do not delete an in-flight grid.
++  // The upstream OpenCL helper selects a constructor that leaves m_streamID
++  // uninitialized at this pinned revision. Timing launch uses it as a map key.
++  // This probe has no texture bindings; use the explicit-stream constructor
++  // and preserve the helper's reverse argument binding/finalization and count.
++  auto *grid=new kernel_info_t(dim3(1,1,1),dim3(threads,1,1),entry,0ULL);
++  unsigned argn=static_cast<unsigned>(args.size());
++  for (auto &arg:args) entry->add_param_data(--argn,&arg);
++  entry->finalize(grid->get_param_memory());
++  ++context->func_sim->g_ptx_kernel_count;
++  const auto uid=grid->get_uid();
++  const auto stream=grid->get_streamID();
++  if (!uid || gpu->finished_kernel()!=0) return fail("initial-uid");
++  gpu->init();
++  if (!gpu->can_start_kernel()) return fail("cannot-start");
++  gpu->set_cache_config(grid->name());
++  const auto before=gpu->global_cycle();
++  // Direct synchronous launch bypasses stream-queue/host launch latency.
++  gpu->launch(grid);
++  std::printf("GATE3_LAUNCHED uid=%u\n",uid);
++  unsigned ticks=0;
++  progress(gpu,grid,0);
++  while (gpu->active()) {
++    if (ticks>=100000u) {
++      // Full pipeline dump itself segfaulted on the previous run. Retain
++      // the bounded safe snapshot and explicit failure marker instead.
++      progress(gpu,grid,ticks);
++      return fail("event-loop-limit");
+     }
+-    std::puts("");
+-    return 0;
+-  }
+-  std::printf("OUTPUT_JSON [");
+-  const char *separator = "";
+-  for (std::size_t i = 0; i < output.size(); ++i) {
+-    const float value = output[i];
+-    std::fputs(separator, stdout);
+-    std::uint32_t bits;
+-    std::memcpy(&bits, &value, sizeof(bits));
+-    if (bits == unwritten) std::fputs("null", stdout);
+-    else if (std::isfinite(value)) std::printf("%.9g", static_cast<double>(value));
+-    else if (std::isnan(value)) std::fputs("\"NaN\"", stdout);
+-    else std::fputs(std::signbit(value) ? "\"-Infinity\"" : "\"Infinity\"", stdout);
+-    separator = ",";
++    ++ticks;
++    gpu->cycle();
++    gpu->deadlock_check();
++    if (gpu->cycle_insn_cta_max_hit()) return fail("configured-limit");
++    if (ticks==1 || ticks==10 || ticks==100 || ticks==1000 || ticks==10000)
++      progress(gpu,grid,ticks);
+   }
+-  std::puts("]");
++  gpu->deadlock_check();
++  if (gpu->cycle_insn_cta_max_hit()) return fail("configured-limit-after");
++  const auto done=gpu->finished_kernel();
++  const auto cycles=gpu->global_cycle()-before;
++  std::printf("GATE3_COMPLETION expected_uid=%u actual_uid=%u cycles=%llu ticks=%u\n",
++      uid,done,(unsigned long long)cycles,ticks);
++  if (done!=uid || !cycles || !grid->done()) return fail("completion");
++  if (gpu->finished_kernel()!=0) return fail("extra-completion");
++  gpu->print_stats(stream);
++  gpu->memcpy_from_gpu(output.data(),b,output_bytes);
++  std::printf("GATE3_OUTPUT");
++  for (auto x:output) std::printf(" %u",x);
++  std::puts("");
++  for (unsigned i=0;i<threads;++i)
++    if (output[i]!=input[i*expected_stride]+input[2048+i*expected_stride]) return fail("output-oracle");
++  gpu->update_stats();
++  delete grid;
++  std::puts("GATE3_PASS");
++  return 0;
+ }

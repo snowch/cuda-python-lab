@@ -1,0 +1,4 @@
+contiguous regs=12
+f74901363053d4494f448a09c377a24711050f64d2e0bd07feaecc916ea3802f  /home/runner/work/_temp/gpu-timing-scratch/contiguous.cubin
+strided regs=12
+ba083402f5f3dc7ca3bf0cd9f19ac4288e1cf85158aec179c0bcbb265cd1a029  /home/runner/work/_temp/gpu-timing-scratch/strided.cubin
