@@ -47,7 +47,7 @@ export function openDevice(wasmModule, compile, status, createSimulator=createMo
   const ptxModules = [];
   let bytesAllocated = 0;
   const launches = [];
-  let activePtx, launchAttempts=0;
+  let activePtx, launchAttempts=0, compileAttempts=0;
   let module;
 
   function temporary(bytes, use) {
@@ -86,7 +86,7 @@ export function openDevice(wasmModule, compile, status, createSimulator=createMo
     const key = JSON.stringify(request);
     if (!compiled.has(key)) {
       status("Compiling CUDA with Numba…");
-      const compileId=compiled.size+1;
+      const compileId=++compileAttempts;
       compiled.set(key, {...span("compile",{compileId},()=>compile(request)),compileId});
     } else mark("compileReuse",{compileId:compiled.get(key).compileId});
     const { ptx, entry, compileId } = compiled.get(key);

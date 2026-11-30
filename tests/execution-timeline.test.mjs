@@ -97,6 +97,13 @@ test('real Lesson 2 timeline: cold/warm, launch edit, requests, cache reuse, fai
     await edit(twice);await get('timeline-status').filter({hasText:'program changed'}).waitFor();
     const repeat=await run('repeated',twice,/^out = \[11.0, 22.0, 33.0\]$/,'runtimeReuse');
     assert.equal(repeat.filter(e=>e.kind==='compile').length,1);assert.equal(repeat.filter(e=>e.kind==='compileReuse').length,1);assert.equal(repeat.filter(e=>e.kind==='launch').length,2);
+    // A caught compilation failure must not reuse the correlation ID of a subsequent kernel.
+    const compileFailure=starter.replace('def main():','@cuda.jit\ndef broken(out):\n    out[0] = undefined_variable\n\ndef main():')
+      .replace(/(    kernel\[2, 2\][^\n]*)/,'    try:\n        broken[1, 1](out)\n    except Exception:\n        print("caught compile failure")\n$1');
+    await edit(compileFailure);
+    const caught=await run('caught-compile-failure',compileFailure,/caught compile failure[\s\S]*out = \[11.0, 22.0, 33.0\]/,'runtimeReuse');
+    assert.deepEqual(caught.filter(e=>e.kind==='compile').map(e=>[e.compileId,e.outcome]),[[1,'failed'],[2,'ok']]);
+    assert.equal(caught.find(e=>e.kind==='launch').compileId,2);
     const staged='from numba_cuda_mlir import cuda\nimport numpy as np\nx = cuda.device_array(3, dtype=np.float32)\nx.copy_to_device(np.array([4,5,6], dtype=np.float32))\nprint(x.copy_to_host().tolist())\n';
     await edit(staged);
     const noLaunch=await run('staged-no-launch',staged,/^\[4.0, 5.0, 6.0\]$/,'runtimeReuse');
