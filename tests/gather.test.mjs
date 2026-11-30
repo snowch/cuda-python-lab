@@ -65,6 +65,7 @@ test('gather compares dependencies on a phone and preserves both saved notes acr
   const tile=(group,i)=>get('gather-'+group).locator(`[data-index="${i}"]`);
   const reveal=get('gather-reveal').locator('summary');
   const prompt=()=>get('prediction-prompt').innerText();
+  await get('gather-question').waitFor();
   assert.ok(await get('gather-question').isVisible());
   assert.ok(await get('run').isVisible());
   assert.equal(await get('gather-outputs').isVisible(),false);

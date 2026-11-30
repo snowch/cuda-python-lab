@@ -1,3 +1,4 @@
+import {observedLaunchMarkup} from './cuda-inspector.mjs';
 import {softmaxMarkup,softmaxConsole,mountSoftmax} from './softmax-trace.mjs';
 import {gatherMarkup,gatherConsole,mountGather} from './gather-trace.mjs';
 import {stencilMarkup,stencilConsole,mountStencil} from './stencil-trace.mjs';
@@ -486,6 +487,7 @@ function showLesson(slug) {
         <p class="editor-note" id="runtime-previous-note" hidden>Previous program output is shown. The current program has not run.</p>
         <pre id="run-output" tabindex="0" aria-label="Program output" hidden></pre>
         ${vectorAdd ? '<p id="map-observed" role="status" hidden></p>' : gridStride ? '<p id="stride-observed" role="status" hidden></p>' : transfers ? '<p id="transfer-observed" role="status" hidden></p>' : coalescing ? '<p id="coalescing-observed" role="status" hidden></p>' : divergence ? divergenceConsole : reduction ? reductionConsole : histogram ? histogramConsole : scan ? scanConsole : tiled ? tiledConsole : matmul ? matmulConsole : softmax ? softmaxConsole : gather ? gatherConsole : stencil ? stencilConsole : precision ? precisionConsole : ""}
+        ${vectorAdd ? observedLaunchMarkup : ""}
         <div id="runtime-recovery" hidden><p class="editor-note" id="runtime-recovery-note">Choose Reload lesson while online to load the current runner files. The page saves your code and prediction first. After the lesson reloads, click Run.</p><button class="button primary" id="reload-runner-files" type="button">Reload lesson</button><details id="runtime-error-details"><summary>File download details</summary><pre id="runtime-error" tabindex="0" role="region" aria-label="Runner file error"></pre></details></div>
         ${firstValue ? "" : `<div class="result-links" role="group" aria-label="Experiment context">
           <button type="button" class="trace-link" id="compare-prediction" aria-controls="prediction">Review prediction</button>
@@ -809,7 +811,7 @@ function showLesson(slug) {
   } else if (mapped) {
     const mountMap = gridStride ? mountGridStride : mountThreadMapper;
     viewTrace=mountMap({root:find('trace-title').closest('section'),starter:()=>starter,
-      practical:find(gridStride?'stride-proposal':'map-inputs'),observation:find(gridStride?'stride-observed':'map-observed'),
+      practical:find(gridStride?'stride-proposal':'map-inputs'),observation:find(gridStride?'stride-observed':'map-observed'),launchPanel:find('observed-launch-panel'),
       source:()=>editor.source,fixture:()=>fixture,runState:runner.read,
       canApply:view.guide.canApply,apply:view.guide.applyProgram,undoControl:find('undo-prepare'),
       onApplied:()=>view.guide.forCase('explore'),

@@ -2,7 +2,9 @@ import {coverage,describeCellObservation,locateThread,mapPrediction,vectorProgra
 import {renderPythonLines} from './editor.mjs';
 import {splitProgram} from './host-program.mjs';
 import {visualSelection,drawThreads} from './visual-selection.mjs';
-import {inspectorIntroduction,inspectorFields,renderInspector} from './cuda-inspector.mjs';
+import {inspectorIntroduction,inspectorFields,renderInspector,renderObservedLaunches} from './cuda-inspector.mjs';
+
+import {observationState} from './launch-observation.mjs';
 
 export const mapperMarkup=`<section class="value-trace thread-map" aria-labelledby="trace-title">
   <header><h2 id="trace-title" tabindex="-1">Give each addition a thread</h2>
@@ -31,7 +33,7 @@ export const mapperMarkup=`<section class="value-trace thread-map" aria-labelled
 
 export const mapperPractical=`<div id="map-inputs">
   <h3>Change the launch and test a missing write</h3>
-  <ol id="map-small-tasks" hidden><li>Predict the three sums, then Run the three-element starter.</li><li>Choose <strong>1 × 4</strong>, select <strong>Apply edits to Python</strong>, predict the output, then select <strong>Run</strong>. The same four global indices are grouped differently. Does the printed array change?</li><li>Choose <strong>1 × 2</strong>, select <strong>Apply edits to Python</strong>, predict the output, then select <strong>Run</strong>. Which output still has its initial value because it has no launched owner?</li></ol>
+  <ol id="map-small-tasks" hidden><li>Predict the three sums, then Run the three-element starter.</li><li>Choose <strong>1 × 4</strong>, select <strong>Apply edits to Python</strong>, predict the output, then select <strong>Run</strong>. The same four global indices are grouped differently. Does the printed array change?</li><li>Choose <strong>1 × 2</strong>, select <strong>Apply edits to Python</strong>, predict the output, then select <strong>Run</strong>. Which output still has its initial value because it has no launched owner?</li><li>After each run, open <strong>Launches observed by the functional runner</strong> in the Console. Compare its grid and block dimensions with the source prediction. Which two launches have the same number of logical threads but different groups?</li></ol>
   <div id="map-small-launch" class="inspector-launch-options" role="group" aria-label="Choose a launch to prepare" hidden></div>
   <ol id="map-legacy-tasks"><li>Choose a 33-element starter case. Compare 2 × 32 with 3 × 16. Apply each launch, predict the last output value and its source owner, then run it.</li>
   <li>Try 1 × 32. Choose opposite last inputs so their sum is zero. Start output at zero, apply and run. Can the printed zero alone prove a write?</li>
@@ -44,7 +46,7 @@ export const mapperPractical=`<div id="map-inputs">
   <button type="button" class="trace-link" id="map-undo" hidden>Review undo scope</button>
 </div>`;
 
-export function mountThreadMapper({root,practical,observation,starter,fixture,source,runState,canApply,apply,undoControl,reviewUndo,onPredictionContext,onApplied}) {
+export function mountThreadMapper({root,practical,observation,launchPanel,starter,fixture,source,runState,canApply,apply,undoControl,reviewUndo,onPredictionContext,onApplied}) {
   const el=id=>root.querySelector('#'+id)??practical.querySelector('#'+id);
   const launch=el('map-launch'), pair=el('map-pair'), initial=el('map-initial');
   let current, programs, caseId, lastText, selection='element', index=0, lines;
@@ -75,7 +77,8 @@ export function mountThreadMapper({root,practical,observation,starter,fixture,so
     lines=renderPythonLines(splitProgram(p.source).kernel.trimEnd()+'\n\n# Host launch\n'+p.launch,code);
   }
   function observe() {
-    const {busy,failure,result:r}=runState();
+    const state=runState(), {busy,failure,result:r}=state;
+    if(launchPanel)renderObservedLaunches(launchPanel,observationState(state,source(),caseId),current);
     let message='';
     if(current&&!busy&&!failure&&!r?.error&&r?.source===source()&&r.caseId===caseId&&r.status==='Ran in GPGPU-Sim.'){
       const match=/^out = (\[[^\n]*\])$/.exec(r.output);let values;

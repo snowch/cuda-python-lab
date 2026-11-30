@@ -830,3 +830,8 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
 .inspector-local dt { min-width:0; overflow-wrap:anywhere; }
 .inspector-local dd { font-weight:600; flex-shrink:0; }
 @media(min-width:800px) { .inspector-values.inspector-local { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+
+/* Functional launch records: compact, wrapped, ordered by actual launch. */
+.observed-launch-list { padding-inline-start: 1.5rem; }
+.observed-launch-list li { margin-block: .4rem; overflow-wrap:anywhere; }
+.observed-launch-list li span { display:block; }

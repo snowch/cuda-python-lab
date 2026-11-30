@@ -1,4 +1,5 @@
 import createModuleSimulator from "./runtime/gpgpu-sim.mjs";
+import {normalizeDimensions,launchRecord,snapshotLaunches} from "./launch-observation.mjs";
 
 const encode = (value) => new TextEncoder().encode(value + "\0");
 const bufferLimit = 8 * 1024 * 1024;
@@ -33,7 +34,7 @@ export function compatiblePtx(ptx) {
       });
 }
 
-export function openDevice(wasmModule, compile, status) {
+export function openDevice(wasmModule, compile, status, createSimulator=createModuleSimulator) {
   const trace = [];
   function log(line) {
     trace.push(line);
@@ -43,7 +44,7 @@ export function openDevice(wasmModule, compile, status) {
   const compiled = new Map();
   const ptxModules = [];
   let bytesAllocated = 0;
-  let launched = 0;
+  const launches = [];
   let activePtx;
   let module;
 
@@ -90,7 +91,7 @@ export function openDevice(wasmModule, compile, status) {
       }
       trace.length = 0;
       activePtx = undefined;
-      module = createModuleSimulator({ wasmModule, print: log, printErr: log });
+      module = createSimulator({ wasmModule, print: log, printErr: log });
       if (temporary(encode(compatiblePtx(ptx)), (pointer) => module._load_module(pointer))) {
         throw new Error("GPGPU-Sim rejected the compiled PTX.");
       }
@@ -138,11 +139,13 @@ export function openDevice(wasmModule, compile, status) {
       return buffer.data.slice();
     },
     launch(json) {
-      const { source, kernel, signature, args, grid, block } = JSON.parse(json);
+      const { source, kernel, signature, args, grid:requestedGrid, block:requestedBlock } = JSON.parse(json);
+      const grid = normalizeDimensions(requestedGrid), block = normalizeDimensions(requestedBlock);
       const product = (values) => values.reduce((n, part) => n * part, 1);
       if (product(block) > 1024 || product(grid) * product(block) > maxThreads) {
         throw new Error("Launch up to 1,024 threads per block and 4,096 threads per browser launch.");
       }
+      const record = launchRecord(launches.length+1,kernel,grid,block);
       try {
         const entry = linked({ source, kernel, signature });
         const slots = args.flatMap((arg) => arg.buffer === undefined ? [arg] : [
@@ -156,7 +159,7 @@ export function openDevice(wasmModule, compile, status) {
         const result = temporary(encode(entry), (label) => temporary(packet, (pointer) =>
           module._launch_kernel(label, pointer, pointer + 8 * count, pointer + 12 * count, count, ...grid, ...block)));
         if (result) throw new Error("GPGPU-Sim could not launch this kernel.");
-        launched++;
+        launches.push(record);
       } catch (error) {
         if (!(error instanceof WebAssembly.RuntimeError)) throw error;
         const report = trace.filter((line) => line.trim()).slice(-6).join("\n").slice(0, 1800);
@@ -169,7 +172,7 @@ export function openDevice(wasmModule, compile, status) {
       buffers.length = 0; compiled.clear(); ptxModules.length = 0;
     },
     report() {
-      return { ptx: ptxModules.join("\n"), launched };
+      return { ptx: ptxModules.join("\n"), launched:launches.length, launchReport:snapshotLaunches(launches) };
     },
   };
 }

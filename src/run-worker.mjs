@@ -20,7 +20,7 @@ async function initialise() {
   ]);
   return { execute: python.runPython(host + "\nrun_program"), compile, python, wasmModule };
 }
-self.onmessage = async ({data:{type,source,filename}}) => {
+self.onmessage = async ({data:{type,source,filename,runId}}) => {
   try {
     status(runtime ? "Preparing the CUDA program…" : "Loading Python, the compiler, and GPGPU-Sim…");
     activeRuntime = await (runtime ??= initialise().catch(error => {runtime=undefined;const failure=new Error(String(error.message??error));failure.runtimeLoad=true;throw failure;}));
@@ -28,13 +28,13 @@ self.onmessage = async ({data:{type,source,filename}}) => {
     const {execute,compile,python,wasmModule} = activeRuntime;
     device = openDevice(wasmModule, compile, status);
     const result = JSON.parse(execute(source, filename, device));
-    const report = device.report();
+    const {launchReport,...report} = device.report();
     device.dispose();device=undefined;
     // Release Python references to the finished program; the toolchain stays ready.
     python.runPython('import gc\ngc.collect()');
-    postMessage({...result,...report,programError:Boolean(result.error),wasmBytes:memoryBytes()});
+    postMessage({...result,...report,runId,...(result.error?{}:{launchReport}),programError:Boolean(result.error),wasmBytes:memoryBytes()});
   } catch(error) {
     device?.dispose();device=undefined;
-    postMessage({error:error.message,runtimeLoad:Boolean(error.runtimeLoad),wasmBytes:memoryBytes()});
+    postMessage({error:error.message,runId,runtimeLoad:Boolean(error.runtimeLoad),wasmBytes:memoryBytes()});
   }
 };
