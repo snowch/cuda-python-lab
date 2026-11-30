@@ -1,0 +1,71 @@
+{
+  "fixture": "passed",
+  "browser": "156.0.8078.79",
+  "negative": {
+    "theme": null,
+    "width": 320,
+    "pageOverflow": 188,
+    "geometry": [
+      {
+        "selector": "#task-action",
+        "visible": false,
+        "hidden": false,
+        "disabled": false,
+        "closed": [
+          "details"
+        ],
+        "top": 42,
+        "height": 18,
+        "text": "Required text"
+      }
+    ],
+    "clipping": [
+      {
+        "element": "pre",
+        "text": "012345678901234567890123456789",
+        "excess": 135,
+        "overflow": "auto",
+        "kind": "local-scroll"
+      },
+      {
+        "element": "button",
+        "text": "Long label that cannot fit",
+        "excess": 61,
+        "overflow": "hidden",
+        "kind": "clipped"
+      }
+    ],
+    "scrollY": 0,
+    "focus": "body",
+    "reducedMotion": false
+  },
+  "positive": {
+    "theme": null,
+    "width": 320,
+    "pageOverflow": 0,
+    "geometry": [
+      {
+        "selector": "#task-action",
+        "visible": true,
+        "hidden": false,
+        "disabled": false,
+        "closed": [],
+        "top": 8,
+        "height": 18,
+        "text": "Required text"
+      }
+    ],
+    "clipping": [
+      {
+        "element": "pre",
+        "text": "012345678901234567890123456789",
+        "excess": 135,
+        "overflow": "auto",
+        "kind": "local-scroll"
+      }
+    ],
+    "scrollY": 0,
+    "focus": "body",
+    "reducedMotion": false
+  }
+}
