@@ -1,0 +1,95 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {readFile} from 'node:fs/promises';
+import {lessons} from '../src/course.mjs';
+import {makeNotebook} from '../src/notebook.mjs';
+import {launchStatistics} from '../src/cuda-inspector.mjs';
+import {coverage,locateThread,mapPrediction,vectorPrograms} from '../src/thread-map-model.mjs';
+import {standaloneProgram} from '../src/host-program.mjs';
+import {launchChromium,serveBuild,reviewPreparation} from './browser-support.mjs';
+const lesson=lessons['vector-add'],fixture=lesson.cases.find(c=>c.id==='three');
+const kernel=await readFile(new URL('../src/kernels/vector-add.py',import.meta.url),'utf8');
+const starter=standaloneProgram(kernel,fixture);
+
+test('three-element inspector preserves legacy slots and enumerates all logical owners independently',()=>{
+  assert.deepEqual(lesson.cases.map(c=>c.id),['partial-32','partial-16','exact-32','three']);
+  assert.equal(lesson.defaultCaseId,'three');assert.deepEqual(fixture.expected,[11,22,33]);
+  const programs=vectorPrograms(starter,fixture);assert.equal(programs.size,12);assert.ok(programs.has(starter));assert.ok(!programs.has(starter+'# unknown'));
+  for (const p of programs.values()){
+    const owners=[],out=Array(3).fill(p.initial);
+    for(let b=0;b<p.blocks;b++)for(let t=0;t<p.width;t++){
+      const i=owners.length;owners.push([b,t]);if(i<3)out[i]=p.a[i]+p.b[i];
+      const c=locateThread(p,'thread',i);assert.deepEqual([c.block,c.local,c.index,c.guard],[b,t,i,i<3]);
+    }
+    for(let i=0;i<3;i++){
+      const c=locateThread(p,'element',i);assert.deepEqual([c.block,c.local],owners[i]??[null,null]);assert.equal(c.modeled,out[i]);
+    }
+    const fields=launchStatistics(p);assert.deepEqual(fields.grid,[p.blocks,1,1]);assert.deepEqual(fields.block,[p.width,1,1]);assert.equal(fields.launched,owners.length);assert.equal(fields.inBounds,Math.min(owners.length,3));assert.equal(fields.skips,Math.max(owners.length-3,0));
+    assert.equal(coverage(p).uncovered,Math.max(3-owners.length,0));
+  }
+});
+
+test('tiny notebook prerequisite order and single actual-source prediction cover every recognized launch and custom edits',async()=>{
+  const runtime=await readFile(new URL('../src/notebook-runtime.py',import.meta.url),'utf8');
+  const variants=vectorPrograms(starter,fixture);
+  for(const program of [...variants.keys(),starter+'# custom\n']){
+    const book=makeNotebook({slug:'vector-add',lesson,kernel,source:program,fixture,runtime});
+    const first=book.cells[0].source,question=mapPrediction(variants.get(program));
+    const prediction=first.indexOf('**Predict the output of your exported program.**');
+    assert.ok(prediction>0);
+    for(const definition of ['A block groups threads','the grid is all blocks','Streaming multiprocessors (SMs)','local thread numbers restart','cuda.blockIdx.x','cuda.blockDim.x','cuda.threadIdx.x','cuda.grid(1)','The bounds guard','no launched owner','fixed 2 × 2 starter example, not a description of your exported program']){
+      const at=first.indexOf(definition);assert.ok(at>=0&&at<prediction,definition);
+    }
+    assert.equal(first.match(/\*\*Predict the output of your exported program\.\*\*/g).length,1);
+    assert.doesNotMatch(first,/Predict for the starter case|bounds check above/);
+    assert.ok(first.slice(prediction).includes(question.question));assert.ok(first.slice(prediction).includes(question.evidence));
+    assert.equal(book.cells.find(c=>c.metadata.cuda_lab?.task==='exported').source,'%%experiment vector-add three exported\n'+program);
+    if(!variants.has(program))assert.match(first.slice(prediction),/outside the ownership model/);
+    else {const v=variants.get(program);assert.ok(first.slice(prediction).includes(`${v.blocks} ${v.blocks===1?'block':'blocks'} × ${v.width} threads`));assert.ok(first.slice(prediction).includes(`Output starts at ${v.initial}`));}
+    assert.equal(book.cells.filter(c=>c.cell_type==='markdown'&&c.source.includes('From Lesson 1 to three additions')).length,1);
+  }
+});
+
+test('fresh tiny lesson teaches before inspection; changing launch, notes and source gate remain exact',async t=>{
+  const url=await serveBuild(t),browser=await launchChromium(t),page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,reducedMotion:'reduce'});
+  await page.goto(url+'#lesson/vector-add');const get=id=>page.locator('#'+id);
+  const editor=page.getByRole('textbox',{name:'Python program source'});await editor.waitFor();await get('map-foundations').waitFor();
+  assert.equal(await get('case').inputValue(),'3');assert.equal(await get('map-blocks').locator('button').count(),4);
+  assert.match(await get('map-foundations').innerText(),/block.*group of threads[\s\S]*grid.*all the blocks[\s\S]*local thread numbers[\s\S]*SMs[\s\S]*cuda\.blockIdx\.x[\s\S]*cuda\.grid\(1\)[\s\S]*bounds guard/);
+  assert.equal(await get('map-foundations').locator('details').count(),0);
+  assert.equal(await get('map-diagnostic').evaluate(el=>el.open),false);
+  await get('map-blocks').locator('[data-index="2"]').tap();assert.match(await get('map-equation').innerText(),/1 × 2 \+ 0 = 2/);
+  assert.match(await get('map-cells').innerText(),/a\[2\] = 3.*b\[2\] = 30.*out\[2\] ← 33/s);
+  await get('map-blocks').locator('[data-index="2"]').press('ArrowRight');assert.match(await get('map-guard').innerText(),/false.*skips both reads/);
+  assert.equal(await get('map-array').locator('[aria-pressed="true"]').count(),0);
+  assert.match(await get('inspector-focus-title').innerText(),/Selected logical thread/);
+  assert.deepEqual(await get('inspector-values').locator('dd').allTextContents(),['1','2','1','3','3','false']);
+  assert.equal(await get('inspector-no-owner').isVisible(),false);
+  await get('prediction').fill('Three sums; fourth thread skips.');
+  const source=async()=>{await get('editor-tools').evaluate(el=>el.open=true);const [d]=await Promise.all([page.waitForEvent('download'),get('download-source').click()]);const actual=await readFile(await d.path(),'utf8');await get('editor-tools').evaluate(el=>el.open=false);return actual;};
+  const task=await get('map-small-tasks').locator('li').allInnerTexts();
+  for(const [i,launch] of [[1,'1 × 4'],[2,'1 × 2']])assert.ok(task[i].includes(`Choose ${launch}, select Apply edits to Python, predict the output, then select Run.`));
+  const original=await source();assert.equal(original,starter);
+  await get('map-small-launch').getByRole('button',{name:'1 × 4',exact:true}).click();
+  assert.match(await get('map-preview').innerText(),/kernel\[1, 4\]/);assert.equal(await source(),original);
+  assert.match(await get('inspector-launch').innerText(),/kernel\[2, 2\]/);
+  await get('map-apply').click();await get('prediction-prompt').filter({hasText:'1 block × 4'}).waitFor();
+  const regrouped=await source();assert.equal(regrouped,starter.replace('kernel[2, 2]','kernel[1, 4]'));
+  await get('map-small-launch').getByRole('button',{name:'1 × 2',exact:true}).click();
+  assert.match(await get('map-preview').innerText(),/kernel\[1, 2\]/);assert.equal(await source(),regrouped);
+  await get('map-apply').click();await get('prediction-prompt').filter({hasText:'1 block × 2'}).waitFor();
+  assert.equal(await source(),starter.replace('kernel[2, 2]','kernel[1, 2]'));
+  await get('map-array').locator('[data-index="2"]').tap();assert.match(await get('map-equation').innerText(),/no launched owner/);assert.match(await get('map-cells').innerText(),/stays 0/);
+  assert.equal(await get('inspector-focus-title').innerText(),'Selected output 2 · no launched owner');
+  assert.equal(await get('inspector-values').isVisible(),false);assert.equal(await get('inspector-values').locator('dd').count(),0);
+  assert.match(await get('inspector-no-owner').innerText(),/No thread-local coordinates or guard were evaluated/);
+  await get('inspector-statistics').locator('summary').click();assert.match(await get('inspector-launch-values').innerText(),/Threads per block\s*2/);
+  await reviewPreparation(page);await get('undo-prepare').click();await get('prediction-prompt').filter({hasText:'1 block × 4'}).waitFor();assert.equal(await source(),regrouped);
+  await get('editor-tools').evaluate(el=>el.open=true);await get('restore').click();await get('prediction-prompt').filter({hasText:'2 blocks × 2'}).waitFor();assert.equal(await source(),starter);
+  assert.equal(await get('prediction').inputValue(),'Three sums; fourth thread skips.');
+  await editor.press('Control+a');await page.keyboard.insertText(starter+'# custom\n');await get('map-unavailable').waitFor();assert.equal(await get('map-body').isVisible(),false);assert.ok(await get('run').isVisible());
+  await get('editor-tools').evaluate(el=>el.open=true);await get('restore').click();await get('map-foundations').waitFor();
+  await get('case').selectOption('0');await get('map-legacy-intro').waitFor();assert.equal(await get('map-blocks').locator('button').count(),64);
+  await get('case').selectOption('3');await get('map-foundations').waitFor();assert.equal(await get('prediction').inputValue(),'Three sums; fourth thread skips.');
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
+});

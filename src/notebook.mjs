@@ -1,3 +1,4 @@
+import {mapPrediction,vectorPrograms} from "./thread-map-model.mjs";
 import {transposePrediction} from "./coalescing-model.mjs";
 import {caseQuestion, edits, gatherQuestion, gatherVariant, guides, precisionQuestion, precisionVariant, softmaxQuestion, softmaxVariant, stencilQuestion, stencilVariant, variant} from "./guided-experiments.mjs";
 import {standaloneProgram} from "./host-program.mjs";
@@ -14,6 +15,7 @@ function objective(slug, fixture, changes) {
   const prints = [];
   for (const edit of changes) {
     switch (edit) {
+      case "tinyTwo": values = [11,22,0]; break;
       case "write73": values = [73]; break;
       case "originalHost": prints.push(buffers.out.values); break;
       case "bytes": prints.push([buffers.x.values.length * 4, buffers.y.values.length * 4, expected.length * 4]); break;
@@ -73,6 +75,17 @@ export function makeNotebook({slug, lesson, kernel, source, fixture, selectedTas
     return code(`%%experiment ${slug} ${caseId} ${taskId}\n${body}`, {cuda_lab:{case:caseId, task:taskId}});
   }
   const exportedStarter = standaloneProgram(kernel,fixture);
+  const vectorFoundations = slug === "vector-add" ? `## From Lesson 1 to three additions (fixed worked example)
+
+In Lesson 1, one GPU thread ran the kernel. For three additions, use input arrays a = [1, 2, 3] and b = [10, 20, 30], output out initially [0, 0, 0], and array length n = 3. A block groups threads; the grid is all blocks in a launch. The first launch bracket counts blocks and the second counts threads per block: \`kernel[2, 2](a, b, out, 3)\` launches 2 blocks of 2 threads. The CPU launches the grid on the GPU. Streaming multiprocessors (SMs) execute blocks; more than one block can be resident on one SM if resources permit. Blocks may execute at different times. Placement does not determine logical indices.
+
+Block numbers start at zero; local thread numbers restart at zero in each block. Local thread 0 occurs twice, so using just its local number duplicates work on position 0. In this one-dimensional example (x direction), \`cuda.blockIdx.x\` is the block number, \`cuda.blockDim.x\` the threads per block, and \`cuda.threadIdx.x\` the local thread number. Count earlier threads and add the local number: \`i = cuda.blockIdx.x * cuda.blockDim.x + cuda.threadIdx.x\`. Block 1, local thread 0, gives 1 × 2 + 0 = 2. \`cuda.grid(1)\` calculates this index; 1 means one-dimensional indexing, not one thread or block.
+
+The four launched threads have indices 0–3; the three array positions have indices 0–2. The bounds guard \`i < n\` allows valid threads to read a[i], b[i] and write their sum to out[i]. Thread 3 fails the guard and accesses neither input nor output. With too few launched threads, an output can have no launched owner at all: no thread evaluates its guard for that position.
+
+This is the fixed 2 × 2 starter example, not a description of your exported program if you changed its launch, inputs or kernel. Predict using the actual source and case below.
+
+` : "";
   let exportedPrediction = slug === "coalescing"
     ? '**Predict the output of your exported program.** ' + transposePrediction(fixture.scalars.rows,fixture.scalars.cols,
       source===exportedStarter?"starter":source===variant(exportedStarter,["column"])?"slice":"custom") +
@@ -82,6 +95,10 @@ export function makeNotebook({slug, lesson, kernel, source, fixture, selectedTas
       : slug === "reduction" && source !== exportedStarter
         ? "**Predict the output of your exported program.** Does your edited program still produce one partial per block? Inspect its inputs, launch and synchronization before predicting its result."
         : predict(fixture);
+  if (slug === "vector-add" && fixture.id === "three") {
+    const context = mapPrediction(vectorPrograms(exportedStarter,fixture).get(source));
+    exportedPrediction = "**Predict the output of your exported program.** " + context.question + " " + context.evidence;
+  }
   if (slug === "softmax" && source !== exportedStarter) {
     exportedPrediction = "**Predict the output of your exported program.** " +
       softmaxQuestion(softmaxVariant(source,exportedStarter),lesson,fixture) + "\n\n" + predict(fixture);
@@ -103,7 +120,7 @@ export function makeNotebook({slug, lesson, kernel, source, fixture, selectedTas
     ? "Float32 exponentials and parallel sums can round slightly differently. Each probability has absolute tolerance 1e-7 plus relative tolerance 1e-5 times the reference magnitude. Stable row sums must be within 2e-6 of one."
     : "These small integer or exactly representable float32 fixture results use zero absolute and relative tolerance.";
   const cells = [
-    markdown(`# ${lesson.title}\n\n${lesson.summary}\n\n**Your exported case** · ${fixture.label}\n\n${exportedPrediction}\n\nRun **Set up this notebook** once per kernel session. Then run **Your exported program**, or go straight to a numbered experiment. Each program cell contains its own kernel, inputs and launch. Shift+Enter runs that cell and checks that run’s returned array. The first line names the lesson, case and task. Leave it in place when editing Python below it.\n\nEach numbered task opens with its own starting code, including any required earlier edits. If the task calls for a change, running this code checks the starting result. Make the edit and rerun the cell to check the changed program. To switch cases, run the cell under that case’s heading. To keep two versions, duplicate the cell before editing. Output belongs to the last execution of that cell. Rerun after each edit.`),
+    markdown(`# ${lesson.title}\n\n${lesson.summary}\n\n**Your exported case** · ${fixture.label}\n\n${vectorFoundations}${exportedPrediction}\n\nRun **Set up this notebook** once per kernel session. Then run **Your exported program**, or go straight to a numbered experiment. Each program cell contains its own kernel, inputs and launch. Shift+Enter runs that cell and checks that run’s returned array. The first line names the lesson, case and task. Leave it in place when editing Python below it.\n\nEach numbered task opens with its own starting code, including any required earlier edits. If the task calls for a change, running this code checks the starting result. Make the edit and rerun the cell to check the changed program. To switch cases, run the cell under that case’s heading. To keep two versions, duplicate the cell before editing. Output belongs to the last execution of that cell. Rerun after each edit.`),
     markdown(`## Set up this notebook\n\nUse a Python 3 IPython kernel in Jupyter or Colab. Reading the file and inspecting the references work offline. Executing CUDA programs needs an NVIDIA GPU and a working native backend. In Colab, choose **Runtime → Change runtime type → GPU** if one is available. For local Linux or Jetson, select the kernel for your CUDA environment.\n\nRun the setup cell below to see the Python, architecture, compiler, driver, runtime and device it detects. For a fresh compatible CUDA 12 environment, review the package plan first in a separate cell:\n\n\`\`\`python\n%pip install --dry-run "numba-cuda-mlir[cu12]==0.6.0" "numpy>=1.26,<2.5"\n\`\`\`\n\nIf the plan fits your environment, repeat without \`--dry-run\`, restart the kernel and rerun setup. Installation needs package access or an offline wheelhouse. On Jetson, record JetPack and check the ARM64 wheels against your Python and system CUDA versions before installing. A compatible wheel alone does not establish device support.\n\nTo recover a starting program, run \`print(lab_start("CASE", "TASK"))\` in a new cell, using the two IDs after the lesson name on its first line. Copy the printed Python into a duplicate of the program cell. Your original edits stay in place.`),
     code(`# Register the offline experiment runner and check this environment.\n${runtime.trimEnd()}\n\nLAB = json.loads(${JSON.stringify(JSON.stringify(catalog))})\nget_ipython().register_magic_function(run_experiment, "cell", "experiment")\nNATIVE_READY = lab_preflight()\n`, {jupyter:{source_hidden:true}, collapsed:true, tags:["setup"]}),
     markdown(`## Your exported program\n\n**${fixture.label}** · \`${fixture.id}\`\n\n${catalog.selectedTask ? "Selected task at export: **" + phases.find(t => t.id === catalog.selectedTask).title + "**. " : ""}This copy contains the open editor text, including host changes. Recognized legacy CUDA imports are adapted for the native backend. The numbered experiments and starter cases use course source. Other saved case edits stay in your browser. Use **Editor tools → Export all learner work** there for a full backup.\n\nThe checker compares a recognized program with its case reference. For custom code it shows a starter comparison and leaves the custom objective unassessed. Shape and dtype must match exactly. ${tolerance} To supply a result, assign the returned NumPy array to \`actual\` in the program.`),

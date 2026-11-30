@@ -1,0 +1,800 @@
+{
+  "commit": "a1afb7ed2a392bf2e07faaa05f9a8dec33d7aa42",
+  "matrix": [
+    {
+      "width": 320,
+      "theme": "light",
+      "beforeHeight": null,
+      "fresh": {
+        "width": 320,
+        "root": 320,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 286,
+        "sourceWidth": 286,
+        "localHeight": 100.171875,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "guard": {
+        "width": 320,
+        "root": 320,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 286,
+        "sourceWidth": 286,
+        "localHeight": 100.171875,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "regroup": {
+        "width": 320,
+        "root": 320,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 286,
+        "sourceWidth": 286,
+        "localHeight": 100.171875,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "missing": {
+        "width": 320,
+        "root": 320,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 286,
+        "sourceWidth": 286,
+        "localHeight": 0,
+        "localVisible": false,
+        "localFieldCount": 0,
+        "localOverflow": [],
+        "focusTitle": "Selected output 2 · no launched owner"
+      },
+      "violations": []
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "beforeHeight": null,
+      "fresh": {
+        "width": 320,
+        "root": 320,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 286,
+        "sourceWidth": 286,
+        "localHeight": 100.171875,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "guard": {
+        "width": 320,
+        "root": 320,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 286,
+        "sourceWidth": 286,
+        "localHeight": 100.171875,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "regroup": {
+        "width": 320,
+        "root": 320,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 286,
+        "sourceWidth": 286,
+        "localHeight": 100.171875,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "missing": {
+        "width": 320,
+        "root": 320,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 286,
+        "sourceWidth": 286,
+        "localHeight": 0,
+        "localVisible": false,
+        "localFieldCount": 0,
+        "localOverflow": [],
+        "focusTitle": "Selected output 2 · no launched owner"
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "beforeHeight": 521.890625,
+      "fresh": {
+        "width": 390,
+        "root": 390,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 356,
+        "sourceWidth": 356,
+        "localHeight": 100.171875,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "guard": {
+        "width": 390,
+        "root": 390,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 356,
+        "sourceWidth": 356,
+        "localHeight": 100.171875,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "regroup": {
+        "width": 390,
+        "root": 390,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 356,
+        "sourceWidth": 356,
+        "localHeight": 100.171875,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "missing": {
+        "width": 390,
+        "root": 390,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 356,
+        "sourceWidth": 356,
+        "localHeight": 0,
+        "localVisible": false,
+        "localFieldCount": 0,
+        "localOverflow": [],
+        "focusTitle": "Selected output 2 · no launched owner"
+      },
+      "violations": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "beforeHeight": 521.890625,
+      "fresh": {
+        "width": 390,
+        "root": 390,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 356,
+        "sourceWidth": 356,
+        "localHeight": 100.171875,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "guard": {
+        "width": 390,
+        "root": 390,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 356,
+        "sourceWidth": 356,
+        "localHeight": 100.171875,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "regroup": {
+        "width": 390,
+        "root": 390,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 356,
+        "sourceWidth": 356,
+        "localHeight": 100.171875,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "missing": {
+        "width": 390,
+        "root": 390,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 356,
+        "sourceWidth": 356,
+        "localHeight": 0,
+        "localVisible": false,
+        "localFieldCount": 0,
+        "localOverflow": [],
+        "focusTitle": "Selected output 2 · no launched owner"
+      },
+      "violations": []
+    },
+    {
+      "width": 820,
+      "theme": "light",
+      "beforeHeight": 295.484375,
+      "fresh": {
+        "width": 820,
+        "root": 820,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 752,
+        "sourceWidth": 752,
+        "localHeight": 65.984375,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "guard": {
+        "width": 820,
+        "root": 820,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 752,
+        "sourceWidth": 752,
+        "localHeight": 65.984375,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "regroup": {
+        "width": 820,
+        "root": 820,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 752,
+        "sourceWidth": 752,
+        "localHeight": 65.984375,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "missing": {
+        "width": 820,
+        "root": 820,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 752,
+        "sourceWidth": 752,
+        "localHeight": 0,
+        "localVisible": false,
+        "localFieldCount": 0,
+        "localOverflow": [],
+        "focusTitle": "Selected output 2 · no launched owner"
+      },
+      "violations": []
+    },
+    {
+      "width": 820,
+      "theme": "dark",
+      "beforeHeight": 295.484375,
+      "fresh": {
+        "width": 820,
+        "root": 820,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 752,
+        "sourceWidth": 752,
+        "localHeight": 65.984375,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "guard": {
+        "width": 820,
+        "root": 820,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 752,
+        "sourceWidth": 752,
+        "localHeight": 65.984375,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "regroup": {
+        "width": 820,
+        "root": 820,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 752,
+        "sourceWidth": 752,
+        "localHeight": 65.984375,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "missing": {
+        "width": 820,
+        "root": 820,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 752,
+        "sourceWidth": 752,
+        "localHeight": 0,
+        "localVisible": false,
+        "localFieldCount": 0,
+        "localOverflow": [],
+        "focusTitle": "Selected output 2 · no launched owner"
+      },
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "beforeHeight": null,
+      "fresh": {
+        "width": 1024,
+        "root": 1024,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 940,
+        "sourceWidth": 940,
+        "localHeight": 65.984375,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "guard": {
+        "width": 1024,
+        "root": 1024,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 940,
+        "sourceWidth": 940,
+        "localHeight": 65.984375,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "regroup": {
+        "width": 1024,
+        "root": 1024,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 940,
+        "sourceWidth": 940,
+        "localHeight": 65.984375,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "missing": {
+        "width": 1024,
+        "root": 1024,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 940,
+        "sourceWidth": 940,
+        "localHeight": 0,
+        "localVisible": false,
+        "localFieldCount": 0,
+        "localOverflow": [],
+        "focusTitle": "Selected output 2 · no launched owner"
+      },
+      "violations": []
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "beforeHeight": null,
+      "fresh": {
+        "width": 1024,
+        "root": 1024,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 940,
+        "sourceWidth": 940,
+        "localHeight": 65.984375,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "guard": {
+        "width": 1024,
+        "root": 1024,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 940,
+        "sourceWidth": 940,
+        "localHeight": 65.984375,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "regroup": {
+        "width": 1024,
+        "root": 1024,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 940,
+        "sourceWidth": 940,
+        "localHeight": 65.984375,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "missing": {
+        "width": 1024,
+        "root": 1024,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 940,
+        "sourceWidth": 940,
+        "localHeight": 0,
+        "localVisible": false,
+        "localFieldCount": 0,
+        "localOverflow": [],
+        "focusTitle": "Selected output 2 · no launched owner"
+      },
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "beforeHeight": null,
+      "fresh": {
+        "width": 1440,
+        "root": 1440,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 1030,
+        "sourceWidth": 1030,
+        "localHeight": 65.984375,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "guard": {
+        "width": 1440,
+        "root": 1440,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 1030,
+        "sourceWidth": 1030,
+        "localHeight": 65.984375,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "regroup": {
+        "width": 1440,
+        "root": 1440,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 1030,
+        "sourceWidth": 1030,
+        "localHeight": 65.984375,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "missing": {
+        "width": 1440,
+        "root": 1440,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 1030,
+        "sourceWidth": 1030,
+        "localHeight": 0,
+        "localVisible": false,
+        "localFieldCount": 0,
+        "localOverflow": [],
+        "focusTitle": "Selected output 2 · no launched owner"
+      },
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "beforeHeight": null,
+      "fresh": {
+        "width": 1440,
+        "root": 1440,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 1030,
+        "sourceWidth": 1030,
+        "localHeight": 65.984375,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "guard": {
+        "width": 1440,
+        "root": 1440,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 1030,
+        "sourceWidth": 1030,
+        "localHeight": 65.984375,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "regroup": {
+        "width": 1440,
+        "root": 1440,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 1030,
+        "sourceWidth": 1030,
+        "localHeight": 65.984375,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "missing": {
+        "width": 1440,
+        "root": 1440,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 1030,
+        "sourceWidth": 1030,
+        "localHeight": 0,
+        "localVisible": false,
+        "localFieldCount": 0,
+        "localOverflow": [],
+        "focusTitle": "Selected output 2 · no launched owner"
+      },
+      "violations": []
+    }
+  ],
+  "zoom": [
+    {
+      "theme": "light",
+      "dpr": 2,
+      "guard": {
+        "width": 720,
+        "root": 720,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 660,
+        "sourceWidth": 660,
+        "localHeight": 100.140625,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "missing": {
+        "width": 720,
+        "root": 720,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 660,
+        "sourceWidth": 660,
+        "localHeight": 0,
+        "localVisible": false,
+        "localFieldCount": 0,
+        "localOverflow": [],
+        "focusTitle": "Selected output 2 · no launched owner"
+      }
+    },
+    {
+      "theme": "dark",
+      "dpr": 2,
+      "guard": {
+        "width": 720,
+        "root": 720,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 660,
+        "sourceWidth": 660,
+        "localHeight": 100.140625,
+        "localVisible": true,
+        "localFieldCount": 6,
+        "localOverflow": [],
+        "focusTitle": "Selected logical thread · source-level model"
+      },
+      "missing": {
+        "width": 720,
+        "root": 720,
+        "minTarget": 44,
+        "labelOverflow": [],
+        "sourceLineOverflow": 660,
+        "sourceWidth": 660,
+        "localHeight": 0,
+        "localVisible": false,
+        "localFieldCount": 0,
+        "localOverflow": [],
+        "focusTitle": "Selected output 2 · no launched owner"
+      }
+    }
+  ],
+  "runs": [
+    {
+      "name": "starter",
+      "source": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(a, b, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        out[i] = a[i] + b[i]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    a_host = np.array([1, 2, 3], dtype=np.float32)\n    a = cuda.to_device(a_host)\n\n    b_host = np.array([10, 20, 30], dtype=np.float32)\n    b = cuda.to_device(b_host)\n\n    out_host = np.zeros(3, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[2, 2](a, b, out, 3)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n",
+      "sourceSha256": "e1144f020192bb79efa11280419aa14b7e791edd7582bf404dfff3c530e0326c",
+      "stdout": "out = [11.0, 22.0, 33.0]",
+      "ptx": "//\n// Generated by LLVM NVPTX Back-End\n//\n\n.version 6.0\n.target sm_70\n.address_size 64\n\n\t// .globl\t_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx\n.common .global .align 8 .u64 _ZN08NumbaEnv10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx;\n\n.visible .entry _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx(\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_0,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_1,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_2,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_3,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_5,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_6,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_7,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_8,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_9,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_10,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_12,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_13,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_14,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_15,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_16,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_17,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_19,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_20,\n\t.param .u64 _ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21\n)\n{\n\t.reg .pred \t%p<2>;\n\t.reg .b32 \t%r<7>;\n\t.reg .b64 \t%rd<12>;\n\n\tld.param.b64 \t%rd5, [_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21];\n\tld.param.b64 \t%rd4, [_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18];\n\tld.param.b64 \t%rd3, [_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11];\n\tld.param.b64 \t%rd2, [_ZN10lab_kernel6kernelB2v1B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4];\n\tmov.u32 \t%r1, %tid.x;\n\tcvt.u64.u32 \t%rd6, %r1;\n\tmov.u32 \t%r2, %ntid.x;\n\tmov.u32 \t%r3, %ctaid.x;\n\tmul.wide.u32 \t%rd7, %r2, %r3;\n\tadd.s64 \t%rd1, %rd7, %rd6;\n\tsetp.ge.s64 \t%p1, %rd1, %rd5;\n\t@%p1 bra \t$L__BB0_2;\n\tshl.b64 \t%rd8, %rd1, 2;\n\tadd.s64 \t%rd9, %rd2, %rd8;\n\tld.b32 \t%r4, [%rd9];\n\tadd.s64 \t%rd10, %rd3, %rd8;\n\tld.b32 \t%r5, [%rd10];\n\tadd.rn.f32 \t%r6, %r4, %r5;\n\tadd.s64 \t%rd11, %rd4, %rd8;\n\tst.b32 \t[%rd11], %r6;\n\tret;\n$L__BB0_2:\n\tret;\n\n}\n",
+      "expected": [
+        11,
+        22,
+        33
+      ],
+      "observation": "GPGPU-Sim printed out[2] = 33. The input sum is 33. The source maps this element to block 1, thread 0. GPGPU-Sim printed out[0] = 11. The input sum is 11. The source maps this element to block 0, thread 0.",
+      "launch": [
+        2,
+        2
+      ],
+      "cancel": false,
+      "initial": 0
+    },
+    {
+      "name": "regroup",
+      "source": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(a, b, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        out[i] = a[i] + b[i]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    a_host = np.array([1, 2, 3], dtype=np.float32)\n    a = cuda.to_device(a_host)\n\n    b_host = np.array([10, 20, 30], dtype=np.float32)\n    b = cuda.to_device(b_host)\n\n    out_host = np.zeros(3, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[1, 4](a, b, out, 3)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n",
+      "sourceSha256": "610c761974201f393061f67eb32c418542638e603e5d3670da76947d9853ac15",
+      "stdout": "out = [11.0, 22.0, 33.0]",
+      "ptx": "//\n// Generated by LLVM NVPTX Back-End\n//\n\n.version 6.0\n.target sm_70\n.address_size 64\n\n\t// .globl\t_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx\n.common .global .align 8 .u64 _ZN08NumbaEnv10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx;\n\n.visible .entry _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx(\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_0,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_1,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_2,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_3,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_5,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_6,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_7,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_8,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_9,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_10,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_12,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_13,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_14,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_15,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_16,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_17,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_19,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_20,\n\t.param .u64 _ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21\n)\n{\n\t.reg .pred \t%p<2>;\n\t.reg .b32 \t%r<7>;\n\t.reg .b64 \t%rd<12>;\n\n\tld.param.b64 \t%rd5, [_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21];\n\tld.param.b64 \t%rd4, [_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18];\n\tld.param.b64 \t%rd3, [_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11];\n\tld.param.b64 \t%rd2, [_ZN10lab_kernel6kernelB2v2B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4];\n\tmov.u32 \t%r1, %tid.x;\n\tcvt.u64.u32 \t%rd6, %r1;\n\tmov.u32 \t%r2, %ntid.x;\n\tmov.u32 \t%r3, %ctaid.x;\n\tmul.wide.u32 \t%rd7, %r2, %r3;\n\tadd.s64 \t%rd1, %rd7, %rd6;\n\tsetp.ge.s64 \t%p1, %rd1, %rd5;\n\t@%p1 bra \t$L__BB0_2;\n\tshl.b64 \t%rd8, %rd1, 2;\n\tadd.s64 \t%rd9, %rd2, %rd8;\n\tld.b32 \t%r4, [%rd9];\n\tadd.s64 \t%rd10, %rd3, %rd8;\n\tld.b32 \t%r5, [%rd10];\n\tadd.rn.f32 \t%r6, %r4, %r5;\n\tadd.s64 \t%rd11, %rd4, %rd8;\n\tst.b32 \t[%rd11], %r6;\n\tret;\n$L__BB0_2:\n\tret;\n\n}\n",
+      "expected": [
+        11,
+        22,
+        33
+      ],
+      "observation": "GPGPU-Sim printed out[2] = 33. The input sum is 33. The source maps this element to block 0, thread 2. GPGPU-Sim printed out[0] = 11. The input sum is 11. The source maps this element to block 0, thread 0.",
+      "launch": [
+        1,
+        4
+      ],
+      "cancel": false,
+      "initial": 0
+    },
+    {
+      "name": "insufficient",
+      "source": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(a, b, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        out[i] = a[i] + b[i]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    a_host = np.array([1, 2, 3], dtype=np.float32)\n    a = cuda.to_device(a_host)\n\n    b_host = np.array([10, 20, 30], dtype=np.float32)\n    b = cuda.to_device(b_host)\n\n    out_host = np.zeros(3, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[1, 2](a, b, out, 3)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n",
+      "sourceSha256": "57ee3039a41247063b9ee001ea180f0a021a0e18f635ca18e2c57c7e57ff3ffe",
+      "stdout": "out = [11.0, 22.0, 0.0]",
+      "ptx": "//\n// Generated by LLVM NVPTX Back-End\n//\n\n.version 6.0\n.target sm_70\n.address_size 64\n\n\t// .globl\t_ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx\n.common .global .align 8 .u64 _ZN08NumbaEnv10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx;\n\n.visible .entry _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx(\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_0,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_1,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_2,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_3,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_5,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_6,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_7,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_8,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_9,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_10,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_12,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_13,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_14,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_15,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_16,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_17,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_19,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_20,\n\t.param .u64 _ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21\n)\n{\n\t.reg .pred \t%p<2>;\n\t.reg .b32 \t%r<7>;\n\t.reg .b64 \t%rd<12>;\n\n\tld.param.b64 \t%rd5, [_ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21];\n\tld.param.b64 \t%rd4, [_ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18];\n\tld.param.b64 \t%rd3, [_ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11];\n\tld.param.b64 \t%rd2, [_ZN10lab_kernel6kernelB2v3B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4];\n\tmov.u32 \t%r1, %tid.x;\n\tcvt.u64.u32 \t%rd6, %r1;\n\tmov.u32 \t%r2, %ntid.x;\n\tmov.u32 \t%r3, %ctaid.x;\n\tmul.wide.u32 \t%rd7, %r2, %r3;\n\tadd.s64 \t%rd1, %rd7, %rd6;\n\tsetp.ge.s64 \t%p1, %rd1, %rd5;\n\t@%p1 bra \t$L__BB0_2;\n\tshl.b64 \t%rd8, %rd1, 2;\n\tadd.s64 \t%rd9, %rd2, %rd8;\n\tld.b32 \t%r4, [%rd9];\n\tadd.s64 \t%rd10, %rd3, %rd8;\n\tld.b32 \t%r5, [%rd10];\n\tadd.rn.f32 \t%r6, %r4, %r5;\n\tadd.s64 \t%rd11, %rd4, %rd8;\n\tst.b32 \t[%rd11], %r6;\n\tret;\n$L__BB0_2:\n\tret;\n\n}\n",
+      "expected": [
+        11,
+        22,
+        0
+      ],
+      "observation": "GPGPU-Sim printed out[2] = 0. The input sum is 33. No thread covers this index in the open launch. The unchanged initial value differs from the sum. GPGPU-Sim printed out[0] = 11. The input sum is 11. The source maps this element to block 0, thread 0.",
+      "launch": [
+        1,
+        2
+      ],
+      "cancel": false,
+      "initial": 0
+    },
+    {
+      "name": "zero-missing",
+      "source": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(a, b, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        out[i] = a[i] + b[i]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    a_host = np.array([1, 2, 3], dtype=np.float32)\n    a = cuda.to_device(a_host)\n\n    b_host = np.array([10, 20, 30], dtype=np.float32)\n    b_host[-1] = -a_host[-1]\n    b = cuda.to_device(b_host)\n\n    out_host = np.zeros(3, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[1, 2](a, b, out, 3)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n",
+      "sourceSha256": "722648476e6199f16d165c1cb721ab57643684a5f47ea1c3d3305be88cc37cf1",
+      "stdout": "out = [11.0, 22.0, 0.0]",
+      "ptx": "//\n// Generated by LLVM NVPTX Back-End\n//\n\n.version 6.0\n.target sm_70\n.address_size 64\n\n\t// .globl\t_ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx\n.common .global .align 8 .u64 _ZN08NumbaEnv10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx;\n\n.visible .entry _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx(\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_0,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_1,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_2,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_3,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_5,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_6,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_7,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_8,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_9,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_10,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_12,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_13,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_14,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_15,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_16,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_17,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_19,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_20,\n\t.param .u64 _ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21\n)\n{\n\t.reg .pred \t%p<2>;\n\t.reg .b32 \t%r<7>;\n\t.reg .b64 \t%rd<12>;\n\n\tld.param.b64 \t%rd5, [_ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21];\n\tld.param.b64 \t%rd4, [_ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18];\n\tld.param.b64 \t%rd3, [_ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11];\n\tld.param.b64 \t%rd2, [_ZN10lab_kernel6kernelB2v4B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4];\n\tmov.u32 \t%r1, %tid.x;\n\tcvt.u64.u32 \t%rd6, %r1;\n\tmov.u32 \t%r2, %ntid.x;\n\tmov.u32 \t%r3, %ctaid.x;\n\tmul.wide.u32 \t%rd7, %r2, %r3;\n\tadd.s64 \t%rd1, %rd7, %rd6;\n\tsetp.ge.s64 \t%p1, %rd1, %rd5;\n\t@%p1 bra \t$L__BB0_2;\n\tshl.b64 \t%rd8, %rd1, 2;\n\tadd.s64 \t%rd9, %rd2, %rd8;\n\tld.b32 \t%r4, [%rd9];\n\tadd.s64 \t%rd10, %rd3, %rd8;\n\tld.b32 \t%r5, [%rd10];\n\tadd.rn.f32 \t%r6, %r4, %r5;\n\tadd.s64 \t%rd11, %rd4, %rd8;\n\tst.b32 \t[%rd11], %r6;\n\tret;\n$L__BB0_2:\n\tret;\n\n}\n",
+      "expected": [
+        11,
+        22,
+        0
+      ],
+      "observation": "GPGPU-Sim printed out[2] = 0. The input sum is 0. No thread covers this index in the open launch. The unchanged initial value matches the sum, so comparing this element alone would pass. GPGPU-Sim printed out[0] = 11. The input sum is 11. The source maps this element to block 0, thread 0.",
+      "launch": [
+        1,
+        2
+      ],
+      "cancel": true,
+      "initial": 0
+    },
+    {
+      "name": "sentinel-missing",
+      "source": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(a, b, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        out[i] = a[i] + b[i]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    a_host = np.array([1, 2, 3], dtype=np.float32)\n    a = cuda.to_device(a_host)\n\n    b_host = np.array([10, 20, 30], dtype=np.float32)\n    b_host[-1] = -a_host[-1]\n    b = cuda.to_device(b_host)\n\n    out_host = np.full(3, -1, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[1, 2](a, b, out, 3)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n",
+      "sourceSha256": "a8d26899c02b200d58304ac23be95415b2a03add2e6eefa7b77ea3aa2fed3181",
+      "stdout": "out = [11.0, 22.0, -1.0]",
+      "ptx": "//\n// Generated by LLVM NVPTX Back-End\n//\n\n.version 6.0\n.target sm_70\n.address_size 64\n\n\t// .globl\t_ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx\n.common .global .align 8 .u64 _ZN08NumbaEnv10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx;\n\n.visible .entry _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx(\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_0,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_1,\n\t.param .u64 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_2,\n\t.param .u64 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_3,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4,\n\t.param .u64 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_5,\n\t.param .u64 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_6,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_7,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_8,\n\t.param .u64 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_9,\n\t.param .u64 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_10,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11,\n\t.param .u64 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_12,\n\t.param .u64 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_13,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_14,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_15,\n\t.param .u64 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_16,\n\t.param .u64 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_17,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18,\n\t.param .u64 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_19,\n\t.param .u64 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_20,\n\t.param .u64 _ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21\n)\n{\n\t.reg .pred \t%p<2>;\n\t.reg .b32 \t%r<7>;\n\t.reg .b64 \t%rd<12>;\n\n\tld.param.b64 \t%rd5, [_ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21];\n\tld.param.b64 \t%rd4, [_ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18];\n\tld.param.b64 \t%rd3, [_ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11];\n\tld.param.b64 \t%rd2, [_ZN10lab_kernel6kernelB2v5B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4];\n\tmov.u32 \t%r1, %tid.x;\n\tcvt.u64.u32 \t%rd6, %r1;\n\tmov.u32 \t%r2, %ntid.x;\n\tmov.u32 \t%r3, %ctaid.x;\n\tmul.wide.u32 \t%rd7, %r2, %r3;\n\tadd.s64 \t%rd1, %rd7, %rd6;\n\tsetp.ge.s64 \t%p1, %rd1, %rd5;\n\t@%p1 bra \t$L__BB0_2;\n\tshl.b64 \t%rd8, %rd1, 2;\n\tadd.s64 \t%rd9, %rd2, %rd8;\n\tld.b32 \t%r4, [%rd9];\n\tadd.s64 \t%rd10, %rd3, %rd8;\n\tld.b32 \t%r5, [%rd10];\n\tadd.rn.f32 \t%r6, %r4, %r5;\n\tadd.s64 \t%rd11, %rd4, %rd8;\n\tst.b32 \t[%rd11], %r6;\n\tret;\n$L__BB0_2:\n\tret;\n\n}\n",
+      "expected": [
+        11,
+        22,
+        -1
+      ],
+      "observation": "GPGPU-Sim printed out[2] = -1. The input sum is 0. No thread covers this index in the open launch. The unchanged initial value differs from the sum. GPGPU-Sim printed out[0] = 11. The input sum is 11. The source maps this element to block 0, thread 0.",
+      "launch": [
+        1,
+        2
+      ],
+      "cancel": true,
+      "initial": -1
+    },
+    {
+      "name": "sentinel-covered",
+      "source": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(a, b, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        out[i] = a[i] + b[i]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    a_host = np.array([1, 2, 3], dtype=np.float32)\n    a = cuda.to_device(a_host)\n\n    b_host = np.array([10, 20, 30], dtype=np.float32)\n    b_host[-1] = -a_host[-1]\n    b = cuda.to_device(b_host)\n\n    out_host = np.full(3, -1, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[2, 2](a, b, out, 3)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n",
+      "sourceSha256": "ee4f4da7841c4c82e344a88e0f4752731f57084e08ac20822026022d73720e8c",
+      "stdout": "out = [11.0, 22.0, 0.0]",
+      "ptx": "//\n// Generated by LLVM NVPTX Back-End\n//\n\n.version 6.0\n.target sm_70\n.address_size 64\n\n\t// .globl\t_ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx\n.common .global .align 8 .u64 _ZN08NumbaEnv10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx;\n\n.visible .entry _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx(\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_0,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_1,\n\t.param .u64 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_2,\n\t.param .u64 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_3,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4,\n\t.param .u64 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_5,\n\t.param .u64 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_6,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_7,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_8,\n\t.param .u64 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_9,\n\t.param .u64 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_10,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11,\n\t.param .u64 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_12,\n\t.param .u64 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_13,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_14,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_15,\n\t.param .u64 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_16,\n\t.param .u64 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_17,\n\t.param .u64 .ptr .align 1 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18,\n\t.param .u64 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_19,\n\t.param .u64 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_20,\n\t.param .u64 _ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21\n)\n{\n\t.reg .pred \t%p<2>;\n\t.reg .b32 \t%r<7>;\n\t.reg .b64 \t%rd<12>;\n\n\tld.param.b64 \t%rd5, [_ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_21];\n\tld.param.b64 \t%rd4, [_ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_18];\n\tld.param.b64 \t%rd3, [_ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_11];\n\tld.param.b64 \t%rd2, [_ZN10lab_kernel6kernelB2v6B74cw51cXTLSUwv1sCUt9Uw11Ew0NRRQPKiLTj0gIGIFp_2b2oLQFEYYkHSQB1OQAltAEAA_3d_3dE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedE5ArrayIfLi1E1C7mutable7alignedEx_param_4];\n\tmov.u32 \t%r1, %tid.x;\n\tcvt.u64.u32 \t%rd6, %r1;\n\tmov.u32 \t%r2, %ntid.x;\n\tmov.u32 \t%r3, %ctaid.x;\n\tmul.wide.u32 \t%rd7, %r2, %r3;\n\tadd.s64 \t%rd1, %rd7, %rd6;\n\tsetp.ge.s64 \t%p1, %rd1, %rd5;\n\t@%p1 bra \t$L__BB0_2;\n\tshl.b64 \t%rd8, %rd1, 2;\n\tadd.s64 \t%rd9, %rd2, %rd8;\n\tld.b32 \t%r4, [%rd9];\n\tadd.s64 \t%rd10, %rd3, %rd8;\n\tld.b32 \t%r5, [%rd10];\n\tadd.rn.f32 \t%r6, %r4, %r5;\n\tadd.s64 \t%rd11, %rd4, %rd8;\n\tst.b32 \t[%rd11], %r6;\n\tret;\n$L__BB0_2:\n\tret;\n\n}\n",
+      "expected": [
+        11,
+        22,
+        0
+      ],
+      "observation": "GPGPU-Sim printed out[2] = 0. The input sum is 0. The source maps this element to block 1, thread 0. GPGPU-Sim printed out[0] = 11. The input sum is 11. The source maps this element to block 0, thread 0.",
+      "launch": [
+        2,
+        2
+      ],
+      "cancel": true,
+      "initial": -1
+    }
+  ],
+  "notebooks": [
+    {
+      "name": "starter",
+      "firstMarkdown": "# One thread, one element\n\nMap threads to array indices and skip threads beyond the end of the input.\n\n**Your exported case** · Three elements · 2 blocks of 2\n\n## From Lesson 1 to three additions (fixed worked example)\n\nIn Lesson 1, one GPU thread ran the kernel. For three additions, use input arrays a = [1, 2, 3] and b = [10, 20, 30], output out initially [0, 0, 0], and array length n = 3. A block groups threads; the grid is all blocks in a launch. The first launch bracket counts blocks and the second counts threads per block: `kernel[2, 2](a, b, out, 3)` launches 2 blocks of 2 threads. The CPU launches the grid on the GPU. Streaming multiprocessors (SMs) execute blocks; more than one block can be resident on one SM if resources permit. Blocks may execute at different times. Placement does not determine logical indices.\n\nBlock numbers start at zero; local thread numbers restart at zero in each block. Local thread 0 occurs twice, so using just its local number duplicates work on position 0. In this one-dimensional example (x direction), `cuda.blockIdx.x` is the block number, `cuda.blockDim.x` the threads per block, and `cuda.threadIdx.x` the local thread number. Count earlier threads and add the local number: `i = cuda.blockIdx.x * cuda.blockDim.x + cuda.threadIdx.x`. Block 1, local thread 0, gives 1 × 2 + 0 = 2. `cuda.grid(1)` calculates this index; 1 means one-dimensional indexing, not one thread or block.\n\nThe four launched threads have indices 0–3; the three array positions have indices 0–2. The bounds guard `i < n` allows valid threads to read a[i], b[i] and write their sum to out[i]. Thread 3 fails the guard and accesses neither input nor output. With too few launched threads, an output can have no launched owner at all: no thread evaluates its guard for that position.\n\nThis is the fixed 2 × 2 starter example, not a description of your exported program if you changed its launch, inputs or kernel. Predict using the actual source and case below.\n\n**Predict the output of your exported program.** With 3 elements, 2 blocks × 2 threads, what will out print? Which index, if any, has no launched owner? The inputs are [1, 2, 3] and [10, 20, 30]. Output starts at 0. Use the logical indices and bounds guard to predict the actual result.\n\nRun **Set up this notebook** once per kernel session. Then run **Your exported program**, or go straight to a numbered experiment. Each program cell contains its own kernel, inputs and launch. Shift+Enter runs that cell and checks that run’s returned array. The first line names the lesson, case and task. Leave it in place when editing Python below it.\n\nEach numbered task opens with its own starting code, including any required earlier edits. If the task calls for a change, running this code checks the starting result. Make the edit and rerun the cell to check the changed program. To switch cases, run the cell under that case’s heading. To keep two versions, duplicate the cell before editing. Output belongs to the last execution of that cell. Rerun after each edit.",
+      "actualSource": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(a, b, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        out[i] = a[i] + b[i]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    a_host = np.array([1, 2, 3], dtype=np.float32)\n    a = cuda.to_device(a_host)\n\n    b_host = np.array([10, 20, 30], dtype=np.float32)\n    b = cuda.to_device(b_host)\n\n    out_host = np.zeros(3, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[2, 2](a, b, out, 3)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n"
+    },
+    {
+      "name": "regroup",
+      "firstMarkdown": "# One thread, one element\n\nMap threads to array indices and skip threads beyond the end of the input.\n\n**Your exported case** · Three elements · 2 blocks of 2\n\n## From Lesson 1 to three additions (fixed worked example)\n\nIn Lesson 1, one GPU thread ran the kernel. For three additions, use input arrays a = [1, 2, 3] and b = [10, 20, 30], output out initially [0, 0, 0], and array length n = 3. A block groups threads; the grid is all blocks in a launch. The first launch bracket counts blocks and the second counts threads per block: `kernel[2, 2](a, b, out, 3)` launches 2 blocks of 2 threads. The CPU launches the grid on the GPU. Streaming multiprocessors (SMs) execute blocks; more than one block can be resident on one SM if resources permit. Blocks may execute at different times. Placement does not determine logical indices.\n\nBlock numbers start at zero; local thread numbers restart at zero in each block. Local thread 0 occurs twice, so using just its local number duplicates work on position 0. In this one-dimensional example (x direction), `cuda.blockIdx.x` is the block number, `cuda.blockDim.x` the threads per block, and `cuda.threadIdx.x` the local thread number. Count earlier threads and add the local number: `i = cuda.blockIdx.x * cuda.blockDim.x + cuda.threadIdx.x`. Block 1, local thread 0, gives 1 × 2 + 0 = 2. `cuda.grid(1)` calculates this index; 1 means one-dimensional indexing, not one thread or block.\n\nThe four launched threads have indices 0–3; the three array positions have indices 0–2. The bounds guard `i < n` allows valid threads to read a[i], b[i] and write their sum to out[i]. Thread 3 fails the guard and accesses neither input nor output. With too few launched threads, an output can have no launched owner at all: no thread evaluates its guard for that position.\n\nThis is the fixed 2 × 2 starter example, not a description of your exported program if you changed its launch, inputs or kernel. Predict using the actual source and case below.\n\n**Predict the output of your exported program.** With 3 elements, 1 block × 4 threads, what will out print? Which index, if any, has no launched owner? The inputs are [1, 2, 3] and [10, 20, 30]. Output starts at 0. Use the logical indices and bounds guard to predict the actual result.\n\nRun **Set up this notebook** once per kernel session. Then run **Your exported program**, or go straight to a numbered experiment. Each program cell contains its own kernel, inputs and launch. Shift+Enter runs that cell and checks that run’s returned array. The first line names the lesson, case and task. Leave it in place when editing Python below it.\n\nEach numbered task opens with its own starting code, including any required earlier edits. If the task calls for a change, running this code checks the starting result. Make the edit and rerun the cell to check the changed program. To switch cases, run the cell under that case’s heading. To keep two versions, duplicate the cell before editing. Output belongs to the last execution of that cell. Rerun after each edit.",
+      "actualSource": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(a, b, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        out[i] = a[i] + b[i]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    a_host = np.array([1, 2, 3], dtype=np.float32)\n    a = cuda.to_device(a_host)\n\n    b_host = np.array([10, 20, 30], dtype=np.float32)\n    b = cuda.to_device(b_host)\n\n    out_host = np.zeros(3, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[1, 4](a, b, out, 3)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n"
+    },
+    {
+      "name": "insufficient",
+      "firstMarkdown": "# One thread, one element\n\nMap threads to array indices and skip threads beyond the end of the input.\n\n**Your exported case** · Three elements · 2 blocks of 2\n\n## From Lesson 1 to three additions (fixed worked example)\n\nIn Lesson 1, one GPU thread ran the kernel. For three additions, use input arrays a = [1, 2, 3] and b = [10, 20, 30], output out initially [0, 0, 0], and array length n = 3. A block groups threads; the grid is all blocks in a launch. The first launch bracket counts blocks and the second counts threads per block: `kernel[2, 2](a, b, out, 3)` launches 2 blocks of 2 threads. The CPU launches the grid on the GPU. Streaming multiprocessors (SMs) execute blocks; more than one block can be resident on one SM if resources permit. Blocks may execute at different times. Placement does not determine logical indices.\n\nBlock numbers start at zero; local thread numbers restart at zero in each block. Local thread 0 occurs twice, so using just its local number duplicates work on position 0. In this one-dimensional example (x direction), `cuda.blockIdx.x` is the block number, `cuda.blockDim.x` the threads per block, and `cuda.threadIdx.x` the local thread number. Count earlier threads and add the local number: `i = cuda.blockIdx.x * cuda.blockDim.x + cuda.threadIdx.x`. Block 1, local thread 0, gives 1 × 2 + 0 = 2. `cuda.grid(1)` calculates this index; 1 means one-dimensional indexing, not one thread or block.\n\nThe four launched threads have indices 0–3; the three array positions have indices 0–2. The bounds guard `i < n` allows valid threads to read a[i], b[i] and write their sum to out[i]. Thread 3 fails the guard and accesses neither input nor output. With too few launched threads, an output can have no launched owner at all: no thread evaluates its guard for that position.\n\nThis is the fixed 2 × 2 starter example, not a description of your exported program if you changed its launch, inputs or kernel. Predict using the actual source and case below.\n\n**Predict the output of your exported program.** With 3 elements, 1 block × 2 threads, what will out print? Which index, if any, has no launched owner? The inputs are [1, 2, 3] and [10, 20, 30]. Output starts at 0. Use the logical indices and bounds guard to predict the actual result.\n\nRun **Set up this notebook** once per kernel session. Then run **Your exported program**, or go straight to a numbered experiment. Each program cell contains its own kernel, inputs and launch. Shift+Enter runs that cell and checks that run’s returned array. The first line names the lesson, case and task. Leave it in place when editing Python below it.\n\nEach numbered task opens with its own starting code, including any required earlier edits. If the task calls for a change, running this code checks the starting result. Make the edit and rerun the cell to check the changed program. To switch cases, run the cell under that case’s heading. To keep two versions, duplicate the cell before editing. Output belongs to the last execution of that cell. Rerun after each edit.",
+      "actualSource": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(a, b, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        out[i] = a[i] + b[i]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    a_host = np.array([1, 2, 3], dtype=np.float32)\n    a = cuda.to_device(a_host)\n\n    b_host = np.array([10, 20, 30], dtype=np.float32)\n    b = cuda.to_device(b_host)\n\n    out_host = np.zeros(3, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[1, 2](a, b, out, 3)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n"
+    },
+    {
+      "name": "zero-missing",
+      "firstMarkdown": "# One thread, one element\n\nMap threads to array indices and skip threads beyond the end of the input.\n\n**Your exported case** · Three elements · 2 blocks of 2\n\n## From Lesson 1 to three additions (fixed worked example)\n\nIn Lesson 1, one GPU thread ran the kernel. For three additions, use input arrays a = [1, 2, 3] and b = [10, 20, 30], output out initially [0, 0, 0], and array length n = 3. A block groups threads; the grid is all blocks in a launch. The first launch bracket counts blocks and the second counts threads per block: `kernel[2, 2](a, b, out, 3)` launches 2 blocks of 2 threads. The CPU launches the grid on the GPU. Streaming multiprocessors (SMs) execute blocks; more than one block can be resident on one SM if resources permit. Blocks may execute at different times. Placement does not determine logical indices.\n\nBlock numbers start at zero; local thread numbers restart at zero in each block. Local thread 0 occurs twice, so using just its local number duplicates work on position 0. In this one-dimensional example (x direction), `cuda.blockIdx.x` is the block number, `cuda.blockDim.x` the threads per block, and `cuda.threadIdx.x` the local thread number. Count earlier threads and add the local number: `i = cuda.blockIdx.x * cuda.blockDim.x + cuda.threadIdx.x`. Block 1, local thread 0, gives 1 × 2 + 0 = 2. `cuda.grid(1)` calculates this index; 1 means one-dimensional indexing, not one thread or block.\n\nThe four launched threads have indices 0–3; the three array positions have indices 0–2. The bounds guard `i < n` allows valid threads to read a[i], b[i] and write their sum to out[i]. Thread 3 fails the guard and accesses neither input nor output. With too few launched threads, an output can have no launched owner at all: no thread evaluates its guard for that position.\n\nThis is the fixed 2 × 2 starter example, not a description of your exported program if you changed its launch, inputs or kernel. Predict using the actual source and case below.\n\n**Predict the output of your exported program.** With 3 elements, 1 block × 2 threads, what will out print? Which index, if any, has no launched owner? The inputs are [1, 2, 3] and [10, 20, -3]. Output starts at 0. Use the logical indices and bounds guard to predict the actual result.\n\nRun **Set up this notebook** once per kernel session. Then run **Your exported program**, or go straight to a numbered experiment. Each program cell contains its own kernel, inputs and launch. Shift+Enter runs that cell and checks that run’s returned array. The first line names the lesson, case and task. Leave it in place when editing Python below it.\n\nEach numbered task opens with its own starting code, including any required earlier edits. If the task calls for a change, running this code checks the starting result. Make the edit and rerun the cell to check the changed program. To switch cases, run the cell under that case’s heading. To keep two versions, duplicate the cell before editing. Output belongs to the last execution of that cell. Rerun after each edit.",
+      "actualSource": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(a, b, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        out[i] = a[i] + b[i]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    a_host = np.array([1, 2, 3], dtype=np.float32)\n    a = cuda.to_device(a_host)\n\n    b_host = np.array([10, 20, 30], dtype=np.float32)\n    b_host[-1] = -a_host[-1]\n    b = cuda.to_device(b_host)\n\n    out_host = np.zeros(3, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[1, 2](a, b, out, 3)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n"
+    },
+    {
+      "name": "sentinel-missing",
+      "firstMarkdown": "# One thread, one element\n\nMap threads to array indices and skip threads beyond the end of the input.\n\n**Your exported case** · Three elements · 2 blocks of 2\n\n## From Lesson 1 to three additions (fixed worked example)\n\nIn Lesson 1, one GPU thread ran the kernel. For three additions, use input arrays a = [1, 2, 3] and b = [10, 20, 30], output out initially [0, 0, 0], and array length n = 3. A block groups threads; the grid is all blocks in a launch. The first launch bracket counts blocks and the second counts threads per block: `kernel[2, 2](a, b, out, 3)` launches 2 blocks of 2 threads. The CPU launches the grid on the GPU. Streaming multiprocessors (SMs) execute blocks; more than one block can be resident on one SM if resources permit. Blocks may execute at different times. Placement does not determine logical indices.\n\nBlock numbers start at zero; local thread numbers restart at zero in each block. Local thread 0 occurs twice, so using just its local number duplicates work on position 0. In this one-dimensional example (x direction), `cuda.blockIdx.x` is the block number, `cuda.blockDim.x` the threads per block, and `cuda.threadIdx.x` the local thread number. Count earlier threads and add the local number: `i = cuda.blockIdx.x * cuda.blockDim.x + cuda.threadIdx.x`. Block 1, local thread 0, gives 1 × 2 + 0 = 2. `cuda.grid(1)` calculates this index; 1 means one-dimensional indexing, not one thread or block.\n\nThe four launched threads have indices 0–3; the three array positions have indices 0–2. The bounds guard `i < n` allows valid threads to read a[i], b[i] and write their sum to out[i]. Thread 3 fails the guard and accesses neither input nor output. With too few launched threads, an output can have no launched owner at all: no thread evaluates its guard for that position.\n\nThis is the fixed 2 × 2 starter example, not a description of your exported program if you changed its launch, inputs or kernel. Predict using the actual source and case below.\n\n**Predict the output of your exported program.** With 3 elements, 1 block × 2 threads, what will out print? Which index, if any, has no launched owner? The inputs are [1, 2, 3] and [10, 20, -3]. Output starts at -1. Use the logical indices and bounds guard to predict the actual result.\n\nRun **Set up this notebook** once per kernel session. Then run **Your exported program**, or go straight to a numbered experiment. Each program cell contains its own kernel, inputs and launch. Shift+Enter runs that cell and checks that run’s returned array. The first line names the lesson, case and task. Leave it in place when editing Python below it.\n\nEach numbered task opens with its own starting code, including any required earlier edits. If the task calls for a change, running this code checks the starting result. Make the edit and rerun the cell to check the changed program. To switch cases, run the cell under that case’s heading. To keep two versions, duplicate the cell before editing. Output belongs to the last execution of that cell. Rerun after each edit.",
+      "actualSource": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(a, b, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        out[i] = a[i] + b[i]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    a_host = np.array([1, 2, 3], dtype=np.float32)\n    a = cuda.to_device(a_host)\n\n    b_host = np.array([10, 20, 30], dtype=np.float32)\n    b_host[-1] = -a_host[-1]\n    b = cuda.to_device(b_host)\n\n    out_host = np.full(3, -1, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[1, 2](a, b, out, 3)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n"
+    },
+    {
+      "name": "sentinel-covered",
+      "firstMarkdown": "# One thread, one element\n\nMap threads to array indices and skip threads beyond the end of the input.\n\n**Your exported case** · Three elements · 2 blocks of 2\n\n## From Lesson 1 to three additions (fixed worked example)\n\nIn Lesson 1, one GPU thread ran the kernel. For three additions, use input arrays a = [1, 2, 3] and b = [10, 20, 30], output out initially [0, 0, 0], and array length n = 3. A block groups threads; the grid is all blocks in a launch. The first launch bracket counts blocks and the second counts threads per block: `kernel[2, 2](a, b, out, 3)` launches 2 blocks of 2 threads. The CPU launches the grid on the GPU. Streaming multiprocessors (SMs) execute blocks; more than one block can be resident on one SM if resources permit. Blocks may execute at different times. Placement does not determine logical indices.\n\nBlock numbers start at zero; local thread numbers restart at zero in each block. Local thread 0 occurs twice, so using just its local number duplicates work on position 0. In this one-dimensional example (x direction), `cuda.blockIdx.x` is the block number, `cuda.blockDim.x` the threads per block, and `cuda.threadIdx.x` the local thread number. Count earlier threads and add the local number: `i = cuda.blockIdx.x * cuda.blockDim.x + cuda.threadIdx.x`. Block 1, local thread 0, gives 1 × 2 + 0 = 2. `cuda.grid(1)` calculates this index; 1 means one-dimensional indexing, not one thread or block.\n\nThe four launched threads have indices 0–3; the three array positions have indices 0–2. The bounds guard `i < n` allows valid threads to read a[i], b[i] and write their sum to out[i]. Thread 3 fails the guard and accesses neither input nor output. With too few launched threads, an output can have no launched owner at all: no thread evaluates its guard for that position.\n\nThis is the fixed 2 × 2 starter example, not a description of your exported program if you changed its launch, inputs or kernel. Predict using the actual source and case below.\n\n**Predict the output of your exported program.** With 3 elements, 2 blocks × 2 threads, what will out print? Which index, if any, has no launched owner? The inputs are [1, 2, 3] and [10, 20, -3]. Output starts at -1. Use the logical indices and bounds guard to predict the actual result.\n\nRun **Set up this notebook** once per kernel session. Then run **Your exported program**, or go straight to a numbered experiment. Each program cell contains its own kernel, inputs and launch. Shift+Enter runs that cell and checks that run’s returned array. The first line names the lesson, case and task. Leave it in place when editing Python below it.\n\nEach numbered task opens with its own starting code, including any required earlier edits. If the task calls for a change, running this code checks the starting result. Make the edit and rerun the cell to check the changed program. To switch cases, run the cell under that case’s heading. To keep two versions, duplicate the cell before editing. Output belongs to the last execution of that cell. Rerun after each edit.",
+      "actualSource": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(a, b, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        out[i] = a[i] + b[i]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    a_host = np.array([1, 2, 3], dtype=np.float32)\n    a = cuda.to_device(a_host)\n\n    b_host = np.array([10, 20, 30], dtype=np.float32)\n    b_host[-1] = -a_host[-1]\n    b = cuda.to_device(b_host)\n\n    out_host = np.full(3, -1, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[2, 2](a, b, out, 3)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n"
+    },
+    {
+      "name": "custom",
+      "firstMarkdown": "# One thread, one element\n\nMap threads to array indices and skip threads beyond the end of the input.\n\n**Your exported case** · Three elements · 2 blocks of 2\n\n## From Lesson 1 to three additions (fixed worked example)\n\nIn Lesson 1, one GPU thread ran the kernel. For three additions, use input arrays a = [1, 2, 3] and b = [10, 20, 30], output out initially [0, 0, 0], and array length n = 3. A block groups threads; the grid is all blocks in a launch. The first launch bracket counts blocks and the second counts threads per block: `kernel[2, 2](a, b, out, 3)` launches 2 blocks of 2 threads. The CPU launches the grid on the GPU. Streaming multiprocessors (SMs) execute blocks; more than one block can be resident on one SM if resources permit. Blocks may execute at different times. Placement does not determine logical indices.\n\nBlock numbers start at zero; local thread numbers restart at zero in each block. Local thread 0 occurs twice, so using just its local number duplicates work on position 0. In this one-dimensional example (x direction), `cuda.blockIdx.x` is the block number, `cuda.blockDim.x` the threads per block, and `cuda.threadIdx.x` the local thread number. Count earlier threads and add the local number: `i = cuda.blockIdx.x * cuda.blockDim.x + cuda.threadIdx.x`. Block 1, local thread 0, gives 1 × 2 + 0 = 2. `cuda.grid(1)` calculates this index; 1 means one-dimensional indexing, not one thread or block.\n\nThe four launched threads have indices 0–3; the three array positions have indices 0–2. The bounds guard `i < n` allows valid threads to read a[i], b[i] and write their sum to out[i]. Thread 3 fails the guard and accesses neither input nor output. With too few launched threads, an output can have no launched owner at all: no thread evaluates its guard for that position.\n\nThis is the fixed 2 × 2 starter example, not a description of your exported program if you changed its launch, inputs or kernel. Predict using the actual source and case below.\n\n**Predict the output of your exported program.** What do you expect your edited vector program to print? These edits are outside the ownership model. Follow the Python code and compare your prediction with its printed output.\n\nRun **Set up this notebook** once per kernel session. Then run **Your exported program**, or go straight to a numbered experiment. Each program cell contains its own kernel, inputs and launch. Shift+Enter runs that cell and checks that run’s returned array. The first line names the lesson, case and task. Leave it in place when editing Python below it.\n\nEach numbered task opens with its own starting code, including any required earlier edits. If the task calls for a change, running this code checks the starting result. Make the edit and rerun the cell to check the changed program. To switch cases, run the cell under that case’s heading. To keep two versions, duplicate the cell before editing. Output belongs to the last execution of that cell. Rerun after each edit.",
+      "actualSource": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(a, b, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        out[i] = a[i] + b[i]\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    a_host = np.array([1, 2, 3], dtype=np.float32)\n    a = cuda.to_device(a_host)\n\n    b_host = np.array([10, 20, 30], dtype=np.float32)\n    b_host[-1] = -a_host[-1]\n    b = cuda.to_device(b_host)\n\n    out_host = np.full(3, -1, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[2, 2](a, b, out, 3)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n\nnot valid Python !\n"
+    }
+  ]
+}

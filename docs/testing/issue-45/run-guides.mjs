@@ -83,8 +83,10 @@ try{
  for(const [slug,l] of Object.entries(lessons)){
    await page.goto(base+'#lesson/'+slug);await editor.waitFor();
    const kernel=await readFile(new URL('../../../src/kernels/'+slug+'.py',import.meta.url),'utf8');
-   const tasks=guides[slug];assert.equal(new Set(tasks.map(t=>t.step)).size,l.exercise.length);
+   // This replay is the immutable historical contract; #93 records tiny cases separately.
+   const tasks=guides[slug].filter(t=>t.fixture!=="three");assert.equal(new Set(tasks.map(t=>t.step)).size,l.exercise.length);
    for(const [i,fixture] of l.cases.entries()){
+     if(slug==="vector-add" && fixture.id==="three")continue;
      if(l.cases.length>1)await page.locator('#case').selectOption(String(i));
      const prompt=await page.locator('#prediction-prompt').innerText();
      if(slug==='first-value') assert.match(prompt,/host starts at 0.*kernel stores 42.*out_host.*out.*result/);

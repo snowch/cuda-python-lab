@@ -1,0 +1,34 @@
+[
+  {
+    "width": 390,
+    "theme": "light",
+    "actual": "out = [11.0, 22.0, 33.0]",
+    "prediction": "11, 22, 33; thread 3 skips.",
+    "selected": "cuda.grid(1) = 1 × 2 + 0 = 2. Block 1, local thread 0.",
+    "launch": "Kernel\nkernel\nGrid dimensions\n(2, 1, 1)\nBlock dimensions\n(2, 1, 1)\nThreads per block\n2\nTotal launched threads\n4\nIn bounds\n3\nSkip access\n1"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "actual": "out = [11.0, 22.0, 33.0]",
+    "prediction": "11, 22, 33; thread 3 skips.",
+    "selected": "cuda.grid(1) = 1 × 2 + 0 = 2. Block 1, local thread 0.",
+    "launch": "Kernel\nkernel\nGrid dimensions\n(2, 1, 1)\nBlock dimensions\n(2, 1, 1)\nThreads per block\n2\nTotal launched threads\n4\nIn bounds\n3\nSkip access\n1"
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "actual": "out = [11.0, 22.0, 33.0]",
+    "prediction": "11, 22, 33; thread 3 skips.",
+    "selected": "cuda.grid(1) = 1 × 2 + 0 = 2. Block 1, local thread 0.",
+    "launch": "Kernel\nkernel\nGrid dimensions\n(2, 1, 1)\nBlock dimensions\n(2, 1, 1)\nThreads per block\n2\nTotal launched threads\n4\nIn bounds\n3\nSkip access\n1"
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "actual": "out = [11.0, 22.0, 33.0]",
+    "prediction": "11, 22, 33; thread 3 skips.",
+    "selected": "cuda.grid(1) = 1 × 2 + 0 = 2. Block 1, local thread 0.",
+    "launch": "Kernel\nkernel\nGrid dimensions\n(2, 1, 1)\nBlock dimensions\n(2, 1, 1)\nThreads per block\n2\nTotal launched threads\n4\nIn bounds\n3\nSkip access\n1"
+  }
+]

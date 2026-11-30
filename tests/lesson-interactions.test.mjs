@@ -11,7 +11,7 @@ test('direct tablet exploration highlights actual relationships without menu or 
     const before=await page.evaluate(()=>scrollY);await button.tap();
     assert.equal(await page.evaluate(()=>scrollY),before);
   }
-  await page.goto(url+'#lesson/vector-add');await id('map-body').waitFor();
+  await page.goto(url+'#lesson/vector-add');await id('map-body').waitFor();await id('case').selectOption('0');
   assert.equal(await id('map-body').locator('select').count(),0);
   assert.equal(await id('map-body').locator('[data-prev],[data-next]').count(),0);
   for(const i of [7,13,26,32,33]){

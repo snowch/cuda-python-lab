@@ -6,6 +6,8 @@ export const edits = {
   write73: ['out[0] = 42', 'out[0] = 73'],
   originalHost: printBeforeReturn('out_host.tolist()'),
   launch16: ['kernel[2, 32]', 'kernel[3, 16]'],
+  tinyFour: ['kernel[2, 2]', 'kernel[1, 4]'],
+  tinyTwo: ['kernel[1, 4]', 'kernel[1, 2]'],
   launch8: ['kernel[2, 8]', 'kernel[2, 4]'],
   bytes: printBeforeReturn('x_host.nbytes, y_host.nbytes, result.nbytes'),
   column: printBeforeReturn('result[:8, 0]'),
@@ -49,9 +51,12 @@ export const guides = {
     phase(3,'host','one','Inspect the original host array','Compare the copied result with the original host array in the same run.',{before:['write73'],after:['originalHost'],anchor:'return result',instruction:'Keep the kernel that writes 73. Add print(out_host.tolist()) immediately before return result in main(). Run again.'}),
   ],
   'vector-add': [
-    phase(1,'launch','partial-32','Count the launched threads','Read the last output and multiply the two launch dimensions.'),
-    phase(2,'owner','partial-32','Locate index 32','Use quotient and remainder with a block width of 32.',read),
-    phase(3,'narrow','partial-32','Change the launch width','The starter uses 2 blocks of 32. Your edited launch uses 3 blocks of 16. Compare the last output and the owner of index 32.',{after:['launch16'],anchor:'kernel[2, 32]'}),
+    phase(1,'tiny-run','three','Run three additions','Read the three printed sums.',{instruction:'Run Three elements · 2 blocks of 2. Compare the three printed sums with your prediction.'}),
+    phase(2,'tiny-regroup','three','Change the grouping','Compare the printed array, not physical placement.',{after:['tinyFour'],anchor:'kernel[2, 2]',instruction:'Change kernel[2, 2] to kernel[1, 4] in main(). Predict and run again.'}),
+    phase(3,'tiny-missing','three','Launch too few threads','Check which output retains its initial value.',{before:['tinyFour'],after:['tinyTwo'],anchor:'kernel[1, 4]',instruction:'Change kernel[1, 4] to kernel[1, 2]. Predict and run. Which position has no launched owner?'}),
+    phase(1,'launch','partial-32','Legacy: count the launched threads','Read the last output and multiply the two launch dimensions.',{instruction:'Run 33 elements · 32 threads per block. Find the last value in out. In main(), find the two launch dimensions and calculate how many threads start.'}),
+    phase(2,'owner','partial-32','Legacy: locate index 32','Use quotient and remainder with a block width of 32.',{...read,instruction:'Use the kernel’s index formula to work out which block and thread write index 32. The quotient of 32 divided by the block width is the block number. The remainder is the thread number.'}),
+    phase(3,'narrow','partial-32','Legacy: change the launch width','The starter uses 2 blocks of 32. Your edited launch uses 3 blocks of 16. Compare the last output and the owner of index 32.',{after:['launch16'],anchor:'kernel[2, 32]',instruction:'In the same program, change kernel[2, 32] to kernel[3, 16] in main(). Rerun and calculate the new block and thread numbers. Check the last value again.'}),
   ],
   'grid-stride': [
     phase(1,'visits','stride-16','Trace the sixteen-thread launch','Compare the listed indices with the printed array.'),
@@ -137,7 +142,7 @@ export const guides = {
 };
 
 const questions = {
-  'vector-add': {'partial-16':'With 33 elements and 16 threads per block, which block and lane write index 32? How many launched threads skip the write?', 'exact-32':'With 32 elements and 32 threads, which thread writes the last value? How many skip the write?'},
+  'vector-add': {'partial-32':'In the 33-element case with 32 threads per block, which block and thread write index 32? How many threads in that block skip the write?', 'three':'For the three-element starter, what will out print? Which launched thread has no valid element?', 'partial-16':'With 33 elements and 16 threads per block, which block and lane write index 32? How many launched threads skip the write?', 'exact-32':'With 32 elements and 32 threads, which thread writes the last value? How many skip the write?'},
   'grid-stride': {'stride-8':'With eight threads and 35 elements, which indices does global thread 3 visit?', 'short-7':'With seven elements and sixteen launched threads, how many threads enter the loop?'},
   transfers:{'affine-33':'With 33 float32 values per array, how many logical bytes do the two input copies and one output copy request?', 'affine-8':'For eight float32 elements in each of x, y and out, how many bytes cross between host and device in total?'},
   coalescing:{narrow:transposePrediction(5,13)},

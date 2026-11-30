@@ -45,3 +45,23 @@ Follow the revised instructions in the built course. Run starter cases and sugge
 ### Lesson 1 interaction reference gate
 Use the merged Lesson 1 worked example (`src/first-value-trace.mjs`, `src/first-value.css`; #55/#56) as the reference: worked code, one local Previous/Next title/count immediately below the code when a sequence is pedagogically necessary, What/Why, and readable stable diagram. If an object is represented visually, prefer direct manipulation of that object for exploration; use dropdowns for configuration or a justified accessible alternative. Avoid parallel controls that make learners mentally map a menu selection back to the diagram. Use local, stable feedback and one navigation scheme. Keep required experiments and explanations visible; optional preparation/recovery disclosures may remain. Do not jump the page when exploring or stepping.
 For each new or modified lesson, compare actual rendered interaction side by side with Lesson 1 at 390 and 820 CSS px, both themes, plus the full responsive matrix. Record a continuous learner journey, direct touch and keyboard selection, local focus/scroll, the single step pair/count where required, no redundant exploration selects, source/evidence linkage and explicit pedagogical justification for deviations (e.g. independent address exploration needs no chronological stepper). Retain the connector geometry regression and human screenshot inspection requirements. Green unit/axe/overflow checks alone do not establish this gate.
+
+## Concept dependency and CUDA inspector gate
+
+For every lesson, audit the actual visible learning path from its preceding
+lesson (Python functions, loops, arrays only as initial prerequisites). List new
+CUDA APIs, notation, hardware terms and reasoning steps; define each with a small
+worked example before any prediction, calculation or interaction needing it.
+Check rendered DOM and disclosures, not just source prose. Map any removed intro
+explanation to its visible replacement. Progress from one entity to a small real
+program and only then to larger cases; check what changes and why. Walk the path
+as a novice, including editor, Console and notebook; record the first-use table.
+Layout tests and green CI alone do not establish pedagogical clarity.
+
+Use professional CUDA terminology and comparable tool fields where justified;
+explain fields before showing them. Distinguish source-derived logical state,
+actual runner metadata/stdout, explicit instrumentation, physical schematics,
+validated timing-model counters, and native measurement. Do not present source
+highlighting as instruction stepping or invent placement/occupancy/counters.
+Extend the inspector incrementally only at the lesson where fields are taught.
+See the [course design guide](docs/course-design-guide.md#concept-dependencies-and-cuda-inspector).

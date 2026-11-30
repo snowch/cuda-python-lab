@@ -1,0 +1,23 @@
+✖ full history leaves the next edit pending until a learner frees space (31771.289459ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32178.37176
+
+✖ failing tests:
+
+test at tests/learner-work.test.mjs:297:1
+✖ full history leaves the next edit pending until a learner frees space (31771.289459ms)
+  locator.waitFor: Timeout 30000ms exceeded.
+  Call log:
+    - waiting for locator('#work-status').filter({ hasText: 'Recovery copies are full' }) to be visible
+
+      at TestContext.<anonymous> (/workspace/cuda-90/tests/learner-work.test.mjs:305:64) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for locator('#work-status').filter({ hasText: 'Recovery copies are full' }) to be visible" ]
+  }

@@ -1,0 +1,29 @@
+✖ Numba compiles the edited kernel and the browser runs the program in GPGPU-Sim (13209.257953ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13783.321481
+
+✖ failing tests:
+
+test at tests/runner.test.mjs:24:1
+✖ Numba compiles the edited kernel and the browser runs the program in GPGPU-Sim (13209.257953ms)
+  AssertionError [ERR_ASSERTION]: vector-add
+
+  3 !== 33
+
+      at TestContext.<anonymous> (file:///workspace/cuda-90/tests/runner.test.mjs:51:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: 33,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
