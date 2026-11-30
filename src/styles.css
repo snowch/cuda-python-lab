@@ -821,3 +821,5 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
 #map-diagnostic label { display:inline-block; margin:.45rem .6rem .45rem 0; }
 #map-diagnostic select { display:block; }
 @media(min-width:800px) { .inspector-placement { grid-template-columns:repeat(2,minmax(0,1fr)); } .inspector-values { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+.inspector-host { display:grid; gap:.2rem; padding:.55rem; border:1px solid var(--line); border-radius:6px; margin:.65rem 0 .45rem; background:var(--soft); }

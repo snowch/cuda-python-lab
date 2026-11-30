@@ -8,19 +8,21 @@ export function launchStatistics({blocks,width,n}) {
 export const inspectorIntroduction=`<div id="map-foundations" class="inspector-foundations" hidden>
   <h3>From one thread to many</h3>
   <p>In Lesson 1, <code>kernel[1, 1](out)</code> ran one thread: one copy of the GPU function. Now each of three array positions needs its own addition. All threads run the same kernel; each needs a different position to work on.</p>
-  <p>A <strong>block</strong> is a group of threads. The first number in the launch brackets counts blocks; the second counts threads per block. The <strong>grid</strong> is all the blocks in one launch.</p>
+  <p>A <strong>block</strong> is a group of threads. The first number in the launch brackets counts blocks; the second counts threads per block. The <strong>grid</strong> is all the blocks in one launch. Block numbers start at zero, and thread numbers restart at zero within each block (local thread numbers).</p>
   <p class="editor-note">Launch from the open Python · source-derived, not captured runner metadata</p>
   <pre class="inspector-launch"><code id="inspector-launch"></code></pre>
   <p><strong>What happens?</strong> <span id="inspector-total"></span> <strong>Why?</strong> We want a thread for each array position.</p>
   <h3>Where blocks can run</h3>
   <p>The CPU (host) launches the grid on the GPU (device). The GPU contains streaming multiprocessors (<strong>SMs</strong>), hardware units that execute threads. Each block is assigned to one SM for execution. Several blocks can be resident on an SM if its resources allow; blocks may also execute at different times.</p>
+  <div class="inspector-host"><strong>CPU · host</strong><span>Launch the grid specified above on the GPU.</span></div>
   <div id="inspector-placement" class="inspector-placement" aria-label="Illustrative alternative placements of the open launch"></div>
   <p class="editor-note">Physical placement schematic only: these are possible placements, not observed SM numbers or execution order. The threads drawn here are logical threads, not one thread per physical CUDA core. Moving a block does not change its logical numbers.</p>
   <h3>Give each thread its own index</h3>
-  <p>Block numbers start at zero. Within each block, local thread numbers also start at zero. Using the local number alone would make threads in different blocks add the same array positions.</p>
+  <p>In the 2 × 2 starter, local thread 0 appears in both blocks. Using only its local number would make both work on position 0. Each launched thread needs its own index across the grid.</p>
   <dl class="inspector-definitions"><div><dt><code>cuda.blockIdx.x</code></dt><dd>The block's number.</dd></div><div><dt><code>cuda.blockDim.x</code></dt><dd>The number of threads per block.</dd></div><div><dt><code>cuda.threadIdx.x</code></dt><dd>The thread's number within its block.</dd></div></dl>
   <p>To count threads in earlier blocks, multiply the block number by the block width. Add the local thread number. This gives a unique zero-based index across the whole grid, independent of SM placement.</p>
   <pre class="inspector-launch"><code>i = cuda.blockIdx.x * cuda.blockDim.x + cuda.threadIdx.x</code></pre>
+  <p>For example, in the starter, Block 1, local thread 0 has global index 1 × 2 + 0 = 2.</p>
   <p>CUDA provides <code>cuda.grid(1)</code> as shorthand for that calculation. The <code>1</code> means one-dimensional indexing (the x direction), not one thread or one block.</p>
   <h3>Match threads to array positions</h3>
   <p id="inspector-inputs"></p>
