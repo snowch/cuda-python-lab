@@ -23,7 +23,7 @@ Status: **source-inspection and executable-probe draft, not READY_FOR_REVIEW**. 
 
 ## Stage 1 — explicit vector-add diagnostic experiment (new, execution pending)
 
-[probe.mjs](probe.mjs) is direct PTX, no Python compiler or source injection, with two deliberately selected variants. Both run identical three-element unsigned 32-bit integer addition A=[1,2,3], B=[10,20,30]; output initialized to 0xffffffff (sentinel not a valid sum here). The diagnostic variant has seven explicit global stores per launched thread to a separate record buffer; plain variant leaves that buffer unchanged. Same inputs, geometry, guard and arithmetic. It is a **different kernel**, not transparent instrumentation of arbitrary learner code. Output and diagnostic records are independent readbacks. Guard false means no input loads or output store; sentinel values in diagnostic columns are explicit unavailable markers, not observed register values. The probe checks every word against an independently enumerated oracle and a loop-based oracle. Plain kernel still has diagnostic-only register initialization and guard flag computation, so this is an output-equivalence comparison, not instruction-equivalence or timing comparison.
+[probe.mjs](probe.mjs) is direct PTX, no Python compiler or source injection, with two deliberately selected variants. Both run identical three-element unsigned 32-bit integer addition A=[1,2,3], B=[10,20,30]; output initialized to 0xffffffff (sentinel not a valid sum here). The diagnostic variant has seven explicit global stores per launched thread to a separate record buffer; plain variant leaves that buffer unchanged. Same inputs, geometry, guard and arithmetic. It is a **different kernel**, not transparent instrumentation of arbitrary learner code. Output and diagnostic records are independent readbacks. The readback ABI is host destination first, device source second, as in the pinned production wrapper and #59 probe. Host scratch is initialized to 0xa5 bytes (not any expected word) so an unchanged host buffer cannot falsely pass the sentinel-only plain diagnostic check. Guard false means no input loads or output store; sentinel values in diagnostic columns are explicit unavailable markers, not observed register values. The probe checks every word against an independently enumerated oracle and a loop-based oracle. Plain kernel still has diagnostic-only register initialization and guard flag computation, so this is an output-equivalence comparison, not instruction-equivalence or timing comparison.
 
 Expected only (not observations):
 
@@ -39,17 +39,24 @@ The insufficient launch is a safe missing-write case: no invalid global memory a
 Local shell preflight 2026-11-30: Node exists v22.16.0; no gh or emcc on PATH; no mounted /workspace checkout; git ls-remote https://github.com/snowch/cuda-python-lab.git HEAD exits 128 (could not resolve host github.com). Connector provides source reads and isolated Git writes, not a checkout-capable WASM execution environment. New probe has **not** been executed or syntax-checked locally, and no simulated record or stepping is claimed. Do not repeat #59 or #87. Request one execution-only handoff via D to checkout-capable agent; no build, package install, paid runner or new CI workflow. On the exact draft head from the PR, run these commands in a clean checkout on Node >=22 with GNU timeout. Use a fresh external evidence directory; no modifications to other branches, production or CI. Record SHA, node version, commands, exit status, raw JSONL and stderr; stop on first unexpected failure and preserve that log. Every run is bounded and isolated.
 
 ```sh
+set -eu
+# Set EXPECTED_HEAD to the full SHA in the latest C execution-only handoff.
+: "${EXPECTED_HEAD:?set exact PR head SHA}"
+test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
 git rev-parse HEAD
 node --version
 node --check docs/research/wasm-debugger/probe.mjs
 node docs/research/wasm-debugger/probe.mjs --oracle-only
 # Create a fresh directory outside the checkout; use absolute path.
 # EVIDENCE must already name that directory.
+: "${EVIDENCE:?set a fresh absolute external evidence directory}"
+test -d "$EVIDENCE"
+test -z "$(ls -A "$EVIDENCE")"
 for blocks in 2 1; do
   for variant in plain diagnostic; do
     tag="$blocks-$variant"
-    timeout -k 5s 45s node docs/research/wasm-debugger/probe.mjs "$blocks" "$variant" > "$EVIDENCE/$tag.jsonl" 2> "$EVIDENCE/$tag.stderr"
-    rc=$?
+    rc=0
+    timeout -k 5s 45s node docs/research/wasm-debugger/probe.mjs "$blocks" "$variant" > "$EVIDENCE/$tag.jsonl" 2> "$EVIDENCE/$tag.stderr" || rc=$?
     printf '%s %s\n' "$tag" "$rc" >> "$EVIDENCE/status.txt"
     [ "$rc" -eq 0 ] || exit "$rc"
   done
