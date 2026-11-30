@@ -1,0 +1,5 @@
+2-plain matched 31 words; WASM capacity 614531072
+2-diagnostic matched 31 words; WASM capacity 614531072
+1-plain matched 17 words; WASM capacity 614531072
+1-diagnostic matched 17 words; WASM capacity 614531072
+All 96 output and record words match separate Python arithmetic.

@@ -1,0 +1,13 @@
+In a detached sparse checkout at 98c5c95847740f5ce65746b86e29862d48d62abd:
+git rev-parse HEAD
+git hash-object docs/research/wasm-debugger/probe.mjs
+node --version
+uname -sm
+sha256sum docs/research/wasm-debugger/probe.mjs vendor/gpgpu-sim.js.gz vendor/gpgpu-sim.wasm.gz
+gzip -dc vendor/gpgpu-sim.js.gz | sha256sum
+gzip -dc vendor/gpgpu-sim.wasm.gz | sha256sum
+node --check docs/research/wasm-debugger/probe.mjs
+node docs/research/wasm-debugger/probe.mjs --oracle-only
+For tag=2-plain, 2-diagnostic, 1-plain, 1-diagnostic in that order:
+timeout -k 5s 45s node docs/research/wasm-debugger/probe.mjs BLOCKS VARIANT > "$EVIDENCE/$tag.jsonl" 2> "$EVIDENCE/$tag.stderr"
+Record each exit status, stop on first nonzero.
