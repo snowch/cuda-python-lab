@@ -85,3 +85,7 @@ cmp docs/testing/issue-68/guided-runs-v2.jsonl /tmp/inspector-guides/guided-runs
 ```
 
 Physical devices, screen-reader speech, human audio review, independent learner evaluation, native GPU execution/debugging/profiling and hardware performance remain unverified. Touch is emulated. Neither native nor timing counters are inferred from functional execution. The recommended GPT-6.2 Astra High configuration was not verifiable in this session.
+
+## Independent review correction
+
+See [review response and refreshed acceptance evidence](review/README.md) for the notebook prerequisite ordering, explicit Apply sequence, compact truthful inspector, and exact revised application verification.

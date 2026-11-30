@@ -9,7 +9,10 @@ import {launchChromium,serveBuild,reviewPreparation} from '../../../../tests/bro
 import {lessons} from '../../../../src/course.mjs';
 import {standaloneProgram} from '../../../../src/host-program.mjs';
 import {vectorPrograms} from '../../../../src/thread-map-model.mjs';
-const [out,baseline,axe]=process.argv.slice(2),clean=[],matrix=[],zoom=[],runs=[],notebooks=[];
+const [out,baseline,axe,mode]=process.argv.slice(2),clean=[],zoomOnly=mode==='--zoom-only';
+const prior=zoomOnly?JSON.parse(await readFile(join(out,'rendered.json'),'utf8')):null;
+if(prior)assert.equal(prior.commit,JSON.parse(await readFile(new URL('../../../../dist/release.json',import.meta.url),'utf8')).commit);
+const matrix=prior?.matrix??[],runs=prior?.runs??[],notebooks=prior?.notebooks??[],zoom=[];
 const t={after:f=>clean.unshift(f),diagnostic:console.log};
 const fixture=lessons['vector-add'].cases.find(c=>c.id==='three');
 const kernel=await readFile(new URL('../../../../src/kernels/vector-add.py',import.meta.url),'utf8');
@@ -31,6 +34,7 @@ async function apply(page,b,w,options={}){const before=(await get(page,'map-code
 
 try{
  const url=await serveBuild(t),base=await serveBuild(t,{directory:pathToFileURL(resolve(baseline)+'/')}),browser=await launchChromium(t);
+ if(!zoomOnly){
  for(const width of [320,390,820,1024,1440])for(const theme of ['light','dark']){
    const page=await browser.newPage({viewport:{width,height:width===390?844:width===820?1180:900},colorScheme:theme,hasTouch:true,reducedMotion:'reduce'});const errors=[];page.on('pageerror',e=>errors.push(e.message));
    const capture=[390,820].includes(width);
@@ -59,10 +63,11 @@ try{
    runs.push({name,source:exact,sourceSha256:hash(exact),stdout,ptx,expected,observation,launch:[b,w],cancel,initial});await shot(page,`console-${name}`,'console-title');
  }
  const exact=program(2,2,true,-1);await editor(page).press('Control+a');await page.keyboard.insertText(exact+'\nnot valid Python !\n');await get(page,'map-unavailable').waitFor();assert.equal(await get(page,'map-observed').isVisible(),false);verifyBook(JSON.parse(await download(page,'download-notebook')),await get(page,'prediction-prompt').innerText(),exact+'\nnot valid Python !\n','custom');await get(page,'run').click();await page.waitForFunction(()=>{const s=document.querySelector('#run-status').textContent;return /error|failed/i.test(s)},null,{timeout:90000});assert.equal(await get(page,'map-observed').isVisible(),false);await page.close();
+ }
  const profile=await mkdtemp(join(tmpdir(),'inspector-zoom-'));clean.unshift(()=>rm(profile,{recursive:true,force:true}));const context=await chromium.launchPersistentContext(profile,{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,viewport:{width:1440,height:960},args:['--disable-gpu']});clean.unshift(()=>context.close());const settings=await context.newPage();await settings.goto('chrome://settings/appearance');await settings.evaluate(()=>chrome.settingsPrivate.setDefaultZoom(2));
- for(const theme of ['light','dark']){const p=await context.newPage();await p.emulateMedia({colorScheme:theme,reducedMotion:'reduce'});await open(p,url);await p.waitForFunction(()=>devicePixelRatio===2);const cdp=await context.newCDPSession(p);const capture=async(name,id)=>{await get(p,id).evaluate(e=>e.scrollIntoView({block:'center'}));await p.waitForTimeout(300);const shot=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:90,fromSurface:false});await writeFile(join(out,`200-${name}-${theme}.jpg`),Buffer.from(shot.data,'base64'));};await guardFalse(p,false);const guard=await layout(p);await capture('guard','inspector-fields');await apply(p,1,2);await noOwner(p,false);const missing=await layout(p);await capture('missing','inspector-fields');zoom.push({theme,dpr:await p.evaluate(()=>devicePixelRatio),guard,missing});await p.close();}
+ for(const theme of ['light','dark']){const p=await context.newPage();await p.emulateMedia({colorScheme:theme,reducedMotion:'reduce'});await open(p,url);await p.waitForFunction(()=>devicePixelRatio===2);if(!(await get(p,'inspector-launch').innerText()).includes('kernel[2, 2]'))await apply(p,2,2);const cdp=await context.newCDPSession(p);const capture=async(name,id)=>{await get(p,id).evaluate(e=>e.scrollIntoView({block:'center'}));await p.waitForTimeout(300);const shot=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:90,fromSurface:false});await writeFile(join(out,`200-${name}-${theme}.jpg`),Buffer.from(shot.data,'base64'));};await guardFalse(p,false);const guard=await layout(p);await capture('guard','inspector-fields');await apply(p,1,2);await noOwner(p,false);const missing=await layout(p);await capture('missing','inspector-fields');zoom.push({theme,dpr:await p.evaluate(()=>devicePixelRatio),guard,missing});await p.close();}
 
- console.log('All ten viewport/theme combinations, actual 200% zoom, six real runs and failed source gate verified.');
+ console.log(zoomOnly?'Native 200% zoom verified both themes; retained exact same-build matrix, runs and notebook evidence.':'All ten viewport/theme combinations, actual 200% zoom, six real runs and failed source gate verified.');
 }finally{
  const release=JSON.parse(await readFile(new URL('../../../../dist/release.json',import.meta.url),'utf8'));await writeFile(join(out,'rendered.json'),JSON.stringify({commit:release.commit,matrix,zoom,runs,notebooks},null,2)+'\n');
  for(const f of clean)await f();

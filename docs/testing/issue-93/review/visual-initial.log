@@ -1,0 +1,13 @@
+Browser: 156.0.8078.79
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.tap: The page does not support tap. Use hasTouch context option to enable touch support.
+    at guardFalse (/workspace/cuda-90/docs/testing/issue-93/review/inspect-review.mjs:26:90)
+    at /workspace/cuda-90/docs/testing/issue-93/review/inspect-review.mjs:63:559 {
+  log: [],
+  name: 'Error'
+}
+
+Node.js v24.22.3
