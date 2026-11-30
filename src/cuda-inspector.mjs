@@ -5,7 +5,7 @@ export function launchStatistics({blocks,width,n}) {
     launched:blocks*width,inBounds:Math.min(n,blocks*width),skips:Math.max(0,blocks*width-n)};
 }
 
-export const inspectorIntroduction=`<div id="map-foundations" class="inspector-foundations" hidden>
+export const inspectorIntroduction=`<div id="map-foundations" class="inspector-foundations">
   <h3>From one thread to many</h3>
   <p>In Lesson 1, <code>kernel[1, 1](out)</code> ran one thread: one copy of the GPU function. Now each of three array positions needs its own addition. All threads run the same kernel; each needs a different position to work on.</p>
   <p>A <strong>block</strong> is a group of threads. The first number in the launch brackets counts blocks; the second counts threads per block. The <strong>grid</strong> is all the blocks in one launch. Block numbers start at zero, and thread numbers restart at zero within each block (local thread numbers).</p>
@@ -32,7 +32,7 @@ export const inspectorIntroduction=`<div id="map-foundations" class="inspector-f
   <p>Now select a thread or an output position in the logical grid. Compare its coordinate values to the source line and the array values.</p>
 </div>`;
 
-export const inspectorFields=`<div id="inspector-fields" hidden>
+export const inspectorFields=`<div id="inspector-fields">
   <h3 id="inspector-focus-title">Selected logical thread · source-level model</h3>
   <dl id="inspector-values" class="inspector-values inspector-local" aria-labelledby="inspector-focus-title"></dl>
   <p id="inspector-no-owner" hidden></p>
