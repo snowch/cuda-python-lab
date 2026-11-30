@@ -9,6 +9,8 @@ export const inspectorIntroduction=`<div id="map-foundations" class="inspector-f
   <h3>From one thread to many</h3>
   <p>In Lesson 1, <code>kernel[1, 1](out)</code> ran one thread: one copy of the GPU function. Now each of three array positions needs its own addition. All threads run the same kernel; each needs a different position to work on.</p>
   <p>A <strong>block</strong> is a group of threads. The first number in the launch brackets counts blocks; the second counts threads per block. The <strong>grid</strong> is all the blocks in one launch. Block numbers start at zero, and thread numbers restart at zero within each block (local thread numbers).</p>
+  <p id="inspector-inputs"></p>
+  <p>The launch passes those device arrays and their length as arguments to the kernel.</p>
   <p class="editor-note">Launch from the open Python · source-derived, not captured runner metadata</p>
   <pre class="inspector-launch"><code id="inspector-launch"></code></pre>
   <p><strong>What happens?</strong> <span id="inspector-total"></span> <strong>Why?</strong> We want a thread for each array position.</p>
@@ -19,13 +21,13 @@ export const inspectorIntroduction=`<div id="map-foundations" class="inspector-f
   <p class="editor-note">Physical placement schematic only: these are possible placements, not observed SM numbers or execution order. The threads drawn here are logical threads, not one thread per physical CUDA core. Moving a block does not change its logical numbers.</p>
   <h3>Give each thread its own index</h3>
   <p>In the 2 × 2 starter, local thread 0 appears in both blocks. Using only its local number would make both work on position 0. Each launched thread needs its own index across the grid.</p>
+  <p>This example uses only one direction, x, to number blocks and threads.</p>
   <dl class="inspector-definitions"><div><dt><code>cuda.blockIdx.x</code></dt><dd>The block's number.</dd></div><div><dt><code>cuda.blockDim.x</code></dt><dd>The number of threads per block.</dd></div><div><dt><code>cuda.threadIdx.x</code></dt><dd>The thread's number within its block.</dd></div></dl>
   <p>To count threads in earlier blocks, multiply the block number by the block width. Add the local thread number. This gives a unique zero-based index across the whole grid, independent of SM placement.</p>
   <pre class="inspector-launch"><code>i = cuda.blockIdx.x * cuda.blockDim.x + cuda.threadIdx.x</code></pre>
   <p>For example, in the starter, Block 1, local thread 0 has global index 1 × 2 + 0 = 2.</p>
   <p>CUDA provides <code>cuda.grid(1)</code> as shorthand for that calculation. The <code>1</code> means one-dimensional indexing (the x direction), not one thread or one block.</p>
   <h3>Match threads to array positions</h3>
-  <p id="inspector-inputs"></p>
   <p><code>n</code> is the number of array elements, so valid indices are 0 through n − 1. <span id="inspector-coverage"></span> The test <code>if i &lt; n:</code> (the bounds guard) allows only valid threads to read <code>a[i]</code> and <code>b[i]</code> and store their sum in <code>out[i]</code>.</p>
   <p>Now select a thread or an output position in the logical grid. Compare its coordinate values to the source line and the array values.</p>
 </div>`;
