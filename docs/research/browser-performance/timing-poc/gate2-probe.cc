@@ -1,0 +1,129 @@
+// Research-only single-grid PTX timing probe. No CUDA runtime API calls.
+// PTX copied verbatim from the accepted #59 probe; ptxas metadata supplied by runner.
+#include <array>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <limits>
+#include <memory>
+#include "abstract_hardware_model.h"
+#include "cuda-sim/cuda-sim.h"
+#include "cuda-sim/ptx_ir.h"
+#include "gpgpu-sim/gpu-sim.h"
+#include "gpgpu_context.h"
+static const char ptx[] = R"PTX(.version 6.4
+.target sm_70
+.address_size 64
+.visible .entry probe(.param .u64 input, .param .u64 output,
+                     .param .u32 stride, .param .u32 gap) {
+    .reg .u32 %r<8>;
+    .reg .u64 %rd<7>;
+    ld.param.u64 %rd1, [input];
+    ld.param.u64 %rd2, [output];
+    ld.param.u32 %r1, [stride];
+    ld.param.u32 %r2, [gap];
+    mov.u32 %r3, %tid.x;
+    mul.lo.u32 %r4, %r3, %r1;
+    add.u32 %r5, %r4, %r2;
+    mul.wide.u32 %rd3, %r4, 4;
+    mul.wide.u32 %rd4, %r5, 4;
+    add.u64 %rd3, %rd1, %rd3;
+    add.u64 %rd4, %rd1, %rd4;
+    ld.global.u32 %r6, [%rd3];
+    ld.global.u32 %r7, [%rd4];
+    add.u32 %r6, %r6, %r7;
+    mul.wide.u32 %rd5, %r3, 4;
+    add.u64 %rd5, %rd2, %rd5;
+    st.global.u32 [%rd5], %r6;
+    ret;
+}
+)PTX";
+static int fail(const char *stage) {
+  std::fprintf(stderr,"GATE2_FAIL %s\n",stage); std::fflush(stderr); return 1;
+}
+int main(int argc, char **argv) {
+  if (argc != 2) return fail("resource-argument");
+  char *end = nullptr;
+  long regs = std::strtol(argv[1], &end, 10);
+  if (!end || *end || regs <= 0 || regs > 255) return fail("resource-regs");
+  setvbuf(stdout, nullptr, _IOLBF, 0);
+  setenv("PTX_SIM_MODE_FUNC", "0", 1);
+  auto *context = GPGPU_Context();
+  auto *gpu = context->gpgpu_ptx_sim_init_perf();
+  if (!gpu) return fail("init-device");
+  auto *symbols = context->gpgpu_ptx_sim_load_ptx_from_string(ptx, 1);
+  if (!symbols) return fail("load-ptx");
+  auto *entry = symbols->lookup_function("probe");
+  if (!entry || !entry->is_entry_point()) return fail("entry");
+  // ptxas report for this exact PTX and SM80; zero stack/spills and no shared
+  // memory must be verified by the runner. No occupancy or SASS claims.
+  gpgpu_ptx_sim_info info{};
+  info.regs = static_cast<int>(regs);
+  entry->set_kernel_info(info);
+  std::array<std::uint32_t,3072> input;
+  input.fill(0x12345678u);
+  for (unsigned lane=0; lane<32; ++lane)
+    for (unsigned start : {0u,2048u})
+      for (unsigned stride : {1u,32u}) input[start+lane*stride]=lane+1;
+  std::array<std::uint32_t,32> output;
+  output.fill(0xdeadbeefu);
+  auto a = reinterpret_cast<std::uintptr_t>(gpu->gpu_malloc(sizeof(input)));
+  auto b = reinterpret_cast<std::uintptr_t>(gpu->gpu_malloc(sizeof(output)));
+  // Same allocation order/size as #59; fail closed if address width or alignment
+  // differs. No memory capacity API or >32-bit device address used in Gate 2.
+  if (!a || !b || a%32 || b%32 ||
+      std::uint64_t(a)+sizeof(input)>std::numeric_limits<std::uint32_t>::max() ||
+      std::uint64_t(b)+sizeof(output)>std::numeric_limits<std::uint32_t>::max() ||
+      std::uint64_t(a)+sizeof(input)>b) return fail("address-range");
+  std::printf("GATE2_SETUP input=%llu output=%llu regs=%ld size_t=%zu\n",
+      (unsigned long long)a,(unsigned long long)b,regs,sizeof(size_t));
+  gpu->memcpy_to_gpu(a,input.data(),sizeof(input));
+  gpu->memcpy_to_gpu(b,output.data(),sizeof(output));
+  const std::uint64_t input_ptr=a, output_ptr=b;
+  const std::uint32_t stride=1,gap=0;
+  gpgpu_ptx_sim_arg_list_t args;
+  args.emplace_back(&gap,4,20);
+  args.emplace_back(&stride,4,16);
+  args.emplace_back(&output_ptr,8,8);
+  args.emplace_back(&input_ptr,8,0);
+  // Process is disposable; on early failure do not delete an in-flight grid.
+  auto *grid=context->func_sim->gpgpu_opencl_ptx_sim_init_grid(
+      entry,args,dim3(1,1,1),dim3(32,1,1),gpu);
+  if (!grid) return fail("grid");
+  const auto uid=grid->get_uid();
+  const auto stream=grid->get_streamID();
+  if (!uid || gpu->finished_kernel()!=0) return fail("initial-uid");
+  gpu->init();
+  if (!gpu->can_start_kernel()) return fail("cannot-start");
+  gpu->set_cache_config(grid->name());
+  const auto before=gpu->global_cycle();
+  // Direct synchronous launch bypasses stream-queue/host launch latency.
+  gpu->launch(grid);
+  std::printf("GATE2_LAUNCHED uid=%u\n",uid);
+  unsigned ticks=0;
+  while (gpu->active()) {
+    if (++ticks>100000u) return fail("event-loop-limit");
+    gpu->cycle();
+    gpu->deadlock_check();
+    if (gpu->cycle_insn_cta_max_hit()) return fail("configured-limit");
+  }
+  gpu->deadlock_check();
+  if (gpu->cycle_insn_cta_max_hit()) return fail("configured-limit-after");
+  const auto done=gpu->finished_kernel();
+  const auto cycles=gpu->global_cycle()-before;
+  std::printf("GATE2_COMPLETION expected_uid=%u actual_uid=%u cycles=%llu ticks=%u\n",
+      uid,done,(unsigned long long)cycles,ticks);
+  if (done!=uid || !cycles || !grid->done()) return fail("completion");
+  if (gpu->finished_kernel()!=0) return fail("extra-completion");
+  gpu->print_stats(stream);
+  gpu->memcpy_from_gpu(output.data(),b,sizeof(output));
+  std::printf("GATE2_OUTPUT");
+  for (auto x:output) std::printf(" %u",x);
+  std::puts("");
+  for (unsigned i=0;i<32;++i)
+    if (output[i]!=2*(i+1)) return fail("output-oracle");
+  gpu->update_stats();
+  delete grid;
+  std::puts("GATE2_PASS");
+  return 0;
+}
