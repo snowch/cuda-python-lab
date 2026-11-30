@@ -77,7 +77,7 @@ node scripts/build_walkthroughs.mjs /path/to/record-demo /path/to/work screen
 node scripts/build_walkthroughs.mjs /path/to/record-demo /path/to/work export
 ```
 
-Append lesson slugs such as `vector-add` to each command to rebuild just those walkthroughs. Review the speech output and slides before export. The work directory retains the WAVs, screening reports, silent masters, and shot lists. The export updates the browser MP4, WebVTT captions, and poster for each walkthrough. See [the contributor rules](AGENTS.md#record-walkthroughs).
+Append lesson slugs such as `first-value` to each command to rebuild just those walkthroughs. Review the speech output and slides before export. The work directory retains the WAVs, screening reports, silent masters, and shot lists. The export updates the browser MP4, WebVTT captions, and poster for each walkthrough. See [the contributor rules](AGENTS.md#record-walkthroughs).
 
 ## Browser code runner and offline access
 

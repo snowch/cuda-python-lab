@@ -8,7 +8,7 @@ import {observationState} from './launch-observation.mjs';
 
 export const mapperMarkup=`<section class="value-trace thread-map" aria-labelledby="trace-title">
   <header><h2 id="trace-title" tabindex="-1">Give each addition a thread</h2>
-    <p id="map-legacy-intro">A launch groups threads into blocks. A block is a group in your code. A streaming multiprocessor (SM) is hardware that can run a block. This map shows logical indices, not physical placement or execution order.</p></header>
+  </header>
   <p id="map-identity"></p><p id="map-unavailable" hidden>The open Python is outside this map. You can still edit, predict and run it, or prepare a supported comparison below.</p>
   <div id="map-body" class="worked-example">
     ${inspectorIntroduction}
@@ -33,12 +33,9 @@ export const mapperMarkup=`<section class="value-trace thread-map" aria-labelled
 
 export const mapperPractical=`<div id="map-inputs">
   <h3>Change the launch and test a missing write</h3>
-  <ol id="map-small-tasks" hidden><li>Predict the three sums, then Run the three-element starter.</li><li>Choose <strong>1 × 4</strong>, select <strong>Apply edits to Python</strong>, predict the output, then select <strong>Run</strong>. The same four global indices are grouped differently. Does the printed array change?</li><li>Choose <strong>1 × 2</strong>, select <strong>Apply edits to Python</strong>, predict the output, then select <strong>Run</strong>. Which output still has its initial value because it has no launched owner?</li><li>After each run, open <strong>Launches observed by the functional runner</strong> in the Console. Compare its grid and block dimensions with the source prediction. Which two launches have the same number of logical threads but different groups?</li></ol>
-  <div id="map-small-launch" class="inspector-launch-options" role="group" aria-label="Choose a launch to prepare" hidden></div>
-  <ol id="map-legacy-tasks"><li>Choose a 33-element starter case. Compare 2 × 32 with 3 × 16. Apply each launch, predict the last output value and its source owner, then run it.</li>
-  <li>Try 1 × 32. Choose opposite last inputs so their sum is zero. Start output at zero, apply and run. Can the printed zero alone prove a write?</li>
-  <li>Keep that launch and inputs. Start output at −1, a marker outside the expected sums. Apply and run. Then change only the launch to 2 × 32 and repeat. Compare the last values.</li></ol>
-  <div class="map-selectors"><label id="map-launch-label">Launch · blocks × threads per block<select id="map-launch"></select></label>
+  <ol id="map-small-tasks"><li>Predict the three sums, then Run the three-element starter.</li><li>Choose <strong>1 × 4</strong>, select <strong>Apply edits to Python</strong>, predict the output, then select <strong>Run</strong>. The same four global indices are grouped differently. Does the printed array change?</li><li>Choose <strong>1 × 2</strong>, select <strong>Apply edits to Python</strong>, predict the output, then select <strong>Run</strong>. Which output still has its initial value because it has no launched owner?</li><li>After each run, open <strong>Launches observed by the functional runner</strong> in the Console. Compare its grid and block dimensions with the source prediction. Which two launches have the same number of logical threads but different groups?</li></ol>
+  <div id="map-small-launch" class="inspector-launch-options" role="group" aria-label="Choose a launch to prepare"></div>
+  <div class="map-selectors">
     <details id="map-diagnostic"><summary>Optional · can zero hide a missing write?</summary><p id="map-diagnostic-note">Zero can be a correct sum or an unchanged initial value. After trying the insufficient launch, make the last input pair sum to zero. Run with output starting at zero, then use −1 as a marker (sentinel). Compare with a launch that covers all three positions.</p><label>Last input pair<select id="map-pair"><option value="starter">Starter values</option><option value="cancel">Opposite values (sum zero)</option></select></label>
     <label>Initial output per element<select id="map-initial"><option value="0">0</option><option value="-1">−1 (sentinel)</option></select></label></details></div>
   <p id="map-preview" tabindex="-1"></p><button class="button" type="button" id="map-apply">Apply edits to Python</button>
@@ -48,21 +45,17 @@ export const mapperPractical=`<div id="map-inputs">
 
 export function mountThreadMapper({root,practical,observation,launchPanel,starter,fixture,source,runState,canApply,apply,undoControl,reviewUndo,onPredictionContext,onApplied}) {
   const el=id=>root.querySelector('#'+id)??practical.querySelector('#'+id);
-  const launch=el('map-launch'), pair=el('map-pair'), initial=el('map-initial');
-  let current, programs, caseId, lastText, selection='element', index=0, lines;
+  const pair=el('map-pair'), initial=el('map-initial');
+  let current, programs, caseId, lastText, chosenLaunch, selection='element', index=0, lines;
   const choose=(kind,i)=>{selection=kind;index=i;render();observe();};
   const threads=visualSelection(el('map-blocks'),i=>choose('thread',i));
   const array=visualSelection(el('map-array'),i=>choose('element',i));
   function setChoices(f,changed) {
     const n=f.scalars.n,p=current??programs.get(starter());
-    const choices=n===3?['2 × 2','1 × 4','1 × 2']:n===33?['2 × 32','3 × 16','1 × 32']:['1 × 32'];
-    launch.replaceChildren(...choices.map(label=>new Option(label,label)));
-    el('map-small-tasks').hidden=n!==3;el('map-legacy-tasks').hidden=n===3;el('map-launch-label').hidden=n===3;
-    el('map-small-launch').hidden=n!==3;el('map-legacy-intro').hidden=n===3;
-    if(changed)el('map-diagnostic').open=n!==3;
-    el('map-diagnostic-note').textContent=n===3?'Zero can be a correct sum or an unchanged initial value. After trying the insufficient launch, make the last input pair sum to zero. Run with output starting at zero, then use −1 as a marker (sentinel). Compare with a launch that covers all three positions.':'Zero can be a correct sum or an unchanged initial value. Compare the last output with the expected sum and the initial value.';
-    el('map-small-launch').replaceChildren(...choices.map(label=>{const b=document.createElement('button');b.type='button';b.className='button';b.textContent=label;b.dataset.launch=label;b.onclick=()=>{launch.value=label;preview();};return b;}));
-    launch.value=p.blocks+' × '+p.width;pair.value=p.cancel?'cancel':'starter';initial.value=String(p.initial);
+    const choices=['2 × 2','1 × 4','1 × 2'];
+    if(changed)el('map-diagnostic').open=false;
+    el('map-small-launch').replaceChildren(...choices.map(label=>{const b=document.createElement('button');b.type='button';b.className='button';b.textContent=label;b.dataset.launch=label;b.onclick=()=>{chosenLaunch=label;preview();};return b;}));
+    chosenLaunch=p.blocks+' × '+p.width;pair.value=p.cancel?'cancel':'starter';initial.value=String(p.initial);
     if(!current)return;
     drawThreads(el('map-blocks'),p.blocks,p.width,i=>i<n);
     const grid=el('map-array');grid.replaceChildren();
@@ -86,8 +79,8 @@ export function mountThreadMapper({root,practical,observation,launchPanel,starte
       if(Array.isArray(values)&&values.length===current.n&&values.every(Number.isFinite)){
         const last=current.n-1;
         message=describeCellObservation(locateThread(current,'element',last),values[last]);
-        if(current.n===3&&index!==last&&index<current.n)message+=' '+describeCellObservation(locateThread(current,'element',index),values[index]);
-        if(current.n===3&&index>=current.n)message+=' The selected thread has no output position; stdout is the array, not a captured thread trace.';
+        if(index!==last&&index<current.n)message+=' '+describeCellObservation(locateThread(current,'element',index),values[index]);
+        if(index>=current.n)message+=' The selected thread has no output position; stdout is the array, not a captured thread trace.';
       }else message='The printed output differs from the array format this model expects.';
     }
     observation.textContent=message;observation.hidden=!message;
@@ -108,9 +101,9 @@ export function mountThreadMapper({root,practical,observation,launchPanel,starte
     const target=b===null?p.launch:cell.guard?'out[i] = a[i] + b[i]':'if i < n:';
     lines.forEach(line=>line.classList.toggle('current-line',line.textContent.trim()===target));
   }
-  function proposal(){return [...programs.values()].find(v=>v.blocks+' × '+v.width===launch.value&&v.cancel===(pair.value==='cancel')&&v.initial===Number(initial.value));}
+  function proposal(){return [...programs.values()].find(v=>v.blocks+' × '+v.width===chosenLaunch&&v.cancel===(pair.value==='cancel')&&v.initial===Number(initial.value));}
   function preview(){
-    for(const button of el('map-small-launch').children)button.setAttribute('aria-pressed',String(button.dataset.launch===launch.value));
+    for(const button of el('map-small-launch').children)button.setAttribute('aria-pressed',String(button.dataset.launch===chosenLaunch));
     const next=proposal(),changed=next&&next.source!==lastText,changes=[];
     if(next&&next.launch!==current?.launch)changes.push(next.launch);
     if(next&&next.cancel!==current?.cancel)changes.push(current?(next.cancel?'Insert before b = cuda.to_device(b_host): ':'Remove: ')+next.adjust:next.cancel?'Use opposite last inputs.':'Use starter input values.');
@@ -119,7 +112,7 @@ export function mountThreadMapper({root,practical,observation,launchPanel,starte
     el('map-preview').textContent=changed?(changes.join('\n')+(shared?'\nThis replaces the open program and may change the shared kernel.':'\nThis replaces this case’s host code.')+(!canApply()?'\nWait for a confirmed save or review save and recovery options.':'')):'Controls match the open Python.';
     el('map-apply').disabled=!changed||!canApply();el('map-undo').hidden=undoControl.hidden;
   }
-  for(const control of [launch,pair,initial])control.oninput=preview;
+  for(const control of [pair,initial])control.oninput=preview;
   el('map-apply').onclick=async()=>{
     const next=proposal();if(!next||lastText!==source()||!canApply())return;
     if(await apply(next.source,splitProgram(lastText)?.kernel===splitProgram(next.source)?.kernel)&&root.isConnected){
@@ -134,9 +127,9 @@ export function mountThreadMapper({root,practical,observation,launchPanel,starte
     if(changed||text!==lastText){
       lastText=text;current=programs.get(text);
       el('map-body').hidden=!current;el('map-unavailable').hidden=Boolean(current);
-      el('map-identity').textContent=f.id==='three'?(current?'Three-element program · source-level model':'Three-element case · Custom Python'):'Starter case · '+f.label+(current?' | Open Python · '+current.n+' elements · '+current.blocks+' × '+current.width+' · initial output '+current.initial:' | Custom Python');
+      el('map-identity').textContent=current?'Three-element program · source-level model':'Three-element program · Custom Python';
       onPredictionContext(mapPrediction(current));
-      setChoices(f,changed);if(current){index=current.n===3?0:current.n-1;selection='element';render();}
+      setChoices(f,changed);if(current){index=0;selection='element';render();}
     }
     preview();observe();
   }

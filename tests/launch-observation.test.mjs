@@ -62,12 +62,12 @@ test('real tiny functional runs and exact source/case/run identity, including cu
   assert.match(await get('observed-launch-status').innerText(),/Run Python/);
   const source=async()=>{await get('editor-tools').evaluate(el=>el.open=true);const [d]=await Promise.all([page.waitForEvent('download'),get('download-source').click()]);const s=await readFile(await d.path(),'utf8');await get('editor-tools').evaluate(el=>el.open=false);return s;};
   const starter=await source(),ids=new Set();
-  const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('cuda-python-lab-v1')).results?.['vector-add']?.[3]);
+  const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('cuda-python-lab-v1')).results?.['vector-add']?.[0]);
   async function edit(s){await editor.press('Control+a');await page.keyboard.insertText(s);}
   async function execute(expected,stdout,runSource){
     await get('run').click();
     await get('observed-launch-status').filter({hasText:/completed CUDA launch|Python finished without/}).waitFor({timeout:90000});
-    await page.waitForFunction(({runSource,ids})=>{const r=JSON.parse(localStorage.getItem('cuda-python-lab-v1')).results?.['vector-add']?.[3];return r?.source===runSource&&!ids.includes(r.runId)}, {runSource,ids:[...ids]});
+    await page.waitForFunction(({runSource,ids})=>{const r=JSON.parse(localStorage.getItem('cuda-python-lab-v1')).results?.['vector-add']?.[0];return r?.source===runSource&&!ids.includes(r.runId)}, {runSource,ids:[...ids]});
     const r=await saved();assert.equal(r.caseId,'three');assert.equal(r.source,runSource);assert.ok(r.runId);assert.equal(r.runId,r.launchReport.runId);ids.add(r.runId);
     assert.deepEqual(r.launchReport.launches,expected);assert.equal(r.output,stdout);if(expected.length)assert.match(r.ptx,/\.entry/);
     if(process.env.LAUNCH_EVIDENCE)t.diagnostic(JSON.stringify(r));
@@ -81,13 +81,26 @@ test('real tiny functional runs and exact source/case/run identity, including cu
     assert.equal(await get('observed-launch-list').isVisible(),false);
     await execute([launchRecord(1,'kernel',1,block)],stdout,starter.replace('kernel[2, 2]',`kernel[1, ${block}]`));
   }
+  // Same sum of zero can hide a missing write. The marker exposes it.
+  await get('map-diagnostic').locator('summary').click();
+  await get('map-pair').selectOption('cancel');
+  await get('map-apply').click();
+  const missingZero=starter.replace('kernel[2, 2]','kernel[1, 2]').replace('    b = cuda.to_device(b_host)','    b_host[-1] = -a_host[-1]\n    b = cuda.to_device(b_host)');
+  await execute([launchRecord(1,'kernel',1,2)],'out = [11.0, 22.0, 0.0]',missingZero);
+  assert.match(await get('map-observed').innerText(),/comparing this element alone would pass/);
+  await get('map-initial').selectOption('-1');await get('map-apply').click();
+  const marker=missingZero.replace('np.zeros(3, dtype=np.float32)','np.full(3, -1, dtype=np.float32)');
+  await execute([launchRecord(1,'kernel',1,2)],'out = [11.0, 22.0, -1.0]',marker);
+  assert.match(await get('map-observed').innerText(),/unchanged initial value differs/);
+  await get('map-small-launch').getByRole('button',{name:'2 × 2',exact:true}).click();await get('map-apply').click();
+  await execute([launchRecord(1,'kernel',2,2)],'out = [11.0, 22.0, 0.0]',marker.replace('kernel[1, 2]','kernel[2, 2]'));
   const custom=starter.replaceAll(/\bkernel\b/g,'add_values').replace(/(    add_values\[2, 2\][^\n]*)/,'$1\n'+starter.match(/    kernel\[2, 2\][^\n]*/)[0].replace('kernel[2, 2]','add_values[1, 4]'));
   await edit(custom);await get('map-unavailable').waitFor();await execute([launchRecord(1,'add_values',2,2),launchRecord(2,'add_values',1,4)],'out = [11.0, 22.0, 33.0]',custom);
   assert.match(await get('observed-launch-comparison').innerText(),/no recognized source map/);
   await edit(custom.replace(/(    add_values\[1, 4\][^\n]*)/,'$1\n    raise ValueError("after launch")'));
   await get('run').click();await get('observed-launch-status').filter({hasText:'run failed'}).waitFor({timeout:90000});
   assert.equal(await get('observed-launch-list').isVisible(),false);assert.match(await get('run-output').innerText(),/after launch/);
-  await page.waitForFunction(()=>JSON.parse(localStorage.getItem('cuda-python-lab-v1')).results?.['vector-add']?.[3]?.error);
+  await page.waitForFunction(()=>JSON.parse(localStorage.getItem('cuda-python-lab-v1')).results?.['vector-add']?.[0]?.error);
   assert.equal((await saved()).launchReport,undefined);
   if(process.env.LAUNCH_EVIDENCE)t.diagnostic(JSON.stringify({failed:await saved()}));
   const zero='print("no CUDA")\n';await edit(zero);await execute([],'no CUDA',zero);
@@ -96,9 +109,7 @@ test('real tiny functional runs and exact source/case/run identity, including cu
   assert.equal(await get('observed-launch-list').isVisible(),false);
   assert.equal((await saved()).source,zero);
   if(process.env.LAUNCH_EVIDENCE)t.diagnostic(JSON.stringify({cancelled:{source:'while True:\n    pass\n',status:await get('observed-launch-status').innerText(),retained:await saved()}}));
-  await get('case').selectOption('0');await get('map-legacy-intro').waitFor();
+  await page.reload();await get('map-unavailable').waitFor();
   await panel.locator('summary').evaluate(el=>el.parentElement.open=true);
-  assert.match(await get('observed-launch-status').innerText(),/Run Python/);
-  await get('case').selectOption('3');await get('map-unavailable').waitFor();
   assert.match(await get('observed-launch-status').textContent(),/different Python|Run stopped/);
 });

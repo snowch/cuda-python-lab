@@ -57,9 +57,7 @@ function placement(p,grouped){
   return `<div class="inspector-gpu"><strong>GPU · possibility ${grouped?'A':'B'}</strong><div class="inspector-sms">${places.map(blocks=>`<div class="inspector-sm"><strong>SM</strong>${blocks.length?blocks.map(i=>blockCard(i,p.width)).join(''):'<span>Other work / idle</span>'}</div>`).join('')}</div></div>`;
 }
 export function renderInspector(root,p,cell){
-  const get=id=>root.querySelector('#'+id),tiny=p?.n===3;
-  get('map-foundations').hidden=!tiny;get('inspector-fields').hidden=!tiny;
-  if(!tiny)return;
+  const get=id=>root.querySelector('#'+id);
   const stats=launchStatistics(p);
   get('inspector-launch').textContent=p.launch;
   get('inspector-total').textContent=`${p.blocks} × ${p.width} = ${stats.launched} launched threads for ${p.n} elements.`;

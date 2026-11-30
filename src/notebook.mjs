@@ -95,7 +95,7 @@ This is the fixed 2 × 2 starter example, not a description of your exported pro
       : slug === "reduction" && source !== exportedStarter
         ? "**Predict the output of your exported program.** Does your edited program still produce one partial per block? Inspect its inputs, launch and synchronization before predicting its result."
         : predict(fixture);
-  if (slug === "vector-add" && fixture.id === "three") {
+  if (slug === "vector-add") {
     const context = mapPrediction(vectorPrograms(exportedStarter,fixture).get(source));
     exportedPrediction = "**Predict the output of your exported program.** " + context.question + " " + context.evidence;
   }

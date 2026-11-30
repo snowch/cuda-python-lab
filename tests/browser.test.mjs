@@ -208,27 +208,27 @@ test("notebook and whole-work backup preserve independent and shared programs", 
 
 test("case changes preserve the shared kernel and the host draft for each case", async (t) => {
   await runBrowser(t, { width: 390, height: 850 }, async (page) => {
-    await openLesson(page, "vector-add");
+    await openLesson(page, "grid-stride");
     const input = page.getByRole("combobox", { name: "Starter case", exact: true });
     await input.selectOption("0");
     const editor = sourceEditor(page);
     const first = await readSource(editor);
-    const edited = first.replace("a[i] + b[i]", "a[i] - b[i]").replace("kernel[2, 32]", "kernel[3, 16]");
+    const edited = first.replace("values[i] * 2", "values[i] * 3").replace("kernel[2, 8]", "kernel[3, 4]");
     await replaceSource(page, editor, edited);
     await input.selectOption("2");
     const next = await readSource(editor);
-    assert.match(next, /a\[i\] - b\[i\]/);
-    assert.match(next, /kernel\[1, 32\]\(a, b, out, 32\)/);
-    assert.doesNotMatch(next, /kernel\[3, 16\]/);
+    assert.match(next, /values\[i\] \* 3/);
+    assert.match(next, /kernel\[2, 8\]\(values, out, 7\)/);
+    assert.doesNotMatch(next, /kernel\[3, 4\]/);
 
-    const newKernel = next.replace("a[i] - b[i]", "a[i] * b[i]");
+    const newKernel = next.replace("values[i] * 3", "values[i] * 4");
     await replaceSource(page, editor, newKernel);
     await input.selectOption("0");
     const final = await readSource(editor);
-    assert.match(final, /a\[i\] \* b\[i\]/);
-    assert.match(final, /kernel\[3, 16\]\(a, b, out, 33\)/);
+    assert.match(final, /values\[i\] \* 4/);
+    assert.match(final, /kernel\[3, 4\]\(values, out, 35\)/);
 
-    await page.getByRole("textbox", { name: /^Your prediction · / }).fill("Block 2, Thread 0");
+    await page.getByRole("textbox", { name: "Your prediction" }).fill("Block 2, Thread 0");
     await page.getByRole("checkbox", { name: "Mark lesson complete" }).check();
     await editorTools(page).click();
     await page.getByRole("button", { name: "Restore starter" }).click();
@@ -238,7 +238,7 @@ test("case changes preserve the shared kernel and the host draft for each case",
     await page.getByRole("button", { name: "Undo restore" }).click();
     assert.equal(await readSource(editor), final);
     assert.equal(await input.inputValue(), "0");
-    assert.equal(await page.getByRole("textbox", { name: /^Your prediction · / }).inputValue(), "Block 2, Thread 0");
+    assert.equal(await page.getByRole("textbox", { name: "Your prediction" }).inputValue(), "Block 2, Thread 0");
     assert.equal(await page.getByRole("checkbox", { name: "Mark lesson complete" }).isChecked(),true);
   });
 });

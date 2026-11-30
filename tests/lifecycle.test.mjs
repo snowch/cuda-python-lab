@@ -105,7 +105,7 @@ test('verified offline course survives a new tab, lesson navigation, two-tab upd
  assert.equal(await page.locator('#prediction').inputValue(),'Saved before flight');
  for(const slug of ['vector-add','vector-add','first-value'])await lesson(page,slug);
  await page.locator('#run').click();await finished(page);assert.equal(await page.locator('#run-output').textContent(),'out = [42.0]');
- const tab=await context.newPage();await tab.goto(url+'#lesson/vector-add');await editor(tab).waitFor();
+ const tab=await context.newPage();await tab.goto(url+'#lesson/grid-stride');await editor(tab).waitFor();
  await tab.locator('#case').selectOption('1');await tab.locator('#prediction').fill('Sixteen lanes per block');
  await tab.locator('#case').selectOption('2');await tab.locator('#prediction').fill('Saved in second tab');
  await context.setOffline(false);
@@ -132,8 +132,8 @@ test('verified offline course survives a new tab, lesson navigation, two-tab upd
  await tab.locator('#download-notebook').click();
  const offlineBook=JSON.parse(await readFile(await (await download).path(),'utf8'));
  const caseIds=new Set(offlineBook.cells.flatMap(c=>c.metadata.cuda_lab ? [c.metadata.cuda_lab.case] : []));
- assert.deepEqual([...caseIds].sort(),['exact-32','partial-16','partial-32','three']);
- assert.match(offlineBook.cells.find(c=>c.metadata.cuda_lab?.task==='exported').source,/^%%experiment vector-add exact-32 exported/);
+ assert.deepEqual([...caseIds].sort(),['short-7','stride-16','stride-8']);
+ assert.match(offlineBook.cells.find(c=>c.metadata.cuda_lab?.task==='exported').source,/^%%experiment grid-stride short-7 exported/);
  await tab.locator('#run').click();await finished(tab);
  await context.setOffline(false);await page.locator('#app-status-open').click();await page.locator('#app-status-details>summary').click();
  await page.locator('#remove-offline').click();await page.locator('#confirm-remove').click();
