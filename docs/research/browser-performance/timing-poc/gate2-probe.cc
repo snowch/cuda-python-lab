@@ -86,6 +86,33 @@ int main(int argc, char **argv) {
   gpgpu_ptx_sim_info info{};
   info.regs = static_cast<int>(regs);
   entry->set_kernel_info(info);
+  // The ordinary CUDA launch performs dynamic postdominator analysis and
+  // predecode before enqueueing a grid (upstream cuda_runtime_api.cc:1020).
+  // Assembly alone does not populate inst_t::isize/op/operand metadata.
+  // This adapter bypasses that launch path, so restore its initialization.
+  const auto start_pc=entry->get_start_PC();
+  const auto *first=entry->get_instruction(start_pc);
+  if (!first) return fail("first-instruction-missing");
+  std::printf("GATE2_PREDECODE before pdom=%d valid=%d decoded_size=%u raw_size=%u\n",
+      (int)entry->is_pdom_set(),(int)first->valid(),first->isize,first->inst_size());
+  if (!entry->is_pdom_set()) {
+    entry->do_pdom();
+    entry->set_pdom();
+  }
+  // Validate bounded instruction metadata before entering the timing engine.
+  // The first two known instructions are ld.param.u64; decode() uses
+  // pc + isize for the second instruction, so check distinct PCs and sizes.
+  if (!first->valid() || !first->isize || first->isize!=first->inst_size() ||
+      first->pc!=start_pc) return fail("first-instruction-predecode");
+  const auto *second=entry->get_instruction(start_pc+first->isize);
+  if (!second || second==first || !second->valid() || !second->isize ||
+      second->isize!=second->inst_size() ||
+      second->pc!=start_pc+first->isize) return fail("second-instruction-predecode");
+  std::printf("GATE2_PREDECODE after pdom=%d first_pc=%llu first_size=%u first_op=%d first_in=%u first_out=%u second_pc=%llu second_size=%u second_op=%d\n",
+      (int)entry->is_pdom_set(),(unsigned long long)first->pc,first->isize,
+      (int)first->op,(unsigned)first->incount,(unsigned)first->outcount,
+      (unsigned long long)second->pc,second->isize,(int)second->op);
+  std::fflush(stdout);
   std::array<std::uint32_t,3072> input;
   input.fill(0x12345678u);
   for (unsigned lane=0; lane<32; ++lane)
@@ -136,8 +163,9 @@ int main(int argc, char **argv) {
   progress(gpu,grid,0);
   while (gpu->active()) {
     if (ticks>=100000u) {
-      int core=progress(gpu,grid,ticks);
-      if (core>=0) gpu->dump_pipeline(0x2f,core,0);
+      // Full pipeline dump itself segfaulted on the previous run. Retain
+      // the bounded safe snapshot and explicit failure marker instead.
+      progress(gpu,grid,ticks);
       return fail("event-loop-limit");
     }
     ++ticks;
