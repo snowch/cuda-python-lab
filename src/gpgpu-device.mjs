@@ -34,7 +34,9 @@ export function compatiblePtx(ptx) {
       });
 }
 
-export function openDevice(wasmModule, compile, status, createSimulator=createModuleSimulator) {
+export function openDevice(wasmModule, compile, status, createSimulator=createModuleSimulator, execution=null) {
+  const mark=(kind,fields)=>execution?.mark(kind,fields);
+  const span=(kind,fields,fn)=>execution?execution.span(kind,fields,fn):fn();
   const trace = [];
   function log(line) {
     trace.push(line);
@@ -45,7 +47,7 @@ export function openDevice(wasmModule, compile, status, createSimulator=createMo
   const ptxModules = [];
   let bytesAllocated = 0;
   const launches = [];
-  let activePtx;
+  let activePtx, launchAttempts=0;
   let module;
 
   function temporary(bytes, use) {
@@ -60,18 +62,22 @@ export function openDevice(wasmModule, compile, status, createSimulator=createMo
   }
 
   function address(buffer) {
+    const id=buffer.id;
     if (buffer.pointer === undefined) {
-      buffer.pointer = module._allocate_buffer(Math.max(1, buffer.data.length)) >>> 0;
-      if (!buffer.pointer) throw new Error("Device allocation failed.");
+      buffer.pointer = span("allocateSim",{buffer:id,bytes:Math.max(1,buffer.data.length)},()=>{
+        const pointer=module._allocate_buffer(Math.max(1,buffer.data.length)) >>> 0;
+        if(!pointer)throw new Error("Device allocation failed.");
+        return pointer;
+      });
       if (buffer.data.length) temporary(buffer.data, (pointer) =>
-        module._upload_buffer(buffer.pointer, pointer, buffer.data.length));
+        span("uploadSim",{buffer:id,bytes:buffer.data.length},()=>module._upload_buffer(buffer.pointer, pointer, buffer.data.length)));
     }
     return buffer.pointer;
   }
 
   function readBack(buffer) {
     if (buffer.pointer && buffer.data.length) temporary(buffer.data, (pointer) => {
-      module._download_buffer(pointer, buffer.pointer, buffer.data.length);
+      span("downloadSim",{buffer:buffer.id,bytes:buffer.data.length},()=>module._download_buffer(pointer, buffer.pointer, buffer.data.length));
       buffer.data.set(module.HEAPU8.subarray(pointer, pointer + buffer.data.length));
     });
   }
@@ -80,9 +86,10 @@ export function openDevice(wasmModule, compile, status, createSimulator=createMo
     const key = JSON.stringify(request);
     if (!compiled.has(key)) {
       status("Compiling CUDA with Numba…");
-      compiled.set(key, compile(request));
-    }
-    const { ptx, entry } = compiled.get(key);
+      const compileId=compiled.size+1;
+      compiled.set(key, {...span("compile",{compileId},()=>compile(request)),compileId});
+    } else mark("compileReuse",{compileId:compiled.get(key).compileId});
+    const { ptx, entry, compileId } = compiled.get(key);
     if (ptx !== activePtx) {
       status("Loading PTX into GPGPU-Sim…");
       for (const buffer of buffers) {
@@ -91,14 +98,16 @@ export function openDevice(wasmModule, compile, status, createSimulator=createMo
       }
       trace.length = 0;
       activePtx = undefined;
-      module = createSimulator({ wasmModule, print: log, printErr: log });
-      if (temporary(encode(compatiblePtx(ptx)), (pointer) => module._load_module(pointer))) {
-        throw new Error("GPGPU-Sim rejected the compiled PTX.");
-      }
+      span("load",{compileId},()=>{
+        module = createSimulator({ wasmModule, print: log, printErr: log });
+        if (temporary(encode(compatiblePtx(ptx)), (pointer) => module._load_module(pointer))) {
+          throw new Error("GPGPU-Sim rejected the compiled PTX.");
+        }
+      });
       activePtx = ptx;
       if (!ptxModules.includes(ptx)) ptxModules.push(ptx);
     }
-    return entry;
+    return {entry,compileId};
   }
 
   function argumentsPacket(args) {
@@ -120,21 +129,25 @@ export function openDevice(wasmModule, compile, status, createSimulator=createMo
   }
 
   return {
-    allocate(data) {
+    allocate(data, purpose="toDevice") {
       bytesAllocated += data.length;
       if (bytesAllocated > bufferLimit) throw new Error("Use at most 8 MiB of device arrays per browser run.");
-      buffers.push({ data: new Uint8Array(data) });
+      const id=buffers.length;
+      buffers.push({ id, data: new Uint8Array(data) });
+      mark(purpose==="allocate"?"allocate":"toDevice",{buffer:id,bytes:data.length});
       return buffers.length - 1;
     },
     upload(id, data) {
       const buffer = buffers[id];
       if (data.length !== buffer.data.length) throw new Error("The array sizes must match.");
+      mark("uploadRequest",{buffer:id,bytes:data.length});
       buffer.data.set(data);
       if (buffer.pointer && data.length) temporary(data, (pointer) =>
-        module._upload_buffer(buffer.pointer, pointer, data.length));
+        span("uploadSim",{buffer:id,bytes:data.length},()=>module._upload_buffer(buffer.pointer, pointer, data.length)));
     },
     read(id) {
       const buffer = buffers[id];
+      mark("readRequest",{buffer:id,bytes:buffer.data.length});
       readBack(buffer);
       return buffer.data.slice();
     },
@@ -147,7 +160,7 @@ export function openDevice(wasmModule, compile, status, createSimulator=createMo
       }
       const record = launchRecord(launches.length+1,kernel,grid,block);
       try {
-        const entry = linked({ source, kernel, signature });
+        const {entry,compileId} = linked({ source, kernel, signature });
         const slots = args.flatMap((arg) => arg.buffer === undefined ? [arg] : [
           { value: 0 }, { value: 0 }, { value: arg.elements }, { value: arg.itemsize },
           { value: address(buffers[arg.buffer]) }, ...arg.shape.map((value) => ({ value })),
@@ -156,9 +169,11 @@ export function openDevice(wasmModule, compile, status, createSimulator=createMo
         const count = slots.length;
         const packet = argumentsPacket(slots);
         status("Running PTX in GPGPU-Sim…");
-        const result = temporary(encode(entry), (label) => temporary(packet, (pointer) =>
-          module._launch_kernel(label, pointer, pointer + 8 * count, pointer + 12 * count, count, ...grid, ...block)));
-        if (result) throw new Error("GPGPU-Sim could not launch this kernel.");
+        temporary(encode(entry), (label) => temporary(packet, (pointer) =>
+          span("launch",{launch:++launchAttempts,compileId,grid,block},()=>{
+            if(module._launch_kernel(label, pointer, pointer + 8 * count, pointer + 12 * count, count, ...grid, ...block))
+              throw new Error("GPGPU-Sim could not launch this kernel.");
+          })));
         launches.push(record);
       } catch (error) {
         if (!(error instanceof WebAssembly.RuntimeError)) throw error;

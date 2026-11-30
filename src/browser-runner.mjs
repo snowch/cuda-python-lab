@@ -1,16 +1,17 @@
 import "./code-runner-host.mjs";
+import {windowTrace} from "./execution-trace.mjs";
 import {bindLaunchReport} from "./launch-observation.mjs";
 let runSequence=0;
 const newRunId=()=>globalThis.crypto?.randomUUID?.()??`${Date.now()}-${++runSequence}-${Math.random()}`;
 const manager = window.cudaPythonCodeRunner;
 
 // Lesson views own their saved results, while the reading window owns the worker.
-export function attachRunner(root, { getSource, getCase, filename, getResult=()=>null, saveResult=()=>{}, onDisplay=()=>{} }) {
+export function attachRunner(root, { getSource, getCase, filename, getResult=()=>null, saveResult=()=>{}, onDisplay=()=>{}, captureTrace=false }) {
   const run=root.querySelector('#run'), stop=root.querySelector('#stop');
   const output=root.querySelector('#run-output'), status=root.querySelector('#run-status');
   const ptx=root.querySelector('#ptx-output'), ptxPanel=root.querySelector('#ptx-panel');
   const recovery=root.querySelector('#runtime-recovery'),reload=root.querySelector('#reload-runner-files');
-  const client={};let busy=false,result=getResult(),loadFailure,cancelled;
+  const client={};let busy=false,result=getResult(),loadFailure,cancelled,attempt;
   function display() {
     const saved=getResult();result=loadFailure??saved;
     const previous=loadFailure?saved:result;
@@ -33,13 +34,16 @@ export function attachRunner(root, { getSource, getCase, filename, getResult=()=
   }
   function start() {
     if(busy)return;
-    const source=getSource(), caseId=getCase(),runId=newRunId();cancelled=null;loadFailure=null;recovery.hidden=true;run.classList.add('primary');setBusy(true);status.classList.remove('error');status.textContent='Starting…';onDisplay();
-    manager.execute(client,'',{source,filename,runId},reply=>{
+    const source=getSource(), caseId=getCase(),runId=newRunId();cancelled=null;attempt=null;loadFailure=null;recovery.hidden=true;run.classList.add('primary');setBusy(true);status.classList.remove('error');status.textContent='Starting…';onDisplay();
+    const recorder=captureTrace?windowTrace(runId,caseId):null;
+    manager.execute(client,'',{source,filename,runId,...(recorder?{traceOriginUs:recorder.originUs}:{})},reply=>{
+      if(reply.traceEvent||reply.traceOverflow){recorder?.receive(reply);return;}
       if(reply.stage&&!reply.cancelled){status.textContent=reply.stage;return;}
       setBusy(false);
-      if(reply.cancelled){cancelled={source,caseId};display();status.textContent=reply.stage;return;}
+      if(reply.cancelled){cancelled={source,caseId};if(recorder)attempt={source,caseId,runId,executionTrace:recorder.finish('cancelled')};display();status.textContent=reply.stage;return;}
       const launchReport=bindLaunchReport(reply,runId);
-      result={source,caseId,runId,...(launchReport?{launchReport}:{}),output:[reply.stdout?.trimEnd(),reply.error].filter(Boolean).join('\n\n'),ptx:reply.ptx??'',error:Boolean(reply.error),status:reply.runtimeLoad?'Code runner files could not be loaded.':reply.error?'Execution stopped with an error.':reply.launched?'Ran in GPGPU-Sim.':'Python finished without a CUDA launch.'};
+      const executionTrace=recorder?.finish(reply.error?"failed":"completed",reply.runId===runId?reply.traceSummary:undefined);
+      result={source,caseId,runId,...(executionTrace?{executionTrace}:{}),...(launchReport?{launchReport}:{}),output:[reply.stdout?.trimEnd(),reply.error].filter(Boolean).join('\n\n'),ptx:reply.ptx??'',error:Boolean(reply.error),status:reply.runtimeLoad?'Code runner files could not be loaded.':reply.error?'Execution stopped with an error.':reply.launched?'Ran in GPGPU-Sim.':'Python finished without a CUDA launch.'};
       if(reply.runtimeLoad)loadFailure=result;else saveResult(result);display();
     });
   }
@@ -48,5 +52,5 @@ export function attachRunner(root, { getSource, getCase, filename, getResult=()=
   stop.addEventListener('click',()=>manager.detach(client));
   reload.addEventListener('click',()=>manager.reloadLesson());
   display();
-  return {start,reset,read:()=>({busy,failure:Boolean(loadFailure),cancelled:cancelled?.source===getSource()&&cancelled?.caseId===getCase(),result}),dispose:()=>manager.detach(client)};
+  return {start,reset,read:()=>({busy,failure:Boolean(loadFailure),cancelled:cancelled?.source===getSource()&&cancelled?.caseId===getCase(),result,attempt}),dispose:()=>manager.detach(client)};
 }
