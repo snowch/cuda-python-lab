@@ -1,0 +1,34 @@
+{
+  "recordCount": 96,
+  "baselineSha256": "4682b8e9de6fdd35bc809546c6524d7d412971612212080575403bd04626f3cc",
+  "replaySha256": "ec6b9f8291579dae1f752384dc20fafcb88667cdd298d6dd5b6c9b0a2557a306",
+  "stableFieldsMatch": true,
+  "changes": [
+    {
+      "record": 89,
+      "slug": "sync-debug",
+      "task": "sentinel",
+      "changes": {
+        "action": {
+          "before": "Keep the partial block and change the fallback in slot[lane] = i if i < n else -1 from -1 to -9. Rerun and find every output that changed.",
+          "after": "Choose 7 outputs \u00b7 partial block. Predict out[6], then change the fallback in slot[lane] = i if i < n else -1 from -1 to -9 and Run. Compare out[6] with your previous run; explain why no other output changes."
+        }
+      }
+    },
+    {
+      "record": 90,
+      "slug": "sync-debug",
+      "task": "barrier",
+      "changes": {
+        "action": {
+          "before": "Work out what would happen if threads with i >= n returned before the shared-memory assignment. Which shared value would be missing? Which thread would skip the barrier?",
+          "after": "Use the conceptual counterexample, not an executable edit. Identify the missing shared producer and absent barrier participant separately. Do not predict a defined faulty output."
+        },
+        "evidence": {
+          "before": "Trace the missing shared write and barrier participant on paper.",
+          "after": "Identify the missing producer and absent barrier participant separately. Do not run the invalid variant."
+        }
+      }
+    }
+  ]
+}

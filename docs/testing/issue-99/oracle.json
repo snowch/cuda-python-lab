@@ -1,0 +1,214 @@
+{
+  "oracle": "For each i in range(n), compute b,l=divmod(i,4); j=4*b+(l+1)%4. Expected out[i] is j if j < n else fallback; compare independent expected array with exact stdout. Validate launch argument arrays, distinct run identity and PTX barrier spelling, not arrival observations. int32 is specified by fixture/source; stdout checks integer values and shape, notebook checks dtype.",
+  "results": [
+    {
+      "caseId": "full",
+      "runId": "cd7a4b51-b22b-421f-84e1-8cb3433666d6",
+      "sourceSha256": "7414e63617c90a626fc3898681633908ee5344e5c6fa69c30f913f538bb92101",
+      "n": 8,
+      "fallback": -1,
+      "actual": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        7,
+        4
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        7,
+        4
+      ],
+      "launch": {
+        "ordinal": 1,
+        "kernel": "kernel",
+        "grid": [
+          2,
+          1,
+          1
+        ],
+        "block": [
+          4,
+          1,
+          1
+        ],
+        "totalThreads": 8
+      },
+      "PTXHasBarrier": true
+    },
+    {
+      "caseId": "partial",
+      "runId": "026fccc4-1e7f-4d7c-a909-76b074523677",
+      "sourceSha256": "50bf050636641f0db1fc2d69c46ad453bfe0782fc698fda2fae552b2efd871e4",
+      "n": 7,
+      "fallback": -1,
+      "actual": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        -1
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        -1
+      ],
+      "launch": {
+        "ordinal": 1,
+        "kernel": "kernel",
+        "grid": [
+          2,
+          1,
+          1
+        ],
+        "block": [
+          4,
+          1,
+          1
+        ],
+        "totalThreads": 8
+      },
+      "PTXHasBarrier": true
+    },
+    {
+      "caseId": "partial",
+      "runId": "cf7ce2f4-35cf-450a-96d0-ba9bf7089c06",
+      "sourceSha256": "ad16bd1ae6edbde755b509b8ce1281fe449a7ff9a164a6998f7174d48ab0f7c0",
+      "n": 7,
+      "fallback": -9,
+      "actual": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        -9
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        -9
+      ],
+      "launch": {
+        "ordinal": 1,
+        "kernel": "kernel",
+        "grid": [
+          2,
+          1,
+          1
+        ],
+        "block": [
+          4,
+          1,
+          1
+        ],
+        "totalThreads": 8
+      },
+      "PTXHasBarrier": true
+    },
+    {
+      "caseId": "full",
+      "runId": "c672876a-35b3-4e55-8c39-ea6cb230839b",
+      "sourceSha256": "64c52004902574347f879a27944243a6b9b84acee771737b02b87195efaaf9dd",
+      "n": 8,
+      "fallback": -9,
+      "actual": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        7,
+        4
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        7,
+        4
+      ],
+      "launch": {
+        "ordinal": 1,
+        "kernel": "kernel",
+        "grid": [
+          2,
+          1,
+          1
+        ],
+        "block": [
+          4,
+          1,
+          1
+        ],
+        "totalThreads": 8
+      },
+      "PTXHasBarrier": true
+    },
+    {
+      "caseId": "partial",
+      "runId": "bdbb4d19-d3be-449b-bd4c-aa7ffc5b1576",
+      "sourceSha256": "50bf050636641f0db1fc2d69c46ad453bfe0782fc698fda2fae552b2efd871e4",
+      "n": 7,
+      "fallback": -1,
+      "actual": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        -1
+      ],
+      "expected": [
+        1,
+        2,
+        3,
+        0,
+        5,
+        6,
+        -1
+      ],
+      "launch": {
+        "ordinal": 1,
+        "kernel": "kernel",
+        "grid": [
+          2,
+          1,
+          1
+        ],
+        "block": [
+          4,
+          1,
+          1
+        ],
+        "totalThreads": 8
+      },
+      "PTXHasBarrier": true
+    }
+  ]
+}
