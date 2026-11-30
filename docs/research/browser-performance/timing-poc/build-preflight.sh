@@ -1,15 +1,18 @@
 #!/usr/bin/env bash
-# Gate 1 only: provisioned research runner, pinned candidate build. No timing claim.
+# Isolated Gate 1 build or explicitly selected Gate 2 fixed timing probe.
 set -Eeuo pipefail
 evidence="${1:?evidence directory required}"
 scratch="${2:?scratch directory required}"
 mkdir -p "$evidence" "$scratch"
 evidence=$(cd "$evidence" && pwd)
 scratch=$(cd "$scratch" && pwd)
+mode="${3:-gate1}"
+case "$mode" in gate1|gate2) ;; *) exit 2;; esac
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 stage=preflight
 trap 'code=$?; printf "stage=%s\nexit=%s\n" "$stage" "$code" > "$evidence/result.txt"; df -h "$scratch" >> "$evidence/disk.txt"; exit "$code"' EXIT
 exec > >(tee "$evidence/build.log") 2>&1
-printf 'Gate 1: unmodified candidate compile only; no timing launch or counters.\n'
+printf 'Research mode: %s\n' "$mode"
 uname -a
 df -h "$scratch" | tee "$evidence/disk.txt"
 # Conservative starting budget, not an empirically established minimum.
@@ -17,6 +20,19 @@ avail=$(df -Pk "$scratch" | awk 'NR==2 {print $4}')
 if (( avail < 8 * 1024 * 1024 )); then echo 'Less than provisional 8 GiB free scratch; stop before build.'; exit 2; fi
 for tool in git cmake ninja bison flex m4 gcc g++ python3 node emcc emcmake; do command -v "$tool"; done
 { emcc --version; cmake --version; ninja --version; bison --version; flex --version; gcc --version; g++ --version; python3 --version; node --version; } > "$evidence/versions.txt"
+stage=checkout-identity
+# Record the actual checked-out merge ref and the PR head separately.
+git -C "$here" show -s --format='checkout=%H%nparents=%P' HEAD > "$evidence/course-checkout.txt"
+if [[ -n "${GITHUB_EVENT_PATH:-}" && -f "$GITHUB_EVENT_PATH" ]]; then
+  python3 - "$GITHUB_EVENT_PATH" >> "$evidence/course-checkout.txt" <<'PY'
+import json,sys
+event=json.load(open(sys.argv[1]))
+pr=event.get("pull_request")
+if pr:
+    print("pr_head="+pr["head"]["sha"])
+    print("pr_base="+pr["base"]["sha"])
+PY
+fi
 stage=checkout
 checkout() {
   local dir="$1" url="$2" sha="$3"
@@ -58,13 +74,67 @@ opts=(-S "$experiment" -G Ninja
   -DZSTD_ROOT="$scratch/zstd" -DTRACE_FIXTURE="$scratch/fixture"
   -DCOALESCING_FIXTURE="$scratch/fixture" -DCUDA_HEADERS="$headers"
   -DCUDA_CRT_HEADERS="$crt" -DCMAKE_CXX_FLAGS=-O1)
+if [[ "$mode" == gate2 ]]; then
+  stage=gate2-resource-metadata
+  cp "$here/gate2-probe.ptx" "$evidence/probe.ptx"
+  cp "$here/gate2-probe.cc" "$evidence/probe.cc"
+  cp "$here/gate2-node.cjs" "$here/verify-gate2.py" "$evidence/"
+  sha256sum "$evidence/probe.ptx" "$evidence/probe.cc" "$evidence/gate2-node.cjs" "$evidence/verify-gate2.py" > "$evidence/gate2-inputs.sha256"
+  ptxas="$scratch/cuda/nvidia/cuda_nvcc/bin/ptxas"
+  test -x "$ptxas"
+  "$ptxas" --version > "$evidence/ptxas-version.txt"
+  "$ptxas" -v -arch=sm_80 "$evidence/probe.ptx" -o "$scratch/probe.cubin" > "$evidence/ptxas.log" 2>&1
+  cat "$evidence/ptxas.log"
+  # Only the fixed probe with no stack/spills/static shared allocation is allowed.
+  regs=$(python3 - "$evidence/ptxas.log" <<'PY'
+import pathlib,re,sys
+s=pathlib.Path(sys.argv[1]).read_text()
+r=re.findall(r"Used (\d+) registers",s)
+assert len(r)==1 and 0<int(r[0])<=255, s
+assert re.search(r"0 bytes stack frame,\s*0 bytes spill stores,\s*0 bytes spill loads",s), s
+assert all(int(x)==0 for x in re.findall(r"(\d+) bytes smem",s)), s
+print(r[0])
+PY
+)
+  printf 'regs=%s\n' "$regs" > "$evidence/resources.txt"
+  sha256sum "$scratch/probe.cubin" >> "$evidence/resources.txt"
+  # Replace only the disposable candidate's CLI source. No external repo writes.
+  cp "$here/gate2-probe.cc" "$scratch/candidate/workbench/run-ptx.cc"
+  git -C "$scratch/candidate" diff --binary > "$evidence/gate2-applied.diff"
+  test "$(sha256sum "$evidence/gpgpusim.config" | cut -d' ' -f1)" = 22db9028ce5326ba07ddd7974c9aa996a358cdff395fecaa1ddee5f7f2307ebb
+fi
 stage=native-configure
 cmake "${opts[@]}" -B "$scratch/native"
 stage=native-build
 cmake --build "$scratch/native" --target run-ptx --parallel 2
+if [[ "$mode" == gate2 ]]; then
+  stage=gate2-native-launch
+  (cd "$scratch/fixture" && timeout 180s "$scratch/native/run-ptx" "$regs") > "$evidence/native-probe.log" 2>&1
+  stage=gate2-native-oracle
+  python3 "$here/verify-gate2.py" "$evidence/native-probe.log" | tee "$evidence/native-verification.txt"
+fi
 stage=wasm-configure
 emcmake cmake "${opts[@]}" -B "$scratch/wasm"
 stage=wasm-build
+if [[ "$mode" == gate2 ]]; then
+  cmake --build "$scratch/wasm" --target run-ptx --parallel 2
+  stage=gate2-wasm-node-launch
+  (cd "$scratch/fixture" && timeout 180s node "$here/gate2-node.cjs" "$scratch/wasm/run-ptx.js" "$regs") > "$evidence/wasm-probe.log" 2>&1
+  stage=gate2-wasm-oracle
+  python3 "$here/verify-gate2.py" "$evidence/wasm-probe.log" | tee "$evidence/wasm-verification.txt"
+  stage=gate2-counter-parity
+  # Exact equality is required only for this fixed configuration and grid.
+  cmp "$evidence/native-verification.txt" "$evidence/wasm-verification.txt"
+  stage=gate2-artifact-check
+  for f in "$scratch/native/run-ptx" "$scratch/wasm/run-ptx.js" "$scratch/wasm/run-ptx.wasm"; do
+    test -s "$f"
+    sha256sum "$f" >> "$evidence/artifacts.sha256"
+    printf '%s raw=%s gzip=%s\n' "$(basename "$f")" "$(wc -c < "$f")" "$(gzip -n -c "$f" | wc -c)" >> "$evidence/artifact-sizes.txt"
+  done
+  stage=gate2-fixed-native-node-complete
+  echo 'Fixed probe validated on native and Node WASM; browser worker and comparative counters remain separate.'
+  exit 0
+fi
 cmake --build "$scratch/wasm" --target run-module --parallel 2
 stage=artifact-check
 for f in "$scratch/native/run-ptx" "$scratch/wasm/run-module.js" "$scratch/wasm/run-module.wasm"; do

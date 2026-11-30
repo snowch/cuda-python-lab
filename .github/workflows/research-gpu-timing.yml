@@ -1,4 +1,4 @@
-name: Research GPU timing build (Gate 1)
+name: Research GPU timing build (bounded gates)
 on:
   workflow_dispatch:
   pull_request:
@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/research-gpu-timing.yml'
       - 'docs/research/browser-performance/timing-poc/build-preflight.sh'
+      - 'docs/research/browser-performance/timing-poc/gate2-*'
+      - 'docs/research/browser-performance/timing-poc/verify-gate2.py'
 
 permissions:
   contents: read
@@ -16,9 +18,9 @@ concurrency:
 
 jobs:
   pinned-candidate-build:
-    # Only the owner-created infrastructure branch may trigger the initial PR trial.
-    # After review/merge, subsequent experiments use explicit workflow_dispatch.
-    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'research/87-timing-build-infra')
+    # Only the two owned research branches can trigger a PR build.
+    # Dispatch on main remains the original functional compile unless explicitly revised.
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'research/87-timing-build-infra' || github.head_ref == 'research/87-timing-gate2'))
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     steps:
@@ -50,17 +52,19 @@ jobs:
           source ./emsdk_env.sh
           emcc --version
           df -h "$SCRATCH"
-      - name: Configure and compile pinned candidate (functional ABI only)
+      - name: Build and execute selected bounded research gate
         shell: bash
         run: |
           set -euo pipefail
           source "$RUNNER_TEMP/emsdk/emsdk_env.sh"
-          bash docs/research/browser-performance/timing-poc/build-preflight.sh "$EVIDENCE" "$SCRATCH"
+          mode=gate1
+          if [[ "$GITHUB_HEAD_REF" == research/87-timing-gate2 || "$GITHUB_REF_NAME" == research/87-timing-gate2 ]]; then mode=gate2; fi
+          bash docs/research/browser-performance/timing-poc/build-preflight.sh "$EVIDENCE" "$SCRATCH" "$mode"
       - name: Retain diagnostics even on failure
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: gpu-timing-gate1-${{ github.run_id }}-${{ github.run_attempt }}
+          name: gpu-timing-research-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/gpu-timing-evidence
           if-no-files-found: warn
           retention-days: 14
