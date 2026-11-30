@@ -7,7 +7,7 @@ mkdir -p "$evidence" "$scratch"
 evidence=$(cd "$evidence" && pwd)
 scratch=$(cd "$scratch" && pwd)
 mode="${3:-gate1}"
-case "$mode" in gate1|gate2|gate3) ;; *) exit 2;; esac
+case "$mode" in gate1|gate2|gate3|gate3-noseed) ;; *) exit 2;; esac
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 stage=preflight
 trap 'code=$?; printf "stage=%s\nexit=%s\n" "$stage" "$code" > "$evidence/result.txt"; df -h "$scratch" >> "$evidence/disk.txt"; exit "$code"' EXIT
@@ -68,6 +68,27 @@ mkdir -p "$scratch/fixture"
 cp "$scratch/gpgpu/configs/tested-cfgs/SM80_A100/gpgpusim.config" "$scratch/fixture/"
 sha256sum "$scratch/fixture/gpgpusim.config" > "$evidence/config.sha256"
 cp "$scratch/fixture/gpgpusim.config" "$evidence/gpgpusim.config"
+if [[ "$mode" == gate3-noseed ]]; then
+  stage=gate3-no-seed-config
+  # Preserve the exact upstream baseline and change only the memcpy tag-seeding flag.
+  test "$(sha256sum "$evidence/gpgpusim.config" | cut -d' ' -f1)" = 22db9028ce5326ba07ddd7974c9aa996a358cdff395fecaa1ddee5f7f2307ebb
+  cp "$evidence/gpgpusim.config" "$evidence/gpgpusim.seeded.config"
+  python3 - "$scratch/fixture/gpgpusim.config" <<'PY'
+import pathlib,re,sys
+p=pathlib.Path(sys.argv[1])
+before=p.read_bytes()
+pattern=rb"(?m)^([ \t]*-gpgpu_perf_sim_memcpy[ \t]+)1(?=[ \t]*(?:#|\r?$))"
+after,n=re.subn(pattern,lambda m:m.group(1)+b"0",before)
+assert n==1, "Expected exactly one enabled perf memcpy option"
+p.write_bytes(after)
+PY
+  cp "$scratch/fixture/gpgpusim.config" "$evidence/gpgpusim.config"
+  (cd "$evidence" && sha256sum gpgpusim.seeded.config gpgpusim.config > no-seed-configs.sha256)
+  sha256sum "$scratch/fixture/gpgpusim.config" > "$evidence/config.sha256"
+  # diff status 1 is the intended single change; other failures stop.
+  diff -u --label seeded --label no-seed "$evidence/gpgpusim.seeded.config" "$evidence/gpgpusim.config" > "$evidence/no-seed-config.diff" || test "$?" = 1
+  cat "$evidence/no-seed-config.diff"
+fi
 # Avoid prepare-hardware.py, trace archive and compare.cjs: those are trace replay, not editable PTX.
 opts=(-S "$experiment" -G Ninja
   -DACCEL_ROOT="$scratch/accel" -DGPGPU_ROOT="$scratch/gpgpu"
@@ -103,7 +124,7 @@ PY
   git -C "$scratch/candidate" diff --binary > "$evidence/gate2-applied.diff"
   test "$(sha256sum "$evidence/gpgpusim.config" | cut -d' ' -f1)" = 22db9028ce5326ba07ddd7974c9aa996a358cdff395fecaa1ddee5f7f2307ebb
 fi
-if [[ "$mode" == gate3 ]]; then
+if [[ "$mode" == gate3 || "$mode" == gate3-noseed ]]; then
   stage=gate3-source-and-resource-metadata
   cp "$here/gate3-probe.cc" "$here/gate3-evidence.py" "$here/gate3-node.cjs" "$evidence/"
   python3 "$here/gate3-evidence.py" prepare "$evidence" "$here/gate2-probe.ptx"
@@ -131,7 +152,12 @@ PY
   cp "$evidence/gate3-variants.h" "$scratch/candidate/workbench/"
   git -C "$scratch/candidate" diff --binary > "$evidence/gate3-applied.diff"
   (cd "$evidence" && sha256sum gate3-probe.cc gate3-evidence.py gate3-node.cjs gate3-variants.h contiguous.ptx strided.ptx input-u32le.bin > gate3-inputs.sha256)
-  test "$(sha256sum "$evidence/gpgpusim.config" | cut -d' ' -f1)" = 22db9028ce5326ba07ddd7974c9aa996a358cdff395fecaa1ddee5f7f2307ebb
+  if [[ "$mode" == gate3 ]]; then
+    test "$(sha256sum "$evidence/gpgpusim.config" | cut -d' ' -f1)" = 22db9028ce5326ba07ddd7974c9aa996a358cdff395fecaa1ddee5f7f2307ebb
+  else
+    (cd "$evidence" && sha256sum -c no-seed-configs.sha256)
+    cmp "$scratch/fixture/gpgpusim.config" "$evidence/gpgpusim.config"
+  fi
   # Archive actual upload/cache paths and relevant configuration; no assumption of cold caches.
   grep -nEi "cache|memcpy|flush" "$evidence/gpgpusim.config" > "$evidence/cache-config.txt" || true
   grep -R -n -C 6 -E "gpu_memcpy_to_gpu|gpgpu_sim::memcpy_to_gpu|perf_memcpy_to_gpu|gpgpu_perf_sim_memcpy" "$scratch/gpgpu/src" > "$evidence/upload-cache-source.txt" || true
@@ -159,7 +185,7 @@ if [[ "$mode" == gate2 ]]; then
   stage=gate2-native-oracle
   python3 "$here/verify-gate2.py" "$evidence/native-probe.log" | tee "$evidence/native-verification.txt"
 fi
-if [[ "$mode" == gate3 ]]; then
+if [[ "$mode" == gate3 || "$mode" == gate3-noseed ]]; then
   run_gate3 native "$scratch/native/run-ptx"
 fi
 stage=wasm-configure
@@ -184,7 +210,7 @@ if [[ "$mode" == gate2 ]]; then
   echo 'Fixed probe validated on native and Node WASM; browser worker and comparative counters remain separate.'
   exit 0
 fi
-if [[ "$mode" == gate3 ]]; then
+if [[ "$mode" == gate3 || "$mode" == gate3-noseed ]]; then
   cmake --build "$scratch/wasm" --target run-ptx --parallel 2
   run_gate3 wasm node "$here/gate3-node.cjs" "$scratch/wasm/run-ptx.js"
   stage=gate3-comparison
