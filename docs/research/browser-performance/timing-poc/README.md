@@ -2,7 +2,7 @@
 
 ## Status and decision (30 November 2026)
 
-**Gate 1 passed; Gate 2 fixed PTX timing-model execution passed in native-host and Node WebAssembly on the standard runner.** The bounded synchronous adapter has executed a real grid with all 32 outputs correct and matching simulated cycles. This is neither a general editable PTX API nor browser-worker or physical-GPU validation. No comparative cache/transaction/warp-stall validation or browser overhead measurements yet. No-go for course integration now; #87 stays open for Gates 3–4. Historical source-only and Gate 1 findings below are retained as dated evidence.
+**Gates 1–4 have bounded experimental evidence; conditional GO for an optional desktop research prototype only, NO-GO for production integration or mobile-default timing.** Actual Chromium Workers ran the fixed source-edited PTX variants with oracle and prior counter parity. Memory capacity (~611 MiB per completed fresh module), sampled browser RSS and ~1 s fixed host cost are substantial constraints. Runtime arbitrary editable PTX, multi-grid reset, mobile and physical GPU validity remain unverified. The [consolidated Gate 4 report](#gate-4--actual-chromium-worker-and-final-feasibility-decision-30-november-2026) supersedes historical statuses below. Gates 3 results: [seeded](gate-3-results.md), [seeding disabled](gate-3-noseed-results.md). #87 remains open until D independently accepts this disposition.
 
 Base: [bc08dd70bbf02bed6da6ef4bc9fd6b1b18a8adf5](https://github.com/snowch/cuda-python-lab/tree/bc08dd70bbf02bed6da6ef4bc9fd6b1b18a8adf5). Read AGENTS.md, vendor/README.md, accepted [#59 report](../README.md) and its pinned evidence index. #59/PR #63 are complete; do not rerun the functional suite simply to reproduce that evidence. The only other open PR at start, #86, has no overlap with this directory. Actual model: GPT-6.2; selected Astra variant and effort unknown.
 
@@ -119,3 +119,82 @@ Gate 3: if Gate 2 passes, compare contiguous versus strided with identical usefu
 Gate 4: if Gate 3 passes, host a minimal standalone worker page and run real Chromium, recording raw and gzip bytes separately for JS, WASM and data/config, actual cold initialization and warm launch elapsed host milliseconds, measurement method/limits for peak memory, cancellation and a bounded scaling case. Report versions, platform, timings for each repeat and failure/timeout status. Current functional artifact baseline is 735,468 gzip bytes / 3,148,480 raw bytes JS+WASM only; don't confuse this with new timing artifact size. Do not report simulated cycles as browser milliseconds or physical GPU performance. Physical device and hardware counter validation remain separate gates.
 
 Return evidence even on failure. The research owner will reconcile the decision and request independent review. Until comparative counter validation and browser-worker feasibility are established and independently reviewed, retain functional simulator + transparent analytics in the course.
+
+
+## Gate 4 — actual Chromium Worker and final feasibility decision (30 November 2026)
+
+### Provenance and independent reanalysis
+
+C downloaded [raw ZIP artifact 15374614626](https://github.com/snowch/cuda-python-lab/actions/runs/46413849784/artifacts/15374614626), 1,082,090 bytes, and recomputed SHA256 `3eed2a6ce80a7073638770b85af532db5b3a23f5bf1a110d45dbba483189f879`, equal to GitHub metadata; ZIP CRC passed. Archive expires 14 December 2026. It contains the raw logs, inputs, full configuration, tool versions, applied diffs, actual binaries, browser resource timings, sampled process RSS, and verification outputs. Preserve the digest and identifiers; this report is not a replacement for durable raw evidence. No binaries committed. Executed [research CI 46413849784](https://github.com/snowch/cuda-python-lab/actions/runs/46413849784) and [ordinary CI 46413849915](https://github.com/snowch/cuda-python-lab/actions/runs/46413849915) both passed for head `664c9a0711b7d6d53103083d00273aded5c4bcbc`; checkout `c6687d25f6128d26b234afe6cd8e083f6b9c4dde`, PR base `bc0442676fad64bc99b2d678acbfcc1ccc142f0c`, verified against course-checkout.txt. [D preliminary review](https://github.com/snowch/cuda-python-lab/pull/110#issuecomment-7278311480) is NOT approval. Main subsequently incorporated #102; its path delta has no overlap with C's research files/workflow or B's PR108. No rebase/merge by C.
+
+All nine gate4-inputs.sha256 entries, seven gate3-inputs.sha256 entries, both no-seed-configs.sha256 entries, config.sha256 and both actual binary hashes rechecked. Original upstream patch files are not in the archive (manifest and applied diffs are); no claim of rehashing missing files. Exact pins: candidate `49e8f59dbfbf6fe35635fcfa6379d2a13b67da7f`, Accel-Sim `7ba54ded60c4ba0083410c37d22d719166acd6dc`, GPGPU-Sim `4195dd4f229cbf03f4f38c49139ae94d01d23f03`, zstd `f8745da6ff1ad1e7bab384bd1f9d742439278e99`; emsdk `c0bb220cb6e6f4e0fabb6f6db9efd53390ef5e56`, Emscripten 4.0.23 compiler `7a5d93b50f6a3a35e85a0d2fc9e667b8498e6aed`, CUDA runtime headers 12.8.90, nvcc headers/ptxas 12.8.93, CMake 3.31.6, GCC 13.3.0, Node 22.23.5. Patch manifest agrees with Gate 1; license path inventory again empty for candidate/GPGPU-Sim (not evidence of no license). Accel-Sim LICENSE and zstd COPYING/LICENSE/build/LICENSE present by inventory. Inspect actual source notices, third-party terms and redistribution obligations before shipping; no licensing clearance asserted.
+
+Config SHA256 `c948b38eef775f79c89b787540d5086846ca08fb4643539da2b7591e83921728`, SM80_A100 with only upload seeding flag changed from 1 to 0 versus the accepted seeded config. PTX SHA256 contiguous `2531d5a8ec063a1ec3f7c81d1817256499fe5d223a1c253ad42d7d447b22ae5a`, strided `a5c17834d658564060ba3390da38e05bb92ad35dbcd135a560441738e78f1b69`; source delta only multiply literal 1 versus 32. Input SHA256 `fac3eb8c4be2c3f65681874976fe5db828590c691fce25185cc2126ef77b0ae5`. All completed logs record aligned input 3221225472, output 3221237760, 12 registers, size_t=4. Each grid is one block; two u32 loads plus one contiguous store. 128-thread strided rejected because it exceeds fixed allocation. Source variants compiled into the adapter, not arbitrary text passed through a browser PTX editing ABI. No warm GPU cache or reused-module state test.
+
+Reanalysis used Python standard library only: ZIP testzip, SHA256, struct.unpack('<3072I', input), regex extraction of every GATE3_OUTPUT and seven raw counters from each completed log, compared to JSON metadata and independent input[i*stride]+input[2048+i*stride]. All 608 values matched (six 32-thread runs, three 128-thread runs, one 32-thread recovery). All ten completion records UID 1, PASS, no FAIL or functional fallback; cancellation log reaches tick 1000 and contains no PASS. No new simulator execution by C. Exact raw log SHA256 groups (all repetitions within each group byte-identical, including recovery for contiguous 32):
+- contiguous-32-1/2/3/5: `959a7ee04df342b46a300f3cd4ab246f7994f88dd81aac4143d605ba3a6df5b6`
+- strided-32-1/2/3: `155883cd4a2df56a820d9f145c3012ddec933baa522efaf0610e85b28a87b982`
+- contiguous-128-1/2/3: `3a651730c15ccabbcf19afe461e8194d82801ebd4814c286a7e6149064d30e2b`
+- contiguous-32-4-cancel: `1a0de50ef08bd5d0cb1f8e6e894893eda237c0c48f4a005381d30a09d0673ea6`
+
+### Counter capability matrix
+
+| Raw field / units | 32 contiguous | 32 strided | 128 contiguous | Supported interpretation |
+|---|---:|---:|---:|---|
+| gpu_sim_cycle | 5804 | 5856 | 5833 | Modeled core cycles per grid; 5000 CTA launch cycles configured |
+| Adapter event ticks | 12026 | 12134 | 12086 | Event-loop iterations, not core cycles |
+| gpu_sim_insn | 576 | 576 | 2304 | Reported dynamic simulated instruction count, not native SASS |
+| gpgpu_n_mem_read_global | 8 | 64 | 32 | GLOBAL_ACC_R mem_fetch injections, not bytes or DRAM transactions |
+| gpgpu_n_mem_write_global | 4 | 4 | 16 | GLOBAL_ACC_W and L1_WRBK_ACC injections |
+| L2_total_cache_accesses | 12 | 68 | 48 | Aggregate modeled L2 accesses |
+| L2_total_cache_misses | 12 | 68 | 48 | MISS + SECTOR_MISS; no-seed configuration |
+| gpgpu_n_stall_shd_mem | 0 | 62 | 0 | Failed shader memory-stage checks, not per-warp stall cycles |
+
+All seven raw fields match prior native-host/Node no-seed results exactly at 32 threads. Repeated 128-thread browser runs agree; no 128-thread native comparator. Counter source, aggregation/reset semantics and the seeded hit comparison are in [Gate 3](gate-3-results.md#counter-semantics-and-cache-initialization) and [no-seed](gate-3-noseed-results.md). In the seeded comparator all counted L2 accesses hit; no-seed misses all counted accesses for these fixtures. Do not claim an arbitrary cache state or native L2 hit rate. No validated DRAM traffic, per-warp stall breakdown, achieved occupancy, scheduler timeline, energy, physical time, hardware profiler equivalence or multi-grid reset. Static/analytic footprint is separate from these observed model events; trace replay is separate from actual timing execution. Report model/config/source hash and grid scope with every result; label absent fields unavailable, never zero-fill.
+
+### Browser platform, transfer and timing
+
+Actual Google Chrome 158.0.8127.36 headless Linux x64 (kernel 7.0.0-1020-azure), 4 reported CPUs, 16,760,320,000 bytes reported total RAM, standard Ubuntu runner, playwright-core 1.55.0. Browser Worker + fresh module per trial; Node only hosts automation/loopback HTTP, not simulator execution. The following exact binary hashes were rechecked against archived bytes:
+
+| Asset | Raw bytes | gzip -n bytes (runner) | Actual served gzip body bytes |
+|---|---:|---:|---:|
+| run-ptx.js | 169836 | 38621 | 38729 |
+| run-ptx.wasm | 3719075 | 817092 | 819260 |
+| gate4-worker.js | 1835 | not separately measured | 927 |
+| JS+WASM | 3888911 | 855713 | 857989 |
+| JS+WASM+Worker | 3890746 | — | 858916 |
+
+JS SHA256 `779773dc2b78d939bebb9730794669e76712958904729ea45ed5affabe020abb`; WASM `215a52a53a0ef205f1828024ae8bd217c8d251d5a2ca104c590801d96f7786ab`. Standalone Worker payload ~839 KiB gzip; actual server uses Node gzip, not the same compressed stream as gzip -n. First trial three asset requests; no asset requests on subsequent trials in this browser context. Resource Timing corroborates first JS/WASM transferSize 39029/819560 bytes and subsequent zero transferSize (cached). HTML 101 B and favicon 404 are separate. No real network/latency measurement; no general incremental size guarantee relative to existing cached course. An optional independent payload adds these bytes if not cached, not merely the size delta from functional WASM.
+
+All times below are measured host milliseconds (rounded 0.1 ms), not simulated cycles. init = import + factory; callMain includes model setup/upload, timing loop, copyback and log handling; round trip includes Worker start/result delivery; heartbeat sampled every 20 ms. Fresh module with cached HTTP is not steady-state warmed simulator.
+
+| Trial | init | callMain | Worker round trip | Max heartbeat gap |
+|---|---:|---:|---:|---:|
+| contiguous 32 #1 (first) | 81.8 | 1063.8 | 1163.4 | 20.8 |
+| contiguous 32 #2 | 38.1 | 1043.9 | 1089.2 | 22.4 |
+| contiguous 32 #3 | 38.3 | 1012.7 | 1096.4 | 21.6 |
+| strided 32 #1 | 37.7 | 1035.4 | 1118.9 | 20.9 |
+| strided 32 #2 | 37.1 | 1067.5 | 1155.6 | 23.8 |
+| strided 32 #3 | 42.6 | 1067.8 | 1157.3 | 24.6 |
+| contiguous 128 #1 | 46.9 | 1088.8 | 1186.4 | 27.9 |
+| contiguous 128 #2 | 41.2 | 1082.5 | 1165.4 | 22.5 |
+| contiguous 128 #3 | 42.9 | 1086.2 | 1187.3 | 20.6 |
+| cancellation (excluded from perf comparison) | — | — | 931.4 | 20.5 |
+| fresh recovery 32 | 46.5 | 1634.9 | 1690.0 | 23.7 |
+
+Nine ordinary launches: callMain 1012.7–1088.8 ms, median 1067.5; cached init 37.1–46.9 ms, first 81.8 ms; recovery slower. Scaling evidence limited to 4x thread count on one block with same allocation. Similar host time does not establish large-grid scalability. Main-thread heartbeat continued during all runs, max observed gap 27.9 ms, but this minimal page is not evidence for actual course UI responsiveness.
+
+### Memory and cancellation
+
+Every completed Worker grew linear-memory capacity from 16,777,216 B (16 MiB) to 640,548,864 B (~611 MiB); growth cap 1 GiB. This is buffer capacity, not resident or peak memory, and not per-grid data size. Browser process RSS sampled ~100 ms via CDP SystemInfo process IDs and /proc VmRSS: 132 samples, 130 complete; two omit an exiting Unzipper process, so aggregate null. Baseline 784,040 KiB (~766 MiB), sampled aggregate peak 2,099,016 KiB (~2.00 GiB), after recovery 1,466,340 KiB (~1.40 GiB). Peak during recovery, includes all Chromium processes and shared pages; not isolated Worker RSS, true peak, or device RAM requirement. Baseline-to-peak aggregate increase 1,314,976 KiB; after-recovery increase 682,300 KiB. Cleanup is NOT established: the last sample is immediately after terminating recovery Worker, no longer-idle sample or post-browser-close RSS. Could reflect delayed reclamation, shared caches or retention; no memory-leak diagnosis. No mobile/Safari/Firefox, concurrent tabs, sustained launches or memory-pressure measurements.
+
+Cancellation at real simulator tick 1000 uses an intentionally artificial 2 s synchronous pause in its print callback. Main scheduled terminate after 100 ms, dispatch 731.2 ms from run start (includes initialization/progress and scheduled delay, NOT measured click-to-kill); five heartbeat ticks during pause, zero stale messages during 200 ms settle, total round trip 931.4 ms. No completed output from cancelled trial; new Worker then returns 32/32 correct and exact prior counters. This supports controlled termination/isolation/recovery, not cooperative interruption, arbitrary workload interruption latency or memory reclamation. Current bounds: 45 s Worker, 480 s harness, 100000 model ticks, 4M log characters, 1 GiB growth cap; these are research safety limits, not product UX targets. No failed completed launches; cancellation intentional. No retry/rerun.
+
+### Conditional decision and proposed product gates (not measured product guarantees)
+
+- Gates 1–4: bounded build, timing execution, comparative counters/cache initialization, and real desktop browser Worker feasibility demonstrated. Conditional GO for a separately authorized, opt-in desktop prototype using allowlisted tiny source variants, disposable Worker and one active simulation at a time. Not trace-only: actual PTX timing execution was observed. General runtime-editable PTX remains an engineering/validation gate: compile or parse current source, resource metadata, validate supported instructions/addresses, bind displayed results to exact edited source/config and correctness oracle. Do not substitute precompiled fixture replay for user-edited PTX.
+- NO-GO for production rollout/mobile-default timing today: ~611 MiB linear capacity, large aggregate RSS and no proven cleanup; no general API or hardware equivalence. Keep current functional execution and clearly labeled analytical models as default/fallback. Optional native/Colab/Jetson measurements must use their own provenance and supported tool outputs, not simulator predictions.
+- Proposed prototype acceptance budgets for representative desktop plus separately measured low-resource devices: lazy asset download <=1 MiB gzip; p95 cached Worker startup <=250 ms and end-to-end result <=2 s for allowlisted small cases; main-thread heartbeat gap <=50 ms under actual course interaction; no stale result after source edit/cancel, cancellation dispatch from UI <=250 ms with fresh recovery <=2 s; a hard <=5 s user-visible timeout returning functional fallback. Measure at least 20 trials with cold/warm network distinguished, actual UI and repeated cancel/recovery; current n=9 ordinary trials cannot establish p95. Resource goal <=256 MiB linear capacity and <=256 MiB incremental browser memory on a documented isolated-process measurement method, with return near baseline (within 64 MiB after 5 s idle and repeated trials). Current model clearly fails the proposed capacity budget; aggregate RSS is not a comparable isolated measurement. Before lowering configured GPU resources, establish a separate model identity and counter correctness; never label a reduced model A100 or reuse incompatible results. Do not enable on mobile without explicit device validation. Product budgets are proposals for D/owner review, not authorization to implement or run additional costly trials.
+- If assets, memory, unsupported code, output mismatch, runtime, isolation, or source-generation binding fail, disable timing for that run and retain functional results with a clear reason; do not manufacture counters. Separate simulator wall time from model cycles. License review and durable evidence retention before any redistribution.
+
+Reproduction (only when authorized; no repeat for this report): use executed head above, pinned sources and isolated workflow, or provision its standard Linux toolchain and invoke `bash docs/research/browser-performance/timing-poc/build-preflight.sh "$EVIDENCE" "$SCRATCH" gate4` (fresh scratch/evidence directories, installed Chromium and pinned Emscripten). See [experiment design](gate4-plan.md) and archived source/diffs. CI checkouts run the experiment; do not run production CI/deploy to validate timing. This documentation-only correction intentionally changes README.md rather than a gate4-* input path to avoid triggering another expensive experiment; evidence remains pinned to the executed head and normal exact-head CI is required for the report. No local checkout/toolchain (previous DNS failure; emcc absent); only raw archive analysis in this turn. GPT-6.2, actual variant/effort unknown; D alone approves/merges and closes #87 after accepting the bounded disposition. #106 then #107 remain queued, no overlapping C PR.

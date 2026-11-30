@@ -7,7 +7,7 @@ mkdir -p "$evidence" "$scratch"
 evidence=$(cd "$evidence" && pwd)
 scratch=$(cd "$scratch" && pwd)
 mode="${3:-gate1}"
-case "$mode" in gate1|gate2|gate3|gate3-noseed) ;; *) exit 2;; esac
+case "$mode" in gate1|gate2|gate3|gate3-noseed|gate4) ;; *) exit 2;; esac
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 stage=preflight
 trap 'code=$?; printf "stage=%s\nexit=%s\n" "$stage" "$code" > "$evidence/result.txt"; df -h "$scratch" >> "$evidence/disk.txt"; exit "$code"' EXIT
@@ -68,7 +68,7 @@ mkdir -p "$scratch/fixture"
 cp "$scratch/gpgpu/configs/tested-cfgs/SM80_A100/gpgpusim.config" "$scratch/fixture/"
 sha256sum "$scratch/fixture/gpgpusim.config" > "$evidence/config.sha256"
 cp "$scratch/fixture/gpgpusim.config" "$evidence/gpgpusim.config"
-if [[ "$mode" == gate3-noseed ]]; then
+if [[ "$mode" == gate3-noseed || "$mode" == gate4 ]]; then
   stage=gate3-no-seed-config
   # Preserve the exact upstream baseline and change only the memcpy tag-seeding flag.
   test "$(sha256sum "$evidence/gpgpusim.config" | cut -d' ' -f1)" = 22db9028ce5326ba07ddd7974c9aa996a358cdff395fecaa1ddee5f7f2307ebb
@@ -124,7 +124,7 @@ PY
   git -C "$scratch/candidate" diff --binary > "$evidence/gate2-applied.diff"
   test "$(sha256sum "$evidence/gpgpusim.config" | cut -d' ' -f1)" = 22db9028ce5326ba07ddd7974c9aa996a358cdff395fecaa1ddee5f7f2307ebb
 fi
-if [[ "$mode" == gate3 || "$mode" == gate3-noseed ]]; then
+if [[ "$mode" == gate3 || "$mode" == gate3-noseed || "$mode" == gate4 ]]; then
   stage=gate3-source-and-resource-metadata
   cp "$here/gate3-probe.cc" "$here/gate3-evidence.py" "$here/gate3-node.cjs" "$evidence/"
   python3 "$here/gate3-evidence.py" prepare "$evidence" "$here/gate2-probe.ptx"
@@ -158,6 +158,22 @@ PY
     (cd "$evidence" && sha256sum -c no-seed-configs.sha256)
     cmp "$scratch/fixture/gpgpusim.config" "$evidence/gpgpusim.config"
   fi
+  if [[ "$mode" == gate4 ]]; then
+    stage=gate4-browser-adapter
+    cp "$here/gate4-probe.cc" "$scratch/candidate/workbench/run-ptx.cc"
+    cp "$here/gate4-probe.cc" "$here/gate4-worker.js" "$here/gate4-browser.cjs" "$here/gate4-plan.md" "$evidence/"
+    python3 - "$experiment/CMakeLists.txt" <<'PY'
+import pathlib,sys
+p=pathlib.Path(sys.argv[1])
+s=p.read_text()
+old="-sEXPORT_NAME=createPtxSimulator\n            -sEXPORTED_RUNTIME_METHODS=callMain"
+new="-sEXPORT_NAME=createPtxSimulator\n            -sEXPORTED_RUNTIME_METHODS=callMain,HEAPU8 -sMAXIMUM_MEMORY=1073741824"
+assert s.count(old)==1, "Unexpected pinned worker link options"
+p.write_text(s.replace(old,new))
+PY
+    git -C "$scratch/candidate" diff --binary > "$evidence/gate4-applied.diff"
+    (cd "$evidence" && sha256sum gate4-probe.cc gate4-worker.js gate4-browser.cjs gate4-plan.md gate3-variants.h contiguous.ptx strided.ptx input-u32le.bin gpgpusim.config > gate4-inputs.sha256)
+  fi
   # Archive actual upload/cache paths and relevant configuration; no assumption of cold caches.
   grep -nEi "cache|memcpy|flush" "$evidence/gpgpusim.config" > "$evidence/cache-config.txt" || true
   grep -R -n -C 6 -E "gpu_memcpy_to_gpu|gpgpu_sim::memcpy_to_gpu|perf_memcpy_to_gpu|gpgpu_perf_sim_memcpy" "$scratch/gpgpu/src" > "$evidence/upload-cache-source.txt" || true
@@ -175,6 +191,7 @@ PY
     done
   }
 fi
+if [[ "$mode" != gate4 ]]; then
 stage=native-configure
 cmake "${opts[@]}" -B "$scratch/native"
 stage=native-build
@@ -188,9 +205,34 @@ fi
 if [[ "$mode" == gate3 || "$mode" == gate3-noseed ]]; then
   run_gate3 native "$scratch/native/run-ptx"
 fi
+fi
 stage=wasm-configure
 emcmake cmake "${opts[@]}" -B "$scratch/wasm"
 stage=wasm-build
+if [[ "$mode" == gate4 ]]; then
+  cmake --build "$scratch/wasm" --target run-ptx --parallel 2
+  stage=gate4-artifact-check
+  mkdir -p "$evidence/gate4-assets"
+  for f in "$scratch/wasm/run-ptx.js" "$scratch/wasm/run-ptx.wasm"; do
+    test -s "$f"
+    cp "$f" "$evidence/gate4-assets/"
+    sha256sum "$f" >> "$evidence/artifacts.sha256"
+    printf '%s raw=%s gzip=%s\n' "$(basename "$f")" "$(wc -c < "$f")" "$(gzip -n -c "$f" | wc -c)" >> "$evidence/artifact-sizes.txt"
+  done
+  stage=gate4-browser-toolchain
+  npm install --prefix "$scratch/browser-tools" --no-audit --no-fund --no-package-lock --ignore-scripts playwright-core@1.55.0
+  browser=""
+  for name in google-chrome google-chrome-stable chromium chromium-browser; do
+    if command -v "$name" >/dev/null; then browser=$(command -v "$name"); break; fi
+  done
+  test -n "$browser" || { echo "No installed Chromium/Chrome on standard runner"; exit 2; }
+  "$browser" --version | tee "$evidence/browser-version.txt"
+  stage=gate4-browser-execute
+  timeout 480s node "$here/gate4-browser.cjs" "$evidence" "$scratch/browser-tools" "$browser" | tee "$evidence/gate4-harness.log"
+  stage=gate4-browser-complete
+  echo "Browser Worker experiments completed; review raw evidence and limitations before disposition."
+  exit 0
+fi
 if [[ "$mode" == gate2 ]]; then
   cmake --build "$scratch/wasm" --target run-ptx --parallel 2
   stage=gate2-wasm-node-launch
