@@ -14,7 +14,7 @@ const starter=standaloneProgram(kernel,fixture);
 test('three-element inspector has one fixture and enumerates all logical owners independently',()=>{
   assert.deepEqual(lesson.cases.map(c=>c.id),['three']);
   assert.deepEqual(fixture.expected,[11,22,33]);
-  const programs=vectorPrograms(starter,fixture);assert.equal(programs.size,12);assert.ok(programs.has(starter));assert.ok(!programs.has(starter+'# unknown'));
+  const programs=vectorPrograms(starter,fixture);assert.equal(programs.size,16);assert.ok(programs.has(starter));assert.ok(!programs.has(starter+'# unknown'));
   for (const p of programs.values()){
     const owners=[],out=Array(3).fill(p.initial);
     for(let b=0;b<p.blocks;b++)for(let t=0;t<p.width;t++){
@@ -45,7 +45,7 @@ test('tiny notebook prerequisite order and single actual-source prediction cover
     assert.ok(first.slice(prediction).includes(question.question));assert.ok(first.slice(prediction).includes(question.evidence));
     assert.equal(book.cells.find(c=>c.metadata.cuda_lab?.task==='exported').source,'%%experiment vector-add three exported\n'+program);
     if(!variants.has(program))assert.match(first.slice(prediction),/outside the ownership model/);
-    else {const v=variants.get(program);assert.ok(first.slice(prediction).includes(`${v.blocks} ${v.blocks===1?'block':'blocks'} × ${v.width} threads`));assert.ok(first.slice(prediction).includes(`Output starts at ${v.initial}`));}
+    else {const v=variants.get(program);assert.ok(first.slice(prediction).includes(`${v.blocks} ${v.blocks===1?'block':'blocks'} × ${v.width} ${v.width===1?'thread':'threads'}`));assert.ok(first.slice(prediction).includes(`Output starts at ${v.initial}`));}
     assert.equal(book.cells.filter(c=>c.cell_type==='markdown'&&c.source.includes('From Lesson 1 to three additions')).length,1);
     const prose=book.cells.filter(c=>c.cell_type==='markdown').map(c=>c.source).join('\n');
     assert.doesNotMatch(prose,/To switch cases|Other saved case edits|Legacy extension|33-element case/);

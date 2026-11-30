@@ -85,6 +85,9 @@ The four launched threads have indices 0–3; the three array positions have ind
 
 This is the fixed 2 × 2 starter example, not a description of your exported program if you changed its launch, inputs or kernel. Predict using the actual source and case below.
 
+**Debug a missing write.** Reproduce the problem, state the intended output, find the first difference, inspect the launch, logical thread, condition and values, change one thing, then rerun. Independently add the input pairs on the CPU; compare each result with the printed GPU array. The number of launched threads is not proof that the answer is correct. A breakpoint pauses a real debugger at a chosen location, stepping advances from that pause, and thread focus chooses a GPU thread. A local variable such as i belongs to that thread; a watch displays a chosen variable or expression such as i < n. The browser highlights worked source lines and modeled values, not live debugger captures.
+
+
 ` : "";
   let exportedPrediction = slug === "coalescing"
     ? '**Predict the output of your exported program.** ' + transposePrediction(fixture.scalars.rows,fixture.scalars.cols,
@@ -162,7 +165,7 @@ This is the fixed 2 × 2 starter example, not a description of your exported pro
       program(f.id,"starter",catalog.cases[f.id].starter));
   }
   const extensions = {
-    "vector-add":"Optional: duplicate the “Launch too few threads” cell after applying kernel[1, 2]. Before b = cuda.to_device(b_host), insert b_host[-1] = -a_host[-1] so the last sum should be zero. Run with the original zero initialization, then replace np.zeros(3, dtype=np.float32) with np.full(3, -1, dtype=np.float32). Compare out[2]. Finally change the launch to kernel[2, 2] and rerun. Which run actually writes the last sum? These custom edits are not an authored numerical objective; compare their printed arrays. On a supported NVIDIA GPU, CUDA-GDB can inspect logical thread coordinates and Nsight Compute can report launch dimensions. The browser’s source model does not measure physical placement or GPU performance.",
+    "vector-add":"Try a new fault: duplicate the starter cell, change kernel[2, 2] to kernel[1, 1], predict the missing positions, run and compare the output with the independent input sums. Change only the launch back to kernel[2, 2] and rerun. Optional: duplicate the “Launch too few threads” cell after applying kernel[1, 2]. Before b = cuda.to_device(b_host), insert b_host[-1] = -a_host[-1] so the last sum should be zero. Run with the original zero initialization, then replace np.zeros(3, dtype=np.float32) with np.full(3, -1, dtype=np.float32). Compare out[2]. Finally change the launch to kernel[2, 2] and rerun. Which run actually writes the last sum? These custom edits are not an authored numerical objective; compare their printed arrays. On a supported NVIDIA GPU, CUDA-GDB can inspect logical thread coordinates and Nsight Compute can report launch dimensions. The browser’s source model does not measure physical placement or GPU performance.",
     "first-value":"Duplicate the completed “Inspect the original host array” cell. Replace np.zeros(1, dtype=np.float32) in main() with np.array([5], dtype=np.float32). Which of the two printed arrays changes?",
     scan:"Duplicate the flags program. Immediately before return result in main(), add print(result[[0, 2, 3, 6]] - 1). Explain why the four printed positions are 0, 1, 2 and 3.",
     precision:"In a separate Python cell, run import numpy as np and print(np.float64(16777216) + 1 - 16777216). Compare the value with the first output of the original float32 grouping.",

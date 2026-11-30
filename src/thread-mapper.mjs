@@ -1,4 +1,4 @@
-import {coverage,describeCellObservation,locateThread,mapPrediction,vectorPrograms} from './thread-map-model.mjs';
+import {debugComparison,coverage,describeCellObservation,locateThread,mapPrediction,vectorPrograms} from './thread-map-model.mjs';
 import {renderPythonLines} from './editor.mjs';
 import {splitProgram} from './host-program.mjs';
 import {visualSelection,drawThreads} from './visual-selection.mjs';
@@ -12,6 +12,16 @@ export const mapperMarkup=`<section class="value-trace thread-map" aria-labelled
   <p id="map-identity"></p><p id="map-unavailable" hidden>The open Python is outside this map. You can still edit, predict and run it, or prepare a supported comparison below.</p>
   <div id="map-body" class="worked-example">
     ${inspectorIntroduction}
+    <section class="debug-vocabulary" aria-labelledby="debug-vocabulary-title">
+      <h3 id="debug-vocabulary-title">How a debugger helps</h3>
+      <dl class="inspector-definitions">
+        <div><dt>Breakpoint</dt><dd>Pauses a program in a real debugger at a chosen location.</dd></div>
+        <div><dt>Stepping</dt><dd>Advances from a pause to another source line or instruction.</dd></div>
+        <div><dt>Thread focus</dt><dd>Chooses which GPU thread to inspect, for example Block 1, Thread 0.</dd></div>
+        <div><dt>Local variable and watch</dt><dd>A local variable such as <code>i</code> has a value for that thread. A watch displays a chosen variable or expression, such as <code>i &lt; n</code>.</dd></div>
+      </dl>
+      <p>Here, select a tile to examine a worked source line and calculated values. This is not a paused program or live stepping.</p>
+    </section>
     <pre class="worked-source map-code" tabindex="0" aria-label="Kernel and launch of the open Python"><code id="map-code"></code></pre>
     <div class="worked-body">
       <p><strong>What happens?</strong> <span id="map-equation"></span></p>
@@ -32,8 +42,15 @@ export const mapperMarkup=`<section class="value-trace thread-map" aria-labelled
 </section>`;
 
 export const mapperPractical=`<div id="map-inputs">
-  <h3>Change the launch and test a missing write</h3>
-  <ol id="map-small-tasks"><li>Predict the three sums, then Run the three-element starter.</li><li>Choose <strong>1 × 4</strong>, select <strong>Apply edits to Python</strong>, predict the output, then select <strong>Run</strong>. The same four global indices are grouped differently. Does the printed array change?</li><li>Choose <strong>1 × 2</strong>, select <strong>Apply edits to Python</strong>, predict the output, then select <strong>Run</strong>. Which output still has its initial value because it has no launched owner?</li><li>After each run, open <strong>Launches observed by the functional runner</strong> in the Console. Compare its grid and block dimensions with the source prediction. Which two launches have the same number of logical threads but different groups?</li></ol>
+  <h3>Debug · diagnose a missing write</h3>
+  <p>A bug is a difference between what you intend and what the program does. Use the same method each time: reproduce the problem, state the expected result, find the first difference, inspect the cause, change one thing, then rerun against an independent reference.</p>
+  <ol id="map-small-tasks">
+    <li><strong>Establish a reference.</strong> Predict the three sums, then Run the three-element starter. In the Console, check the CPU-style addition reference against the printed array. If you have edited Python, prepare 2 × 2 with starter inputs and zero initialization first.</li>
+    <li>Choose <strong>1 × 4</strong>, select <strong>Apply edits to Python</strong>, predict the output, then select <strong>Run</strong>. The same four global indices are grouped differently. Does the printed array change? Select thread i = 3 above and inspect its false bounds guard.</li>
+    <li>Choose <strong>1 × 2</strong>, select <strong>Apply edits to Python</strong>, predict the output, then select <strong>Run</strong>. Which output still has its initial value because it has no launched owner? Find the first difference in the Console, then select that output tile above. Check the highlighted launch, logical owner, guard and values. Unlike thread i = 3, the missing thread never evaluates a guard.</li>
+    <li>After each run, open <strong>Launches observed by the functional runner</strong> in the Console. Compare its grid and block dimensions with the source prediction. Which two launches have the same number of logical threads but different groups?</li>
+    <li><strong>Fix and verify.</strong> Change only the launch back to 2 × 2, apply and Run. Check that all three printed sums match the independent reference and every output has an owner.</li>
+  </ol>
   <div id="map-small-launch" class="inspector-launch-options" role="group" aria-label="Choose a launch to prepare"></div>
   <div class="map-selectors">
     <details id="map-diagnostic"><summary>Optional · can zero hide a missing write?</summary><p id="map-diagnostic-note">Zero can be a correct sum or an unchanged initial value. After trying the insufficient launch, make the last input pair sum to zero. Run with output starting at zero, then use −1 as a marker (sentinel). Compare with a launch that covers all three positions.</p><label>Last input pair<select id="map-pair"><option value="starter">Starter values</option><option value="cancel">Opposite values (sum zero)</option></select></label>
@@ -41,9 +58,22 @@ export const mapperPractical=`<div id="map-inputs">
   <p id="map-preview" tabindex="-1"></p><button class="button" type="button" id="map-apply">Apply edits to Python</button>
   <p>Choosing a launch previews the proposed edit; Python is unchanged until you select Apply edits to Python. Undo preparation can reopen your previous program.</p>
   <button type="button" class="trace-link" id="map-undo" hidden>Review undo scope</button>
+  <h4>Try a new faulty launch</h4>
+  <p>With the starter inputs and zero initialization, edit <code>kernel[2, 2]</code> in <code>main()</code> to <code>kernel[1, 1]</code> below. Predict which elements will have no owner and what the output will be. Run, locate the first difference, inspect the corresponding tile, then change back to <code>kernel[2, 2]</code> and rerun. Use the Console comparison to check your prediction and repair. Your prediction is optional and saved.</p>
 </div>`;
 
-export function mountThreadMapper({root,practical,observation,launchPanel,starter,fixture,source,runState,canApply,apply,undoControl,reviewUndo,onPredictionContext,onApplied}) {
+export const debugConsole = `<section id="debug-comparison" class="debug-comparison" aria-labelledby="debug-comparison-title">
+  <h3 id="debug-comparison-title">Check the result against an independent reference</h3>
+  <p>For the recognized vector program, the reference adds each input pair on the CPU without using the launch. Compare it with the array printed by the current GPGPU-Sim run.</p>
+  <p id="debug-status" role="status"></p>
+  <dl id="debug-values" class="inspector-values" hidden>
+    <div><dt>Expected sums (CPU-style calculation)</dt><dd id="debug-expected"></dd></div>
+    <div><dt>Actual printed array (GPGPU-Sim)</dt><dd id="debug-actual"></dd></div>
+  </dl>
+  <p id="debug-coverage" hidden></p>
+</section>`;
+
+export function mountThreadMapper({root,practical,observation,debugPanel,launchPanel,starter,fixture,source,runState,canApply,apply,undoControl,reviewUndo,onPredictionContext,onApplied}) {
   const el=id=>root.querySelector('#'+id)??practical.querySelector('#'+id);
   const pair=el('map-pair'), initial=el('map-initial');
   let current, programs, caseId, lastText, chosenLaunch, selection='element', index=0, lines;
@@ -72,8 +102,18 @@ export function mountThreadMapper({root,practical,observation,launchPanel,starte
   function observe() {
     const state=runState(), {busy,failure,result:r}=state;
     if(launchPanel)renderObservedLaunches(launchPanel,observationState(state,source(),caseId),current);
+    const comparison=debugComparison(current,state,source(),caseId);
+    const get=id=>debugPanel.querySelector('#'+id);
+    const compared=comparison.state==='compared';
+    const messages={pending:'Run in progress. Wait for the new result.',failed:'The run failed; there is no new array to compare. Inspect the Console error.',cancelled:'Run stopped. No new comparison.',empty:'Run the open program to compare the output.',stale:'Previous output belongs to different Python or a different case. Rerun to compare.',custom:'This Python is outside the recognized vector program. Calculate your own expected array and inspect its output.',unavailable:'A current printed array is unavailable for this comparison. Run the recognized program again.'};
+    get('debug-values').hidden=!compared;
+    get('debug-expected').textContent=compared?JSON.stringify(comparison.expected):'';
+    get('debug-actual').textContent=compared?JSON.stringify(comparison.actual):'';
+    get('debug-status').textContent=compared?(comparison.first<0?'All printed values match the independent reference.':`First disagreement: out[${comparison.first}] = ${comparison.actual[comparison.first]}, expected ${comparison.expected[comparison.first]}. Select that output tile above to inspect its owner.`):messages[comparison.state];
+    get('debug-coverage').hidden=!compared;
+    get('debug-coverage').textContent=!compared?'':comparison.uncovered.length?`Source-level coverage: no launched owner for ${comparison.uncovered.map(i=>'out['+i+']').join(', ')}. A matching value alone does not establish that a write occurred.`:'Source-level coverage: all three positions have a launched owner. This is not a recorded instruction trace.';
     let message='';
-    if(current&&!busy&&!failure&&!r?.error&&r?.source===source()&&r.caseId===caseId&&r.status==='Ran in GPGPU-Sim.'){
+    if(current&&!busy&&!failure&&!state.cancelled&&!r?.error&&r?.source===source()&&r.caseId===caseId&&r.status==='Ran in GPGPU-Sim.'){
       const match=/^out = (\[[^\n]*\])$/.exec(r.output);let values;
       try{if(match)values=JSON.parse(match[1]);}catch{}
       if(Array.isArray(values)&&values.length===current.n&&values.every(Number.isFinite)){
