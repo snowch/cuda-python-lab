@@ -13,7 +13,6 @@ const hash=s=>createHash('sha256').update(s).digest('hex');
 const checks=[],clean=[],t={after:f=>clean.unshift(f),diagnostic:console.log};
 const labels={
   'first-value/copy':'cuda.to_device(out_host) copies the CPU array; the GPU write changes the device allocation.',
-  'vector-add/owner':'Index 32 is Block 1, Thread 0. The other 31 lanes in that block skip the write.',
   'grid-stride/overlap':'Thread 3 in Blocks 0 and 1 starts at 3 and 7. With stride 4 both visit 7, 11, …, 31.',
   'transfers/traffic':'Two float32 reads and one write per active thread request 396 bytes for 33 threads. The three explicit copies also sum to 396 bytes.',
   'coalescing/sectors':'Threads (0,0)/(7,0) read words 0/7 and write 0/56. Aligned sectors are 0/0 and 0/7.',
@@ -27,7 +26,7 @@ const labels={
 };
 // Audit rows are 1-based experiment executions, not authored instruction numbers.
 const auditRuns={
- 'first-value':{run:[1],write:[2],host:[3]},'vector-add':{launch:[4],narrow:[5]},
+ 'first-value':{run:[1],write:[2],host:[3]},
  'grid-stride':{visits:[6],eight:[7]},transfers:{bytes:[8,9],short:[10,11]},
  coalescing:{column:[12,13],edge:[14]},divergence:{negative:[15],count:[16],group:[17,18]},
  reduction:{partials:[19],tail:[20]},histogram:{balanced:[21],hot:[22],race:[23,24,25,26],restore:[27]},
@@ -64,7 +63,7 @@ try{
  }
  async function source(){await page.locator('#editor-tools').evaluate(el=>el.open=true);return download('#download-source');}
  async function replace(text){await editor.press('Control+a');await page.keyboard.insertText(text);}
- async function run(expected,fixture,slug,task,auditRow){
+ async function run(expected,fixture,slug,task,auditRow,reference=fixture.expected){
    assert.equal(await source(),expected);
    await page.locator('#run').click();await page.locator('#run-status').filter({hasText:'Ran in GPGPU-Sim.'}).waitFor({timeout:90000});
    const output=await page.locator('#run-output').innerText(), actual=values(output);
@@ -76,17 +75,17 @@ try{
      close(actual,inputs.map(x=>x<0?x/4:x));
      assert.equal(output.split('\n').slice(1).join('\n'),auditRow===18?'32 0':'');
    } else if(auditRow){const ref=audit[auditRow-1];assert.equal(ref.fixture,fixture.label);close(actual,values(ref.output));assert.equal(output.split('\n').slice(1).join('\n'),ref.output.split('\n').slice(1).join('\n'));}
-   else close(actual,fixture.expected);
+   else close(actual,reference);
    await page.waitForFunction(({slug,id,expected})=>Object.values(JSON.parse(localStorage.getItem('cuda-python-lab-v1')).results[slug]).some(r=>r.source===expected && r.caseId===id),{slug,id:fixture.id,expected});
    return {auditRow,sourceSha256:hash(expected),status:'Ran in GPGPU-Sim.',output};
  }
  for(const [slug,l] of Object.entries(lessons)){
    await page.goto(base+'#lesson/'+slug);await editor.waitFor();
    const kernel=await readFile(new URL('../../../src/kernels/'+slug+'.py',import.meta.url),'utf8');
-   // This replay is the immutable historical contract; #93 records tiny cases separately.
-   const tasks=guides[slug].filter(t=>t.fixture!=="three");assert.equal(new Set(tasks.map(t=>t.step)).size,l.exercise.length);
+   // The old ledger stays immutable. Replay the current sole Lesson 2 case and
+   // all three visible launch steps; all other audit row identities are unchanged.
+   const tasks=guides[slug];assert.equal(new Set(tasks.map(t=>t.step)).size,l.exercise.length);
    for(const [i,fixture] of l.cases.entries()){
-     if(slug==="vector-add" && fixture.id==="three")continue;
      if(l.cases.length>1)await page.locator('#case').selectOption(String(i));
      const prompt=await page.locator('#prediction-prompt').innerText();
      if(slug==='first-value') assert.match(prompt,/host starts at 0.*kernel stores 42.*out_host.*out.*result/);
@@ -97,6 +96,34 @@ try{
      const starter=standaloneProgram(kernel,fixture);
      const r=await run(starter,fixture,slug,'pristine');
      checks.push({slug,fixture:fixture.id,task:'pristine',...r});
+   }
+   if(slug==='vector-add'){
+     const fixture=l.cases[0],starter=standaloneProgram(kernel,fixture);
+     const expected=[[11,22,33],[11,22,33],[11,22,0]];
+     const labels=['2 × 2','1 × 4','1 × 2'];
+     const launches=['kernel[2, 2]','kernel[1, 4]','kernel[1, 2]'];
+     let intended=starter;
+     for(const [i,task] of tasks.entries()){
+       const startingSource=hash(intended);
+       if(i){
+         await page.locator('#map-small-launch').getByRole('button',{name:labels[i],exact:true}).click();
+         assert.equal(await source(),intended);
+         await page.locator('#map-apply').click();
+         intended=starter.replace(launches[0],launches[i]);
+         await page.locator('#prediction-prompt').filter({hasText:'1 block × '+(i===1?4:2)}).waitFor();
+       }
+       await page.locator('#prediction').fill('Predict '+JSON.stringify(expected[i]));
+       const action=await page.locator('#map-small-tasks li').nth(i).innerText();
+       const result=await run(intended,fixture,slug,task.id,undefined,expected[i]);
+       const book=JSON.parse(await download('#download-notebook'));
+       assert.ok(book.cells.some(c=>c.metadata.cuda_lab?.task==='exported'&&c.source==='%%experiment vector-add three exported\n'+intended));
+       assert.deepEqual([...new Set(book.cells.flatMap(c=>c.metadata.cuda_lab?[c.metadata.cuda_lab.case]:[]))],['three']);
+       await page.locator('#compare-prediction').press('Enter');
+       assert.equal(await page.locator(':focus').getAttribute('id'),'prediction');
+       checks.push({slug,step:task.step,task:task.id,fixture:fixture.id,action,evidence:task.evidence,startingSource,prepared:false,runs:[result]});
+       console.log(slug,task.step,task.id,result.output);
+     }
+     continue;
    }
    for(const task of tasks){
      if(['first-value','vector-add','grid-stride','transfers','coalescing','divergence','reduction','histogram','scan','tiled-transpose','matmul'].includes(slug)) await reviewPreparation(page);
@@ -145,9 +172,10 @@ try{
      checks.push(record); console.log(slug,task.step,task.id,record.reasoning??record.runs.map(r=>r.auditRow).join(','));
    }
  }
- assert.equal(checks.filter(c=>c.task==='pristine').length,38);
+ assert.equal(checks.filter(c=>c.task==='pristine').length,36);
  assert.equal(new Set(checks.filter(c=>c.step).map(c=>c.slug+'/'+c.step)).size,51);
- console.log('All 38 pristine cases and 51 authored instructions verified.');
+ assert.equal(checks.length,94);
+ console.log('All 36 pristine cases and 51 authored instruction numbers verified (94 records). Retired six historical Lesson 2 records; added four current records, retained 90 other records.');
 } finally {
  await writeFile(new URL('guided-runs.jsonl',evidence),checks.map(c=>JSON.stringify(c)).join('\n')+'\n');
  for(const f of clean)await f();

@@ -12,7 +12,7 @@ const kernel=await readFile(new URL('../src/kernels/vector-add.py',import.meta.u
 test('logical owners agree with an independent enumeration of every block, local thread and cell',()=>{
   for(const f of fixtures) {
     const starter=standaloneProgram(kernel,f), programs=vectorPrograms(starter,f);
-    assert.equal(programs.size,f.scalars.n===33||f.scalars.n===3?12:4);
+    assert.equal(programs.size,12);
     assert.ok(programs.has(starter));
     assert.ok(!programs.has(starter+'# unknown'));
     for(const p of programs.values()){
@@ -28,7 +28,7 @@ test('logical owners agree with an independent enumeration of every block, local
       const active=owners.filter(Boolean).length;
       assert.deepEqual(coverage(p),{launched:visits.length,active,skipped:visits.length-active,covered:active,uncovered:p.n-active});
       for(const [i,owner] of owners.entries()){
-        const cell=locateThread(p,'element',i),sum=p.cancel&&i===p.n-1?0:(p.n===3?11:3)*(i+1);
+        const cell=locateThread(p,'element',i),sum=p.cancel&&i===p.n-1?0:11*(i+1);
         assert.deepEqual([cell.block,cell.local],owner??[null,null]);
         assert.equal(cell.expected,sum);assert.equal(cell.modeled,owner?sum:p.initial);
         assert.equal(cell.guard,owner?true:null);
@@ -52,43 +52,36 @@ test('a selected observation cannot certify another cell or conceal a disagreeme
 test('the mapper protects source identity, host-only ownership and scoped predictions',async t=>{
   const url=await serveBuild(t), browser=await launchChromium(t), page=await browser.newPage();
   const starter=standaloneProgram(kernel,fixtures[0]);
-  const other=standaloneProgram(kernel.replace('a[i] + b[i]','a[i] - b[i]'),fixtures[2]);
-  await page.addInitScript(older=>{
-    if(!localStorage.getItem('cuda-python-lab-v1'))localStorage.setItem('cuda-python-lab-v1',JSON.stringify({programs:{'vector-add':{2:older}}}));
-  },other);
   await page.goto(url+'#lesson/vector-add');
   const id=s=>page.locator('#'+s), editor=page.getByRole('textbox',{name:'Python program source'});
-  const thread=page.getByRole('button',{name:'7 i 7 · Block 0, thread 7, global 7, active',exact:true});
+  const thread=page.getByRole('button',{name:'1 i 1 · Block 0, thread 1, global 1, active',exact:true});
   await thread.press('Enter');
   assert.equal(await thread.getAttribute('aria-pressed'),'true');
-  assert.equal(await id('map-array').locator('[data-index="7"]').getAttribute('aria-pressed'),'true');
-  assert.match(await id('map-equation').innerText(),/0 × 32 \+ 7 = 7/);
-  await page.getByRole('button',{name:'1 i 33 · Block 1, thread 1, global 33, skips access',exact:true}).press('Enter');
+  assert.equal(await id('map-array').locator('[data-index="1"]').getAttribute('aria-pressed'),'true');
+  assert.match(await id('map-equation').innerText(),/0 × 2 \+ 1 = 1/);
+  await page.getByRole('button',{name:'1 i 3 · Block 1, thread 1, global 3, skips access',exact:true}).press('Enter');
   assert.match(await id('map-guard').innerText(),/false.*skips both reads/);
   assert.equal(await id('map-array').locator('[aria-pressed="true"]').count(),0);
-  await id('map-array').locator('[data-index="32"]').press('Enter');
-  assert.equal(await id('map-blocks').locator('[aria-pressed="true"]').getAttribute('data-index'),'32');
+  await id('map-array').locator('[data-index="2"]').press('Enter');
+  assert.equal(await id('map-blocks').locator('[aria-pressed="true"]').getAttribute('data-index'),'2');
   assert.ok(await id('map-inputs').isVisible());
   assert.equal(await id('map-body').locator('select').count(),0);
-  await id('prediction').fill('2 × 32, normal inputs, zero initial: last 99');
-  await id('map-launch').selectOption('1 × 32');
+  await id('prediction').fill('2 × 2, normal inputs, zero initial: last 33');
+  await id('map-small-launch').getByRole('button',{name:'1 × 2',exact:true}).click();await id('map-diagnostic').locator('summary').click();
   await id('map-initial').selectOption('-1');await id('map-pair').selectOption('cancel');
-  assert.match(await id('prediction-prompt').innerText(),/2 blocks × 32/);
-  assert.match(await id('map-preview').innerText(),/kernel\[1, 32\].*b_host\[-1\].*np.full/s);
-  await id('map-apply').press('Enter');await id('prediction-prompt').filter({hasText:'1 block × 32'}).waitFor();
-  assert.match(await id('prediction-evidence').innerText(),/33 and -33.*starts at -1/);
+  assert.match(await id('prediction-prompt').innerText(),/2 blocks × 2/);
+  assert.match(await id('map-preview').innerText(),/kernel\[1, 2\].*b_host\[-1\].*np.full/s);
+  await id('map-apply').press('Enter');await id('prediction-prompt').filter({hasText:'1 block × 2'}).waitFor();
+  assert.match(await id('prediction-evidence').innerText(),/\[1, 2, 3\] and \[10, 20, -3\].*starts at -1/);
   await id('compare-prediction').press('Enter');
   assert.equal(await page.locator(':focus').getAttribute('id'),'prediction');
-  assert.match(await id('prediction').inputValue(),/last 99/);
+  assert.match(await id('prediction').inputValue(),/last 33/);
   assert.match(await id('notes-scope').innerText(),/earlier runs/);
-  await id('map-array').locator('[data-index="32"]').press('Enter');assert.match(await id('map-equation').innerText(),/no launched owner/);
+  await id('map-array').locator('[data-index="2"]').press('Enter');assert.match(await id('map-equation').innerText(),/no launched owner/);
   assert.equal(await id('map-blocks').locator('[aria-pressed="true"]').count(),0);assert.match(await id('map-cells').innerText(),/stays -1/);
   await id('map-undo').press('Enter');assert.equal(await page.locator(':focus').getAttribute('id'),'undo-prepare');
-  await id('undo-prepare').press('Enter');await id('prediction-prompt').filter({hasText:'2 blocks × 32'}).waitFor();
-  await id('case').selectOption('2');await id('map-unavailable').waitFor();
-  assert.match(await editor.innerText(),/a\[i\] - b\[i\]/);
-  await id('case').selectOption('0');await id('map-body').waitFor();
-  assert.ok((await id('prediction').inputValue()).includes('last 99'));
+  await id('undo-prepare').press('Enter');await id('prediction-prompt').filter({hasText:'2 blocks × 2'}).waitFor();
+  assert.ok((await id('prediction').inputValue()).includes('last 33'));
   await editor.press('Control+a');await page.keyboard.insertText(starter+'# my exact source\n');
   await id('map-unavailable').waitFor();assert.match(await id('prediction-prompt').innerText(),/edited vector program/);
   await id('work-status').filter({hasText:'Learner work saved'}).waitFor();await page.reload();
@@ -112,10 +105,8 @@ test('the retired player leaves the first lesson, its complete worked program an
   for (let i=0;i<10;i++) await page.locator('#walkthrough [data-next]').press('Enter');
   assert.deepEqual(await page.locator('#worked-architecture .value:visible').allTextContents(),['out_host [0]','out [42]','result [42]']);
   await page.goto(url+'#lesson/vector-add');
-  await page.locator('#walkthrough > summary').press('Enter');
+  assert.equal(await page.locator('#walkthrough').count(),0);
   assert.equal(await page.locator('video').count(),0);
-  assert.equal(await page.locator('#walkthrough-transcript h3:visible').count(),4);
-  assert.match(await page.locator('#walkthrough-transcript').innerText(),/writes ninety-nine at index thirty-two/);
   await page.goto(url+'#lesson/grid-stride');
   await page.locator('#walkthrough > summary').press('Enter');
   assert.equal(await page.locator('video').count(),0);

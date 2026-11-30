@@ -6,19 +6,17 @@ import {lessons} from '../src/course.mjs';
 import {standaloneProgram} from '../src/host-program.mjs';
 import {workKey} from '../src/learner-work.mjs';
 
-const kernel = await readFile(new URL('../src/kernels/vector-add.py', import.meta.url), 'utf8');
-const original = index => standaloneProgram(kernel, lessons['vector-add'].cases[index]);
+const kernel = await readFile(new URL('../src/kernels/grid-stride.py', import.meta.url), 'utf8');
+const original = index => standaloneProgram(kernel, lessons['grid-stride'].cases[index]);
 const answer = page => page.locator('#prediction');
 const editor = page => page.getByRole('textbox', {name:'Python program source'});
 const status = page => page.locator('#work-status');
 const durable = page => page.evaluate(key => JSON.parse(localStorage.getItem(key)), workKey);
 
-async function open(context, url, slug = 'vector-add') {
+async function open(context, url, slug = 'grid-stride') {
   const page = await context.newPage();
   await page.goto(url + '#lesson/' + slug);
   await editor(page).waitFor();
-  // These historical concurrency assertions target the unchanged legacy slots.
-  if(slug==='vector-add' && await page.locator('#case').inputValue()==='3') await page.locator('#case').selectOption('0');
   return page;
 }
 
@@ -87,7 +85,7 @@ test('contending kernel, host, prediction, completion and case writes merge and 
   await c.locator('#case').selectOption('1');
   await saved(c);
   await holdTransaction(a);
-  const editedKernel = program => ('# shared kernel\n' + program).replace('a[i] + b[i]', 'a[i] - b[i]');
+  const editedKernel = program => ('# shared kernel\n' + program).replace('values[i] * 2', 'values[i] * -1');
   const host0 = '# host for case 0\n', host1 = '# host for case 1\n';
   await Promise.all([replace(a, editedKernel(original(0))), replace(b, original(0) + host0), replace(c, original(1) + host1)]);
   await answer(b).fill('A concurrent prediction');
@@ -96,7 +94,7 @@ test('contending kernel, host, prediction, completion and case writes merge and 
   assert.equal(await source(a), editedKernel(original(0)));
   assert.equal(await c.locator('#complete').getAttribute('aria-describedby'), 'completion-note');
   assert.equal(await c.getByRole('status').filter({hasText:'Saving progress…'}).innerText(), 'Saving progress…');
-  assert.equal((await durable(c)).completed['vector-add'], undefined);
+  assert.equal((await durable(c)).completed['grid-stride'], undefined);
   assert.equal(await source(c), original(1) + host1);
   await a.evaluate(() => window.releaseSaveLock());
   const staleProgram = page => status(page).filter({hasText:'The open program differs from the saved version'});
@@ -104,7 +102,7 @@ test('contending kernel, host, prediction, completion and case writes merge and 
   await Promise.all([staleBoth(a).waitFor(), staleProgram(b).waitFor(), staleProgram(c).waitFor()]);
   assert.equal(await c.locator('#completion-note').innerText(), 'Progress saved in this browser.');
   const record = await durable(b);
-  assert.equal(record.drafts['vector-add'], editedKernel(kernel), JSON.stringify(record));
+  assert.equal(record.drafts['grid-stride'], editedKernel(kernel), JSON.stringify(record));
   assert.deepEqual(record.recoveryCopies, []);
   assert.equal(await source(b), original(0) + host0, 'remote edits never replace the open editor');
   const fresh = await open(context, url);
@@ -115,12 +113,12 @@ test('contending kernel, host, prediction, completion and case writes merge and 
   assert.equal(await answer(fresh).inputValue(), 'A concurrent prediction');
   assert.equal(await fresh.locator('#complete').isChecked(), true);
   const before = original(0) + host0, after = editedKernel(original(0)) + host0;
-  for (const [page, program, multiplier] of [[b, before, 3], [fresh, after, -1]]) {
+  for (const [page, program, multiplier] of [[b, before, 2], [fresh, after, -1]]) {
     await page.locator('#run').click();
     await page.locator('#run-status').filter({hasText:'Ran in GPGPU-Sim.'}).waitFor({timeout:90000});
     const values = JSON.parse((await page.locator('#run-output').innerText()).split(' = ')[1]);
-    assert.deepEqual(values, Array.from({length:33}, (_, i) => multiplier * (i+1)));
-    await page.waitForFunction(({key, program}) => JSON.parse(localStorage.getItem(key)).results['vector-add'][0].source === program, {key:workKey, program});
+    assert.deepEqual(values, Array.from({length:35}, (_, i) => multiplier * (i+1)));
+    await page.waitForFunction(({key, program}) => JSON.parse(localStorage.getItem(key)).results['grid-stride'][0].source === program, {key:workKey, program});
     assert.equal(await source(page), program);
     t.diagnostic('Vector export matched the executed source byte for byte; GPGPU-Sim output: ' + JSON.stringify(values));
   }
@@ -184,7 +182,7 @@ test('same draft and prediction retain both versions, including a keyboard-acces
   await page.keyboard.press('Tab');
   assert.equal(await page.locator(':focus').getAttribute('id'), 'export-work');
   const backup = JSON.parse(await download(page, page.locator('#export-work')));
-  assert.equal(backup.durable.programs['vector-add']['0'], second);
+  assert.equal(backup.durable.programs['grid-stride']['0'], second);
   assert.equal(backup.recoveryCopies.find(copy => copy.path[0] === 'programs').value, first);
   await page.keyboard.press('Tab');
   assert.equal(await page.locator(':focus').evaluate(el => el.tagName), 'SUMMARY');
@@ -227,7 +225,7 @@ test('quota and denied writes retain in-memory work, allow export, warn before u
     await replace(page, marked); await answer(page).fill(value);
     await status(page).filter({hasText:'could not be saved'}).waitFor();
     await page.goto(url + '#lesson/stencil'); await editor(page).waitFor();
-    await page.goto(url + '#lesson/vector-add'); await editor(page).waitFor();
+    await page.goto(url + '#lesson/grid-stride'); await editor(page).waitFor();
     assert.equal(await answer(page).inputValue(), value);
     assert.equal(await source(page), marked);
     assert.equal(await page.evaluate(() => !dispatchEvent(new Event('beforeunload',{cancelable:true}))), true);
@@ -236,8 +234,8 @@ test('quota and denied writes retain in-memory work, allow export, warn before u
     await page.keyboard.press('Tab');
     assert.equal(await page.locator(':focus').getAttribute('id'), 'export-work');
     const backup = JSON.parse(await download(page, page.locator('#export-work')));
-    assert.equal(backup.tab.caseAnswers['vector-add']['partial-32'], value);
-    assert.equal(backup.tab.programs['vector-add'][0], marked);
+    assert.equal(backup.tab.caseAnswers['grid-stride']['stride-16'], value);
+    assert.equal(backup.tab.programs['grid-stride'][0], marked);
     if (name === 'QuotaExceededError') await screenshots(page, 'failed');
     const fresh = await open(context, url);
     assert.equal(await answer(fresh).inputValue(), '');
@@ -264,17 +262,17 @@ test('legacy v1 work and stale per-window handoff import once without replacing 
   const url = await serveBuild(t), browser = await launchChromium(t), context = await browser.newContext();
   const page = await context.newPage();
   const oldKey = 'cuda-python-lab:restart:/';
-  const current = {drafts:{'vector-add':'# current\n' + kernel}, predictions:{'vector-add':'current durable answer'}, completed:{'vector-add':true}};
-  const legacy = {schema:1, hash:'#lesson/vector-add', scroll:[0,0], details:[], controls:[['case','1'],['prediction','stale snapshot answer']],
-    work:{predictions:{'vector-add':'stale snapshot answer',stencil:'only in old window'}, completed:{'vector-add':false},
-      restoredPrograms:{'vector-add':{1:'# recovered undo\n' + original(1)}}, results:{'vector-add':{1:{output:'old output'}}}}};
+  const current = {drafts:{'grid-stride':'# current\n' + kernel}, predictions:{'grid-stride':'current durable answer'}, completed:{'grid-stride':true}};
+  const legacy = {schema:1, hash:'#lesson/grid-stride', scroll:[0,0], details:[], controls:[['case','1'],['prediction','stale snapshot answer']],
+    work:{predictions:{'grid-stride':'stale snapshot answer',stencil:'only in old window'}, completed:{'grid-stride':false},
+      restoredPrograms:{'grid-stride':{1:'# recovered undo\n' + original(1)}}, results:{'grid-stride':{1:{output:'old output'}}}}};
   await page.addInitScript(({key,oldKey,current,legacy}) => {
     if (sessionStorage.getItem('seeded')) return;
     sessionStorage.setItem('seeded','1');
     localStorage.setItem(key,JSON.stringify(current));
     sessionStorage.setItem(oldKey,JSON.stringify(legacy));
   }, {key:workKey,oldKey,current,legacy});
-  await page.goto(url + '#lesson/vector-add'); await editor(page).waitFor(); await saved(page);
+  await page.goto(url + '#lesson/grid-stride'); await editor(page).waitFor(); await saved(page);
   assert.equal(await page.locator('#case').inputValue(), '1');
   assert.equal(await source(page), '# current\n' + original(1));
   assert.equal(await answer(page).inputValue(), '');
@@ -296,13 +294,13 @@ test('legacy v1 work and stale per-window handoff import once without replacing 
 
 test('full history leaves the next edit pending until a learner frees space', async t => {
   const url = await serveBuild(t), browser = await launchChromium(t), context = await browser.newContext();
-  const path = ['caseAnswers','vector-add','partial-32'];
+  const path = ['caseAnswers','grid-stride','stride-16'];
   const history = Array.from({length:16}, (_,i) => ({path, id:String(i), value:'earlier '+i, savedAt:'2025-01-01T00:00:00Z'}));
   // Seed the old selected case and full history before the first transaction.
   // Selecting a legacy case in a fresh fixture creates a durable case write;
   // injecting raw v1 data after that write no longer represents a full history.
   await context.addInitScript(({key,history})=>{
-    if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({cases:{'vector-add':0},recoveryCopies:history}));
+    if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({cases:{'grid-stride':0},recoveryCopies:history}));
   },{key:workKey,history});
   const a = await open(context,url), b = await open(context,url);
   assert.equal(await a.locator('#case').inputValue(),'0');
@@ -310,15 +308,15 @@ test('full history leaves the next edit pending until a learner frees space', as
   await answer(a).fill('Already durable'); await saved(a);
   await answer(b).fill('Incoming edit');
   await status(b).filter({hasText:'Recovery copies are full'}).waitFor();
-  assert.equal((await durable(b)).caseAnswers['vector-add']['partial-32'], 'Already durable');
+  assert.equal((await durable(b)).caseAnswers['grid-stride']['stride-16'], 'Already durable');
   assert.deepEqual((await durable(b)).recoveryCopies, history);
   const backup = JSON.parse(await download(b, b.locator('#export-work')));
-  assert.equal(backup.tab.caseAnswers['vector-add']['partial-32'], 'Incoming edit');
+  assert.equal(backup.tab.caseAnswers['grid-stride']['stride-16'], 'Incoming edit');
   await b.locator('#work-copies > summary').click();
   b.once('dialog', d => d.accept()); await b.locator('#remove-copy').click();
   await saved(b);
   const after = await durable(b);
-  assert.equal(after.caseAnswers['vector-add']['partial-32'],'Incoming edit');
+  assert.equal(after.caseAnswers['grid-stride']['stride-16'],'Incoming edit');
   assert.equal(after.recoveryCopies.length,16);
   assert.ok(after.recoveryCopies.some(copy => copy.value === 'Already durable'));
   assert.deepEqual(after.recoveryCopies.slice(0,15),history.slice(1));
@@ -329,23 +327,23 @@ test('a stale tab preserves actual GPGPU-Sim outputs for both cases', async t =>
   const url = await serveBuild(t), browser = await launchChromium(t), context = await browser.newContext();
   await context.addInitScript(() => localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
   const a = await open(context,url), b = await open(context,url);
-  await b.locator('#case').selectOption('1');
+  await b.locator('#case').selectOption('2');
   const outputs = [];
-  for (const [index, page] of [a,b].entries()) {
+  for (const [index, page] of [[0,a],[2,b]]) {
     await page.locator('#run').click();
     await page.locator('#run-status').filter({hasText:'Ran in GPGPU-Sim.'}).waitFor({timeout:90000});
     const output = await page.locator('#run-output').textContent();
     const values = JSON.parse(output.split(' = ')[1]);
-    assert.deepEqual(values, lessons['vector-add'].cases[index].expected);
-    outputs.push(output);
-    t.diagnostic('GPGPU-Sim · ' + lessons['vector-add'].cases[index].label + ' · ' + output);
+    assert.deepEqual(values, lessons['grid-stride'].cases[index].expected);
+    outputs.push([index,output]);
+    t.diagnostic('GPGPU-Sim · ' + lessons['grid-stride'].cases[index].label + ' · ' + output);
   }
   await answer(a).fill('Stale tab writes after both runs'); await saved(a);
   const fresh = await open(context,url);
-  for (const [index,output] of outputs.entries()) {
+  for (const [index,output] of outputs) {
     await fresh.locator('#case').selectOption(String(index));
     assert.equal(await fresh.locator('#run-output').textContent(), output);
-    assert.equal((await durable(fresh)).results['vector-add'][index].source, original(index));
+    assert.equal((await durable(fresh)).results['grid-stride'][index].source, original(index));
   }
   await context.close();
 });
@@ -358,7 +356,7 @@ test('a previous release writing the v1 record cannot erase a transactional save
   // This is the previous release's on-disk write format, including unknown properties.
   await a.evaluate(key => {
     const old = JSON.parse(localStorage.getItem(key));
-    old.predictions = {'vector-add':'Legacy answer', stencil:'Legacy-only answer'};
+    old.predictions = {'grid-stride':'Legacy answer', stencil:'Legacy-only answer'};
     old.programs = {}; old.drafts = {};
     localStorage.setItem(key,JSON.stringify(old));
   }, workKey);
@@ -368,7 +366,7 @@ test('a previous release writing the v1 record cannot erase a transactional save
   assert.equal(await answer(fresh).inputValue(),'Transactional answer');
   const record = await durable(fresh);
   assert.equal(record.predictions.stencil,'Legacy-only answer');
-  assert.equal(record.predictions['vector-add'],'Legacy answer');
+  assert.equal(record.predictions['grid-stride'],'Legacy answer');
   await fresh.locator('#earlier-prediction summary').click();
   assert.equal(await fresh.locator('#legacy-answer').inputValue(),'Legacy answer');
   await context.close();
@@ -412,7 +410,7 @@ test('review tracks the effective case and prediction, leaves focus intact and v
   assert.deepEqual(before,['Python program source',own.split('\n')[0]]);
   await replace(a,'# latest shared kernel\n'+original(0) + '# different case host\n'); await saved(a);
   await status(b).filter({hasText:'The open program differs'}).waitFor();
-  assert.equal((await durable(b)).programs['vector-add'][1],own, 'case-one serialization still embeds the older kernel');
+  assert.equal((await durable(b)).programs['grid-stride'][1],own, 'case-one serialization still embeds the older kernel');
   assert.deepEqual(await selection(),before);
   await answer(a).fill('Only case zero'); await saved(a);
   assert.match(await status(b).innerText(), /open program differs/);
@@ -423,7 +421,7 @@ test('review tracks the effective case and prediction, leaves focus intact and v
   await screenshots(b,'stale');
   await latest.locator('summary').focus(); await b.keyboard.press('Enter');
   const backup = JSON.parse(await download(b,b.locator('#export-work')));
-  assert.deepEqual(backup.openLesson, {slug:'vector-add',caseIndex:1,caseId:'partial-16',program:own,prediction:''});
+  assert.deepEqual(backup.openLesson, {slug:'grid-stride',caseIndex:1,caseId:'stride-8',program:own,prediction:''});
   const merged = '# latest shared kernel\n' + own;
   assert.equal(await latest.locator('[data-program]').inputValue(),merged);
   assert.equal(await latest.locator('[data-answer]').inputValue(),'Latest prediction');
@@ -468,13 +466,13 @@ test('loading a reviewed version cannot replace edits made while its database re
   assert.match(await b.locator('#completion-note').innerText(),/Save unavailable/);
   assert.equal(await answer(b).inputValue(),'Unsaved local edit');
   const dump = JSON.parse(await download(b,b.locator('#export-work')));
-  assert.equal(dump.tab.caseAnswers['vector-add']['partial-32'],'Unsaved local edit');
-  assert.equal(dump.durable.caseAnswers['vector-add']['partial-32'],'Saved elsewhere');
-  assert.equal(dump.durable.completed['vector-add'],undefined);
+  assert.equal(dump.tab.caseAnswers['grid-stride']['stride-16'],'Unsaved local edit');
+  assert.equal(dump.durable.caseAnswers['grid-stride']['stride-16'],'Saved elsewhere');
+  assert.equal(dump.durable.completed['grid-stride'],undefined);
   await b.evaluate(()=>window.enableWrites()); await b.locator('#retry-save').click();
   await saved(b);
   assert.ok(await latest.isHidden());
-  assert.equal((await durable(b)).caseAnswers['vector-add']['partial-32'],'Unsaved local edit');
+  assert.equal((await durable(b)).caseAnswers['grid-stride']['stride-16'],'Unsaved local edit');
   assert.equal(await b.locator('#completion-note').innerText(),'Progress saved in this browser.');
   await context.close();
 });
@@ -485,7 +483,7 @@ test('guided preparation preserves dirty work across contention, storage denial,
   const draft = '# my grid calculation\n' + original(0) + '# my host result\n';
   await replace(a,draft); await saved(a);
   await reviewPreparation(a);
-  await a.locator('#guided-task').selectOption('narrow');
+  await a.locator('#guided-task').selectOption('eight');
   assert.equal(await source(a),draft);
   const prepare=a.locator('#prepare-task'), undo=a.locator('#undo-prepare');
   await reviewPreparation(a);
@@ -500,8 +498,8 @@ test('guided preparation preserves dirty work across contention, storage denial,
   assert.equal(await source(a),original(0));
   const backup=JSON.parse(await download(a,a.locator('#export-work')));
   assert.match(await a.locator('#setup-feedback').innerText(),/Export learner work or retry/);
-  assert.equal(backup.tab.preparations['vector-add']['partial-32'].program,draft);
-  assert.equal(backup.durable.programs['vector-add'][0],draft);
+  assert.equal(backup.tab.preparations['grid-stride']['stride-16'].program,draft);
+  assert.equal(backup.durable.programs['grid-stride'][0],draft);
   assert.equal(backup.openLesson.program,original(0));
   await a.evaluate(()=>window.enableWrites());await a.locator('#retry-save').click();await saved(a);
   await a.reload();await editor(a).waitFor();
@@ -520,7 +518,7 @@ test('guided preparation preserves dirty work across contention, storage denial,
   await replace(a,draft+'# typed while checking\n');
   await b.evaluate(()=>window.releaseSaveLock());await saved(a);
   assert.equal(await source(a),draft+'# typed while checking\n');
-  assert.equal((await durable(a)).preparations['vector-add']['partial-32'].program,original(0));
+  assert.equal((await durable(a)).preparations['grid-stride']['stride-16'].program,original(0));
   await context.close();
 });
 
@@ -636,20 +634,20 @@ test('an earlier text-only preparation slot reopens a markerless file without gu
   for (const custom of [markerless,'']) {
     const context=await browser.newContext();
     await context.addInitScript(({key,custom,shared})=>{
-      if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({drafts:{'vector-add':shared},
-        cases:{'vector-add':1},preparations:{'vector-add':{'partial-16':custom}}}));
+      if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({drafts:{'grid-stride':shared},
+        cases:{'grid-stride':1},preparations:{'grid-stride':{'stride-8':custom}}}));
     },{key:workKey,custom,shared});
     const p=await open(context,url);
     await reviewPreparation(p);
     await p.locator('#undo-prepare').click();
     await p.locator('#setup-feedback').filter({hasText:'Previous program reopened'}).waitFor();
     assert.equal(await source(p),custom);
-    assert.equal((await durable(p)).drafts['vector-add'],shared);
+    assert.equal((await durable(p)).drafts['grid-stride'],shared);
     const record=await durable(p);
-    assert.equal(record.preparations['vector-add']['partial-16'].caseProgram,null);
+    assert.equal(record.preparations['grid-stride']['stride-8'].caseProgram,null);
     await reviewPreparation(p);
     await p.locator('#undo-prepare').click();
-    await p.waitForFunction(key=>!Object.hasOwn(JSON.parse(localStorage.getItem(key)).programs['vector-add'],'1'),workKey);
+    await p.waitForFunction(key=>!Object.hasOwn(JSON.parse(localStorage.getItem(key)).programs['grid-stride'],'1'),workKey);
     assert.equal(await source(p),'# keep the present shared kernel\n'+original(1));
     await context.close();
   }
@@ -662,7 +660,7 @@ test('undo of an older split program discloses and archives a different current 
   const earlier='# my earlier kernel\n'+original(1);
   await context.addInitScript(({key,later,earlier})=>{
     if (!localStorage.getItem(key)) localStorage.setItem(key,JSON.stringify({
-      drafts:{'vector-add':later},cases:{'vector-add':1},preparations:{'vector-add':{'partial-16':earlier}},
+      drafts:{'grid-stride':later},cases:{'grid-stride':1},preparations:{'grid-stride':{'stride-8':earlier}},
     }));
   },{key:workKey,later,earlier});
   const p=await open(context,url);
@@ -673,8 +671,8 @@ test('undo of an older split program discloses and archives a different current 
   await p.locator('#setup-feedback').filter({hasText:'Previous program reopened'}).waitFor();
   assert.equal(await source(p),earlier);
   const record=await durable(p);
-  assert.ok(record.recoveryCopies.some(copy=>copy.path.join('/')==='drafts/vector-add' && copy.value===later));
-  assert.equal(record.preparations['vector-add']['partial-16'].sharedKernel,later);
+  assert.ok(record.recoveryCopies.some(copy=>copy.path.join('/')==='drafts/grid-stride' && copy.value===later));
+  assert.equal(record.preparations['grid-stride']['stride-8'].sharedKernel,later);
   await p.locator('#case').selectOption('0');
   assert.equal(await source(p),'# my earlier kernel\n'+original(0));
   t.diagnostic('The older split slot identified its unknown installation history, restored the earlier kernel across cases and archived the exact displaced kernel.');

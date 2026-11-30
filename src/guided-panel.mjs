@@ -55,9 +55,9 @@ function matches(view, target) {
   return view.source === target.program && sameOwnership(view,target);
 }
 
-export function mountGuide({slug, lesson, work, find, snapshot, selectCase, replace, reveal, active, readingTask, inline = false, choicesLabel}) {
-  const tasks = guides[slug], select = find('guided-task');
-  select.add(new Option('Free exploration','explore'));
+export function mountGuide({slug, lesson, work, find, snapshot, selectCase, replace, reveal, active, readingTask, inline = false, choicesLabel, undoOnly = false}) {
+  const tasks = undoOnly ? [] : guides[slug], select = find('guided-task');
+  if(!undoOnly)select.add(new Option('Free exploration','explore'));
   for (const t of tasks) {
     const option = new Option(t.step + '. ' + t.title,t.id);
     option.title = lesson.cases.find(c => c.id === t.fixture).label;
@@ -74,14 +74,16 @@ export function mountGuide({slug, lesson, work, find, snapshot, selectCase, repl
     select.value = task?.id ?? 'explore';
     start = task && variant(view.starter,task.before);
     end = task && (task.returnsStarter ? view.starter : variant(start,task.after));
-    find('task-action').textContent = task ? task.instruction ?? lesson.exercise[task.step - 1]
+    find('task-action').hidden=undoOnly;
+    find('task-line').hidden=undoOnly;
+    find('task-action').textContent = undoOnly ? '' : task ? task.instruction ?? lesson.exercise[task.step - 1]
       : 'Edit and run freely. Switching cases keeps your kernel and opens that case’s host draft.';
     find('task-evidence').textContent = task?.evidence ?? '';
     const brief = find('brief-title');
     if (brief) brief.textContent = task?.title ?? 'Free exploration';
 
     // The original no-edit run instruction already names what to read.
-    find('task-evidence').hidden = !task?.evidence || (task.kind==='run' && !task.instruction && !task.after.length);
+    find('task-evidence').hidden = undoOnly || !task?.evidence || (task.kind==='run' && !task.instruction && !task.after.length);
     awaitingSave = '';
     operationSource = undefined;
     feedback('');
@@ -109,13 +111,14 @@ export function mountGuide({slug, lesson, work, find, snapshot, selectCase, repl
     const savedUndo = undoTarget(v,slot);
     const blocked = Boolean(work.error || work.dirty || work.saving || checking || v.source !== v.saved);
     const prepare = find('prepare-task'), undo = find('undo-prepare');
-    prepare.hidden = !task || v.source === start;
+    prepare.hidden = undoOnly || !task || v.source === start;
     prepare.disabled = blocked;
     undo.hidden = !savedUndo || matches(v,savedUndo);
     undo.disabled = blocked;
+    if(undoOnly)find('program-options').hidden=undo.hidden;
     find('program-options-title').textContent = !prepare.hidden && !undo.hidden ? 'Prepare starting program or undo'
       : !prepare.hidden ? 'Prepare starting program' : !undo.hidden ? 'Review undo preparation'
-      : choicesLabel ?? (inline ? 'Starting program options' : 'About the starting program');
+      : (undoOnly ? 'Review undo preparation' : choicesLabel) ?? (inline ? 'Starting program options' : 'About the starting program');
     find('setup-status').hidden = !task && undo.hidden;
     const previousTask = task?.before.length && tasks.find(t => t.fixture === task.fixture && t.after.length &&
       [...t.before,...t.after].join() === task.before.join());
@@ -125,7 +128,7 @@ export function mountGuide({slug, lesson, work, find, snapshot, selectCase, repl
       : 'The open program differs from ' + where + '.';
     if (!prepare.hidden) note += ' Prepare replaces ' + ((inline ? 'the open program' : affected(v,replacement(v,start))) || 'the open program') + '. Undo keeps your current version.';
     if (!undo.hidden) {
-      note += ' Undo restores ' + ((inline ? 'the earlier program' : affected(v,savedUndo)) || 'the earlier program') + '.';
+      note += ' Undo restores ' + ((inline || undoOnly ? 'the earlier program' : affected(v,savedUndo)) || 'the earlier program') + '.';
       if (changedSharedKernel(v,savedUndo,slot)) {
         if (v.sharedKernel === null) note += ' There is currently no shared draft. Undo again to return to that state.';
         else {
@@ -194,7 +197,7 @@ export function mountGuide({slug, lesson, work, find, snapshot, selectCase, repl
     event.preventDefault();
     find('console-title').focus();
   });
-  forCase(readingTask);
+  forCase(undoOnly?'explore':readingTask);
   return {update,forCase, applyProgram:(program,hostOnly)=>exchange(false,program,hostOnly),
     canApply:()=>!checking && !work.dirty && !work.saving && !work.error && snapshot().source===snapshot().saved};
 }

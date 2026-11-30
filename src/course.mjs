@@ -9,12 +9,6 @@ const fixture = (buffers, output, args, scalars, blocks, threads, expected) => (
   buffers, output, args, scalars, blocks, threads, expected,
 });
 const caseOf = (id, label, data) => ({ id, label, ...data });
-const vector = (size, width) => {
-  const a = range(size).map((i) => i + 1);
-  const b = a.map((i) => i * 2);
-  return fixture({ a: buffer(a), b: buffer(b), out: zeros([size]) }, "out",
-    ["a", "b", "out", "n"], { n: size }, [ceil(size, width)], [width], a.map((v, i) => v + b[i]));
-};
 const stride = (size, width) => {
   const values = range(size).map((i) => i + 1);
   return fixture({ values: buffer(values), out: zeros([size]) }, "out",
@@ -179,8 +173,7 @@ export const lessons = {
     ],
     explain: "For three elements, four launched threads cover indices 0, 1, 2 and 3. Only the first three have valid destinations. With two launched threads, index 2 has no owner, so its initial value remains. The same global index accesses the same element regardless of block placement on the GPU.",
     native: "The optional real-GPU tools note below the inspector relates logical thread coordinates to CUDA-GDB and launch dimensions to Nsight Compute. Run the same exported program first; the browser does not measure physical placement or GPU performance.",
-    defaultCaseId: "three",
-    cases: [caseOf("partial-32", "33 elements · 32 threads per block", vector(33, 32)), caseOf("partial-16", "33 elements · 16 threads per block", vector(33, 16)), caseOf("exact-32", "32 elements · exact fit", vector(32, 32)), caseOf("three", "Three elements · 2 blocks of 2", fixture({a:buffer([1,2,3]),b:buffer([10,20,30]),out:zeros([3])},"out",["a","b","out","n"],{n:3},[2],[2],[11,22,33]))],
+    cases: [caseOf("three", "Three elements · 2 blocks of 2", fixture({a:buffer([1,2,3]),b:buffer([10,20,30]),out:zeros([3])},"out",["a","b","out","n"],{n:3},[2],[2],[11,22,33]))],
   },
   "grid-stride": {
     sourceTarget: "cuda.gridDim.x * cuda.blockDim.x",

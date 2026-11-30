@@ -11,24 +11,24 @@ test('direct tablet exploration highlights actual relationships without menu or 
     const before=await page.evaluate(()=>scrollY);await button.tap();
     assert.equal(await page.evaluate(()=>scrollY),before);
   }
-  await page.goto(url+'#lesson/vector-add');await id('map-body').waitFor();await id('case').selectOption('0');
+  await page.goto(url+'#lesson/vector-add');await id('map-body').waitFor();
   assert.equal(await id('map-body').locator('select').count(),0);
   assert.equal(await id('map-body').locator('[data-prev],[data-next]').count(),0);
-  for(const i of [7,13,26,32,33]){
+  for(const i of [0,1,2,3]){
     await tap('map-blocks',i);assert.deepEqual(await selected('map-blocks'),[i]);
-    assert.deepEqual(await selected('map-array'),i<33?[i]:[]);
+    assert.deepEqual(await selected('map-array'),i<3?[i]:[]);
   }
-  await tap('map-array',21);assert.deepEqual(await selected('map-blocks'),[21]);
-  assert.match(await id('map-equation').innerText(),/0 × 32 \+ 21 = 21/);
-  await tiles('map-array',21).press('ArrowRight');assert.deepEqual(await selected('map-blocks'),[22]);
-  assert.equal(await tiles('map-array',22).evaluate(e=>e===document.activeElement),true);
+  await tap('map-array',1);assert.deepEqual(await selected('map-blocks'),[1]);
+  assert.match(await id('map-equation').innerText(),/0 × 2 \+ 1 = 1/);
+  await tiles('map-array',1).press('ArrowRight');assert.deepEqual(await selected('map-blocks'),[2]);
+  assert.equal(await tiles('map-array',2).evaluate(e=>e===document.activeElement),true);
   assert.equal(await id('map-array').locator('button[tabindex="0"]').count(),1);
   assert.equal(await id('map-inputs').isVisible(),true);
-  await id('map-launch').selectOption('1 × 32');await id('map-pair').selectOption('cancel');await id('map-initial').selectOption('-1');await id('map-apply').click();
-  await id('prediction-prompt').filter({hasText:'1 block × 32'}).waitFor();
-  await tap('map-array',32);assert.deepEqual(await selected('map-blocks'),[]);
+  await id('map-small-launch').getByRole('button',{name:'1 × 2',exact:true}).click();await id('map-diagnostic').locator('summary').click();await id('map-pair').selectOption('cancel');await id('map-initial').selectOption('-1');await id('map-apply').click();
+  await id('prediction-prompt').filter({hasText:'1 block × 2'}).waitFor();
+  await tap('map-array',2);assert.deepEqual(await selected('map-blocks'),[]);
   assert.match(await id('map-cells').innerText(),/stays -1/);
-  assert.equal(await id('map-code').locator('.current-line').textContent(),'kernel[1, 32](a, b, out, 33)');
+  assert.equal(await id('map-code').locator('.current-line').textContent(),'kernel[1, 2](a, b, out, 3)');
 
   await page.goto(url+'#lesson/grid-stride');await id('stride-body').waitFor();
   assert.equal(await id('stride-body').locator('select').count(),0);

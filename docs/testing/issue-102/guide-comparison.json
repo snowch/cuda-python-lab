@@ -1,0 +1,81 @@
+{
+  "previous": {
+    "sha256": "ec6b9f8291579dae1f752384dc20fafcb88667cdd298d6dd5b6c9b0a2557a306",
+    "records": 96,
+    "path": "docs/testing/issue-99/guided-runs.jsonl"
+  },
+  "tinyArchive": {
+    "sha256": "95badf2d8f2654c21b25126079b26a989512e581986330e95dce491baa5e0eaa",
+    "records": 4,
+    "path": "docs/testing/issue-93/tiny-runs.jsonl"
+  },
+  "current": {
+    "sha256": "0be88f22d33a9bd1038af4da7ee9a26c2bd576924cbb77adc1f0e944d353fa9a",
+    "records": 94,
+    "counts": {
+      "pristine": 36,
+      "reason": 11,
+      "run": 47
+    }
+  },
+  "removed": [
+    [
+      "vector-add",
+      "exact-32",
+      "pristine"
+    ],
+    [
+      "vector-add",
+      "partial-16",
+      "pristine"
+    ],
+    [
+      "vector-add",
+      "partial-32",
+      "launch"
+    ],
+    [
+      "vector-add",
+      "partial-32",
+      "narrow"
+    ],
+    [
+      "vector-add",
+      "partial-32",
+      "owner"
+    ],
+    [
+      "vector-add",
+      "partial-32",
+      "pristine"
+    ]
+  ],
+  "added": [
+    [
+      "vector-add",
+      "three",
+      "pristine"
+    ],
+    [
+      "vector-add",
+      "three",
+      "tiny-missing"
+    ],
+    [
+      "vector-add",
+      "three",
+      "tiny-regroup"
+    ],
+    [
+      "vector-add",
+      "three",
+      "tiny-run"
+    ]
+  ],
+  "nonRetired": {
+    "records": 90,
+    "allStartAndExecutionSourceHashesMatch": true,
+    "rawOutputDifferences": []
+  },
+  "tinyArchiveSourceHashesMatch": true
+}

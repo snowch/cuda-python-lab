@@ -28,7 +28,13 @@ assert combined == (ROOT / "docs/testing/issue-68/guided-runs-v2.jsonl").read_te
 # own evidence ledger and are validated in the same checker.
 TINY = [json.loads(line) for line in (ROOT / "docs/testing/issue-93/tiny-runs.jsonl").read_text().splitlines()]
 assert len(TINY) == 4 and {(r["slug"],r["fixture"],r["task"]) for r in TINY} == {("vector-add","three",t) for t in ("pristine","tiny-run","tiny-regroup","tiny-missing")}
-LEDGER = [json.loads(line) for line in combined] + TINY
+archived = [json.loads(line) for line in combined]
+retired = [row for row in archived if row["slug"] == "vector-add"]
+assert {record_key(row) for row in retired} == {
+    ("vector-add", case, "pristine") for case in ("partial-32", "partial-16", "exact-32")
+} | {("vector-add", "partial-32", task) for task in ("launch", "owner", "narrow")}
+LEDGER = [row for row in archived if row["slug"] != "vector-add"] + TINY
+assert len(LEDGER) == 94
 
 
 def setup(book):
@@ -81,7 +87,7 @@ class NotebookTests(unittest.TestCase):
                         self.assertEqual(body, ns["lab_start"](case, key))
                         compile(body, "<notebook-test>", "exec")
                     self.assertIn(f["label"], book["cells"][0]["source"])
-        print("39/39 exports validated with nbformat; each exact selected program and every authored start compiled as Python.")
+        print("36/36 exports validated with nbformat; each exact selected program and every authored start compiled as Python.")
 
     def test_all_task_contracts_against_archived_simulator_observations(self):
         totals = {"pristine":0, "run":0, "reason":0}
@@ -109,8 +115,8 @@ class NotebookTests(unittest.TestCase):
                     actual, lines = observed_array(ns, case, sample)
                     verdict, log = check(ns, case, key, body, actual, lines)
                     self.assertEqual(verdict, "observation" if key == "race" else "pass", log)
-        self.assertEqual(totals, {"pristine":39, "run":49, "reason":12})
-        print("CPU checker consumed 39 pristine and 49 authored target results from the archived GPGPU-Sim ledger; 12 tasks are source reasoning.")
+        self.assertEqual(totals, {"pristine":36, "run":47, "reason":11})
+        print("CPU checker consumed 36 pristine and 47 authored target results from the archived GPGPU-Sim ledger; 11 tasks are source reasoning.")
 
     def test_all_starting_sources_against_simulator_observations(self):
         observations = {}
@@ -142,7 +148,7 @@ class NotebookTests(unittest.TestCase):
                         actual, lines = observed_array(ns, case, sample)
                         verdict, report = check(ns, case, key, body, actual, lines)
                         self.assertEqual(verdict, expected, report)
-        self.assertEqual((len(starts), phases, runnable, edited), (42, 61, 49, 22))
+        self.assertEqual((len(starts), phases, runnable, edited), (41, 58, 47, 21))
         print(f"{len(starts)} distinct starting sources matched archived simulator runs across {phases} phases. "
               f"Checked all {runnable} runnable starts, including {edited} with a different target.")
 
