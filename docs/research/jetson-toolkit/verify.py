@@ -297,15 +297,35 @@ def experiment(rec, meta, stage, target):
     return rec.skip(stage, "unimplemented stage")
 
 
-def main():
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", required=True, type=Path, help="new private evidence directory")
     parser.add_argument("--stage", choices=STAGES, default="preflight")
-    parser.add_argument("--target", choices=("python", "cpp"), default="python")
+    parser.add_argument("--target", choices=("python", "cpp"),
+                        help="Python default for workload stages; explicit cpp required for gdb, inspect and sanitizer-negative")
     parser.add_argument("--allow-native", action="store_true", help="explicitly permit one bounded native stage")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.stage != "preflight" and not args.allow_native:
         parser.error("native stages require --allow-native")
+    # Resolve the actual workload/control before any filesystem or tool queries.
+    # None is deliberately preserved for stages with no Python/C++ workload.
+    if args.stage in ("preflight", "device", "telemetry", "cupti"):
+        if args.target is not None:
+            parser.error(f"{args.stage} does not accept --target")
+    elif args.stage in ("gdb", "inspect", "sanitizer-negative"):
+        if args.target != "cpp":
+            parser.error(f"{args.stage} requires explicit --target cpp")
+    elif args.stage == "python-debug":
+        if args.target == "cpp":
+            parser.error("python-debug requires target python")
+        args.target = "python"
+    else:
+        args.target = args.target or "python"
+    return args
+
+
+def main(argv=None):
+    args = parse_args(argv)
     rec = Recorder(args.out)
     meta = metadata()
     rec.put("provenance.json", {

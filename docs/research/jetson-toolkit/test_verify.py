@@ -41,6 +41,70 @@ class KitTests(unittest.TestCase):
                 self.assertEqual(error.exception.code, 2)
                 self.assertFalse(Path(out).exists())
 
+    def test_target_stage_cli_matrix(self):
+        # Check every stage and target combination without executing any stage.
+        no_workload = ("preflight", "device", "telemetry", "cupti")
+        cpp_only = ("gdb", "inspect", "sanitizer-negative")
+        dual = ("native", "ncu", "nsys", "sanitizer")
+        allowed = {s: {None: None} for s in no_workload}
+        allowed.update({s: {"cpp": "cpp"} for s in cpp_only})
+        allowed.update({s: {None: "python", "python": "python", "cpp": "cpp"} for s in dual})
+        allowed["python-debug"] = {None: "python", "python": "python"}
+        self.assertEqual(set(allowed), set(v.STAGES))
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "not-created"
+            for stage, targets in allowed.items():
+                for target in (None, "python", "cpp"):
+                    with self.subTest(stage=stage, target=target):
+                        argv = ["--out", str(out), "--stage", stage]
+                        if stage != "preflight":
+                            argv.append("--allow-native")
+                        if target is not None:
+                            argv += ["--target", target]
+                        if target in targets:
+                            args = v.parse_args(argv)
+                            self.assertEqual(args.target, targets[target])
+                        else:
+                            with patch.object(v, "Recorder") as recorder, patch.object(v, "metadata") as metadata:
+                                with self.assertRaises(SystemExit) as error:
+                                    v.main(argv)
+                                self.assertEqual(error.exception.code, 2)
+                                recorder.assert_not_called()
+                                metadata.assert_not_called()
+                        self.assertFalse(out.exists())
+
+    def test_provenance_records_effective_target(self):
+        # Synthetic dispatch only: no hardware query or native command.
+        cases = [
+            ([], "preflight", None),
+            (["--stage", "device", "--allow-native"], "device", None),
+            (["--stage", "telemetry", "--allow-native"], "telemetry", None),
+            (["--stage", "cupti", "--allow-native"], "cupti", None),
+            (["--stage", "native", "--allow-native"], "native", "python"),
+            (["--stage", "ncu", "--target", "cpp", "--allow-native"], "ncu", "cpp"),
+            (["--stage", "gdb", "--target", "cpp", "--allow-native"], "gdb", "cpp"),
+            (["--stage", "inspect", "--target", "cpp", "--allow-native"], "inspect", "cpp"),
+            (["--stage", "python-debug", "--allow-native"], "python-debug", "python"),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            for i, (argv, stage, target) in enumerate(cases):
+                with self.subTest(stage=stage):
+                    out = Path(tmp) / str(i)
+                    with patch.object(v, "metadata", return_value=ORIN), \
+                         patch.object(v, "preflight"), \
+                         patch.object(v, "experiment", return_value=False) as experiment:
+                        rc = v.main(["--out", str(out), *argv])
+                        if stage == "preflight":
+                            self.assertEqual(rc, 0)
+                            experiment.assert_not_called()
+                        else:
+                            self.assertEqual(rc, 1)
+                            self.assertEqual(experiment.call_args.args[2:], (stage, target))
+                    provenance = json.loads((out / "provenance.json").read_text())
+                    self.assertEqual(provenance["stage"], stage)
+                    self.assertEqual(provenance["target"], target)
+                    self.assertEqual(provenance["native_opt_in"], stage != "preflight")
+
     def test_actual_local_recording(self):
         with tempfile.TemporaryDirectory() as tmp:
             rec = v.Recorder(Path(tmp) / "out")

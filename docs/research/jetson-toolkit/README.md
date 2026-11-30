@@ -93,9 +93,13 @@ python3 verify.py --stage telemetry --allow-native --out ./jetson-telemetry
 python3 verify.py --stage cupti --allow-native --out ./jetson-cupti
 ```
 
-For ncu, nsys and positive sanitizer only, --target cpp builds/runs the
-C++ control instead of Python; record the chosen target. The GDB/ISA
-stages are C++ only regardless of target label. **Optional negative test**
+For native, ncu, nsys and positive sanitizer, Python is the default;
+`--target cpp` builds/runs the separate C++ control. GDB, ISA inspection
+and negative memcheck require explicit `--target cpp`; Python debug
+accepts only Python (the default). Inventory, device, telemetry and CUPTI
+have no Python/C++ workload and reject either target flag. Invalid
+combinations exit with status 2 before creating an evidence directory
+or querying the environment. **Optional negative test**
 only after positive memcheck succeeds on the C++ control: it deliberately
 issues a single invalid store, so run on an idle disposable test process,
 never inside a production workload. The collector never runs it outside
@@ -144,7 +148,9 @@ or clearly attributed reference data; none supplies missing native evidence.
 ## Evidence schema and privacy
 
 Each stage writes a fresh directory, including inventory, source base and SHA-256
-of the four kit sources, command argv (kit/output/home paths replaced), start
+of the four kit sources, effective workload/control target (`python`,
+`cpp`, or JSON `null` for stages without a workload), command argv
+(kit/output/home paths replaced), start
 and finish UTC, host elapsed seconds, deadline, exit/status, separate stdout and
 stderr and SHA-256 manifest. Tool version logs and package status are retained
 even on failed queries. Text logs are bounded to 1 MiB each after collection,
@@ -205,7 +211,8 @@ python3 verify.py --out ./fixture-inventory
 python3 verify.py --stage device --allow-native --out ./fixture-blocked
 ```
 
-Fixture tests exercise platform gates, opt-in rejection, real local subprocess
+Fixture tests exercise platform gates, opt-in rejection, all 36 stage/target
+combinations, effective-target provenance with synthetic dispatch, real local subprocess
 success/error/timeout/missing executable/relative executable, hash manifests,
 no-driver default behavior, negative command construction and synthetic SQLite
 schema. Fixture test execution is pending at this draft revision. The authoring
