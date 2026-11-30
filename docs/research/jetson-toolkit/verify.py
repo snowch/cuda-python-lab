@@ -283,12 +283,12 @@ def experiment(rec, meta, stage, target):
     if stage == "nsys":
         if target == "python":
             # Optional annotation, not a requirement to install another package.
-            wrapper = "import sys, contextlib\nsys.path.insert(0, " + repr(str(HERE)) + ")\n"
+            wrapper = "import sys, contextlib\nsys.path.insert(0, sys.argv[1])\n"
             wrapper += "from vector_add import main\n"
             wrapper += "try:\n    import nvtx\n    scope = nvtx.annotate('three-element vector add')\n    print('NVTX annotation requested')\nexcept ImportError:\n    scope = contextlib.nullcontext()\n    print('NVTX package unavailable; CUDA-only evidence')\n"
             wrapper += "with scope:\n    result = main()\nif result.tolist() != [11., 22., 33.]:\n    raise SystemExit('CPU oracle mismatch')\n"
             (rec.out / "trace_target.py").write_text(wrapper)
-            cmd = [sys.executable, "trace_target.py"]
+            cmd = [sys.executable, "trace_target.py", str(HERE)]
         return (rec.run("profile", ["nsys", "profile", "--trace=cuda,nvtx", "--sample=none",
                                    "--cpuctxsw=none", "--output=trace", *cmd], 120)
                 and rec.run("export", ["nsys", "export", "--type=sqlite", "--output=trace.sqlite",
