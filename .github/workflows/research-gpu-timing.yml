@@ -21,7 +21,7 @@ jobs:
   pinned-candidate-build:
     # Only the explicitly owned research branches can trigger a PR build.
     # Dispatch on main remains the original functional compile unless explicitly revised.
-    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'research/87-timing-build-infra' || github.head_ref == 'research/87-timing-gate2' || github.head_ref == 'research/87-timing-gate3'))
+    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'research/87-timing-build-infra' || github.head_ref == 'research/87-timing-gate2' || github.head_ref == 'research/87-timing-gate3' || github.head_ref == 'research/87-timing-noseed'))
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     steps:
@@ -61,6 +61,7 @@ jobs:
           mode=gate1
           if [[ "$GITHUB_HEAD_REF" == research/87-timing-gate2 || "$GITHUB_REF_NAME" == research/87-timing-gate2 ]]; then mode=gate2; fi
           if [[ "$GITHUB_HEAD_REF" == research/87-timing-gate3 || "$GITHUB_REF_NAME" == research/87-timing-gate3 ]]; then mode=gate3; fi
+          if [[ "$GITHUB_HEAD_REF" == research/87-timing-noseed || "$GITHUB_REF_NAME" == research/87-timing-noseed ]]; then mode=gate3-noseed; fi
           bash docs/research/browser-performance/timing-poc/build-preflight.sh "$EVIDENCE" "$SCRATCH" "$mode"
       - name: Retain diagnostics even on failure
         if: always()
