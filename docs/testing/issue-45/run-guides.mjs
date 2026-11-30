@@ -105,7 +105,6 @@ try{
      let intended=starter;
      for(const [i,task] of tasks.entries()){
        const startingSource=hash(intended);
-       await page.locator('#prediction').fill('Predict '+JSON.stringify(expected[i]));
        if(i){
          await page.locator('#map-small-launch').getByRole('button',{name:labels[i],exact:true}).click();
          assert.equal(await source(),intended);
@@ -113,6 +112,7 @@ try{
          intended=starter.replace(launches[0],launches[i]);
          await page.locator('#prediction-prompt').filter({hasText:'1 block × '+(i===1?4:2)}).waitFor();
        }
+       await page.locator('#prediction').fill('Predict '+JSON.stringify(expected[i]));
        const action=await page.locator('#map-small-tasks li').nth(i).innerText();
        const result=await run(intended,fixture,slug,task.id,undefined,expected[i]);
        const book=JSON.parse(await download('#download-notebook'));

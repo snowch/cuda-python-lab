@@ -410,7 +410,7 @@ function showLesson(slug) {
       <p id="prediction-prompt"></p>
       ${mapped ? '<p id="prediction-evidence"></p>' : ''}
       <textarea id="prediction" rows="3" aria-describedby="prediction-prompt${mapped ? ' prediction-evidence notes-scope' : (firstValue || localPrediction || gather || stencil || precision || syncDebug) ? ' notes-scope' : ''}"></textarea>
-      ${modeled ? `<p id="notes-scope">${firstValue ? 'Your prediction is saved here, including after edits.' : 'Notes stay with this case and may include earlier runs.'}</p>` : ''}
+      ${modeled ? `<p id="notes-scope">${firstValue ? 'Your prediction is saved here, including after edits.' : vectorAdd ? 'Notes stay with this experiment and may include earlier runs.' : 'Notes stay with this case and may include earlier runs.'}</p>` : ''}
       <details id="earlier-prediction" hidden><summary>Earlier lesson prediction</summary>
         <p>This answer was saved for the whole lesson. Copy any part you want to use for this case.</p>
         <label>Earlier answer<textarea id="legacy-answer" readonly rows="2"></textarea></label>
@@ -616,13 +616,13 @@ function showLesson(slug) {
   }
   function syncPrediction() {
     const compare = find('compare-prediction');
-    if (compare) compare.textContent = prediction.value ? 'Compare with my case notes' : 'Review prediction';
+    if (compare) compare.textContent = prediction.value ? (vectorAdd ? 'Compare with my notes' : 'Compare with my case notes') : 'Review prediction';
   }
   function openPrediction() {
     prediction.value = caseAnswer(state);
     syncPrediction();
     find('prediction-label').textContent = firstValue ? 'Predict before you run (optional)'
-      : gridStride ? 'Your prediction'
+      : gridStride || vectorAdd ? 'Your prediction'
       : localPrediction ? 'Output prediction · '+fixture.label
       : (mapped?'Your prediction · ':'Your prediction · Starter case: ')+fixture.label;
     if (!modeled) find('prediction-prompt').textContent = caseQuestion(slug,lesson,fixture);

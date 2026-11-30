@@ -128,7 +128,7 @@ export function mountGuide({slug, lesson, work, find, snapshot, selectCase, repl
       : 'The open program differs from ' + where + '.';
     if (!prepare.hidden) note += ' Prepare replaces ' + ((inline ? 'the open program' : affected(v,replacement(v,start))) || 'the open program') + '. Undo keeps your current version.';
     if (!undo.hidden) {
-      note += ' Undo restores ' + ((inline ? 'the earlier program' : affected(v,savedUndo)) || 'the earlier program') + '.';
+      note += ' Undo restores ' + ((inline || undoOnly ? 'the earlier program' : affected(v,savedUndo)) || 'the earlier program') + '.';
       if (changedSharedKernel(v,savedUndo,slot)) {
         if (v.sharedKernel === null) note += ' There is currently no shared draft. Undo again to return to that state.';
         else {

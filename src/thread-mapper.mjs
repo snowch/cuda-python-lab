@@ -109,7 +109,7 @@ export function mountThreadMapper({root,practical,observation,launchPanel,starte
     if(next&&next.cancel!==current?.cancel)changes.push(current?(next.cancel?'Insert before b = cuda.to_device(b_host): ':'Remove: ')+next.adjust:next.cancel?'Use opposite last inputs.':'Use starter input values.');
     if(next&&next.initial!==current?.initial)changes.push(next.init);
     const shared=next&&splitProgram(lastText)?.kernel!==splitProgram(next.source)?.kernel;
-    el('map-preview').textContent=changed?(changes.join('\n')+(shared?'\nThis replaces the open program and may change the shared kernel.':'\nThis replaces this case’s host code.')+(!canApply()?'\nWait for a confirmed save or review save and recovery options.':'')):'Controls match the open Python.';
+    el('map-preview').textContent=changed?(changes.join('\n')+(shared?'\nThis replaces the open program, including any kernel edits.':'\nThis replaces the host code; the kernel is unchanged.')+(!canApply()?'\nWait for a confirmed save or review save and recovery options.':'')):'Controls match the open Python.';
     el('map-apply').disabled=!changed||!canApply();el('map-undo').hidden=undoControl.hidden;
   }
   for(const control of [pair,initial])control.oninput=preview;
