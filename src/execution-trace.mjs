@@ -124,7 +124,8 @@ export function traceState({busy,result,attempt},source,caseId){
   if(!latest)return {state:'empty'};
   if(latest.source!==source||latest.caseId!==caseId)return {state:'stale'};
   const trace=validateExecutionTrace(latest.executionTrace,latest.runId,caseId);
-  return trace?{state:trace.status,trace,source}:{state:'unavailable'};
+  if(!trace||(trace.status!=='cancelled'&&Boolean(latest.error)!==(trace.status==='failed')))return {state:'unavailable'};
+  return {state:trace.status,trace,source};
 }
 
 export async function chromeTrace(trace,source){

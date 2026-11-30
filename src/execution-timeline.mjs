@@ -8,7 +8,7 @@ export const timelineMarkup=`<details id="execution-timeline" class="execution-t
   <p id="timeline-status" role="status">Run the program to record operations.</p>
   <div id="timeline-body" hidden>
     <p id="timeline-window"></p>
-    <p class="editor-note">Worker operations in order. Tap an operation, or focus it and press Enter, to inspect what happened and why. Spacing is not proportional to time. A marker has no measured duration. A measured 0.000 ms is below clock resolution, not proof of instantaneous execution.</p>
+    <p class="editor-note">Worker operations in order. Tap an operation, or focus it and press Enter, to inspect what happened and why. Start is time since Run was requested. Elapsed is the measured operation interval. Spacing is not proportional to time. A marker has no measured duration. A measured 0.000 ms is below clock resolution, not proof of instantaneous execution.</p>
     <ol id="timeline-events" class="timeline-events" aria-label="Observed worker operations"></ol>
     <button type="button" class="button" id="timeline-export">Download trace JSON</button>
     <p class="editor-note">Optional desktop: open the downloaded Chrome Trace Event JSON locally in <a href="https://ui.perfetto.dev/" target="_blank" rel="noopener noreferrer">Perfetto</a>, a trace viewer. This lab does not upload it or need a network connection to export it. The file contains operation metadata and a source hash, not Python, arrays or stdout. Browser tracks share translated clock origins; do not infer GPU overlap.</p>
@@ -54,11 +54,11 @@ export function mountTimeline(panel,{runState,source,caseId}){
       button.type='button';button.className='timeline-event';button.setAttribute('aria-expanded','false');
       button.setAttribute('aria-controls',`timeline-detail-${e.seq}`);
       const label=document.createElement('strong'),time=document.createElement('span');
-      label.textContent=name;time.textContent=`${ms(e.ts)} ms · ${e.dur===undefined?'marker':ms(e.dur)+' ms elapsed'}`;
+      label.textContent=name;time.textContent=`Start ${ms(e.ts)} ms · ${e.dur===undefined?'marker':ms(e.dur)+' ms elapsed'}`;
       button.append(label,time);
       if(detail(e)){const info=document.createElement('span');info.textContent=detail(e);button.append(info);}
       const what=document.createElement('p'),reason=document.createElement('p');
-      what.textContent=`What: ${name} (${category}). ${detail(e)}`;
+      what.textContent=`What: ${category === "request" ? "A request was recorded, not a timed transfer." : e.dur===undefined ? "A point in the worker sequence, without a duration." : "A measured worker call took "+ms(e.dur)+" ms."} ${detail(e)}`;
       reason.textContent='Why: '+why;
       explanation.id=`timeline-detail-${e.seq}`;explanation.className='timeline-detail';explanation.hidden=true;explanation.append(what,reason);
       button.onclick=()=>{

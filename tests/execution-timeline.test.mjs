@@ -23,6 +23,7 @@ test('bounded, ordered traces have actual measured intervals, identities and ter
   const source='print(1)';
   assert.equal(traceState({result:{source,caseId:'three',runId:'one',executionTrace:trace}},source+'\n','three').state,'stale');
   assert.equal(traceState({result:{source,caseId:'three',runId:'one'}},source,'three').state,'unavailable');
+  assert.equal(traceState({result:{source,caseId:'three',runId:'one',error:true,executionTrace:trace}},source,'three').state,'unavailable');
   const exported=await chromeTrace(trace,source);
   assert.equal(exported.metadata.sourceSha256,createHash('sha256').update(source).digest('hex'));
   assert.equal(exported.traceEvents.find(e=>e.name==='Compile kernel').dur,800);
