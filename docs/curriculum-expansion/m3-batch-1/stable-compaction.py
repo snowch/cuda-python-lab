@@ -1,4 +1,4 @@
-"""Worked program: local inclusive scan, then global fixup and stable scatter.
+"""Worked program: local inclusive scan, global fixup, then stable scatter.
 Flags are 0 or 1. Padding is zero; unused output slots retain -9999.
 """
 from numba_cuda_mlir import cuda
@@ -31,16 +31,24 @@ def local_scan(flags, local, totals, n):
 
 
 @cuda.jit
-def fixup(values, flags, local, totals, prefix, out, n):
+def fixup(local, totals, prefix, n):
     i = cuda.grid(1)
     block = cuda.blockIdx.x
     if i < n:
         offset = 0
         for j in range(block):
             offset += totals[j]
-        position = offset + local[i]
-        prefix[i] = position
-        if flags[i] == 1:
+        prefix[i] = offset + local[i]
+
+
+@cuda.jit
+def scatter(values, flags, prefix, out, n):
+    i = cuda.grid(1)
+    if i < n and flags[i] == 1:
+        position = prefix[i]
+        # The deliberately incomplete fixup leaves a poisoned prefix.
+        # Never turn that sentinel into an out-of-bounds write.
+        if position > 0 and position <= n:
             out[position - 1] = values[i]
 
 
@@ -58,7 +66,8 @@ def main():
     prefix = cuda.to_device(np.full(n, -9999, dtype=np.int32))
     out = cuda.to_device(np.full(n, -9999, dtype=np.int32))
     local_scan[blocks, 4](flags, local, totals, n)
-    fixup[blocks, 4](values, flags, local, totals, prefix, out, n)
+    fixup[blocks, 4](local, totals, prefix, n)
+    scatter[blocks, 4](values, flags, prefix, out, n)
     for name, device in (("local", local), ("totals", totals), ("prefix", prefix), ("out", out)):
         result = device.copy_to_host()
         print(name, "=", result.tolist())
