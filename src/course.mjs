@@ -343,7 +343,7 @@ export const lessons = {
     title: "Reuse inputs in matrix multiplication",
     summary: "Reuse pieces of the two input matrices while computing a matrix product.",
     intro: [
-      "To compute out[row, col], take one row of a and one column of b. Multiply entries at the same position and sum the products. The number of products is the inner dimension k, the number of columns in a and rows in b.",
+      "To compute out[row, col], take one row of a and one column of b. Multiply entries at the same inner index and add the products. This calculation is a dot product. The number of products is the inner dimension k, the number of columns in a and rows in b.",
       { label: "Choose which inputs to stage for this pass", from: "a_col = start + tx",
         through: "tile_b[ty, tx] = b[b_row, col] if b_row < k and col < n else 0" },
       "In each pass the block copies one 4 × 4 tile from each input into shared memory, using zero for positions outside the input. A barrier makes both tiles ready. Each thread adds four products to its own total. A second barrier waits for the threads to finish using both tiles before loading the next pair.",
@@ -371,7 +371,7 @@ export const lessons = {
     exercise: [
       "Run Extreme and equal logits. Compare the first and third probabilities in row 0. In main(), add print(result.sum(axis=1)) just before return result and check how close both row sums are to 1.",
       "Replace both math.exp(values[row, col] - row_max) calls with math.exp(values[row, col]). In main(), add print(np.isfinite(result).all()) just before return result and rerun. Does the result still contain only finite values?",
-      "Run Two rows · 37 columns with the starter. In the final loop, list the columns where Lane 0 writes. How does the number of threads per block set their spacing?",
+      "Choose Two rows · 37 columns, then use Editor tools → Restore starter. In the final loop, list the columns where Lane 0 writes. How does the number of threads per block set their spacing?",
     ],
     explain: "Equal scores in a row use equal exponentials and the same denominator. The shift preserves their proportions in exact arithmetic. Use the printed row sums to see how close the finite-precision results come to one.",
     native: "In Appendix A, run the softmax investigation against torch.softmax on the same float32 buffers. Check the probabilities before comparing CUDA event times.",
@@ -404,7 +404,7 @@ export const lessons = {
     exercise: [
       "Run 16 values · direct reads and 16 values · shared tile. Compare their output arrays. In the direct version, count the array accesses for the two endpoints and for the other fourteen elements.",
       "In the shared version, find the loads of tile[lane + 1], tile[0], and tile[WIDTH + 1]. Count the center values and the valid halo values for the two blocks. Which load supplies the left neighbor of out[8]?",
-      "In the shared case, replace tile[0] = values[i - 1] if i > 0 else 0.0 with tile[0] = 0.0. Rerun the program and compare out[8] with the original. Run 13 values · partial tile with the starter to check the edge handling.",
+      "In the shared case, replace tile[0] = values[i - 1] if i > 0 else 0.0 with tile[0] = 0.0. Rerun the program and compare out[8] with the original. Choose 13 values · partial tile, then use Editor tools → Restore starter to check the edge handling.",
     ],
     explain: "At the block boundary, Block 0 reads values[8] into its right halo and Block 1 reads values[7] into its left halo. Both reads go to the global input array. Each block holds its own tile. In the 13-value case, lane 5 of Block 1 writes the zero that lane 4 needs for out[12], then both lanes reach the barrier.",
     native: "Use equally sized, larger input arrays to time the two methods. Compare the cost of the extra reads with the cost of shared-memory staging and its barrier.",

@@ -2,7 +2,7 @@ import {mapPrediction,vectorPrograms} from "./thread-map-model.mjs";
 import {stridePrediction, stridePrograms} from "./grid-stride-model.mjs";
 import {supportedTransfers} from "./transfer-model.mjs";
 import {transposePrediction} from "./coalescing-model.mjs";
-import {caseQuestion, histogramProgramQuestion, tiledProgramQuestion, edits, gatherQuestion, gatherVariant, guides, precisionQuestion, precisionVariant, softmaxQuestion, softmaxVariant, stencilQuestion, stencilVariant, syncDebugQuestion, syncDebugVariant, variant} from "./guided-experiments.mjs";
+import {caseQuestion, histogramProgramQuestion, tiledProgramQuestion, edits, gatherQuestion, gatherVariant, guides, matmulQuestion, matmulVariant, precisionQuestion, precisionVariant, softmaxQuestion, softmaxVariant, stencilQuestion, stencilVariant, syncDebugQuestion, syncDebugVariant, variant} from "./guided-experiments.mjs";
 import {standaloneProgram} from "./host-program.mjs";
 import {migrateCudaImports} from "./source-migration.mjs";
 
@@ -118,7 +118,11 @@ export function makeNotebook({slug, lesson, kernel, source, fixture, selectedTas
       ? `${transferProgram.launches} ${transferProgram.launches===1?'launch':'launches'} · ${transferProgram.format==='counts'?(transferProgram.policy==='every'?'Copy on every launch':'Keep data on the GPU'):'Starter copy policy'}`
       : 'Custom Python; read its copy calls and launch before predicting.'}`
     : undefined;
-  const exportIdentity = vectorExportIdentity ?? strideExport?.identity ?? transferIdentity;
+  const editedMatrixOrArray = ["matmul","softmax","gather","stencil"].includes(slug) && source !== exportedStarter;
+  const editedIdentity = editedMatrixOrArray
+    ? `**Starter case (reference only)** · ${fixture.label} · \`${fixture.id}\``
+    : undefined;
+  const exportIdentity = vectorExportIdentity ?? strideExport?.identity ?? transferIdentity ?? editedIdentity;
   const vectorFoundations = slug === "vector-add" ? `## From Lesson 1 to three additions (fixed worked example)
 
 In Lesson 1, one GPU thread ran the kernel. For three additions, use input arrays a = [1, 2, 3] and b = [10, 20, 30], output out initially [0, 0, 0], and array length n = 3. A block groups threads; the grid is all blocks in a launch. The first launch bracket counts blocks and the second counts threads per block: \`kernel[2, 2](a, b, out, 3)\` launches 2 blocks of 2 threads. The CPU launches the grid on the GPU. Streaming multiprocessors (SMs) execute blocks; more than one block can be resident on one SM if resources permit. Blocks may execute at different times. Placement does not determine logical indices.
@@ -174,6 +178,10 @@ This is the fixed 2 × 2 starter example, not a description of your exported pro
   if (strideExport) {
     exportedPrediction = (strideExport.introduction ?? "") +
       "**Predict the output of your exported program.** " + strideExport.prediction;
+  }
+  if (slug === "matmul") {
+    exportedPrediction = "**Predict the output of your exported program.** " +
+      matmulQuestion(matmulVariant(source,exportedStarter,fixture.scalars),lesson,fixture);
   }
   if (slug === "softmax" && source !== exportedStarter) {
     exportedPrediction = "**Predict the output of your exported program.** " +

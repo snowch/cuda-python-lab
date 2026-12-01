@@ -13,7 +13,7 @@ export const softmaxMarkup=`<section class="value-trace softmax-trace" aria-labe
   <p id="case-note" class="editor-note">Each case saves its host code and prediction. Kernel edits are shared.</p>
   <p id="soft-identity" role="status"></p>
   <div id="soft-model">
-    <p>Softmax turns scores, also called logits, into probabilities. <code>exp</code> raises e to a score. Dividing each exponential by their sum is called normalization.</p>
+    <p>Softmax turns scores, also called logits, into probabilities. <code>exp</code> raises e to a score. Dividing each exponential by their sum is called normalization. This example expects a nonempty row of finite logits. NaN and infinity are outside that input domain.</p>
     ${grid('rows','Input rows')}
     <p>Choose a column to follow its score. Use the arrow keys to move within a grid.</p>
     ${grid('columns','Input columns and logits')}
@@ -52,6 +52,12 @@ export const softmaxMarkup=`<section class="value-trace softmax-trace" aria-labe
   </div>
 </section>`;
 
+export const softmaxPractical=`<ol id="soft-experiment">
+  <li>Choose <strong>Extreme and equal logits</strong>. Predict which entries in row 0 are equal, then run. In main(), insert <code>print(result.sum(axis=1))</code> before <code>return result</code> and rerun. Compare both printed sums with 1.</li>
+  <li>Keep that row-sum print. Replace both calls to <code>math.exp(values[row, col] - row_max)</code> with <code>math.exp(values[row, col])</code>. Add <code>print(np.isfinite(result).all())</code> after the sum print and before the return. Predict the flag and run. Inspect the actual nonfinite entries.</li>
+  <li>Choose <strong>Two rows · 37 columns</strong>, then use <strong>Editor tools → Restore starter</strong>. Select Lane 0 in the trace. Follow columns 0 and 32 through the maximum and sum reductions, then run the stable program.</li>
+  <li>For another check, add <code>values_host += np.float32(32)</code> immediately before <code>values = cuda.to_device(values_host)</code> in the restored 37-column case. Predict which probabilities change. Rerun and compare each row to the original within float32 rounding error.</li>
+</ol>`;
 export const softmaxConsole='<p id="soft-observed" role="status" hidden></p>';
 
 const phases={

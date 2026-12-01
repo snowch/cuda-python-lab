@@ -8,36 +8,13 @@ import {standaloneProgram} from '../src/host-program.mjs';
 import {variant} from '../src/guided-experiments.mjs';
 import {makeNotebook} from '../src/notebook.mjs';
 import {serveBuild,launchChromium,reviewPreparation} from './browser-support.mjs';
-import {measureCompactFlow,compactTasks} from './compact-experiment-support.mjs';
+import {measureCompactFlow,compactTasks,freshRun} from './compact-experiment-support.mjs';
 
 const dir=process.env.CUDA124_EVIDENCE_DIR;
 const slugs=['reduction','histogram','scan','tiled-transpose'];
 const refs={reduction:'reduction-experiment',histogram:'histogram-experiment',scan:'scan-experiment','tiled-transpose':'tile-title'};
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const kernelOf=slug=>readFile(new URL('../src/kernels/'+slug+'.py',import.meta.url),'utf8');
-async function freshRun(page,slug,index,fixture,py,activate=()=>page.locator('#run').click()){
-  const read=({slug,index})=>JSON.parse(localStorage.getItem('cuda-python-lab-v1')||'{}')?.results?.[slug]?.[index]??null;
-  const previous=await page.evaluate(read,{slug,index});
-  const previousId=previous?.runId??null;
-  await activate();
-  await page.waitForFunction(({slug,index,py,previousId,caseId})=>{
-    const r=JSON.parse(localStorage.getItem('cuda-python-lab-v1')||'{}')?.results?.[slug]?.[index];
-    return r?.source===py&&r.caseId===caseId&&typeof r.runId==='string'&&r.runId.length>0
-      &&r.runId!==previousId&&r.status==='Ran in GPGPU-Sim.';
-  },{slug,index,py,previousId,caseId:fixture.id},{timeout:90000});
-  const result=await page.evaluate(read,{slug,index});
-  assert.equal(result.source,py);
-  assert.equal(result.caseId,fixture.id);
-  assert.ok(result.runId&&result.runId!==previousId);
-  assert.equal(result.launchReport.runId,result.runId);
-  await page.waitForFunction(({status,output})=>{
-    const statusEl=document.querySelector('#run-status'),out=document.querySelector('#run-output');
-    return statusEl?.textContent===status&&out?.textContent===output&&!out.hidden;
-  },{status:result.status,output:result.output});
-  const visibleStatus=await page.locator('#run-status').textContent(),visibleOutput=await page.locator('#run-output').textContent();
-  assert.equal(visibleStatus,result.status);assert.equal(visibleOutput,result.output);
-  return {result,previousId,visibleStatus,visibleOutput};
-}
 test('Notebook prediction distinguishes current plain/atomic and actual padded/printed variants',async()=>{
   for(const slug of ['histogram','tiled-transpose']){
     const lesson=lessons[slug],kernel=await kernelOf(slug);

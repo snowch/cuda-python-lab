@@ -189,6 +189,21 @@ export function precisionQuestion(kind,lesson,fixture){
   return 'What will your edited program print? Use the code and inputs currently open.';
 }
 
+export function matmulVariant(program,starter,{m,n}){
+  if(program===starter)return {printed:null};
+  const match=/^    print\(result\[(\d+), (\d+)\]\)$/m.exec(program);
+  if(!match)return null;
+  const row=Number(match[1]),col=Number(match[2]);
+  const edit=`    print(result[${row}, ${col}])\n    return result`;
+  return row<m&&col<n&&program===starter.replace('    return result',edit)?{printed:{row,col}}:null;
+}
+
+export function matmulQuestion(kind,lesson,fixture){
+  const coord=kind?.printed;
+  if(coord)return `What value will the extra print line show for result[${coord.row}, ${coord.col}]? Predict the full matrix too.`;
+  return kind?caseQuestion('matmul',lesson,fixture):'What value or matrix will your edited program print?';
+}
+
 export function stencilVariant(program,starter,caseId){
   if(program===starter)return caseId;
   if(caseId==='shared'&&program===variant(starter,['halo']))return 'omitted';

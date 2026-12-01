@@ -1,6 +1,7 @@
 import {renderPythonLines} from './editor.mjs';
 import {splitProgram} from './host-program.mjs';
-import {caseQuestion} from './guided-experiments.mjs';
+import {matmulQuestion,matmulVariant} from './guided-experiments.mjs';
+export {matmulVariant} from './guided-experiments.mjs';
 import {mountSteps,workedToolbar} from './step-controller.mjs';
 import {visualSelection} from './visual-selection.mjs';
 import {dotProduct,matmulBlock} from './matmul-model.mjs';
@@ -15,6 +16,7 @@ export const matmulMarkup=`<section class="value-trace matmul-trace" aria-labell
   <p id="mat-identity" role="status"></p>
   <div id="mat-model">
     <p id="mat-shape"></p>
+    <p>A dot product pairs one row of A with one column of B. For example, [2, 3] and [4, 5] give 2 × 4 + 3 × 5 = 23. The accumulator is the running total, first 8 and then 23.</p>
     <p>Select an output cell by its row and column. Use the arrow keys to move between cells.</p>
     ${grid('outputs','Output row and column')}
     <p id="mat-question"></p>
@@ -58,7 +60,7 @@ export const matmulMarkup=`<section class="value-trace matmul-trace" aria-labell
 export const matmulPractical=`<ol id="mat-experiment">
   <li>Choose <strong>5 × 6 times 6 × 7</strong>. Predict the value at <code>out[0, 0]</code>, select <strong>Run</strong>, and find the first value in the first row. Compare it with the full dot product above.</li>
   <li>Try printing a single cell. In <code>main()</code>, add <code>print(result[4, 6])</code> just before <code>return result</code> with the same indentation. Select output cell (4, 6), follow its two passes, and run again. The extra Console line shows the last value. Use the row and column of another valid output to check that cell.</li>
-  <li>Choose <strong>4 × 4 times 4 × 4</strong>. Predict and run the first output again. In the worked trace, compare source-level reads for the one full block and pass.</li>
+  <li>Choose <strong>4 × 4 times 4 × 4</strong>. Predict the first output, then run. In the single pass, select a shared A slot and identify all threads in its local row that reuse it. Count the modeled input reads and explain why the count alone does not establish a speedup.</li>
 </ol>`;
 export const matmulConsole='<p id="mat-observed" role="status" hidden></p>';
 
@@ -100,15 +102,6 @@ function rows(root,values){
     }
     return row;
   }));
-}
-
-export function matmulVariant(program,starter,{m,n}){
-  if(program===starter)return {printed:null};
-  const match=/^    print\(result\[(\d+), (\d+)\]\)$/m.exec(program);
-  if(!match)return null;
-  const row=Number(match[1]),col=Number(match[2]);
-  const edit=`    print(result[${row}, ${col}])\n    return result`;
-  return row<m&&col<n&&program===starter.replace('    return result',edit)?{printed:{row,col}}:null;
 }
 
 export function checkMatmulOutput(output,fixture,printed){
@@ -289,9 +282,7 @@ export function mountMatmul({find,lesson,fixture,starter,source,runState}){
     part('model').hidden=!known;
     if(known&&condition!==program){condition=program;draw(f);}
     if(!known)condition=undefined;
-    const prompt=find('prediction-prompt');
-    prompt.textContent=coord?`What value will the extra print line show for result[${coord.row}, ${coord.col}]?`:
-      known?caseQuestion('matmul',lesson,f):'What value or matrix will your edited program print?';
+    find('prediction-prompt').textContent=matmulQuestion(known,lesson,f);
     const {busy,failure,result}=runState();
     const current=known&&!busy&&!failure&&!result?.error&&result?.source===program&&result.caseId===f.id&&result.status==='Ran in GPGPU-Sim.';
     part('observed').hidden=!current;

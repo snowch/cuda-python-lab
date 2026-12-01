@@ -256,10 +256,12 @@ class NotebookTests(unittest.TestCase):
         actual = np.float32([[np.nan,np.nan,np.nan,np.nan,0], [np.nan]*5])
         lines = ["out = ...", "[nan nan]", "False"]
         self.assertEqual(check(ns,"extreme",key,ns["_target"]("extreme",key),actual,lines)[0],"pass")
-        for value in (np.inf, 0):
-            altered = actual.copy()
-            altered[0,0] = value
-            self.assertEqual(check(ns,"extreme",key,ns["_target"]("extreme",key),altered,lines)[0],"fail")
+        alternate = np.float32([[np.inf,0,0,0,0], [np.nan]*5])
+        self.assertEqual(check(ns,"extreme",key,ns["_target"]("extreme",key),alternate,["out = ...","[inf nan]","False"])[0],"pass")
+        for invalid, observed in ((alternate, lines), (alternate, ["out = ...", "[inf nan]", "True"]),
+                                  (ref, ["out = ...", "[1. 1.]", "False"]), (actual[:, :4], lines),
+                                  (actual.astype(np.float64), lines)):
+            self.assertEqual(check(ns,"extreme",key,ns["_target"]("extreme",key),invalid,observed)[0],"fail")
         ns = setup(notebook("precision"))
         verdict, log = check(ns,"near","regroup",ns["_target"]("near","regroup"),np.float32([1,1]))
         self.assertEqual(verdict,"pass")

@@ -145,6 +145,7 @@ test('stencil step, direct selection, source gate and draft recovery work on a p
   assert.match(await prompt(),/edited program print/);
   assert.equal(await get('stencil-model').isVisible(),false);
   assert.ok(await get('run').isVisible());
+  await reviewPreparation(page);
   await get('guided-task').selectOption('tail');
   await reviewPreparation(page);
   await get('prepare-task').click();

@@ -1,0 +1,12 @@
+✔ Lessons 11–14 keep the named task and compact experiment usable across layouts (13939.628329ms)
+ℹ Browser: 156.0.8078.79
+✔ Lessons 11–14 actual CUDA experiments, held-out inputs, downloadable source and current Console (69741.867986ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 84017.958806

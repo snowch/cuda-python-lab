@@ -530,6 +530,7 @@ test('case answers remain separate and an ambiguous legacy answer stays availabl
   },workKey);
   await a.goto(url+'#lesson/softmax');await editor(a).waitFor();
   const b=await open(context,url,'softmax');
+  await reviewPreparation(b);
   await b.locator('#guided-task').selectOption('lane');
   assert.equal(await b.locator('#case').inputValue(),'1');
   assert.match(await b.locator('#prediction-prompt').innerText(),/37 columns/);
@@ -545,10 +546,13 @@ test('case answers remain separate and an ambiguous legacy answer stays availabl
   assert.deepEqual(r.caseAnswers.softmax,{extreme:'Columns 0 and 2 tie','wide-37':'Columns 0 and 32'});
   assert.deepEqual(r.recoveryCopies,[]);
   for(const id of ['sums','lane','sums']){
+    await reviewPreparation(b);
     await b.locator('#guided-task').selectOption(id);
     assert.equal(await answer(b).inputValue(),id==='lane'?'Columns 0 and 32':'Columns 0 and 2 tie');
   }
-  await b.goto(url+'#lesson/gather');await b.locator('#guided-task').selectOption('spaced');
+  await b.goto(url+'#lesson/gather');
+  await reviewPreparation(b);
+  await b.locator('#guided-task').selectOption('spaced');
   await b.goto(url+'#lesson/softmax');await b.reload();await editor(b).waitFor();
   assert.equal(await answer(b).inputValue(),'Columns 0 and 2 tie');
   assert.equal((await durable(b)).predictions.softmax,'My original row question');
@@ -565,6 +569,7 @@ test('undo restores the independent complete program and the displaced shared ke
   const hiddenShared=unstable.split('\n# Host code\n')[0].trimEnd()+'\n';
   const custom=wide.replace('# Host code','# Independent full program');
   await replace(a,unstable);await saved(a);
+  await reviewPreparation(a);
   await a.locator('#guided-task').selectOption('lane');await replace(a,custom);await saved(a);
   const originalRecord=await durable(a);
   assert.equal(originalRecord.drafts.softmax,hiddenShared);

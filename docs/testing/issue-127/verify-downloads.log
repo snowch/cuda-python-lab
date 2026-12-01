@@ -1,0 +1,27 @@
+matmul rectangular rectangular 3f53e376-7afd-4a9f-aa25-c46f95827779
+matmul corner rectangular 436d88a0-8b58-4eb7-88a6-2fab7b4efd87
+matmul square square 0bc8a100-dea7-490d-ab0b-a8a251c71409
+softmax extreme extreme 07e8be0a-56de-47cb-ab0e-24a8096df1a1
+softmax sums extreme 094a8bfc-16c7-4e12-a8c2-cda72732c775
+softmax unshifted extreme f61c4d25-38a9-4239-beaf-831e011b8b30
+softmax wide wide-37 270e0e43-b85e-4369-a15b-21a29ab79489
+softmax common-shift wide-37 32fd5da3-a005-4514-89e8-ebbac473344b
+gather consecutive consecutive ee151f1b-9178-4ebb-b2df-4f9b9dded6fe
+gather spaced spaced c1aae353-56df-48c9-82c6-ca458113543e
+gather direct spaced 21a5767b-8cb8-41a7-93e4-c7f7a60f69ee
+gather repeated-index spaced ccb532ec-a026-4d4b-a0b0-c836abf191db
+stencil direct direct c915118b-a0aa-4507-a4e8-c8a2ba5a4e93
+stencil shared shared 8e9385b1-91c0-4b4b-8c75-269ac1077589
+stencil omitted-halo shared b03cef93-916e-4e5e-b29b-a2c81fbb9220
+stencil tail tail a030d0db-1563-4eab-b25a-53c9aca575d8
+stencil changed-boundary tail a5e6f7ff-3ec1-4272-a401-56b4f10dcc55
+stencil tail-offline tail 64ff49b8-00a2-4eba-ba2c-aeb282c35bcf
+gather-direct.ipynb spaced 68ac06c5eaca46a6203186467435162dbb664655c178bab92a6be9cd7991aeee
+gather-repeated-index.ipynb spaced 1b7036a412d2e92e1e521aa8ec1a91c65a92a8c3a8e6b4aac2565f3375aa8154
+matmul-corner.ipynb rectangular 709791cae792891ae36d73fcab0f9db5ae94ff9fabbfd00fa0d391e8950791bc
+softmax-common-shift.ipynb wide-37 fc8936d205e048bfd197ef84b7f2fb622cc121864b932b4a27e6adf764d6602f
+softmax-sums.ipynb extreme 02888c052a4f6c147707c7fb9f9297563649db18b8969086ca6ef19ae6ae5d34
+softmax-unshifted.ipynb extreme ade42982ec7deb0025e726db6cadae8cfc4b5dd2d0f3a114a8427bc9823e40f3
+stencil-changed-boundary.ipynb tail eb675a752eaa68bd64efbeb007ce7e56f6f09b662311b46b67c03bd566eba440
+stencil-omitted-halo.ipynb shared 8945f48fd51a1bbfc622538b126a25ccc28f488196c8577c1556efeb76cabf23
+35 unique IDs across 18 exact-program runs and 17 host metadata probes. 8 actual notebook and source pairs validated.
