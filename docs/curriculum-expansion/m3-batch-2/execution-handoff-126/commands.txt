@@ -1,0 +1,7 @@
+python -m py_compile docs/curriculum-expansion/m3-batch-2/volume.py docs/curriculum-expansion/m3-batch-2/scatter.py 
+node --check docs/curriculum-expansion/m3-batch-2/cases.mjs 
+node --check docs/curriculum-expansion/m3-batch-2/browser.test.mjs 
+node docs/curriculum-expansion/m3-batch-2/oracle-check.mjs 
+npm run build 
+node --test docs/curriculum-expansion/m3-batch-2/browser.test.mjs 
+python -m py_compile /tmp/cuda126-evidence-20261201/browser/scatter--held-out-distinct.py /tmp/cuda126-evidence-20261201/browser/scatter--held-out-mixed.py /tmp/cuda126-evidence-20261201/browser/scatter--skip-one-contribution.py /tmp/cuda126-evidence-20261201/browser/scatter--worked.py /tmp/cuda126-evidence-20261201/browser/volume--held-out-noncubic.py /tmp/cuda126-evidence-20261201/browser/volume--held-out-single-depth.py /tmp/cuda126-evidence-20261201/browser/volume--skip-last-slice.py /tmp/cuda126-evidence-20261201/browser/volume--worked.py 
