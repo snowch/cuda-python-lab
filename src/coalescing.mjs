@@ -64,7 +64,12 @@ export const coalescingMarkup = `<section class="reading sector-lesson" aria-lab
 </section>`;
 
 export const coalescingPractical = `<p>Choose <strong>8 rows × 32 columns</strong>. Predict where the chosen input value will appear, then run the complete program and check the printed matrix. In <code>main()</code>, add <code>print(result[:8, 0])</code> just before <code>return result</code> and run again. The slice selects the first eight elements of input row 0, now in output column 0.</p>
-<p>Choose <strong>5 rows × 13 columns</strong>, predict the output coordinate and value for this case, then run the starter and check the printed matrix. Sector predictions are checked in the model above, not in Console. The model’s case selector does not edit the program; use the starter case here to switch the actual experiment.</p>`;
+<p>Choose <strong>5 rows × 13 columns</strong>, predict the output coordinate and value for this case, then run the starter and check the printed matrix. A correct transpose does not imply good address grouping. Diagnose the claim that consecutive input columns also produce consecutive output addresses: compare the first eight lanes of block (0, 0) in the 8 × 32 model. The output row changes with each input column. The 5 × 13 edge case also shows why a consecutive set of words can cross a sector boundary. Sector predictions are checked in the model above, not in Console. The model’s case selector does not edit the program; use the starter case here to switch the actual experiment.</p>
+<p class="editor-note">The browser execution timeline cannot measure warp memory transactions. Use the calculated sectors to diagnose address grouping; the optional native GPU investigation can measure traffic.</p>
+<details><summary>Try a new address calculation</summary>
+  <p>Four neighboring lanes read float32 words 6, 7, 8 and 9 in an aligned array. Does one sector contain every word? How would moving the start to word 4 change the count?</p>
+  <details><summary>Check your reasoning</summary><p>Words 6 and 7 are in sector 0; words 8 and 9 are in sector 1. Words 4–7 fit in sector 0. The four values still occupy 16 bytes, but their grouping changes.</p></details>
+</details>`;
 
 export function mountCoalescing({find,starter,fixture,source,runState}) {
   const show=(id,value)=>{if(find(id).textContent!==value)find(id).textContent=value;};
