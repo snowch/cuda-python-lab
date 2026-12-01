@@ -34,7 +34,75 @@ Proposed slugs mastery-volume and mastery-scatter; place after their prerequisit
 
 Source preflight: pinned gpgpu-device.mjs and launch-observation.mjs normalize up to three positive dimensions and pass grid/block triples to the real WASM launch ABI. That does not prove cuda.grid(3) compiles and runs; the first actual case is the required proof. Existing batch 1 establishes atomic int32 additions on the pinned predecessor, not all scatter inputs. If actual 3D fails, retain the first failure; D may authorize a source-proven flattened 1D mapping separately, which is not a 3D launch. No fake simulator.
 
-Local authoring is connector-only; no checkout or actual browser/native execution claimed. AGENTS and shared course design guide reviewed; no rendered UI or external skill execution claimed. Model GPT-6.2; variant/effort unknown. D must authorize the single isolated execution pack before execution. No production changes or merge by E.
+Initial E authoring was connector-only; no checkout or local browser/native execution claimed. The authorized A browser execution and E reconciliation are recorded below. AGENTS and shared course design guide reviewed; no rendered UI or external skill execution claimed. Model GPT-6.2; variant/effort unknown. D authorized the single isolated execution pack; do not repeat it without a new release. No production changes or merge by E.
+
+## Acceptance evidence — 1 December 2026
+
+D authorized one execution-only handoff to A. A actually executed the unmodified
+staged programs and harness at `66a1259e7b6772af0c08544615ffc2a07f81dc4b`
+in a clean detached checkout, with Chromium 156.0.8078.79, Node 24.22.3
+and Python 3.12.14. Evidence was preserved at
+`950276b5517658a0b92197300d01df9113e45121` and incorporated without
+altering the archived files. See [A's execution handoff](https://github.com/snowch/cuda-python-lab/pull/128#issuecomment-7327871284),
+[raw JSONL](execution-handoff-126/browser/runs.jsonl),
+[generated programs](execution-handoff-126/browser/),
+[commands](execution-handoff-126/commands.txt),
+[environment](execution-handoff-126/environment.txt),
+[release manifest](execution-handoff-126/release.json) and
+[executor digest manifest](execution-handoff-126/SHA256SUMS.txt).
+
+| Lab / case | Observed launch grid × block (logical threads) | Output values checked | Result |
+| --- | --- | ---: | --- |
+| Volume / worked | (3,1,2) × (2,2,2) (48) | 30 | Reference match |
+| Volume / skip-last-slice | (3,1,2) × (2,2,2) (48) | 30 | Expected negative: ten sentinels |
+| Volume / held-out-noncubic | (1,2,1) × (2,2,2) (16) | 12 | Reference match |
+| Volume / held-out-single-depth | (1,2,1) × (2,2,2) (16) | 3 | Reference match |
+| Scatter / worked | (3,1,1) × (2,1,1) (6) | 5 | Reference match |
+| Scatter / skip-one-contribution | (3,1,1) × (2,1,1) (6) | 5 | Expected negative: bin 1 = 12 not 10 |
+| Scatter / held-out-mixed | (3,1,1) × (2,1,1) (6) | 6 | Reference match |
+| Scatter / held-out-distinct | (2,1,1) × (2,1,1) (4) | 4 | Reference match |
+
+**8/8 expected outcomes (6 reference matches, 2 intentional negative checks),
+95/95 printed values.** Seven recorded command exit codes are zero: base
+Python syntax, two Node syntax checks, independent oracle/domain checks,
+build, genuine WASM browser test, and generated Python syntax.
+
+E reconciled all eight rows against independently recalculated flat-index
+coordinate and input-driven bin sums, including shape, dtype, logical shape
+for volume, scatter conservation for reference cases, launch dimensions,
+ordinal and thread count, eight unique fresh run IDs with the previous
+selected-case result ID chained, and identical stored/visible Console status
+and output. E regenerated all eight sources from the exact tested base files
+and verified byte equality to the archived sources. E recalculated their
+SHA-256 digests and matched generated/exported/persisted digests in every
+row. Raw JSONL SHA-256:
+`ea3b2b40aecdd7e5c12b74164bc4e6cfb2b4ef72898907f5f0d14af8eb93ad95`.
+This is an evidence reconciliation, not a second browser execution or a
+complete rehash of every archived log or release asset.
+
+**Exact app provenance:** the comparison of tested head against
+`e54cbfb1feb7790ef4121992270de93dcae738a7` shows eight commits ahead,
+none behind, and only the eight original staged paths changed. Thus the
+tested runtime/app files are from that accepted predecessor; the later
+#124/PR125 changes on main were not present in the tested tree. Actual
+tested root tree and release metadata are in the archive. Release ID:
+`ebebe08db4ddb5cfb1344ec86579451607b60664194a2925377483a1cf552b26`.
+Evidence applies to those exact programs and that app, not a later integrated
+release. Ordinary CI of the tested head passed; the evidence-only follow-up
+head requires its own CI before D may merge.
+
+**Chapter acceptance:** volume's worked, omission and both held-out cases
+demonstrate genuine three-axis indexing, partial blocks and sentinel
+coverage. Scatter's worked, omission and both held-out cases demonstrate
+signed atomic addition, repeated/distinct destinations and per-bin
+correctness. The independent challenge instructions and feedback mapping
+remain in this README and [integration.json](integration.json); held-out
+reference runs do not establish that a learner can independently solve
+the task. No new staged UI, physical GPU or performance result, native CPU
+PTX compilation, AT, integrated route, save/undo/offline/export regression,
+or learner transfer sign-off is claimed. Those integration gates remain
+separate. D alone reviews and merges this staged scope. GPT-6.2
+variant/effort unknown.
 
 ## Execution pack (existing dependencies only)
 
