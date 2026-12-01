@@ -86,7 +86,7 @@ test('direct selection, phase barriers, real partials, learner notes, source wit
   const initialBarrier = id('reduction-explanations').locator('.worked-explanation[aria-hidden="false"]');
   assert.ok(await initialBarrier.isVisible());
   const definition = await initialBarrier.innerText();
-  assert.match(definition,/each thread waits until every thread in its block arrives/);
+  assert.match(definition,/the lanes in this reduction all reach the same block barrier/);
   assert.match(definition,/All 8 lanes participate, including padded and non-adding lanes/);
   assert.match(definition,/Afterward, threads in this block can see the earlier shared-memory writes/);
   assert.match(definition,/read its partner’s starting value/);
