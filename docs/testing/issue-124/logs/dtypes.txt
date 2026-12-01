@@ -1,0 +1,22 @@
+Browser: 156.0.8078.79
+reduction starter returned = (2,) float32
+reduction tail returned = (3,) float32
+reduction wrong-neutral returned = (3,) float32
+reduction corrected returned = (3,) float32
+reduction wide-held-out returned = (2,) float32
+histogram balanced returned = (4,) int32
+histogram hot returned = (4,) int32
+histogram plain returned = (4,) int32
+histogram restored returned = (4,) int32
+histogram held-out returned = (4,) int32
+scan flags returned = (7,) int32
+scan skipped-distance returned = (7,) int32
+scan corrected returned = (7,) int32
+scan offline returned = (7,) int32
+scan weights returned = (13,) int32
+scan held-out returned = (5,) int32
+tiled-transpose square returned = (8, 8) float32
+tiled-transpose coordinate returned = (8, 8) float32
+tiled-transpose unpad returned = (8, 8) float32
+tiled-transpose edge returned = (13, 11) float32
+tiled-transpose held-out returned = (13, 11) float32

@@ -1,0 +1,7248 @@
+[
+  {
+    "slug": "vector-add",
+    "title": "One thread, one element",
+    "model": [
+      [
+        "H1",
+        "One thread, one element"
+      ],
+      [
+        "P",
+        "Map threads to array indices and skip threads beyond the end of the input."
+      ],
+      [
+        "H2",
+        "Give each addition a thread"
+      ],
+      [
+        "P",
+        "Three-element program · source-level model"
+      ],
+      [
+        "H3",
+        "From one thread to many"
+      ],
+      [
+        "P",
+        "In Lesson 1, kernel[1, 1](out) ran one thread: one copy of the GPU function. Now each of three array positions needs its own addition. All threads run the same kernel; each needs a different position to work on."
+      ],
+      [
+        "P",
+        "A block is a group of threads. The first number in the launch brackets counts blocks; the second counts threads per block. The grid is all the blocks in one launch. Block numbers start at zero, and thread numbers restart at zero within each block (local thread numbers)."
+      ],
+      [
+        "P",
+        "The open program supplies a = [1, 2, 3], b = [10, 20, 30], and out initially [0, 0, 0]."
+      ],
+      [
+        "P",
+        "The launch passes those device arrays and their length as arguments to the kernel."
+      ],
+      [
+        "P",
+        "Launch from the open Python · source-derived, not captured runner metadata"
+      ],
+      [
+        "P",
+        "What happens? 2 × 2 = 4 launched threads for 3 elements. Why? We want a thread for each array position."
+      ],
+      [
+        "H3",
+        "Where blocks can run"
+      ],
+      [
+        "P",
+        "The CPU (host) launches the grid on the GPU (device). The GPU contains streaming multiprocessors (SMs), hardware units that execute threads. Each block is assigned to one SM for execution. Several blocks can be resident on an SM if its resources allow; blocks may also execute at different times."
+      ],
+      [
+        "P",
+        "Physical placement schematic only: these are possible placements, not observed SM numbers or execution order. The threads drawn here are logical threads, not one thread per physical CUDA core. Moving a block does not change its logical numbers."
+      ],
+      [
+        "H3",
+        "Give each thread its own index"
+      ],
+      [
+        "P",
+        "In the 2 × 2 starter, local thread 0 appears in both blocks. Using only its local number would make both work on position 0. Each launched thread needs its own index across the grid."
+      ],
+      [
+        "P",
+        "This example uses only one direction, x, to number blocks and threads."
+      ],
+      [
+        "P",
+        "To count threads in earlier blocks, multiply the block number by the block width. Add the local thread number. This gives a unique zero-based index across the whole grid, independent of SM placement."
+      ],
+      [
+        "P",
+        "For example, in the starter, Block 1, local thread 0 has global index 1 × 2 + 0 = 2."
+      ],
+      [
+        "P",
+        "CUDA provides cuda.grid(1) as shorthand for that calculation. The 1 means one-dimensional indexing (the x direction), not one thread or one block."
+      ],
+      [
+        "H3",
+        "Match threads to array positions"
+      ],
+      [
+        "P",
+        "n is the number of array elements, so valid indices are 0 through n − 1. There are 4 launched threads but only 3 positions; the last thread (index 3) has no valid destination. The test if i < n: (the bounds guard) allows only valid threads to read a[i] and b[i] and store their sum in out[i]."
+      ],
+      [
+        "P",
+        "Now select a thread or an output position in the logical grid. Compare its coordinate values to the source line and the array values."
+      ],
+      [
+        "H3",
+        "How a debugger helps"
+      ],
+      [
+        "P",
+        "Here, select a tile to examine a worked source line and calculated values. This is not a paused program or live stepping."
+      ],
+      [
+        "P",
+        "What happens? cuda.grid(1) = 0 × 2 + 0 = 0. Block 0, local thread 0."
+      ],
+      [
+        "P",
+        "Why? 0 < 3 is true. The thread reads both inputs and writes their sum."
+      ],
+      [
+        "P",
+        "Tap a thread or an output element to inspect its relationship. Use arrow keys between tiles. Thread tiles show the local number and global index i; dashed borders indicate threads that skip the write."
+      ],
+      [
+        "P",
+        "4 launched · 3 in bounds · 1 skip the store · 3 elements covered · 0 uncovered."
+      ],
+      [
+        "H3",
+        "Output elements"
+      ],
+      [
+        "P",
+        "Each tile shows its index and whether a thread covers it."
+      ],
+      [
+        "H3",
+        "Selected logical thread · source-level model"
+      ],
+      [
+        "P",
+        "Source model, not captured debugger state. The highlighted line explains the source, not instruction stepping."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H2",
+        "Run the experiment"
+      ],
+      [
+        "H3",
+        "Debug · diagnose a missing write"
+      ],
+      [
+        "P",
+        "A bug is a difference between what you intend and what the program does. Use the same method each time: reproduce the problem, state the expected result, find the first difference, inspect the cause, change one thing, then rerun against an independent reference."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "Controls match the open Python."
+      ],
+      [
+        "P",
+        "Choosing a launch previews the proposed edit; Python is unchanged until you select Apply edits to Python. Undo preparation can reopen your previous program."
+      ],
+      [
+        "P",
+        "With the starter inputs and zero initialization, edit kernel[2, 2] in main() to kernel[1, 1] below. Predict which elements will have no owner and what the output will be. Run, locate the first difference, inspect the corresponding tile, then change back to kernel[2, 2] and rerun. Use the Console comparison to check your prediction and repair. Your prediction is optional and saved."
+      ],
+      [
+        "P",
+        "With 3 elements, 2 blocks × 2 threads, what will out print? Which output positions, if any, have no launched owner?"
+      ],
+      [
+        "P",
+        "The inputs are [1, 2, 3] and [10, 20, 30]. Output starts at 0. Use the logical indices and bounds guard to predict the actual result."
+      ],
+      [
+        "P",
+        "Notes stay with this experiment and may include earlier runs."
+      ],
+      [
+        "P",
+        "No edits to save yet."
+      ],
+      [
+        "H2",
+        "Python source"
+      ],
+      [
+        "H2",
+        "Console\nGPGPU-Sim"
+      ],
+      [
+        "H3",
+        "Check the result against an independent reference"
+      ],
+      [
+        "P",
+        "For the recognized vector program, the reference adds each input pair on the CPU without using the launch. Compare it with the array printed by the current GPGPU-Sim run."
+      ],
+      [
+        "P",
+        "Run the open program to compare the output."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ]
+    ],
+    "names": [
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2 × 2"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1 × 4"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1 × 2"
+      },
+      {
+        "tag": "SELECT",
+        "id": "map-pair",
+        "name": "Starter valuesOpposite values (sum zero)"
+      },
+      {
+        "tag": "SELECT",
+        "id": "map-initial",
+        "name": "0−1 (sentinel)"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "map-apply",
+        "name": "Apply edits to Python"
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "prediction",
+        "name": "Your prediction"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-target",
+        "name": "Show target line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-main",
+        "name": "Show main()"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "restore",
+        "name": "Restore starter"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-source",
+        "name": "Export .py"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "backup-work",
+        "name": "Export all learner work"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "run",
+        "name": "Run"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-notebook",
+        "name": "Download notebook"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "compare-prediction",
+        "name": "Review prediction"
+      },
+      {
+        "tag": "INPUT",
+        "id": "complete",
+        "name": "Mark lesson complete"
+      }
+    ],
+    "width": 720,
+    "viewport": 720,
+    "dpr": 2,
+    "theme": "light"
+  },
+  {
+    "slug": "divergence",
+    "title": "When threads take different branches",
+    "model": [
+      [
+        "H1",
+        "When threads take different branches"
+      ],
+      [
+        "P",
+        "Reorder the same 64 signed values and compare which lanes take each path."
+      ],
+      [
+        "P",
+        "A warp is a group of 32 CUDA threads on NVIDIA GPUs. A lane is a thread’s position within its warp. Each 32-thread block in this example contains one warp. A branch chooses a path through code. Warp divergence occurs when lanes in the same warp choose different paths."
+      ],
+      [
+        "H2",
+        "Which lanes take each path?"
+      ],
+      [
+        "P",
+        "The two arrangements contain the same signed values, −1, 2, −3, 4, …, −63, 64. Only their order changes."
+      ],
+      [
+        "P",
+        "Each case saves its host code and prediction. Both cases share kernel edits."
+      ],
+      [
+        "P",
+        "Open Python · Alternating signs."
+      ],
+      [
+        "P",
+        "A mask describes which lanes participate: one bit per lane, with 1 for participation and 0 otherwise. Look at the lane values below. How many lanes take the negative path in each block? Which warps contain both paths?"
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "What happens? Block 0, lane 0 (i = 0): x = -1; x < 0 is true. out[0] = -0.25."
+      ],
+      [
+        "P",
+        "Why? The sign of x determines which assignment this lane reaches. Outlined lanes share that source path within the selected warp."
+      ],
+      [
+        "P",
+        "Tap a lane or use the arrow keys. Each tile shows its lane number and input value. Dashed borders mark the negative path. Solid borders mark the other path."
+      ],
+      [
+        "H3",
+        "Block 0 · warp 0"
+      ],
+      [
+        "H3",
+        "Block 1 · warp 0"
+      ],
+      [
+        "H2",
+        "Run the experiment"
+      ],
+      [
+        "P",
+        "The count edit adds only a print to this case’s host code."
+      ],
+      [
+        "P",
+        "Apply or prepare only after reviewing the proposed change. Undo preparation keeps the previous program recoverable in the preparation options below."
+      ],
+      [
+        "P",
+        "The actual per-block counts help diagnose the source path. The browser timeline measures worker operations, not which lanes execute instructions together or how quickly."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H2",
+        "Python source"
+      ],
+      [
+        "P",
+        "What first two values will the starter print? With the count edit, how many negative outputs will it report for Blocks 0 and 1?"
+      ],
+      [
+        "P",
+        "Notes stay with this case and may include earlier runs."
+      ],
+      [
+        "P",
+        "No edits to save yet."
+      ],
+      [
+        "H2",
+        "Console\nGPGPU-Sim"
+      ],
+      [
+        "H2",
+        "Why mixed paths matter"
+      ],
+      [
+        "P",
+        "Reordering the inputs leaves the overall sign counts unchanged. The lane model shows how rearranging those inputs can change which lanes take each path. When the paths need different instructions, a warp may execute one path’s instructions with the other lanes inactive. Fewer lanes then do useful work on those instructions. A uniform warp avoids this mixed-path effect. The compiler can lower the source condition using a branch or predicated instructions. These source-level masks do not measure instruction issue order, reconvergence, or timing."
+      ],
+      [
+        "P",
+        "Warp instructions use the lanes participating in each path. Simplified overview; device memory is separate from the compute chip."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ]
+    ],
+    "names": [
+      {
+        "tag": "SELECT",
+        "id": "case",
+        "name": "Alternating signsGrouped signs"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "divergence-count",
+        "name": "Apply count edit"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "divergence-prepare",
+        "name": "Prepare comparison starter"
+      },
+      {
+        "tag": "SELECT",
+        "id": "guided-task",
+        "name": "Free exploration1. Trace the first negative value2. Count the two branch paths3. Compare grouped signs"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "task-line",
+        "name": "Show editable line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-target",
+        "name": "Show target line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-main",
+        "name": "Show main()"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "restore",
+        "name": "Restore starter"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-source",
+        "name": "Export .py"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "backup-work",
+        "name": "Export all learner work"
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "prediction",
+        "name": "Output prediction · Alternating signs"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "run",
+        "name": "Run"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-notebook",
+        "name": "Download notebook"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "compare-prediction",
+        "name": "Review prediction"
+      },
+      {
+        "tag": "INPUT",
+        "id": "complete",
+        "name": "Mark lesson complete"
+      }
+    ],
+    "width": 720,
+    "viewport": 720,
+    "dpr": 2,
+    "theme": "light"
+  },
+  {
+    "slug": "reduction",
+    "title": "Add values across a block",
+    "model": [
+      [
+        "H1",
+        "Add values across a block"
+      ],
+      [
+        "P",
+        "Add values in pairs until each block has one partial sum."
+      ],
+      [
+        "P",
+        "A reduction combines many values into fewer results. A CPU could add the entire input array in a loop. This kernel divides that work into blocks. Each block adds its own portion of the input to make a partial sum. Threads in a block can share values through shared memory."
+      ],
+      [
+        "H2",
+        "Follow the values through shared memory"
+      ],
+      [
+        "P",
+        "Each case saves its host code and prediction. Kernel edits are shared."
+      ],
+      [
+        "P",
+        "Open Python · 16 values · 8 threads per block."
+      ],
+      [
+        "P",
+        "Each block has its own scratch array, temporary shared storage with 32 float32 slots. Each thread’s index within its block is called its lane. This halving algorithm needs a power-of-two block size of at most 32 threads. Every launched lane writes its slot, using zero when its input is outside the array. All lanes participate in each block barrier: the first orders the starting writes before partner reads, and later barriers order each addition round before the next."
+      ],
+      [
+        "P",
+        "In Block 0, which lane writes the first partner value that Lane 1 will read? What must happen before Lane 1 reads it?"
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "What happens? Each block reserves space for 32 float32 values. None of the slots has been written yet."
+      ],
+      [
+        "P",
+        "Why? Threads within the same block can read and write this shared array. Every block has its own copy."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        "Block partials · modeled"
+      ],
+      [
+        "P",
+        "Select a block to inspect its scratch array."
+      ],
+      [
+        "P",
+        "The block partials appear after Lane 0 writes the output."
+      ],
+      [
+        "H3",
+        "Block 0 · scratch slots"
+      ],
+      [
+        "P",
+        "Each slot number is also its lane number. Select a slot to inspect its value and original input indices. Use the arrow keys to move between slots."
+      ],
+      [
+        "P",
+        "Slots 8–31 are unused capacity. This block has 8 lanes."
+      ],
+      [
+        "P",
+        "Lane 0 · global index 0. Scratch is reserved. This slot has no defined value."
+      ],
+      [
+        "P",
+        "No inputs have been loaded."
+      ],
+      [
+        "P",
+        "The selected step shows the state of each block independently. In a real run, blocks can be at different phases. The trace does not measure hardware scheduling."
+      ],
+      [
+        "H2",
+        "Run the experiment"
+      ],
+      [
+        "P",
+        "Diagnose a wrong padding value safely. Return to 19 values · partial block and restore the starter if edited. Change only else 0.0 in the scratch assignment to else 1.0. Predict which partial will change and by how much; Run. The five padded lanes now each contribute one. The starter model is withdrawn for this edit; compare the actual Console with the CPU sum of the original inputs. Correct the padding to zero and rerun. Do not skip a barrier."
+      ],
+      [
+        "P",
+        "Each run prints one partial for each block. The CPU can add these partials to get one sum. A GPU-wide sum needs a separate kernel launch over the partials or another valid global coordination method. The block barrier is not a grid-wide barrier; the browser run does not measure GPU timing."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H2",
+        "Python source"
+      ],
+      [
+        "P",
+        "What partial sum will the printed array contain for each block? What would the CPU get if it added those partials?"
+      ],
+      [
+        "P",
+        "Notes stay with this case and may include earlier runs."
+      ],
+      [
+        "P",
+        "No edits to save yet."
+      ],
+      [
+        "H2",
+        "Console\nGPGPU-Sim"
+      ],
+      [
+        "H2",
+        "From partials to one sum"
+      ],
+      [
+        "P",
+        "Lane 0 writes one partial sum for each block. A block barrier coordinates threads within a single block. To sum the whole array on the GPU, another kernel launch can reduce the partials, or a different algorithm can coordinate globally. The host can also add the returned partials."
+      ],
+      [
+        "P",
+        "Threads exchange partial sums through block-local shared memory. Simplified overview; device memory is separate from the compute chip."
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ]
+    ],
+    "names": [
+      {
+        "tag": "SELECT",
+        "id": "case",
+        "name": "16 values · 8 threads per block19 values · partial block39 values · 32 threads"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Previous reduction step"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Next reduction step"
+      },
+      {
+        "tag": "SELECT",
+        "id": "guided-task",
+        "name": "Free exploration1. Check two block sums2. Locate the first pair3. Sum the partial block"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "task-line",
+        "name": "Show editable line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-target",
+        "name": "Show target line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-main",
+        "name": "Show main()"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "restore",
+        "name": "Restore starter"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-source",
+        "name": "Export .py"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "backup-work",
+        "name": "Export all learner work"
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "prediction",
+        "name": "Output prediction · 16 values · 8 threads per block"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "run",
+        "name": "Run"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-notebook",
+        "name": "Download notebook"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "compare-prediction",
+        "name": "Review prediction"
+      },
+      {
+        "tag": "INPUT",
+        "id": "complete",
+        "name": "Mark lesson complete"
+      }
+    ],
+    "width": 720,
+    "viewport": 720,
+    "dpr": 2,
+    "theme": "light"
+  },
+  {
+    "slug": "histogram",
+    "title": "Count inputs by category",
+    "model": [
+      [
+        "H1",
+        "Count inputs by category"
+      ],
+      [
+        "P",
+        "Count how many inputs choose each category when several threads update the same counter."
+      ],
+      [
+        "P",
+        "A histogram counts how many inputs fall into each category. In this example the inputs are integers called tokens. Their values range from 0 to 3."
+      ],
+      [
+        "H2",
+        "Which counter does each thread increment?"
+      ],
+      [
+        "P",
+        "Each case saves its host code and prediction. Kernel edits are shared."
+      ],
+      [
+        "P",
+        "Balanced destinations · Atomic add"
+      ],
+      [
+        "P",
+        "The host starts each run with four zeroed counters in counts and launches two blocks of 16 threads. Each thread uses cuda.grid(1) to find its global index i and read one token. The token’s value selects the counter to increment. A counter and its category are called a bin."
+      ],
+      [
+        "P",
+        "Select a token to find its bin, or select a bin to find all tokens that target it. Use the arrow keys within either group."
+      ],
+      [
+        "P",
+        "Thread 0 (block 0, lane 0) reads tokens[0] = 0 and targets counts[0]."
+      ],
+      [
+        "P",
+        "Expected counts if every increment is counted [8, 8, 8, 8]. Total 32 tokens."
+      ],
+      [
+        "H2",
+        "Can two increments leave a count of one?"
+      ],
+      [
+        "P",
+        "Threads read distinct input elements but can update the same bin. Contention occurs when multiple operations target the same location. With a plain increment, each thread reads the counter, adds one to its own copy, then writes that copy to the shared counter."
+      ],
+      [
+        "P",
+        "Suppose both threads read zero before either writes. Predict the final count, then try the actions below."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "Hypothetical model of two threads updating bin 2. The actions you choose set the order."
+      ],
+      [
+        "H3",
+        "Thread A"
+      ],
+      [
+        "P",
+        "Local copy\nunset"
+      ],
+      [
+        "P",
+        "Read before writing."
+      ],
+      [
+        "H3",
+        "Thread B"
+      ],
+      [
+        "P",
+        "Local copy\nunset"
+      ],
+      [
+        "P",
+        "Read before writing."
+      ],
+      [
+        "P",
+        "What happened Both threads are ready. The counter starts at zero."
+      ],
+      [
+        "P",
+        "Why it matters Choose which thread reads first."
+      ],
+      [
+        "P",
+        "An atomic addition reads, adds, and writes as one indivisible update to its bin. Either thread can go first. The operation needs no block-wide wait and threads can still work on other bins. The plain increments have a data race because the threads can update the same bin without coordination. Use the simulator below to observe a full kernel run."
+      ],
+      [
+        "H2",
+        "Run the experiment"
+      ],
+      [
+        "P",
+        "The two-thread schedule is a chosen model; the Console shows one actual functional run. Neither measures hardware contention time."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H2",
+        "Python source"
+      ],
+      [
+        "P",
+        "Predict the four atomic counts and their total from the current tokens."
+      ],
+      [
+        "P",
+        "Notes stay with this case and may include earlier runs."
+      ],
+      [
+        "P",
+        "No edits to save yet."
+      ],
+      [
+        "H2",
+        "Console\nGPGPU-Sim"
+      ],
+      [
+        "H2",
+        "What counts as evidence of a race?"
+      ],
+      [
+        "P",
+        "A short count in the plain-increment experiment shows that increments were lost in that run. A correct count tells you what happened in that run only. The two-thread example shows why the plain increment can still lose an update."
+      ],
+      [
+        "P",
+        "Threads update shared counts using atomic operations. Simplified overview; device memory is separate from the compute chip."
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ]
+    ],
+    "names": [
+      {
+        "tag": "SELECT",
+        "id": "case",
+        "name": "Balanced destinationsAll tokens route to 2"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "histogram-plain",
+        "name": "Plain increment"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "histogram-atomic",
+        "name": "Atomic add"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "histogram-reset",
+        "name": "Reset schedule"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Read + add, Thread A"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Write, Thread A"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Read + add, Thread B"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Write, Thread B"
+      },
+      {
+        "tag": "SELECT",
+        "id": "guided-task",
+        "name": "Free exploration1. Count the balanced bins1. Count one hot bin2. Remove atomicity3. Restore the atomic update"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "task-line",
+        "name": "Show editable line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-target",
+        "name": "Show target line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-main",
+        "name": "Show main()"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "restore",
+        "name": "Restore starter"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-source",
+        "name": "Export .py"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "backup-work",
+        "name": "Export all learner work"
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "prediction",
+        "name": "Output prediction · Balanced destinations"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "run",
+        "name": "Run"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-notebook",
+        "name": "Download notebook"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "compare-prediction",
+        "name": "Review prediction"
+      },
+      {
+        "tag": "INPUT",
+        "id": "complete",
+        "name": "Mark lesson complete"
+      }
+    ],
+    "width": 720,
+    "viewport": 720,
+    "dpr": 2,
+    "theme": "light"
+  },
+  {
+    "slug": "scan",
+    "title": "Find positions with running totals",
+    "model": [
+      [
+        "H1",
+        "Find positions with running totals"
+      ],
+      [
+        "P",
+        "Build running totals and use them to find positions for values you keep."
+      ],
+      [
+        "P",
+        "A sum reduction combines inputs into one total. A scan gives a total at each index. An inclusive scan includes the current value, while an exclusive scan stops just before it. For [2, 3, 1], the inclusive sums are [2, 5, 6] and the exclusive sums are [0, 2, 5]."
+      ],
+      [
+        "H2",
+        "Follow the running totals through shared memory"
+      ],
+      [
+        "P",
+        "Each case saves its host code and prediction. Kernel edits are shared."
+      ],
+      [
+        "P",
+        "Open Python · Keep flags · 7 elements."
+      ],
+      [
+        "P",
+        "This starter scans one block, not a whole multi-block array. Each of this block’s threads has a lane number. Lane i uses slot scratch[i] in the block’s 32-slot shared array. Zero is the starting total before any input. At each distance, lanes first read the old scratch values into private variables; the first barrier orders those reads before writes. The second orders the writes before the next distance. The model calculates the state from the starter code. The Console below runs the compiled program."
+      ],
+      [
+        "P",
+        "At distance 1, which slot will Lane 6 read? What has to finish before any lane can change a scratch value?"
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "What happens? Each lane loads its input into its own scratch slot. Lanes beyond the input write zero."
+      ],
+      [
+        "P",
+        "Why? Zero lets the extra lanes contribute nothing while taking part in the same block algorithm."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        "Lanes and scratch slots"
+      ],
+      [
+        "P",
+        "Select a lane, or use the arrow keys within the grid. Each lane’s private previous value appears as Prev after a read."
+      ],
+      [
+        "P",
+        "Pad marks lanes with no input. Lane 7 loads zero. Slots 8–31 have no corresponding lane."
+      ],
+      [
+        "P",
+        "Lane 6. Loads values[6] = 1 into scratch[6]."
+      ],
+      [
+        "H3",
+        "Keep the input order when selecting items"
+      ],
+      [
+        "P",
+        "A flag of 1 keeps the item. Its inclusive total counts kept items through that index, so subtract one for its zero-based destination. A flag of 0 discards the item without a write."
+      ],
+      [
+        "P",
+        "Select a flag to locate its destination. Scattering means writing each kept item at its own destination. The positions below model that separate step. The starter kernel outputs only the running totals."
+      ],
+      [
+        "P",
+        "Input 6 has flag 1. Inclusive total 4 − 1 gives destination 3."
+      ],
+      [
+        "P",
+        "Input indices in output order [0, 2, 3, 6]."
+      ],
+      [
+        "H2",
+        "Run the experiment"
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "The model shows read/write dependencies, not observed scheduling or GPU time."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H2",
+        "Python source"
+      ],
+      [
+        "P",
+        "What seven inclusive running totals will the program print in out?"
+      ],
+      [
+        "P",
+        "Notes stay with this case and may include earlier runs."
+      ]
+    ],
+    "names": [
+      {
+        "tag": "SELECT",
+        "id": "case",
+        "name": "Keep flags · 7 elementsWeighted counts · 13 elements"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Previous scan step"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Next scan step"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "scan-reset",
+        "name": "Reset scan steps"
+      },
+      {
+        "tag": "SELECT",
+        "id": "guided-task",
+        "name": "Free exploration1. Find the final destination2. Trace Lane 63. Scan weighted counts"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "task-line",
+        "name": "Show editable line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-target",
+        "name": "Show target line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-main",
+        "name": "Show main()"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "restore",
+        "name": "Restore starter"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-source",
+        "name": "Export .py"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "backup-work",
+        "name": "Export all learner work"
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "prediction",
+        "name": "Output prediction · Keep flags · 7 elements"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "run",
+        "name": "Run"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-notebook",
+        "name": "Download notebook"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "compare-prediction",
+        "name": "Review prediction"
+      },
+      {
+        "tag": "INPUT",
+        "id": "complete",
+        "name": "Mark lesson complete"
+      }
+    ],
+    "width": 720,
+    "viewport": 720,
+    "dpr": 2,
+    "theme": "light"
+  },
+  {
+    "slug": "tiled-transpose",
+    "title": "Transpose through a shared tile",
+    "model": [
+      [
+        "H1",
+        "Transpose through a shared tile"
+      ],
+      [
+        "P",
+        "Pass values through shared memory so neighboring threads can write neighboring output columns."
+      ],
+      [
+        "P",
+        "A tile is a small rectangular region of a matrix. Each block loads one tile into shared memory. After a barrier, threads read it with the coordinates swapped and write the transposed values."
+      ],
+      [
+        "H2",
+        "Which threads move a value?"
+      ],
+      [
+        "P",
+        "Each case saves its host code and prediction. Kernel edits are shared."
+      ],
+      [
+        "P",
+        "Open Python · 8 rows × 8 columns · PADDING = 1."
+      ],
+      [
+        "P",
+        "A tile is a rectangular part of a matrix. Each block stages an 8 × 8 tile in its own shared array. Thread coordinates are (x, y): x selects a column and y a row. Array indices are [row, column]. A valid input thread writes tile[ty, tx]; after the common block barrier a valid output thread reads tile[tx, ty]. On an edge tile, the input and output guards test their respective matrix bounds."
+      ],
+      [
+        "P",
+        "In Block (0, 0), Thread (2, 0) writes out[0, 2]. Which thread loaded that value?"
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        "Compare shared-memory banks for a whole warp"
+      ],
+      [
+        "P",
+        "Coalescing describes how global-memory requests group by address. Here we model shared-memory banks. In this simplified 32-bank model, aligned FP32 values occupy one four-byte word. A slot’s word offset is row × pitch + column. Its bank is that offset modulo 32. Pitch is the number of words per row, including padding."
+      ],
+      [
+        "P",
+        "Distinct words in the same bank compete during one warp instruction. A read of the same word by several lanes can be broadcast. The number of banks used and the largest number of distinct words in one bank describe different aspects of the pattern."
+      ],
+      [
+        "P",
+        "While loading the tile, the kernel writes tile[ty, tx] in shared memory. After the barrier, it reads tile[tx, ty] in shared memory before storing the result in global memory."
+      ],
+      [
+        "P",
+        "For Warp 0 of Block (0, 0), predict how adding one padding word per row changes the number of banks used and the maximum distinct words per bank. Consider the shared write and the transposed shared read separately."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        "Illustration with a 32-wide tile"
+      ],
+      [
+        "P",
+        "In this separate example, one warp reads a column of a 32-wide tile. Compare where its 32 addresses land. The browser starter uses an 8-wide tile."
+      ],
+      [
+        "P",
+        "Pitch 32 · 1 bank used · maximum 32 distinct words per bank."
+      ],
+      [
+        "P",
+        "Here, adding one padding word per row reduces the modeled maximum from 32 distinct words per bank to one."
+      ],
+      [
+        "H2",
+        "Run the experiment"
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "Native traffic and bank-conflict measurements need supported hardware and tools. Browser operation intervals do not measure them."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H2",
+        "Python source"
+      ],
+      [
+        "P",
+        "With PADDING = 1, predict the transposed matrix. Which input appears at out[0, 2]? The program prints the matrix only. The returned values do not measure bank conflicts."
+      ],
+      [
+        "P",
+        "Notes stay with this case and may include earlier runs."
+      ],
+      [
+        "P",
+        "No edits to save yet."
+      ],
+      [
+        "H2",
+        "Console\nGPGPU-Sim"
+      ],
+      [
+        "H2",
+        "What padding changes"
+      ],
+      [
+        "P",
+        "Padding moves the start of each shared row. It changes which addresses share a bank, while the transpose still writes the same values. Compare the maximum distinct words per bank for the chosen instruction before drawing a conclusion about the pattern."
+      ],
+      [
+        "P",
+        "A shared tile changes how threads read and write device arrays. Simplified overview; device memory is separate from the compute chip."
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ]
+    ],
+    "names": [
+      {
+        "tag": "SELECT",
+        "id": "case",
+        "name": "8 rows × 8 columns11 rows × 13 columns"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Previous transpose step"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Next transpose step"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1 Input [0, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2 Input [0, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3 Input [0, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "4 Input [0, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "5 Input [0, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "6 Input [0, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "7 Input [0, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "8 Input [0, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "9 Input [1, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "10 Input [1, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "11 Input [1, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "12 Input [1, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "13 Input [1, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "14 Input [1, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "15 Input [1, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "16 Input [1, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "17 Input [2, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "18 Input [2, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "19 Input [2, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "20 Input [2, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "21 Input [2, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "22 Input [2, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "23 Input [2, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "24 Input [2, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "25 Input [3, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "26 Input [3, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "27 Input [3, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "28 Input [3, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "29 Input [3, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "30 Input [3, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "31 Input [3, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "32 Input [3, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "33 Input [4, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "34 Input [4, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "35 Input [4, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "36 Input [4, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "37 Input [4, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "38 Input [4, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "39 Input [4, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "40 Input [4, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "41 Input [5, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "42 Input [5, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "43 Input [5, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "44 Input [5, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "45 Input [5, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "46 Input [5, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "47 Input [5, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "48 Input [5, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "49 Input [6, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "50 Input [6, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "51 Input [6, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "52 Input [6, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "53 Input [6, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "54 Input [6, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "55 Input [6, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "56 Input [6, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "57 Input [7, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "58 Input [7, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "59 Input [7, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "60 Input [7, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "61 Input [7, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "62 Input [7, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "63 Input [7, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "64 Input [7, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1 Shared [0, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2 Shared [0, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3 Shared [0, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "4 Shared [0, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "5 Shared [0, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "6 Shared [0, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "7 Shared [0, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "8 Shared [0, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Pad Shared [0, 8] Unused padding"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "9 Shared [1, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "10 Shared [1, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "11 Shared [1, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "12 Shared [1, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "13 Shared [1, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "14 Shared [1, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "15 Shared [1, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "16 Shared [1, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Pad Shared [1, 8] Unused padding"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "17 Shared [2, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "18 Shared [2, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "19 Shared [2, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "20 Shared [2, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "21 Shared [2, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "22 Shared [2, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "23 Shared [2, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "24 Shared [2, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Pad Shared [2, 8] Unused padding"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "25 Shared [3, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "26 Shared [3, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "27 Shared [3, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "28 Shared [3, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "29 Shared [3, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "30 Shared [3, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "31 Shared [3, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "32 Shared [3, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Pad Shared [3, 8] Unused padding"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "33 Shared [4, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "34 Shared [4, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "35 Shared [4, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "36 Shared [4, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "37 Shared [4, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "38 Shared [4, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "39 Shared [4, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "40 Shared [4, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Pad Shared [4, 8] Unused padding"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "41 Shared [5, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "42 Shared [5, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "43 Shared [5, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "44 Shared [5, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "45 Shared [5, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "46 Shared [5, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "47 Shared [5, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "48 Shared [5, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Pad Shared [5, 8] Unused padding"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "49 Shared [6, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "50 Shared [6, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "51 Shared [6, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "52 Shared [6, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "53 Shared [6, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "54 Shared [6, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "55 Shared [6, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "56 Shared [6, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Pad Shared [6, 8] Unused padding"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "57 Shared [7, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "58 Shared [7, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "59 Shared [7, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "60 Shared [7, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "61 Shared [7, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "62 Shared [7, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "63 Shared [7, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "64 Shared [7, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Pad Shared [7, 8] Unused padding"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [0, 0] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [0, 1] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [0, 2] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [0, 3] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [0, 4] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [0, 5] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [0, 6] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [0, 7] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [1, 0] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [1, 1] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [1, 2] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [1, 3] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [1, 4] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [1, 5] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [1, 6] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [1, 7] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [2, 0] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [2, 1] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [2, 2] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [2, 3] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [2, 4] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [2, 5] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [2, 6] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [2, 7] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [3, 0] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [3, 1] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [3, 2] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [3, 3] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [3, 4] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [3, 5] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [3, 6] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [3, 7] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [4, 0] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [4, 1] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [4, 2] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [4, 3] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [4, 4] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [4, 5] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [4, 6] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [4, 7] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [5, 0] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [5, 1] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [5, 2] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [5, 3] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [5, 4] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [5, 5] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [5, 6] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [5, 7] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [6, 0] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [6, 1] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [6, 2] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [6, 3] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [6, 4] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [6, 5] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [6, 6] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [6, 7] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [7, 0] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [7, 1] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [7, 2] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [7, 3] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [7, 4] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [7, 5] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [7, 6] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [7, 7] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tile-bank-write",
+        "name": "Shared write (tile load)"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tile-bank-read",
+        "name": "Transposed shared read"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tile-warp-0",
+        "name": "Warp 0"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tile-warp-1",
+        "name": "Warp 1"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tile-pitch-8",
+        "name": "Pitch 8 · pad 0 16 banks · max 2 words per bank"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tile-pitch-9",
+        "name": "Pitch 9 · pad 1 29 banks · max 2 words per bank"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tile-wide-32",
+        "name": "Pitch 32"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tile-wide-33",
+        "name": "Pitch 33"
+      },
+      {
+        "tag": "SELECT",
+        "id": "guided-task",
+        "name": "Free exploration1. Trace one transposed value2. Remove tile padding3. Check the padded edge tile"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "task-line",
+        "name": "Show editable line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-target",
+        "name": "Show target line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-main",
+        "name": "Show main()"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "restore",
+        "name": "Restore starter"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-source",
+        "name": "Export .py"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "backup-work",
+        "name": "Export all learner work"
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "prediction",
+        "name": "Output prediction · 8 rows × 8 columns"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "run",
+        "name": "Run"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-notebook",
+        "name": "Download notebook"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "compare-prediction",
+        "name": "Review prediction"
+      },
+      {
+        "tag": "INPUT",
+        "id": "complete",
+        "name": "Mark lesson complete"
+      }
+    ],
+    "width": 720,
+    "viewport": 720,
+    "dpr": 2,
+    "theme": "light"
+  },
+  {
+    "slug": "matmul",
+    "title": "Reuse inputs in matrix multiplication",
+    "model": [
+      [
+        "H1",
+        "Reuse inputs in matrix multiplication"
+      ],
+      [
+        "P",
+        "Reuse pieces of the two input matrices while computing a matrix product."
+      ],
+      [
+        "P",
+        "To compute out[row, col], take one row of a and one column of b. Multiply entries at the same position and sum the products. The number of products is the inner dimension k, the number of columns in a and rows in b."
+      ],
+      [
+        "H2",
+        "Build one output from a dot product"
+      ],
+      [
+        "P",
+        "Each case saves its host code and prediction. Kernel edits are shared."
+      ],
+      [
+        "P",
+        "Open Python · 5 × 6 times 6 × 7 · starter."
+      ],
+      [
+        "P",
+        "A is 5 × 6 and B is 6 × 7. The product is 5 × 7, one cell for each A row and B column. The inner dimension k = 6 counts the matched pairs in each dot product."
+      ],
+      [
+        "P",
+        "Select an output cell by its row and column. Use the arrow keys to move between cells."
+      ],
+      [
+        "P",
+        "Predict out[0, 0]. What sum do you get from row 0 of A and column 0 of B?"
+      ],
+      [
+        "H3",
+        "Input A"
+      ],
+      [
+        "H3",
+        "Input B"
+      ],
+      [
+        "P",
+        "Row 0 of A contains -2, -1, 0, 1, 2, 3. Column 0 of B contains 0.5, 1.5, 2.5, 1, 2, 0.5. Both lists follow inner-index order."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H2",
+        "Run the experiment"
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H2",
+        "Python source"
+      ],
+      [
+        "P",
+        "What value will the first row of the printed matrix contain at out[0, 0]?"
+      ],
+      [
+        "P",
+        "Notes stay with this case and may include earlier runs."
+      ],
+      [
+        "P",
+        "No edits to save yet."
+      ],
+      [
+        "H2",
+        "Console\nGPGPU-Sim"
+      ],
+      [
+        "H2",
+        "What the tiles reuse"
+      ],
+      [
+        "P",
+        "Each input value staged in a shared tile can serve four threads in its block. The shared reads reuse that value while each thread keeps its own running sum."
+      ],
+      [
+        "P",
+        "A block reuses input values staged in shared memory. Simplified overview; device memory is separate from the compute chip."
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ]
+    ],
+    "names": [
+      {
+        "tag": "SELECT",
+        "id": "case",
+        "name": "5 × 6 times 6 × 74 × 4 times 4 × 4"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0, 0 · Output row 0, column 0"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0, 1 · Output row 0, column 1"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0, 2 · Output row 0, column 2"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0, 3 · Output row 0, column 3"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0, 4 · Output row 0, column 4"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0, 5 · Output row 0, column 5"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0, 6 · Output row 0, column 6"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1, 0 · Output row 1, column 0"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1, 1 · Output row 1, column 1"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1, 2 · Output row 1, column 2"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1, 3 · Output row 1, column 3"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1, 4 · Output row 1, column 4"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1, 5 · Output row 1, column 5"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1, 6 · Output row 1, column 6"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2, 0 · Output row 2, column 0"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2, 1 · Output row 2, column 1"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2, 2 · Output row 2, column 2"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2, 3 · Output row 2, column 3"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2, 4 · Output row 2, column 4"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2, 5 · Output row 2, column 5"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2, 6 · Output row 2, column 6"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3, 0 · Output row 3, column 0"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3, 1 · Output row 3, column 1"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3, 2 · Output row 3, column 2"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3, 3 · Output row 3, column 3"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3, 4 · Output row 3, column 4"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3, 5 · Output row 3, column 5"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3, 6 · Output row 3, column 6"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "4, 0 · Output row 4, column 0"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "4, 1 · Output row 4, column 1"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "4, 2 · Output row 4, column 2"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "4, 3 · Output row 4, column 3"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "4, 4 · Output row 4, column 4"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "4, 5 · Output row 4, column 5"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "4, 6 · Output row 4, column 6"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Previous matrix multiplication step"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Next matrix multiplication step"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0, 0 · Thread (0, 0) · out[0, 0]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1, 0 · Thread (1, 0) · out[0, 1]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2, 0 · Thread (2, 0) · out[0, 2]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3, 0 · Thread (3, 0) · out[0, 3]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0, 1 · Thread (0, 1) · out[1, 0]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1, 1 · Thread (1, 1) · out[1, 1]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2, 1 · Thread (2, 1) · out[1, 2]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3, 1 · Thread (3, 1) · out[1, 3]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0, 2 · Thread (0, 2) · out[2, 0]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1, 2 · Thread (1, 2) · out[2, 1]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2, 2 · Thread (2, 2) · out[2, 2]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3, 2 · Thread (3, 2) · out[2, 3]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0, 3 · Thread (0, 3) · out[3, 0]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1, 3 · Thread (1, 3) · out[3, 1]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2, 3 · Thread (2, 3) · out[3, 2]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3, 3 · Thread (3, 3) · out[3, 3]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "−2 · Shared tile A [0, 0]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "−1 · Shared tile A [0, 1]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0 · Shared tile A [0, 2]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1 · Shared tile A [0, 3]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "4 · Shared tile A [1, 0]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "−2 · Shared tile A [1, 1]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "−1 · Shared tile A [1, 2]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0 · Shared tile A [1, 3]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3 · Shared tile A [2, 0]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "4 · Shared tile A [2, 1]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "−2 · Shared tile A [2, 2]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "−1 · Shared tile A [2, 3]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2 · Shared tile A [3, 0]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3 · Shared tile A [3, 1]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "4 · Shared tile A [3, 2]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "−2 · Shared tile A [3, 3]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0.5 · Shared tile B [0, 0]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1 · Shared tile B [0, 1]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1.5 · Shared tile B [0, 2]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2 · Shared tile B [0, 3]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1.5 · Shared tile B [1, 0]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2 · Shared tile B [1, 1]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2.5 · Shared tile B [1, 2]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0.5 · Shared tile B [1, 3]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2.5 · Shared tile B [2, 0]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0.5 · Shared tile B [2, 1]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1 · Shared tile B [2, 2]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1.5 · Shared tile B [2, 3]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1 · Shared tile B [3, 0]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1.5 · Shared tile B [3, 1]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2 · Shared tile B [3, 2]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2.5 · Shared tile B [3, 3]"
+      },
+      {
+        "tag": "SELECT",
+        "id": "guided-task",
+        "name": "Free exploration1. List the inner passes2. Trace zero-filled tile entries3. Identify shared tile reuse"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "task-line",
+        "name": "Show editable line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-target",
+        "name": "Show target line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-main",
+        "name": "Show main()"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "restore",
+        "name": "Restore starter"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-source",
+        "name": "Export .py"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "backup-work",
+        "name": "Export all learner work"
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "prediction",
+        "name": "Output prediction · 5 × 6 times 6 × 7"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "run",
+        "name": "Run"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-notebook",
+        "name": "Download notebook"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "compare-prediction",
+        "name": "Review prediction"
+      },
+      {
+        "tag": "INPUT",
+        "id": "complete",
+        "name": "Mark lesson complete"
+      }
+    ],
+    "width": 720,
+    "viewport": 720,
+    "dpr": 2,
+    "theme": "light"
+  },
+  {
+    "slug": "vector-add",
+    "title": "One thread, one element",
+    "model": [
+      [
+        "H1",
+        "One thread, one element"
+      ],
+      [
+        "P",
+        "Map threads to array indices and skip threads beyond the end of the input."
+      ],
+      [
+        "H2",
+        "Give each addition a thread"
+      ],
+      [
+        "P",
+        "Three-element program · source-level model"
+      ],
+      [
+        "H3",
+        "From one thread to many"
+      ],
+      [
+        "P",
+        "In Lesson 1, kernel[1, 1](out) ran one thread: one copy of the GPU function. Now each of three array positions needs its own addition. All threads run the same kernel; each needs a different position to work on."
+      ],
+      [
+        "P",
+        "A block is a group of threads. The first number in the launch brackets counts blocks; the second counts threads per block. The grid is all the blocks in one launch. Block numbers start at zero, and thread numbers restart at zero within each block (local thread numbers)."
+      ],
+      [
+        "P",
+        "The open program supplies a = [1, 2, 3], b = [10, 20, 30], and out initially [0, 0, 0]."
+      ],
+      [
+        "P",
+        "The launch passes those device arrays and their length as arguments to the kernel."
+      ],
+      [
+        "P",
+        "Launch from the open Python · source-derived, not captured runner metadata"
+      ],
+      [
+        "P",
+        "What happens? 2 × 2 = 4 launched threads for 3 elements. Why? We want a thread for each array position."
+      ],
+      [
+        "H3",
+        "Where blocks can run"
+      ],
+      [
+        "P",
+        "The CPU (host) launches the grid on the GPU (device). The GPU contains streaming multiprocessors (SMs), hardware units that execute threads. Each block is assigned to one SM for execution. Several blocks can be resident on an SM if its resources allow; blocks may also execute at different times."
+      ],
+      [
+        "P",
+        "Physical placement schematic only: these are possible placements, not observed SM numbers or execution order. The threads drawn here are logical threads, not one thread per physical CUDA core. Moving a block does not change its logical numbers."
+      ],
+      [
+        "H3",
+        "Give each thread its own index"
+      ],
+      [
+        "P",
+        "In the 2 × 2 starter, local thread 0 appears in both blocks. Using only its local number would make both work on position 0. Each launched thread needs its own index across the grid."
+      ],
+      [
+        "P",
+        "This example uses only one direction, x, to number blocks and threads."
+      ],
+      [
+        "P",
+        "To count threads in earlier blocks, multiply the block number by the block width. Add the local thread number. This gives a unique zero-based index across the whole grid, independent of SM placement."
+      ],
+      [
+        "P",
+        "For example, in the starter, Block 1, local thread 0 has global index 1 × 2 + 0 = 2."
+      ],
+      [
+        "P",
+        "CUDA provides cuda.grid(1) as shorthand for that calculation. The 1 means one-dimensional indexing (the x direction), not one thread or one block."
+      ],
+      [
+        "H3",
+        "Match threads to array positions"
+      ],
+      [
+        "P",
+        "n is the number of array elements, so valid indices are 0 through n − 1. There are 4 launched threads but only 3 positions; the last thread (index 3) has no valid destination. The test if i < n: (the bounds guard) allows only valid threads to read a[i] and b[i] and store their sum in out[i]."
+      ],
+      [
+        "P",
+        "Now select a thread or an output position in the logical grid. Compare its coordinate values to the source line and the array values."
+      ],
+      [
+        "H3",
+        "How a debugger helps"
+      ],
+      [
+        "P",
+        "Here, select a tile to examine a worked source line and calculated values. This is not a paused program or live stepping."
+      ],
+      [
+        "P",
+        "What happens? cuda.grid(1) = 0 × 2 + 0 = 0. Block 0, local thread 0."
+      ],
+      [
+        "P",
+        "Why? 0 < 3 is true. The thread reads both inputs and writes their sum."
+      ],
+      [
+        "P",
+        "Tap a thread or an output element to inspect its relationship. Use arrow keys between tiles. Thread tiles show the local number and global index i; dashed borders indicate threads that skip the write."
+      ],
+      [
+        "P",
+        "4 launched · 3 in bounds · 1 skip the store · 3 elements covered · 0 uncovered."
+      ],
+      [
+        "H3",
+        "Output elements"
+      ],
+      [
+        "P",
+        "Each tile shows its index and whether a thread covers it."
+      ],
+      [
+        "H3",
+        "Selected logical thread · source-level model"
+      ],
+      [
+        "P",
+        "Source model, not captured debugger state. The highlighted line explains the source, not instruction stepping."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H2",
+        "Run the experiment"
+      ],
+      [
+        "H3",
+        "Debug · diagnose a missing write"
+      ],
+      [
+        "P",
+        "A bug is a difference between what you intend and what the program does. Use the same method each time: reproduce the problem, state the expected result, find the first difference, inspect the cause, change one thing, then rerun against an independent reference."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "Controls match the open Python."
+      ],
+      [
+        "P",
+        "Choosing a launch previews the proposed edit; Python is unchanged until you select Apply edits to Python. Undo preparation can reopen your previous program."
+      ],
+      [
+        "P",
+        "With the starter inputs and zero initialization, edit kernel[2, 2] in main() to kernel[1, 1] below. Predict which elements will have no owner and what the output will be. Run, locate the first difference, inspect the corresponding tile, then change back to kernel[2, 2] and rerun. Use the Console comparison to check your prediction and repair. Your prediction is optional and saved."
+      ],
+      [
+        "P",
+        "With 3 elements, 2 blocks × 2 threads, what will out print? Which output positions, if any, have no launched owner?"
+      ],
+      [
+        "P",
+        "The inputs are [1, 2, 3] and [10, 20, 30]. Output starts at 0. Use the logical indices and bounds guard to predict the actual result."
+      ],
+      [
+        "P",
+        "Notes stay with this experiment and may include earlier runs."
+      ],
+      [
+        "P",
+        "No edits to save yet."
+      ],
+      [
+        "H2",
+        "Python source"
+      ],
+      [
+        "H2",
+        "Console\nGPGPU-Sim"
+      ],
+      [
+        "H3",
+        "Check the result against an independent reference"
+      ],
+      [
+        "P",
+        "For the recognized vector program, the reference adds each input pair on the CPU without using the launch. Compare it with the array printed by the current GPGPU-Sim run."
+      ],
+      [
+        "P",
+        "Run the open program to compare the output."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ]
+    ],
+    "names": [
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2 × 2"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1 × 4"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1 × 2"
+      },
+      {
+        "tag": "SELECT",
+        "id": "map-pair",
+        "name": "Starter valuesOpposite values (sum zero)"
+      },
+      {
+        "tag": "SELECT",
+        "id": "map-initial",
+        "name": "0−1 (sentinel)"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "map-apply",
+        "name": "Apply edits to Python"
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "prediction",
+        "name": "Your prediction"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-target",
+        "name": "Show target line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-main",
+        "name": "Show main()"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "restore",
+        "name": "Restore starter"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-source",
+        "name": "Export .py"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "backup-work",
+        "name": "Export all learner work"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "run",
+        "name": "Run"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-notebook",
+        "name": "Download notebook"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "compare-prediction",
+        "name": "Review prediction"
+      },
+      {
+        "tag": "INPUT",
+        "id": "complete",
+        "name": "Mark lesson complete"
+      }
+    ],
+    "width": 720,
+    "viewport": 720,
+    "dpr": 2,
+    "theme": "dark"
+  },
+  {
+    "slug": "divergence",
+    "title": "When threads take different branches",
+    "model": [
+      [
+        "H1",
+        "When threads take different branches"
+      ],
+      [
+        "P",
+        "Reorder the same 64 signed values and compare which lanes take each path."
+      ],
+      [
+        "P",
+        "A warp is a group of 32 CUDA threads on NVIDIA GPUs. A lane is a thread’s position within its warp. Each 32-thread block in this example contains one warp. A branch chooses a path through code. Warp divergence occurs when lanes in the same warp choose different paths."
+      ],
+      [
+        "H2",
+        "Which lanes take each path?"
+      ],
+      [
+        "P",
+        "The two arrangements contain the same signed values, −1, 2, −3, 4, …, −63, 64. Only their order changes."
+      ],
+      [
+        "P",
+        "Each case saves its host code and prediction. Both cases share kernel edits."
+      ],
+      [
+        "P",
+        "Open Python · Alternating signs."
+      ],
+      [
+        "P",
+        "A mask describes which lanes participate: one bit per lane, with 1 for participation and 0 otherwise. Look at the lane values below. How many lanes take the negative path in each block? Which warps contain both paths?"
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "What happens? Block 0, lane 0 (i = 0): x = -1; x < 0 is true. out[0] = -0.25."
+      ],
+      [
+        "P",
+        "Why? The sign of x determines which assignment this lane reaches. Outlined lanes share that source path within the selected warp."
+      ],
+      [
+        "P",
+        "Tap a lane or use the arrow keys. Each tile shows its lane number and input value. Dashed borders mark the negative path. Solid borders mark the other path."
+      ],
+      [
+        "H3",
+        "Block 0 · warp 0"
+      ],
+      [
+        "H3",
+        "Block 1 · warp 0"
+      ],
+      [
+        "H2",
+        "Run the experiment"
+      ],
+      [
+        "P",
+        "The count edit adds only a print to this case’s host code."
+      ],
+      [
+        "P",
+        "Apply or prepare only after reviewing the proposed change. Undo preparation keeps the previous program recoverable in the preparation options below."
+      ],
+      [
+        "P",
+        "The actual per-block counts help diagnose the source path. The browser timeline measures worker operations, not which lanes execute instructions together or how quickly."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H2",
+        "Python source"
+      ],
+      [
+        "P",
+        "What first two values will the starter print? With the count edit, how many negative outputs will it report for Blocks 0 and 1?"
+      ],
+      [
+        "P",
+        "Notes stay with this case and may include earlier runs."
+      ],
+      [
+        "P",
+        "No edits to save yet."
+      ],
+      [
+        "H2",
+        "Console\nGPGPU-Sim"
+      ],
+      [
+        "H2",
+        "Why mixed paths matter"
+      ],
+      [
+        "P",
+        "Reordering the inputs leaves the overall sign counts unchanged. The lane model shows how rearranging those inputs can change which lanes take each path. When the paths need different instructions, a warp may execute one path’s instructions with the other lanes inactive. Fewer lanes then do useful work on those instructions. A uniform warp avoids this mixed-path effect. The compiler can lower the source condition using a branch or predicated instructions. These source-level masks do not measure instruction issue order, reconvergence, or timing."
+      ],
+      [
+        "P",
+        "Warp instructions use the lanes participating in each path. Simplified overview; device memory is separate from the compute chip."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ]
+    ],
+    "names": [
+      {
+        "tag": "SELECT",
+        "id": "case",
+        "name": "Alternating signsGrouped signs"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "divergence-count",
+        "name": "Apply count edit"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "divergence-prepare",
+        "name": "Prepare comparison starter"
+      },
+      {
+        "tag": "SELECT",
+        "id": "guided-task",
+        "name": "Free exploration1. Trace the first negative value2. Count the two branch paths3. Compare grouped signs"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "task-line",
+        "name": "Show editable line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-target",
+        "name": "Show target line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-main",
+        "name": "Show main()"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "restore",
+        "name": "Restore starter"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-source",
+        "name": "Export .py"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "backup-work",
+        "name": "Export all learner work"
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "prediction",
+        "name": "Output prediction · Alternating signs"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "run",
+        "name": "Run"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-notebook",
+        "name": "Download notebook"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "compare-prediction",
+        "name": "Review prediction"
+      },
+      {
+        "tag": "INPUT",
+        "id": "complete",
+        "name": "Mark lesson complete"
+      }
+    ],
+    "width": 720,
+    "viewport": 720,
+    "dpr": 2,
+    "theme": "dark"
+  },
+  {
+    "slug": "reduction",
+    "title": "Add values across a block",
+    "model": [
+      [
+        "H1",
+        "Add values across a block"
+      ],
+      [
+        "P",
+        "Add values in pairs until each block has one partial sum."
+      ],
+      [
+        "P",
+        "A reduction combines many values into fewer results. A CPU could add the entire input array in a loop. This kernel divides that work into blocks. Each block adds its own portion of the input to make a partial sum. Threads in a block can share values through shared memory."
+      ],
+      [
+        "H2",
+        "Follow the values through shared memory"
+      ],
+      [
+        "P",
+        "Each case saves its host code and prediction. Kernel edits are shared."
+      ],
+      [
+        "P",
+        "Open Python · 16 values · 8 threads per block."
+      ],
+      [
+        "P",
+        "Each block has its own scratch array, temporary shared storage with 32 float32 slots. Each thread’s index within its block is called its lane. This halving algorithm needs a power-of-two block size of at most 32 threads. Every launched lane writes its slot, using zero when its input is outside the array. All lanes participate in each block barrier: the first orders the starting writes before partner reads, and later barriers order each addition round before the next."
+      ],
+      [
+        "P",
+        "In Block 0, which lane writes the first partner value that Lane 1 will read? What must happen before Lane 1 reads it?"
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "What happens? Each block reserves space for 32 float32 values. None of the slots has been written yet."
+      ],
+      [
+        "P",
+        "Why? Threads within the same block can read and write this shared array. Every block has its own copy."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        "Block partials · modeled"
+      ],
+      [
+        "P",
+        "Select a block to inspect its scratch array."
+      ],
+      [
+        "P",
+        "The block partials appear after Lane 0 writes the output."
+      ],
+      [
+        "H3",
+        "Block 0 · scratch slots"
+      ],
+      [
+        "P",
+        "Each slot number is also its lane number. Select a slot to inspect its value and original input indices. Use the arrow keys to move between slots."
+      ],
+      [
+        "P",
+        "Slots 8–31 are unused capacity. This block has 8 lanes."
+      ],
+      [
+        "P",
+        "Lane 0 · global index 0. Scratch is reserved. This slot has no defined value."
+      ],
+      [
+        "P",
+        "No inputs have been loaded."
+      ],
+      [
+        "P",
+        "The selected step shows the state of each block independently. In a real run, blocks can be at different phases. The trace does not measure hardware scheduling."
+      ],
+      [
+        "H2",
+        "Run the experiment"
+      ],
+      [
+        "P",
+        "Diagnose a wrong padding value safely. Return to 19 values · partial block and restore the starter if edited. Change only else 0.0 in the scratch assignment to else 1.0. Predict which partial will change and by how much; Run. The five padded lanes now each contribute one. The starter model is withdrawn for this edit; compare the actual Console with the CPU sum of the original inputs. Correct the padding to zero and rerun. Do not skip a barrier."
+      ],
+      [
+        "P",
+        "Each run prints one partial for each block. The CPU can add these partials to get one sum. A GPU-wide sum needs a separate kernel launch over the partials or another valid global coordination method. The block barrier is not a grid-wide barrier; the browser run does not measure GPU timing."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H2",
+        "Python source"
+      ],
+      [
+        "P",
+        "What partial sum will the printed array contain for each block? What would the CPU get if it added those partials?"
+      ],
+      [
+        "P",
+        "Notes stay with this case and may include earlier runs."
+      ],
+      [
+        "P",
+        "No edits to save yet."
+      ],
+      [
+        "H2",
+        "Console\nGPGPU-Sim"
+      ],
+      [
+        "H2",
+        "From partials to one sum"
+      ],
+      [
+        "P",
+        "Lane 0 writes one partial sum for each block. A block barrier coordinates threads within a single block. To sum the whole array on the GPU, another kernel launch can reduce the partials, or a different algorithm can coordinate globally. The host can also add the returned partials."
+      ],
+      [
+        "P",
+        "Threads exchange partial sums through block-local shared memory. Simplified overview; device memory is separate from the compute chip."
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ]
+    ],
+    "names": [
+      {
+        "tag": "SELECT",
+        "id": "case",
+        "name": "16 values · 8 threads per block19 values · partial block39 values · 32 threads"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Previous reduction step"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Next reduction step"
+      },
+      {
+        "tag": "SELECT",
+        "id": "guided-task",
+        "name": "Free exploration1. Check two block sums2. Locate the first pair3. Sum the partial block"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "task-line",
+        "name": "Show editable line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-target",
+        "name": "Show target line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-main",
+        "name": "Show main()"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "restore",
+        "name": "Restore starter"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-source",
+        "name": "Export .py"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "backup-work",
+        "name": "Export all learner work"
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "prediction",
+        "name": "Output prediction · 16 values · 8 threads per block"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "run",
+        "name": "Run"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-notebook",
+        "name": "Download notebook"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "compare-prediction",
+        "name": "Review prediction"
+      },
+      {
+        "tag": "INPUT",
+        "id": "complete",
+        "name": "Mark lesson complete"
+      }
+    ],
+    "width": 720,
+    "viewport": 720,
+    "dpr": 2,
+    "theme": "dark"
+  },
+  {
+    "slug": "histogram",
+    "title": "Count inputs by category",
+    "model": [
+      [
+        "H1",
+        "Count inputs by category"
+      ],
+      [
+        "P",
+        "Count how many inputs choose each category when several threads update the same counter."
+      ],
+      [
+        "P",
+        "A histogram counts how many inputs fall into each category. In this example the inputs are integers called tokens. Their values range from 0 to 3."
+      ],
+      [
+        "H2",
+        "Which counter does each thread increment?"
+      ],
+      [
+        "P",
+        "Each case saves its host code and prediction. Kernel edits are shared."
+      ],
+      [
+        "P",
+        "Balanced destinations · Atomic add"
+      ],
+      [
+        "P",
+        "The host starts each run with four zeroed counters in counts and launches two blocks of 16 threads. Each thread uses cuda.grid(1) to find its global index i and read one token. The token’s value selects the counter to increment. A counter and its category are called a bin."
+      ],
+      [
+        "P",
+        "Select a token to find its bin, or select a bin to find all tokens that target it. Use the arrow keys within either group."
+      ],
+      [
+        "P",
+        "Thread 0 (block 0, lane 0) reads tokens[0] = 0 and targets counts[0]."
+      ],
+      [
+        "P",
+        "Expected counts if every increment is counted [8, 8, 8, 8]. Total 32 tokens."
+      ],
+      [
+        "H2",
+        "Can two increments leave a count of one?"
+      ],
+      [
+        "P",
+        "Threads read distinct input elements but can update the same bin. Contention occurs when multiple operations target the same location. With a plain increment, each thread reads the counter, adds one to its own copy, then writes that copy to the shared counter."
+      ],
+      [
+        "P",
+        "Suppose both threads read zero before either writes. Predict the final count, then try the actions below."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "Hypothetical model of two threads updating bin 2. The actions you choose set the order."
+      ],
+      [
+        "H3",
+        "Thread A"
+      ],
+      [
+        "P",
+        "Local copy\nunset"
+      ],
+      [
+        "P",
+        "Read before writing."
+      ],
+      [
+        "H3",
+        "Thread B"
+      ],
+      [
+        "P",
+        "Local copy\nunset"
+      ],
+      [
+        "P",
+        "Read before writing."
+      ],
+      [
+        "P",
+        "What happened Both threads are ready. The counter starts at zero."
+      ],
+      [
+        "P",
+        "Why it matters Choose which thread reads first."
+      ],
+      [
+        "P",
+        "An atomic addition reads, adds, and writes as one indivisible update to its bin. Either thread can go first. The operation needs no block-wide wait and threads can still work on other bins. The plain increments have a data race because the threads can update the same bin without coordination. Use the simulator below to observe a full kernel run."
+      ],
+      [
+        "H2",
+        "Run the experiment"
+      ],
+      [
+        "P",
+        "The two-thread schedule is a chosen model; the Console shows one actual functional run. Neither measures hardware contention time."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H2",
+        "Python source"
+      ],
+      [
+        "P",
+        "Predict the four atomic counts and their total from the current tokens."
+      ],
+      [
+        "P",
+        "Notes stay with this case and may include earlier runs."
+      ],
+      [
+        "P",
+        "No edits to save yet."
+      ],
+      [
+        "H2",
+        "Console\nGPGPU-Sim"
+      ],
+      [
+        "H2",
+        "What counts as evidence of a race?"
+      ],
+      [
+        "P",
+        "A short count in the plain-increment experiment shows that increments were lost in that run. A correct count tells you what happened in that run only. The two-thread example shows why the plain increment can still lose an update."
+      ],
+      [
+        "P",
+        "Threads update shared counts using atomic operations. Simplified overview; device memory is separate from the compute chip."
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ]
+    ],
+    "names": [
+      {
+        "tag": "SELECT",
+        "id": "case",
+        "name": "Balanced destinationsAll tokens route to 2"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "histogram-plain",
+        "name": "Plain increment"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "histogram-atomic",
+        "name": "Atomic add"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "histogram-reset",
+        "name": "Reset schedule"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Read + add, Thread A"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Write, Thread A"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Read + add, Thread B"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Write, Thread B"
+      },
+      {
+        "tag": "SELECT",
+        "id": "guided-task",
+        "name": "Free exploration1. Count the balanced bins1. Count one hot bin2. Remove atomicity3. Restore the atomic update"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "task-line",
+        "name": "Show editable line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-target",
+        "name": "Show target line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-main",
+        "name": "Show main()"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "restore",
+        "name": "Restore starter"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-source",
+        "name": "Export .py"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "backup-work",
+        "name": "Export all learner work"
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "prediction",
+        "name": "Output prediction · Balanced destinations"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "run",
+        "name": "Run"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-notebook",
+        "name": "Download notebook"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "compare-prediction",
+        "name": "Review prediction"
+      },
+      {
+        "tag": "INPUT",
+        "id": "complete",
+        "name": "Mark lesson complete"
+      }
+    ],
+    "width": 720,
+    "viewport": 720,
+    "dpr": 2,
+    "theme": "dark"
+  },
+  {
+    "slug": "scan",
+    "title": "Find positions with running totals",
+    "model": [
+      [
+        "H1",
+        "Find positions with running totals"
+      ],
+      [
+        "P",
+        "Build running totals and use them to find positions for values you keep."
+      ],
+      [
+        "P",
+        "A sum reduction combines inputs into one total. A scan gives a total at each index. An inclusive scan includes the current value, while an exclusive scan stops just before it. For [2, 3, 1], the inclusive sums are [2, 5, 6] and the exclusive sums are [0, 2, 5]."
+      ],
+      [
+        "H2",
+        "Follow the running totals through shared memory"
+      ],
+      [
+        "P",
+        "Each case saves its host code and prediction. Kernel edits are shared."
+      ],
+      [
+        "P",
+        "Open Python · Keep flags · 7 elements."
+      ],
+      [
+        "P",
+        "This starter scans one block, not a whole multi-block array. Each of this block’s threads has a lane number. Lane i uses slot scratch[i] in the block’s 32-slot shared array. Zero is the starting total before any input. At each distance, lanes first read the old scratch values into private variables; the first barrier orders those reads before writes. The second orders the writes before the next distance. The model calculates the state from the starter code. The Console below runs the compiled program."
+      ],
+      [
+        "P",
+        "At distance 1, which slot will Lane 6 read? What has to finish before any lane can change a scratch value?"
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "What happens? Each lane loads its input into its own scratch slot. Lanes beyond the input write zero."
+      ],
+      [
+        "P",
+        "Why? Zero lets the extra lanes contribute nothing while taking part in the same block algorithm."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        "Lanes and scratch slots"
+      ],
+      [
+        "P",
+        "Select a lane, or use the arrow keys within the grid. Each lane’s private previous value appears as Prev after a read."
+      ],
+      [
+        "P",
+        "Pad marks lanes with no input. Lane 7 loads zero. Slots 8–31 have no corresponding lane."
+      ],
+      [
+        "P",
+        "Lane 6. Loads values[6] = 1 into scratch[6]."
+      ],
+      [
+        "H3",
+        "Keep the input order when selecting items"
+      ],
+      [
+        "P",
+        "A flag of 1 keeps the item. Its inclusive total counts kept items through that index, so subtract one for its zero-based destination. A flag of 0 discards the item without a write."
+      ],
+      [
+        "P",
+        "Select a flag to locate its destination. Scattering means writing each kept item at its own destination. The positions below model that separate step. The starter kernel outputs only the running totals."
+      ],
+      [
+        "P",
+        "Input 6 has flag 1. Inclusive total 4 − 1 gives destination 3."
+      ],
+      [
+        "P",
+        "Input indices in output order [0, 2, 3, 6]."
+      ],
+      [
+        "H2",
+        "Run the experiment"
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "The model shows read/write dependencies, not observed scheduling or GPU time."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H2",
+        "Python source"
+      ],
+      [
+        "P",
+        "What seven inclusive running totals will the program print in out?"
+      ],
+      [
+        "P",
+        "Notes stay with this case and may include earlier runs."
+      ]
+    ],
+    "names": [
+      {
+        "tag": "SELECT",
+        "id": "case",
+        "name": "Keep flags · 7 elementsWeighted counts · 13 elements"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Previous scan step"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Next scan step"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "scan-reset",
+        "name": "Reset scan steps"
+      },
+      {
+        "tag": "SELECT",
+        "id": "guided-task",
+        "name": "Free exploration1. Find the final destination2. Trace Lane 63. Scan weighted counts"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "task-line",
+        "name": "Show editable line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-target",
+        "name": "Show target line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-main",
+        "name": "Show main()"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "restore",
+        "name": "Restore starter"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-source",
+        "name": "Export .py"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "backup-work",
+        "name": "Export all learner work"
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "prediction",
+        "name": "Output prediction · Keep flags · 7 elements"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "run",
+        "name": "Run"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-notebook",
+        "name": "Download notebook"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "compare-prediction",
+        "name": "Review prediction"
+      },
+      {
+        "tag": "INPUT",
+        "id": "complete",
+        "name": "Mark lesson complete"
+      }
+    ],
+    "width": 720,
+    "viewport": 720,
+    "dpr": 2,
+    "theme": "dark"
+  },
+  {
+    "slug": "tiled-transpose",
+    "title": "Transpose through a shared tile",
+    "model": [
+      [
+        "H1",
+        "Transpose through a shared tile"
+      ],
+      [
+        "P",
+        "Pass values through shared memory so neighboring threads can write neighboring output columns."
+      ],
+      [
+        "P",
+        "A tile is a small rectangular region of a matrix. Each block loads one tile into shared memory. After a barrier, threads read it with the coordinates swapped and write the transposed values."
+      ],
+      [
+        "H2",
+        "Which threads move a value?"
+      ],
+      [
+        "P",
+        "Each case saves its host code and prediction. Kernel edits are shared."
+      ],
+      [
+        "P",
+        "Open Python · 8 rows × 8 columns · PADDING = 1."
+      ],
+      [
+        "P",
+        "A tile is a rectangular part of a matrix. Each block stages an 8 × 8 tile in its own shared array. Thread coordinates are (x, y): x selects a column and y a row. Array indices are [row, column]. A valid input thread writes tile[ty, tx]; after the common block barrier a valid output thread reads tile[tx, ty]. On an edge tile, the input and output guards test their respective matrix bounds."
+      ],
+      [
+        "P",
+        "In Block (0, 0), Thread (2, 0) writes out[0, 2]. Which thread loaded that value?"
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        "Compare shared-memory banks for a whole warp"
+      ],
+      [
+        "P",
+        "Coalescing describes how global-memory requests group by address. Here we model shared-memory banks. In this simplified 32-bank model, aligned FP32 values occupy one four-byte word. A slot’s word offset is row × pitch + column. Its bank is that offset modulo 32. Pitch is the number of words per row, including padding."
+      ],
+      [
+        "P",
+        "Distinct words in the same bank compete during one warp instruction. A read of the same word by several lanes can be broadcast. The number of banks used and the largest number of distinct words in one bank describe different aspects of the pattern."
+      ],
+      [
+        "P",
+        "While loading the tile, the kernel writes tile[ty, tx] in shared memory. After the barrier, it reads tile[tx, ty] in shared memory before storing the result in global memory."
+      ],
+      [
+        "P",
+        "For Warp 0 of Block (0, 0), predict how adding one padding word per row changes the number of banks used and the maximum distinct words per bank. Consider the shared write and the transposed shared read separately."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        "Illustration with a 32-wide tile"
+      ],
+      [
+        "P",
+        "In this separate example, one warp reads a column of a 32-wide tile. Compare where its 32 addresses land. The browser starter uses an 8-wide tile."
+      ],
+      [
+        "P",
+        "Pitch 32 · 1 bank used · maximum 32 distinct words per bank."
+      ],
+      [
+        "P",
+        "Here, adding one padding word per row reduces the modeled maximum from 32 distinct words per bank to one."
+      ],
+      [
+        "H2",
+        "Run the experiment"
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "Native traffic and bank-conflict measurements need supported hardware and tools. Browser operation intervals do not measure them."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H2",
+        "Python source"
+      ],
+      [
+        "P",
+        "With PADDING = 1, predict the transposed matrix. Which input appears at out[0, 2]? The program prints the matrix only. The returned values do not measure bank conflicts."
+      ],
+      [
+        "P",
+        "Notes stay with this case and may include earlier runs."
+      ],
+      [
+        "P",
+        "No edits to save yet."
+      ],
+      [
+        "H2",
+        "Console\nGPGPU-Sim"
+      ],
+      [
+        "H2",
+        "What padding changes"
+      ],
+      [
+        "P",
+        "Padding moves the start of each shared row. It changes which addresses share a bank, while the transpose still writes the same values. Compare the maximum distinct words per bank for the chosen instruction before drawing a conclusion about the pattern."
+      ],
+      [
+        "P",
+        "A shared tile changes how threads read and write device arrays. Simplified overview; device memory is separate from the compute chip."
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ]
+    ],
+    "names": [
+      {
+        "tag": "SELECT",
+        "id": "case",
+        "name": "8 rows × 8 columns11 rows × 13 columns"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Previous transpose step"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Next transpose step"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1 Input [0, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2 Input [0, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3 Input [0, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "4 Input [0, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "5 Input [0, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "6 Input [0, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "7 Input [0, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "8 Input [0, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "9 Input [1, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "10 Input [1, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "11 Input [1, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "12 Input [1, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "13 Input [1, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "14 Input [1, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "15 Input [1, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "16 Input [1, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "17 Input [2, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "18 Input [2, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "19 Input [2, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "20 Input [2, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "21 Input [2, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "22 Input [2, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "23 Input [2, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "24 Input [2, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "25 Input [3, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "26 Input [3, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "27 Input [3, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "28 Input [3, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "29 Input [3, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "30 Input [3, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "31 Input [3, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "32 Input [3, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "33 Input [4, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "34 Input [4, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "35 Input [4, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "36 Input [4, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "37 Input [4, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "38 Input [4, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "39 Input [4, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "40 Input [4, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "41 Input [5, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "42 Input [5, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "43 Input [5, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "44 Input [5, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "45 Input [5, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "46 Input [5, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "47 Input [5, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "48 Input [5, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "49 Input [6, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "50 Input [6, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "51 Input [6, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "52 Input [6, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "53 Input [6, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "54 Input [6, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "55 Input [6, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "56 Input [6, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "57 Input [7, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "58 Input [7, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "59 Input [7, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "60 Input [7, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "61 Input [7, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "62 Input [7, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "63 Input [7, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "64 Input [7, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1 Shared [0, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2 Shared [0, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3 Shared [0, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "4 Shared [0, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "5 Shared [0, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "6 Shared [0, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "7 Shared [0, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "8 Shared [0, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Pad Shared [0, 8] Unused padding"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "9 Shared [1, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "10 Shared [1, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "11 Shared [1, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "12 Shared [1, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "13 Shared [1, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "14 Shared [1, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "15 Shared [1, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "16 Shared [1, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Pad Shared [1, 8] Unused padding"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "17 Shared [2, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "18 Shared [2, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "19 Shared [2, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "20 Shared [2, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "21 Shared [2, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "22 Shared [2, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "23 Shared [2, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "24 Shared [2, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Pad Shared [2, 8] Unused padding"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "25 Shared [3, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "26 Shared [3, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "27 Shared [3, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "28 Shared [3, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "29 Shared [3, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "30 Shared [3, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "31 Shared [3, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "32 Shared [3, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Pad Shared [3, 8] Unused padding"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "33 Shared [4, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "34 Shared [4, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "35 Shared [4, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "36 Shared [4, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "37 Shared [4, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "38 Shared [4, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "39 Shared [4, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "40 Shared [4, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Pad Shared [4, 8] Unused padding"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "41 Shared [5, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "42 Shared [5, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "43 Shared [5, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "44 Shared [5, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "45 Shared [5, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "46 Shared [5, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "47 Shared [5, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "48 Shared [5, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Pad Shared [5, 8] Unused padding"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "49 Shared [6, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "50 Shared [6, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "51 Shared [6, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "52 Shared [6, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "53 Shared [6, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "54 Shared [6, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "55 Shared [6, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "56 Shared [6, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Pad Shared [6, 8] Unused padding"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "57 Shared [7, 0] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "58 Shared [7, 1] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "59 Shared [7, 2] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "60 Shared [7, 3] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "61 Shared [7, 4] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "62 Shared [7, 5] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "63 Shared [7, 6] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "64 Shared [7, 7] "
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Pad Shared [7, 8] Unused padding"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [0, 0] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [0, 1] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [0, 2] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [0, 3] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [0, 4] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [0, 5] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [0, 6] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [0, 7] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [1, 0] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [1, 1] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [1, 2] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [1, 3] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [1, 4] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [1, 5] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [1, 6] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [1, 7] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [2, 0] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [2, 1] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [2, 2] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [2, 3] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [2, 4] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [2, 5] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [2, 6] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [2, 7] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [3, 0] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [3, 1] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [3, 2] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [3, 3] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [3, 4] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [3, 5] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [3, 6] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [3, 7] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [4, 0] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [4, 1] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [4, 2] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [4, 3] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [4, 4] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [4, 5] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [4, 6] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [4, 7] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [5, 0] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [5, 1] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [5, 2] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [5, 3] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [5, 4] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [5, 5] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [5, 6] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [5, 7] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [6, 0] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [6, 1] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [6, 2] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [6, 3] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [6, 4] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [6, 5] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [6, 6] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [6, 7] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [7, 0] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [7, 1] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [7, 2] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [7, 3] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [7, 4] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [7, 5] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [7, 6] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "· Output [7, 7] Pending"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tile-bank-write",
+        "name": "Shared write (tile load)"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tile-bank-read",
+        "name": "Transposed shared read"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tile-warp-0",
+        "name": "Warp 0"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tile-warp-1",
+        "name": "Warp 1"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tile-pitch-8",
+        "name": "Pitch 8 · pad 0 16 banks · max 2 words per bank"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tile-pitch-9",
+        "name": "Pitch 9 · pad 1 29 banks · max 2 words per bank"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tile-wide-32",
+        "name": "Pitch 32"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "tile-wide-33",
+        "name": "Pitch 33"
+      },
+      {
+        "tag": "SELECT",
+        "id": "guided-task",
+        "name": "Free exploration1. Trace one transposed value2. Remove tile padding3. Check the padded edge tile"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "task-line",
+        "name": "Show editable line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-target",
+        "name": "Show target line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-main",
+        "name": "Show main()"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "restore",
+        "name": "Restore starter"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-source",
+        "name": "Export .py"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "backup-work",
+        "name": "Export all learner work"
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "prediction",
+        "name": "Output prediction · 8 rows × 8 columns"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "run",
+        "name": "Run"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-notebook",
+        "name": "Download notebook"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "compare-prediction",
+        "name": "Review prediction"
+      },
+      {
+        "tag": "INPUT",
+        "id": "complete",
+        "name": "Mark lesson complete"
+      }
+    ],
+    "width": 720,
+    "viewport": 720,
+    "dpr": 2,
+    "theme": "dark"
+  },
+  {
+    "slug": "matmul",
+    "title": "Reuse inputs in matrix multiplication",
+    "model": [
+      [
+        "H1",
+        "Reuse inputs in matrix multiplication"
+      ],
+      [
+        "P",
+        "Reuse pieces of the two input matrices while computing a matrix product."
+      ],
+      [
+        "P",
+        "To compute out[row, col], take one row of a and one column of b. Multiply entries at the same position and sum the products. The number of products is the inner dimension k, the number of columns in a and rows in b."
+      ],
+      [
+        "H2",
+        "Build one output from a dot product"
+      ],
+      [
+        "P",
+        "Each case saves its host code and prediction. Kernel edits are shared."
+      ],
+      [
+        "P",
+        "Open Python · 5 × 6 times 6 × 7 · starter."
+      ],
+      [
+        "P",
+        "A is 5 × 6 and B is 6 × 7. The product is 5 × 7, one cell for each A row and B column. The inner dimension k = 6 counts the matched pairs in each dot product."
+      ],
+      [
+        "P",
+        "Select an output cell by its row and column. Use the arrow keys to move between cells."
+      ],
+      [
+        "P",
+        "Predict out[0, 0]. What sum do you get from row 0 of A and column 0 of B?"
+      ],
+      [
+        "H3",
+        "Input A"
+      ],
+      [
+        "H3",
+        "Input B"
+      ],
+      [
+        "P",
+        "Row 0 of A contains -2, -1, 0, 1, 2, 3. Column 0 of B contains 0.5, 1.5, 2.5, 1, 2, 0.5. Both lists follow inner-index order."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H2",
+        "Run the experiment"
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H2",
+        "Python source"
+      ],
+      [
+        "P",
+        "What value will the first row of the printed matrix contain at out[0, 0]?"
+      ],
+      [
+        "P",
+        "Notes stay with this case and may include earlier runs."
+      ],
+      [
+        "P",
+        "No edits to save yet."
+      ],
+      [
+        "H2",
+        "Console\nGPGPU-Sim"
+      ],
+      [
+        "H2",
+        "What the tiles reuse"
+      ],
+      [
+        "P",
+        "Each input value staged in a shared tile can serve four threads in its block. The shared reads reuse that value while each thread keeps its own running sum."
+      ],
+      [
+        "P",
+        "A block reuses input values staged in shared memory. Simplified overview; device memory is separate from the compute chip."
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ]
+    ],
+    "names": [
+      {
+        "tag": "SELECT",
+        "id": "case",
+        "name": "5 × 6 times 6 × 74 × 4 times 4 × 4"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0, 0 · Output row 0, column 0"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0, 1 · Output row 0, column 1"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0, 2 · Output row 0, column 2"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0, 3 · Output row 0, column 3"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0, 4 · Output row 0, column 4"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0, 5 · Output row 0, column 5"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0, 6 · Output row 0, column 6"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1, 0 · Output row 1, column 0"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1, 1 · Output row 1, column 1"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1, 2 · Output row 1, column 2"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1, 3 · Output row 1, column 3"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1, 4 · Output row 1, column 4"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1, 5 · Output row 1, column 5"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1, 6 · Output row 1, column 6"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2, 0 · Output row 2, column 0"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2, 1 · Output row 2, column 1"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2, 2 · Output row 2, column 2"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2, 3 · Output row 2, column 3"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2, 4 · Output row 2, column 4"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2, 5 · Output row 2, column 5"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2, 6 · Output row 2, column 6"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3, 0 · Output row 3, column 0"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3, 1 · Output row 3, column 1"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3, 2 · Output row 3, column 2"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3, 3 · Output row 3, column 3"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3, 4 · Output row 3, column 4"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3, 5 · Output row 3, column 5"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3, 6 · Output row 3, column 6"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "4, 0 · Output row 4, column 0"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "4, 1 · Output row 4, column 1"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "4, 2 · Output row 4, column 2"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "4, 3 · Output row 4, column 3"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "4, 4 · Output row 4, column 4"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "4, 5 · Output row 4, column 5"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "4, 6 · Output row 4, column 6"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Previous matrix multiplication step"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Next matrix multiplication step"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0, 0 · Thread (0, 0) · out[0, 0]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1, 0 · Thread (1, 0) · out[0, 1]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2, 0 · Thread (2, 0) · out[0, 2]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3, 0 · Thread (3, 0) · out[0, 3]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0, 1 · Thread (0, 1) · out[1, 0]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1, 1 · Thread (1, 1) · out[1, 1]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2, 1 · Thread (2, 1) · out[1, 2]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3, 1 · Thread (3, 1) · out[1, 3]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0, 2 · Thread (0, 2) · out[2, 0]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1, 2 · Thread (1, 2) · out[2, 1]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2, 2 · Thread (2, 2) · out[2, 2]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3, 2 · Thread (3, 2) · out[2, 3]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0, 3 · Thread (0, 3) · out[3, 0]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1, 3 · Thread (1, 3) · out[3, 1]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2, 3 · Thread (2, 3) · out[3, 2]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3, 3 · Thread (3, 3) · out[3, 3]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "−2 · Shared tile A [0, 0]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "−1 · Shared tile A [0, 1]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0 · Shared tile A [0, 2]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1 · Shared tile A [0, 3]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "4 · Shared tile A [1, 0]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "−2 · Shared tile A [1, 1]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "−1 · Shared tile A [1, 2]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0 · Shared tile A [1, 3]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3 · Shared tile A [2, 0]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "4 · Shared tile A [2, 1]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "−2 · Shared tile A [2, 2]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "−1 · Shared tile A [2, 3]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2 · Shared tile A [3, 0]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "3 · Shared tile A [3, 1]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "4 · Shared tile A [3, 2]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "−2 · Shared tile A [3, 3]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0.5 · Shared tile B [0, 0]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1 · Shared tile B [0, 1]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1.5 · Shared tile B [0, 2]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2 · Shared tile B [0, 3]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1.5 · Shared tile B [1, 0]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2 · Shared tile B [1, 1]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2.5 · Shared tile B [1, 2]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0.5 · Shared tile B [1, 3]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2.5 · Shared tile B [2, 0]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0.5 · Shared tile B [2, 1]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1 · Shared tile B [2, 2]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1.5 · Shared tile B [2, 3]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1 · Shared tile B [3, 0]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1.5 · Shared tile B [3, 1]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2 · Shared tile B [3, 2]"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2.5 · Shared tile B [3, 3]"
+      },
+      {
+        "tag": "SELECT",
+        "id": "guided-task",
+        "name": "Free exploration1. List the inner passes2. Trace zero-filled tile entries3. Identify shared tile reuse"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "task-line",
+        "name": "Show editable line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-target",
+        "name": "Show target line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-main",
+        "name": "Show main()"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "restore",
+        "name": "Restore starter"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-source",
+        "name": "Export .py"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "backup-work",
+        "name": "Export all learner work"
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "prediction",
+        "name": "Output prediction · 5 × 6 times 6 × 7"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "run",
+        "name": "Run"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-notebook",
+        "name": "Download notebook"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "compare-prediction",
+        "name": "Review prediction"
+      },
+      {
+        "tag": "INPUT",
+        "id": "complete",
+        "name": "Mark lesson complete"
+      }
+    ],
+    "width": 720,
+    "viewport": 720,
+    "dpr": 2,
+    "theme": "dark"
+  }
+]

@@ -1,0 +1,442 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "first-value",
+    "visibleText": "Follow the program",
+    "selectedControl": {
+      "width": 48.75,
+      "height": 44
+    },
+    "name": "Next walkthrough step"
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "reduction",
+    "visibleText": "Choose 16 values · 8 threads per block. Predict both block partials and run. In the trace, select Block 0 and Lane 1 at distance 4. Identify the two producers before the first barrier, then compare their sum.\nChoose 19 values · partial block. Inspect Block 2 at the load, add and barrier steps. Predict its partial sum and run. Explain which lanes load zero, and why they still reach every barrier.\nChoose 39 values · 32 threads. Inspect Block 1 and step through the distances from 16 to 1. Predict the two partials and their overall sum, then run and compare with the CPU sum.\n\nDiagnose a wrong padding value safely. Return to 19 values · partial block and restore the starter if edited. Change only else 0.0 in the scratch assignment to else 1.0. Predict which partial will change and by how much; Run. The five padded lanes now each contribute one. The starter model is withdrawn for this edit; compare the actual Console with the CPU sum of the original inputs. Correct the padding to zero and rerun. Do not skip a barrier.\n\nEach run prints one partial for each block. The CPU can add these partials to get one sum. A GPU-wide sum needs a separate kernel launch over the partials or another valid global coordination method. The block barrier is not a grid-wide barrier; the browser run does not measure GPU timing.\n\nTry a new partial block",
+    "selectedControl": {
+      "width": 130.609375,
+      "height": 74
+    },
+    "name": "Block 1 Pending inputs 8–15. Partial not written."
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "histogram",
+    "visibleText": "With the starter’s atomic add, choose Balanced destinations. Predict the four counts and their total, then select Run and compare with the Console.\nChoose All tokens route to 2. Which bin receives every increment? Predict the counts and run again.\nIn the two-thread model above, choose Plain increment, read and add in both threads before either writes, then write both local copies. Compare with two separate Atomic add actions. Keep All tokens route to 2. In Editor tools → Show target line, find the atomic add and replace that line, keeping its indentation, with counts[tokens[i]] += 1. Predict which bin could lose updates, not a specific count. Run and record the actual four counts and total in your case notes. Repeat if desired; a single observed result does not establish every possible order.\nPut back cuda.atomic.add(counts, tokens[i], 1) and rerun. Predict the corrected counts from the inputs, compare all four counts and their total with the plain runs. Explain how both plain threads could write the same new value, even if your runs all counted every token.\n\nThe two-thread schedule is a chosen model; the Console shows one actual functional run. Neither measures hardware contention time.\n\nTry a new set of tokens",
+    "selectedControl": {
+      "width": 63.3125,
+      "height": 44
+    },
+    "name": "i 1 1. Token value. Thread 1, block 0, lane 1, targets bin 1."
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "scan",
+    "visibleText": "Choose Keep flags · 7 elements. If the starter trace is hidden, use Editor tools → Restore starter. Predict the running totals, then select Run to check out in the Console.\nSelect input 6 in the flag view. Subtract one from out[6] and compare with its destination. Then select Lane 6 in the scratch grid. Step through the three read phases and record which scratch slot it reads each time.\nKeep Keep flags · 7 elements. With the starter open, change only distance *= 2 to distance *= 4. Predict which contributions Lane 6 misses when distance 2 is skipped. Run and compare every output with the ordinary CPU running totals; the starter model is withdrawn for this edit. Restore distance *= 2 and rerun. Both barriers stay in the program.\nChoose Weighted counts · 13 elements. Predict the last value, run, and compare out[12] with the CPU sum of all thirteen weights. In the trace, find the lane that writes the final total.\nOn paper, try flags [1, 0, 1, 0, 1]. Predict the inclusive and exclusive totals and the destination of each kept input.",
+    "selectedControl": {
+      "width": 58.8125,
+      "height": 120
+    },
+    "name": "Lane 1 Scratch 0 Prev — Load Input"
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "tiled-transpose",
+    "visibleText": "Which threads move a value?",
+    "selectedControl": {
+      "width": 31.40625,
+      "height": 32
+    },
+    "name": "2 Input [0, 1] "
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "first-value",
+    "visibleText": "Follow the program",
+    "selectedControl": {
+      "width": 48.75,
+      "height": 44
+    },
+    "name": "Next walkthrough step"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "reduction",
+    "visibleText": "Choose 16 values · 8 threads per block. Predict both block partials and run. In the trace, select Block 0 and Lane 1 at distance 4. Identify the two producers before the first barrier, then compare their sum.\nChoose 19 values · partial block. Inspect Block 2 at the load, add and barrier steps. Predict its partial sum and run. Explain which lanes load zero, and why they still reach every barrier.\nChoose 39 values · 32 threads. Inspect Block 1 and step through the distances from 16 to 1. Predict the two partials and their overall sum, then run and compare with the CPU sum.\n\nDiagnose a wrong padding value safely. Return to 19 values · partial block and restore the starter if edited. Change only else 0.0 in the scratch assignment to else 1.0. Predict which partial will change and by how much; Run. The five padded lanes now each contribute one. The starter model is withdrawn for this edit; compare the actual Console with the CPU sum of the original inputs. Correct the padding to zero and rerun. Do not skip a barrier.\n\nEach run prints one partial for each block. The CPU can add these partials to get one sum. A GPU-wide sum needs a separate kernel launch over the partials or another valid global coordination method. The block barrier is not a grid-wide barrier; the browser run does not measure GPU timing.\n\nTry a new partial block",
+    "selectedControl": {
+      "width": 130.609375,
+      "height": 74
+    },
+    "name": "Block 1 Pending inputs 8–15. Partial not written."
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "histogram",
+    "visibleText": "With the starter’s atomic add, choose Balanced destinations. Predict the four counts and their total, then select Run and compare with the Console.\nChoose All tokens route to 2. Which bin receives every increment? Predict the counts and run again.\nIn the two-thread model above, choose Plain increment, read and add in both threads before either writes, then write both local copies. Compare with two separate Atomic add actions. Keep All tokens route to 2. In Editor tools → Show target line, find the atomic add and replace that line, keeping its indentation, with counts[tokens[i]] += 1. Predict which bin could lose updates, not a specific count. Run and record the actual four counts and total in your case notes. Repeat if desired; a single observed result does not establish every possible order.\nPut back cuda.atomic.add(counts, tokens[i], 1) and rerun. Predict the corrected counts from the inputs, compare all four counts and their total with the plain runs. Explain how both plain threads could write the same new value, even if your runs all counted every token.\n\nThe two-thread schedule is a chosen model; the Console shows one actual functional run. Neither measures hardware contention time.\n\nTry a new set of tokens",
+    "selectedControl": {
+      "width": 63.3125,
+      "height": 44
+    },
+    "name": "i 1 1. Token value. Thread 1, block 0, lane 1, targets bin 1."
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "scan",
+    "visibleText": "Choose Keep flags · 7 elements. If the starter trace is hidden, use Editor tools → Restore starter. Predict the running totals, then select Run to check out in the Console.\nSelect input 6 in the flag view. Subtract one from out[6] and compare with its destination. Then select Lane 6 in the scratch grid. Step through the three read phases and record which scratch slot it reads each time.\nKeep Keep flags · 7 elements. With the starter open, change only distance *= 2 to distance *= 4. Predict which contributions Lane 6 misses when distance 2 is skipped. Run and compare every output with the ordinary CPU running totals; the starter model is withdrawn for this edit. Restore distance *= 2 and rerun. Both barriers stay in the program.\nChoose Weighted counts · 13 elements. Predict the last value, run, and compare out[12] with the CPU sum of all thirteen weights. In the trace, find the lane that writes the final total.\nOn paper, try flags [1, 0, 1, 0, 1]. Predict the inclusive and exclusive totals and the destination of each kept input.",
+    "selectedControl": {
+      "width": 58.8125,
+      "height": 120
+    },
+    "name": "Lane 1 Scratch 0 Prev — Load Input"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "tiled-transpose",
+    "visibleText": "Which threads move a value?",
+    "selectedControl": {
+      "width": 31.40625,
+      "height": 32
+    },
+    "name": "2 Input [0, 1] "
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "first-value",
+    "visibleText": "Follow the program",
+    "selectedControl": {
+      "width": 48.75,
+      "height": 44
+    },
+    "name": "Next walkthrough step"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "reduction",
+    "visibleText": "Choose 16 values · 8 threads per block. Predict both block partials and run. In the trace, select Block 0 and Lane 1 at distance 4. Identify the two producers before the first barrier, then compare their sum.\nChoose 19 values · partial block. Inspect Block 2 at the load, add and barrier steps. Predict its partial sum and run. Explain which lanes load zero, and why they still reach every barrier.\nChoose 39 values · 32 threads. Inspect Block 1 and step through the distances from 16 to 1. Predict the two partials and their overall sum, then run and compare with the CPU sum.\n\nDiagnose a wrong padding value safely. Return to 19 values · partial block and restore the starter if edited. Change only else 0.0 in the scratch assignment to else 1.0. Predict which partial will change and by how much; Run. The five padded lanes now each contribute one. The starter model is withdrawn for this edit; compare the actual Console with the CPU sum of the original inputs. Correct the padding to zero and rerun. Do not skip a barrier.\n\nEach run prints one partial for each block. The CPU can add these partials to get one sum. A GPU-wide sum needs a separate kernel launch over the partials or another valid global coordination method. The block barrier is not a grid-wide barrier; the browser run does not measure GPU timing.\n\nTry a new partial block",
+    "selectedControl": {
+      "width": 165.609375,
+      "height": 74
+    },
+    "name": "Block 1 Pending inputs 8–15. Partial not written."
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "histogram",
+    "visibleText": "With the starter’s atomic add, choose Balanced destinations. Predict the four counts and their total, then select Run and compare with the Console.\nChoose All tokens route to 2. Which bin receives every increment? Predict the counts and run again.\nIn the two-thread model above, choose Plain increment, read and add in both threads before either writes, then write both local copies. Compare with two separate Atomic add actions. Keep All tokens route to 2. In Editor tools → Show target line, find the atomic add and replace that line, keeping its indentation, with counts[tokens[i]] += 1. Predict which bin could lose updates, not a specific count. Run and record the actual four counts and total in your case notes. Repeat if desired; a single observed result does not establish every possible order.\nPut back cuda.atomic.add(counts, tokens[i], 1) and rerun. Predict the corrected counts from the inputs, compare all four counts and their total with the plain runs. Explain how both plain threads could write the same new value, even if your runs all counted every token.\n\nThe two-thread schedule is a chosen model; the Console shows one actual functional run. Neither measures hardware contention time.\n\nTry a new set of tokens",
+    "selectedControl": {
+      "width": 52.53125,
+      "height": 44
+    },
+    "name": "i 1 1. Token value. Thread 1, block 0, lane 1, targets bin 1."
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "scan",
+    "visibleText": "Choose Keep flags · 7 elements. If the starter trace is hidden, use Editor tools → Restore starter. Predict the running totals, then select Run to check out in the Console.\nSelect input 6 in the flag view. Subtract one from out[6] and compare with its destination. Then select Lane 6 in the scratch grid. Step through the three read phases and record which scratch slot it reads each time.\nKeep Keep flags · 7 elements. With the starter open, change only distance *= 2 to distance *= 4. Predict which contributions Lane 6 misses when distance 2 is skipped. Run and compare every output with the ordinary CPU running totals; the starter model is withdrawn for this edit. Restore distance *= 2 and rerun. Both barriers stay in the program.\nChoose Weighted counts · 13 elements. Predict the last value, run, and compare out[12] with the CPU sum of all thirteen weights. In the trace, find the lane that writes the final total.\nOn paper, try flags [1, 0, 1, 0, 1]. Predict the inclusive and exclusive totals and the destination of each kept input.",
+    "selectedControl": {
+      "width": 76.3125,
+      "height": 120
+    },
+    "name": "Lane 1 Scratch 0 Prev — Load Input"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "tiled-transpose",
+    "visibleText": "Which threads move a value?",
+    "selectedControl": {
+      "width": 40.15625,
+      "height": 32
+    },
+    "name": "2 Input [0, 1] "
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "first-value",
+    "visibleText": "Follow the program",
+    "selectedControl": {
+      "width": 48.75,
+      "height": 44
+    },
+    "name": "Next walkthrough step"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "reduction",
+    "visibleText": "Choose 16 values · 8 threads per block. Predict both block partials and run. In the trace, select Block 0 and Lane 1 at distance 4. Identify the two producers before the first barrier, then compare their sum.\nChoose 19 values · partial block. Inspect Block 2 at the load, add and barrier steps. Predict its partial sum and run. Explain which lanes load zero, and why they still reach every barrier.\nChoose 39 values · 32 threads. Inspect Block 1 and step through the distances from 16 to 1. Predict the two partials and their overall sum, then run and compare with the CPU sum.\n\nDiagnose a wrong padding value safely. Return to 19 values · partial block and restore the starter if edited. Change only else 0.0 in the scratch assignment to else 1.0. Predict which partial will change and by how much; Run. The five padded lanes now each contribute one. The starter model is withdrawn for this edit; compare the actual Console with the CPU sum of the original inputs. Correct the padding to zero and rerun. Do not skip a barrier.\n\nEach run prints one partial for each block. The CPU can add these partials to get one sum. A GPU-wide sum needs a separate kernel launch over the partials or another valid global coordination method. The block barrier is not a grid-wide barrier; the browser run does not measure GPU timing.\n\nTry a new partial block",
+    "selectedControl": {
+      "width": 165.609375,
+      "height": 74
+    },
+    "name": "Block 1 Pending inputs 8–15. Partial not written."
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "histogram",
+    "visibleText": "With the starter’s atomic add, choose Balanced destinations. Predict the four counts and their total, then select Run and compare with the Console.\nChoose All tokens route to 2. Which bin receives every increment? Predict the counts and run again.\nIn the two-thread model above, choose Plain increment, read and add in both threads before either writes, then write both local copies. Compare with two separate Atomic add actions. Keep All tokens route to 2. In Editor tools → Show target line, find the atomic add and replace that line, keeping its indentation, with counts[tokens[i]] += 1. Predict which bin could lose updates, not a specific count. Run and record the actual four counts and total in your case notes. Repeat if desired; a single observed result does not establish every possible order.\nPut back cuda.atomic.add(counts, tokens[i], 1) and rerun. Predict the corrected counts from the inputs, compare all four counts and their total with the plain runs. Explain how both plain threads could write the same new value, even if your runs all counted every token.\n\nThe two-thread schedule is a chosen model; the Console shows one actual functional run. Neither measures hardware contention time.\n\nTry a new set of tokens",
+    "selectedControl": {
+      "width": 52.53125,
+      "height": 44
+    },
+    "name": "i 1 1. Token value. Thread 1, block 0, lane 1, targets bin 1."
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "scan",
+    "visibleText": "Choose Keep flags · 7 elements. If the starter trace is hidden, use Editor tools → Restore starter. Predict the running totals, then select Run to check out in the Console.\nSelect input 6 in the flag view. Subtract one from out[6] and compare with its destination. Then select Lane 6 in the scratch grid. Step through the three read phases and record which scratch slot it reads each time.\nKeep Keep flags · 7 elements. With the starter open, change only distance *= 2 to distance *= 4. Predict which contributions Lane 6 misses when distance 2 is skipped. Run and compare every output with the ordinary CPU running totals; the starter model is withdrawn for this edit. Restore distance *= 2 and rerun. Both barriers stay in the program.\nChoose Weighted counts · 13 elements. Predict the last value, run, and compare out[12] with the CPU sum of all thirteen weights. In the trace, find the lane that writes the final total.\nOn paper, try flags [1, 0, 1, 0, 1]. Predict the inclusive and exclusive totals and the destination of each kept input.",
+    "selectedControl": {
+      "width": 76.3125,
+      "height": 120
+    },
+    "name": "Lane 1 Scratch 0 Prev — Load Input"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "tiled-transpose",
+    "visibleText": "Which threads move a value?",
+    "selectedControl": {
+      "width": 40.15625,
+      "height": 32
+    },
+    "name": "2 Input [0, 1] "
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "slug": "first-value",
+    "visibleText": "Follow the program",
+    "selectedControl": {
+      "width": 53.53125,
+      "height": 44
+    },
+    "name": "Next walkthrough step"
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "slug": "reduction",
+    "visibleText": "Choose 16 values · 8 threads per block. Predict both block partials and run. In the trace, select Block 0 and Lane 1 at distance 4. Identify the two producers before the first barrier, then compare their sum.\nChoose 19 values · partial block. Inspect Block 2 at the load, add and barrier steps. Predict its partial sum and run. Explain which lanes load zero, and why they still reach every barrier.\nChoose 39 values · 32 threads. Inspect Block 1 and step through the distances from 16 to 1. Predict the two partials and their overall sum, then run and compare with the CPU sum.\n\nDiagnose a wrong padding value safely. Return to 19 values · partial block and restore the starter if edited. Change only else 0.0 in the scratch assignment to else 1.0. Predict which partial will change and by how much; Run. The five padded lanes now each contribute one. The starter model is withdrawn for this edit; compare the actual Console with the CPU sum of the original inputs. Correct the padding to zero and rerun. Do not skip a barrier.\n\nEach run prints one partial for each block. The CPU can add these partials to get one sum. A GPU-wide sum needs a separate kernel launch over the partials or another valid global coordination method. The block barrier is not a grid-wide barrier; the browser run does not measure GPU timing.\n\nTry a new partial block",
+    "selectedControl": {
+      "width": 359.8125,
+      "height": 74
+    },
+    "name": "Block 1 Pending inputs 8–15. Partial not written."
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "slug": "histogram",
+    "visibleText": "With the starter’s atomic add, choose Balanced destinations. Predict the four counts and their total, then select Run and compare with the Console.\nChoose All tokens route to 2. Which bin receives every increment? Predict the counts and run again.\nIn the two-thread model above, choose Plain increment, read and add in both threads before either writes, then write both local copies. Compare with two separate Atomic add actions. Keep All tokens route to 2. In Editor tools → Show target line, find the atomic add and replace that line, keeping its indentation, with counts[tokens[i]] += 1. Predict which bin could lose updates, not a specific count. Run and record the actual four counts and total in your case notes. Repeat if desired; a single observed result does not establish every possible order.\nPut back cuda.atomic.add(counts, tokens[i], 1) and rerun. Predict the corrected counts from the inputs, compare all four counts and their total with the plain runs. Explain how both plain threads could write the same new value, even if your runs all counted every token.\n\nThe two-thread schedule is a chosen model; the Console shows one actual functional run. Neither measures hardware contention time.\n\nTry a new set of tokens",
+    "selectedControl": {
+      "width": 56.640625,
+      "height": 44
+    },
+    "name": "i 1 1. Token value. Thread 1, block 0, lane 1, targets bin 1."
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "slug": "scan",
+    "visibleText": "Choose Keep flags · 7 elements. If the starter trace is hidden, use Editor tools → Restore starter. Predict the running totals, then select Run to check out in the Console.\nSelect input 6 in the flag view. Subtract one from out[6] and compare with its destination. Then select Lane 6 in the scratch grid. Step through the three read phases and record which scratch slot it reads each time.\nKeep Keep flags · 7 elements. With the starter open, change only distance *= 2 to distance *= 4. Predict which contributions Lane 6 misses when distance 2 is skipped. Run and compare every output with the ordinary CPU running totals; the starter model is withdrawn for this edit. Restore distance *= 2 and rerun. Both barriers stay in the program.\nChoose Weighted counts · 13 elements. Predict the last value, run, and compare out[12] with the CPU sum of all thirteen weights. In the trace, find the lane that writes the final total.\nOn paper, try flags [1, 0, 1, 0, 1]. Predict the inclusive and exclusive totals and the destination of each kept input.",
+    "selectedControl": {
+      "width": 84.703125,
+      "height": 120
+    },
+    "name": "Lane 1 Scratch 0 Prev — Load Input"
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "slug": "tiled-transpose",
+    "visibleText": "Which threads move a value?",
+    "selectedControl": {
+      "width": 27.671875,
+      "height": 32
+    },
+    "name": "2 Input [0, 1] "
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "slug": "first-value",
+    "visibleText": "Follow the program",
+    "selectedControl": {
+      "width": 53.53125,
+      "height": 44
+    },
+    "name": "Next walkthrough step"
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "slug": "reduction",
+    "visibleText": "Choose 16 values · 8 threads per block. Predict both block partials and run. In the trace, select Block 0 and Lane 1 at distance 4. Identify the two producers before the first barrier, then compare their sum.\nChoose 19 values · partial block. Inspect Block 2 at the load, add and barrier steps. Predict its partial sum and run. Explain which lanes load zero, and why they still reach every barrier.\nChoose 39 values · 32 threads. Inspect Block 1 and step through the distances from 16 to 1. Predict the two partials and their overall sum, then run and compare with the CPU sum.\n\nDiagnose a wrong padding value safely. Return to 19 values · partial block and restore the starter if edited. Change only else 0.0 in the scratch assignment to else 1.0. Predict which partial will change and by how much; Run. The five padded lanes now each contribute one. The starter model is withdrawn for this edit; compare the actual Console with the CPU sum of the original inputs. Correct the padding to zero and rerun. Do not skip a barrier.\n\nEach run prints one partial for each block. The CPU can add these partials to get one sum. A GPU-wide sum needs a separate kernel launch over the partials or another valid global coordination method. The block barrier is not a grid-wide barrier; the browser run does not measure GPU timing.\n\nTry a new partial block",
+    "selectedControl": {
+      "width": 359.8125,
+      "height": 74
+    },
+    "name": "Block 1 Pending inputs 8–15. Partial not written."
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "slug": "histogram",
+    "visibleText": "With the starter’s atomic add, choose Balanced destinations. Predict the four counts and their total, then select Run and compare with the Console.\nChoose All tokens route to 2. Which bin receives every increment? Predict the counts and run again.\nIn the two-thread model above, choose Plain increment, read and add in both threads before either writes, then write both local copies. Compare with two separate Atomic add actions. Keep All tokens route to 2. In Editor tools → Show target line, find the atomic add and replace that line, keeping its indentation, with counts[tokens[i]] += 1. Predict which bin could lose updates, not a specific count. Run and record the actual four counts and total in your case notes. Repeat if desired; a single observed result does not establish every possible order.\nPut back cuda.atomic.add(counts, tokens[i], 1) and rerun. Predict the corrected counts from the inputs, compare all four counts and their total with the plain runs. Explain how both plain threads could write the same new value, even if your runs all counted every token.\n\nThe two-thread schedule is a chosen model; the Console shows one actual functional run. Neither measures hardware contention time.\n\nTry a new set of tokens",
+    "selectedControl": {
+      "width": 56.640625,
+      "height": 44
+    },
+    "name": "i 1 1. Token value. Thread 1, block 0, lane 1, targets bin 1."
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "slug": "scan",
+    "visibleText": "Choose Keep flags · 7 elements. If the starter trace is hidden, use Editor tools → Restore starter. Predict the running totals, then select Run to check out in the Console.\nSelect input 6 in the flag view. Subtract one from out[6] and compare with its destination. Then select Lane 6 in the scratch grid. Step through the three read phases and record which scratch slot it reads each time.\nKeep Keep flags · 7 elements. With the starter open, change only distance *= 2 to distance *= 4. Predict which contributions Lane 6 misses when distance 2 is skipped. Run and compare every output with the ordinary CPU running totals; the starter model is withdrawn for this edit. Restore distance *= 2 and rerun. Both barriers stay in the program.\nChoose Weighted counts · 13 elements. Predict the last value, run, and compare out[12] with the CPU sum of all thirteen weights. In the trace, find the lane that writes the final total.\nOn paper, try flags [1, 0, 1, 0, 1]. Predict the inclusive and exclusive totals and the destination of each kept input.",
+    "selectedControl": {
+      "width": 84.703125,
+      "height": 120
+    },
+    "name": "Lane 1 Scratch 0 Prev — Load Input"
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "slug": "tiled-transpose",
+    "visibleText": "Which threads move a value?",
+    "selectedControl": {
+      "width": 27.671875,
+      "height": 32
+    },
+    "name": "2 Input [0, 1] "
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "first-value",
+    "visibleText": "Follow the program",
+    "selectedControl": {
+      "width": 53.53125,
+      "height": 44
+    },
+    "name": "Next walkthrough step"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "reduction",
+    "visibleText": "Choose 16 values · 8 threads per block. Predict both block partials and run. In the trace, select Block 0 and Lane 1 at distance 4. Identify the two producers before the first barrier, then compare their sum.\nChoose 19 values · partial block. Inspect Block 2 at the load, add and barrier steps. Predict its partial sum and run. Explain which lanes load zero, and why they still reach every barrier.\nChoose 39 values · 32 threads. Inspect Block 1 and step through the distances from 16 to 1. Predict the two partials and their overall sum, then run and compare with the CPU sum.\n\nDiagnose a wrong padding value safely. Return to 19 values · partial block and restore the starter if edited. Change only else 0.0 in the scratch assignment to else 1.0. Predict which partial will change and by how much; Run. The five padded lanes now each contribute one. The starter model is withdrawn for this edit; compare the actual Console with the CPU sum of the original inputs. Correct the padding to zero and rerun. Do not skip a barrier.\n\nEach run prints one partial for each block. The CPU can add these partials to get one sum. A GPU-wide sum needs a separate kernel launch over the partials or another valid global coordination method. The block barrier is not a grid-wide barrier; the browser run does not measure GPU timing.\n\nTry a new partial block",
+    "selectedControl": {
+      "width": 498.609375,
+      "height": 74
+    },
+    "name": "Block 1 Pending inputs 8–15. Partial not written."
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "histogram",
+    "visibleText": "With the starter’s atomic add, choose Balanced destinations. Predict the four counts and their total, then select Run and compare with the Console.\nChoose All tokens route to 2. Which bin receives every increment? Predict the counts and run again.\nIn the two-thread model above, choose Plain increment, read and add in both threads before either writes, then write both local copies. Compare with two separate Atomic add actions. Keep All tokens route to 2. In Editor tools → Show target line, find the atomic add and replace that line, keeping its indentation, with counts[tokens[i]] += 1. Predict which bin could lose updates, not a specific count. Run and record the actual four counts and total in your case notes. Repeat if desired; a single observed result does not establish every possible order.\nPut back cuda.atomic.add(counts, tokens[i], 1) and rerun. Predict the corrected counts from the inputs, compare all four counts and their total with the plain runs. Explain how both plain threads could write the same new value, even if your runs all counted every token.\n\nThe two-thread schedule is a chosen model; the Console shows one actual functional run. Neither measures hardware contention time.\n\nTry a new set of tokens",
+    "selectedControl": {
+      "width": 55.125,
+      "height": 44
+    },
+    "name": "i 1 1. Token value. Thread 1, block 0, lane 1, targets bin 1."
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "scan",
+    "visibleText": "Choose Keep flags · 7 elements. If the starter trace is hidden, use Editor tools → Restore starter. Predict the running totals, then select Run to check out in the Console.\nSelect input 6 in the flag view. Subtract one from out[6] and compare with its destination. Then select Lane 6 in the scratch grid. Step through the three read phases and record which scratch slot it reads each time.\nKeep Keep flags · 7 elements. With the starter open, change only distance *= 2 to distance *= 4. Predict which contributions Lane 6 misses when distance 2 is skipped. Run and compare every output with the ordinary CPU running totals; the starter model is withdrawn for this edit. Restore distance *= 2 and rerun. Both barriers stay in the program.\nChoose Weighted counts · 13 elements. Predict the last value, run, and compare out[12] with the CPU sum of all thirteen weights. In the trace, find the lane that writes the final total.\nOn paper, try flags [1, 0, 1, 0, 1]. Predict the inclusive and exclusive totals and the destination of each kept input.",
+    "selectedControl": {
+      "width": 119.40625,
+      "height": 120
+    },
+    "name": "Lane 1 Scratch 0 Prev — Load Input"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "tiled-transpose",
+    "visibleText": "Which threads move a value?",
+    "selectedControl": {
+      "width": 39.234375,
+      "height": 32
+    },
+    "name": "2 Input [0, 1] "
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "first-value",
+    "visibleText": "Follow the program",
+    "selectedControl": {
+      "width": 53.53125,
+      "height": 44
+    },
+    "name": "Next walkthrough step"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "reduction",
+    "visibleText": "Choose 16 values · 8 threads per block. Predict both block partials and run. In the trace, select Block 0 and Lane 1 at distance 4. Identify the two producers before the first barrier, then compare their sum.\nChoose 19 values · partial block. Inspect Block 2 at the load, add and barrier steps. Predict its partial sum and run. Explain which lanes load zero, and why they still reach every barrier.\nChoose 39 values · 32 threads. Inspect Block 1 and step through the distances from 16 to 1. Predict the two partials and their overall sum, then run and compare with the CPU sum.\n\nDiagnose a wrong padding value safely. Return to 19 values · partial block and restore the starter if edited. Change only else 0.0 in the scratch assignment to else 1.0. Predict which partial will change and by how much; Run. The five padded lanes now each contribute one. The starter model is withdrawn for this edit; compare the actual Console with the CPU sum of the original inputs. Correct the padding to zero and rerun. Do not skip a barrier.\n\nEach run prints one partial for each block. The CPU can add these partials to get one sum. A GPU-wide sum needs a separate kernel launch over the partials or another valid global coordination method. The block barrier is not a grid-wide barrier; the browser run does not measure GPU timing.\n\nTry a new partial block",
+    "selectedControl": {
+      "width": 498.609375,
+      "height": 74
+    },
+    "name": "Block 1 Pending inputs 8–15. Partial not written."
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "histogram",
+    "visibleText": "With the starter’s atomic add, choose Balanced destinations. Predict the four counts and their total, then select Run and compare with the Console.\nChoose All tokens route to 2. Which bin receives every increment? Predict the counts and run again.\nIn the two-thread model above, choose Plain increment, read and add in both threads before either writes, then write both local copies. Compare with two separate Atomic add actions. Keep All tokens route to 2. In Editor tools → Show target line, find the atomic add and replace that line, keeping its indentation, with counts[tokens[i]] += 1. Predict which bin could lose updates, not a specific count. Run and record the actual four counts and total in your case notes. Repeat if desired; a single observed result does not establish every possible order.\nPut back cuda.atomic.add(counts, tokens[i], 1) and rerun. Predict the corrected counts from the inputs, compare all four counts and their total with the plain runs. Explain how both plain threads could write the same new value, even if your runs all counted every token.\n\nThe two-thread schedule is a chosen model; the Console shows one actual functional run. Neither measures hardware contention time.\n\nTry a new set of tokens",
+    "selectedControl": {
+      "width": 55.125,
+      "height": 44
+    },
+    "name": "i 1 1. Token value. Thread 1, block 0, lane 1, targets bin 1."
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "scan",
+    "visibleText": "Choose Keep flags · 7 elements. If the starter trace is hidden, use Editor tools → Restore starter. Predict the running totals, then select Run to check out in the Console.\nSelect input 6 in the flag view. Subtract one from out[6] and compare with its destination. Then select Lane 6 in the scratch grid. Step through the three read phases and record which scratch slot it reads each time.\nKeep Keep flags · 7 elements. With the starter open, change only distance *= 2 to distance *= 4. Predict which contributions Lane 6 misses when distance 2 is skipped. Run and compare every output with the ordinary CPU running totals; the starter model is withdrawn for this edit. Restore distance *= 2 and rerun. Both barriers stay in the program.\nChoose Weighted counts · 13 elements. Predict the last value, run, and compare out[12] with the CPU sum of all thirteen weights. In the trace, find the lane that writes the final total.\nOn paper, try flags [1, 0, 1, 0, 1]. Predict the inclusive and exclusive totals and the destination of each kept input.",
+    "selectedControl": {
+      "width": 119.40625,
+      "height": 120
+    },
+    "name": "Lane 1 Scratch 0 Prev — Load Input"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "tiled-transpose",
+    "visibleText": "Which threads move a value?",
+    "selectedControl": {
+      "width": 39.234375,
+      "height": 32
+    },
+    "name": "2 Input [0, 1] "
+  }
+]

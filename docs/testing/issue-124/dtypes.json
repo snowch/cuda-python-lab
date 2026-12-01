@@ -1,0 +1,280 @@
+[
+  {
+    "slug": "reduction",
+    "label": "starter",
+    "originalRunId": "7ba1dc8a-deda-4ca4-8571-e8ac96748d24",
+    "originalSourceSha256": "6a33a11d70bc975d878085167a495972be6c4de9d8be1def4798b9b541300cc2",
+    "sourceSha256": "730cb762e184d68c6016c4ca5d39f4f3a149c3d0b43181aadcc5d584ba94d392",
+    "runId": "92b3d45d-2f3e-4969-8e12-b4beeaf433ed",
+    "shape": [
+      2
+    ],
+    "dtype": "float32",
+    "output": "out = [36.0, 100.0]\nreturned = (2,) float32"
+  },
+  {
+    "slug": "reduction",
+    "label": "tail",
+    "originalRunId": "1ea3c6f2-1e5f-4e4f-a629-be341863528e",
+    "originalSourceSha256": "f8ff08ab3b46f1b52da96cc903f09408e2db95e278240ff4a7d6341f967bf4bc",
+    "sourceSha256": "6da651fbd239dd79a2686e2c3aedac87ff6554e220045a03c493b196a31a9c8a",
+    "runId": "279ae2ee-5b70-49bf-a76f-9c73463f1e05",
+    "shape": [
+      3
+    ],
+    "dtype": "float32",
+    "output": "out = [36.0, 100.0, 54.0]\nreturned = (3,) float32"
+  },
+  {
+    "slug": "reduction",
+    "label": "wrong-neutral",
+    "originalRunId": "a5e89d12-e9cb-4f1e-bc57-c8594fccccfe",
+    "originalSourceSha256": "da3a4675f0aefd84e07275be2b9a060a807166ebd1a6242aad52610afd0e8340",
+    "sourceSha256": "47dfe95120da2ffa3ba168857d3af0e301f5042f3f4a635c07e9c3f3075a701b",
+    "runId": "8a250e9e-b3b9-4df1-8fbe-8b74f9325f15",
+    "shape": [
+      3
+    ],
+    "dtype": "float32",
+    "output": "out = [36.0, 100.0, 59.0]\nreturned = (3,) float32"
+  },
+  {
+    "slug": "reduction",
+    "label": "corrected",
+    "originalRunId": "8a4edcd4-c7b3-473b-8621-942caa600701",
+    "originalSourceSha256": "f8ff08ab3b46f1b52da96cc903f09408e2db95e278240ff4a7d6341f967bf4bc",
+    "sourceSha256": "6da651fbd239dd79a2686e2c3aedac87ff6554e220045a03c493b196a31a9c8a",
+    "runId": "a0f6adab-e414-4d37-be31-03cc542151e4",
+    "shape": [
+      3
+    ],
+    "dtype": "float32",
+    "output": "out = [36.0, 100.0, 54.0]\nreturned = (3,) float32"
+  },
+  {
+    "slug": "reduction",
+    "label": "wide-held-out",
+    "originalRunId": "e29dacb7-4ebc-4827-8367-297dd4ccfe87",
+    "originalSourceSha256": "3a3a9ebbe7a0af2a0c03854be5d334d373c7a86d9f123949e2b486928c4852cc",
+    "sourceSha256": "f3a6e98ed1407fea9c8d887759a82b9351ec0f0d68a0a9b86299c30c0b81e393",
+    "runId": "6a7cf7e5-4d77-4ba2-959a-e87a42d550f0",
+    "shape": [
+      2
+    ],
+    "dtype": "float32",
+    "output": "out = [528.0, 252.0]\nreturned = (2,) float32"
+  },
+  {
+    "slug": "histogram",
+    "label": "balanced",
+    "originalRunId": "744e34c2-6cb2-4da9-a474-fb0c5311ce4b",
+    "originalSourceSha256": "890909b8883d73945061904defba71429d8f0863583b6d0922b0ffefda0b4a45",
+    "sourceSha256": "34dceb7462417d27ade9e508a0ba0f1c5a5ed95df84236ed4d7dca8f5654b11f",
+    "runId": "0ccdb876-7b72-40e2-83e3-3d1aadbebac2",
+    "shape": [
+      4
+    ],
+    "dtype": "int32",
+    "output": "counts = [8, 8, 8, 8]\nreturned = (4,) int32"
+  },
+  {
+    "slug": "histogram",
+    "label": "hot",
+    "originalRunId": "7ed55611-a0ca-4120-9d4f-c2871cf61fa9",
+    "originalSourceSha256": "3bb6e5901b8543141ec3e6d0dce0f8565a1bae8bc81e377e61472bcb3749b57d",
+    "sourceSha256": "d4584b054aea8e6e48b2afce5c208e65084d1b15397b891f2e01958f760fe9c7",
+    "runId": "7d8739f6-20eb-4e3a-91ec-c787bde653a5",
+    "shape": [
+      4
+    ],
+    "dtype": "int32",
+    "output": "counts = [0, 0, 32, 0]\nreturned = (4,) int32"
+  },
+  {
+    "slug": "histogram",
+    "label": "plain",
+    "originalRunId": "deb4c4ae-759f-4f30-8f6e-4983e37c3bb8",
+    "originalSourceSha256": "5393d0f8af5369a8426be59d860d21affb03a1f1f8db3743f60a591d11260877",
+    "sourceSha256": "75345f13fc9e50a3ab980af7f44a51c4bbafe9e9b9f4db471f5eba24d327ee17",
+    "runId": "15b121de-0263-48bd-8167-46ff0f50971f",
+    "shape": [
+      4
+    ],
+    "dtype": "int32",
+    "output": "counts = [0, 0, 2, 0]\nreturned = (4,) int32"
+  },
+  {
+    "slug": "histogram",
+    "label": "restored",
+    "originalRunId": "9be79685-c6a4-44f1-be89-3f32baba2cb5",
+    "originalSourceSha256": "3bb6e5901b8543141ec3e6d0dce0f8565a1bae8bc81e377e61472bcb3749b57d",
+    "sourceSha256": "d4584b054aea8e6e48b2afce5c208e65084d1b15397b891f2e01958f760fe9c7",
+    "runId": "510f4779-7a5c-4854-b82a-cbfce651208e",
+    "shape": [
+      4
+    ],
+    "dtype": "int32",
+    "output": "counts = [0, 0, 32, 0]\nreturned = (4,) int32"
+  },
+  {
+    "slug": "histogram",
+    "label": "held-out",
+    "originalRunId": "deb6030d-d4a2-4bcf-aff9-e34aceb50671",
+    "originalSourceSha256": "67cdd3897837ac1dc1084a5487688927d3bb9f2cf6ba3d82723ccac92007cce9",
+    "sourceSha256": "4aff1537423149f959959d704a8ddc9009f28d233116889a5aacc56e9683f7d6",
+    "runId": "2b018cb9-90fa-4298-bc48-3d79868eb5bc",
+    "shape": [
+      4
+    ],
+    "dtype": "int32",
+    "output": "counts = [2, 0, 3, 1]\nreturned = (4,) int32"
+  },
+  {
+    "slug": "scan",
+    "label": "flags",
+    "originalRunId": "134ece7f-527a-45f7-a9d3-b660bb052b4d",
+    "originalSourceSha256": "b18d6779555edad188442b24c78843ee86605ec4b82728aa4328a16d3d3ace8b",
+    "sourceSha256": "cbb04c3e1899a238f1529762c22b2dbff1381116eb8b9c622d6c3aaf546844e8",
+    "runId": "72e6575d-fc8d-4a62-9739-5dc82e875485",
+    "shape": [
+      7
+    ],
+    "dtype": "int32",
+    "output": "out = [1, 1, 2, 3, 3, 3, 4]\nreturned = (7,) int32"
+  },
+  {
+    "slug": "scan",
+    "label": "skipped-distance",
+    "originalRunId": "1701d62a-8af3-4c59-9516-e87e10578f89",
+    "originalSourceSha256": "467a6aa14e2a72cc723dc530829e35cb0322a954ee28e9b276817602269582a8",
+    "sourceSha256": "3e5cd061a150b19ffe07e3932ee52efe46c208e0cb3dc27e12c91e127e43d810",
+    "runId": "03520881-6c6c-44f9-af78-93f197a6652f",
+    "shape": [
+      7
+    ],
+    "dtype": "int32",
+    "output": "out = [1, 1, 1, 2, 2, 1, 2]\nreturned = (7,) int32"
+  },
+  {
+    "slug": "scan",
+    "label": "corrected",
+    "originalRunId": "4dee62ab-b0d3-4abe-9448-742c90ecc2e5",
+    "originalSourceSha256": "b18d6779555edad188442b24c78843ee86605ec4b82728aa4328a16d3d3ace8b",
+    "sourceSha256": "cbb04c3e1899a238f1529762c22b2dbff1381116eb8b9c622d6c3aaf546844e8",
+    "runId": "ba00beab-a99b-45e9-885d-35d01779f5c3",
+    "shape": [
+      7
+    ],
+    "dtype": "int32",
+    "output": "out = [1, 1, 2, 3, 3, 3, 4]\nreturned = (7,) int32"
+  },
+  {
+    "slug": "scan",
+    "label": "offline",
+    "originalRunId": "6f2501db-8f7d-46ad-b9ff-b9c4ebf34abd",
+    "originalSourceSha256": "b18d6779555edad188442b24c78843ee86605ec4b82728aa4328a16d3d3ace8b",
+    "sourceSha256": "cbb04c3e1899a238f1529762c22b2dbff1381116eb8b9c622d6c3aaf546844e8",
+    "runId": "b269b4ce-1c67-49af-8324-9bda10cc3381",
+    "shape": [
+      7
+    ],
+    "dtype": "int32",
+    "output": "out = [1, 1, 2, 3, 3, 3, 4]\nreturned = (7,) int32"
+  },
+  {
+    "slug": "scan",
+    "label": "weights",
+    "originalRunId": "daf3f80f-ad1e-48b6-b23d-c10f9314ed68",
+    "originalSourceSha256": "d16999bc92cb757008308c38011a6bee5a3d1991c454d101fdcc5655810a671b",
+    "sourceSha256": "de5b6cb8220f96a5e1cdc5a7edcfa24c736e29e76905fdfb37730f481439a8ca",
+    "runId": "650d4e3c-32bb-4b16-a409-dd5874bd1328",
+    "shape": [
+      13
+    ],
+    "dtype": "int32",
+    "output": "out = [2, 6, 6, 9, 10, 15, 15, 15, 16, 18, 21, 25, 26]\nreturned = (13,) int32"
+  },
+  {
+    "slug": "scan",
+    "label": "held-out",
+    "originalRunId": "a00a8b13-f5d8-4db0-806e-2634a5f34028",
+    "originalSourceSha256": "2e8c7db85cc00dbb52ecfa940096a5023b410937bd4e4f556bb805faba766074",
+    "sourceSha256": "ca525549f92456c16d5f6d63f0089947a6a5fd36a6a3b1044d9a48e048e904f6",
+    "runId": "175988bd-5565-40ae-bb02-54f5973fa036",
+    "shape": [
+      5
+    ],
+    "dtype": "int32",
+    "output": "out = [1, 1, 2, 2, 3]\nreturned = (5,) int32"
+  },
+  {
+    "slug": "tiled-transpose",
+    "label": "square",
+    "originalRunId": "04c14f40-ffde-422c-8c7b-c630302f8af2",
+    "originalSourceSha256": "160836dd40c483e4eb764f0b708e07e6fcb6bf313f5257547a27e1255e44bf64",
+    "sourceSha256": "bb63774043f55c493513719251e86fc40bc63fff1669f616343e60b992872cc9",
+    "runId": "808745f9-506f-426d-9990-09077abd5c0d",
+    "shape": [
+      8,
+      8
+    ],
+    "dtype": "float32",
+    "output": "out = [[1.0, 9.0, 17.0, 25.0, 33.0, 41.0, 49.0, 57.0], [2.0, 10.0, 18.0, 26.0, 34.0, 42.0, 50.0, 58.0], [3.0, 11.0, 19.0, 27.0, 35.0, 43.0, 51.0, 59.0], [4.0, 12.0, 20.0, 28.0, 36.0, 44.0, 52.0, 60.0], [5.0, 13.0, 21.0, 29.0, 37.0, 45.0, 53.0, 61.0], [6.0, 14.0, 22.0, 30.0, 38.0, 46.0, 54.0, 62.0], [7.0, 15.0, 23.0, 31.0, 39.0, 47.0, 55.0, 63.0], [8.0, 16.0, 24.0, 32.0, 40.0, 48.0, 56.0, 64.0]]\nreturned = (8, 8) float32"
+  },
+  {
+    "slug": "tiled-transpose",
+    "label": "coordinate",
+    "originalRunId": "59a5040f-0378-4e50-9a2d-1a5a9d121b87",
+    "originalSourceSha256": "4be01715b45eefc218836922b402f9174cb9dfb8083e2504d779e4d1ec23c315",
+    "sourceSha256": "29d6ed685f3075ec637cb7879073c2762d8d7ff6c18e781371a235f3f8aacde5",
+    "runId": "bd1d5ecf-1a38-46a0-a552-bf72ec82b2be",
+    "shape": [
+      8,
+      8
+    ],
+    "dtype": "float32",
+    "output": "out = [[1.0, 9.0, 17.0, 25.0, 33.0, 41.0, 49.0, 57.0], [2.0, 10.0, 18.0, 26.0, 34.0, 42.0, 50.0, 58.0], [3.0, 11.0, 19.0, 27.0, 35.0, 43.0, 51.0, 59.0], [4.0, 12.0, 20.0, 28.0, 36.0, 44.0, 52.0, 60.0], [5.0, 13.0, 21.0, 29.0, 37.0, 45.0, 53.0, 61.0], [6.0, 14.0, 22.0, 30.0, 38.0, 46.0, 54.0, 62.0], [7.0, 15.0, 23.0, 31.0, 39.0, 47.0, 55.0, 63.0], [8.0, 16.0, 24.0, 32.0, 40.0, 48.0, 56.0, 64.0]]\n17.0\nreturned = (8, 8) float32"
+  },
+  {
+    "slug": "tiled-transpose",
+    "label": "unpad",
+    "originalRunId": "ce8ce684-2ba4-4313-96ee-90874e559ba5",
+    "originalSourceSha256": "643964dbce12881fb3f83683a8a1bc3ba2ead96bc6b98f9fb146d72fbd86d5ca",
+    "sourceSha256": "d4667a3a1f36378214a5c695ea1eee9ea0030c4a49d936934ae35dd9af18af68",
+    "runId": "44a0b51f-d7e0-4d39-8295-a23e85be0d6d",
+    "shape": [
+      8,
+      8
+    ],
+    "dtype": "float32",
+    "output": "out = [[1.0, 9.0, 17.0, 25.0, 33.0, 41.0, 49.0, 57.0], [2.0, 10.0, 18.0, 26.0, 34.0, 42.0, 50.0, 58.0], [3.0, 11.0, 19.0, 27.0, 35.0, 43.0, 51.0, 59.0], [4.0, 12.0, 20.0, 28.0, 36.0, 44.0, 52.0, 60.0], [5.0, 13.0, 21.0, 29.0, 37.0, 45.0, 53.0, 61.0], [6.0, 14.0, 22.0, 30.0, 38.0, 46.0, 54.0, 62.0], [7.0, 15.0, 23.0, 31.0, 39.0, 47.0, 55.0, 63.0], [8.0, 16.0, 24.0, 32.0, 40.0, 48.0, 56.0, 64.0]]\n17.0\nreturned = (8, 8) float32"
+  },
+  {
+    "slug": "tiled-transpose",
+    "label": "edge",
+    "originalRunId": "8bcd06cc-2b90-4e8b-8075-9a8da942afa8",
+    "originalSourceSha256": "4d8ec773ad1b19804b1a8b87df819fe5c3b8621efd400d937aba1f7155a880e3",
+    "sourceSha256": "53b6c2a3968c6ee8ec70c68e12cf1aaabb3542b6fde0a99bc994b78ee45dbbea",
+    "runId": "bd13569b-6dfe-431b-8d10-e1ea2925082c",
+    "shape": [
+      13,
+      11
+    ],
+    "dtype": "float32",
+    "output": "out = [[1.0, 14.0, 27.0, 40.0, 53.0, 66.0, 79.0, 92.0, 105.0, 118.0, 131.0], [2.0, 15.0, 28.0, 41.0, 54.0, 67.0, 80.0, 93.0, 106.0, 119.0, 132.0], [3.0, 16.0, 29.0, 42.0, 55.0, 68.0, 81.0, 94.0, 107.0, 120.0, 133.0], [4.0, 17.0, 30.0, 43.0, 56.0, 69.0, 82.0, 95.0, 108.0, 121.0, 134.0], [5.0, 18.0, 31.0, 44.0, 57.0, 70.0, 83.0, 96.0, 109.0, 122.0, 135.0], [6.0, 19.0, 32.0, 45.0, 58.0, 71.0, 84.0, 97.0, 110.0, 123.0, 136.0], [7.0, 20.0, 33.0, 46.0, 59.0, 72.0, 85.0, 98.0, 111.0, 124.0, 137.0], [8.0, 21.0, 34.0, 47.0, 60.0, 73.0, 86.0, 99.0, 112.0, 125.0, 138.0], [9.0, 22.0, 35.0, 48.0, 61.0, 74.0, 87.0, 100.0, 113.0, 126.0, 139.0], [10.0, 23.0, 36.0, 49.0, 62.0, 75.0, 88.0, 101.0, 114.0, 127.0, 140.0], [11.0, 24.0, 37.0, 50.0, 63.0, 76.0, 89.0, 102.0, 115.0, 128.0, 141.0], [12.0, 25.0, 38.0, 51.0, 64.0, 77.0, 90.0, 103.0, 116.0, 129.0, 142.0], [13.0, 26.0, 39.0, 52.0, 65.0, 78.0, 91.0, 104.0, 117.0, 130.0, 143.0]]\nreturned = (13, 11) float32"
+  },
+  {
+    "slug": "tiled-transpose",
+    "label": "held-out",
+    "originalRunId": "78f33578-f1cd-4cdf-b929-37b90f524001",
+    "originalSourceSha256": "1447eb9e9a5d7a708d44877a27fea84bc34570d55b4db3fa51055e7cc56ea40f",
+    "sourceSha256": "f86be8a4bc330ccaabccb39d74c9e609638bb536c1f9acc7fed49751ac714b20",
+    "runId": "622bdc87-015c-4c31-b735-050204e882e3",
+    "shape": [
+      13,
+      11
+    ],
+    "dtype": "float32",
+    "output": "out = [[777.0, 14.0, 27.0, 40.0, 53.0, 66.0, 79.0, 92.0, 105.0, 118.0, 131.0], [2.0, 15.0, 28.0, 41.0, 54.0, 67.0, 80.0, 93.0, 106.0, 119.0, 132.0], [3.0, 16.0, 29.0, 42.0, 55.0, 68.0, 81.0, 94.0, 107.0, 120.0, 133.0], [4.0, 17.0, 30.0, 43.0, 56.0, 69.0, 82.0, 95.0, 108.0, 121.0, 134.0], [5.0, 18.0, 31.0, 44.0, 57.0, 70.0, 83.0, 96.0, 109.0, 122.0, 135.0], [6.0, 19.0, 32.0, 45.0, 58.0, 71.0, 84.0, 97.0, 110.0, 123.0, 136.0], [7.0, 20.0, 33.0, 46.0, 59.0, 72.0, 85.0, 98.0, 111.0, 124.0, 137.0], [8.0, 21.0, 34.0, 47.0, 60.0, 73.0, 86.0, 99.0, 112.0, 125.0, 138.0], [9.0, 22.0, 35.0, 48.0, 61.0, 74.0, 87.0, 100.0, 113.0, 126.0, 139.0], [10.0, 23.0, 36.0, 49.0, 62.0, 75.0, 88.0, 101.0, 114.0, 127.0, 140.0], [11.0, 24.0, 37.0, 50.0, 63.0, 76.0, 89.0, 102.0, 115.0, 128.0, 141.0], [12.0, 25.0, 38.0, 51.0, 64.0, 77.0, 90.0, 103.0, 116.0, 129.0, 142.0], [13.0, 26.0, 39.0, 52.0, 65.0, 78.0, 91.0, 104.0, 117.0, 130.0, 143.0]]\nreturned = (13, 11) float32"
+  }
+]

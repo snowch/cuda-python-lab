@@ -1,0 +1,13 @@
+✔ Notebook prediction distinguishes current plain/atomic and actual padded/printed variants (26.686503ms)
+✔ Lessons 7–10 actual full arrays, safe diagnosis and correction, exact source exports, held-out edits (56286.50161ms)
+ℹ Browser: 156.0.8078.79
+✔ Lessons 7–10 responsive model and task inspection (17741.880513ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 74432.950478
