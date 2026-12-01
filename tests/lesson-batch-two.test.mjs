@@ -127,6 +127,7 @@ test('Lessons 7–10 actual full arrays, safe diagnosis and correction, exact so
       await reviewPreparation(page);await id('guided-task').selectOption('edges');await reviewPreparation(page);await id('prepare-task').click();await saved();
       await reviewPreparation(page);await id('undo-prepare').click();await saved();
       await id('tile-model').waitFor({state:'hidden'});
+      await choose(0);assert.match(await id('prediction-prompt').innerText(),/out\[0, 2\]/);
     }
     assert.deepEqual(errors,[]);await page.close();
   }
