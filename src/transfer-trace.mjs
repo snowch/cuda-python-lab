@@ -40,7 +40,7 @@ export const transferTrace = `<section class="reading transfer-trace" aria-label
 export const transferPractical = `<div id="transfer-practical">
   <p>Run the starter and look at the final array. To count its three array payloads, add <code>print(x_host.nbytes, y_host.nbytes, result.nbytes)</code> immediately before <code>return result</code> and run again. Repeat with the other case.</p>
   <h3>Compare repeated launches</h3>
-  <p>Try two launches with <strong>Keep data on the GPU</strong> and again with <strong>Copy on every launch</strong>. Predict and compare the printed counts and final array. Both programs reuse the same three device buffers. Each launch uses identical inputs and replaces every output.</p>
+  <p>Suppose someone claims two launches must copy the inputs and result twice. Test that claim: choose two launches with <strong>Copy on every launch</strong>, then correct the unnecessary copies with <strong>Keep data on the GPU</strong>. Predict the printed counts for each, apply and run. Both programs reuse the same three device buffers. Each launch uses identical inputs and replaces every output; only the final result is needed on the host.</p>
   <div class="experiment-choices">
     <label>Launches<select id="transfer-launches"><option>1</option><option selected>2</option><option>3</option></select></label>
     <label>Copy policy<select id="transfer-policy"><option value="resident">Keep data on the GPU</option><option value="every">Copy on every launch</option></select></label>
@@ -54,7 +54,11 @@ export const transferPractical = `<div id="transfer-practical">
   <pre id="transfer-preview" tabindex="0" aria-label="Proposed loop and output"></pre>
   <p id="transfer-scope" role="status"></p>
   <button type="button" class="button" id="transfer-apply">Apply comparison to Python</button>
-  <p>Check the proposed changes, apply, write your prediction and use <strong>Run</strong>.</p>
+  <p>Check the proposed changes, apply, write your prediction and use <strong>Run</strong>. In the Console, open the execution timeline to compare copy requests and launches for each policy.</p>
+  <details><summary>Try a new copy calculation</summary>
+    <p>Three launches use unchanged x and y with 10 float32 elements each. Only the last output is needed by Python. How many bytes must the three arrays copy in total if the copies are kept outside the loop? What if Python needs every result?</p>
+    <details><summary>Check your reasoning</summary><p>Copy the two inputs once (80 bytes) and the final output once (40 bytes): 120 bytes. Copy all three results instead: 80 + 120 = 200 bytes. The number of kernel reads and writes is unchanged.</p></details>
+  </details>
 </div>`;
 
 function traceStages(code, fixture) {
