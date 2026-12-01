@@ -80,6 +80,7 @@ test("E120 staged programs: actual WASM, independent correctness and safe counte
       const previous=await page.evaluate(readResult);
       row.previousRunId=previous?.runId ?? null;
       row.caseId=caseId;
+      row.runRequested=true;
       await page.getByRole("button",{name:"Run",exact:true}).click();
       // Wait for the durable result, not an earlier visible success message.
       // Runtime-load failures are not persisted; a bounded timeout is retained
@@ -122,7 +123,7 @@ test("E120 staged programs: actual WASM, independent correctness and safe counte
         row.lastStored=last ? {
           runId:last.runId,caseId:last.caseId,sourceSHA256:digest(last.source),
           status:last.status,stdout:last.output,
-          matchesSubmitted: last.source===source && last.caseId===caseId &&
+          matchesSubmitted: row.runRequested===true && last.source===source && last.caseId===caseId &&
             typeof last.runId==="string" && last.runId.length>0 && last.runId!==row.previousRunId
         } : null;
         row.failureDisplayStatus=await page.locator("#run-status").textContent({timeout:2000});
