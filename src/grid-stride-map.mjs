@@ -36,9 +36,9 @@ export const strideMarkup = `<section class="value-trace stride-map" aria-labell
 </section>`;
 
 export const stridePractical = `<div id="stride-proposal">
-      <p id="stride-full-comparison">Use 35 elements and <strong>4 threads per block</strong>. With <strong>Multiply by two</strong>, run once with each stride rule and compare <code>out[7]</code>. Then repeat with <strong>Count visits</strong>. Which run reveals overlapping writes?</p>
+      <p id="stride-full-comparison">Use 35 elements and <strong>4 threads per block</strong>. With <strong>Multiply by two</strong> and <strong>All launched threads</strong>, apply, predict <code>out[7]</code> and run. Now diagnose a possible mistake: using only the block width as stride lets multiple threads reach one index. Competing unordered writes to the same location are a race, even when both write the same value. A correct-looking array would not prove exclusive ownership. Instead of running the racing multiplication, use the safe counter below.</p>
       <p id="stride-short-comparison" hidden>With 7 elements and 16 launched threads, which threads enter the loop? Run <strong>Multiply by two</strong> to see the seven results. Use <strong>Count visits</strong> to check how often each index is reached.</p>
-      <p id="stride-counter-note"><strong>Count visits</strong> uses a separate kernel. Each counter starts at zero. An atomic increment counts every addition when several threads reach the same index.</p>
+      <p id="stride-counter-note"><strong>Count visits</strong> uses a separate kernel. Each counter starts at zero. An atomic increment counts every addition when several threads reach the same index. The counter is a new launch of <code>count_visits</code>, not a record of an earlier multiplication. For 35 elements and 4 threads per block, compare both stride rules with Count visits: predict the counter at index 7, apply and run each. Correct the stride to All launched threads and check that every counter is one.</p>
       <div class="map-selectors">
         <label>Threads per block<select id="stride-width"></select></label>
         <label>Stride rule<select id="stride-rule"><option value="grid">All launched threads</option><option value="block">Threads per block</option></select></label>
@@ -47,7 +47,12 @@ export const stridePractical = `<div id="stride-proposal">
       <pre id="stride-preview" tabindex="0" aria-label="Proposed Python changes"></pre>
       <p id="stride-scope" role="status" tabindex="-1"></p>
       <button type="button" class="button" id="stride-apply">Apply changes to Python</button>
-      <p>Check the preview before applying a change. Write a prediction if it helps, then use <strong>Run</strong> below.</p>
+      <p>Check the preview before applying a change. Write your prediction, then use <strong>Run</strong> below.</p>
+      <p class="editor-note">The counter measures visits in its own functional run; the map calculates ownership. Neither measures elapsed GPU time or thread scheduling.</p>
+      <details><summary>Try a new launch on paper</summary>
+        <p>With 3 blocks of 4 threads and 17 elements, what does global thread 5 visit with the correct stride? If the stride were 4, which other thread could also reach index 5?</p>
+        <details><summary>Check your reasoning</summary><p>The correct stride is 12; thread 5 visits only 5 because 17 is outside the array. With stride 4, thread 1 also visits 5. Restoring the total launched thread count separates the visits.</p></details>
+      </details>
     </div>`;
 
 export function mountGridStride({root,practical,observation,starter,fixture,source,runState,canApply,apply,onApplied,reveal,onPredictionContext}) {
