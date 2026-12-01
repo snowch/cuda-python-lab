@@ -120,7 +120,9 @@ test('Lessons 7–10 actual full arrays, safe diagnosis and correction, exact so
       const f=structuredClone(fixture);f.buffers.values.values[0]=777;
       const expected=trans();expected[0][0]=777;
       await edit(standaloneProgram(kernel,f));await id('tile-model').waitFor({state:'hidden'});await run('held-out',expected);
-      await restore();await reviewPreparation(page);await id('undo-prepare').click();await saved();
+      await restore();await id('editor-tools').evaluate(e=>e.open=true);await id('undo-restore').click();await saved();
+      await reviewPreparation(page);await id('guided-task').selectOption('edges');await reviewPreparation(page);await id('prepare-task').click();await saved();
+      await reviewPreparation(page);await id('undo-prepare').click();await saved();
       await id('tile-model').waitFor({state:'hidden'});
     }
     assert.deepEqual(errors,[]);await page.close();
