@@ -144,7 +144,7 @@ This is the fixed 2 × 2 starter example, not a description of your exported pro
         : predict(fixture);
   if (slug === "transfers") {
     const question = transferProgram?.format==='counts'
-      ? 'Predict the two logical byte counts printed by this program, then predict the final array. Count the actual copy calls rather than kernel reads and writes.'
+      ? 'Predict the two logical byte counts printed by this program, then predict the final array. Count the actual copy calls rather than kernel reads and writes. The notebook checks the returned array against the starter reference; inspect the printed byte counts yourself.'
       : transferProgram?.format==='sizes'
         ? 'Predict the three printed array sizes in bytes and the final array.'
         : transferProgram
