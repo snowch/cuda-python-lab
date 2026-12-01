@@ -1,6 +1,6 @@
 # Jetson Orin Nano Super — native verification kit (#107)
 
-**Research draft — native execution outstanding.** This folder is an optional
+**Research kit — offline fixtures passed; native execution outstanding.** This folder is an optional
 offline evidence collector, not a course installation guide or a production
 importer. No hardware was attached to the authoring environment. The three-element
 example is derived from [the pinned course case](https://github.com/snowch/cuda-python-lab/blob/314663526852e866e9c70062e9a734d3141f99af/src/course.mjs)
@@ -124,7 +124,7 @@ No native feature is confirmed by this draft.
 
 | Feature | Status | Exact command family and acceptance evidence |
 |---|---|---|
-| Inventory | documented; execution outstanding | dpkg-query, individual tool --version, nvpmodel -q, jetson_clocks --show and sysfs; package builds, stderr and exit status retained. Clock samples are not a frequency sweep. |
+| Inventory | confirmed on non-Jetson fixture; Jetson-specific queries unverified | dpkg-query, individual tool --version, nvpmodel -q, jetson_clocks --show and sysfs; package builds, stderr and exit status retained. Clock samples are not a frequency sweep. |
 | Device | documented; unverified | libcuda.so.1, cuInit, cuDriverGetVersion, cuDeviceGetCount/Name/Attribute; actual CC and SM count. No assumption of enabled SMs. |
 | Python native | unverified | vector_add.py, actual 3-element result, course package pin, hardware query and native trace; never accept a simulation fallback as physical proof. |
 | Python debug info | unverified | separate debug=True variant and inspect_asm if exposed by dispatcher; inspect actual .file/.loc and debugger evidence. PTX line metadata alone is not a working CUDA-GDB breakpoint or Python source mapping. |
@@ -215,16 +215,34 @@ Fixture tests exercise platform gates, opt-in rejection, all 36 stage/target
 combinations, effective-target provenance with synthetic dispatch, real local subprocess
 success/error/timeout/missing executable/relative executable, hash manifests,
 no-driver default behavior, negative command construction and synthetic SQLite
-schema. Fixture test execution is pending at this draft revision. The authoring
-container is x86_64, Python 3.13.5, no nvcc or NVIDIA device node detected; fetching
-the exact source into the local runtime from raw.githubusercontent.com failed
-with curl (6) DNS resolution. No native compilation, profiling, stepping or
-fixture test pass claimed. Request one bounded checkout-only test execution;
-no installs, CI additions, paid runner or physical device claims. Native runs
-remain owner-side after fixture review.
+schema. The one D-authorized execution-only handoff was completed by A on 2026-12-01,
+using exact corrected source head `addf41104344ca7e092e40f52b639d2be4219a0c`
+in an isolated non-root x86_64 Debian 13 checkout (Python 3.12.14). See the
+[execution handoff](https://github.com/snowch/cuda-python-lab/pull/117#issuecomment-7296161933)
+and [retained commands and raw evidence](execution-handoff-107/README.md).
 
-Decision: conditional GO for a small offline research kit and owner-side
-verification after fixture tests; NO-GO for shipping native results, claiming
+| Check | Observed result |
+|---|---|
+| Python syntax compilation | exit 0 |
+| Unit tests | exit 0; 9 tests passed, including 36 stage/target combinations and 9 synthetic provenance cases |
+| Default inventory | exit 0; stage completed, target null, no driver-device record |
+| Explicit device attempt | exit 1 as expected; native gate skipped before driver query, stage incomplete, target null |
+| Inventory package/tool queries | NVIDIA packages absent (package query exit 1); native tools not on PATH; power/clock queries skipped on non-Jetson |
+| Integrity | A verified 7/7 manifest entries per directory and all six source hashes; C recomputed all 14 retained entry byte lengths and SHA-256 hashes and all six tested source hashes directly from GitHub bytes |
+
+The evidence commit `e4e1673258ed15a218fba79e69c26dcf6a85e24c` is a direct
+child of the tested source head, with 29 evidence-only files. The subsequent
+README update does not change any executable or test source. The raw manifests
+refer to the tested revision, not the updated README. No experiment was repeated.
+The local C environment had no attached Jetson or authenticated checkout; the
+execution above is attributed to A, not a C local run. Ordinary exact-head CI
+is separate from fixture execution and does not establish hardware support.
+No native compilation, profiling, instruction stepping, physical GPU outputs,
+Jetson-specific version claims or importer execution were observed. Native runs
+remain owner-side after independent review.
+
+Decision: GO for independent review of the offline research kit; conditional
+GO for owner-side verification after review, beginning with read-only inventory; NO-GO for shipping native results, claiming
 Python/Jetson tool support, or implementing a production importer before actual
 native evidence. Model GPT-6.2; selected variant/effort unknown (issue recommends
 Sol High for scripts or Astra High for complex platform issues).
