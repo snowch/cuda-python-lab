@@ -1,0 +1,17 @@
+✔ notebook headings and predictions describe all exact grid-stride programs (25.570505ms)
+✔ grid and block-width stride agree with independent modular arithmetic for every thread and element (2.762635ms)
+✔ a simulator array comparison cannot hide a repeated visit or certify another cell (0.442801ms)
+✔ the visit map, preview, shared kernel, prediction and undo agree with the open editor (2801.091125ms)
+ℹ Browser: 156.0.8078.79
+✔ actual grid-stride notebook downloads follow the applied program and its simulator output (20613.962835ms)
+ℹ Browser: 156.0.8078.79
+✔ short grid-stride task predicts an in-range visit, persists case switching and runs its own counter (8449.737414ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32215.859759
