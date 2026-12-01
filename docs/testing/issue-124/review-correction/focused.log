@@ -1,0 +1,12 @@
+✔ Compact task to Run layout at all widths, both themes and disclosure states (14803.857896ms)
+ℹ Browser: 156.0.8078.79
+✔ Compact named task journeys and fresh selected-case result after revisit, restore and offline (43517.797835ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 58677.132861

@@ -400,7 +400,8 @@ function showLesson(slug) {
   const stencil = slug === 'stencil';
   const precision = slug === 'precision';
   const syncDebug = slug === 'sync-debug';
-  const localPrediction = divergence || reduction || histogram || scan || tiled || matmul;
+  const compactExperiment = reduction || histogram || scan || tiled;
+  const localPrediction = divergence || compactExperiment || matmul;
   const mapped = vectorAdd || gridStride;
   const modeled = firstValue || mapped || transfers || coalescing || localPrediction || softmax || gather || stencil || precision || syncDebug;
   const retiredTranscript = gridStride ? gridStrideTranscript : undefined;
@@ -445,9 +446,10 @@ function showLesson(slug) {
       ${vectorAdd ? mapperPractical : gridStride ? stridePractical : transfers ? transferPractical : coalescing ? coalescingPractical : divergence ? divergencePractical : reduction ? reductionPractical : histogram ? histogramPractical : scan ? scanPractical : tiled ? tiledPractical : matmul ? matmulPractical : syncDebug ? syncDebugPractical : ""}
       ${guidedMarkup(vectorAdd ? '<input type="hidden" id="guided-task" value="explore">' : firstValue ? '<label for="guided-task">Starting point<select id="guided-task"></select></label>' :
         localPrediction ? '<label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' :
-        mapped || transfers || coalescing ? '<p id="case-note">Cases share kernel edits and keep separate host code and predictions.</p><label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' : "")}
+        mapped || transfers || coalescing ? '<p id="case-note">Cases share kernel edits and keep separate host code and predictions.</p><label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' : "", compactExperiment)}
+      ${compactExperiment ? '<button class="trace-link" id="continue-to-prediction" type="button" aria-controls="prediction">Continue to prediction and Python source</button>' : ""}
     </section>
-    ${localPrediction ? '' : predictionMarkup}
+    ${localPrediction && !compactExperiment ? '' : predictionMarkup}
 
     <section class="workbench" aria-labelledby="workbench-title">
       <div class="workbench-card">
@@ -470,7 +472,7 @@ function showLesson(slug) {
         <div id="source" class="codebox"></div>
         <button type="button" class="button" id="editor-review" hidden>Review saved program</button>
 
-        ${localPrediction ? predictionMarkup : ''}
+        ${localPrediction && !compactExperiment ? predictionMarkup : ''}
         <div class="workbench-controls">
           <div class="actions">
             <button class="button primary" id="run" type="button">Run</button>
@@ -728,6 +730,7 @@ function showLesson(slug) {
     reveal:line=>{if(!editor.reveal(line)) {find('editor-tools').open=true;showLine(line);}},
     inline:firstValue, undoOnly:vectorAdd,
     choicesLabel:mapped || transfers || coalescing || localPrediction ? 'Other guided tasks' : undefined,
+    compactExperiment,
     readingTask:savedReadingState()?.controls.find(([id])=>id==='guided-task')?.[1] ?? (mapped || transfers || coalescing || localPrediction ? 'explore' : undefined),
   });
 
@@ -752,6 +755,7 @@ function showLesson(slug) {
     prediction.addEventListener('blur',releasePrediction);
     window.addEventListener('cuda-python-lab:lesson-changed',releasePrediction,{once:true});
     find('compare-prediction').onclick=focusPrediction;
+    if (compactExperiment) find('continue-to-prediction').onclick=focusPrediction;
   }
   find('work-recovery-link').onclick=()=>control('work-status').focus();
   if (firstValue) {

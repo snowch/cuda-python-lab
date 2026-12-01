@@ -11,7 +11,7 @@ export const reductionMarkup=`<section class="value-trace reduction-trace" aria-
   <p id="case-note" class="editor-note">Each case saves its host code and prediction. Kernel edits are shared.</p>
   <p id="reduction-identity" role="status"></p>
   <div id="reduction-model">
-    <p>Each block has its own scratch array with 32 float32 slots. The code calls each thread’s index within its block lane. This halving algorithm needs a power-of-two block size of at most 32 threads.</p>
+    <p>Each block has its own scratch array, temporary shared storage with 32 float32 slots. Each thread’s index within its block is called its lane. This halving algorithm needs a power-of-two block size of at most 32 threads. Every launched lane writes its slot, using zero when its input is outside the array. All lanes participate in each block barrier: the first orders the starting writes before partner reads, and later barriers order each addition round before the next.</p>
     <p id="reduction-question">In Block 0, which lane writes the first partner value that Lane 1 will read? What must happen before Lane 1 reads it?</p>
     <details id="reduction-check"><summary>Check the first partner</summary><p id="reduction-answer"></p></details>
     <div class="worked-example">
@@ -43,7 +43,9 @@ export const reductionPractical=`<div id="reduction-experiment">
     <li>Choose <strong>19 values · partial block</strong>. Inspect Block 2 at the load, add and barrier steps. Predict its partial sum and run. Explain which lanes load zero, and why they still reach every barrier.</li>
     <li>Choose <strong>39 values · 32 threads</strong>. Inspect Block 1 and step through the distances from 16 to 1. Predict the two partials and their overall sum, then run and compare with the CPU sum.</li>
   </ol>
-  <p>Each run prints one partial for each block. The CPU can add these partials to get one sum. A GPU-wide sum needs a separate kernel launch over the partials or another valid global coordination method.</p>
+  <p><strong>Diagnose a wrong padding value safely.</strong> Return to <strong>19 values · partial block</strong> and restore the starter if edited. Change only <code>else 0.0</code> in the scratch assignment to <code>else 1.0</code>. Predict which partial will change and by how much; Run. The five padded lanes now each contribute one. The starter model is withdrawn for this edit; compare the actual Console with the CPU sum of the original inputs. Correct the padding to zero and rerun. Do not skip a barrier.</p>
+  <p>Each run prints one partial for each block. The CPU can add these partials to get one sum. A GPU-wide sum needs a separate kernel launch over the partials or another valid global coordination method. The block barrier is not a grid-wide barrier; the browser run does not measure GPU timing.</p>
+  <details><summary>Try a new partial block</summary><p>For values 1 through 10 and blocks of eight, how many lanes load zero in the second block? Predict both partials.</p><details><summary>Check your reasoning</summary><p>Six lanes load zero. The partials are 36 and 19, and the CPU combines them to 55.</p></details></details>
 </div>`;
 export const reductionConsole='<p id="reduction-observed" role="status" hidden></p>';
 
@@ -56,7 +58,7 @@ function explanation(stage,width) {
       const participation = `All ${width} lanes participate, including padded and non-adding lanes.`;
       if (stage.distance === undefined) {
         return [
-          `At cuda.syncthreads(), each thread waits until every thread in its block arrives. ${participation}`,
+          `At cuda.syncthreads(), the lanes in this reduction all reach the same block barrier. ${participation}`,
           'Afterward, threads in this block can see the earlier shared-memory writes. A lane that adds can now read its partner’s starting value. Each block has its own barrier.',
         ];
       }

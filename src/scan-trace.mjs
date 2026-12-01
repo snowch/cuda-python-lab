@@ -11,7 +11,7 @@ export const scanMarkup=`<section class="value-trace scan-trace" aria-labelledby
   <p id="case-note" class="editor-note">Each case saves its host code and prediction. Kernel edits are shared.</p>
   <p id="scan-identity" role="status"></p>
   <div id="scan-model">
-    <p>Each of this block’s threads has a lane number. Lane <code>i</code> uses slot <code>scratch[i]</code> in the block’s 32-slot shared array. The model calculates the state from the starter code. The Console below runs the compiled program.</p>
+    <p>This starter scans one block, not a whole multi-block array. Each of this block’s threads has a lane number. Lane <code>i</code> uses slot <code>scratch[i]</code> in the block’s 32-slot shared array. Zero is the starting total before any input. At each distance, lanes first read the old scratch values into private variables; the first barrier orders those reads before writes. The second orders the writes before the next distance. The model calculates the state from the starter code. The Console below runs the compiled program.</p>
     <p>At distance 1, which slot will Lane 6 read? What has to finish before any lane can change a scratch value?</p>
     <details id="scan-check"><summary>Check your prediction</summary><p>Lane 6 reads <code>scratch[5]</code>. Every lane must finish reading the old scratch values before any lane overwrites a slot.</p></details>
     <div class="worked-example">
@@ -45,8 +45,12 @@ export const scanMarkup=`<section class="value-trace scan-trace" aria-labelledby
 export const scanPractical=`<ol id="scan-experiment">
   <li>Choose <strong>Keep flags · 7 elements</strong>. If the starter trace is hidden, use <strong>Editor tools → Restore starter</strong>. Predict the running totals, then select <strong>Run</strong> to check <code>out</code> in the Console.</li>
   <li>Select input 6 in the flag view. Subtract one from <code>out[6]</code> and compare with its destination. Then select Lane 6 in the scratch grid. Step through the three read phases and record which scratch slot it reads each time.</li>
+  <li>Keep <strong>Keep flags · 7 elements</strong>. With the starter open, change only <code>distance *= 2</code> to <code>distance *= 4</code>. Predict which contributions Lane 6 misses when distance 2 is skipped. Run and compare every output with the ordinary CPU running totals; the starter model is withdrawn for this edit. Restore <code>distance *= 2</code> and rerun. Both barriers stay in the program.</li>
   <li>Choose <strong>Weighted counts · 13 elements</strong>. Predict the last value, run, and compare <code>out[12]</code> with the CPU sum of all thirteen weights. In the trace, find the lane that writes the final total.</li>
-</ol>`;
+  <li>On paper, try flags [1, 0, 1, 0, 1]. Predict the inclusive and exclusive totals and the destination of each kept input.</li>
+</ol>
+<details><summary>Check the new flags</summary><p>Inclusive [1, 1, 2, 2, 3]; exclusive [0, 1, 1, 2, 2]. Kept indices 0, 2 and 4 have destinations 0, 1 and 2. Each destination is unique and preserves input order. This is the one-block model; a multi-block scan needs additional coordination.</p></details>
+<p class="editor-note">The model shows read/write dependencies, not observed scheduling or GPU time.</p>`;
 
 export const scanConsole='<p id="scan-observed" role="status" hidden></p>';
 

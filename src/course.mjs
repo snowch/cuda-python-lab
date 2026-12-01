@@ -268,7 +268,7 @@ export const lessons = {
       "A reduction combines many values into fewer results. A CPU could add the entire input array in a loop. This kernel divides that work into blocks. Each block adds its own portion of the input to make a partial sum. Threads in a block can share values through shared memory.",
       { label: "Fill scratch before any thread reads a neighbor", from: "scratch[lane] = values[i] if i < n else 0.0",
         through: "cuda.syncthreads()" },
-      "A block barrier, written cuda.syncthreads(), makes every thread in the block wait until all have reached that line. The first barrier lets every thread finish writing its starting value. The block then adds pairs of values, with another barrier between steps. The starter uses a power-of-two block size of at most 32 threads, the size of scratch.",
+      "In this reduction every launched thread must write its scratch slot and reach the same block barrier (cuda.syncthreads()). The first barrier orders those writes before the dependent reads. The block then adds pairs of values; a barrier orders each round of writes before the next round of reads. The barrier is local to the block. The starter uses a power-of-two block size of at most 32 threads, the size of scratch.",
     ],
     predict: "What partial sum will the printed array contain for each block? What would the CPU get if it added those partials?",
     exercise: [
@@ -277,7 +277,7 @@ export const lessons = {
       "Run 19 values · partial block with the starter. Only the last three inputs belong to Block 2. Compare their sum with out[2] and explain why out-of-range threads contribute zero.",
     ],
     explain: "Lane 0 writes one partial sum for each block. A block barrier coordinates threads within a single block. To sum the whole array on the GPU, another kernel launch can reduce the partials, or a different algorithm can coordinate globally. The host can also add the returned partials.",
-    native: "In the GPU notebook, print scratch[lane] and scratch[lane + distance] just above the addition for Block 0, Lane 1, at distance four. In Appendix A, use Compute Sanitizer to see how it detects a missing barrier.",
+    native: "In the GPU notebook, print scratch[lane] and scratch[lane + distance] just above the addition for Block 0, Lane 1, at distance four. Optional: on supported NVIDIA hardware, follow the separate Appendix A Compute Sanitizer investigation. Inspect the actual report and exercised paths; a clean report does not prove all synchronization is correct, and a diagnostic is not guaranteed. Do not execute a divergent barrier variant of this lesson.",
     cases: [caseOf("full-16", "16 values · 8 threads per block", reduction(16, 8)), caseOf("tail-19", "19 values · partial block", reduction(19, 8)), caseOf("wide-39", "39 values · 32 threads", reduction(39, 32))],
   },
   histogram: {

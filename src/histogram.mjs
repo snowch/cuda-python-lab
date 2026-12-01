@@ -1,6 +1,6 @@
 import {renderPythonLines} from './editor.mjs';
 import {splitProgram} from './host-program.mjs';
-import {caseQuestion,edits,variant} from './guided-experiments.mjs';
+import {histogramProgramQuestion,edits,variant} from './guided-experiments.mjs';
 import {visualSelection} from './visual-selection.mjs';
 import {classifyHistogramOutput,histogramMapping,histogramReference,scheduleAction,startSchedule} from './histogram-model.mjs';
 
@@ -64,9 +64,11 @@ export const histogramPractical = `<div id="histogram-experiment">
   <ol>
     <li>With the starter’s atomic add, choose <strong>Balanced destinations</strong>. Predict the four counts and their total, then select <strong>Run</strong> and compare with the Console.</li>
     <li>Choose <strong>All tokens route to 2</strong>. Which bin receives every increment? Predict the counts and run again.</li>
-    <li>Keep <strong>All tokens route to 2</strong>. In <strong>Editor tools → Show target line</strong>, find the atomic add and replace that line, keeping its indentation, with <code>${plainLine}</code>. Run several times. Record the actual <code>counts[2]</code> from each run in your case notes.</li>
-    <li>Put back <code>${atomicLine}</code> and rerun. Compare the counts with the plain runs. Explain how both plain threads could write the same new value, even if your runs all counted every token.</li>
+    <li>In the two-thread model above, choose Plain increment, read and add in both threads before either writes, then write both local copies. Compare with two separate Atomic add actions. Keep <strong>All tokens route to 2</strong>. In <strong>Editor tools → Show target line</strong>, find the atomic add and replace that line, keeping its indentation, with <code>${plainLine}</code>. Predict which bin could lose updates, not a specific count. Run and record the actual four counts and total in your case notes. Repeat if desired; a single observed result does not establish every possible order.</li>
+    <li>Put back <code>${atomicLine}</code> and rerun. Predict the corrected counts from the inputs, compare all four counts and their total with the plain runs. Explain how both plain threads could write the same new value, even if your runs all counted every token.</li>
   </ol>
+  <p class="editor-note">The two-thread schedule is a chosen model; the Console shows one actual functional run. Neither measures hardware contention time.</p>
+  <details><summary>Try a new set of tokens</summary><p>For [2, 0, 2, 3, 0, 2], predict all four counts and their total with atomic add. Which bins can receive competing updates?</p><details><summary>Check your reasoning</summary><p>[2, 0, 3, 1], total 6. Bins 0 and 2 have multiple writers.</p></details></details>
 </div>`;
 
 export const histogramConsole = '<p id="histogram-observed" role="status" hidden></p>';
@@ -200,7 +202,7 @@ export function mountHistogram({find,lesson,fixture,starter,source,runState}) {
       identity=`${f.id}/${atomic}`;
     }
     if(!known)identity=undefined;
-    show('prediction-prompt',known?caseQuestion('histogram',lesson,f):'What do you expect your edited program to print?');
+    show('prediction-prompt',histogramProgramQuestion(program,starter()));
     const {busy,failure,result}=runState();
     const observation=known&&!busy&&!failure&&!result?.error&&result?.source===program&&result.caseId===f.id&&result.status==='Ran in GPGPU-Sim.'
       ? classifyHistogramOutput(result.output,reference,atomic):null;

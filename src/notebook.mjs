@@ -2,7 +2,7 @@ import {mapPrediction,vectorPrograms} from "./thread-map-model.mjs";
 import {stridePrediction, stridePrograms} from "./grid-stride-model.mjs";
 import {supportedTransfers} from "./transfer-model.mjs";
 import {transposePrediction} from "./coalescing-model.mjs";
-import {caseQuestion, edits, gatherQuestion, gatherVariant, guides, precisionQuestion, precisionVariant, softmaxQuestion, softmaxVariant, stencilQuestion, stencilVariant, syncDebugQuestion, syncDebugVariant, variant} from "./guided-experiments.mjs";
+import {caseQuestion, histogramProgramQuestion, tiledProgramQuestion, edits, gatherQuestion, gatherVariant, guides, precisionQuestion, precisionVariant, softmaxQuestion, softmaxVariant, stencilQuestion, stencilVariant, syncDebugQuestion, syncDebugVariant, variant} from "./guided-experiments.mjs";
 import {standaloneProgram} from "./host-program.mjs";
 import {migrateCudaImports} from "./source-migration.mjs";
 
@@ -142,6 +142,15 @@ This is the fixed 2 × 2 starter example, not a description of your exported pro
       : slug === "reduction" && source !== exportedStarter
         ? "**Predict the output of your exported program.** Does your edited program still produce one partial per block? Inspect its inputs, launch and synchronization before predicting its result."
         : predict(fixture);
+  if (slug === "histogram") {
+    exportedPrediction = "**Predict the output of your exported program.** " + histogramProgramQuestion(source,exportedStarter);
+  }
+  if (slug === "tiled-transpose") {
+    exportedPrediction = "**Predict the output of your exported program.** " + tiledProgramQuestion(source,exportedStarter,lesson,fixture);
+  }
+  if (slug === "scan" && source!==exportedStarter) {
+    exportedPrediction = "**Predict the output of your exported program.** What running totals do you expect your edited program to print? Compare with the ordinary CPU prefix sums.";
+  }
   if (slug === "transfers") {
     const question = transferProgram?.format==='counts'
       ? 'Predict the two logical byte counts printed by this program, then predict the final array. Count the actual copy calls rather than kernel reads and writes. The notebook checks the returned array against the starter reference; inspect the printed byte counts yourself.'
@@ -207,6 +216,12 @@ This is the fixed 2 × 2 starter example, not a description of your exported pro
     const taskPrediction = slug === "vector-add"
       ? "**Predict " + (task.after.length ? "after the edit" : "the starter") + ".** " +
         mapPrediction(vectorPrograms(catalog.cases[f.id].starter,f).get(variant(start,task.after))).question
+      : slug === "histogram" && task.id === "race"
+      ? "**Predict after the edit.** Which bins can lose updates? Record the observed counts and total; no single result is guaranteed."
+      : slug === "histogram" && task.id === "restore"
+      ? "**Predict after restoring the atomic update.** What are all four corrected counts and their total? Compare with the observation from the plain run."
+      : slug === "tiled-transpose" && task.kind === "run"
+      ? "**Predict after the requested change.** " + tiledProgramQuestion(variant(start,task.after),catalog.cases[f.id].starter,lesson,f)
       : slug === "coalescing"  && task.kind === "reason"
       ? "**Predict from addresses.** Calculate sectors from the supplied word offsets, not the program output."
       : predict(f);

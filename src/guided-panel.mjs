@@ -1,7 +1,7 @@
 import {guides, variant} from './guided-experiments.mjs';
 import {splitProgram} from './host-program.mjs';
 
-export const guidedMarkup = (optionalChoices = "") => {
+export const guidedMarkup = (optionalChoices = "", compactExperiment = false) => {
   const task = `
   <p id="task-action"></p><p id="task-evidence"></p>
   <div class="actions">
@@ -12,14 +12,15 @@ export const guidedMarkup = (optionalChoices = "") => {
   return `${optionalChoices ? "" : task}
   <details class="work-help" id="program-options"><summary id="program-options-title">About the starting program</summary>
     ${optionalChoices || '<p id="case-note">Choosing a task opens its case and saved Python. Cases share kernel edits and keep separate host code and predictions.</p>'}
-    ${optionalChoices ? task : ""}
+    ${optionalChoices && !compactExperiment ? task : ""}
     <p id="setup-status"></p>
     <div class="actions">
       <button class="button" id="prepare-task" type="button" aria-describedby="setup-status" hidden>Prepare starting program</button>
       <button class="button" id="undo-prepare" type="button" aria-describedby="setup-status" hidden>Undo preparation</button>
     </div>
   </details>
-  <p id="setup-feedback" role="status" hidden></p>`;
+  <p id="setup-feedback" role="status" hidden></p>
+  ${compactExperiment ? task : ""}`;
 };
 
 // Older undo slots contained only the visible text. A markerless legacy slot
@@ -55,7 +56,7 @@ function matches(view, target) {
   return view.source === target.program && sameOwnership(view,target);
 }
 
-export function mountGuide({slug, lesson, work, find, snapshot, selectCase, replace, reveal, active, readingTask, inline = false, choicesLabel, undoOnly = false}) {
+export function mountGuide({slug, lesson, work, find, snapshot, selectCase, replace, reveal, active, readingTask, inline = false, choicesLabel, undoOnly = false, compactExperiment = false}) {
   const tasks = undoOnly ? [] : guides[slug], select = find('guided-task');
   if(!undoOnly)select.add(new Option('Free exploration','explore'));
   for (const t of tasks) {
@@ -75,8 +76,9 @@ export function mountGuide({slug, lesson, work, find, snapshot, selectCase, repl
     start = task && variant(view.starter,task.before);
     end = task && (task.returnsStarter ? view.starter : variant(start,task.after));
     find('task-action').hidden=undoOnly;
-    find('task-line').hidden=undoOnly;
+    find('task-line').hidden=undoOnly || (compactExperiment && !task);
     find('task-action').textContent = undoOnly ? '' : task ? task.instruction ?? lesson.exercise[task.step - 1]
+      : compactExperiment ? 'Follow the experiment above for the selected case. Predict, edit if requested, then run.'
       : 'Edit and run freely. Switching cases keeps your kernel and opens that case’s host draft.';
     find('task-evidence').textContent = task?.evidence ?? '';
     const brief = find('brief-title');

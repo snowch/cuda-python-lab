@@ -1,0 +1,5570 @@
+[
+  {
+    "slug": "reduction",
+    "width": 320,
+    "theme": "light",
+    "state": "initial",
+    "task": {
+      "top": 4575.40625,
+      "bottom": 4660.90625,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 4952.46875,
+      "bottom": 5024.46875,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4831.484375,
+      "bottom": 4943.671875,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 5187.96875,
+      "bottom": 5605.96875,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 5616.359375,
+      "bottom": 5660.359375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5763.09375,
+      "bottom": 5786.09375,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4669.703125,
+      "bottom": 4740.171875,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "reduction",
+    "width": 320,
+    "theme": "light",
+    "state": "selected-task-open",
+    "task": {
+      "top": 4692.3125,
+      "bottom": 4834.8125,
+      "width": 288,
+      "height": 142.5
+    },
+    "prediction": {
+      "top": 5170.375,
+      "bottom": 5242.375,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 5049.390625,
+      "bottom": 5161.578125,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 5405.875,
+      "bottom": 5823.875,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 5834.265625,
+      "bottom": 5878.265625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5981,
+      "bottom": 6004,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4887.609375,
+      "bottom": 4958.078125,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Run 19 values · partial block with the starter. Only the last three inputs belong to Block 2. Compare their sum with out[2] and explain why out-of-range threads contribute zero.",
+    "disclosure": true,
+    "selectedTask": "tail",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "reduction",
+    "width": 320,
+    "theme": "light",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 4578.15625,
+      "bottom": 4720.65625,
+      "width": 288,
+      "height": 142.5
+    },
+    "prediction": {
+      "top": 5056.21875,
+      "bottom": 5128.21875,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4935.234375,
+      "bottom": 5047.421875,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 5291.71875,
+      "bottom": 5709.71875,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 5720.109375,
+      "bottom": 5764.109375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5866.84375,
+      "bottom": 5889.84375,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4773.453125,
+      "bottom": 4843.921875,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Run 19 values · partial block with the starter. Only the last three inputs belong to Block 2. Compare their sum with out[2] and explain why out-of-range threads contribute zero.",
+    "disclosure": false,
+    "selectedTask": "tail",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "histogram",
+    "width": 320,
+    "theme": "light",
+    "state": "initial",
+    "task": {
+      "top": 5274.921875,
+      "bottom": 5360.421875,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 5595.890625,
+      "bottom": 5667.890625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 5531,
+      "bottom": 5587.09375,
+      "width": 288,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 5831.390625,
+      "bottom": 6249.390625,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 6259.78125,
+      "bottom": 6303.78125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 6406.515625,
+      "bottom": 6429.515625,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 5369.21875,
+      "bottom": 5439.6875,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "histogram",
+    "width": 320,
+    "theme": "light",
+    "state": "selected-task-open",
+    "task": {
+      "top": 5389.078125,
+      "bottom": 5474.578125,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 5811.40625,
+      "bottom": 5883.40625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 5746.515625,
+      "bottom": 5802.609375,
+      "width": 288,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 6046.90625,
+      "bottom": 6464.90625,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 6475.296875,
+      "bottom": 6519.296875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 6622.03125,
+      "bottom": 6645.03125,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 5584.734375,
+      "bottom": 5655.203125,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Run All tokens route to 2 with the atomic starter. Compare with the four balanced counters.",
+    "disclosure": true,
+    "selectedTask": "hot",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "histogram",
+    "width": 320,
+    "theme": "light",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 5274.921875,
+      "bottom": 5360.421875,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 5697.25,
+      "bottom": 5769.25,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 5632.359375,
+      "bottom": 5688.453125,
+      "width": 288,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 5932.75,
+      "bottom": 6350.75,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 6361.140625,
+      "bottom": 6405.140625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 6507.875,
+      "bottom": 6530.875,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 5470.578125,
+      "bottom": 5541.046875,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Run All tokens route to 2 with the atomic starter. Compare with the four balanced counters.",
+    "disclosure": false,
+    "selectedTask": "hot",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "scan",
+    "width": 320,
+    "theme": "light",
+    "state": "initial",
+    "task": {
+      "top": 4919.65625,
+      "bottom": 5005.15625,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 5240.625,
+      "bottom": 5312.625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 5175.734375,
+      "bottom": 5231.828125,
+      "width": 288,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 5476.125,
+      "bottom": 5894.125,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 5904.515625,
+      "bottom": 5948.515625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 6051.25,
+      "bottom": 6074.25,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 5013.953125,
+      "bottom": 5084.421875,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "scan",
+    "width": 320,
+    "theme": "light",
+    "state": "selected-task-open",
+    "task": {
+      "top": 4563,
+      "bottom": 4705.5,
+      "width": 288,
+      "height": 142.5
+    },
+    "prediction": {
+      "top": 5013.015625,
+      "bottom": 5085.015625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4920.078125,
+      "bottom": 5004.21875,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 5248.515625,
+      "bottom": 5666.515625,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 5676.90625,
+      "bottom": 5720.90625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5823.640625,
+      "bottom": 5846.640625,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4758.296875,
+      "bottom": 4828.765625,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Run Weighted counts · 13 elements with the starter and compare the last output with the sum of the inputs. Which parts of the algorithm are the same with flags and weights?",
+    "disclosure": true,
+    "selectedTask": "weights",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "scan",
+    "width": 320,
+    "theme": "light",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 4448.84375,
+      "bottom": 4591.34375,
+      "width": 288,
+      "height": 142.5
+    },
+    "prediction": {
+      "top": 4898.859375,
+      "bottom": 4970.859375,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4805.921875,
+      "bottom": 4890.0625,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 5134.359375,
+      "bottom": 5552.359375,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 5562.75,
+      "bottom": 5606.75,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5709.484375,
+      "bottom": 5732.484375,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4644.140625,
+      "bottom": 4714.609375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Run Weighted counts · 13 elements with the starter and compare the last output with the sum of the inputs. Which parts of the algorithm are the same with flags and weights?",
+    "disclosure": false,
+    "selectedTask": "weights",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "tiled-transpose",
+    "width": 320,
+    "theme": "light",
+    "state": "initial",
+    "task": {
+      "top": 4468.796875,
+      "bottom": 4554.296875,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 4873.90625,
+      "bottom": 4945.90625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4724.875,
+      "bottom": 4865.109375,
+      "width": 288,
+      "height": 140.234375
+    },
+    "source": {
+      "top": 5109.40625,
+      "bottom": 5527.40625,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 5537.796875,
+      "bottom": 5581.796875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5684.53125,
+      "bottom": 5707.53125,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4563.09375,
+      "bottom": 4633.5625,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "tiled-transpose",
+    "width": 320,
+    "theme": "light",
+    "state": "selected-task-open",
+    "task": {
+      "top": 4582.953125,
+      "bottom": 4696.953125,
+      "width": 288,
+      "height": 114
+    },
+    "prediction": {
+      "top": 5060.5625,
+      "bottom": 5132.5625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4911.53125,
+      "bottom": 5051.765625,
+      "width": 288,
+      "height": 140.234375
+    },
+    "source": {
+      "top": 5296.0625,
+      "bottom": 5714.0625,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 5724.453125,
+      "bottom": 5768.453125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5871.1875,
+      "bottom": 5894.1875,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4749.75,
+      "bottom": 4820.21875,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Run 11 rows × 13 columns with the starter. Check the output and locate the last index (12, 10) in the transposed result.",
+    "disclosure": true,
+    "selectedTask": "edges",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "tiled-transpose",
+    "width": 320,
+    "theme": "light",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 4468.796875,
+      "bottom": 4582.796875,
+      "width": 288,
+      "height": 114
+    },
+    "prediction": {
+      "top": 4946.40625,
+      "bottom": 5018.40625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4797.375,
+      "bottom": 4937.609375,
+      "width": 288,
+      "height": 140.234375
+    },
+    "source": {
+      "top": 5181.90625,
+      "bottom": 5599.90625,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 5610.296875,
+      "bottom": 5654.296875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5757.03125,
+      "bottom": 5780.03125,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4635.59375,
+      "bottom": 4706.0625,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Run 11 rows × 13 columns with the starter. Check the output and locate the last index (12, 10) in the transposed result.",
+    "disclosure": false,
+    "selectedTask": "edges",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "reduction",
+    "width": 320,
+    "theme": "dark",
+    "state": "initial",
+    "task": {
+      "top": 4575.40625,
+      "bottom": 4660.90625,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 4952.46875,
+      "bottom": 5024.46875,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4831.484375,
+      "bottom": 4943.671875,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 5187.96875,
+      "bottom": 5605.96875,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 5616.359375,
+      "bottom": 5660.359375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5763.09375,
+      "bottom": 5786.09375,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4669.703125,
+      "bottom": 4740.171875,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "reduction",
+    "width": 320,
+    "theme": "dark",
+    "state": "selected-task-open",
+    "task": {
+      "top": 4692.3125,
+      "bottom": 4834.8125,
+      "width": 288,
+      "height": 142.5
+    },
+    "prediction": {
+      "top": 5170.375,
+      "bottom": 5242.375,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 5049.390625,
+      "bottom": 5161.578125,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 5405.875,
+      "bottom": 5823.875,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 5834.265625,
+      "bottom": 5878.265625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5981,
+      "bottom": 6004,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4887.609375,
+      "bottom": 4958.078125,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Run 19 values · partial block with the starter. Only the last three inputs belong to Block 2. Compare their sum with out[2] and explain why out-of-range threads contribute zero.",
+    "disclosure": true,
+    "selectedTask": "tail",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "reduction",
+    "width": 320,
+    "theme": "dark",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 4578.15625,
+      "bottom": 4720.65625,
+      "width": 288,
+      "height": 142.5
+    },
+    "prediction": {
+      "top": 5056.21875,
+      "bottom": 5128.21875,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4935.234375,
+      "bottom": 5047.421875,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 5291.71875,
+      "bottom": 5709.71875,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 5720.109375,
+      "bottom": 5764.109375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5866.84375,
+      "bottom": 5889.84375,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4773.453125,
+      "bottom": 4843.921875,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Run 19 values · partial block with the starter. Only the last three inputs belong to Block 2. Compare their sum with out[2] and explain why out-of-range threads contribute zero.",
+    "disclosure": false,
+    "selectedTask": "tail",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "histogram",
+    "width": 320,
+    "theme": "dark",
+    "state": "initial",
+    "task": {
+      "top": 5274.921875,
+      "bottom": 5360.421875,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 5595.890625,
+      "bottom": 5667.890625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 5531,
+      "bottom": 5587.09375,
+      "width": 288,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 5831.390625,
+      "bottom": 6249.390625,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 6259.78125,
+      "bottom": 6303.78125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 6406.515625,
+      "bottom": 6429.515625,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 5369.21875,
+      "bottom": 5439.6875,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "histogram",
+    "width": 320,
+    "theme": "dark",
+    "state": "selected-task-open",
+    "task": {
+      "top": 5389.078125,
+      "bottom": 5474.578125,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 5811.40625,
+      "bottom": 5883.40625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 5746.515625,
+      "bottom": 5802.609375,
+      "width": 288,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 6046.90625,
+      "bottom": 6464.90625,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 6475.296875,
+      "bottom": 6519.296875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 6622.03125,
+      "bottom": 6645.03125,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 5584.734375,
+      "bottom": 5655.203125,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Run All tokens route to 2 with the atomic starter. Compare with the four balanced counters.",
+    "disclosure": true,
+    "selectedTask": "hot",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "histogram",
+    "width": 320,
+    "theme": "dark",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 5274.921875,
+      "bottom": 5360.421875,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 5697.25,
+      "bottom": 5769.25,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 5632.359375,
+      "bottom": 5688.453125,
+      "width": 288,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 5932.75,
+      "bottom": 6350.75,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 6361.140625,
+      "bottom": 6405.140625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 6507.875,
+      "bottom": 6530.875,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 5470.578125,
+      "bottom": 5541.046875,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Run All tokens route to 2 with the atomic starter. Compare with the four balanced counters.",
+    "disclosure": false,
+    "selectedTask": "hot",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "scan",
+    "width": 320,
+    "theme": "dark",
+    "state": "initial",
+    "task": {
+      "top": 4919.65625,
+      "bottom": 5005.15625,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 5240.625,
+      "bottom": 5312.625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 5175.734375,
+      "bottom": 5231.828125,
+      "width": 288,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 5476.125,
+      "bottom": 5894.125,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 5904.515625,
+      "bottom": 5948.515625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 6051.25,
+      "bottom": 6074.25,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 5013.953125,
+      "bottom": 5084.421875,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "scan",
+    "width": 320,
+    "theme": "dark",
+    "state": "selected-task-open",
+    "task": {
+      "top": 4563,
+      "bottom": 4705.5,
+      "width": 288,
+      "height": 142.5
+    },
+    "prediction": {
+      "top": 5013.015625,
+      "bottom": 5085.015625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4920.078125,
+      "bottom": 5004.21875,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 5248.515625,
+      "bottom": 5666.515625,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 5676.90625,
+      "bottom": 5720.90625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5823.640625,
+      "bottom": 5846.640625,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4758.296875,
+      "bottom": 4828.765625,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Run Weighted counts · 13 elements with the starter and compare the last output with the sum of the inputs. Which parts of the algorithm are the same with flags and weights?",
+    "disclosure": true,
+    "selectedTask": "weights",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "scan",
+    "width": 320,
+    "theme": "dark",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 4448.84375,
+      "bottom": 4591.34375,
+      "width": 288,
+      "height": 142.5
+    },
+    "prediction": {
+      "top": 4898.859375,
+      "bottom": 4970.859375,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4805.921875,
+      "bottom": 4890.0625,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 5134.359375,
+      "bottom": 5552.359375,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 5562.75,
+      "bottom": 5606.75,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5709.484375,
+      "bottom": 5732.484375,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4644.140625,
+      "bottom": 4714.609375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Run Weighted counts · 13 elements with the starter and compare the last output with the sum of the inputs. Which parts of the algorithm are the same with flags and weights?",
+    "disclosure": false,
+    "selectedTask": "weights",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "tiled-transpose",
+    "width": 320,
+    "theme": "dark",
+    "state": "initial",
+    "task": {
+      "top": 4468.796875,
+      "bottom": 4554.296875,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 4873.90625,
+      "bottom": 4945.90625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4724.875,
+      "bottom": 4865.109375,
+      "width": 288,
+      "height": 140.234375
+    },
+    "source": {
+      "top": 5109.40625,
+      "bottom": 5527.40625,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 5537.796875,
+      "bottom": 5581.796875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5684.53125,
+      "bottom": 5707.53125,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4563.09375,
+      "bottom": 4633.5625,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "tiled-transpose",
+    "width": 320,
+    "theme": "dark",
+    "state": "selected-task-open",
+    "task": {
+      "top": 4582.953125,
+      "bottom": 4696.953125,
+      "width": 288,
+      "height": 114
+    },
+    "prediction": {
+      "top": 5060.5625,
+      "bottom": 5132.5625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4911.53125,
+      "bottom": 5051.765625,
+      "width": 288,
+      "height": 140.234375
+    },
+    "source": {
+      "top": 5296.0625,
+      "bottom": 5714.0625,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 5724.453125,
+      "bottom": 5768.453125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5871.1875,
+      "bottom": 5894.1875,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4749.75,
+      "bottom": 4820.21875,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Run 11 rows × 13 columns with the starter. Check the output and locate the last index (12, 10) in the transposed result.",
+    "disclosure": true,
+    "selectedTask": "edges",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "tiled-transpose",
+    "width": 320,
+    "theme": "dark",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 4468.796875,
+      "bottom": 4582.796875,
+      "width": 288,
+      "height": 114
+    },
+    "prediction": {
+      "top": 4946.40625,
+      "bottom": 5018.40625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4797.375,
+      "bottom": 4937.609375,
+      "width": 288,
+      "height": 140.234375
+    },
+    "source": {
+      "top": 5181.90625,
+      "bottom": 5599.90625,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 5610.296875,
+      "bottom": 5654.296875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5757.03125,
+      "bottom": 5780.03125,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4635.59375,
+      "bottom": 4706.0625,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Run 11 rows × 13 columns with the starter. Check the output and locate the last index (12, 10) in the transposed result.",
+    "disclosure": false,
+    "selectedTask": "edges",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "reduction",
+    "width": 390,
+    "theme": "light",
+    "state": "initial",
+    "task": {
+      "top": 3995.5625,
+      "bottom": 4052.5625,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 4289.609375,
+      "bottom": 4361.609375,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4196.671875,
+      "bottom": 4280.8125,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 4500.828125,
+      "bottom": 4918.828125,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 4929.21875,
+      "bottom": 4973.21875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5075.953125,
+      "bottom": 5098.953125,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4061.359375,
+      "bottom": 4105.359375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "reduction",
+    "width": 390,
+    "theme": "light",
+    "state": "selected-task-open",
+    "task": {
+      "top": 4109.71875,
+      "bottom": 4223.71875,
+      "width": 358,
+      "height": 114
+    },
+    "prediction": {
+      "top": 4476.71875,
+      "bottom": 4548.71875,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4383.78125,
+      "bottom": 4467.921875,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 4687.9375,
+      "bottom": 5105.9375,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 5116.328125,
+      "bottom": 5160.328125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5263.0625,
+      "bottom": 5286.0625,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4276.515625,
+      "bottom": 4320.515625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 19 values · partial block with the starter. Only the last three inputs belong to Block 2. Compare their sum with out[2] and explain why out-of-range threads contribute zero.",
+    "disclosure": true,
+    "selectedTask": "tail",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "reduction",
+    "width": 390,
+    "theme": "light",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 3995.5625,
+      "bottom": 4109.5625,
+      "width": 358,
+      "height": 114
+    },
+    "prediction": {
+      "top": 4362.5625,
+      "bottom": 4434.5625,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4269.625,
+      "bottom": 4353.765625,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 4573.78125,
+      "bottom": 4991.78125,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 5002.171875,
+      "bottom": 5046.171875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5148.90625,
+      "bottom": 5171.90625,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4162.359375,
+      "bottom": 4206.359375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 19 values · partial block with the starter. Only the last three inputs belong to Block 2. Compare their sum with out[2] and explain why out-of-range threads contribute zero.",
+    "disclosure": false,
+    "selectedTask": "tail",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "histogram",
+    "width": 390,
+    "theme": "light",
+    "state": "initial",
+    "task": {
+      "top": 4477.5625,
+      "bottom": 4534.5625,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 4715.515625,
+      "bottom": 4787.515625,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4650.625,
+      "bottom": 4706.71875,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 4926.734375,
+      "bottom": 5344.734375,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 5355.125,
+      "bottom": 5399.125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5501.859375,
+      "bottom": 5524.859375,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4543.359375,
+      "bottom": 4587.359375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "histogram",
+    "width": 390,
+    "theme": "light",
+    "state": "selected-task-open",
+    "task": {
+      "top": 4591.71875,
+      "bottom": 4677.21875,
+      "width": 358,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 4959.53125,
+      "bottom": 5031.53125,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4894.640625,
+      "bottom": 4950.734375,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 5170.75,
+      "bottom": 5588.75,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 5599.140625,
+      "bottom": 5643.140625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5745.875,
+      "bottom": 5768.875,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4787.375,
+      "bottom": 4831.375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run All tokens route to 2 with the atomic starter. Compare with the four balanced counters.",
+    "disclosure": true,
+    "selectedTask": "hot",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "histogram",
+    "width": 390,
+    "theme": "light",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 4477.5625,
+      "bottom": 4563.0625,
+      "width": 358,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 4845.375,
+      "bottom": 4917.375,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4780.484375,
+      "bottom": 4836.578125,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 5056.59375,
+      "bottom": 5474.59375,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 5484.984375,
+      "bottom": 5528.984375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5631.71875,
+      "bottom": 5654.71875,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4673.21875,
+      "bottom": 4717.21875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run All tokens route to 2 with the atomic starter. Compare with the four balanced counters.",
+    "disclosure": false,
+    "selectedTask": "hot",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "scan",
+    "width": 390,
+    "theme": "light",
+    "state": "initial",
+    "task": {
+      "top": 4259.265625,
+      "bottom": 4316.265625,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 4497.21875,
+      "bottom": 4569.21875,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4432.328125,
+      "bottom": 4488.421875,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 4708.4375,
+      "bottom": 5126.4375,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 5136.828125,
+      "bottom": 5180.828125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5283.5625,
+      "bottom": 5306.5625,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4325.0625,
+      "bottom": 4369.0625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "scan",
+    "width": 390,
+    "theme": "light",
+    "state": "selected-task-open",
+    "task": {
+      "top": 4089.421875,
+      "bottom": 4231.921875,
+      "width": 358,
+      "height": 142.5
+    },
+    "prediction": {
+      "top": 4512.96875,
+      "bottom": 4584.96875,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4420.03125,
+      "bottom": 4504.171875,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 4724.1875,
+      "bottom": 5142.1875,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 5152.578125,
+      "bottom": 5196.578125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5299.3125,
+      "bottom": 5322.3125,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4284.71875,
+      "bottom": 4328.71875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run Weighted counts · 13 elements with the starter and compare the last output with the sum of the inputs. Which parts of the algorithm are the same with flags and weights?",
+    "disclosure": true,
+    "selectedTask": "weights",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "scan",
+    "width": 390,
+    "theme": "light",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 3975.265625,
+      "bottom": 4117.765625,
+      "width": 358,
+      "height": 142.5
+    },
+    "prediction": {
+      "top": 4398.8125,
+      "bottom": 4470.8125,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4305.875,
+      "bottom": 4390.015625,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 4610.03125,
+      "bottom": 5028.03125,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 5038.421875,
+      "bottom": 5082.421875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5185.15625,
+      "bottom": 5208.15625,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4170.5625,
+      "bottom": 4214.5625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run Weighted counts · 13 elements with the starter and compare the last output with the sum of the inputs. Which parts of the algorithm are the same with flags and weights?",
+    "disclosure": false,
+    "selectedTask": "weights",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "tiled-transpose",
+    "width": 390,
+    "theme": "light",
+    "state": "initial",
+    "task": {
+      "top": 3854.5625,
+      "bottom": 3911.5625,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 4148.609375,
+      "bottom": 4220.609375,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4027.625,
+      "bottom": 4139.8125,
+      "width": 358,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 4359.828125,
+      "bottom": 4777.828125,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 4788.21875,
+      "bottom": 4832.21875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4934.953125,
+      "bottom": 4957.953125,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3920.359375,
+      "bottom": 3964.359375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "tiled-transpose",
+    "width": 390,
+    "theme": "light",
+    "state": "selected-task-open",
+    "task": {
+      "top": 3968.71875,
+      "bottom": 4054.21875,
+      "width": 358,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 4335.265625,
+      "bottom": 4407.265625,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4214.28125,
+      "bottom": 4326.46875,
+      "width": 358,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 4546.484375,
+      "bottom": 4964.484375,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 4974.875,
+      "bottom": 5018.875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5121.609375,
+      "bottom": 5144.609375,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4107.015625,
+      "bottom": 4151.015625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 11 rows × 13 columns with the starter. Check the output and locate the last index (12, 10) in the transposed result.",
+    "disclosure": true,
+    "selectedTask": "edges",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "tiled-transpose",
+    "width": 390,
+    "theme": "light",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 3854.5625,
+      "bottom": 3940.0625,
+      "width": 358,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 4221.109375,
+      "bottom": 4293.109375,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4100.125,
+      "bottom": 4212.3125,
+      "width": 358,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 4432.328125,
+      "bottom": 4850.328125,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 4860.71875,
+      "bottom": 4904.71875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5007.453125,
+      "bottom": 5030.453125,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3992.859375,
+      "bottom": 4036.859375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 11 rows × 13 columns with the starter. Check the output and locate the last index (12, 10) in the transposed result.",
+    "disclosure": false,
+    "selectedTask": "edges",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "reduction",
+    "width": 390,
+    "theme": "dark",
+    "state": "initial",
+    "task": {
+      "top": 3995.5625,
+      "bottom": 4052.5625,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 4289.609375,
+      "bottom": 4361.609375,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4196.671875,
+      "bottom": 4280.8125,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 4500.828125,
+      "bottom": 4918.828125,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 4929.21875,
+      "bottom": 4973.21875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5075.953125,
+      "bottom": 5098.953125,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4061.359375,
+      "bottom": 4105.359375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "reduction",
+    "width": 390,
+    "theme": "dark",
+    "state": "selected-task-open",
+    "task": {
+      "top": 4109.71875,
+      "bottom": 4223.71875,
+      "width": 358,
+      "height": 114
+    },
+    "prediction": {
+      "top": 4476.71875,
+      "bottom": 4548.71875,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4383.78125,
+      "bottom": 4467.921875,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 4687.9375,
+      "bottom": 5105.9375,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 5116.328125,
+      "bottom": 5160.328125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5263.0625,
+      "bottom": 5286.0625,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4276.515625,
+      "bottom": 4320.515625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 19 values · partial block with the starter. Only the last three inputs belong to Block 2. Compare their sum with out[2] and explain why out-of-range threads contribute zero.",
+    "disclosure": true,
+    "selectedTask": "tail",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "reduction",
+    "width": 390,
+    "theme": "dark",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 3995.5625,
+      "bottom": 4109.5625,
+      "width": 358,
+      "height": 114
+    },
+    "prediction": {
+      "top": 4362.5625,
+      "bottom": 4434.5625,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4269.625,
+      "bottom": 4353.765625,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 4573.78125,
+      "bottom": 4991.78125,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 5002.171875,
+      "bottom": 5046.171875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5148.90625,
+      "bottom": 5171.90625,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4162.359375,
+      "bottom": 4206.359375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 19 values · partial block with the starter. Only the last three inputs belong to Block 2. Compare their sum with out[2] and explain why out-of-range threads contribute zero.",
+    "disclosure": false,
+    "selectedTask": "tail",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "histogram",
+    "width": 390,
+    "theme": "dark",
+    "state": "initial",
+    "task": {
+      "top": 4477.5625,
+      "bottom": 4534.5625,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 4715.515625,
+      "bottom": 4787.515625,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4650.625,
+      "bottom": 4706.71875,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 4926.734375,
+      "bottom": 5344.734375,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 5355.125,
+      "bottom": 5399.125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5501.859375,
+      "bottom": 5524.859375,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4543.359375,
+      "bottom": 4587.359375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "histogram",
+    "width": 390,
+    "theme": "dark",
+    "state": "selected-task-open",
+    "task": {
+      "top": 4591.71875,
+      "bottom": 4677.21875,
+      "width": 358,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 4959.53125,
+      "bottom": 5031.53125,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4894.640625,
+      "bottom": 4950.734375,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 5170.75,
+      "bottom": 5588.75,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 5599.140625,
+      "bottom": 5643.140625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5745.875,
+      "bottom": 5768.875,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4787.375,
+      "bottom": 4831.375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run All tokens route to 2 with the atomic starter. Compare with the four balanced counters.",
+    "disclosure": true,
+    "selectedTask": "hot",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "histogram",
+    "width": 390,
+    "theme": "dark",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 4477.5625,
+      "bottom": 4563.0625,
+      "width": 358,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 4845.375,
+      "bottom": 4917.375,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4780.484375,
+      "bottom": 4836.578125,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 5056.59375,
+      "bottom": 5474.59375,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 5484.984375,
+      "bottom": 5528.984375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5631.71875,
+      "bottom": 5654.71875,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4673.21875,
+      "bottom": 4717.21875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run All tokens route to 2 with the atomic starter. Compare with the four balanced counters.",
+    "disclosure": false,
+    "selectedTask": "hot",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "scan",
+    "width": 390,
+    "theme": "dark",
+    "state": "initial",
+    "task": {
+      "top": 4259.265625,
+      "bottom": 4316.265625,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 4497.21875,
+      "bottom": 4569.21875,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4432.328125,
+      "bottom": 4488.421875,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 4708.4375,
+      "bottom": 5126.4375,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 5136.828125,
+      "bottom": 5180.828125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5283.5625,
+      "bottom": 5306.5625,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4325.0625,
+      "bottom": 4369.0625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "scan",
+    "width": 390,
+    "theme": "dark",
+    "state": "selected-task-open",
+    "task": {
+      "top": 4089.421875,
+      "bottom": 4231.921875,
+      "width": 358,
+      "height": 142.5
+    },
+    "prediction": {
+      "top": 4512.96875,
+      "bottom": 4584.96875,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4420.03125,
+      "bottom": 4504.171875,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 4724.1875,
+      "bottom": 5142.1875,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 5152.578125,
+      "bottom": 5196.578125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5299.3125,
+      "bottom": 5322.3125,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4284.71875,
+      "bottom": 4328.71875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run Weighted counts · 13 elements with the starter and compare the last output with the sum of the inputs. Which parts of the algorithm are the same with flags and weights?",
+    "disclosure": true,
+    "selectedTask": "weights",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "scan",
+    "width": 390,
+    "theme": "dark",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 3975.265625,
+      "bottom": 4117.765625,
+      "width": 358,
+      "height": 142.5
+    },
+    "prediction": {
+      "top": 4398.8125,
+      "bottom": 4470.8125,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4305.875,
+      "bottom": 4390.015625,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 4610.03125,
+      "bottom": 5028.03125,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 5038.421875,
+      "bottom": 5082.421875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5185.15625,
+      "bottom": 5208.15625,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4170.5625,
+      "bottom": 4214.5625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run Weighted counts · 13 elements with the starter and compare the last output with the sum of the inputs. Which parts of the algorithm are the same with flags and weights?",
+    "disclosure": false,
+    "selectedTask": "weights",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "tiled-transpose",
+    "width": 390,
+    "theme": "dark",
+    "state": "initial",
+    "task": {
+      "top": 3854.5625,
+      "bottom": 3911.5625,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 4148.609375,
+      "bottom": 4220.609375,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4027.625,
+      "bottom": 4139.8125,
+      "width": 358,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 4359.828125,
+      "bottom": 4777.828125,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 4788.21875,
+      "bottom": 4832.21875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4934.953125,
+      "bottom": 4957.953125,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3920.359375,
+      "bottom": 3964.359375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "tiled-transpose",
+    "width": 390,
+    "theme": "dark",
+    "state": "selected-task-open",
+    "task": {
+      "top": 3968.71875,
+      "bottom": 4054.21875,
+      "width": 358,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 4335.265625,
+      "bottom": 4407.265625,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4214.28125,
+      "bottom": 4326.46875,
+      "width": 358,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 4546.484375,
+      "bottom": 4964.484375,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 4974.875,
+      "bottom": 5018.875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5121.609375,
+      "bottom": 5144.609375,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4107.015625,
+      "bottom": 4151.015625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 11 rows × 13 columns with the starter. Check the output and locate the last index (12, 10) in the transposed result.",
+    "disclosure": true,
+    "selectedTask": "edges",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "tiled-transpose",
+    "width": 390,
+    "theme": "dark",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 3854.5625,
+      "bottom": 3940.0625,
+      "width": 358,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 4221.109375,
+      "bottom": 4293.109375,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4100.125,
+      "bottom": 4212.3125,
+      "width": 358,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 4432.328125,
+      "bottom": 4850.328125,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 4860.71875,
+      "bottom": 4904.71875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5007.453125,
+      "bottom": 5030.453125,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3992.859375,
+      "bottom": 4036.859375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 11 rows × 13 columns with the starter. Check the output and locate the last index (12, 10) in the transposed result.",
+    "disclosure": false,
+    "selectedTask": "edges",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "reduction",
+    "width": 820,
+    "theme": "light",
+    "state": "initial",
+    "task": {
+      "top": 2591.1875,
+      "bottom": 2619.6875,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2800.640625,
+      "bottom": 2872.640625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2735.75,
+      "bottom": 2791.84375,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3011.859375,
+      "bottom": 3429.859375,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3440.25,
+      "bottom": 3484.25,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3517.25,
+      "bottom": 3540.25,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2628.484375,
+      "bottom": 2672.484375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "reduction",
+    "width": 820,
+    "theme": "light",
+    "state": "selected-task-open",
+    "task": {
+      "top": 2705.34375,
+      "bottom": 2762.34375,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2987.296875,
+      "bottom": 3059.296875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2922.40625,
+      "bottom": 2978.5,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3198.515625,
+      "bottom": 3616.515625,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3626.90625,
+      "bottom": 3670.90625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3703.90625,
+      "bottom": 3726.90625,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2815.140625,
+      "bottom": 2859.140625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 19 values · partial block with the starter. Only the last three inputs belong to Block 2. Compare their sum with out[2] and explain why out-of-range threads contribute zero.",
+    "disclosure": true,
+    "selectedTask": "tail",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "reduction",
+    "width": 820,
+    "theme": "light",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 2591.1875,
+      "bottom": 2648.1875,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2873.140625,
+      "bottom": 2945.140625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2808.25,
+      "bottom": 2864.34375,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3084.359375,
+      "bottom": 3502.359375,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3512.75,
+      "bottom": 3556.75,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3589.75,
+      "bottom": 3612.75,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2700.984375,
+      "bottom": 2744.984375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 19 values · partial block with the starter. Only the last three inputs belong to Block 2. Compare their sum with out[2] and explain why out-of-range threads contribute zero.",
+    "disclosure": false,
+    "selectedTask": "tail",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "histogram",
+    "width": 820,
+    "theme": "light",
+    "state": "initial",
+    "task": {
+      "top": 2951.109375,
+      "bottom": 2979.609375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3132.515625,
+      "bottom": 3204.515625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3095.671875,
+      "bottom": 3123.71875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 3343.734375,
+      "bottom": 3761.734375,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3772.125,
+      "bottom": 3816.125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3849.125,
+      "bottom": 3872.125,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2988.40625,
+      "bottom": 3032.40625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "histogram",
+    "width": 820,
+    "theme": "light",
+    "state": "selected-task-open",
+    "task": {
+      "top": 3065.265625,
+      "bottom": 3093.765625,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3323.75,
+      "bottom": 3395.75,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3286.90625,
+      "bottom": 3314.953125,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 3534.96875,
+      "bottom": 3952.96875,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3963.359375,
+      "bottom": 4007.359375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4040.359375,
+      "bottom": 4063.359375,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3179.640625,
+      "bottom": 3223.640625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run All tokens route to 2 with the atomic starter. Compare with the four balanced counters.",
+    "disclosure": true,
+    "selectedTask": "hot",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "histogram",
+    "width": 820,
+    "theme": "light",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 2951.109375,
+      "bottom": 2979.609375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3209.59375,
+      "bottom": 3281.59375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3172.75,
+      "bottom": 3200.796875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 3420.8125,
+      "bottom": 3838.8125,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3849.203125,
+      "bottom": 3893.203125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3926.203125,
+      "bottom": 3949.203125,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3065.484375,
+      "bottom": 3109.484375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run All tokens route to 2 with the atomic starter. Compare with the four balanced counters.",
+    "disclosure": false,
+    "selectedTask": "hot",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "scan",
+    "width": 820,
+    "theme": "light",
+    "state": "initial",
+    "task": {
+      "top": 2798.171875,
+      "bottom": 2826.671875,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2979.578125,
+      "bottom": 3051.578125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2942.734375,
+      "bottom": 2970.78125,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 3190.796875,
+      "bottom": 3608.796875,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3619.1875,
+      "bottom": 3663.1875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3696.1875,
+      "bottom": 3719.1875,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2835.46875,
+      "bottom": 2879.46875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "scan",
+    "width": 820,
+    "theme": "light",
+    "state": "selected-task-open",
+    "task": {
+      "top": 2682.421875,
+      "bottom": 2739.421875,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2964.375,
+      "bottom": 3036.375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2899.484375,
+      "bottom": 2955.578125,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3175.59375,
+      "bottom": 3593.59375,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3603.984375,
+      "bottom": 3647.984375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3680.984375,
+      "bottom": 3703.984375,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2792.21875,
+      "bottom": 2836.21875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run Weighted counts · 13 elements with the starter and compare the last output with the sum of the inputs. Which parts of the algorithm are the same with flags and weights?",
+    "disclosure": true,
+    "selectedTask": "weights",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "scan",
+    "width": 820,
+    "theme": "light",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 2568.265625,
+      "bottom": 2625.265625,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2850.21875,
+      "bottom": 2922.21875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2785.328125,
+      "bottom": 2841.421875,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3061.4375,
+      "bottom": 3479.4375,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3489.828125,
+      "bottom": 3533.828125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3566.828125,
+      "bottom": 3589.828125,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2678.0625,
+      "bottom": 2722.0625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run Weighted counts · 13 elements with the starter and compare the last output with the sum of the inputs. Which parts of the algorithm are the same with flags and weights?",
+    "disclosure": false,
+    "selectedTask": "weights",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "tiled-transpose",
+    "width": 820,
+    "theme": "light",
+    "state": "initial",
+    "task": {
+      "top": 2324.84375,
+      "bottom": 2353.34375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2534.296875,
+      "bottom": 2606.296875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2469.40625,
+      "bottom": 2525.5,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2745.515625,
+      "bottom": 3163.515625,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3173.90625,
+      "bottom": 3217.90625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3250.90625,
+      "bottom": 3273.90625,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2362.140625,
+      "bottom": 2406.140625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "tiled-transpose",
+    "width": 820,
+    "theme": "light",
+    "state": "selected-task-open",
+    "task": {
+      "top": 2439,
+      "bottom": 2496,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2720.953125,
+      "bottom": 2792.953125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2656.0625,
+      "bottom": 2712.15625,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2932.171875,
+      "bottom": 3350.171875,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3360.5625,
+      "bottom": 3404.5625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3437.5625,
+      "bottom": 3460.5625,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2548.796875,
+      "bottom": 2592.796875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 11 rows × 13 columns with the starter. Check the output and locate the last index (12, 10) in the transposed result.",
+    "disclosure": true,
+    "selectedTask": "edges",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "tiled-transpose",
+    "width": 820,
+    "theme": "light",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 2324.84375,
+      "bottom": 2381.84375,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2606.796875,
+      "bottom": 2678.796875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2541.90625,
+      "bottom": 2598,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2818.015625,
+      "bottom": 3236.015625,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3246.40625,
+      "bottom": 3290.40625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3323.40625,
+      "bottom": 3346.40625,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2434.640625,
+      "bottom": 2478.640625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 11 rows × 13 columns with the starter. Check the output and locate the last index (12, 10) in the transposed result.",
+    "disclosure": false,
+    "selectedTask": "edges",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "reduction",
+    "width": 820,
+    "theme": "dark",
+    "state": "initial",
+    "task": {
+      "top": 2591.1875,
+      "bottom": 2619.6875,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2800.640625,
+      "bottom": 2872.640625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2735.75,
+      "bottom": 2791.84375,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3011.859375,
+      "bottom": 3429.859375,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3440.25,
+      "bottom": 3484.25,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3517.25,
+      "bottom": 3540.25,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2628.484375,
+      "bottom": 2672.484375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "reduction",
+    "width": 820,
+    "theme": "dark",
+    "state": "selected-task-open",
+    "task": {
+      "top": 2705.34375,
+      "bottom": 2762.34375,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2987.296875,
+      "bottom": 3059.296875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2922.40625,
+      "bottom": 2978.5,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3198.515625,
+      "bottom": 3616.515625,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3626.90625,
+      "bottom": 3670.90625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3703.90625,
+      "bottom": 3726.90625,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2815.140625,
+      "bottom": 2859.140625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 19 values · partial block with the starter. Only the last three inputs belong to Block 2. Compare their sum with out[2] and explain why out-of-range threads contribute zero.",
+    "disclosure": true,
+    "selectedTask": "tail",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "reduction",
+    "width": 820,
+    "theme": "dark",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 2591.1875,
+      "bottom": 2648.1875,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2873.140625,
+      "bottom": 2945.140625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2808.25,
+      "bottom": 2864.34375,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3084.359375,
+      "bottom": 3502.359375,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3512.75,
+      "bottom": 3556.75,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3589.75,
+      "bottom": 3612.75,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2700.984375,
+      "bottom": 2744.984375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 19 values · partial block with the starter. Only the last three inputs belong to Block 2. Compare their sum with out[2] and explain why out-of-range threads contribute zero.",
+    "disclosure": false,
+    "selectedTask": "tail",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "histogram",
+    "width": 820,
+    "theme": "dark",
+    "state": "initial",
+    "task": {
+      "top": 2951.109375,
+      "bottom": 2979.609375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3132.515625,
+      "bottom": 3204.515625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3095.671875,
+      "bottom": 3123.71875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 3343.734375,
+      "bottom": 3761.734375,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3772.125,
+      "bottom": 3816.125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3849.125,
+      "bottom": 3872.125,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2988.40625,
+      "bottom": 3032.40625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "histogram",
+    "width": 820,
+    "theme": "dark",
+    "state": "selected-task-open",
+    "task": {
+      "top": 3065.265625,
+      "bottom": 3093.765625,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3323.75,
+      "bottom": 3395.75,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3286.90625,
+      "bottom": 3314.953125,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 3534.96875,
+      "bottom": 3952.96875,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3963.359375,
+      "bottom": 4007.359375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4040.359375,
+      "bottom": 4063.359375,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3179.640625,
+      "bottom": 3223.640625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run All tokens route to 2 with the atomic starter. Compare with the four balanced counters.",
+    "disclosure": true,
+    "selectedTask": "hot",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "histogram",
+    "width": 820,
+    "theme": "dark",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 2951.109375,
+      "bottom": 2979.609375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3209.59375,
+      "bottom": 3281.59375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3172.75,
+      "bottom": 3200.796875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 3420.8125,
+      "bottom": 3838.8125,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3849.203125,
+      "bottom": 3893.203125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3926.203125,
+      "bottom": 3949.203125,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3065.484375,
+      "bottom": 3109.484375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run All tokens route to 2 with the atomic starter. Compare with the four balanced counters.",
+    "disclosure": false,
+    "selectedTask": "hot",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "scan",
+    "width": 820,
+    "theme": "dark",
+    "state": "initial",
+    "task": {
+      "top": 2798.171875,
+      "bottom": 2826.671875,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2979.578125,
+      "bottom": 3051.578125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2942.734375,
+      "bottom": 2970.78125,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 3190.796875,
+      "bottom": 3608.796875,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3619.1875,
+      "bottom": 3663.1875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3696.1875,
+      "bottom": 3719.1875,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2835.46875,
+      "bottom": 2879.46875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "scan",
+    "width": 820,
+    "theme": "dark",
+    "state": "selected-task-open",
+    "task": {
+      "top": 2682.421875,
+      "bottom": 2739.421875,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2964.375,
+      "bottom": 3036.375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2899.484375,
+      "bottom": 2955.578125,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3175.59375,
+      "bottom": 3593.59375,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3603.984375,
+      "bottom": 3647.984375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3680.984375,
+      "bottom": 3703.984375,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2792.21875,
+      "bottom": 2836.21875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run Weighted counts · 13 elements with the starter and compare the last output with the sum of the inputs. Which parts of the algorithm are the same with flags and weights?",
+    "disclosure": true,
+    "selectedTask": "weights",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "scan",
+    "width": 820,
+    "theme": "dark",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 2568.265625,
+      "bottom": 2625.265625,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2850.21875,
+      "bottom": 2922.21875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2785.328125,
+      "bottom": 2841.421875,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3061.4375,
+      "bottom": 3479.4375,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3489.828125,
+      "bottom": 3533.828125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3566.828125,
+      "bottom": 3589.828125,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2678.0625,
+      "bottom": 2722.0625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run Weighted counts · 13 elements with the starter and compare the last output with the sum of the inputs. Which parts of the algorithm are the same with flags and weights?",
+    "disclosure": false,
+    "selectedTask": "weights",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "tiled-transpose",
+    "width": 820,
+    "theme": "dark",
+    "state": "initial",
+    "task": {
+      "top": 2324.84375,
+      "bottom": 2353.34375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2534.296875,
+      "bottom": 2606.296875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2469.40625,
+      "bottom": 2525.5,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2745.515625,
+      "bottom": 3163.515625,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3173.90625,
+      "bottom": 3217.90625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3250.90625,
+      "bottom": 3273.90625,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2362.140625,
+      "bottom": 2406.140625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "tiled-transpose",
+    "width": 820,
+    "theme": "dark",
+    "state": "selected-task-open",
+    "task": {
+      "top": 2439,
+      "bottom": 2496,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2720.953125,
+      "bottom": 2792.953125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2656.0625,
+      "bottom": 2712.15625,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2932.171875,
+      "bottom": 3350.171875,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3360.5625,
+      "bottom": 3404.5625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3437.5625,
+      "bottom": 3460.5625,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2548.796875,
+      "bottom": 2592.796875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 11 rows × 13 columns with the starter. Check the output and locate the last index (12, 10) in the transposed result.",
+    "disclosure": true,
+    "selectedTask": "edges",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "tiled-transpose",
+    "width": 820,
+    "theme": "dark",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 2324.84375,
+      "bottom": 2381.84375,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2606.796875,
+      "bottom": 2678.796875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2541.90625,
+      "bottom": 2598,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2818.015625,
+      "bottom": 3236.015625,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3246.40625,
+      "bottom": 3290.40625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3323.40625,
+      "bottom": 3346.40625,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2434.640625,
+      "bottom": 2478.640625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 11 rows × 13 columns with the starter. Check the output and locate the last index (12, 10) in the transposed result.",
+    "disclosure": false,
+    "selectedTask": "edges",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "reduction",
+    "width": 1440,
+    "theme": "light",
+    "state": "initial",
+    "task": {
+      "top": 2555.46875,
+      "bottom": 2583.96875,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2764.921875,
+      "bottom": 2836.921875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2700.03125,
+      "bottom": 2756.125,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2976.140625,
+      "bottom": 3394.140625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3404.53125,
+      "bottom": 3448.53125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3481.53125,
+      "bottom": 3504.53125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2592.765625,
+      "bottom": 2636.765625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "reduction",
+    "width": 1440,
+    "theme": "light",
+    "state": "selected-task-open",
+    "task": {
+      "top": 2669.625,
+      "bottom": 2726.625,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2951.578125,
+      "bottom": 3023.578125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2886.6875,
+      "bottom": 2942.78125,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3162.796875,
+      "bottom": 3580.796875,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3591.1875,
+      "bottom": 3635.1875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3668.1875,
+      "bottom": 3691.1875,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2779.421875,
+      "bottom": 2823.421875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 19 values · partial block with the starter. Only the last three inputs belong to Block 2. Compare their sum with out[2] and explain why out-of-range threads contribute zero.",
+    "disclosure": true,
+    "selectedTask": "tail",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "reduction",
+    "width": 1440,
+    "theme": "light",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 2555.46875,
+      "bottom": 2612.46875,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2837.421875,
+      "bottom": 2909.421875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2772.53125,
+      "bottom": 2828.625,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3048.640625,
+      "bottom": 3466.640625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3477.03125,
+      "bottom": 3521.03125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3554.03125,
+      "bottom": 3577.03125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2665.265625,
+      "bottom": 2709.265625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 19 values · partial block with the starter. Only the last three inputs belong to Block 2. Compare their sum with out[2] and explain why out-of-range threads contribute zero.",
+    "disclosure": false,
+    "selectedTask": "tail",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "histogram",
+    "width": 1440,
+    "theme": "light",
+    "state": "initial",
+    "task": {
+      "top": 2972.296875,
+      "bottom": 3000.796875,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3153.703125,
+      "bottom": 3225.703125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3116.859375,
+      "bottom": 3144.90625,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 3364.921875,
+      "bottom": 3782.921875,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3793.3125,
+      "bottom": 3837.3125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3870.3125,
+      "bottom": 3893.3125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3009.59375,
+      "bottom": 3053.59375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "histogram",
+    "width": 1440,
+    "theme": "light",
+    "state": "selected-task-open",
+    "task": {
+      "top": 3086.453125,
+      "bottom": 3114.953125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3344.9375,
+      "bottom": 3416.9375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3308.09375,
+      "bottom": 3336.140625,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 3556.15625,
+      "bottom": 3974.15625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3984.546875,
+      "bottom": 4028.546875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4061.546875,
+      "bottom": 4084.546875,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3200.828125,
+      "bottom": 3244.828125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run All tokens route to 2 with the atomic starter. Compare with the four balanced counters.",
+    "disclosure": true,
+    "selectedTask": "hot",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "histogram",
+    "width": 1440,
+    "theme": "light",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 2972.296875,
+      "bottom": 3000.796875,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3230.78125,
+      "bottom": 3302.78125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3193.9375,
+      "bottom": 3221.984375,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 3442,
+      "bottom": 3860,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3870.390625,
+      "bottom": 3914.390625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3947.390625,
+      "bottom": 3970.390625,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3086.671875,
+      "bottom": 3130.671875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run All tokens route to 2 with the atomic starter. Compare with the four balanced counters.",
+    "disclosure": false,
+    "selectedTask": "hot",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "scan",
+    "width": 1440,
+    "theme": "light",
+    "state": "initial",
+    "task": {
+      "top": 2728.78125,
+      "bottom": 2757.28125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2910.1875,
+      "bottom": 2982.1875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2873.34375,
+      "bottom": 2901.390625,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 3121.40625,
+      "bottom": 3539.40625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3549.796875,
+      "bottom": 3593.796875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3626.796875,
+      "bottom": 3649.796875,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2766.078125,
+      "bottom": 2810.078125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "scan",
+    "width": 1440,
+    "theme": "light",
+    "state": "selected-task-open",
+    "task": {
+      "top": 2641.078125,
+      "bottom": 2698.078125,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2923.03125,
+      "bottom": 2995.03125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2858.140625,
+      "bottom": 2914.234375,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3134.25,
+      "bottom": 3552.25,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3562.640625,
+      "bottom": 3606.640625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3639.640625,
+      "bottom": 3662.640625,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2750.875,
+      "bottom": 2794.875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run Weighted counts · 13 elements with the starter and compare the last output with the sum of the inputs. Which parts of the algorithm are the same with flags and weights?",
+    "disclosure": true,
+    "selectedTask": "weights",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "scan",
+    "width": 1440,
+    "theme": "light",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 2526.921875,
+      "bottom": 2583.921875,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2808.875,
+      "bottom": 2880.875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2743.984375,
+      "bottom": 2800.078125,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3020.09375,
+      "bottom": 3438.09375,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3448.484375,
+      "bottom": 3492.484375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3525.484375,
+      "bottom": 3548.484375,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2636.71875,
+      "bottom": 2680.71875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run Weighted counts · 13 elements with the starter and compare the last output with the sum of the inputs. Which parts of the algorithm are the same with flags and weights?",
+    "disclosure": false,
+    "selectedTask": "weights",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "tiled-transpose",
+    "width": 1440,
+    "theme": "light",
+    "state": "initial",
+    "task": {
+      "top": 2365.984375,
+      "bottom": 2394.484375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2575.4375,
+      "bottom": 2647.4375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2510.546875,
+      "bottom": 2566.640625,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2786.65625,
+      "bottom": 3204.65625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3215.046875,
+      "bottom": 3259.046875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3292.046875,
+      "bottom": 3315.046875,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2403.28125,
+      "bottom": 2447.28125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "tiled-transpose",
+    "width": 1440,
+    "theme": "light",
+    "state": "selected-task-open",
+    "task": {
+      "top": 2480.140625,
+      "bottom": 2537.140625,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2762.09375,
+      "bottom": 2834.09375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2697.203125,
+      "bottom": 2753.296875,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2973.3125,
+      "bottom": 3391.3125,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3401.703125,
+      "bottom": 3445.703125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3478.703125,
+      "bottom": 3501.703125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2589.9375,
+      "bottom": 2633.9375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 11 rows × 13 columns with the starter. Check the output and locate the last index (12, 10) in the transposed result.",
+    "disclosure": true,
+    "selectedTask": "edges",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "tiled-transpose",
+    "width": 1440,
+    "theme": "light",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 2365.984375,
+      "bottom": 2422.984375,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2647.9375,
+      "bottom": 2719.9375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2583.046875,
+      "bottom": 2639.140625,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2859.15625,
+      "bottom": 3277.15625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3287.546875,
+      "bottom": 3331.546875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3364.546875,
+      "bottom": 3387.546875,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2475.78125,
+      "bottom": 2519.78125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 11 rows × 13 columns with the starter. Check the output and locate the last index (12, 10) in the transposed result.",
+    "disclosure": false,
+    "selectedTask": "edges",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "reduction",
+    "width": 1440,
+    "theme": "dark",
+    "state": "initial",
+    "task": {
+      "top": 2555.46875,
+      "bottom": 2583.96875,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2764.921875,
+      "bottom": 2836.921875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2700.03125,
+      "bottom": 2756.125,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2976.140625,
+      "bottom": 3394.140625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3404.53125,
+      "bottom": 3448.53125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3481.53125,
+      "bottom": 3504.53125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2592.765625,
+      "bottom": 2636.765625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "reduction",
+    "width": 1440,
+    "theme": "dark",
+    "state": "selected-task-open",
+    "task": {
+      "top": 2669.625,
+      "bottom": 2726.625,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2951.578125,
+      "bottom": 3023.578125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2886.6875,
+      "bottom": 2942.78125,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3162.796875,
+      "bottom": 3580.796875,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3591.1875,
+      "bottom": 3635.1875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3668.1875,
+      "bottom": 3691.1875,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2779.421875,
+      "bottom": 2823.421875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 19 values · partial block with the starter. Only the last three inputs belong to Block 2. Compare their sum with out[2] and explain why out-of-range threads contribute zero.",
+    "disclosure": true,
+    "selectedTask": "tail",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "reduction",
+    "width": 1440,
+    "theme": "dark",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 2555.46875,
+      "bottom": 2612.46875,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2837.421875,
+      "bottom": 2909.421875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2772.53125,
+      "bottom": 2828.625,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3048.640625,
+      "bottom": 3466.640625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3477.03125,
+      "bottom": 3521.03125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3554.03125,
+      "bottom": 3577.03125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2665.265625,
+      "bottom": 2709.265625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 19 values · partial block with the starter. Only the last three inputs belong to Block 2. Compare their sum with out[2] and explain why out-of-range threads contribute zero.",
+    "disclosure": false,
+    "selectedTask": "tail",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "histogram",
+    "width": 1440,
+    "theme": "dark",
+    "state": "initial",
+    "task": {
+      "top": 2972.296875,
+      "bottom": 3000.796875,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3153.703125,
+      "bottom": 3225.703125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3116.859375,
+      "bottom": 3144.90625,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 3364.921875,
+      "bottom": 3782.921875,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3793.3125,
+      "bottom": 3837.3125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3870.3125,
+      "bottom": 3893.3125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3009.59375,
+      "bottom": 3053.59375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "histogram",
+    "width": 1440,
+    "theme": "dark",
+    "state": "selected-task-open",
+    "task": {
+      "top": 3086.453125,
+      "bottom": 3114.953125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3344.9375,
+      "bottom": 3416.9375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3308.09375,
+      "bottom": 3336.140625,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 3556.15625,
+      "bottom": 3974.15625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3984.546875,
+      "bottom": 4028.546875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4061.546875,
+      "bottom": 4084.546875,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3200.828125,
+      "bottom": 3244.828125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run All tokens route to 2 with the atomic starter. Compare with the four balanced counters.",
+    "disclosure": true,
+    "selectedTask": "hot",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "histogram",
+    "width": 1440,
+    "theme": "dark",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 2972.296875,
+      "bottom": 3000.796875,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3230.78125,
+      "bottom": 3302.78125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3193.9375,
+      "bottom": 3221.984375,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 3442,
+      "bottom": 3860,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3870.390625,
+      "bottom": 3914.390625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3947.390625,
+      "bottom": 3970.390625,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3086.671875,
+      "bottom": 3130.671875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run All tokens route to 2 with the atomic starter. Compare with the four balanced counters.",
+    "disclosure": false,
+    "selectedTask": "hot",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "scan",
+    "width": 1440,
+    "theme": "dark",
+    "state": "initial",
+    "task": {
+      "top": 2728.78125,
+      "bottom": 2757.28125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2910.1875,
+      "bottom": 2982.1875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2873.34375,
+      "bottom": 2901.390625,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 3121.40625,
+      "bottom": 3539.40625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3549.796875,
+      "bottom": 3593.796875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3626.796875,
+      "bottom": 3649.796875,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2766.078125,
+      "bottom": 2810.078125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "scan",
+    "width": 1440,
+    "theme": "dark",
+    "state": "selected-task-open",
+    "task": {
+      "top": 2641.078125,
+      "bottom": 2698.078125,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2923.03125,
+      "bottom": 2995.03125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2858.140625,
+      "bottom": 2914.234375,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3134.25,
+      "bottom": 3552.25,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3562.640625,
+      "bottom": 3606.640625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3639.640625,
+      "bottom": 3662.640625,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2750.875,
+      "bottom": 2794.875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run Weighted counts · 13 elements with the starter and compare the last output with the sum of the inputs. Which parts of the algorithm are the same with flags and weights?",
+    "disclosure": true,
+    "selectedTask": "weights",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "scan",
+    "width": 1440,
+    "theme": "dark",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 2526.921875,
+      "bottom": 2583.921875,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2808.875,
+      "bottom": 2880.875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2743.984375,
+      "bottom": 2800.078125,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3020.09375,
+      "bottom": 3438.09375,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3448.484375,
+      "bottom": 3492.484375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3525.484375,
+      "bottom": 3548.484375,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2636.71875,
+      "bottom": 2680.71875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run Weighted counts · 13 elements with the starter and compare the last output with the sum of the inputs. Which parts of the algorithm are the same with flags and weights?",
+    "disclosure": false,
+    "selectedTask": "weights",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "tiled-transpose",
+    "width": 1440,
+    "theme": "dark",
+    "state": "initial",
+    "task": {
+      "top": 2365.984375,
+      "bottom": 2394.484375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2575.4375,
+      "bottom": 2647.4375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2510.546875,
+      "bottom": 2566.640625,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2786.65625,
+      "bottom": 3204.65625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3215.046875,
+      "bottom": 3259.046875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3292.046875,
+      "bottom": 3315.046875,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2403.28125,
+      "bottom": 2447.28125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "tiled-transpose",
+    "width": 1440,
+    "theme": "dark",
+    "state": "selected-task-open",
+    "task": {
+      "top": 2480.140625,
+      "bottom": 2537.140625,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2762.09375,
+      "bottom": 2834.09375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2697.203125,
+      "bottom": 2753.296875,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2973.3125,
+      "bottom": 3391.3125,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3401.703125,
+      "bottom": 3445.703125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3478.703125,
+      "bottom": 3501.703125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2589.9375,
+      "bottom": 2633.9375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 11 rows × 13 columns with the starter. Check the output and locate the last index (12, 10) in the transposed result.",
+    "disclosure": true,
+    "selectedTask": "edges",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "tiled-transpose",
+    "width": 1440,
+    "theme": "dark",
+    "state": "selected-task-closed",
+    "task": {
+      "top": 2365.984375,
+      "bottom": 2422.984375,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2647.9375,
+      "bottom": 2719.9375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2583.046875,
+      "bottom": 2639.140625,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2859.15625,
+      "bottom": 3277.15625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3287.546875,
+      "bottom": 3331.546875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3364.546875,
+      "bottom": 3387.546875,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2475.78125,
+      "bottom": 2519.78125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 11 rows × 13 columns with the starter. Check the output and locate the last index (12, 10) in the transposed result.",
+    "disclosure": false,
+    "selectedTask": "edges",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  }
+]

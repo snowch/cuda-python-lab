@@ -332,6 +332,7 @@ html{scroll-padding-top:calc(var(--course-header-height,120px) + 16px)}.course-m
 #notes-scope { margin:.35rem 0 0; }
 .prediction textarea { margin-top:.5rem; field-sizing:content; min-height:4.5rem; max-height:14rem; }
 .trace-link { border:0; padding:.45rem .15rem; background:transparent; color:var(--accent); text-decoration:underline; text-underline-offset:.2em; font:inherit; cursor:pointer; }
+#continue-to-prediction { min-height:44px; text-align:left; }
 .result-links { display:flex; flex-wrap:wrap; column-gap:1rem; }
 .result-links .trace-link { font-size:.9rem; text-align:left; }
 #console-title,#trace-title,#prediction,#guided-task,#work-status { scroll-margin-block:.5rem 1rem; }

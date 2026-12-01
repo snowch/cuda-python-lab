@@ -1,0 +1,18 @@
+{
+  "reviewedHead": "bea1b81e2a0efa433df81718e21c21d0ae4f281f",
+  "applicationAndTestsHead": "96ae3ce9983d3a2110d53d041fc8ecb17ddd3944",
+  "releaseId": "8a2b1ee7dcb4b58d0d80b5fce2b95940a35b1e46f114e1e859afbf3c53971305",
+  "releaseManifestSha256": "9c176b3f7861b6c106a32a84a522846520bec2120e857f7e824e2dccc7da7494",
+  "node": "v24.22.3",
+  "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+  "sourceHashes": {
+    "src/app.mjs": "55c95faa549a263cc95b96ab83712cd7d3819ad792682094d6b6b7ad90a98796",
+    "src/guided-panel.mjs": "0c974bf5360cb4e59c08b54fa1086b4dcee26ce256dc8595222c78e8a8f625f6",
+    "src/styles.css": "d3b98ee5be9c4c33018c8e76cd7d11e398712f4a09372f845fd9dbc1899c1205",
+    "tests/lesson-batch-two.test.mjs": "2d04d1672d1fb995f52262fadec2b53cee9a027ceb557f77fb0d0c5c9cc5905a",
+    "tests/reduction.test.mjs": "5145e6ca90f745685232caca5a0f968ab2eb3720003fdc97a08d16efb5494c55",
+    "tests/compact-experiment-support.mjs": "e94695ae987369ef9216572eb9c49c0dba0ac249b6deda3211b2293a149f4ed7",
+    "package-lock.json": "fe59ef4feea5bb7eda3bbc47156942885362c84a6f7ea27debb08f3217a6bf24",
+    "package.json": "570c3eb66140bdbbe26d7b8e543e78271e6bdc4e032374bd836db5c91ec67c84"
+  }
+}

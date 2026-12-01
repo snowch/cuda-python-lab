@@ -1,0 +1,5094 @@
+{
+  "release": "11705c651d840034ff1b90fcd6a69bdb77061701bc5fd330a5b7f079b625e435",
+  "browser": "156.0.8078.79",
+  "records": [
+    {
+      "slug": "reduction",
+      "width": 320,
+      "theme": "light",
+      "state": "initial",
+      "task": {
+        "top": 4660.484375,
+        "bottom": 4745.984375,
+        "width": 288,
+        "height": 85.5
+      },
+      "prediction": {
+        "top": 5281.6875,
+        "bottom": 5353.6875,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 5160.703125,
+        "bottom": 5272.890625,
+        "width": 288,
+        "height": 112.1875
+      },
+      "source": {
+        "top": 4651.390625,
+        "bottom": 5069.390625,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 5460.390625,
+        "bottom": 5504.390625,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5607.125,
+        "bottom": 5630.125,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 391,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    {
+      "slug": "reduction",
+      "width": 320,
+      "theme": "light",
+      "state": "selected-task-open",
+      "task": {
+        "top": 4663.234375,
+        "bottom": 4805.734375,
+        "width": 288,
+        "height": 142.5
+      },
+      "prediction": {
+        "top": 5594.6875,
+        "bottom": 5666.6875,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 5473.703125,
+        "bottom": 5585.890625,
+        "width": 288,
+        "height": 112.1875
+      },
+      "source": {
+        "top": 4964.390625,
+        "bottom": 5382.390625,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 5773.390625,
+        "bottom": 5817.390625,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5920.125,
+        "bottom": 5943.125,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run 19 values · partial block with the starter. Only the last three inputs belong to Block 2. Compare their sum with out[2] and explain why out-of-range threads contribute zero.",
+      "disclosure": true,
+      "selectedTask": "tail",
+      "selectedCase": "1",
+      "editorToRun": 391,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    {
+      "slug": "reduction",
+      "width": 320,
+      "theme": "light",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 4663.234375,
+        "bottom": 4805.734375,
+        "width": 288,
+        "height": 142.5
+      },
+      "prediction": {
+        "top": 5284.4375,
+        "bottom": 5356.4375,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 5163.453125,
+        "bottom": 5275.640625,
+        "width": 288,
+        "height": 112.1875
+      },
+      "source": {
+        "top": 4654.140625,
+        "bottom": 5072.140625,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 5463.140625,
+        "bottom": 5507.140625,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5609.875,
+        "bottom": 5632.875,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "tail",
+      "selectedCase": "1",
+      "editorToRun": 391,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    {
+      "slug": "histogram",
+      "width": 320,
+      "theme": "light",
+      "state": "initial",
+      "task": {
+        "top": 5360,
+        "bottom": 5445.5,
+        "width": 288,
+        "height": 85.5
+      },
+      "prediction": {
+        "top": 5925.109375,
+        "bottom": 5997.109375,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 5860.21875,
+        "bottom": 5916.3125,
+        "width": 288,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 5350.90625,
+        "bottom": 5768.90625,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 6103.8125,
+        "bottom": 6147.8125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 6250.546875,
+        "bottom": 6273.546875,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 334.90625,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    {
+      "slug": "histogram",
+      "width": 320,
+      "theme": "light",
+      "state": "selected-task-open",
+      "task": {
+        "top": 5360,
+        "bottom": 5445.5,
+        "width": 288,
+        "height": 85.5
+      },
+      "prediction": {
+        "top": 6231.71875,
+        "bottom": 6303.71875,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 6166.828125,
+        "bottom": 6222.921875,
+        "width": 288,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 5657.515625,
+        "bottom": 6075.515625,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 6410.421875,
+        "bottom": 6454.421875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 6557.15625,
+        "bottom": 6580.15625,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run All tokens route to 2 with the atomic starter. Compare with the four balanced counters.",
+      "disclosure": true,
+      "selectedTask": "hot",
+      "selectedCase": "1",
+      "editorToRun": 334.90625,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    {
+      "slug": "histogram",
+      "width": 320,
+      "theme": "light",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 5360,
+        "bottom": 5445.5,
+        "width": 288,
+        "height": 85.5
+      },
+      "prediction": {
+        "top": 5925.109375,
+        "bottom": 5997.109375,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 5860.21875,
+        "bottom": 5916.3125,
+        "width": 288,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 5350.90625,
+        "bottom": 5768.90625,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 6103.8125,
+        "bottom": 6147.8125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 6250.546875,
+        "bottom": 6273.546875,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "hot",
+      "selectedCase": "1",
+      "editorToRun": 334.90625,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    {
+      "slug": "scan",
+      "width": 320,
+      "theme": "light",
+      "state": "initial",
+      "task": {
+        "top": 5004.734375,
+        "bottom": 5090.234375,
+        "width": 288,
+        "height": 85.5
+      },
+      "prediction": {
+        "top": 5569.84375,
+        "bottom": 5641.84375,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 5504.953125,
+        "bottom": 5561.046875,
+        "width": 288,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 4995.640625,
+        "bottom": 5413.640625,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 5748.546875,
+        "bottom": 5792.546875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5895.28125,
+        "bottom": 5918.28125,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 334.90625,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    {
+      "slug": "scan",
+      "width": 320,
+      "theme": "light",
+      "state": "selected-task-open",
+      "task": {
+        "top": 4533.921875,
+        "bottom": 4676.421875,
+        "width": 288,
+        "height": 142.5
+      },
+      "prediction": {
+        "top": 5437.328125,
+        "bottom": 5509.328125,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 5344.390625,
+        "bottom": 5428.53125,
+        "width": 288,
+        "height": 84.140625
+      },
+      "source": {
+        "top": 4835.078125,
+        "bottom": 5253.078125,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 5616.03125,
+        "bottom": 5660.03125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5762.765625,
+        "bottom": 5785.765625,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run Weighted counts · 13 elements with the starter and compare the last output with the sum of the inputs. Which parts of the algorithm are the same with flags and weights?",
+      "disclosure": true,
+      "selectedTask": "weights",
+      "selectedCase": "1",
+      "editorToRun": 362.953125,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    {
+      "slug": "scan",
+      "width": 320,
+      "theme": "light",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 4533.921875,
+        "bottom": 4676.421875,
+        "width": 288,
+        "height": 142.5
+      },
+      "prediction": {
+        "top": 5127.078125,
+        "bottom": 5199.078125,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 5034.140625,
+        "bottom": 5118.28125,
+        "width": 288,
+        "height": 84.140625
+      },
+      "source": {
+        "top": 4524.828125,
+        "bottom": 4942.828125,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 5305.78125,
+        "bottom": 5349.78125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5452.515625,
+        "bottom": 5475.515625,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "weights",
+      "selectedCase": "1",
+      "editorToRun": 362.953125,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    {
+      "slug": "tiled-transpose",
+      "width": 320,
+      "theme": "light",
+      "state": "initial",
+      "task": {
+        "top": 4553.875,
+        "bottom": 4639.375,
+        "width": 288,
+        "height": 85.5
+      },
+      "prediction": {
+        "top": 5203.125,
+        "bottom": 5275.125,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 5054.09375,
+        "bottom": 5194.328125,
+        "width": 288,
+        "height": 140.234375
+      },
+      "source": {
+        "top": 4544.78125,
+        "bottom": 4962.78125,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 5381.828125,
+        "bottom": 5425.828125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5528.5625,
+        "bottom": 5551.5625,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 419.046875,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    {
+      "slug": "tiled-transpose",
+      "width": 320,
+      "theme": "light",
+      "state": "selected-task-open",
+      "task": {
+        "top": 4553.875,
+        "bottom": 4667.875,
+        "width": 288,
+        "height": 114
+      },
+      "prediction": {
+        "top": 5484.875,
+        "bottom": 5556.875,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 5335.84375,
+        "bottom": 5476.078125,
+        "width": 288,
+        "height": 140.234375
+      },
+      "source": {
+        "top": 4826.53125,
+        "bottom": 5244.53125,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 5663.578125,
+        "bottom": 5707.578125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5810.3125,
+        "bottom": 5833.3125,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run 11 rows × 13 columns with the starter. Check the output and locate the last index (12, 10) in the transposed result.",
+      "disclosure": true,
+      "selectedTask": "edges",
+      "selectedCase": "1",
+      "editorToRun": 419.046875,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    {
+      "slug": "tiled-transpose",
+      "width": 320,
+      "theme": "light",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 4553.875,
+        "bottom": 4667.875,
+        "width": 288,
+        "height": 114
+      },
+      "prediction": {
+        "top": 5203.125,
+        "bottom": 5275.125,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 5054.09375,
+        "bottom": 5194.328125,
+        "width": 288,
+        "height": 140.234375
+      },
+      "source": {
+        "top": 4544.78125,
+        "bottom": 4962.78125,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 5381.828125,
+        "bottom": 5425.828125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5528.5625,
+        "bottom": 5551.5625,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "edges",
+      "selectedCase": "1",
+      "editorToRun": 419.046875,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    {
+      "slug": "reduction",
+      "width": 320,
+      "theme": "dark",
+      "state": "initial",
+      "task": {
+        "top": 4660.484375,
+        "bottom": 4745.984375,
+        "width": 288,
+        "height": 85.5
+      },
+      "prediction": {
+        "top": 5281.6875,
+        "bottom": 5353.6875,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 5160.703125,
+        "bottom": 5272.890625,
+        "width": 288,
+        "height": 112.1875
+      },
+      "source": {
+        "top": 4651.390625,
+        "bottom": 5069.390625,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 5460.390625,
+        "bottom": 5504.390625,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5607.125,
+        "bottom": 5630.125,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 391,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    {
+      "slug": "reduction",
+      "width": 320,
+      "theme": "dark",
+      "state": "selected-task-open",
+      "task": {
+        "top": 4663.234375,
+        "bottom": 4805.734375,
+        "width": 288,
+        "height": 142.5
+      },
+      "prediction": {
+        "top": 5594.6875,
+        "bottom": 5666.6875,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 5473.703125,
+        "bottom": 5585.890625,
+        "width": 288,
+        "height": 112.1875
+      },
+      "source": {
+        "top": 4964.390625,
+        "bottom": 5382.390625,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 5773.390625,
+        "bottom": 5817.390625,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5920.125,
+        "bottom": 5943.125,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run 19 values · partial block with the starter. Only the last three inputs belong to Block 2. Compare their sum with out[2] and explain why out-of-range threads contribute zero.",
+      "disclosure": true,
+      "selectedTask": "tail",
+      "selectedCase": "1",
+      "editorToRun": 391,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    {
+      "slug": "reduction",
+      "width": 320,
+      "theme": "dark",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 4663.234375,
+        "bottom": 4805.734375,
+        "width": 288,
+        "height": 142.5
+      },
+      "prediction": {
+        "top": 5284.4375,
+        "bottom": 5356.4375,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 5163.453125,
+        "bottom": 5275.640625,
+        "width": 288,
+        "height": 112.1875
+      },
+      "source": {
+        "top": 4654.140625,
+        "bottom": 5072.140625,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 5463.140625,
+        "bottom": 5507.140625,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5609.875,
+        "bottom": 5632.875,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "tail",
+      "selectedCase": "1",
+      "editorToRun": 391,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    {
+      "slug": "histogram",
+      "width": 320,
+      "theme": "dark",
+      "state": "initial",
+      "task": {
+        "top": 5360,
+        "bottom": 5445.5,
+        "width": 288,
+        "height": 85.5
+      },
+      "prediction": {
+        "top": 5925.109375,
+        "bottom": 5997.109375,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 5860.21875,
+        "bottom": 5916.3125,
+        "width": 288,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 5350.90625,
+        "bottom": 5768.90625,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 6103.8125,
+        "bottom": 6147.8125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 6250.546875,
+        "bottom": 6273.546875,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 334.90625,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    {
+      "slug": "histogram",
+      "width": 320,
+      "theme": "dark",
+      "state": "selected-task-open",
+      "task": {
+        "top": 5360,
+        "bottom": 5445.5,
+        "width": 288,
+        "height": 85.5
+      },
+      "prediction": {
+        "top": 6231.71875,
+        "bottom": 6303.71875,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 6166.828125,
+        "bottom": 6222.921875,
+        "width": 288,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 5657.515625,
+        "bottom": 6075.515625,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 6410.421875,
+        "bottom": 6454.421875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 6557.15625,
+        "bottom": 6580.15625,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run All tokens route to 2 with the atomic starter. Compare with the four balanced counters.",
+      "disclosure": true,
+      "selectedTask": "hot",
+      "selectedCase": "1",
+      "editorToRun": 334.90625,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    {
+      "slug": "histogram",
+      "width": 320,
+      "theme": "dark",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 5360,
+        "bottom": 5445.5,
+        "width": 288,
+        "height": 85.5
+      },
+      "prediction": {
+        "top": 5925.109375,
+        "bottom": 5997.109375,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 5860.21875,
+        "bottom": 5916.3125,
+        "width": 288,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 5350.90625,
+        "bottom": 5768.90625,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 6103.8125,
+        "bottom": 6147.8125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 6250.546875,
+        "bottom": 6273.546875,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "hot",
+      "selectedCase": "1",
+      "editorToRun": 334.90625,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    {
+      "slug": "scan",
+      "width": 320,
+      "theme": "dark",
+      "state": "initial",
+      "task": {
+        "top": 5004.734375,
+        "bottom": 5090.234375,
+        "width": 288,
+        "height": 85.5
+      },
+      "prediction": {
+        "top": 5569.84375,
+        "bottom": 5641.84375,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 5504.953125,
+        "bottom": 5561.046875,
+        "width": 288,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 4995.640625,
+        "bottom": 5413.640625,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 5748.546875,
+        "bottom": 5792.546875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5895.28125,
+        "bottom": 5918.28125,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 334.90625,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    {
+      "slug": "scan",
+      "width": 320,
+      "theme": "dark",
+      "state": "selected-task-open",
+      "task": {
+        "top": 4533.921875,
+        "bottom": 4676.421875,
+        "width": 288,
+        "height": 142.5
+      },
+      "prediction": {
+        "top": 5437.328125,
+        "bottom": 5509.328125,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 5344.390625,
+        "bottom": 5428.53125,
+        "width": 288,
+        "height": 84.140625
+      },
+      "source": {
+        "top": 4835.078125,
+        "bottom": 5253.078125,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 5616.03125,
+        "bottom": 5660.03125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5762.765625,
+        "bottom": 5785.765625,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run Weighted counts · 13 elements with the starter and compare the last output with the sum of the inputs. Which parts of the algorithm are the same with flags and weights?",
+      "disclosure": true,
+      "selectedTask": "weights",
+      "selectedCase": "1",
+      "editorToRun": 362.953125,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    {
+      "slug": "scan",
+      "width": 320,
+      "theme": "dark",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 4533.921875,
+        "bottom": 4676.421875,
+        "width": 288,
+        "height": 142.5
+      },
+      "prediction": {
+        "top": 5127.078125,
+        "bottom": 5199.078125,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 5034.140625,
+        "bottom": 5118.28125,
+        "width": 288,
+        "height": 84.140625
+      },
+      "source": {
+        "top": 4524.828125,
+        "bottom": 4942.828125,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 5305.78125,
+        "bottom": 5349.78125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5452.515625,
+        "bottom": 5475.515625,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "weights",
+      "selectedCase": "1",
+      "editorToRun": 362.953125,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    {
+      "slug": "tiled-transpose",
+      "width": 320,
+      "theme": "dark",
+      "state": "initial",
+      "task": {
+        "top": 4553.875,
+        "bottom": 4639.375,
+        "width": 288,
+        "height": 85.5
+      },
+      "prediction": {
+        "top": 5203.125,
+        "bottom": 5275.125,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 5054.09375,
+        "bottom": 5194.328125,
+        "width": 288,
+        "height": 140.234375
+      },
+      "source": {
+        "top": 4544.78125,
+        "bottom": 4962.78125,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 5381.828125,
+        "bottom": 5425.828125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5528.5625,
+        "bottom": 5551.5625,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 419.046875,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    {
+      "slug": "tiled-transpose",
+      "width": 320,
+      "theme": "dark",
+      "state": "selected-task-open",
+      "task": {
+        "top": 4553.875,
+        "bottom": 4667.875,
+        "width": 288,
+        "height": 114
+      },
+      "prediction": {
+        "top": 5484.875,
+        "bottom": 5556.875,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 5335.84375,
+        "bottom": 5476.078125,
+        "width": 288,
+        "height": 140.234375
+      },
+      "source": {
+        "top": 4826.53125,
+        "bottom": 5244.53125,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 5663.578125,
+        "bottom": 5707.578125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5810.3125,
+        "bottom": 5833.3125,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run 11 rows × 13 columns with the starter. Check the output and locate the last index (12, 10) in the transposed result.",
+      "disclosure": true,
+      "selectedTask": "edges",
+      "selectedCase": "1",
+      "editorToRun": 419.046875,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    {
+      "slug": "tiled-transpose",
+      "width": 320,
+      "theme": "dark",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 4553.875,
+        "bottom": 4667.875,
+        "width": 288,
+        "height": 114
+      },
+      "prediction": {
+        "top": 5203.125,
+        "bottom": 5275.125,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 5054.09375,
+        "bottom": 5194.328125,
+        "width": 288,
+        "height": 140.234375
+      },
+      "source": {
+        "top": 4544.78125,
+        "bottom": 4962.78125,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 5381.828125,
+        "bottom": 5425.828125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5528.5625,
+        "bottom": 5551.5625,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "edges",
+      "selectedCase": "1",
+      "editorToRun": 419.046875,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    {
+      "slug": "reduction",
+      "width": 390,
+      "theme": "light",
+      "state": "initial",
+      "task": {
+        "top": 4080.640625,
+        "bottom": 4137.640625,
+        "width": 358,
+        "height": 57
+      },
+      "prediction": {
+        "top": 4673.796875,
+        "bottom": 4745.796875,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 4580.859375,
+        "bottom": 4665,
+        "width": 358,
+        "height": 84.140625
+      },
+      "source": {
+        "top": 4071.546875,
+        "bottom": 4489.546875,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 4828.21875,
+        "bottom": 4872.21875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 4974.953125,
+        "bottom": 4997.953125,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 338.671875,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    {
+      "slug": "reduction",
+      "width": 390,
+      "theme": "light",
+      "state": "selected-task-open",
+      "task": {
+        "top": 4080.640625,
+        "bottom": 4194.640625,
+        "width": 358,
+        "height": 114
+      },
+      "prediction": {
+        "top": 4927.5,
+        "bottom": 4999.5,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 4834.5625,
+        "bottom": 4918.703125,
+        "width": 358,
+        "height": 84.140625
+      },
+      "source": {
+        "top": 4353.296875,
+        "bottom": 4771.296875,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 5081.921875,
+        "bottom": 5125.921875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5228.65625,
+        "bottom": 5251.65625,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run 19 values · partial block with the starter. Only the last three inputs belong to Block 2. Compare their sum with out[2] and explain why out-of-range threads contribute zero.",
+      "disclosure": true,
+      "selectedTask": "tail",
+      "selectedCase": "1",
+      "editorToRun": 310.625,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    {
+      "slug": "reduction",
+      "width": 390,
+      "theme": "light",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 4080.640625,
+        "bottom": 4194.640625,
+        "width": 358,
+        "height": 114
+      },
+      "prediction": {
+        "top": 4645.75,
+        "bottom": 4717.75,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 4552.8125,
+        "bottom": 4636.953125,
+        "width": 358,
+        "height": 84.140625
+      },
+      "source": {
+        "top": 4071.546875,
+        "bottom": 4489.546875,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 4800.171875,
+        "bottom": 4844.171875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 4946.90625,
+        "bottom": 4969.90625,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "tail",
+      "selectedCase": "1",
+      "editorToRun": 310.625,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    {
+      "slug": "histogram",
+      "width": 390,
+      "theme": "light",
+      "state": "initial",
+      "task": {
+        "top": 4562.640625,
+        "bottom": 4619.640625,
+        "width": 358,
+        "height": 57
+      },
+      "prediction": {
+        "top": 5099.703125,
+        "bottom": 5171.703125,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 5034.8125,
+        "bottom": 5090.90625,
+        "width": 358,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 4553.546875,
+        "bottom": 4971.546875,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 5254.125,
+        "bottom": 5298.125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5400.859375,
+        "bottom": 5423.859375,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 282.578125,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    {
+      "slug": "histogram",
+      "width": 390,
+      "theme": "light",
+      "state": "selected-task-open",
+      "task": {
+        "top": 4562.640625,
+        "bottom": 4648.140625,
+        "width": 358,
+        "height": 85.5
+      },
+      "prediction": {
+        "top": 5406.3125,
+        "bottom": 5478.3125,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 5341.421875,
+        "bottom": 5397.515625,
+        "width": 358,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 4860.15625,
+        "bottom": 5278.15625,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 5560.734375,
+        "bottom": 5604.734375,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5707.46875,
+        "bottom": 5730.46875,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run All tokens route to 2 with the atomic starter. Compare with the four balanced counters.",
+      "disclosure": true,
+      "selectedTask": "hot",
+      "selectedCase": "1",
+      "editorToRun": 282.578125,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    {
+      "slug": "histogram",
+      "width": 390,
+      "theme": "light",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 4562.640625,
+        "bottom": 4648.140625,
+        "width": 358,
+        "height": 85.5
+      },
+      "prediction": {
+        "top": 5099.703125,
+        "bottom": 5171.703125,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 5034.8125,
+        "bottom": 5090.90625,
+        "width": 358,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 4553.546875,
+        "bottom": 4971.546875,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 5254.125,
+        "bottom": 5298.125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5400.859375,
+        "bottom": 5423.859375,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "hot",
+      "selectedCase": "1",
+      "editorToRun": 282.578125,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    {
+      "slug": "scan",
+      "width": 390,
+      "theme": "light",
+      "state": "initial",
+      "task": {
+        "top": 4344.34375,
+        "bottom": 4401.34375,
+        "width": 358,
+        "height": 57
+      },
+      "prediction": {
+        "top": 4881.40625,
+        "bottom": 4953.40625,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 4816.515625,
+        "bottom": 4872.609375,
+        "width": 358,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 4335.25,
+        "bottom": 4753.25,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 5035.828125,
+        "bottom": 5079.828125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5182.5625,
+        "bottom": 5205.5625,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 282.578125,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    {
+      "slug": "scan",
+      "width": 390,
+      "theme": "light",
+      "state": "selected-task-open",
+      "task": {
+        "top": 4060.34375,
+        "bottom": 4202.84375,
+        "width": 358,
+        "height": 142.5
+      },
+      "prediction": {
+        "top": 4963.75,
+        "bottom": 5035.75,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 4870.8125,
+        "bottom": 4954.953125,
+        "width": 358,
+        "height": 84.140625
+      },
+      "source": {
+        "top": 4361.5,
+        "bottom": 4779.5,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 5118.171875,
+        "bottom": 5162.171875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5264.90625,
+        "bottom": 5287.90625,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run Weighted counts · 13 elements with the starter and compare the last output with the sum of the inputs. Which parts of the algorithm are the same with flags and weights?",
+      "disclosure": true,
+      "selectedTask": "weights",
+      "selectedCase": "1",
+      "editorToRun": 338.671875,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    {
+      "slug": "scan",
+      "width": 390,
+      "theme": "light",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 4060.34375,
+        "bottom": 4202.84375,
+        "width": 358,
+        "height": 142.5
+      },
+      "prediction": {
+        "top": 4653.5,
+        "bottom": 4725.5,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 4560.5625,
+        "bottom": 4644.703125,
+        "width": 358,
+        "height": 84.140625
+      },
+      "source": {
+        "top": 4051.25,
+        "bottom": 4469.25,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 4807.921875,
+        "bottom": 4851.921875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 4954.65625,
+        "bottom": 4977.65625,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "weights",
+      "selectedCase": "1",
+      "editorToRun": 338.671875,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    {
+      "slug": "tiled-transpose",
+      "width": 390,
+      "theme": "light",
+      "state": "initial",
+      "task": {
+        "top": 3939.640625,
+        "bottom": 3996.640625,
+        "width": 358,
+        "height": 57
+      },
+      "prediction": {
+        "top": 4532.796875,
+        "bottom": 4604.796875,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 4411.8125,
+        "bottom": 4524,
+        "width": 358,
+        "height": 112.1875
+      },
+      "source": {
+        "top": 3930.546875,
+        "bottom": 4348.546875,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 4687.21875,
+        "bottom": 4731.21875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 4833.953125,
+        "bottom": 4856.953125,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 338.671875,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    {
+      "slug": "tiled-transpose",
+      "width": 390,
+      "theme": "light",
+      "state": "selected-task-open",
+      "task": {
+        "top": 3939.640625,
+        "bottom": 4025.140625,
+        "width": 358,
+        "height": 85.5
+      },
+      "prediction": {
+        "top": 4786.046875,
+        "bottom": 4858.046875,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 4665.0625,
+        "bottom": 4777.25,
+        "width": 358,
+        "height": 112.1875
+      },
+      "source": {
+        "top": 4183.796875,
+        "bottom": 4601.796875,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 4940.46875,
+        "bottom": 4984.46875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5087.203125,
+        "bottom": 5110.203125,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run 11 rows × 13 columns with the starter. Check the output and locate the last index (12, 10) in the transposed result.",
+      "disclosure": true,
+      "selectedTask": "edges",
+      "selectedCase": "1",
+      "editorToRun": 338.671875,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    {
+      "slug": "tiled-transpose",
+      "width": 390,
+      "theme": "light",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 3939.640625,
+        "bottom": 4025.140625,
+        "width": 358,
+        "height": 85.5
+      },
+      "prediction": {
+        "top": 4532.796875,
+        "bottom": 4604.796875,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 4411.8125,
+        "bottom": 4524,
+        "width": 358,
+        "height": 112.1875
+      },
+      "source": {
+        "top": 3930.546875,
+        "bottom": 4348.546875,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 4687.21875,
+        "bottom": 4731.21875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 4833.953125,
+        "bottom": 4856.953125,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "edges",
+      "selectedCase": "1",
+      "editorToRun": 338.671875,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    {
+      "slug": "reduction",
+      "width": 390,
+      "theme": "dark",
+      "state": "initial",
+      "task": {
+        "top": 4080.640625,
+        "bottom": 4137.640625,
+        "width": 358,
+        "height": 57
+      },
+      "prediction": {
+        "top": 4673.796875,
+        "bottom": 4745.796875,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 4580.859375,
+        "bottom": 4665,
+        "width": 358,
+        "height": 84.140625
+      },
+      "source": {
+        "top": 4071.546875,
+        "bottom": 4489.546875,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 4828.21875,
+        "bottom": 4872.21875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 4974.953125,
+        "bottom": 4997.953125,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 338.671875,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    {
+      "slug": "reduction",
+      "width": 390,
+      "theme": "dark",
+      "state": "selected-task-open",
+      "task": {
+        "top": 4080.640625,
+        "bottom": 4194.640625,
+        "width": 358,
+        "height": 114
+      },
+      "prediction": {
+        "top": 4927.5,
+        "bottom": 4999.5,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 4834.5625,
+        "bottom": 4918.703125,
+        "width": 358,
+        "height": 84.140625
+      },
+      "source": {
+        "top": 4353.296875,
+        "bottom": 4771.296875,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 5081.921875,
+        "bottom": 5125.921875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5228.65625,
+        "bottom": 5251.65625,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run 19 values · partial block with the starter. Only the last three inputs belong to Block 2. Compare their sum with out[2] and explain why out-of-range threads contribute zero.",
+      "disclosure": true,
+      "selectedTask": "tail",
+      "selectedCase": "1",
+      "editorToRun": 310.625,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    {
+      "slug": "reduction",
+      "width": 390,
+      "theme": "dark",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 4080.640625,
+        "bottom": 4194.640625,
+        "width": 358,
+        "height": 114
+      },
+      "prediction": {
+        "top": 4645.75,
+        "bottom": 4717.75,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 4552.8125,
+        "bottom": 4636.953125,
+        "width": 358,
+        "height": 84.140625
+      },
+      "source": {
+        "top": 4071.546875,
+        "bottom": 4489.546875,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 4800.171875,
+        "bottom": 4844.171875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 4946.90625,
+        "bottom": 4969.90625,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "tail",
+      "selectedCase": "1",
+      "editorToRun": 310.625,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    {
+      "slug": "histogram",
+      "width": 390,
+      "theme": "dark",
+      "state": "initial",
+      "task": {
+        "top": 4562.640625,
+        "bottom": 4619.640625,
+        "width": 358,
+        "height": 57
+      },
+      "prediction": {
+        "top": 5099.703125,
+        "bottom": 5171.703125,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 5034.8125,
+        "bottom": 5090.90625,
+        "width": 358,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 4553.546875,
+        "bottom": 4971.546875,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 5254.125,
+        "bottom": 5298.125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5400.859375,
+        "bottom": 5423.859375,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 282.578125,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    {
+      "slug": "histogram",
+      "width": 390,
+      "theme": "dark",
+      "state": "selected-task-open",
+      "task": {
+        "top": 4562.640625,
+        "bottom": 4648.140625,
+        "width": 358,
+        "height": 85.5
+      },
+      "prediction": {
+        "top": 5406.3125,
+        "bottom": 5478.3125,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 5341.421875,
+        "bottom": 5397.515625,
+        "width": 358,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 4860.15625,
+        "bottom": 5278.15625,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 5560.734375,
+        "bottom": 5604.734375,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5707.46875,
+        "bottom": 5730.46875,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run All tokens route to 2 with the atomic starter. Compare with the four balanced counters.",
+      "disclosure": true,
+      "selectedTask": "hot",
+      "selectedCase": "1",
+      "editorToRun": 282.578125,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    {
+      "slug": "histogram",
+      "width": 390,
+      "theme": "dark",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 4562.640625,
+        "bottom": 4648.140625,
+        "width": 358,
+        "height": 85.5
+      },
+      "prediction": {
+        "top": 5099.703125,
+        "bottom": 5171.703125,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 5034.8125,
+        "bottom": 5090.90625,
+        "width": 358,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 4553.546875,
+        "bottom": 4971.546875,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 5254.125,
+        "bottom": 5298.125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5400.859375,
+        "bottom": 5423.859375,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "hot",
+      "selectedCase": "1",
+      "editorToRun": 282.578125,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    {
+      "slug": "scan",
+      "width": 390,
+      "theme": "dark",
+      "state": "initial",
+      "task": {
+        "top": 4344.34375,
+        "bottom": 4401.34375,
+        "width": 358,
+        "height": 57
+      },
+      "prediction": {
+        "top": 4881.40625,
+        "bottom": 4953.40625,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 4816.515625,
+        "bottom": 4872.609375,
+        "width": 358,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 4335.25,
+        "bottom": 4753.25,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 5035.828125,
+        "bottom": 5079.828125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5182.5625,
+        "bottom": 5205.5625,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 282.578125,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    {
+      "slug": "scan",
+      "width": 390,
+      "theme": "dark",
+      "state": "selected-task-open",
+      "task": {
+        "top": 4060.34375,
+        "bottom": 4202.84375,
+        "width": 358,
+        "height": 142.5
+      },
+      "prediction": {
+        "top": 4963.75,
+        "bottom": 5035.75,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 4870.8125,
+        "bottom": 4954.953125,
+        "width": 358,
+        "height": 84.140625
+      },
+      "source": {
+        "top": 4361.5,
+        "bottom": 4779.5,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 5118.171875,
+        "bottom": 5162.171875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5264.90625,
+        "bottom": 5287.90625,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run Weighted counts · 13 elements with the starter and compare the last output with the sum of the inputs. Which parts of the algorithm are the same with flags and weights?",
+      "disclosure": true,
+      "selectedTask": "weights",
+      "selectedCase": "1",
+      "editorToRun": 338.671875,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    {
+      "slug": "scan",
+      "width": 390,
+      "theme": "dark",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 4060.34375,
+        "bottom": 4202.84375,
+        "width": 358,
+        "height": 142.5
+      },
+      "prediction": {
+        "top": 4653.5,
+        "bottom": 4725.5,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 4560.5625,
+        "bottom": 4644.703125,
+        "width": 358,
+        "height": 84.140625
+      },
+      "source": {
+        "top": 4051.25,
+        "bottom": 4469.25,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 4807.921875,
+        "bottom": 4851.921875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 4954.65625,
+        "bottom": 4977.65625,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "weights",
+      "selectedCase": "1",
+      "editorToRun": 338.671875,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    {
+      "slug": "tiled-transpose",
+      "width": 390,
+      "theme": "dark",
+      "state": "initial",
+      "task": {
+        "top": 3939.640625,
+        "bottom": 3996.640625,
+        "width": 358,
+        "height": 57
+      },
+      "prediction": {
+        "top": 4532.796875,
+        "bottom": 4604.796875,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 4411.8125,
+        "bottom": 4524,
+        "width": 358,
+        "height": 112.1875
+      },
+      "source": {
+        "top": 3930.546875,
+        "bottom": 4348.546875,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 4687.21875,
+        "bottom": 4731.21875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 4833.953125,
+        "bottom": 4856.953125,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 338.671875,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    {
+      "slug": "tiled-transpose",
+      "width": 390,
+      "theme": "dark",
+      "state": "selected-task-open",
+      "task": {
+        "top": 3939.640625,
+        "bottom": 4025.140625,
+        "width": 358,
+        "height": 85.5
+      },
+      "prediction": {
+        "top": 4786.046875,
+        "bottom": 4858.046875,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 4665.0625,
+        "bottom": 4777.25,
+        "width": 358,
+        "height": 112.1875
+      },
+      "source": {
+        "top": 4183.796875,
+        "bottom": 4601.796875,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 4940.46875,
+        "bottom": 4984.46875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5087.203125,
+        "bottom": 5110.203125,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run 11 rows × 13 columns with the starter. Check the output and locate the last index (12, 10) in the transposed result.",
+      "disclosure": true,
+      "selectedTask": "edges",
+      "selectedCase": "1",
+      "editorToRun": 338.671875,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    {
+      "slug": "tiled-transpose",
+      "width": 390,
+      "theme": "dark",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 3939.640625,
+        "bottom": 4025.140625,
+        "width": 358,
+        "height": 85.5
+      },
+      "prediction": {
+        "top": 4532.796875,
+        "bottom": 4604.796875,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 4411.8125,
+        "bottom": 4524,
+        "width": 358,
+        "height": 112.1875
+      },
+      "source": {
+        "top": 3930.546875,
+        "bottom": 4348.546875,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 4687.21875,
+        "bottom": 4731.21875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 4833.953125,
+        "bottom": 4856.953125,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "edges",
+      "selectedCase": "1",
+      "editorToRun": 338.671875,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    {
+      "slug": "reduction",
+      "width": 820,
+      "theme": "light",
+      "state": "initial",
+      "task": {
+        "top": 2676.265625,
+        "bottom": 2704.765625,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 3213.328125,
+        "bottom": 3285.328125,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3148.4375,
+        "bottom": 3204.53125,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2667.171875,
+        "bottom": 3085.171875,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3367.75,
+        "bottom": 3411.75,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3444.75,
+        "bottom": 3467.75,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    {
+      "slug": "reduction",
+      "width": 820,
+      "theme": "light",
+      "state": "selected-task-open",
+      "task": {
+        "top": 2676.265625,
+        "bottom": 2733.265625,
+        "width": 725.140625,
+        "height": 57
+      },
+      "prediction": {
+        "top": 3438.078125,
+        "bottom": 3510.078125,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3373.1875,
+        "bottom": 3429.28125,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2891.921875,
+        "bottom": 3309.921875,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3592.5,
+        "bottom": 3636.5,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3669.5,
+        "bottom": 3692.5,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run 19 values · partial block with the starter. Only the last three inputs belong to Block 2. Compare their sum with out[2] and explain why out-of-range threads contribute zero.",
+      "disclosure": true,
+      "selectedTask": "tail",
+      "selectedCase": "1",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    {
+      "slug": "reduction",
+      "width": 820,
+      "theme": "light",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 2676.265625,
+        "bottom": 2733.265625,
+        "width": 725.140625,
+        "height": 57
+      },
+      "prediction": {
+        "top": 3213.328125,
+        "bottom": 3285.328125,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3148.4375,
+        "bottom": 3204.53125,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2667.171875,
+        "bottom": 3085.171875,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3367.75,
+        "bottom": 3411.75,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3444.75,
+        "bottom": 3467.75,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "tail",
+      "selectedCase": "1",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    {
+      "slug": "histogram",
+      "width": 820,
+      "theme": "light",
+      "state": "initial",
+      "task": {
+        "top": 3036.1875,
+        "bottom": 3064.6875,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 3545.203125,
+        "bottom": 3617.203125,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3508.359375,
+        "bottom": 3536.40625,
+        "width": 734.390625,
+        "height": 28.046875
+      },
+      "source": {
+        "top": 3027.09375,
+        "bottom": 3445.09375,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3699.625,
+        "bottom": 3743.625,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3776.625,
+        "bottom": 3799.625,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 254.53125,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    {
+      "slug": "histogram",
+      "width": 820,
+      "theme": "light",
+      "state": "selected-task-open",
+      "task": {
+        "top": 3036.1875,
+        "bottom": 3064.6875,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 3770.53125,
+        "bottom": 3842.53125,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3733.6875,
+        "bottom": 3761.734375,
+        "width": 734.390625,
+        "height": 28.046875
+      },
+      "source": {
+        "top": 3252.421875,
+        "bottom": 3670.421875,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3924.953125,
+        "bottom": 3968.953125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 4001.953125,
+        "bottom": 4024.953125,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run All tokens route to 2 with the atomic starter. Compare with the four balanced counters.",
+      "disclosure": true,
+      "selectedTask": "hot",
+      "selectedCase": "1",
+      "editorToRun": 254.53125,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    {
+      "slug": "histogram",
+      "width": 820,
+      "theme": "light",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 3036.1875,
+        "bottom": 3064.6875,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 3545.203125,
+        "bottom": 3617.203125,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3508.359375,
+        "bottom": 3536.40625,
+        "width": 734.390625,
+        "height": 28.046875
+      },
+      "source": {
+        "top": 3027.09375,
+        "bottom": 3445.09375,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3699.625,
+        "bottom": 3743.625,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3776.625,
+        "bottom": 3799.625,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "hot",
+      "selectedCase": "1",
+      "editorToRun": 254.53125,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    {
+      "slug": "scan",
+      "width": 820,
+      "theme": "light",
+      "state": "initial",
+      "task": {
+        "top": 2883.25,
+        "bottom": 2911.75,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 3392.265625,
+        "bottom": 3464.265625,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3355.421875,
+        "bottom": 3383.46875,
+        "width": 734.390625,
+        "height": 28.046875
+      },
+      "source": {
+        "top": 2874.15625,
+        "bottom": 3292.15625,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3546.6875,
+        "bottom": 3590.6875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3623.6875,
+        "bottom": 3646.6875,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 254.53125,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    {
+      "slug": "scan",
+      "width": 820,
+      "theme": "light",
+      "state": "selected-task-open",
+      "task": {
+        "top": 2653.34375,
+        "bottom": 2710.34375,
+        "width": 725.140625,
+        "height": 57
+      },
+      "prediction": {
+        "top": 3415.15625,
+        "bottom": 3487.15625,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3350.265625,
+        "bottom": 3406.359375,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2869,
+        "bottom": 3287,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3569.578125,
+        "bottom": 3613.578125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3646.578125,
+        "bottom": 3669.578125,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run Weighted counts · 13 elements with the starter and compare the last output with the sum of the inputs. Which parts of the algorithm are the same with flags and weights?",
+      "disclosure": true,
+      "selectedTask": "weights",
+      "selectedCase": "1",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    {
+      "slug": "scan",
+      "width": 820,
+      "theme": "light",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 2653.34375,
+        "bottom": 2710.34375,
+        "width": 725.140625,
+        "height": 57
+      },
+      "prediction": {
+        "top": 3190.40625,
+        "bottom": 3262.40625,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3125.515625,
+        "bottom": 3181.609375,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2644.25,
+        "bottom": 3062.25,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3344.828125,
+        "bottom": 3388.828125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3421.828125,
+        "bottom": 3444.828125,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "weights",
+      "selectedCase": "1",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    {
+      "slug": "tiled-transpose",
+      "width": 820,
+      "theme": "light",
+      "state": "initial",
+      "task": {
+        "top": 2409.921875,
+        "bottom": 2438.421875,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 2946.984375,
+        "bottom": 3018.984375,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 2882.09375,
+        "bottom": 2938.1875,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2400.828125,
+        "bottom": 2818.828125,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3101.40625,
+        "bottom": 3145.40625,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3178.40625,
+        "bottom": 3201.40625,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    {
+      "slug": "tiled-transpose",
+      "width": 820,
+      "theme": "light",
+      "state": "selected-task-open",
+      "task": {
+        "top": 2409.921875,
+        "bottom": 2466.921875,
+        "width": 725.140625,
+        "height": 57
+      },
+      "prediction": {
+        "top": 3171.734375,
+        "bottom": 3243.734375,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3106.84375,
+        "bottom": 3162.9375,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2625.578125,
+        "bottom": 3043.578125,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3326.15625,
+        "bottom": 3370.15625,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3403.15625,
+        "bottom": 3426.15625,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run 11 rows × 13 columns with the starter. Check the output and locate the last index (12, 10) in the transposed result.",
+      "disclosure": true,
+      "selectedTask": "edges",
+      "selectedCase": "1",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    {
+      "slug": "tiled-transpose",
+      "width": 820,
+      "theme": "light",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 2409.921875,
+        "bottom": 2466.921875,
+        "width": 725.140625,
+        "height": 57
+      },
+      "prediction": {
+        "top": 2946.984375,
+        "bottom": 3018.984375,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 2882.09375,
+        "bottom": 2938.1875,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2400.828125,
+        "bottom": 2818.828125,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3101.40625,
+        "bottom": 3145.40625,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3178.40625,
+        "bottom": 3201.40625,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "edges",
+      "selectedCase": "1",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    {
+      "slug": "reduction",
+      "width": 820,
+      "theme": "dark",
+      "state": "initial",
+      "task": {
+        "top": 2676.265625,
+        "bottom": 2704.765625,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 3213.328125,
+        "bottom": 3285.328125,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3148.4375,
+        "bottom": 3204.53125,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2667.171875,
+        "bottom": 3085.171875,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3367.75,
+        "bottom": 3411.75,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3444.75,
+        "bottom": 3467.75,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    {
+      "slug": "reduction",
+      "width": 820,
+      "theme": "dark",
+      "state": "selected-task-open",
+      "task": {
+        "top": 2676.265625,
+        "bottom": 2733.265625,
+        "width": 725.140625,
+        "height": 57
+      },
+      "prediction": {
+        "top": 3438.078125,
+        "bottom": 3510.078125,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3373.1875,
+        "bottom": 3429.28125,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2891.921875,
+        "bottom": 3309.921875,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3592.5,
+        "bottom": 3636.5,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3669.5,
+        "bottom": 3692.5,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run 19 values · partial block with the starter. Only the last three inputs belong to Block 2. Compare their sum with out[2] and explain why out-of-range threads contribute zero.",
+      "disclosure": true,
+      "selectedTask": "tail",
+      "selectedCase": "1",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    {
+      "slug": "reduction",
+      "width": 820,
+      "theme": "dark",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 2676.265625,
+        "bottom": 2733.265625,
+        "width": 725.140625,
+        "height": 57
+      },
+      "prediction": {
+        "top": 3213.328125,
+        "bottom": 3285.328125,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3148.4375,
+        "bottom": 3204.53125,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2667.171875,
+        "bottom": 3085.171875,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3367.75,
+        "bottom": 3411.75,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3444.75,
+        "bottom": 3467.75,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "tail",
+      "selectedCase": "1",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    {
+      "slug": "histogram",
+      "width": 820,
+      "theme": "dark",
+      "state": "initial",
+      "task": {
+        "top": 3036.1875,
+        "bottom": 3064.6875,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 3545.203125,
+        "bottom": 3617.203125,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3508.359375,
+        "bottom": 3536.40625,
+        "width": 734.390625,
+        "height": 28.046875
+      },
+      "source": {
+        "top": 3027.09375,
+        "bottom": 3445.09375,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3699.625,
+        "bottom": 3743.625,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3776.625,
+        "bottom": 3799.625,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 254.53125,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    {
+      "slug": "histogram",
+      "width": 820,
+      "theme": "dark",
+      "state": "selected-task-open",
+      "task": {
+        "top": 3036.1875,
+        "bottom": 3064.6875,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 3770.53125,
+        "bottom": 3842.53125,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3733.6875,
+        "bottom": 3761.734375,
+        "width": 734.390625,
+        "height": 28.046875
+      },
+      "source": {
+        "top": 3252.421875,
+        "bottom": 3670.421875,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3924.953125,
+        "bottom": 3968.953125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 4001.953125,
+        "bottom": 4024.953125,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run All tokens route to 2 with the atomic starter. Compare with the four balanced counters.",
+      "disclosure": true,
+      "selectedTask": "hot",
+      "selectedCase": "1",
+      "editorToRun": 254.53125,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    {
+      "slug": "histogram",
+      "width": 820,
+      "theme": "dark",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 3036.1875,
+        "bottom": 3064.6875,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 3545.203125,
+        "bottom": 3617.203125,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3508.359375,
+        "bottom": 3536.40625,
+        "width": 734.390625,
+        "height": 28.046875
+      },
+      "source": {
+        "top": 3027.09375,
+        "bottom": 3445.09375,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3699.625,
+        "bottom": 3743.625,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3776.625,
+        "bottom": 3799.625,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "hot",
+      "selectedCase": "1",
+      "editorToRun": 254.53125,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    {
+      "slug": "scan",
+      "width": 820,
+      "theme": "dark",
+      "state": "initial",
+      "task": {
+        "top": 2883.25,
+        "bottom": 2911.75,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 3392.265625,
+        "bottom": 3464.265625,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3355.421875,
+        "bottom": 3383.46875,
+        "width": 734.390625,
+        "height": 28.046875
+      },
+      "source": {
+        "top": 2874.15625,
+        "bottom": 3292.15625,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3546.6875,
+        "bottom": 3590.6875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3623.6875,
+        "bottom": 3646.6875,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 254.53125,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    {
+      "slug": "scan",
+      "width": 820,
+      "theme": "dark",
+      "state": "selected-task-open",
+      "task": {
+        "top": 2653.34375,
+        "bottom": 2710.34375,
+        "width": 725.140625,
+        "height": 57
+      },
+      "prediction": {
+        "top": 3415.15625,
+        "bottom": 3487.15625,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3350.265625,
+        "bottom": 3406.359375,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2869,
+        "bottom": 3287,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3569.578125,
+        "bottom": 3613.578125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3646.578125,
+        "bottom": 3669.578125,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run Weighted counts · 13 elements with the starter and compare the last output with the sum of the inputs. Which parts of the algorithm are the same with flags and weights?",
+      "disclosure": true,
+      "selectedTask": "weights",
+      "selectedCase": "1",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    {
+      "slug": "scan",
+      "width": 820,
+      "theme": "dark",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 2653.34375,
+        "bottom": 2710.34375,
+        "width": 725.140625,
+        "height": 57
+      },
+      "prediction": {
+        "top": 3190.40625,
+        "bottom": 3262.40625,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3125.515625,
+        "bottom": 3181.609375,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2644.25,
+        "bottom": 3062.25,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3344.828125,
+        "bottom": 3388.828125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3421.828125,
+        "bottom": 3444.828125,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "weights",
+      "selectedCase": "1",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    {
+      "slug": "tiled-transpose",
+      "width": 820,
+      "theme": "dark",
+      "state": "initial",
+      "task": {
+        "top": 2409.921875,
+        "bottom": 2438.421875,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 2946.984375,
+        "bottom": 3018.984375,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 2882.09375,
+        "bottom": 2938.1875,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2400.828125,
+        "bottom": 2818.828125,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3101.40625,
+        "bottom": 3145.40625,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3178.40625,
+        "bottom": 3201.40625,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    {
+      "slug": "tiled-transpose",
+      "width": 820,
+      "theme": "dark",
+      "state": "selected-task-open",
+      "task": {
+        "top": 2409.921875,
+        "bottom": 2466.921875,
+        "width": 725.140625,
+        "height": 57
+      },
+      "prediction": {
+        "top": 3171.734375,
+        "bottom": 3243.734375,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3106.84375,
+        "bottom": 3162.9375,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2625.578125,
+        "bottom": 3043.578125,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3326.15625,
+        "bottom": 3370.15625,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3403.15625,
+        "bottom": 3426.15625,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run 11 rows × 13 columns with the starter. Check the output and locate the last index (12, 10) in the transposed result.",
+      "disclosure": true,
+      "selectedTask": "edges",
+      "selectedCase": "1",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    {
+      "slug": "tiled-transpose",
+      "width": 820,
+      "theme": "dark",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 2409.921875,
+        "bottom": 2466.921875,
+        "width": 725.140625,
+        "height": 57
+      },
+      "prediction": {
+        "top": 2946.984375,
+        "bottom": 3018.984375,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 2882.09375,
+        "bottom": 2938.1875,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2400.828125,
+        "bottom": 2818.828125,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3101.40625,
+        "bottom": 3145.40625,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3178.40625,
+        "bottom": 3201.40625,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "edges",
+      "selectedCase": "1",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    {
+      "slug": "reduction",
+      "width": 1440,
+      "theme": "light",
+      "state": "initial",
+      "task": {
+        "top": 2640.546875,
+        "bottom": 2669.046875,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 3177.609375,
+        "bottom": 3249.609375,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3112.71875,
+        "bottom": 3168.8125,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2631.453125,
+        "bottom": 3049.453125,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3332.03125,
+        "bottom": 3376.03125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3409.03125,
+        "bottom": 3432.03125,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "slug": "reduction",
+      "width": 1440,
+      "theme": "light",
+      "state": "selected-task-open",
+      "task": {
+        "top": 2640.546875,
+        "bottom": 2697.546875,
+        "width": 725.140625,
+        "height": 57
+      },
+      "prediction": {
+        "top": 3402.359375,
+        "bottom": 3474.359375,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3337.46875,
+        "bottom": 3393.5625,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2856.203125,
+        "bottom": 3274.203125,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3556.78125,
+        "bottom": 3600.78125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3633.78125,
+        "bottom": 3656.78125,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run 19 values · partial block with the starter. Only the last three inputs belong to Block 2. Compare their sum with out[2] and explain why out-of-range threads contribute zero.",
+      "disclosure": true,
+      "selectedTask": "tail",
+      "selectedCase": "1",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "slug": "reduction",
+      "width": 1440,
+      "theme": "light",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 2640.546875,
+        "bottom": 2697.546875,
+        "width": 725.140625,
+        "height": 57
+      },
+      "prediction": {
+        "top": 3177.609375,
+        "bottom": 3249.609375,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3112.71875,
+        "bottom": 3168.8125,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2631.453125,
+        "bottom": 3049.453125,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3332.03125,
+        "bottom": 3376.03125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3409.03125,
+        "bottom": 3432.03125,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "tail",
+      "selectedCase": "1",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "slug": "histogram",
+      "width": 1440,
+      "theme": "light",
+      "state": "initial",
+      "task": {
+        "top": 3057.375,
+        "bottom": 3085.875,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 3566.390625,
+        "bottom": 3638.390625,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3529.546875,
+        "bottom": 3557.59375,
+        "width": 734.390625,
+        "height": 28.046875
+      },
+      "source": {
+        "top": 3048.28125,
+        "bottom": 3466.28125,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3720.8125,
+        "bottom": 3764.8125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3797.8125,
+        "bottom": 3820.8125,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 254.53125,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "slug": "histogram",
+      "width": 1440,
+      "theme": "light",
+      "state": "selected-task-open",
+      "task": {
+        "top": 3057.375,
+        "bottom": 3085.875,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 3791.71875,
+        "bottom": 3863.71875,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3754.875,
+        "bottom": 3782.921875,
+        "width": 734.390625,
+        "height": 28.046875
+      },
+      "source": {
+        "top": 3273.609375,
+        "bottom": 3691.609375,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3946.140625,
+        "bottom": 3990.140625,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 4023.140625,
+        "bottom": 4046.140625,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run All tokens route to 2 with the atomic starter. Compare with the four balanced counters.",
+      "disclosure": true,
+      "selectedTask": "hot",
+      "selectedCase": "1",
+      "editorToRun": 254.53125,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "slug": "histogram",
+      "width": 1440,
+      "theme": "light",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 3057.375,
+        "bottom": 3085.875,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 3566.390625,
+        "bottom": 3638.390625,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3529.546875,
+        "bottom": 3557.59375,
+        "width": 734.390625,
+        "height": 28.046875
+      },
+      "source": {
+        "top": 3048.28125,
+        "bottom": 3466.28125,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3720.8125,
+        "bottom": 3764.8125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3797.8125,
+        "bottom": 3820.8125,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "hot",
+      "selectedCase": "1",
+      "editorToRun": 254.53125,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "slug": "scan",
+      "width": 1440,
+      "theme": "light",
+      "state": "initial",
+      "task": {
+        "top": 2813.859375,
+        "bottom": 2842.359375,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 3322.875,
+        "bottom": 3394.875,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3286.03125,
+        "bottom": 3314.078125,
+        "width": 734.390625,
+        "height": 28.046875
+      },
+      "source": {
+        "top": 2804.765625,
+        "bottom": 3222.765625,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3477.296875,
+        "bottom": 3521.296875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3554.296875,
+        "bottom": 3577.296875,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 254.53125,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "slug": "scan",
+      "width": 1440,
+      "theme": "light",
+      "state": "selected-task-open",
+      "task": {
+        "top": 2612,
+        "bottom": 2669,
+        "width": 725.140625,
+        "height": 57
+      },
+      "prediction": {
+        "top": 3373.8125,
+        "bottom": 3445.8125,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3308.921875,
+        "bottom": 3365.015625,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2827.65625,
+        "bottom": 3245.65625,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3528.234375,
+        "bottom": 3572.234375,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3605.234375,
+        "bottom": 3628.234375,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run Weighted counts · 13 elements with the starter and compare the last output with the sum of the inputs. Which parts of the algorithm are the same with flags and weights?",
+      "disclosure": true,
+      "selectedTask": "weights",
+      "selectedCase": "1",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "slug": "scan",
+      "width": 1440,
+      "theme": "light",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 2612,
+        "bottom": 2669,
+        "width": 725.140625,
+        "height": 57
+      },
+      "prediction": {
+        "top": 3149.0625,
+        "bottom": 3221.0625,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3084.171875,
+        "bottom": 3140.265625,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2602.90625,
+        "bottom": 3020.90625,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3303.484375,
+        "bottom": 3347.484375,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3380.484375,
+        "bottom": 3403.484375,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "weights",
+      "selectedCase": "1",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "slug": "tiled-transpose",
+      "width": 1440,
+      "theme": "light",
+      "state": "initial",
+      "task": {
+        "top": 2451.0625,
+        "bottom": 2479.5625,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 2988.125,
+        "bottom": 3060.125,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 2923.234375,
+        "bottom": 2979.328125,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2441.96875,
+        "bottom": 2859.96875,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3142.546875,
+        "bottom": 3186.546875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3219.546875,
+        "bottom": 3242.546875,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "slug": "tiled-transpose",
+      "width": 1440,
+      "theme": "light",
+      "state": "selected-task-open",
+      "task": {
+        "top": 2451.0625,
+        "bottom": 2508.0625,
+        "width": 725.140625,
+        "height": 57
+      },
+      "prediction": {
+        "top": 3212.875,
+        "bottom": 3284.875,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3147.984375,
+        "bottom": 3204.078125,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2666.71875,
+        "bottom": 3084.71875,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3367.296875,
+        "bottom": 3411.296875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3444.296875,
+        "bottom": 3467.296875,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run 11 rows × 13 columns with the starter. Check the output and locate the last index (12, 10) in the transposed result.",
+      "disclosure": true,
+      "selectedTask": "edges",
+      "selectedCase": "1",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "slug": "tiled-transpose",
+      "width": 1440,
+      "theme": "light",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 2451.0625,
+        "bottom": 2508.0625,
+        "width": 725.140625,
+        "height": 57
+      },
+      "prediction": {
+        "top": 2988.125,
+        "bottom": 3060.125,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 2923.234375,
+        "bottom": 2979.328125,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2441.96875,
+        "bottom": 2859.96875,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3142.546875,
+        "bottom": 3186.546875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3219.546875,
+        "bottom": 3242.546875,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "edges",
+      "selectedCase": "1",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "slug": "reduction",
+      "width": 1440,
+      "theme": "dark",
+      "state": "initial",
+      "task": {
+        "top": 2640.546875,
+        "bottom": 2669.046875,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 3177.609375,
+        "bottom": 3249.609375,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3112.71875,
+        "bottom": 3168.8125,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2631.453125,
+        "bottom": 3049.453125,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3332.03125,
+        "bottom": 3376.03125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3409.03125,
+        "bottom": 3432.03125,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "slug": "reduction",
+      "width": 1440,
+      "theme": "dark",
+      "state": "selected-task-open",
+      "task": {
+        "top": 2640.546875,
+        "bottom": 2697.546875,
+        "width": 725.140625,
+        "height": 57
+      },
+      "prediction": {
+        "top": 3402.359375,
+        "bottom": 3474.359375,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3337.46875,
+        "bottom": 3393.5625,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2856.203125,
+        "bottom": 3274.203125,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3556.78125,
+        "bottom": 3600.78125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3633.78125,
+        "bottom": 3656.78125,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run 19 values · partial block with the starter. Only the last three inputs belong to Block 2. Compare their sum with out[2] and explain why out-of-range threads contribute zero.",
+      "disclosure": true,
+      "selectedTask": "tail",
+      "selectedCase": "1",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "slug": "reduction",
+      "width": 1440,
+      "theme": "dark",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 2640.546875,
+        "bottom": 2697.546875,
+        "width": 725.140625,
+        "height": 57
+      },
+      "prediction": {
+        "top": 3177.609375,
+        "bottom": 3249.609375,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3112.71875,
+        "bottom": 3168.8125,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2631.453125,
+        "bottom": 3049.453125,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3332.03125,
+        "bottom": 3376.03125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3409.03125,
+        "bottom": 3432.03125,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "tail",
+      "selectedCase": "1",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "slug": "histogram",
+      "width": 1440,
+      "theme": "dark",
+      "state": "initial",
+      "task": {
+        "top": 3057.375,
+        "bottom": 3085.875,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 3566.390625,
+        "bottom": 3638.390625,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3529.546875,
+        "bottom": 3557.59375,
+        "width": 734.390625,
+        "height": 28.046875
+      },
+      "source": {
+        "top": 3048.28125,
+        "bottom": 3466.28125,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3720.8125,
+        "bottom": 3764.8125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3797.8125,
+        "bottom": 3820.8125,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 254.53125,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "slug": "histogram",
+      "width": 1440,
+      "theme": "dark",
+      "state": "selected-task-open",
+      "task": {
+        "top": 3057.375,
+        "bottom": 3085.875,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 3791.71875,
+        "bottom": 3863.71875,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3754.875,
+        "bottom": 3782.921875,
+        "width": 734.390625,
+        "height": 28.046875
+      },
+      "source": {
+        "top": 3273.609375,
+        "bottom": 3691.609375,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3946.140625,
+        "bottom": 3990.140625,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 4023.140625,
+        "bottom": 4046.140625,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run All tokens route to 2 with the atomic starter. Compare with the four balanced counters.",
+      "disclosure": true,
+      "selectedTask": "hot",
+      "selectedCase": "1",
+      "editorToRun": 254.53125,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "slug": "histogram",
+      "width": 1440,
+      "theme": "dark",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 3057.375,
+        "bottom": 3085.875,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 3566.390625,
+        "bottom": 3638.390625,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3529.546875,
+        "bottom": 3557.59375,
+        "width": 734.390625,
+        "height": 28.046875
+      },
+      "source": {
+        "top": 3048.28125,
+        "bottom": 3466.28125,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3720.8125,
+        "bottom": 3764.8125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3797.8125,
+        "bottom": 3820.8125,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "hot",
+      "selectedCase": "1",
+      "editorToRun": 254.53125,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "slug": "scan",
+      "width": 1440,
+      "theme": "dark",
+      "state": "initial",
+      "task": {
+        "top": 2813.859375,
+        "bottom": 2842.359375,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 3322.875,
+        "bottom": 3394.875,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3286.03125,
+        "bottom": 3314.078125,
+        "width": 734.390625,
+        "height": 28.046875
+      },
+      "source": {
+        "top": 2804.765625,
+        "bottom": 3222.765625,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3477.296875,
+        "bottom": 3521.296875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3554.296875,
+        "bottom": 3577.296875,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 254.53125,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "slug": "scan",
+      "width": 1440,
+      "theme": "dark",
+      "state": "selected-task-open",
+      "task": {
+        "top": 2612,
+        "bottom": 2669,
+        "width": 725.140625,
+        "height": 57
+      },
+      "prediction": {
+        "top": 3373.8125,
+        "bottom": 3445.8125,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3308.921875,
+        "bottom": 3365.015625,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2827.65625,
+        "bottom": 3245.65625,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3528.234375,
+        "bottom": 3572.234375,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3605.234375,
+        "bottom": 3628.234375,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run Weighted counts · 13 elements with the starter and compare the last output with the sum of the inputs. Which parts of the algorithm are the same with flags and weights?",
+      "disclosure": true,
+      "selectedTask": "weights",
+      "selectedCase": "1",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "slug": "scan",
+      "width": 1440,
+      "theme": "dark",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 2612,
+        "bottom": 2669,
+        "width": 725.140625,
+        "height": 57
+      },
+      "prediction": {
+        "top": 3149.0625,
+        "bottom": 3221.0625,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3084.171875,
+        "bottom": 3140.265625,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2602.90625,
+        "bottom": 3020.90625,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3303.484375,
+        "bottom": 3347.484375,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3380.484375,
+        "bottom": 3403.484375,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "weights",
+      "selectedCase": "1",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "slug": "tiled-transpose",
+      "width": 1440,
+      "theme": "dark",
+      "state": "initial",
+      "task": {
+        "top": 2451.0625,
+        "bottom": 2479.5625,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 2988.125,
+        "bottom": 3060.125,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 2923.234375,
+        "bottom": 2979.328125,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2441.96875,
+        "bottom": 2859.96875,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3142.546875,
+        "bottom": 3186.546875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3219.546875,
+        "bottom": 3242.546875,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "explore",
+      "selectedCase": "0",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "slug": "tiled-transpose",
+      "width": 1440,
+      "theme": "dark",
+      "state": "selected-task-open",
+      "task": {
+        "top": 2451.0625,
+        "bottom": 2508.0625,
+        "width": 725.140625,
+        "height": 57
+      },
+      "prediction": {
+        "top": 3212.875,
+        "bottom": 3284.875,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3147.984375,
+        "bottom": 3204.078125,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2666.71875,
+        "bottom": 3084.71875,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3367.296875,
+        "bottom": 3411.296875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3444.296875,
+        "bottom": 3467.296875,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "Run 11 rows × 13 columns with the starter. Check the output and locate the last index (12, 10) in the transposed result.",
+      "disclosure": true,
+      "selectedTask": "edges",
+      "selectedCase": "1",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "slug": "tiled-transpose",
+      "width": 1440,
+      "theme": "dark",
+      "state": "selected-task-closed",
+      "task": {
+        "top": 2451.0625,
+        "bottom": 2508.0625,
+        "width": 725.140625,
+        "height": 57
+      },
+      "prediction": {
+        "top": 2988.125,
+        "bottom": 3060.125,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 2923.234375,
+        "bottom": 2979.328125,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2441.96875,
+        "bottom": 2859.96875,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3142.546875,
+        "bottom": 3186.546875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3219.546875,
+        "bottom": 3242.546875,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": null,
+      "recovery": null,
+      "taskText": "",
+      "disclosure": false,
+      "selectedTask": "edges",
+      "selectedCase": "1",
+      "editorToRun": 282.578125,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    }
+  ]
+}

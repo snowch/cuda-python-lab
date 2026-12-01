@@ -1,0 +1,10 @@
+reduction selected-task tail-19 no prior b495f37b-f802-46c2-bf1d-3ec2fe4468ce 3
+histogram selected-task hot no prior 503fbc40-4ad9-4a81-be43-c07146e15f1f 4
+scan selected-task weights no prior 43acf1c0-76e2-484a-9aaf-352b346269ba 13
+scan flags flags no prior dae3da3c-c391-4d6d-b960-c5a0f3c47a84 7
+scan revisit-same-source flags dae3da3c-c391-4d6d-b960-c5a0f3c47a84 2b71fa03-80ec-4407-9101-da5f8ee1d490 7
+scan safe-diagnostic flags 2b71fa03-80ec-4407-9101-da5f8ee1d490 44aefe0e-b66f-49d1-8792-cb5e1eb3633a 7
+scan restored flags 44aefe0e-b66f-49d1-8792-cb5e1eb3633a 8ae1efb2-4a80-46dc-996b-98d9dd088ecf 7
+scan warm-offline flags 8ae1efb2-4a80-46dc-996b-98d9dd088ecf 90562485-4108-42ca-9690-dd7e0dfba864 7
+tiled-transpose selected-task edges no prior 50c23487-3bc1-4afb-aeff-ddbff8d07a51 143
+9 fresh distinct runs, 198 exact printed values, source/case/launch and visible/stored identity verified.
