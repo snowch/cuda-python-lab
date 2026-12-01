@@ -6,7 +6,7 @@ import { lessons, modules } from "../src/course.mjs";
 import { standaloneProgram } from "../src/host-program.mjs";
 import { walkthroughs } from "../src/walkthroughs.mjs";
 
-import { launchChromium, serveBuild } from "./browser-support.mjs";
+import { launchChromium, reviewPreparation, serveBuild } from "./browser-support.mjs";
 
 async function runBrowser(t, viewport, exercise) {
   const url = await serveBuild(t);
@@ -186,6 +186,7 @@ test("notebook and whole-work backup preserve independent and shared programs", 
     const edited=first.replaceAll(" - row_max)", ")").replace("    return result", "    print(result.shape)\n    return result");
     await replaceSource(page,editor,edited);
     await page.locator("#work-status").filter({hasText:"Learner work saved"}).waitFor();
+    await reviewPreparation(page);
     await page.locator("#guided-task").selectOption("lane");
     const independent=(await readSource(editor)).replace("# Host code","# Separate complete program").replaceAll("from numba_cuda_mlir import cuda","from numba import cuda");
     await replaceSource(page,editor,independent);
