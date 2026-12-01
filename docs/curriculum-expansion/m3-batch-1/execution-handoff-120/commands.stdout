@@ -1,0 +1,69 @@
+35b9b634fcf94ea0c61c055475f684b499960592038c2f1101969fd94c7c2124  adversarial.py
+fe802ad7c3ed8ad514432897a3c336469e6a0a8d48c7e0077f171671ae90d690  hierarchical-reduction.py
+8b410727ce4936f2b698cbba7b8d5ffe270823a75d59f5a393f2280bcbfcfb9e  rectangular.py
+0c81db257ea1e2249e74e27e3b296836a42c2ddd04eb790d989e8c47848bb14e  stable-compaction.py
+a62724e2718705953690a6ba9666ad48add7c73626890d5f34ef95bcf7368148  browser.test.mjs
+01169db8f5a2f682ad827e71b0533f72e4455e31419f4759bee06f8aaaf306c1  cases.mjs
+d14d59b37885051fd5de83bc683801de3afc88a0ed335ef51c70090a8d2a44a6  oracle-check.mjs
+b6a55ffa1f22c580528a179dc012e9888e34f8cf8a573cb4d7d037110b806412  README.md
+3c39ee9c6e0bd55f12c365db70459a445d16793b238a17fc1d3e48178296b83a  integration.json
+COMMAND: python3 -m py_compile rectangular.py adversarial.py hierarchical-reduction.py stable-compaction.py 
+rc=0
+COMMAND: node --check cases.mjs 
+rc=0
+COMMAND: node --check browser.test.mjs 
+rc=0
+COMMAND: node oracle-check.mjs 
+17 CPU reference cases; manually enumerated checks passed (not GPU execution)
+rc=0
+COMMAND: npm run build 
+
+> cuda-python-lab@0.1.0 build
+> node scripts/build.mjs
+
+Built 17 lessons in /workspace/cuda120-a/dist/
+rc=0
+COMMAND: node --test docs/curriculum-expansion/m3-batch-1/browser.test.mjs 
+✖ E120 staged programs: actual WASM, independent correctness and safe counterexamples (25027.039071ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25328.560856
+
+✖ failing tests:
+
+test at docs/curriculum-expansion/m3-batch-1/browser.test.mjs:41:1
+✖ E120 staged programs: actual WASM, independent correctness and safe counterexamples (25027.039071ms)
+  AssertionError [ERR_ASSERTION]: stable-compaction--worked
+  Traceback (most recent call last):
+    File "<exec>", line 143, in run_program
+    File "first-value.py", line 70, in <module>
+    File "first-value.py", line 61, in main
+    File "<exec>", line 108, in launch
+    File "http://127.0.0.1:39279/releases/4b0c379fe78c4bf2a08706083d9501da3cf3f9ab1dcf02ceb81f9d11d8ec173d/gpgpu-device.mjs", line 172, in Object.launch
+    File "http://127.0.0.1:39279/releases/4b0c379fe78c4bf2a08706083d9501da3cf3f9ab1dcf02ceb81f9d11d8ec173d/gpgpu-device.mjs", line 58, in temporary
+    File "http://127.0.0.1:39279/releases/4b0c379fe78c4bf2a08706083d9501da3cf3f9ab1dcf02ceb81f9d11d8ec173d/gpgpu-device.mjs", line 172, in ???
+    File "http://127.0.0.1:39279/releases/4b0c379fe78c4bf2a08706083d9501da3cf3f9ab1dcf02ceb81f9d11d8ec173d/gpgpu-device.mjs", line 58, in temporary
+  pyodide.ffi.JsException: Error: GPGPU-Sim could not launch this kernel.
+  
+  + actual - expected
+  
+  + 'Execution stopped with an error.'
+  - 'Ran in GPGPU-Sim.'
+  
+      at TestContext.<anonymous> (file:///workspace/cuda120-a/docs/curriculum-expansion/m3-batch-1/browser.test.mjs:108:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Execution stopped with an error.',
+    expected: 'Ran in GPGPU-Sim.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+rc=1
