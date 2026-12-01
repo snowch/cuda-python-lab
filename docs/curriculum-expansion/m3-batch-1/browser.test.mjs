@@ -12,7 +12,20 @@ const digest = text => createHash("sha256").update(text).digest("hex");
 const outdir = process.env.E120_EVIDENCE;
 if (!outdir) throw Error("Set E120_EVIDENCE to a new external directory");
 const records = resolve(outdir,"runs.jsonl");
-const display = /Ran in GPGPU-Sim|Execution stopped|Code runner files|too long|Could not|without a CUDA launch|error/i;
+// Keep this predicate self-contained: Playwright evaluates it in the page.
+// A repeated output is not proof of a fresh run (especially the masked case).
+function currentResult({source, previousId, caseId}) {
+  const record = JSON.parse(localStorage.getItem("cuda-python-lab-v1") || "{}")
+    ?.results?.["first-value"]?.[0];
+  return record?.source === source && record?.caseId === caseId &&
+    typeof record.runId === "string" && record.runId.length > 0 &&
+    record.runId !== previousId;
+}
+function readResult() {
+  return JSON.parse(localStorage.getItem("cuda-python-lab-v1") || "{}")
+    ?.results?.["first-value"]?.[0] ?? null;
+}
+const caseId = "one"; // pinned course's actual editor fixture; not the staged exercise ID
 function parse(stdout, keys) {
   const rows = stdout.split("\n");
   const result = {};
@@ -44,6 +57,7 @@ test("E120 staged programs: actual WASM, independent correctness and safe counte
   await page.goto(url+"#lesson/first-value");
   const editor=page.getByRole("textbox",{name:"Python program source"});
   await editor.waitFor();
+  const seenRunIds = new Set();
   for (const fixture of cases) {
     const source = program(await readFile(new URL(fixture.lab+".py", import.meta.url),"utf8"),fixture);
     const {oracle, observed}=expected(fixture);
@@ -53,10 +67,43 @@ test("E120 staged programs: actual WASM, independent correctness and safe counte
     try {
       await editor.press("ControlOrMeta+a");
       await page.keyboard.insertText(source);
+      await page.locator("#work-status").filter({hasText:"Learner work saved"}).waitFor();
+      // Export uses the editor's actual current source, not our generated file.
+      await page.locator("#editor-tools").evaluate(el => el.open = true);
+      const [download] = await Promise.all([
+        page.waitForEvent("download"), page.locator("#download-source").click()
+      ]);
+      const submitted = await readFile(await download.path(),"utf8");
+      await page.locator("#editor-tools").evaluate(el => el.open = false);
+      row.submittedSourceSHA256=digest(submitted);
+      assert.equal(submitted,source,id+" exact editor source");
+      const previous=await page.evaluate(readResult);
+      row.previousRunId=previous?.runId ?? null;
+      row.caseId=caseId;
       await page.getByRole("button",{name:"Run",exact:true}).click();
-      await page.locator("#run-status").filter({hasText:display}).waitFor({timeout:50000});
-      row.status=await page.locator("#run-status").textContent();
-      row.stdout=await page.locator("#run-output").textContent();
+      // Wait for the durable result, not an earlier visible success message.
+      // Runtime-load failures are not persisted; a bounded timeout is retained
+      // as a failure with the UI and last stored record captured below.
+      await page.waitForFunction(currentResult,{source,previousId:row.previousRunId,caseId},{timeout:50000});
+      const result=await page.evaluate(readResult);
+      row.runId=result.runId;
+      row.resultSourceSHA256=digest(result.source);
+      row.resultCaseId=result.caseId;
+      row.status=result.status;
+      row.stdout=result.output;
+      assert.equal(result.source,source,id+" persisted source");
+      assert.equal(result.caseId,caseId,id+" persisted case");
+      assert.notEqual(result.runId,row.previousRunId,id+" fresh run");
+      assert.ok(!seenRunIds.has(result.runId),id+" unique run ID");
+      seenRunIds.add(result.runId);
+      await page.waitForFunction(({status,stdout}) =>
+        document.querySelector("#run-status")?.textContent === status &&
+        document.querySelector("#run-output")?.textContent === stdout,
+        {status:row.status,stdout:row.stdout});
+      row.displayStatus=await page.locator("#run-status").textContent();
+      row.displayStdout=await page.locator("#run-output").textContent();
+      assert.equal(row.displayStatus,row.status);
+      assert.equal(row.displayStdout,row.stdout);
       assert.equal(row.status,"Ran in GPGPU-Sim.",id+"\n"+row.stdout);
       row.actual=parse(row.stdout,Object.keys(observed));
       assert.deepEqual(row.actual,observed,id);
@@ -67,6 +114,20 @@ test("E120 staged programs: actual WASM, independent correctness and safe counte
     } catch(error) {
       row.passed=false;
       row.error=String(error);
+      // Even when no matching result was saved, retain the actual visible
+      // failure and the last persisted identity. Do not attribute a stale
+      // record's output to the submitted program.
+      try {
+        const last=await page.evaluate(readResult);
+        row.lastStored=last ? {
+          runId:last.runId,caseId:last.caseId,sourceSHA256:digest(last.source),
+          status:last.status,stdout:last.output,
+          matchesSubmitted: last.source===source && last.caseId===caseId &&
+            typeof last.runId==="string" && last.runId.length>0 && last.runId!==row.previousRunId
+        } : null;
+        row.failureDisplayStatus=await page.locator("#run-status").textContent({timeout:2000});
+        row.failureDisplayStdout=await page.locator("#run-output").textContent({timeout:2000});
+      } catch(captureError) { row.captureError=String(captureError); }
       throw error;
     } finally {
       await appendFile(records,JSON.stringify(row)+"\n");
