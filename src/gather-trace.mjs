@@ -13,6 +13,7 @@ export const gatherMarkup=`<section class="value-trace gather-trace" aria-labell
   <p id="gather-identity" role="status"></p>
   <div id="gather-model">
     <p id="gather-inputs"></p>
+    <p>Lane <code>i</code> owns <code>out[i]</code>. It first reads <code>indices[i]</code> and uses that position for a second read from <code>values</code>. The index must be inside the values array before the second read is safe.</p>
     <p>Each entry takes four bytes. Byte offsets start at zero in each array. Assume each array starts on a 32-byte boundary. A sector covers eight entries, starting with entries 0–7 in sector 0. Count sectors separately for index reads, value reads and output writes.</p>
     <p id="gather-question"></p>
     <details id="gather-reveal">
@@ -50,6 +51,11 @@ export const gatherMarkup=`<section class="value-trace gather-trace" aria-labell
   </details>
 </section>`;
 
+export const gatherPractical=`<ol id="gather-experiment">
+  <li>Run <strong>Consecutive positions</strong>, then <strong>Spaced positions</strong>. Before each run, use <code>indices_host[1]</code> to predict <code>out[1]</code>. Use the trace to compare index reads, value reads and output writes separately.</li>
+  <li>Keep <strong>Spaced positions</strong>. Replace <code>values[indices[i]]</code> with <code>values[i]</code>. Predict the full output and the modeled value sectors, then run and compare. Changing the expression changes which elements the program reads.</li>
+  <li>Restore the starter. In <code>main()</code>, set <code>indices_host[:] = [3, 9, 3, 9, 3, 9, 3, 9]</code> immediately before the index transfer. First predict the output using the separate repeated-index example above. Run and explain why repeated reads can still produce separate output writes.</li>
+</ol>`;
 export const gatherConsole='<p id="gather-observed" role="status" hidden></p>';
 
 function tiles(root,entries){
