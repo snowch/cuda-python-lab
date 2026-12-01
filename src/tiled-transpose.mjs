@@ -1,6 +1,6 @@
 import {renderPythonLines} from './editor.mjs';
 import {splitProgram} from './host-program.mjs';
-import {caseQuestion,variant} from './guided-experiments.mjs';
+import {tiledProgramQuestion,tiledVariant,variant} from './guided-experiments.mjs';
 import {transposeReference} from './coalescing-model.mjs';
 import {mountSteps,workedToolbar} from './step-controller.mjs';
 import {visualSelection} from './visual-selection.mjs';
@@ -108,13 +108,7 @@ function label(button,title,value,description=''){
   button.setAttribute('aria-label',[title,value,description].filter(Boolean).join(' '));
 }
 
-export function tiledVariant(source,starter){
-  for(const print of [false,true])for(const pad of [1,0]){
-    const edits=[...(print?['coordinate']:[]),...(pad===0?['unpad']:[])];
-    if(source===variant(starter,edits))return {print,pad};
-  }
-  return null;
-}
+export {tiledVariant};
 
 export function checkTiledOutput(output,rows,cols,printed){
   try{
@@ -288,7 +282,7 @@ export function mountTiled({find,lesson,fixture,starter,source,runState}){
     find('tile-model').hidden=!known;
     if(known&&condition!==program){condition=program;draw(f,known);}
     if(!known)condition=undefined;
-    show('prediction-prompt',known?caseQuestion('tiled-transpose',lesson,f):'What value or matrix will your edited program print?');
+    show('prediction-prompt',tiledProgramQuestion(program,starter(),lesson,f));
     const {busy,failure,result}=runState();
     const current=known&&!busy&&!failure&&!result?.error&&result?.source===program&&result.caseId===f.id&&result.status==='Ran in GPGPU-Sim.';
     find('tile-observed').hidden=!current;

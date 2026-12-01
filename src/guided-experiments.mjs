@@ -154,6 +154,29 @@ const questions = {
 };
 export const caseQuestion = (slug,lesson,fixture) => questions[slug]?.[fixture.id] ?? lesson.predict;
 
+export function histogramProgramQuestion(source,starter){
+  if(source===variant(starter,['plain']))return 'Which bins may lose updates with plain increments? Record the actual four counts and total after Run; no single result is guaranteed. What should the atomic version print?';
+  if(source===starter)return 'Predict the four atomic counts and their total from the current tokens.';
+  return 'What do you expect your edited program to print?';
+}
+
+export function tiledVariant(source,starter){
+  for(const print of [false,true])for(const pad of [1,0]){
+    const edits=[...(print?['coordinate']:[]),...(pad===0?['unpad']:[])];
+    if(source===variant(starter,edits))return {print,pad};
+  }
+  return null;
+}
+
+export function tiledProgramQuestion(source,starter,lesson,fixture){
+  const kind=tiledVariant(source,starter);
+  if(!kind)return 'What value or matrix will your edited program print?';
+  return 'With PADDING = '+kind.pad+', predict the transposed matrix. '+
+    (fixture.id==='edges'?'Which input appears at out[12, 10]?':'Which input appears at out[0, 2]?')+
+    (kind.print?' Predict the additional printed out[0, 2] value.':' The program prints the matrix only.')+
+    ' The returned values do not measure bank conflicts.';
+}
+
 export function precisionVariant(program,starter){
   if(program===starter)return 'starter';
   if(program===variant(starter,['regroup']))return 'regrouped';

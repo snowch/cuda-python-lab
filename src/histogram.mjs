@@ -1,6 +1,6 @@
 import {renderPythonLines} from './editor.mjs';
 import {splitProgram} from './host-program.mjs';
-import {caseQuestion,edits,variant} from './guided-experiments.mjs';
+import {histogramProgramQuestion,edits,variant} from './guided-experiments.mjs';
 import {visualSelection} from './visual-selection.mjs';
 import {classifyHistogramOutput,histogramMapping,histogramReference,scheduleAction,startSchedule} from './histogram-model.mjs';
 
@@ -202,7 +202,7 @@ export function mountHistogram({find,lesson,fixture,starter,source,runState}) {
       identity=`${f.id}/${atomic}`;
     }
     if(!known)identity=undefined;
-    show('prediction-prompt',plain?'Which bins may lose updates with plain increments? Record the actual four counts and total after Run; no single result is guaranteed. What should the atomic version print?':atomic?'Predict the four atomic counts and their total from the current tokens.':'What do you expect your edited program to print?');
+    show('prediction-prompt',histogramProgramQuestion(program,starter()));
     const {busy,failure,result}=runState();
     const observation=known&&!busy&&!failure&&!result?.error&&result?.source===program&&result.caseId===f.id&&result.status==='Ran in GPGPU-Sim.'
       ? classifyHistogramOutput(result.output,reference,atomic):null;
