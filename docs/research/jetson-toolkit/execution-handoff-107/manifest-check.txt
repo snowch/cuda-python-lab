@@ -1,0 +1,5 @@
+inventory 7 manifest entries verified; target null; no driver-device command
+summary {"commands_completed": 11, "finished_utc": "2026-12-01T00:16:55.402516+00:00", "native_claim": "none automatically; review evidence", "stage_completed": true}
+device 7 manifest entries verified; target null; no driver-device command
+summary {"commands_completed": 12, "finished_utc": "2026-12-01T00:16:55.547230+00:00", "native_claim": "none automatically; review evidence", "stage_completed": false}
+gate {'name': 'native-gate', 'reason': 'requires aarch64 Orin Nano model, L4T and simulator disabled', 'status': 'skipped'}

@@ -1,0 +1,78 @@
+test_actual_local_recording (test_verify.KitTests.test_actual_local_recording) ... ok
+test_blocked_host_does_not_run_driver (test_verify.KitTests.test_blocked_host_does_not_run_driver) ... ok
+test_cli_opt_in_required (test_verify.KitTests.test_cli_opt_in_required) ... usage: verify.py [-h] --out OUT
+                 [--stage {preflight,device,native,python-debug,gdb,ncu,nsys,sanitizer,sanitizer-negative,inspect,telemetry,cupti}]
+                 [--target {python,cpp}] [--allow-native]
+verify.py: error: native stages require --allow-native
+ok
+test_native_gate (test_verify.KitTests.test_native_gate) ... ok
+test_negative_is_separate_and_wrapped (test_verify.KitTests.test_negative_is_separate_and_wrapped) ... ok
+test_preflight_no_driver_or_workload (test_verify.KitTests.test_preflight_no_driver_or_workload) ... ok
+test_provenance_records_effective_target (test_verify.KitTests.test_provenance_records_effective_target) ... ok
+test_sqlite_lazy_tables (test_verify.KitTests.test_sqlite_lazy_tables) ... ok
+test_target_stage_cli_matrix (test_verify.KitTests.test_target_stage_cli_matrix) ... usage: python3 -m unittest [-h] --out OUT
+                           [--stage {preflight,device,native,python-debug,gdb,ncu,nsys,sanitizer,sanitizer-negative,inspect,telemetry,cupti}]
+                           [--target {python,cpp}] [--allow-native]
+python3 -m unittest: error: preflight does not accept --target
+usage: python3 -m unittest [-h] --out OUT
+                           [--stage {preflight,device,native,python-debug,gdb,ncu,nsys,sanitizer,sanitizer-negative,inspect,telemetry,cupti}]
+                           [--target {python,cpp}] [--allow-native]
+python3 -m unittest: error: preflight does not accept --target
+usage: python3 -m unittest [-h] --out OUT
+                           [--stage {preflight,device,native,python-debug,gdb,ncu,nsys,sanitizer,sanitizer-negative,inspect,telemetry,cupti}]
+                           [--target {python,cpp}] [--allow-native]
+python3 -m unittest: error: device does not accept --target
+usage: python3 -m unittest [-h] --out OUT
+                           [--stage {preflight,device,native,python-debug,gdb,ncu,nsys,sanitizer,sanitizer-negative,inspect,telemetry,cupti}]
+                           [--target {python,cpp}] [--allow-native]
+python3 -m unittest: error: device does not accept --target
+usage: python3 -m unittest [-h] --out OUT
+                           [--stage {preflight,device,native,python-debug,gdb,ncu,nsys,sanitizer,sanitizer-negative,inspect,telemetry,cupti}]
+                           [--target {python,cpp}] [--allow-native]
+python3 -m unittest: error: telemetry does not accept --target
+usage: python3 -m unittest [-h] --out OUT
+                           [--stage {preflight,device,native,python-debug,gdb,ncu,nsys,sanitizer,sanitizer-negative,inspect,telemetry,cupti}]
+                           [--target {python,cpp}] [--allow-native]
+python3 -m unittest: error: telemetry does not accept --target
+usage: python3 -m unittest [-h] --out OUT
+                           [--stage {preflight,device,native,python-debug,gdb,ncu,nsys,sanitizer,sanitizer-negative,inspect,telemetry,cupti}]
+                           [--target {python,cpp}] [--allow-native]
+python3 -m unittest: error: cupti does not accept --target
+usage: python3 -m unittest [-h] --out OUT
+                           [--stage {preflight,device,native,python-debug,gdb,ncu,nsys,sanitizer,sanitizer-negative,inspect,telemetry,cupti}]
+                           [--target {python,cpp}] [--allow-native]
+python3 -m unittest: error: cupti does not accept --target
+usage: python3 -m unittest [-h] --out OUT
+                           [--stage {preflight,device,native,python-debug,gdb,ncu,nsys,sanitizer,sanitizer-negative,inspect,telemetry,cupti}]
+                           [--target {python,cpp}] [--allow-native]
+python3 -m unittest: error: gdb requires explicit --target cpp
+usage: python3 -m unittest [-h] --out OUT
+                           [--stage {preflight,device,native,python-debug,gdb,ncu,nsys,sanitizer,sanitizer-negative,inspect,telemetry,cupti}]
+                           [--target {python,cpp}] [--allow-native]
+python3 -m unittest: error: gdb requires explicit --target cpp
+usage: python3 -m unittest [-h] --out OUT
+                           [--stage {preflight,device,native,python-debug,gdb,ncu,nsys,sanitizer,sanitizer-negative,inspect,telemetry,cupti}]
+                           [--target {python,cpp}] [--allow-native]
+python3 -m unittest: error: inspect requires explicit --target cpp
+usage: python3 -m unittest [-h] --out OUT
+                           [--stage {preflight,device,native,python-debug,gdb,ncu,nsys,sanitizer,sanitizer-negative,inspect,telemetry,cupti}]
+                           [--target {python,cpp}] [--allow-native]
+python3 -m unittest: error: inspect requires explicit --target cpp
+usage: python3 -m unittest [-h] --out OUT
+                           [--stage {preflight,device,native,python-debug,gdb,ncu,nsys,sanitizer,sanitizer-negative,inspect,telemetry,cupti}]
+                           [--target {python,cpp}] [--allow-native]
+python3 -m unittest: error: sanitizer-negative requires explicit --target cpp
+usage: python3 -m unittest [-h] --out OUT
+                           [--stage {preflight,device,native,python-debug,gdb,ncu,nsys,sanitizer,sanitizer-negative,inspect,telemetry,cupti}]
+                           [--target {python,cpp}] [--allow-native]
+python3 -m unittest: error: sanitizer-negative requires explicit --target cpp
+usage: python3 -m unittest [-h] --out OUT
+                           [--stage {preflight,device,native,python-debug,gdb,ncu,nsys,sanitizer,sanitizer-negative,inspect,telemetry,cupti}]
+                           [--target {python,cpp}] [--allow-native]
+python3 -m unittest: error: python-debug requires target python
+ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.128s
+
+OK

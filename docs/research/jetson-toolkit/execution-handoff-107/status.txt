@@ -1,0 +1,4 @@
+py_compile=0
+unittest=0
+inventory=0
+device=1
