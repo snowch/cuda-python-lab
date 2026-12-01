@@ -371,7 +371,7 @@ export const lessons = {
     exercise: [
       "Run Extreme and equal logits. Compare the first and third probabilities in row 0. In main(), add print(result.sum(axis=1)) just before return result and check how close both row sums are to 1.",
       "Replace both math.exp(values[row, col] - row_max) calls with math.exp(values[row, col]). In main(), add print(np.isfinite(result).all()) just before return result and rerun. Does the result still contain only finite values?",
-      "Run Two rows · 37 columns with the starter. In the final loop, list the columns where Lane 0 writes. How does the number of threads per block set their spacing?",
+      "Choose Two rows · 37 columns, then use Editor tools → Restore starter. In the final loop, list the columns where Lane 0 writes. How does the number of threads per block set their spacing?",
     ],
     explain: "Equal scores in a row use equal exponentials and the same denominator. The shift preserves their proportions in exact arithmetic. Use the printed row sums to see how close the finite-precision results come to one.",
     native: "In Appendix A, run the softmax investigation against torch.softmax on the same float32 buffers. Check the probabilities before comparing CUDA event times.",

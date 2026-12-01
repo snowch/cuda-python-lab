@@ -151,13 +151,25 @@ def _check_contract(actual, lines, spec, contract, baseline):
             return "fail"
         print(f"Observed counters: {actual.tolist()}. Repeat and record bin 2. Even an exact starter match cannot establish atomicity or race safety.")
         return "observation"
+    if policy == "overflow":
+        valid = isinstance(actual, np.ndarray) and actual.dtype == np.dtype(spec["dtype"]) and list(actual.shape) == spec["shape"]
+        if not valid:
+            return "fail"
+        finite = np.isfinite(actual)
+        finite_values = actual[finite]
+        if finite.all() or np.any((finite_values < 0) | (finite_values > 1)):
+            print("The unshifted experiment should expose nonfinite probabilities.")
+            return "fail"
+        with np.errstate(invalid="ignore", over="ignore"):
+            sums = actual.sum(axis=1)
+        references = [ref if isinstance(ref, str) else sums for ref in contract["prints"]]
+        print(f"  The unshifted run produced {actual.size - finite.sum()} nonfinite probabilities. Inspect their locations in this run.")
+        return "pass" if _check_prints(lines, references) else "fail"
     ok = baseline if contract["values"] == spec["expected"] else _compare(actual, contract["values"], spec)
     if policy == "probabilities" and isinstance(actual, np.ndarray) and list(actual.shape) == spec["shape"] and actual.dtype.kind == "f":
         sums = actual.sum(axis=1, dtype=np.float64)
         print("  Probability row sums:", sums, "(absolute tolerance 2e-6); each probability must be in [0, 1].")
         ok = ok and bool(((actual >= 0) & (actual <= 1)).all() and np.allclose(sums, 1, atol=2e-6, rtol=0))
-    if policy == "overflow":
-        print("  The unshifted exponential overflows or underflows on these inputs. Compare the NaN locations above.")
     if policy == "precision" and isinstance(actual, np.ndarray) and list(actual.shape) == spec["shape"] and actual.dtype.kind in "fiu":
         exact = np.array(contract["values"])
         print("  Absolute error versus the mathematical sum: starter", abs(np.array(spec["expected"]) - exact), "this run", abs(actual - exact))
