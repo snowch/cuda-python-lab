@@ -14,7 +14,7 @@ const topics={
  coalescing:['Memory access grouping','out[col, row] = values[row, col]','Adjacent lane addresses determine the aligned regions requested. Counts do not measure physical GPU time.','https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#coalesced-access-to-global-memory'],
  branches:['Warp branches','if value < 0:','Different paths can use different participating lanes in a warp.','https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/writing-cuda-kernels.html#basics-of-simt'],
  shared:['Shared arrays','tile = cuda.shared.array(shape, float32)','Allocates block-local storage for values reused by threads.',api+'shared.array'],
- barrier:['Block barriers','cuda.syncthreads()','All threads in the block must participate in a block barrier before dependent shared reads.',api+'syncthreads'],
+ barrier:['Block barriers','cuda.syncthreads()','In these worked algorithms, the participating lanes must supply their shared values and reach the same block barrier before dependent reads. CUDA block barriers coordinate non-exited threads; an early exit alone does not prove a barrier violation.',api+'syncthreads'],
  atomics:['Atomic updates','cuda.atomic.add(counts, category, 1)','Updates the selected count indivisibly; a block barrier is a separate operation.',api+'atomic.add'],
  math:['Kernel math','math.exp(value - row_max)','Exponentiation after subtracting the maximum avoids large positive exponents in softmax.',docs+'user/cudapysupported.html'],
  precision:['Floating-point precision','float32','Each operation can round; changing the order of a sum can change its result.','https://docs.nvidia.com/cuda/floating-point/index.html'],
