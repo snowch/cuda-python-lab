@@ -48,6 +48,8 @@ def main():
     n = len(INPUT)
     if n == 0 or n != len(FLAGS):
         raise ValueError("Choose equal nonempty arrays.")
+    if any(flag not in (0, 1) for flag in FLAGS):
+        raise ValueError("Flags must be 0 or 1.")
     blocks = (n + 3) // 4
     values = cuda.to_device(np.array(INPUT, dtype=np.int32))
     flags = cuda.to_device(np.array(FLAGS, dtype=np.int32))
