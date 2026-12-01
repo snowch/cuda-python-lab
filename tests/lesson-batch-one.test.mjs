@@ -73,6 +73,7 @@ test('Lessons 3–6: actual diagnosis and correction runs, source-linked exports
         if(slug==='divergence')assert.match(book.cells[0].source,/printed negative counts for Blocks 0 and 1/);
       }
       records.push({slug,label,sourceSha256:hash(py),result,expected,extra});
+      if(outDir)await writeFile(join(outDir,'runs.json'),JSON.stringify(records,null,2));
       if(outDir){
         await id('console-title').evaluate(el=>el.scrollIntoView({block:'start'}));
         await page.screenshot({path:join(outDir,slug+'-'+label+'.jpg'),type:'jpeg',quality:80});
@@ -97,8 +98,9 @@ test('Lessons 3–6: actual diagnosis and correction runs, source-linked exports
       await run('sizes',expectValues(),['132 132 132']);
       await id('execution-timeline').locator('summary').click();
       for(const [policy,copies] of [['every',2],['resident',1]]){
-        await id('transfer-policy').selectOption(policy);await id('transfer-apply').click();await saved();
-        assert.match(await id('timeline-status').innerText(),/program changed/i);
+        await id('transfer-policy').selectOption(policy);await id('transfer-apply').click();
+        await id('prediction-prompt').filter({hasText:'2 launches'}).waitFor();await saved();
+        await id('timeline-status').filter({hasText:/program changed/i}).waitFor();
         const r=await run(policy,expectValues(),['logical bytes = '+264*copies+' '+132*copies],true);
         const trace=r.executionTrace;assert.equal(trace.complete,true);
         const events=trace.events;assert.equal(events.filter(e=>e.kind==='launch').length,2);
@@ -108,10 +110,10 @@ test('Lessons 3–6: actual diagnosis and correction runs, source-linked exports
         assert.equal(file.metadata.sourceSha256,hash(r.source));assert.equal(file.metadata.runId,r.runId);assert.equal(file.metadata.caseId,fixture.id);
         if(outDir)await writeFile(join(outDir,'transfers-'+policy+'-trace.json'),JSON.stringify(file,null,2));
       }
-      await page.reload();await id('execution-timeline').locator('summary').click();
+      await page.reload();await id('execution-timeline').evaluate(el=>el.open=true);
       assert.match(await id('timeline-status').innerText(),/Run finished/);
       await reviewPreparation(page);await id('undo-prepare').click();await saved();
-      assert.match(await id('timeline-status').innerText(),/program changed/i);
+      await id('timeline-status').filter({hasText:/program changed/i}).waitFor();
       assert.equal(await id('prediction').inputValue(),'Predict first, then compare with the full output.');
       await choose(1);await edit(variant(starter(),['bytes']));await run('short-sizes',expectValues(),['32 32 32']);
       await edit(starter().replace('np.float32(2.5)','np.float32(3.0)')+'\nprint(actual.shape, actual.dtype)\n');
