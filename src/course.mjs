@@ -404,7 +404,7 @@ export const lessons = {
     exercise: [
       "Run 16 values · direct reads and 16 values · shared tile. Compare their output arrays. In the direct version, count the array accesses for the two endpoints and for the other fourteen elements.",
       "In the shared version, find the loads of tile[lane + 1], tile[0], and tile[WIDTH + 1]. Count the center values and the valid halo values for the two blocks. Which load supplies the left neighbor of out[8]?",
-      "In the shared case, replace tile[0] = values[i - 1] if i > 0 else 0.0 with tile[0] = 0.0. Rerun the program and compare out[8] with the original. Run 13 values · partial tile with the starter to check the edge handling.",
+      "In the shared case, replace tile[0] = values[i - 1] if i > 0 else 0.0 with tile[0] = 0.0. Rerun the program and compare out[8] with the original. Choose 13 values · partial tile, then use Editor tools → Restore starter to check the edge handling.",
     ],
     explain: "At the block boundary, Block 0 reads values[8] into its right halo and Block 1 reads values[7] into its left halo. Both reads go to the global input array. Each block holds its own tile. In the 13-value case, lane 5 of Block 1 writes the zero that lane 4 needs for out[12], then both lanes reach the barrier.",
     native: "Use equally sized, larger input arrays to time the two methods. Compare the cost of the extra reads with the cost of shared-memory staging and its barrier.",
