@@ -350,3 +350,65 @@ test('actual grid-stride notebook downloads follow the applied program and its s
     await page.close();
   }
 });
+
+test('short grid-stride task predicts an in-range visit, persists case switching and runs its own counter',async t=>{
+  const url=await serveBuild(t),browser=await launchChromium(t);
+  const page=await browser.newPage({viewport:{width:390,height:844},colorScheme:'light',hasTouch:true});
+  const id=name=>page.locator('#'+name),f=fixtures[2],base=standaloneProgram(kernel,f);
+  const evidence=process.env.CUDA118_SHORT_EVIDENCE;
+  if(evidence)await mkdir(evidence,{recursive:true});
+  await page.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
+  await page.goto(url+'#lesson/grid-stride');
+  const saved=()=>id('work-status').filter({hasText:'Learner work saved'}).waitFor();
+  async function shot(name,loc){
+    if(!evidence)return;
+    await loc.evaluate(el=>el.scrollIntoView({block:'start'}));
+    await page.screenshot({path:join(evidence,name+'.jpg'),type:'jpeg',quality:82});
+  }
+  async function task(short){
+    const yes=short?'short':'full',no=short?'full':'short';
+    assert.equal(await id('stride-'+yes+'-comparison').isVisible(),true);
+    assert.equal(await id('stride-'+yes+'-counter-task').isVisible(),true);
+    assert.equal(await id('stride-'+no+'-comparison').isVisible(),false);
+    assert.equal(await id('stride-'+no+'-counter-task').isVisible(),false);
+    assert.match(await id('stride-counter-note').innerText(),/separate kernel.*not a trace of multiplication/);
+    assert.doesNotMatch(await id('stride-counter-note').innerText(),/index 7|out\[7\]/);
+    const text=await id('stride-'+yes+'-counter-task').innerText();
+    assert.match(text,short?/index 6.*out\[6\].*global thread 7/:/out\[7\]/);
+    if(short)assert.doesNotMatch(await id('stride-proposal').innerText(),/index 7|out\[7\]/);
+  }
+  await id('stride-context').filter({hasText:'35 elements'}).waitFor();await task(false);
+  await id('case').selectOption('2');await id('stride-context').filter({hasText:'7 elements'}).waitFor();await saved();await task(true);
+  assert.equal(await id('stride-width').inputValue(),'8');
+  assert.equal(await id('stride-rule').inputValue(),'grid');
+  await shot('short-task',id('stride-proposal'));
+  await id('stride-kind').selectOption('count');await id('stride-apply').click();
+  await id('prediction-prompt').filter({hasText:'out[6]'}).waitFor();await saved();await task(true);
+  const counter=[...stridePrograms(base,f).values()].find(p=>p.kind==='count'&&p.width===8&&p.rule==='grid'&&p.sharedRule==='grid');
+  const result=await (async()=>{
+    const prior=await page.evaluate(()=>JSON.parse(localStorage.getItem('cuda-python-lab-v1')).results?.['grid-stride']?.[2]?.runId??null);
+    await id('run').click();
+    await page.waitForFunction(({source,prior})=>{
+      const r=JSON.parse(localStorage.getItem('cuda-python-lab-v1')).results?.['grid-stride']?.[2];
+      return r?.source===source&&r.runId&&r.runId!==prior&&r.status==='Ran in GPGPU-Sim.';
+    },{source:counter.source,prior},{timeout:90000});
+    return page.evaluate(()=>JSON.parse(localStorage.getItem('cuda-python-lab-v1')).results['grid-stride'][2]);
+  })();
+  assert.equal(result.caseId,f.id);assert.equal(result.launchReport.runId,result.runId);
+  assert.deepEqual(result.launchReport.launches,[{ordinal:1,kernel:'count_visits',grid:[2,1,1],block:[8,1,1],totalThreads:16}]);
+  assert.deepEqual(JSON.parse(result.output.slice(6)),Array(7).fill(1));
+  await id('stride-observed').filter({hasText:'printed 1 for the visit counter at index 6'}).waitFor();
+  const [file]=await Promise.all([page.waitForEvent('download'),id('download-notebook').click()]);
+  const raw=await readFile(await file.path()),book=JSON.parse(raw);
+  assertNotebookExport(book,f,counter.source,{n:7,blocks:2,width:8,stride:16,rule:'total threads in the grid',launch:counter.launch,purpose:'counts visits to each index'});
+  if(evidence){await writeFile(join(evidence,'short-counter.ipynb'),raw);await writeFile(join(evidence,'run.json'),JSON.stringify({sourceSha256:createHash('sha256').update(counter.source).digest('hex'),expected:Array(7).fill(1),result},null,2));}
+  await shot('short-result',id('console-title'));
+  await id('case').selectOption('0');await id('stride-context').filter({hasText:'35 elements'}).waitFor();await saved();await task(false);
+  await id('case').selectOption('2');await id('prediction-prompt').filter({hasText:'out[6]'}).waitFor();await saved();await task(true);
+  await page.reload();await id('prediction-prompt').filter({hasText:'out[6]'}).waitFor();assert.equal(await id('case').inputValue(),'2');await task(true);
+  await id('editor-tools').evaluate(el=>el.open=true);await id('restore').click();
+  await id('stride-context').filter({hasText:'Multiplication.'}).waitFor();await saved();await task(true);
+  await shot('short-restored',id('stride-proposal'));
+  await id('case').selectOption('0');await id('stride-context').filter({hasText:'35 elements'}).waitFor();await task(false);
+  await page.close();
+});
