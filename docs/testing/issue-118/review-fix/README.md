@@ -1,0 +1,7 @@
+# D finding 1 — short grid-stride case
+
+Reviewed PR head 83b93f4feb979fa605736731368a9f403af7c66a; corrected application head b3142551a37bf1b6724144cef72fc61d41d4cb06.
+
+The general atomic visit counter explanation no longer includes a case-specific prediction. The 35-element overlap task retains out[7] and block-width correction; the 7-element task explicitly selects 2×8, grid stride 16, predicts valid out[6] and asks what happens to global thread 7 (not an array index). The authored answer labels the 35-element example separately from the seven-element one.
+
+Commands: npm run build (rc 0); PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium CUDA118_SHORT_EVIDENCE=<this directory> node --test --test-concurrency=1 tests/grid-stride.test.mjs (rc 0, 6/6). New browser regression checks visible/hidden tasks for 35→7→35, revisits saved counter, reload and Restore starter; general note and valid index, exact source/case/new run ID, actual 2×8 count_visits launch, complete seven ones independent oracle, actual notebook cell and source-aware prompt. Prior #114 comprehensive grid-stride notebook assertions and actual download tests also passed. Personally reviewed phone screenshots including short task/restored state and result (seven integer ones, index 6); 35-element explanation is clearly case-qualified. No diagram changes, no full repeated matrix; previous evidence remains attached to its exact tested source and the final CI tests the new head. No physical GPU/native execution claim.

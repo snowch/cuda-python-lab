@@ -1,0 +1,389 @@
+{
+  "traceEvents": [
+    {
+      "ph": "M",
+      "name": "process_name",
+      "pid": 1,
+      "tid": 0,
+      "args": {
+        "name": "CUDA Python Lab"
+      }
+    },
+    {
+      "ph": "M",
+      "name": "thread_name",
+      "pid": 1,
+      "tid": 1,
+      "args": {
+        "name": "Browser window"
+      }
+    },
+    {
+      "ph": "M",
+      "name": "thread_name",
+      "pid": 1,
+      "tid": 2,
+      "args": {
+        "name": "Python / functional simulator worker"
+      }
+    },
+    {
+      "ph": "X",
+      "name": "Run request",
+      "cat": "window",
+      "pid": 1,
+      "tid": 1,
+      "ts": 0,
+      "dur": 1174200,
+      "args": {
+        "version": 1,
+        "runId": "2cf217ac-1007-4edc-ad0f-6e8e22e5b2d3",
+        "caseId": "affine-33",
+        "sourceSha256": "5a7353b125d6a0ff9be59efb8c61db0c05f2e7295d7002c344a5fa971af790e1",
+        "status": "completed",
+        "complete": true,
+        "overflow": false,
+        "clock": "performance-time-origin-relative-us",
+        "provenance": "Browser monotonic clock; worker functional simulator calls. Not GPU timestamps, physical DMA or simulated cycles."
+      }
+    },
+    {
+      "ph": "i",
+      "s": "t",
+      "name": "Run completed",
+      "cat": "window",
+      "pid": 1,
+      "tid": 1,
+      "ts": 1174200,
+      "args": {
+        "runId": "2cf217ac-1007-4edc-ad0f-6e8e22e5b2d3",
+        "complete": true
+      }
+    },
+    {
+      "name": "Reuse toolchain",
+      "cat": "runtime",
+      "pid": 1,
+      "tid": 2,
+      "ts": 300,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 1,
+        "kind": "runtimeReuse",
+        "runId": "2cf217ac-1007-4edc-ad0f-6e8e22e5b2d3"
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 4000,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 2,
+        "kind": "toDevice",
+        "runId": "2cf217ac-1007-4edc-ad0f-6e8e22e5b2d3",
+        "bytes": 132,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Copy-to-device request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 4100,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 3,
+        "kind": "toDevice",
+        "runId": "2cf217ac-1007-4edc-ad0f-6e8e22e5b2d3",
+        "bytes": 132,
+        "buffer": 1
+      }
+    },
+    {
+      "name": "Device-array request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 4200,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 4,
+        "kind": "allocate",
+        "runId": "2cf217ac-1007-4edc-ad0f-6e8e22e5b2d3",
+        "bytes": 132,
+        "buffer": 2
+      }
+    },
+    {
+      "name": "Compile kernel",
+      "cat": "compiler",
+      "pid": 1,
+      "tid": 2,
+      "ts": 4400,
+      "ph": "X",
+      "dur": 38100,
+      "args": {
+        "seq": 5,
+        "kind": "compile",
+        "runId": "2cf217ac-1007-4edc-ad0f-6e8e22e5b2d3",
+        "outcome": "ok",
+        "compileId": 1
+      }
+    },
+    {
+      "name": "Load PTX",
+      "cat": "simulator",
+      "pid": 1,
+      "tid": 2,
+      "ts": 42700,
+      "ph": "X",
+      "dur": 1018400,
+      "args": {
+        "seq": 6,
+        "kind": "load",
+        "runId": "2cf217ac-1007-4edc-ad0f-6e8e22e5b2d3",
+        "outcome": "ok",
+        "compileId": 1
+      }
+    },
+    {
+      "name": "Allocate simulator buffer",
+      "cat": "simulator",
+      "pid": 1,
+      "tid": 2,
+      "ts": 1061200,
+      "ph": "X",
+      "dur": 0,
+      "args": {
+        "seq": 7,
+        "kind": "allocateSim",
+        "runId": "2cf217ac-1007-4edc-ad0f-6e8e22e5b2d3",
+        "outcome": "ok",
+        "bytes": 132,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Upload simulator bytes",
+      "cat": "simulator",
+      "pid": 1,
+      "tid": 2,
+      "ts": 1061200,
+      "ph": "X",
+      "dur": 100,
+      "args": {
+        "seq": 8,
+        "kind": "uploadSim",
+        "runId": "2cf217ac-1007-4edc-ad0f-6e8e22e5b2d3",
+        "outcome": "ok",
+        "bytes": 132,
+        "buffer": 0
+      }
+    },
+    {
+      "name": "Allocate simulator buffer",
+      "cat": "simulator",
+      "pid": 1,
+      "tid": 2,
+      "ts": 1061300,
+      "ph": "X",
+      "dur": 0,
+      "args": {
+        "seq": 9,
+        "kind": "allocateSim",
+        "runId": "2cf217ac-1007-4edc-ad0f-6e8e22e5b2d3",
+        "outcome": "ok",
+        "bytes": 132,
+        "buffer": 1
+      }
+    },
+    {
+      "name": "Upload simulator bytes",
+      "cat": "simulator",
+      "pid": 1,
+      "tid": 2,
+      "ts": 1061400,
+      "ph": "X",
+      "dur": 0,
+      "args": {
+        "seq": 10,
+        "kind": "uploadSim",
+        "runId": "2cf217ac-1007-4edc-ad0f-6e8e22e5b2d3",
+        "outcome": "ok",
+        "bytes": 132,
+        "buffer": 1
+      }
+    },
+    {
+      "name": "Allocate simulator buffer",
+      "cat": "simulator",
+      "pid": 1,
+      "tid": 2,
+      "ts": 1061400,
+      "ph": "X",
+      "dur": 0,
+      "args": {
+        "seq": 11,
+        "kind": "allocateSim",
+        "runId": "2cf217ac-1007-4edc-ad0f-6e8e22e5b2d3",
+        "outcome": "ok",
+        "bytes": 132,
+        "buffer": 2
+      }
+    },
+    {
+      "name": "Upload simulator bytes",
+      "cat": "simulator",
+      "pid": 1,
+      "tid": 2,
+      "ts": 1061400,
+      "ph": "X",
+      "dur": 0,
+      "args": {
+        "seq": 12,
+        "kind": "uploadSim",
+        "runId": "2cf217ac-1007-4edc-ad0f-6e8e22e5b2d3",
+        "outcome": "ok",
+        "bytes": 132,
+        "buffer": 2
+      }
+    },
+    {
+      "name": "Execute simulator launch",
+      "cat": "simulator",
+      "pid": 1,
+      "tid": 2,
+      "ts": 1106800,
+      "ph": "X",
+      "dur": 1800,
+      "args": {
+        "seq": 13,
+        "kind": "launch",
+        "runId": "2cf217ac-1007-4edc-ad0f-6e8e22e5b2d3",
+        "outcome": "ok",
+        "compileId": 1,
+        "launch": 1,
+        "grid": [
+          2,
+          1,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "Reuse compiled kernel",
+      "cat": "compiler",
+      "pid": 1,
+      "tid": 2,
+      "ts": 1109200,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 14,
+        "kind": "compileReuse",
+        "runId": "2cf217ac-1007-4edc-ad0f-6e8e22e5b2d3",
+        "compileId": 1
+      }
+    },
+    {
+      "name": "Execute simulator launch",
+      "cat": "simulator",
+      "pid": 1,
+      "tid": 2,
+      "ts": 1109500,
+      "ph": "X",
+      "dur": 900,
+      "args": {
+        "seq": 15,
+        "kind": "launch",
+        "runId": "2cf217ac-1007-4edc-ad0f-6e8e22e5b2d3",
+        "outcome": "ok",
+        "compileId": 1,
+        "launch": 2,
+        "grid": [
+          2,
+          1,
+          1
+        ],
+        "block": [
+          32,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "name": "Copy-to-host request",
+      "cat": "request",
+      "pid": 1,
+      "tid": 2,
+      "ts": 1110600,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 16,
+        "kind": "readRequest",
+        "runId": "2cf217ac-1007-4edc-ad0f-6e8e22e5b2d3",
+        "bytes": 132,
+        "buffer": 2
+      }
+    },
+    {
+      "name": "Download simulator bytes",
+      "cat": "simulator",
+      "pid": 1,
+      "tid": 2,
+      "ts": 1110600,
+      "ph": "X",
+      "dur": 0,
+      "args": {
+        "seq": 17,
+        "kind": "downloadSim",
+        "runId": "2cf217ac-1007-4edc-ad0f-6e8e22e5b2d3",
+        "outcome": "ok",
+        "bytes": 132,
+        "buffer": 2
+      }
+    },
+    {
+      "name": "Worker finished",
+      "cat": "runtime",
+      "pid": 1,
+      "tid": 2,
+      "ts": 1171200,
+      "ph": "i",
+      "s": "t",
+      "args": {
+        "seq": 18,
+        "kind": "finish",
+        "runId": "2cf217ac-1007-4edc-ad0f-6e8e22e5b2d3",
+        "outcome": "ok"
+      }
+    }
+  ],
+  "displayTimeUnit": "ms",
+  "metadata": {
+    "version": 1,
+    "runId": "2cf217ac-1007-4edc-ad0f-6e8e22e5b2d3",
+    "caseId": "affine-33",
+    "sourceSha256": "5a7353b125d6a0ff9be59efb8c61db0c05f2e7295d7002c344a5fa971af790e1",
+    "status": "completed",
+    "complete": true,
+    "overflow": false,
+    "clock": "performance-time-origin-relative-us",
+    "provenance": "Browser monotonic clock; worker functional simulator calls. Not GPU timestamps, physical DMA or simulated cycles."
+  }
+}

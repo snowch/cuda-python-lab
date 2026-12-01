@@ -25,7 +25,7 @@ export const coalescingMarkup = `<section class="reading sector-lesson" aria-lab
   </div>
   <p>Warps resident on an SM have resources assigned to them. The scheduler can issue an instruction from an eligible warp while another waits. This is one possible choice, not a timeline or a fixed latency model.</p>
   <h2>Group one instruction's addresses</h2>
-  <p>A sector is an aligned range of 32 bytes. Eight adjacent float32 values can fit in one sector. <strong>Coalescing</strong> groups a warp's memory accesses so an instruction can use fewer sectors when addresses are close together. Count distinct sector numbers: round down (base address + byte offset) / 32. Try changing the stride (distance in words between neighboring lanes) or the base.</p>
+  <p>A sector spans 32 bytes, starting at a multiple of 32. An aligned array starts on one of those boundaries. Eight adjacent float32 values can fit in one sector. <strong>Coalescing</strong> groups a warp's memory accesses so an instruction can use fewer sectors when addresses are close together. Count distinct sector numbers: round down (base address + byte offset) / 32. Try changing the stride (distance in words between neighboring lanes) or the base.</p>
   <div class="sector-controls">
     ${select('linear-count','Active lanes',[8,32])}
     ${select('linear-stride','Stride (words)',[1,2,4,8,32])}
@@ -41,7 +41,7 @@ export const coalescingMarkup = `<section class="reading sector-lesson" aria-lab
     <div class="actions" id="sector-quiz" role="group" aria-label="Choose a sector">${[0,1,2,7].map(n=>'<button type="button" class="button" aria-pressed="false">'+n+'</button>').join('')}</div>
     <p id="sector-quiz-feedback" role="status"></p></div>
   <h2>Read and write a transpose</h2>
-  <p>Use the same address calculation on the CUDA starter. Each active thread reads one element and writes it with its row and column swapped. The two arrays have different row lengths, or pitches in words.</p>
+  <p>Use the same address calculation on the CUDA starter. <code>cuda.grid(2)</code> returns two global indices: x (column) and y (row). For example, in block (0, 0), local thread (7, 0) gets column 7, row 0. A transpose swaps row and column. Each active thread reads one element and writes it at the swapped coordinates. The pitch is the distance between row starts, in four-byte words here; the input and output have different row lengths.</p>
   <div class="worked-source sector-code" tabindex="0" role="region" aria-label="Transpose kernel excerpt"><code id="sector-code"></code></div>
   <p id="sector-case"></p>
   <div class="sector-controls">
@@ -64,7 +64,12 @@ export const coalescingMarkup = `<section class="reading sector-lesson" aria-lab
 </section>`;
 
 export const coalescingPractical = `<p>Choose <strong>8 rows × 32 columns</strong>. Predict where the chosen input value will appear, then run the complete program and check the printed matrix. In <code>main()</code>, add <code>print(result[:8, 0])</code> just before <code>return result</code> and run again. The slice selects the first eight elements of input row 0, now in output column 0.</p>
-<p>Choose <strong>5 rows × 13 columns</strong>, predict the output coordinate and value for this case, then run the starter and check the printed matrix. Sector predictions are checked in the model above, not in Console. The model’s case selector does not edit the program; use the starter case here to switch the actual experiment.</p>`;
+<p>Choose <strong>5 rows × 13 columns</strong>, predict the output coordinate and value for this case, then run the starter and check the printed matrix. A correct transpose does not imply good address grouping. Diagnose the claim that consecutive input columns also produce consecutive output addresses: compare the first eight lanes of block (0, 0) in the 8 × 32 model. The output row changes with each input column. The 5 × 13 edge case also shows why a consecutive set of words can cross a sector boundary. Sector predictions are checked in the model above, not in Console. The model’s case selector does not edit the program; use the starter case here to switch the actual experiment.</p>
+<p class="editor-note">The browser execution timeline cannot measure warp memory transactions. Use the calculated sectors to diagnose address grouping; the optional native GPU investigation can measure traffic.</p>
+<details><summary>Try a new address calculation</summary>
+  <p>Four neighboring lanes read float32 words 6, 7, 8 and 9 in an aligned array. Does one sector contain every word? How would moving the start to word 4 change the count?</p>
+  <details><summary>Check your reasoning</summary><p>Words 6 and 7 are in sector 0; words 8 and 9 are in sector 1. Words 4–7 fit in sector 0. The four values still occupy 16 bytes, but their grouping changes.</p></details>
+</details>`;
 
 export function mountCoalescing({find,starter,fixture,source,runState}) {
   const show=(id,value)=>{if(find(id).textContent!==value)find(id).textContent=value;};

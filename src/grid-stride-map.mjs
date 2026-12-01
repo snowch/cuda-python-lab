@@ -36,9 +36,11 @@ export const strideMarkup = `<section class="value-trace stride-map" aria-labell
 </section>`;
 
 export const stridePractical = `<div id="stride-proposal">
-      <p id="stride-full-comparison">Use 35 elements and <strong>4 threads per block</strong>. With <strong>Multiply by two</strong>, run once with each stride rule and compare <code>out[7]</code>. Then repeat with <strong>Count visits</strong>. Which run reveals overlapping writes?</p>
-      <p id="stride-short-comparison" hidden>With 7 elements and 16 launched threads, which threads enter the loop? Run <strong>Multiply by two</strong> to see the seven results. Use <strong>Count visits</strong> to check how often each index is reached.</p>
-      <p id="stride-counter-note"><strong>Count visits</strong> uses a separate kernel. Each counter starts at zero. An atomic increment counts every addition when several threads reach the same index.</p>
+      <p id="stride-full-comparison">Use 35 elements and <strong>4 threads per block</strong>. Predict and run <strong>Multiply by two</strong> with <strong>All launched threads</strong>. Record <code>out[7]</code>. A block-width stride can give one index multiple owners. Unordered writes to that index are a race, even if they write the same value. Diagnose this with the counter, not a racing multiplication.</p>
+      <p id="stride-short-comparison" hidden>Use 7 elements, <strong>8 threads per block</strong> (16 launched threads), and <strong>All launched threads</strong>. Predict which threads enter the loop. Apply and run <strong>Multiply by two</strong> to see the seven results.</p>
+      <p id="stride-counter-note"><strong>Count visits</strong> uses a separate kernel. Each counter starts at zero. An atomic increment counts every addition when several threads reach the same index. This launches <code>count_visits</code>, not a trace of multiplication.</p>
+      <p id="stride-full-counter-task">Select <strong>Threads per block</strong> as the stride rule and <strong>Count visits</strong>. Predict the counter at <code>out[7]</code>, apply and run. Correct the stride to <strong>All launched threads</strong> and rerun: every index should be visited once.</p>
+      <p id="stride-short-counter-task" hidden>Keep <strong>8 threads per block</strong> and <strong>All launched threads</strong>. Select <strong>Count visits</strong>. Predict which thread visits index 6 and what <code>out[6]</code> will print. What happens to global thread 7? Apply and run; compare all seven counters.</p>
       <div class="map-selectors">
         <label>Threads per block<select id="stride-width"></select></label>
         <label>Stride rule<select id="stride-rule"><option value="grid">All launched threads</option><option value="block">Threads per block</option></select></label>
@@ -47,7 +49,12 @@ export const stridePractical = `<div id="stride-proposal">
       <pre id="stride-preview" tabindex="0" aria-label="Proposed Python changes"></pre>
       <p id="stride-scope" role="status" tabindex="-1"></p>
       <button type="button" class="button" id="stride-apply">Apply changes to Python</button>
-      <p>Check the preview before applying a change. Write a prediction if it helps, then use <strong>Run</strong> below.</p>
+      <p>Check the preview before applying a change. Write your prediction, then use <strong>Run</strong> below.</p>
+      <p class="editor-note">The counter measures visits in its own functional run; the map calculates ownership. Neither measures elapsed GPU time or thread scheduling.</p>
+      <details><summary>Try a new launch on paper</summary>
+        <p>With 3 blocks of 4 threads and 17 elements, what does global thread 5 visit with the correct stride? If the stride were 4, which other thread could also reach index 5?</p>
+        <details><summary>Check your reasoning</summary><p>The correct stride is 12; thread 5 visits only 5 because 17 is outside the array. With stride 4, thread 1 also visits 5. Restoring the total launched thread count separates the visits.</p></details>
+      </details>
     </div>`;
 
 export function mountGridStride({root,practical,observation,starter,fixture,source,runState,canApply,apply,onApplied,reveal,onPredictionContext}) {
@@ -199,6 +206,8 @@ export function mountGridStride({root,practical,observation,starter,fixture,sour
       kindMenu.value=current?.kind ?? 'multiply';
       find('stride-full-comparison').hidden=f.scalars.n!==35;
       find('stride-short-comparison').hidden=f.scalars.n!==7;
+      find('stride-full-counter-task').hidden=f.scalars.n!==35;
+      find('stride-short-counter-task').hidden=f.scalars.n!==7;
     }
     preview();
     showObservation();

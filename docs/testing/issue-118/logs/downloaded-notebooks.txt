@@ -1,0 +1,9 @@
+coalescing-slice.ipynb valid nbformat+exact cell/source+Python AST+run SHA-256 3286374bb3955af43914e2a9327103c42e29e4808ef3f1a655c437fddbaf2864
+divergence-alternating-count.ipynb valid nbformat+exact cell/source+Python AST+run SHA-256 d765b5f0a9b7f05460d13579ec7c9b42186538c39e0ca636607172985a0d32c0
+divergence-grouped-count.ipynb valid nbformat+exact cell/source+Python AST+run SHA-256 e987721d9162865b5724954c1a8b1e92c29475b01952c07821d136e690f7fe75
+grid-stride-corrected-counter.ipynb valid nbformat+exact cell/source+Python AST+run SHA-256 76c6c5185da27ef7b4bbab5672ad5633aab88fe957e65e2d3b06c87be3ab9dd6
+grid-stride-duplicate-counter.ipynb valid nbformat+exact cell/source+Python AST+run SHA-256 60ed0e526789dddd58ba36231ee795361f8b4f23a279a3670b790ecc916c3c34
+transfers-every.ipynb valid nbformat+exact cell/source+Python AST+run SHA-256 c534e52fc62248484086cb11af192b890b3819c28a486d4084e7cd12033456f3
+transfers-resident-offline.ipynb valid nbformat+exact cell/source+Python AST+run SHA-256 5a7353b125d6a0ff9be59efb8c61db0c05f2e7295d7002c344a5fa971af790e1
+transfers-resident.ipynb valid nbformat+exact cell/source+Python AST+run SHA-256 5a7353b125d6a0ff9be59efb8c61db0c05f2e7295d7002c344a5fa971af790e1
+Downloaded notebooks: 8

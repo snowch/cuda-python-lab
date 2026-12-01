@@ -1,0 +1,1 @@
+npm test exit=0; app build at 80cf9f42b9bb6c20d04d03af4bd89d68c8fe21fe; source prose and notebook wording refined during suite; final focused retest follows.

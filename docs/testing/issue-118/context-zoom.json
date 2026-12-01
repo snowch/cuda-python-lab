@@ -1,0 +1,3794 @@
+[
+  {
+    "slug": "vector-add",
+    "title": "One thread, one element",
+    "model": [
+      [
+        "H1",
+        "One thread, one element"
+      ],
+      [
+        "P",
+        "Map threads to array indices and skip threads beyond the end of the input."
+      ],
+      [
+        "H2",
+        "Give each addition a thread"
+      ],
+      [
+        "P",
+        "Three-element program · source-level model"
+      ],
+      [
+        "H3",
+        "From one thread to many"
+      ],
+      [
+        "P",
+        "In Lesson 1, kernel[1, 1](out) ran one thread: one copy of the GPU function. Now each of three array positions needs its own addition. All threads run the same kernel; each needs a different position to work on."
+      ],
+      [
+        "P",
+        "A block is a group of threads. The first number in the launch brackets counts blocks; the second counts threads per block. The grid is all the blocks in one launch. Block numbers start at zero, and thread numbers restart at zero within each block (local thread numbers)."
+      ],
+      [
+        "P",
+        "The open program supplies a = [1, 2, 3], b = [10, 20, 30], and out initially [0, 0, 0]."
+      ],
+      [
+        "P",
+        "The launch passes those device arrays and their length as arguments to the kernel."
+      ],
+      [
+        "P",
+        "Launch from the open Python · source-derived, not captured runner metadata"
+      ],
+      [
+        "P",
+        "What happens? 2 × 2 = 4 launched threads for 3 elements. Why? We want a thread for each array position."
+      ],
+      [
+        "H3",
+        "Where blocks can run"
+      ],
+      [
+        "P",
+        "The CPU (host) launches the grid on the GPU (device). The GPU contains streaming multiprocessors (SMs), hardware units that execute threads. Each block is assigned to one SM for execution. Several blocks can be resident on an SM if its resources allow; blocks may also execute at different times."
+      ],
+      [
+        "P",
+        "Physical placement schematic only: these are possible placements, not observed SM numbers or execution order. The threads drawn here are logical threads, not one thread per physical CUDA core. Moving a block does not change its logical numbers."
+      ],
+      [
+        "H3",
+        "Give each thread its own index"
+      ],
+      [
+        "P",
+        "In the 2 × 2 starter, local thread 0 appears in both blocks. Using only its local number would make both work on position 0. Each launched thread needs its own index across the grid."
+      ],
+      [
+        "P",
+        "This example uses only one direction, x, to number blocks and threads."
+      ],
+      [
+        "P",
+        "To count threads in earlier blocks, multiply the block number by the block width. Add the local thread number. This gives a unique zero-based index across the whole grid, independent of SM placement."
+      ],
+      [
+        "P",
+        "For example, in the starter, Block 1, local thread 0 has global index 1 × 2 + 0 = 2."
+      ],
+      [
+        "P",
+        "CUDA provides cuda.grid(1) as shorthand for that calculation. The 1 means one-dimensional indexing (the x direction), not one thread or one block."
+      ],
+      [
+        "H3",
+        "Match threads to array positions"
+      ],
+      [
+        "P",
+        "n is the number of array elements, so valid indices are 0 through n − 1. There are 4 launched threads but only 3 positions; the last thread (index 3) has no valid destination. The test if i < n: (the bounds guard) allows only valid threads to read a[i] and b[i] and store their sum in out[i]."
+      ],
+      [
+        "P",
+        "Now select a thread or an output position in the logical grid. Compare its coordinate values to the source line and the array values."
+      ],
+      [
+        "H3",
+        "How a debugger helps"
+      ],
+      [
+        "P",
+        "Here, select a tile to examine a worked source line and calculated values. This is not a paused program or live stepping."
+      ],
+      [
+        "P",
+        "What happens? cuda.grid(1) = 0 × 2 + 0 = 0. Block 0, local thread 0."
+      ],
+      [
+        "P",
+        "Why? 0 < 3 is true. The thread reads both inputs and writes their sum."
+      ],
+      [
+        "P",
+        "Tap a thread or an output element to inspect its relationship. Use arrow keys between tiles. Thread tiles show the local number and global index i; dashed borders indicate threads that skip the write."
+      ],
+      [
+        "P",
+        "4 launched · 3 in bounds · 1 skip the store · 3 elements covered · 0 uncovered."
+      ],
+      [
+        "H3",
+        "Output elements"
+      ],
+      [
+        "P",
+        "Each tile shows its index and whether a thread covers it."
+      ],
+      [
+        "H3",
+        "Selected logical thread · source-level model"
+      ],
+      [
+        "P",
+        "Source model, not captured debugger state. The highlighted line explains the source, not instruction stepping."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H2",
+        "Run the experiment"
+      ],
+      [
+        "H3",
+        "Debug · diagnose a missing write"
+      ],
+      [
+        "P",
+        "A bug is a difference between what you intend and what the program does. Use the same method each time: reproduce the problem, state the expected result, find the first difference, inspect the cause, change one thing, then rerun against an independent reference."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "Controls match the open Python."
+      ],
+      [
+        "P",
+        "Choosing a launch previews the proposed edit; Python is unchanged until you select Apply edits to Python. Undo preparation can reopen your previous program."
+      ],
+      [
+        "P",
+        "With the starter inputs and zero initialization, edit kernel[2, 2] in main() to kernel[1, 1] below. Predict which elements will have no owner and what the output will be. Run, locate the first difference, inspect the corresponding tile, then change back to kernel[2, 2] and rerun. Use the Console comparison to check your prediction and repair. Your prediction is optional and saved."
+      ],
+      [
+        "P",
+        "With 3 elements, 2 blocks × 2 threads, what will out print? Which output positions, if any, have no launched owner?"
+      ],
+      [
+        "P",
+        "The inputs are [1, 2, 3] and [10, 20, 30]. Output starts at 0. Use the logical indices and bounds guard to predict the actual result."
+      ],
+      [
+        "P",
+        "Notes stay with this experiment and may include earlier runs."
+      ],
+      [
+        "P",
+        "No edits to save yet."
+      ],
+      [
+        "H2",
+        "Python source"
+      ],
+      [
+        "H2",
+        "Console\nGPGPU-Sim"
+      ],
+      [
+        "H3",
+        "Check the result against an independent reference"
+      ],
+      [
+        "P",
+        "For the recognized vector program, the reference adds each input pair on the CPU without using the launch. Compare it with the array printed by the current GPGPU-Sim run."
+      ],
+      [
+        "P",
+        "Run the open program to compare the output."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ]
+    ],
+    "names": [
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2 × 2"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1 × 4"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1 × 2"
+      },
+      {
+        "tag": "SELECT",
+        "id": "map-pair",
+        "name": "Starter valuesOpposite values (sum zero)"
+      },
+      {
+        "tag": "SELECT",
+        "id": "map-initial",
+        "name": "0−1 (sentinel)"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "map-apply",
+        "name": "Apply edits to Python"
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "prediction",
+        "name": "Your prediction"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-target",
+        "name": "Show target line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-main",
+        "name": "Show main()"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "restore",
+        "name": "Restore starter"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-source",
+        "name": "Export .py"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "backup-work",
+        "name": "Export all learner work"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "run",
+        "name": "Run"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-notebook",
+        "name": "Download notebook"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "compare-prediction",
+        "name": "Review prediction"
+      },
+      {
+        "tag": "INPUT",
+        "id": "complete",
+        "name": "Mark lesson complete"
+      }
+    ],
+    "width": 720,
+    "viewport": 720,
+    "dpr": 2,
+    "theme": "light"
+  },
+  {
+    "slug": "grid-stride",
+    "title": "Let each thread do more work",
+    "model": [
+      [
+        "H1",
+        "Let each thread do more work"
+      ],
+      [
+        "P",
+        "Use a loop so each thread can visit more than one array index."
+      ],
+      [
+        "H2",
+        "Follow a thread through the loop"
+      ],
+      [
+        "P",
+        "In Lesson 2, cuda.grid(1) gave each thread its own global index. Here each thread starts at that index, then visits more positions. cuda.gridDim.x counts blocks and cuda.blockDim.x counts threads per block. Their product is the total launched threads. The stride is the distance between successive indices; adding the total thread count keeps the threads on separate positions."
+      ],
+      [
+        "P",
+        "Open Python · 35 elements · 2 blocks × 8 threads · stride 16. Multiplication."
+      ],
+      [
+        "P",
+        "Visits are calculated from the open Python. The map gives no timing or order between threads."
+      ],
+      [
+        "P",
+        "What happens? Block 0 × 8 threads per block + local thread 3 gives the first index, 3. Current index 3."
+      ],
+      [
+        "P",
+        "Why? Stride 16 is the number of launched threads (2 × 8). Advance to check 3 < 35."
+      ],
+      [
+        "P",
+        "No visits yet."
+      ],
+      [
+        "P",
+        "Tap a thread to follow its loop, or tap an array index to see every visiting thread. Use arrow keys between tiles."
+      ],
+      [
+        "H3",
+        "Visits per array index"
+      ],
+      [
+        "P",
+        "16 launched · 16 enter the loop · 0 skip it. 0 indices unvisited, 35 visited once, 0 visited more than once. 35 modeled visits in total."
+      ],
+      [
+        "P",
+        "Outlined tiles show the selected relationships; an underline marks the current visit. ×0 means no visit; ×2 or more means overlapping visits."
+      ],
+      [
+        "P",
+        "Thread 3 visits indices 3, 19."
+      ],
+      [
+        "H2",
+        "Run the experiment"
+      ],
+      [
+        "P",
+        "Use 35 elements and 4 threads per block. Predict and run Multiply by two with All launched threads. Record out[7]. A block-width stride can give one index multiple owners. Unordered writes to that index are a race, even if they write the same value. Diagnose this with the counter, not a racing multiplication."
+      ],
+      [
+        "P",
+        "Count visits uses a separate kernel. Each counter starts at zero. An atomic increment counts every addition when several threads reach the same index. This launches count_visits, not a trace of multiplication. Select Threads per block and Count visits. Predict index 7, apply and run. Correct the stride to All launched threads and rerun: every index should be visited once."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "Check the preview before applying a change. Write your prediction, then use Run below."
+      ],
+      [
+        "P",
+        "The counter measures visits in its own functional run; the map calculates ownership. Neither measures elapsed GPU time or thread scheduling."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "With 35 elements, 2 blocks × 8 threads and stride 16, which indices does global thread 3 visit? What values will it write?"
+      ],
+      [
+        "P",
+        "The loop adds the stride after each visit and stops before the array length. Check the values in the Console."
+      ],
+      [
+        "P",
+        "Notes stay with this case and may include earlier runs."
+      ],
+      [
+        "P",
+        "No edits to save yet."
+      ],
+      [
+        "H2",
+        "Python source"
+      ],
+      [
+        "H2",
+        "Console\nGPGPU-Sim"
+      ],
+      [
+        "H2",
+        "Explain the authored examples"
+      ],
+      [
+        "P",
+        "Block 0, Thread 3 visits 3 and 19 with stride 16, or 3, 11, 19, and 27 with stride 8. With stride 4, both inspected threads visit index 7."
+      ],
+      [
+        "P",
+        "A thread processes several indices over successive loop iterations. Simplified overview; device memory is separate from the compute chip."
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ]
+    ],
+    "names": [
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Previous visit"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Next visit"
+      },
+      {
+        "tag": "SELECT",
+        "id": "case",
+        "name": "35 elements · starts with 16 threads35 elements · starts with 8 threads7 elements · starts with 16 threads"
+      },
+      {
+        "tag": "SELECT",
+        "id": "stride-width",
+        "name": "84"
+      },
+      {
+        "tag": "SELECT",
+        "id": "stride-rule",
+        "name": "All launched threadsThreads per block"
+      },
+      {
+        "tag": "SELECT",
+        "id": "stride-kind",
+        "name": "Multiply by twoCount visits"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "stride-apply",
+        "name": "Apply changes to Python"
+      },
+      {
+        "tag": "SELECT",
+        "id": "guided-task",
+        "name": "Free exploration1. Trace the sixteen-thread launch2. Halve the block width3. Reason about an incorrect stride"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "task-line",
+        "name": "Show editable line"
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "prediction",
+        "name": "Your prediction"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-target",
+        "name": "Show target line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-main",
+        "name": "Show main()"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "restore",
+        "name": "Restore starter"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-source",
+        "name": "Export .py"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "backup-work",
+        "name": "Export all learner work"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "run",
+        "name": "Run"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-notebook",
+        "name": "Download notebook"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "compare-prediction",
+        "name": "Review prediction"
+      },
+      {
+        "tag": "INPUT",
+        "id": "complete",
+        "name": "Mark lesson complete"
+      }
+    ],
+    "width": 720,
+    "viewport": 720,
+    "dpr": 2,
+    "theme": "light"
+  },
+  {
+    "slug": "transfers",
+    "title": "Count bytes moved between host and GPU",
+    "model": [
+      [
+        "H1",
+        "Count bytes moved between host and GPU"
+      ],
+      [
+        "P",
+        "Separate the kernel’s array accesses from the copies that get data to and from a GPU."
+      ],
+      [
+        "P",
+        "In main(), cuda.to_device copies x and y to the GPU."
+      ],
+      [
+        "H2",
+        "Follow the starter program"
+      ],
+      [
+        "P",
+        "Starter example for 33 elements. The editable experiment appears below."
+      ],
+      [
+        "P",
+        "The host is the CPU running Python. The device is the GPU running the kernel. Each float32 element occupies four bytes. The payload is the bytes of array data, not overhead. The worked example counts requested payload and array accesses in the source. Physical memory traffic and timing require separate measurement."
+      ],
+      [
+        "P",
+        "What happens? Python creates x_host in CPU memory."
+      ],
+      [
+        "P",
+        "Why? The host prepares the first input."
+      ],
+      [
+        "H3",
+        "CPU / Host"
+      ],
+      [
+        "H3",
+        "GPU / Device"
+      ],
+      [
+        "P",
+        "No host/device copy requested in this step."
+      ],
+      [
+        "P",
+        "The two sides show where the program uses its arrays. They make no assumption about separate physical DRAM or the connection between CPU and GPU."
+      ],
+      [
+        "H2",
+        "Run the experiment"
+      ],
+      [
+        "P",
+        "The starter computes alpha * x[i] + y[i] with alpha = 2.5. Predict and run it; NumPy’s .nbytes gives an array’s data size in bytes. To count the three payloads, add print(x_host.nbytes, y_host.nbytes, result.nbytes) immediately before return result and run again. Repeat with the other case."
+      ],
+      [
+        "H3",
+        "Compare repeated launches"
+      ],
+      [
+        "P",
+        "Suppose someone claims two launches must copy the inputs and result twice. Test that claim: choose two launches with Copy on every launch, then correct the unnecessary copies with Keep data on the GPU. Predict the printed counts for each, apply and run. Both programs reuse the same three device buffers. Each launch uses identical inputs and replaces every output; only the final result is needed on the host."
+      ],
+      [
+        "P",
+        "For 2 launches on 33 elements, what changes when copies repeat, and what stays the same?"
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "Proposed loop and output, after the buffer allocations."
+      ],
+      [
+        "P",
+        "Replaces this case’s host program. Undo is available under program options."
+      ],
+      [
+        "P",
+        "Check the proposed changes, apply, write your prediction and use Run. In the Console, open the execution timeline to compare copy requests and launches for each policy."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "With 33 float32 values per array, how many logical bytes do the two input copies and one output copy request?"
+      ],
+      [
+        "P",
+        "Notes stay with this case and may include earlier runs."
+      ],
+      [
+        "P",
+        "No edits to save yet."
+      ],
+      [
+        "H2",
+        "Python source"
+      ],
+      [
+        "H2",
+        "Console\nGPGPU-Sim"
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H2",
+        "When does a result need to come back?"
+      ],
+      [
+        "P",
+        "If another kernel will use out, it can read the same device buffer. Copy out back when Python needs to read it."
+      ],
+      [
+        "P",
+        "Arrays move between CPU memory and device memory. Simplified overview; device memory is separate from the compute chip."
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ]
+    ],
+    "names": [
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Previous transfer step"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Next transfer step"
+      },
+      {
+        "tag": "SELECT",
+        "id": "case",
+        "name": "33 elements8 elements"
+      },
+      {
+        "tag": "SELECT",
+        "id": "transfer-launches",
+        "name": "123"
+      },
+      {
+        "tag": "SELECT",
+        "id": "transfer-policy",
+        "name": "Keep data on the GPUCopy on every launch"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "transfer-apply",
+        "name": "Apply comparison to Python"
+      },
+      {
+        "tag": "SELECT",
+        "id": "guided-task",
+        "name": "Free exploration1. Measure the three array sizes2. Count accesses in the kernel3. Repeat the byte count"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "task-line",
+        "name": "Show editable line"
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "prediction",
+        "name": "Your prediction · Starter case: 33 elements"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-target",
+        "name": "Show target line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-main",
+        "name": "Show main()"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "restore",
+        "name": "Restore starter"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-source",
+        "name": "Export .py"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "backup-work",
+        "name": "Export all learner work"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "run",
+        "name": "Run"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-notebook",
+        "name": "Download notebook"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "compare-prediction",
+        "name": "Review prediction"
+      },
+      {
+        "tag": "INPUT",
+        "id": "complete",
+        "name": "Mark lesson complete"
+      }
+    ],
+    "width": 720,
+    "viewport": 720,
+    "dpr": 2,
+    "theme": "light"
+  },
+  {
+    "slug": "coalescing",
+    "title": "See how threads group memory accesses",
+    "model": [
+      [
+        "H1",
+        "See how threads group memory accesses"
+      ],
+      [
+        "P",
+        "Use a matrix transpose to see why neighboring threads can read nearby addresses and write far apart."
+      ],
+      [
+        "H2",
+        "From array indices to addresses"
+      ],
+      [
+        "P",
+        "In a row-major array, each row is stored contiguously, followed by the next row. A float32 occupies four bytes. Select an element of this 3 × 4 array."
+      ],
+      [
+        "H3",
+        "Array values"
+      ],
+      [
+        "H3",
+        "Selected element in memory"
+      ],
+      [
+        "P",
+        "[1, 2]: 1 × 4 + 2 = 6 words; 6 × 4 = 24 bytes."
+      ],
+      [
+        "P",
+        "These offsets are relative to the array's start. An absolute byte address is the base address plus the offset. Array shape describes the data; launch shape describes the threads."
+      ],
+      [
+        "H2",
+        "Threads work in warps"
+      ],
+      [
+        "P",
+        "A streaming multiprocessor (SM) runs thread blocks. A warp is a group of 32 thread positions (lanes) on NVIDIA GPUs. A block can contain several warps; unused lanes in a partial warp or lanes that fail a guard do not make that access. For a 2D block, the local linear thread index is x + y × blockDim.x. Divide by 32 and round down for the warp number; the remainder is the lane."
+      ],
+      [
+        "P",
+        "Warps resident on an SM have resources assigned to them. The scheduler can issue an instruction from an eligible warp while another waits. This is one possible choice, not a timeline or a fixed latency model."
+      ],
+      [
+        "H2",
+        "Group one instruction's addresses"
+      ],
+      [
+        "P",
+        "A sector spans 32 bytes, starting at a multiple of 32. An aligned array starts on one of those boundaries. Eight adjacent float32 values can fit in one sector. Coalescing groups a warp's memory accesses so an instruction can use fewer sectors when addresses are close together. Count distinct sector numbers: round down (base address + byte offset) / 32. Try changing the stride (distance in words between neighboring lanes) or the base."
+      ],
+      [
+        "P",
+        "Select a lane to inspect its address. With the keyboard, use arrow keys between tiles."
+      ],
+      [
+        "P",
+        "Lane 0: word 0, byte offset 0, address 0, sector 0."
+      ],
+      [
+        "P",
+        "8 active lanes · 1 distinct sector"
+      ],
+      [
+        "P",
+        "Each numbered tile is a distinct sector, not a count of memory transactions. The selected lane's sector is outlined. This model uses one four-byte access per active lane, not measured traffic or timing."
+      ],
+      [
+        "H3",
+        "Predict a new address"
+      ],
+      [
+        "P",
+        "With stride 2 and base +4 bytes, lane 7 reads word 14. Which sector contains it?"
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H2",
+        "Read and write a transpose"
+      ],
+      [
+        "P",
+        "Use the same address calculation on the CUDA starter. cuda.grid(2) returns two global indices: x (column) and y (row). For example, in block (0, 0), local thread (7, 0) gets column 7, row 0. A transpose swaps row and column. Each active thread reads one element and writes it at the swapped coordinates. The pitch is the distance between row starts, in four-byte words here; the input and output have different row lengths."
+      ],
+      [
+        "P",
+        "Model of the supplied starter kernel. Choose either authored shape independently of the editable program below."
+      ],
+      [
+        "P",
+        "Input 8 × 32 (pitch 32 words); output 32 × 8 (pitch 8 words). Block 32 × 1, warp 0."
+      ],
+      [
+        "P",
+        "For the 8 × 32 case, choose block (0, 0) and compare lanes 0 and 7. Predict which access will touch more sectors before revealing the writes. For the 5 × 13 case, predict how many read sectors contain words 60–64, then choose block (1, 1) and compare the read count. A dashed border means the guard prevents access."
+      ],
+      [
+        "P",
+        "Lane 0: local (0, 0), global column 0, row 0. Passes guard."
+      ],
+      [
+        "P",
+        "Why? The assignment swaps indices. Neighboring input columns become different output rows."
+      ],
+      [
+        "H3",
+        "Read values"
+      ],
+      [
+        "P",
+        "[0, 0]: 0 × 32 + 0 = word 0; byte 0; sector 0."
+      ],
+      [
+        "P",
+        "Both buffers are assumed sector-aligned. Count distinct sector numbers separately for each instruction and buffer. The first eight lanes are a subset of the warp, not a separately issued instruction. Different addresses can share a sector. Actual traffic depends on compiled instructions and caches; these counts are not GPGPU-Sim measurements."
+      ],
+      [
+        "H2",
+        "Run the experiment"
+      ],
+      [
+        "P",
+        "Choose 8 rows × 32 columns. Predict where the chosen input value will appear, then run the complete program and check the printed matrix. In main(), add print(result[:8, 0]) just before return result and run again. The slice selects the first eight elements of input row 0, now in output column 0."
+      ],
+      [
+        "P",
+        "Choose 5 rows × 13 columns, predict the output coordinate and value for this case, then run the starter and check the printed matrix. A correct transpose does not imply good address grouping. Diagnose the claim that consecutive input columns also produce consecutive output addresses: compare the first eight lanes of block (0, 0) in the 8 × 32 model. The output row changes with each input column. The 5 × 13 edge case also shows why a consecutive set of words can cross a sector boundary. Sector predictions are checked in the model above, not in Console. The model’s case selector does not edit the program; use the starter case here to switch the actual experiment."
+      ],
+      [
+        "P",
+        "The browser execution timeline cannot measure warp memory transactions. Use the calculated sectors to diagnose address grouping; the optional native GPU investigation can measure traffic."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "Which coordinate in the printed output receives input [1, 7], and what value will appear there?"
+      ],
+      [
+        "P",
+        "Notes stay with this case and may include earlier runs."
+      ],
+      [
+        "P",
+        "No edits to save yet."
+      ],
+      [
+        "H2",
+        "Python source"
+      ],
+      [
+        "H2",
+        "Console\nGPGPU-Sim"
+      ],
+      [
+        "H2",
+        "Why layout matters"
+      ],
+      [
+        "P",
+        "Coalescing is about how lanes group memory accesses, not the values they calculate. A different kernel can improve the modeled grouping while preserving the transpose. Compare real hardware traffic in the optional GPU investigation."
+      ],
+      [
+        "P",
+        "Addresses from a warp are grouped into memory requests. Simplified overview; device memory is separate from the compute chip."
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ]
+    ],
+    "names": [
+      {
+        "tag": "SELECT",
+        "id": "linear-count",
+        "name": "832"
+      },
+      {
+        "tag": "SELECT",
+        "id": "linear-stride",
+        "name": "124832"
+      },
+      {
+        "tag": "SELECT",
+        "id": "linear-base",
+        "name": "Aligned (0)Offset by 4 bytes"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "7"
+      },
+      {
+        "tag": "SELECT",
+        "id": "sector-example",
+        "name": "8 × 325 × 13"
+      },
+      {
+        "tag": "SELECT",
+        "id": "sector-block-x",
+        "name": "0"
+      },
+      {
+        "tag": "SELECT",
+        "id": "sector-block-y",
+        "name": "01234567"
+      },
+      {
+        "tag": "SELECT",
+        "id": "sector-group",
+        "name": "First 8All 32"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "sector-reveal",
+        "name": "Show writes"
+      },
+      {
+        "tag": "SELECT",
+        "id": "case",
+        "name": "8 rows × 32 columns5 rows × 13 columns"
+      },
+      {
+        "tag": "SELECT",
+        "id": "guided-task",
+        "name": "Free exploration1. Read a transposed column2. Calculate sector numbers3. Count sectors at the edge"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "task-line",
+        "name": "Show editable line"
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "prediction",
+        "name": "Your prediction · Starter case: 8 rows × 32 columns"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-target",
+        "name": "Show target line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-main",
+        "name": "Show main()"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "restore",
+        "name": "Restore starter"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-source",
+        "name": "Export .py"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "backup-work",
+        "name": "Export all learner work"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "run",
+        "name": "Run"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-notebook",
+        "name": "Download notebook"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "compare-prediction",
+        "name": "Review prediction"
+      },
+      {
+        "tag": "INPUT",
+        "id": "complete",
+        "name": "Mark lesson complete"
+      }
+    ],
+    "width": 720,
+    "viewport": 720,
+    "dpr": 2,
+    "theme": "light"
+  },
+  {
+    "slug": "divergence",
+    "title": "When threads take different branches",
+    "model": [
+      [
+        "H1",
+        "When threads take different branches"
+      ],
+      [
+        "P",
+        "Reorder the same 64 signed values and compare which lanes take each path."
+      ],
+      [
+        "P",
+        "A warp is a group of 32 CUDA threads on NVIDIA GPUs. A lane is a thread’s position within its warp. Each 32-thread block in this example contains one warp. A branch chooses a path through code. Warp divergence occurs when lanes in the same warp choose different paths."
+      ],
+      [
+        "H2",
+        "Which lanes take each path?"
+      ],
+      [
+        "P",
+        "The two arrangements contain the same signed values, −1, 2, −3, 4, …, −63, 64. Only their order changes."
+      ],
+      [
+        "P",
+        "Each case saves its host code and prediction. Both cases share kernel edits."
+      ],
+      [
+        "P",
+        "Open Python · Alternating signs."
+      ],
+      [
+        "P",
+        "A mask describes which lanes participate: one bit per lane, with 1 for participation and 0 otherwise. Look at the lane values below. How many lanes take the negative path in each block? Which warps contain both paths?"
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "What happens? Block 0, lane 0 (i = 0): x = -1; x < 0 is true. out[0] = -0.25."
+      ],
+      [
+        "P",
+        "Why? The sign of x determines which assignment this lane reaches. Outlined lanes share that source path within the selected warp."
+      ],
+      [
+        "P",
+        "Tap a lane or use the arrow keys. Each tile shows its lane number and input value. Dashed borders mark the negative path. Solid borders mark the other path."
+      ],
+      [
+        "H3",
+        "Block 0 · warp 0"
+      ],
+      [
+        "H3",
+        "Block 1 · warp 0"
+      ],
+      [
+        "H2",
+        "Run the experiment"
+      ],
+      [
+        "P",
+        "The count edit adds only a print to this case’s host code."
+      ],
+      [
+        "P",
+        "Apply or prepare only after reviewing the proposed change. Undo preparation keeps the previous program recoverable in the preparation options below."
+      ],
+      [
+        "P",
+        "The actual per-block counts help diagnose the source path. The browser timeline measures worker operations, not which lanes execute instructions together or how quickly."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H2",
+        "Python source"
+      ],
+      [
+        "P",
+        "What first two values will the starter print? With the count edit, how many negative outputs will it report for Blocks 0 and 1?"
+      ],
+      [
+        "P",
+        "Notes stay with this case and may include earlier runs."
+      ],
+      [
+        "P",
+        "No edits to save yet."
+      ],
+      [
+        "H2",
+        "Console\nGPGPU-Sim"
+      ],
+      [
+        "H2",
+        "Why mixed paths matter"
+      ],
+      [
+        "P",
+        "Reordering the inputs leaves the overall sign counts unchanged. The lane model shows how rearranging those inputs can change which lanes take each path. When the paths need different instructions, a warp may execute one path’s instructions with the other lanes inactive. Fewer lanes then do useful work on those instructions. A uniform warp avoids this mixed-path effect. The compiler can lower the source condition using a branch or predicated instructions. These source-level masks do not measure instruction issue order, reconvergence, or timing."
+      ],
+      [
+        "P",
+        "Warp instructions use the lanes participating in each path. Simplified overview; device memory is separate from the compute chip."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ]
+    ],
+    "names": [
+      {
+        "tag": "SELECT",
+        "id": "case",
+        "name": "Alternating signsGrouped signs"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "divergence-count",
+        "name": "Apply count edit"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "divergence-prepare",
+        "name": "Prepare comparison starter"
+      },
+      {
+        "tag": "SELECT",
+        "id": "guided-task",
+        "name": "Free exploration1. Trace the first negative value2. Count the two branch paths3. Compare grouped signs"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "task-line",
+        "name": "Show editable line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-target",
+        "name": "Show target line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-main",
+        "name": "Show main()"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "restore",
+        "name": "Restore starter"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-source",
+        "name": "Export .py"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "backup-work",
+        "name": "Export all learner work"
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "prediction",
+        "name": "Output prediction · Alternating signs"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "run",
+        "name": "Run"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-notebook",
+        "name": "Download notebook"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "compare-prediction",
+        "name": "Review prediction"
+      },
+      {
+        "tag": "INPUT",
+        "id": "complete",
+        "name": "Mark lesson complete"
+      }
+    ],
+    "width": 720,
+    "viewport": 720,
+    "dpr": 2,
+    "theme": "light"
+  },
+  {
+    "slug": "reduction",
+    "title": "Add values across a block",
+    "model": [
+      [
+        "H1",
+        "Add values across a block"
+      ],
+      [
+        "P",
+        "Add values in pairs until each block has one partial sum."
+      ],
+      [
+        "P",
+        "A reduction combines many values into fewer results. A CPU could add the entire input array in a loop. This kernel divides that work into blocks. Each block adds its own portion of the input to make a partial sum. Threads in a block can share values through shared memory."
+      ],
+      [
+        "H2",
+        "Follow the values through shared memory"
+      ],
+      [
+        "P",
+        "Each case saves its host code and prediction. Kernel edits are shared."
+      ],
+      [
+        "P",
+        "Open Python · 16 values · 8 threads per block."
+      ],
+      [
+        "P",
+        "Each block has its own scratch array with 32 float32 slots. The code calls each thread’s index within its block lane. This halving algorithm needs a power-of-two block size of at most 32 threads."
+      ],
+      [
+        "P",
+        "In Block 0, which lane writes the first partner value that Lane 1 will read? What must happen before Lane 1 reads it?"
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "What happens? Each block reserves space for 32 float32 values. None of the slots has been written yet."
+      ],
+      [
+        "P",
+        "Why? Threads within the same block can read and write this shared array. Every block has its own copy."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        "Block partials · modeled"
+      ],
+      [
+        "P",
+        "Select a block to inspect its scratch array."
+      ],
+      [
+        "P",
+        "The block partials appear after Lane 0 writes the output."
+      ],
+      [
+        "H3",
+        "Block 0 · scratch slots"
+      ],
+      [
+        "P",
+        "Each slot number is also its lane number. Select a slot to inspect its value and original input indices. Use the arrow keys to move between slots."
+      ],
+      [
+        "P",
+        "Slots 8–31 are unused capacity. This block has 8 lanes."
+      ],
+      [
+        "P",
+        "Lane 0 · global index 0. Scratch is reserved. This slot has no defined value."
+      ],
+      [
+        "P",
+        "No inputs have been loaded."
+      ],
+      [
+        "P",
+        "The selected step shows the state of each block independently. In a real run, blocks can be at different phases. The trace does not measure hardware scheduling."
+      ],
+      [
+        "H2",
+        "Run the experiment"
+      ],
+      [
+        "P",
+        "Each run prints one partial for each block. The CPU can add these partials to get one sum. A GPU-wide sum needs a separate kernel launch over the partials or another valid global coordination method."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H2",
+        "Python source"
+      ],
+      [
+        "P",
+        "What partial sum will the printed array contain for each block? What would the CPU get if it added those partials?"
+      ],
+      [
+        "P",
+        "Notes stay with this case and may include earlier runs."
+      ],
+      [
+        "P",
+        "No edits to save yet."
+      ],
+      [
+        "H2",
+        "Console\nGPGPU-Sim"
+      ],
+      [
+        "H2",
+        "From partials to one sum"
+      ],
+      [
+        "P",
+        "Lane 0 writes one partial sum for each block. A block barrier coordinates threads within a single block. To sum the whole array on the GPU, another kernel launch can reduce the partials, or a different algorithm can coordinate globally. The host can also add the returned partials."
+      ],
+      [
+        "P",
+        "Threads exchange partial sums through block-local shared memory. Simplified overview; device memory is separate from the compute chip."
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ]
+    ],
+    "names": [
+      {
+        "tag": "SELECT",
+        "id": "case",
+        "name": "16 values · 8 threads per block19 values · partial block39 values · 32 threads"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Previous reduction step"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Next reduction step"
+      },
+      {
+        "tag": "SELECT",
+        "id": "guided-task",
+        "name": "Free exploration1. Check two block sums2. Locate the first pair3. Sum the partial block"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "task-line",
+        "name": "Show editable line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-target",
+        "name": "Show target line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-main",
+        "name": "Show main()"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "restore",
+        "name": "Restore starter"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-source",
+        "name": "Export .py"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "backup-work",
+        "name": "Export all learner work"
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "prediction",
+        "name": "Output prediction · 16 values · 8 threads per block"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "run",
+        "name": "Run"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-notebook",
+        "name": "Download notebook"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "compare-prediction",
+        "name": "Review prediction"
+      },
+      {
+        "tag": "INPUT",
+        "id": "complete",
+        "name": "Mark lesson complete"
+      }
+    ],
+    "width": 720,
+    "viewport": 720,
+    "dpr": 2,
+    "theme": "light"
+  },
+  {
+    "slug": "vector-add",
+    "title": "One thread, one element",
+    "model": [
+      [
+        "H1",
+        "One thread, one element"
+      ],
+      [
+        "P",
+        "Map threads to array indices and skip threads beyond the end of the input."
+      ],
+      [
+        "H2",
+        "Give each addition a thread"
+      ],
+      [
+        "P",
+        "Three-element program · source-level model"
+      ],
+      [
+        "H3",
+        "From one thread to many"
+      ],
+      [
+        "P",
+        "In Lesson 1, kernel[1, 1](out) ran one thread: one copy of the GPU function. Now each of three array positions needs its own addition. All threads run the same kernel; each needs a different position to work on."
+      ],
+      [
+        "P",
+        "A block is a group of threads. The first number in the launch brackets counts blocks; the second counts threads per block. The grid is all the blocks in one launch. Block numbers start at zero, and thread numbers restart at zero within each block (local thread numbers)."
+      ],
+      [
+        "P",
+        "The open program supplies a = [1, 2, 3], b = [10, 20, 30], and out initially [0, 0, 0]."
+      ],
+      [
+        "P",
+        "The launch passes those device arrays and their length as arguments to the kernel."
+      ],
+      [
+        "P",
+        "Launch from the open Python · source-derived, not captured runner metadata"
+      ],
+      [
+        "P",
+        "What happens? 2 × 2 = 4 launched threads for 3 elements. Why? We want a thread for each array position."
+      ],
+      [
+        "H3",
+        "Where blocks can run"
+      ],
+      [
+        "P",
+        "The CPU (host) launches the grid on the GPU (device). The GPU contains streaming multiprocessors (SMs), hardware units that execute threads. Each block is assigned to one SM for execution. Several blocks can be resident on an SM if its resources allow; blocks may also execute at different times."
+      ],
+      [
+        "P",
+        "Physical placement schematic only: these are possible placements, not observed SM numbers or execution order. The threads drawn here are logical threads, not one thread per physical CUDA core. Moving a block does not change its logical numbers."
+      ],
+      [
+        "H3",
+        "Give each thread its own index"
+      ],
+      [
+        "P",
+        "In the 2 × 2 starter, local thread 0 appears in both blocks. Using only its local number would make both work on position 0. Each launched thread needs its own index across the grid."
+      ],
+      [
+        "P",
+        "This example uses only one direction, x, to number blocks and threads."
+      ],
+      [
+        "P",
+        "To count threads in earlier blocks, multiply the block number by the block width. Add the local thread number. This gives a unique zero-based index across the whole grid, independent of SM placement."
+      ],
+      [
+        "P",
+        "For example, in the starter, Block 1, local thread 0 has global index 1 × 2 + 0 = 2."
+      ],
+      [
+        "P",
+        "CUDA provides cuda.grid(1) as shorthand for that calculation. The 1 means one-dimensional indexing (the x direction), not one thread or one block."
+      ],
+      [
+        "H3",
+        "Match threads to array positions"
+      ],
+      [
+        "P",
+        "n is the number of array elements, so valid indices are 0 through n − 1. There are 4 launched threads but only 3 positions; the last thread (index 3) has no valid destination. The test if i < n: (the bounds guard) allows only valid threads to read a[i] and b[i] and store their sum in out[i]."
+      ],
+      [
+        "P",
+        "Now select a thread or an output position in the logical grid. Compare its coordinate values to the source line and the array values."
+      ],
+      [
+        "H3",
+        "How a debugger helps"
+      ],
+      [
+        "P",
+        "Here, select a tile to examine a worked source line and calculated values. This is not a paused program or live stepping."
+      ],
+      [
+        "P",
+        "What happens? cuda.grid(1) = 0 × 2 + 0 = 0. Block 0, local thread 0."
+      ],
+      [
+        "P",
+        "Why? 0 < 3 is true. The thread reads both inputs and writes their sum."
+      ],
+      [
+        "P",
+        "Tap a thread or an output element to inspect its relationship. Use arrow keys between tiles. Thread tiles show the local number and global index i; dashed borders indicate threads that skip the write."
+      ],
+      [
+        "P",
+        "4 launched · 3 in bounds · 1 skip the store · 3 elements covered · 0 uncovered."
+      ],
+      [
+        "H3",
+        "Output elements"
+      ],
+      [
+        "P",
+        "Each tile shows its index and whether a thread covers it."
+      ],
+      [
+        "H3",
+        "Selected logical thread · source-level model"
+      ],
+      [
+        "P",
+        "Source model, not captured debugger state. The highlighted line explains the source, not instruction stepping."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H2",
+        "Run the experiment"
+      ],
+      [
+        "H3",
+        "Debug · diagnose a missing write"
+      ],
+      [
+        "P",
+        "A bug is a difference between what you intend and what the program does. Use the same method each time: reproduce the problem, state the expected result, find the first difference, inspect the cause, change one thing, then rerun against an independent reference."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "Controls match the open Python."
+      ],
+      [
+        "P",
+        "Choosing a launch previews the proposed edit; Python is unchanged until you select Apply edits to Python. Undo preparation can reopen your previous program."
+      ],
+      [
+        "P",
+        "With the starter inputs and zero initialization, edit kernel[2, 2] in main() to kernel[1, 1] below. Predict which elements will have no owner and what the output will be. Run, locate the first difference, inspect the corresponding tile, then change back to kernel[2, 2] and rerun. Use the Console comparison to check your prediction and repair. Your prediction is optional and saved."
+      ],
+      [
+        "P",
+        "With 3 elements, 2 blocks × 2 threads, what will out print? Which output positions, if any, have no launched owner?"
+      ],
+      [
+        "P",
+        "The inputs are [1, 2, 3] and [10, 20, 30]. Output starts at 0. Use the logical indices and bounds guard to predict the actual result."
+      ],
+      [
+        "P",
+        "Notes stay with this experiment and may include earlier runs."
+      ],
+      [
+        "P",
+        "No edits to save yet."
+      ],
+      [
+        "H2",
+        "Python source"
+      ],
+      [
+        "H2",
+        "Console\nGPGPU-Sim"
+      ],
+      [
+        "H3",
+        "Check the result against an independent reference"
+      ],
+      [
+        "P",
+        "For the recognized vector program, the reference adds each input pair on the CPU without using the launch. Compare it with the array printed by the current GPGPU-Sim run."
+      ],
+      [
+        "P",
+        "Run the open program to compare the output."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ]
+    ],
+    "names": [
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2 × 2"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1 × 4"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1 × 2"
+      },
+      {
+        "tag": "SELECT",
+        "id": "map-pair",
+        "name": "Starter valuesOpposite values (sum zero)"
+      },
+      {
+        "tag": "SELECT",
+        "id": "map-initial",
+        "name": "0−1 (sentinel)"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "map-apply",
+        "name": "Apply edits to Python"
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "prediction",
+        "name": "Your prediction"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-target",
+        "name": "Show target line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-main",
+        "name": "Show main()"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "restore",
+        "name": "Restore starter"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-source",
+        "name": "Export .py"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "backup-work",
+        "name": "Export all learner work"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "run",
+        "name": "Run"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-notebook",
+        "name": "Download notebook"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "compare-prediction",
+        "name": "Review prediction"
+      },
+      {
+        "tag": "INPUT",
+        "id": "complete",
+        "name": "Mark lesson complete"
+      }
+    ],
+    "width": 720,
+    "viewport": 720,
+    "dpr": 2,
+    "theme": "dark"
+  },
+  {
+    "slug": "grid-stride",
+    "title": "Let each thread do more work",
+    "model": [
+      [
+        "H1",
+        "Let each thread do more work"
+      ],
+      [
+        "P",
+        "Use a loop so each thread can visit more than one array index."
+      ],
+      [
+        "H2",
+        "Follow a thread through the loop"
+      ],
+      [
+        "P",
+        "In Lesson 2, cuda.grid(1) gave each thread its own global index. Here each thread starts at that index, then visits more positions. cuda.gridDim.x counts blocks and cuda.blockDim.x counts threads per block. Their product is the total launched threads. The stride is the distance between successive indices; adding the total thread count keeps the threads on separate positions."
+      ],
+      [
+        "P",
+        "Open Python · 35 elements · 2 blocks × 8 threads · stride 16. Multiplication."
+      ],
+      [
+        "P",
+        "Visits are calculated from the open Python. The map gives no timing or order between threads."
+      ],
+      [
+        "P",
+        "What happens? Block 0 × 8 threads per block + local thread 3 gives the first index, 3. Current index 3."
+      ],
+      [
+        "P",
+        "Why? Stride 16 is the number of launched threads (2 × 8). Advance to check 3 < 35."
+      ],
+      [
+        "P",
+        "No visits yet."
+      ],
+      [
+        "P",
+        "Tap a thread to follow its loop, or tap an array index to see every visiting thread. Use arrow keys between tiles."
+      ],
+      [
+        "H3",
+        "Visits per array index"
+      ],
+      [
+        "P",
+        "16 launched · 16 enter the loop · 0 skip it. 0 indices unvisited, 35 visited once, 0 visited more than once. 35 modeled visits in total."
+      ],
+      [
+        "P",
+        "Outlined tiles show the selected relationships; an underline marks the current visit. ×0 means no visit; ×2 or more means overlapping visits."
+      ],
+      [
+        "P",
+        "Thread 3 visits indices 3, 19."
+      ],
+      [
+        "H2",
+        "Run the experiment"
+      ],
+      [
+        "P",
+        "Use 35 elements and 4 threads per block. Predict and run Multiply by two with All launched threads. Record out[7]. A block-width stride can give one index multiple owners. Unordered writes to that index are a race, even if they write the same value. Diagnose this with the counter, not a racing multiplication."
+      ],
+      [
+        "P",
+        "Count visits uses a separate kernel. Each counter starts at zero. An atomic increment counts every addition when several threads reach the same index. This launches count_visits, not a trace of multiplication. Select Threads per block and Count visits. Predict index 7, apply and run. Correct the stride to All launched threads and rerun: every index should be visited once."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "Check the preview before applying a change. Write your prediction, then use Run below."
+      ],
+      [
+        "P",
+        "The counter measures visits in its own functional run; the map calculates ownership. Neither measures elapsed GPU time or thread scheduling."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "With 35 elements, 2 blocks × 8 threads and stride 16, which indices does global thread 3 visit? What values will it write?"
+      ],
+      [
+        "P",
+        "The loop adds the stride after each visit and stops before the array length. Check the values in the Console."
+      ],
+      [
+        "P",
+        "Notes stay with this case and may include earlier runs."
+      ],
+      [
+        "P",
+        "No edits to save yet."
+      ],
+      [
+        "H2",
+        "Python source"
+      ],
+      [
+        "H2",
+        "Console\nGPGPU-Sim"
+      ],
+      [
+        "H2",
+        "Explain the authored examples"
+      ],
+      [
+        "P",
+        "Block 0, Thread 3 visits 3 and 19 with stride 16, or 3, 11, 19, and 27 with stride 8. With stride 4, both inspected threads visit index 7."
+      ],
+      [
+        "P",
+        "A thread processes several indices over successive loop iterations. Simplified overview; device memory is separate from the compute chip."
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ]
+    ],
+    "names": [
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Previous visit"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Next visit"
+      },
+      {
+        "tag": "SELECT",
+        "id": "case",
+        "name": "35 elements · starts with 16 threads35 elements · starts with 8 threads7 elements · starts with 16 threads"
+      },
+      {
+        "tag": "SELECT",
+        "id": "stride-width",
+        "name": "84"
+      },
+      {
+        "tag": "SELECT",
+        "id": "stride-rule",
+        "name": "All launched threadsThreads per block"
+      },
+      {
+        "tag": "SELECT",
+        "id": "stride-kind",
+        "name": "Multiply by twoCount visits"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "stride-apply",
+        "name": "Apply changes to Python"
+      },
+      {
+        "tag": "SELECT",
+        "id": "guided-task",
+        "name": "Free exploration1. Trace the sixteen-thread launch2. Halve the block width3. Reason about an incorrect stride"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "task-line",
+        "name": "Show editable line"
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "prediction",
+        "name": "Your prediction"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-target",
+        "name": "Show target line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-main",
+        "name": "Show main()"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "restore",
+        "name": "Restore starter"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-source",
+        "name": "Export .py"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "backup-work",
+        "name": "Export all learner work"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "run",
+        "name": "Run"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-notebook",
+        "name": "Download notebook"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "compare-prediction",
+        "name": "Review prediction"
+      },
+      {
+        "tag": "INPUT",
+        "id": "complete",
+        "name": "Mark lesson complete"
+      }
+    ],
+    "width": 720,
+    "viewport": 720,
+    "dpr": 2,
+    "theme": "dark"
+  },
+  {
+    "slug": "transfers",
+    "title": "Count bytes moved between host and GPU",
+    "model": [
+      [
+        "H1",
+        "Count bytes moved between host and GPU"
+      ],
+      [
+        "P",
+        "Separate the kernel’s array accesses from the copies that get data to and from a GPU."
+      ],
+      [
+        "P",
+        "In main(), cuda.to_device copies x and y to the GPU."
+      ],
+      [
+        "H2",
+        "Follow the starter program"
+      ],
+      [
+        "P",
+        "Starter example for 33 elements. The editable experiment appears below."
+      ],
+      [
+        "P",
+        "The host is the CPU running Python. The device is the GPU running the kernel. Each float32 element occupies four bytes. The payload is the bytes of array data, not overhead. The worked example counts requested payload and array accesses in the source. Physical memory traffic and timing require separate measurement."
+      ],
+      [
+        "P",
+        "What happens? Python creates x_host in CPU memory."
+      ],
+      [
+        "P",
+        "Why? The host prepares the first input."
+      ],
+      [
+        "H3",
+        "CPU / Host"
+      ],
+      [
+        "H3",
+        "GPU / Device"
+      ],
+      [
+        "P",
+        "No host/device copy requested in this step."
+      ],
+      [
+        "P",
+        "The two sides show where the program uses its arrays. They make no assumption about separate physical DRAM or the connection between CPU and GPU."
+      ],
+      [
+        "H2",
+        "Run the experiment"
+      ],
+      [
+        "P",
+        "The starter computes alpha * x[i] + y[i] with alpha = 2.5. Predict and run it; NumPy’s .nbytes gives an array’s data size in bytes. To count the three payloads, add print(x_host.nbytes, y_host.nbytes, result.nbytes) immediately before return result and run again. Repeat with the other case."
+      ],
+      [
+        "H3",
+        "Compare repeated launches"
+      ],
+      [
+        "P",
+        "Suppose someone claims two launches must copy the inputs and result twice. Test that claim: choose two launches with Copy on every launch, then correct the unnecessary copies with Keep data on the GPU. Predict the printed counts for each, apply and run. Both programs reuse the same three device buffers. Each launch uses identical inputs and replaces every output; only the final result is needed on the host."
+      ],
+      [
+        "P",
+        "For 2 launches on 33 elements, what changes when copies repeat, and what stays the same?"
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "Proposed loop and output, after the buffer allocations."
+      ],
+      [
+        "P",
+        "Replaces this case’s host program. Undo is available under program options."
+      ],
+      [
+        "P",
+        "Check the proposed changes, apply, write your prediction and use Run. In the Console, open the execution timeline to compare copy requests and launches for each policy."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "With 33 float32 values per array, how many logical bytes do the two input copies and one output copy request?"
+      ],
+      [
+        "P",
+        "Notes stay with this case and may include earlier runs."
+      ],
+      [
+        "P",
+        "No edits to save yet."
+      ],
+      [
+        "H2",
+        "Python source"
+      ],
+      [
+        "H2",
+        "Console\nGPGPU-Sim"
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H2",
+        "When does a result need to come back?"
+      ],
+      [
+        "P",
+        "If another kernel will use out, it can read the same device buffer. Copy out back when Python needs to read it."
+      ],
+      [
+        "P",
+        "Arrays move between CPU memory and device memory. Simplified overview; device memory is separate from the compute chip."
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ]
+    ],
+    "names": [
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Previous transfer step"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Next transfer step"
+      },
+      {
+        "tag": "SELECT",
+        "id": "case",
+        "name": "33 elements8 elements"
+      },
+      {
+        "tag": "SELECT",
+        "id": "transfer-launches",
+        "name": "123"
+      },
+      {
+        "tag": "SELECT",
+        "id": "transfer-policy",
+        "name": "Keep data on the GPUCopy on every launch"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "transfer-apply",
+        "name": "Apply comparison to Python"
+      },
+      {
+        "tag": "SELECT",
+        "id": "guided-task",
+        "name": "Free exploration1. Measure the three array sizes2. Count accesses in the kernel3. Repeat the byte count"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "task-line",
+        "name": "Show editable line"
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "prediction",
+        "name": "Your prediction · Starter case: 33 elements"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-target",
+        "name": "Show target line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-main",
+        "name": "Show main()"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "restore",
+        "name": "Restore starter"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-source",
+        "name": "Export .py"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "backup-work",
+        "name": "Export all learner work"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "run",
+        "name": "Run"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-notebook",
+        "name": "Download notebook"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "compare-prediction",
+        "name": "Review prediction"
+      },
+      {
+        "tag": "INPUT",
+        "id": "complete",
+        "name": "Mark lesson complete"
+      }
+    ],
+    "width": 720,
+    "viewport": 720,
+    "dpr": 2,
+    "theme": "dark"
+  },
+  {
+    "slug": "coalescing",
+    "title": "See how threads group memory accesses",
+    "model": [
+      [
+        "H1",
+        "See how threads group memory accesses"
+      ],
+      [
+        "P",
+        "Use a matrix transpose to see why neighboring threads can read nearby addresses and write far apart."
+      ],
+      [
+        "H2",
+        "From array indices to addresses"
+      ],
+      [
+        "P",
+        "In a row-major array, each row is stored contiguously, followed by the next row. A float32 occupies four bytes. Select an element of this 3 × 4 array."
+      ],
+      [
+        "H3",
+        "Array values"
+      ],
+      [
+        "H3",
+        "Selected element in memory"
+      ],
+      [
+        "P",
+        "[1, 2]: 1 × 4 + 2 = 6 words; 6 × 4 = 24 bytes."
+      ],
+      [
+        "P",
+        "These offsets are relative to the array's start. An absolute byte address is the base address plus the offset. Array shape describes the data; launch shape describes the threads."
+      ],
+      [
+        "H2",
+        "Threads work in warps"
+      ],
+      [
+        "P",
+        "A streaming multiprocessor (SM) runs thread blocks. A warp is a group of 32 thread positions (lanes) on NVIDIA GPUs. A block can contain several warps; unused lanes in a partial warp or lanes that fail a guard do not make that access. For a 2D block, the local linear thread index is x + y × blockDim.x. Divide by 32 and round down for the warp number; the remainder is the lane."
+      ],
+      [
+        "P",
+        "Warps resident on an SM have resources assigned to them. The scheduler can issue an instruction from an eligible warp while another waits. This is one possible choice, not a timeline or a fixed latency model."
+      ],
+      [
+        "H2",
+        "Group one instruction's addresses"
+      ],
+      [
+        "P",
+        "A sector spans 32 bytes, starting at a multiple of 32. An aligned array starts on one of those boundaries. Eight adjacent float32 values can fit in one sector. Coalescing groups a warp's memory accesses so an instruction can use fewer sectors when addresses are close together. Count distinct sector numbers: round down (base address + byte offset) / 32. Try changing the stride (distance in words between neighboring lanes) or the base."
+      ],
+      [
+        "P",
+        "Select a lane to inspect its address. With the keyboard, use arrow keys between tiles."
+      ],
+      [
+        "P",
+        "Lane 0: word 0, byte offset 0, address 0, sector 0."
+      ],
+      [
+        "P",
+        "8 active lanes · 1 distinct sector"
+      ],
+      [
+        "P",
+        "Each numbered tile is a distinct sector, not a count of memory transactions. The selected lane's sector is outlined. This model uses one four-byte access per active lane, not measured traffic or timing."
+      ],
+      [
+        "H3",
+        "Predict a new address"
+      ],
+      [
+        "P",
+        "With stride 2 and base +4 bytes, lane 7 reads word 14. Which sector contains it?"
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H2",
+        "Read and write a transpose"
+      ],
+      [
+        "P",
+        "Use the same address calculation on the CUDA starter. cuda.grid(2) returns two global indices: x (column) and y (row). For example, in block (0, 0), local thread (7, 0) gets column 7, row 0. A transpose swaps row and column. Each active thread reads one element and writes it at the swapped coordinates. The pitch is the distance between row starts, in four-byte words here; the input and output have different row lengths."
+      ],
+      [
+        "P",
+        "Model of the supplied starter kernel. Choose either authored shape independently of the editable program below."
+      ],
+      [
+        "P",
+        "Input 8 × 32 (pitch 32 words); output 32 × 8 (pitch 8 words). Block 32 × 1, warp 0."
+      ],
+      [
+        "P",
+        "For the 8 × 32 case, choose block (0, 0) and compare lanes 0 and 7. Predict which access will touch more sectors before revealing the writes. For the 5 × 13 case, predict how many read sectors contain words 60–64, then choose block (1, 1) and compare the read count. A dashed border means the guard prevents access."
+      ],
+      [
+        "P",
+        "Lane 0: local (0, 0), global column 0, row 0. Passes guard."
+      ],
+      [
+        "P",
+        "Why? The assignment swaps indices. Neighboring input columns become different output rows."
+      ],
+      [
+        "H3",
+        "Read values"
+      ],
+      [
+        "P",
+        "[0, 0]: 0 × 32 + 0 = word 0; byte 0; sector 0."
+      ],
+      [
+        "P",
+        "Both buffers are assumed sector-aligned. Count distinct sector numbers separately for each instruction and buffer. The first eight lanes are a subset of the warp, not a separately issued instruction. Different addresses can share a sector. Actual traffic depends on compiled instructions and caches; these counts are not GPGPU-Sim measurements."
+      ],
+      [
+        "H2",
+        "Run the experiment"
+      ],
+      [
+        "P",
+        "Choose 8 rows × 32 columns. Predict where the chosen input value will appear, then run the complete program and check the printed matrix. In main(), add print(result[:8, 0]) just before return result and run again. The slice selects the first eight elements of input row 0, now in output column 0."
+      ],
+      [
+        "P",
+        "Choose 5 rows × 13 columns, predict the output coordinate and value for this case, then run the starter and check the printed matrix. A correct transpose does not imply good address grouping. Diagnose the claim that consecutive input columns also produce consecutive output addresses: compare the first eight lanes of block (0, 0) in the 8 × 32 model. The output row changes with each input column. The 5 × 13 edge case also shows why a consecutive set of words can cross a sector boundary. Sector predictions are checked in the model above, not in Console. The model’s case selector does not edit the program; use the starter case here to switch the actual experiment."
+      ],
+      [
+        "P",
+        "The browser execution timeline cannot measure warp memory transactions. Use the calculated sectors to diagnose address grouping; the optional native GPU investigation can measure traffic."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "Which coordinate in the printed output receives input [1, 7], and what value will appear there?"
+      ],
+      [
+        "P",
+        "Notes stay with this case and may include earlier runs."
+      ],
+      [
+        "P",
+        "No edits to save yet."
+      ],
+      [
+        "H2",
+        "Python source"
+      ],
+      [
+        "H2",
+        "Console\nGPGPU-Sim"
+      ],
+      [
+        "H2",
+        "Why layout matters"
+      ],
+      [
+        "P",
+        "Coalescing is about how lanes group memory accesses, not the values they calculate. A different kernel can improve the modeled grouping while preserving the transpose. Compare real hardware traffic in the optional GPU investigation."
+      ],
+      [
+        "P",
+        "Addresses from a warp are grouped into memory requests. Simplified overview; device memory is separate from the compute chip."
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ]
+    ],
+    "names": [
+      {
+        "tag": "SELECT",
+        "id": "linear-count",
+        "name": "832"
+      },
+      {
+        "tag": "SELECT",
+        "id": "linear-stride",
+        "name": "124832"
+      },
+      {
+        "tag": "SELECT",
+        "id": "linear-base",
+        "name": "Aligned (0)Offset by 4 bytes"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "0"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "1"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "2"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "7"
+      },
+      {
+        "tag": "SELECT",
+        "id": "sector-example",
+        "name": "8 × 325 × 13"
+      },
+      {
+        "tag": "SELECT",
+        "id": "sector-block-x",
+        "name": "0"
+      },
+      {
+        "tag": "SELECT",
+        "id": "sector-block-y",
+        "name": "01234567"
+      },
+      {
+        "tag": "SELECT",
+        "id": "sector-group",
+        "name": "First 8All 32"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "sector-reveal",
+        "name": "Show writes"
+      },
+      {
+        "tag": "SELECT",
+        "id": "case",
+        "name": "8 rows × 32 columns5 rows × 13 columns"
+      },
+      {
+        "tag": "SELECT",
+        "id": "guided-task",
+        "name": "Free exploration1. Read a transposed column2. Calculate sector numbers3. Count sectors at the edge"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "task-line",
+        "name": "Show editable line"
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "prediction",
+        "name": "Your prediction · Starter case: 8 rows × 32 columns"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-target",
+        "name": "Show target line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-main",
+        "name": "Show main()"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "restore",
+        "name": "Restore starter"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-source",
+        "name": "Export .py"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "backup-work",
+        "name": "Export all learner work"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "run",
+        "name": "Run"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-notebook",
+        "name": "Download notebook"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "compare-prediction",
+        "name": "Review prediction"
+      },
+      {
+        "tag": "INPUT",
+        "id": "complete",
+        "name": "Mark lesson complete"
+      }
+    ],
+    "width": 720,
+    "viewport": 720,
+    "dpr": 2,
+    "theme": "dark"
+  },
+  {
+    "slug": "divergence",
+    "title": "When threads take different branches",
+    "model": [
+      [
+        "H1",
+        "When threads take different branches"
+      ],
+      [
+        "P",
+        "Reorder the same 64 signed values and compare which lanes take each path."
+      ],
+      [
+        "P",
+        "A warp is a group of 32 CUDA threads on NVIDIA GPUs. A lane is a thread’s position within its warp. Each 32-thread block in this example contains one warp. A branch chooses a path through code. Warp divergence occurs when lanes in the same warp choose different paths."
+      ],
+      [
+        "H2",
+        "Which lanes take each path?"
+      ],
+      [
+        "P",
+        "The two arrangements contain the same signed values, −1, 2, −3, 4, …, −63, 64. Only their order changes."
+      ],
+      [
+        "P",
+        "Each case saves its host code and prediction. Both cases share kernel edits."
+      ],
+      [
+        "P",
+        "Open Python · Alternating signs."
+      ],
+      [
+        "P",
+        "A mask describes which lanes participate: one bit per lane, with 1 for participation and 0 otherwise. Look at the lane values below. How many lanes take the negative path in each block? Which warps contain both paths?"
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "What happens? Block 0, lane 0 (i = 0): x = -1; x < 0 is true. out[0] = -0.25."
+      ],
+      [
+        "P",
+        "Why? The sign of x determines which assignment this lane reaches. Outlined lanes share that source path within the selected warp."
+      ],
+      [
+        "P",
+        "Tap a lane or use the arrow keys. Each tile shows its lane number and input value. Dashed borders mark the negative path. Solid borders mark the other path."
+      ],
+      [
+        "H3",
+        "Block 0 · warp 0"
+      ],
+      [
+        "H3",
+        "Block 1 · warp 0"
+      ],
+      [
+        "H2",
+        "Run the experiment"
+      ],
+      [
+        "P",
+        "The count edit adds only a print to this case’s host code."
+      ],
+      [
+        "P",
+        "Apply or prepare only after reviewing the proposed change. Undo preparation keeps the previous program recoverable in the preparation options below."
+      ],
+      [
+        "P",
+        "The actual per-block counts help diagnose the source path. The browser timeline measures worker operations, not which lanes execute instructions together or how quickly."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H2",
+        "Python source"
+      ],
+      [
+        "P",
+        "What first two values will the starter print? With the count edit, how many negative outputs will it report for Blocks 0 and 1?"
+      ],
+      [
+        "P",
+        "Notes stay with this case and may include earlier runs."
+      ],
+      [
+        "P",
+        "No edits to save yet."
+      ],
+      [
+        "H2",
+        "Console\nGPGPU-Sim"
+      ],
+      [
+        "H2",
+        "Why mixed paths matter"
+      ],
+      [
+        "P",
+        "Reordering the inputs leaves the overall sign counts unchanged. The lane model shows how rearranging those inputs can change which lanes take each path. When the paths need different instructions, a warp may execute one path’s instructions with the other lanes inactive. Fewer lanes then do useful work on those instructions. A uniform warp avoids this mixed-path effect. The compiler can lower the source condition using a branch or predicated instructions. These source-level masks do not measure instruction issue order, reconvergence, or timing."
+      ],
+      [
+        "P",
+        "Warp instructions use the lanes participating in each path. Simplified overview; device memory is separate from the compute chip."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ]
+    ],
+    "names": [
+      {
+        "tag": "SELECT",
+        "id": "case",
+        "name": "Alternating signsGrouped signs"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "divergence-count",
+        "name": "Apply count edit"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "divergence-prepare",
+        "name": "Prepare comparison starter"
+      },
+      {
+        "tag": "SELECT",
+        "id": "guided-task",
+        "name": "Free exploration1. Trace the first negative value2. Count the two branch paths3. Compare grouped signs"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "task-line",
+        "name": "Show editable line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-target",
+        "name": "Show target line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-main",
+        "name": "Show main()"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "restore",
+        "name": "Restore starter"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-source",
+        "name": "Export .py"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "backup-work",
+        "name": "Export all learner work"
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "prediction",
+        "name": "Output prediction · Alternating signs"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "run",
+        "name": "Run"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-notebook",
+        "name": "Download notebook"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "compare-prediction",
+        "name": "Review prediction"
+      },
+      {
+        "tag": "INPUT",
+        "id": "complete",
+        "name": "Mark lesson complete"
+      }
+    ],
+    "width": 720,
+    "viewport": 720,
+    "dpr": 2,
+    "theme": "dark"
+  },
+  {
+    "slug": "reduction",
+    "title": "Add values across a block",
+    "model": [
+      [
+        "H1",
+        "Add values across a block"
+      ],
+      [
+        "P",
+        "Add values in pairs until each block has one partial sum."
+      ],
+      [
+        "P",
+        "A reduction combines many values into fewer results. A CPU could add the entire input array in a loop. This kernel divides that work into blocks. Each block adds its own portion of the input to make a partial sum. Threads in a block can share values through shared memory."
+      ],
+      [
+        "H2",
+        "Follow the values through shared memory"
+      ],
+      [
+        "P",
+        "Each case saves its host code and prediction. Kernel edits are shared."
+      ],
+      [
+        "P",
+        "Open Python · 16 values · 8 threads per block."
+      ],
+      [
+        "P",
+        "Each block has its own scratch array with 32 float32 slots. The code calls each thread’s index within its block lane. This halving algorithm needs a power-of-two block size of at most 32 threads."
+      ],
+      [
+        "P",
+        "In Block 0, which lane writes the first partner value that Lane 1 will read? What must happen before Lane 1 reads it?"
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        "What happens? Each block reserves space for 32 float32 values. None of the slots has been written yet."
+      ],
+      [
+        "P",
+        "Why? Threads within the same block can read and write this shared array. Every block has its own copy."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        "Block partials · modeled"
+      ],
+      [
+        "P",
+        "Select a block to inspect its scratch array."
+      ],
+      [
+        "P",
+        "The block partials appear after Lane 0 writes the output."
+      ],
+      [
+        "H3",
+        "Block 0 · scratch slots"
+      ],
+      [
+        "P",
+        "Each slot number is also its lane number. Select a slot to inspect its value and original input indices. Use the arrow keys to move between slots."
+      ],
+      [
+        "P",
+        "Slots 8–31 are unused capacity. This block has 8 lanes."
+      ],
+      [
+        "P",
+        "Lane 0 · global index 0. Scratch is reserved. This slot has no defined value."
+      ],
+      [
+        "P",
+        "No inputs have been loaded."
+      ],
+      [
+        "P",
+        "The selected step shows the state of each block independently. In a real run, blocks can be at different phases. The trace does not measure hardware scheduling."
+      ],
+      [
+        "H2",
+        "Run the experiment"
+      ],
+      [
+        "P",
+        "Each run prints one partial for each block. The CPU can add these partials to get one sum. A GPU-wide sum needs a separate kernel launch over the partials or another valid global coordination method."
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H2",
+        "Python source"
+      ],
+      [
+        "P",
+        "What partial sum will the printed array contain for each block? What would the CPU get if it added those partials?"
+      ],
+      [
+        "P",
+        "Notes stay with this case and may include earlier runs."
+      ],
+      [
+        "P",
+        "No edits to save yet."
+      ],
+      [
+        "H2",
+        "Console\nGPGPU-Sim"
+      ],
+      [
+        "H2",
+        "From partials to one sum"
+      ],
+      [
+        "P",
+        "Lane 0 writes one partial sum for each block. A block barrier coordinates threads within a single block. To sum the whole array on the GPU, another kernel launch can reduce the partials, or a different algorithm can coordinate globally. The host can also add the returned partials."
+      ],
+      [
+        "P",
+        "Threads exchange partial sums through block-local shared memory. Simplified overview; device memory is separate from the compute chip."
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ],
+      [
+        "H3",
+        ""
+      ],
+      [
+        "P",
+        ""
+      ]
+    ],
+    "names": [
+      {
+        "tag": "SELECT",
+        "id": "case",
+        "name": "16 values · 8 threads per block19 values · partial block39 values · 32 threads"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Previous reduction step"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "name": "Next reduction step"
+      },
+      {
+        "tag": "SELECT",
+        "id": "guided-task",
+        "name": "Free exploration1. Check two block sums2. Locate the first pair3. Sum the partial block"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "task-line",
+        "name": "Show editable line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-target",
+        "name": "Show target line"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "show-main",
+        "name": "Show main()"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "restore",
+        "name": "Restore starter"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-source",
+        "name": "Export .py"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "backup-work",
+        "name": "Export all learner work"
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "prediction",
+        "name": "Output prediction · 16 values · 8 threads per block"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "run",
+        "name": "Run"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "download-notebook",
+        "name": "Download notebook"
+      },
+      {
+        "tag": "BUTTON",
+        "id": "compare-prediction",
+        "name": "Review prediction"
+      },
+      {
+        "tag": "INPUT",
+        "id": "complete",
+        "name": "Mark lesson complete"
+      }
+    ],
+    "width": 720,
+    "viewport": 720,
+    "dpr": 2,
+    "theme": "dark"
+  }
+]

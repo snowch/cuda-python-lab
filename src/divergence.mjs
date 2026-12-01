@@ -11,7 +11,7 @@ export const divergenceMarkup=`<section class="value-trace divergence-map" aria-
   <p id="case-note" class="editor-note">Each case saves its host code and prediction. Both cases share kernel edits.</p>
   <p id="divergence-identity" role="status"></p>
   <div id="divergence-model">
-    <p id="divergence-predict">Look at the lane values below. How many lanes take the negative path in each block? Which warps contain both paths?</p>
+    <p id="divergence-predict">A mask describes which lanes participate: one bit per lane, with 1 for participation and 0 otherwise. Look at the lane values below. How many lanes take the negative path in each block? Which warps contain both paths?</p>
     <details id="divergence-check">
       <summary>Check lane counts and masks</summary>
       <div id="divergence-counts"></div>
@@ -31,12 +31,17 @@ export const divergenceMarkup=`<section class="value-trace divergence-map" aria-
 </section>`;
 export const divergencePractical=`<div id="divergence-experiment">
   <ol><li>Choose Alternating signs. Predict the first two output values beside Run, then run the starter and compare.</li>
-  <li>In main(), insert this line immediately before <code>return result</code>, or use Apply count edit. Run and read the counts for Blocks 0 and 1. Multiplying by positive 0.25 keeps negative inputs negative. The other path copies its input. In this kernel, counting negative outputs therefore counts the lanes that took the negative path.<pre id="divergence-count-source" tabindex="0" aria-label="Count negative outputs in both blocks">print(np.count_nonzero(result[:32] &lt; 0), np.count_nonzero(result[32:] &lt; 0))</pre></li>
-  <li>Choose Grouped signs above. Repeat the prediction, starter run and count. Use the lane model to check which warps contain both paths.</li></ol>
+  <li>In main(), insert this line immediately before <code>return result</code>, or use Apply count edit. Run and read the counts for Blocks 0 and 1. The slices select the first 32 and the remaining 32 outputs; np.count_nonzero counts how many entries satisfy the condition. Multiplying by positive 0.25 keeps negative inputs negative. The other path copies its input. In this kernel, counting negative outputs therefore counts the lanes that took the negative path.<pre id="divergence-count-source" tabindex="0" aria-label="Count negative outputs in both blocks">print(np.count_nonzero(result[:32] &lt; 0), np.count_nonzero(result[32:] &lt; 0))</pre></li>
+  <li>A total of 32 negative values alone cannot tell which warps take both paths. Choose Grouped signs above to test that claim. Predict and run the starter, then repeat the count edit. Compare the two per-block counts and use the lane model to check which warps contain both paths.</li></ol>
   <p id="divergence-preview" tabindex="-1"></p>
   <pre id="divergence-proposal" tabindex="0" aria-label="Proposed Python change" hidden></pre>
   <div class="actions"><button id="divergence-count" type="button" class="button">Apply count edit</button><button id="divergence-prepare" type="button" class="button">Prepare comparison starter</button></div>
   <p>Apply or prepare only after reviewing the proposed change. Undo preparation keeps the previous program recoverable in the preparation options below.</p>
+  <p class="editor-note">The actual per-block counts help diagnose the source path. The browser timeline measures worker operations, not which lanes execute instructions together or how quickly.</p>
+  <details><summary>Try a new lane arrangement</summary>
+    <p>Two 32-lane warps contain only one negative input in each warp. If the two negative inputs move into the same warp, does the overall negative count change? How many mixed warps remain?</p>
+    <details><summary>Check your reasoning</summary><p>The overall count stays two. Initially both warps are mixed (1 negative, 31 other); after reordering, one warp is mixed (2 negative, 30 other) and the other is uniform.</p></details>
+  </details>
 </div>`;
 export const divergenceConsole=`<p id="divergence-observed" role="status" hidden></p>
   <div id="divergence-ptx" hidden><h3>What did the compiler emit?</h3><p id="divergence-ptx-note"></p><pre id="divergence-ptx-lines" tabindex="0" aria-label="Predicate and branch lines from this run"></pre><p>PTX is a virtual GPU instruction set. A conditional branch can change control flow; a predicated instruction runs only for lanes whose predicate allows it. Some predicates can implement the bounds check. Native GPU machine instructions (SASS) may differ. Neither this excerpt nor functional simulator output measures timing or reconvergence.</p></div>`;

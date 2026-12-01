@@ -424,7 +424,7 @@ function showLesson(slug) {
       <div class="reading lesson-context">
         ${firstValue ? `<p>The CPU runs Python. We call it the <strong>host</strong>. The GPU is the <strong>device</strong>. A function the host launches on the GPU is called a <strong>kernel</strong>. Each thread runs one instance of that function. Here you can follow a single thread from launch to result.</p>
           <p>NumPy creates the arrays. Numba defines and compiles the kernel. The course runs the compiled instructions in GPGPU-Sim, a GPU simulator in your browser.</p>` : `
-          ${coalescing || vectorAdd ? "" : formatLessonIntro(lesson.intro.slice(0,1), defaultProgram)}
+          ${coalescing || vectorAdd || gridStride ? "" : formatLessonIntro(lesson.intro.slice(0,1), defaultProgram)}
 
           ${mapped || transfers || coalescing || localPrediction || softmax || gather || stencil || precision || syncDebug ? '' : `<details id="starter-notes"><summary>Read the starter program</summary>
             ${formatLessonIntro(lesson.intro.slice(1), defaultProgram)}</details>`}`}
@@ -490,7 +490,8 @@ function showLesson(slug) {
         <p class="editor-note" id="runtime-previous-note" hidden>Previous program output is shown. The current program has not run.</p>
         <pre id="run-output" tabindex="0" aria-label="Program output" hidden></pre>
         ${vectorAdd ? debugConsole + '<p id="map-observed" role="status" hidden></p>' : gridStride ? '<p id="stride-observed" role="status" hidden></p>' : transfers ? '<p id="transfer-observed" role="status" hidden></p>' : coalescing ? '<p id="coalescing-observed" role="status" hidden></p>' : divergence ? divergenceConsole : reduction ? reductionConsole : histogram ? histogramConsole : scan ? scanConsole : tiled ? tiledConsole : matmul ? matmulConsole : softmax ? softmaxConsole : gather ? gatherConsole : stencil ? stencilConsole : precision ? precisionConsole : syncDebug ? syncDebugConsole : ""}
-        ${vectorAdd ? observedLaunchMarkup + timelineMarkup : ""}
+        ${vectorAdd ? observedLaunchMarkup : ""}
+        ${vectorAdd || transfers ? timelineMarkup(slug) : ""}
         <div id="runtime-recovery" hidden><p class="editor-note" id="runtime-recovery-note">Choose Reload lesson while online to load the current runner files. The page saves your code and prediction first. After the lesson reloads, click Run.</p><button class="button primary" id="reload-runner-files" type="button">Reload lesson</button><details id="runtime-error-details"><summary>File download details</summary><pre id="runtime-error" tabindex="0" role="region" aria-label="Runner file error"></pre></details></div>
         ${firstValue ? "" : `<div class="result-links" role="group" aria-label="Experiment context">
           <button type="button" class="trace-link" id="compare-prediction" aria-controls="prediction">Review prediction</button>
@@ -602,14 +603,14 @@ function showLesson(slug) {
   const editor = mountProgramEditor(find("source"), caseSource(), () => saveEditor(), () => runner.start());
   const runner = attachRunner(main, {
     onDisplay: () => { viewTrace?.update(); updateFirstValue?.(); timeline?.update(); },
-    captureTrace:vectorAdd,
+    captureTrace:vectorAdd || transfers,
     getSource: () => editor.source,
     getCase: () => fixture.id,
     filename: `${slug}.py`,
     getResult: () => state.results[slug]?.[caseIndex],
     saveResult: result => work.change(["results",slug,String(lesson.cases.findIndex(c=>c.id===result.caseId))],result),
   });
-  if(vectorAdd)timeline=mountTimeline(find("execution-timeline"),{runState:runner.read,source:()=>editor.source,caseId:()=>fixture.id});
+  if(vectorAdd || transfers)timeline=mountTimeline(find("execution-timeline"),{runState:runner.read,source:()=>editor.source,caseId:()=>fixture.id});
   activeRunner = runner;
   activeEditor = editor;
   updateRestore(editor.source === starter ? "" : "A saved edit is open.");

@@ -1,0 +1,4 @@
+22/22 exact source SHA-256, actual launch report run ID, and separately instrumented dtype/shape probe linkage
+every trace identity 43d9666a-baf8-42ef-b217-bb5aa449affb c534e52fc62248484086cb11af192b890b3819c28a486d4084e7cd12033456f3 affine-33
+resident trace identity 2cf217ac-1007-4edc-ad0f-6e8e22e5b2d3 5a7353b125d6a0ff9be59efb8c61db0c05f2e7295d7002c344a5fa971af790e1 affine-33
+40 task/direct-control responsive states; 12 context/zoom states with named inspected controls

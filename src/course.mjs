@@ -191,7 +191,7 @@ export const lessons = {
       "Change kernel[2, 8] to kernel[2, 4] in main() and rerun. List range(3, 35, 8) and check that the resulting array stays the same.",
       "For the eight-thread launch, calculate the indices Thread 3 would visit in each block if the stride were only four. Which index appears in both lists?",
     ],
-    explain: "Block 0, Thread 3 visits 3 and 19 with stride 16, or 3, 11, 19, and 27 with stride 8. With stride 4, both inspected threads visit index 7.",
+    explain: "In the 35-element examples, Block 0, Thread 3 visits 3 and 19 with stride 16, or 3, 11, 19, and 27 with stride 8. With stride 4, both inspected threads visit index 7. In the 7-element example with 16 launched threads, global threads 0–6 each visit one element; threads 7–15 visit none.",
     native: "In the GPU notebook, add if cuda.threadIdx.x == 3: below the kernel loop’s assignment and indent print(cuda.blockIdx.x, i) under the condition. CUDA may print lines from different threads in different orders.",
     cases: [caseOf("stride-16", "35 elements · 16 threads total", stride(35, 8)), caseOf("stride-8", "35 elements · 8 threads total", stride(35, 4)), caseOf("short-7", "7 elements · 16 threads total", stride(7, 8))],
   },
