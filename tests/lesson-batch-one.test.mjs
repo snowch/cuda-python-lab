@@ -89,6 +89,8 @@ test('Lessons 3–6: actual diagnosis and correction runs, source-linked exports
       await run('duplicate-counter',Array.from({length:35},(_,i)=>i<4?1:2),[],true);
       await id('stride-rule').selectOption('grid');await id('stride-apply').click();await saved();
       await run('corrected-counter',Array(35).fill(1),[],true);
+      await edit((await source())+'\nprint(actual.shape, actual.dtype)\n');
+      await run('counter-type',Array(35).fill(1),['(35,) int32']);
       await choose(2);
       await edit(starter().replace('kernel[2, 8]','kernel[3, 4]')+'\nprint(actual.shape, actual.dtype)\n');
       await run('held-out',expectValues(),['(7,) float32']);
@@ -110,6 +112,20 @@ test('Lessons 3–6: actual diagnosis and correction runs, source-linked exports
         assert.equal(file.metadata.sourceSha256,hash(r.source));assert.equal(file.metadata.runId,r.runId);assert.equal(file.metadata.caseId,fixture.id);
         if(outDir)await writeFile(join(outDir,'transfers-'+policy+'-trace.json'),JSON.stringify(file,null,2));
       }
+      const request=id('timeline-events').getByRole('button',{name:/Copy-to-device request/}).first();
+      await request.tap();
+      assert.equal(await request.getAttribute('aria-expanded'),'true');
+      assert.match(await id('timeline-events').locator('.timeline-detail:visible').innerText(),/not a physical DMA/);
+      if(outDir)await page.screenshot({path:join(outDir,'transfers-request-detail.jpg'),type:'jpeg',quality:80});
+      await request.press('Enter');
+      assert.equal(await request.getAttribute('aria-expanded'),'false');
+      assert.equal(await request.evaluate(el=>el===document.activeElement),true);
+      await page.context().setOffline(true);
+      try{
+        const offline=await run('resident-offline',expectValues(),['logical bytes = 264 132'],true);
+        assert.equal(offline.executionTrace.events[0].kind,'runtimeReuse');
+        assert.equal(JSON.parse(await download('timeline-export')).metadata.runId,offline.runId);
+      }finally{await page.context().setOffline(false);}
       await page.reload();await id('execution-timeline').evaluate(el=>el.open=true);
       assert.match(await id('timeline-status').innerText(),/Run finished/);
       await reviewPreparation(page);await id('undo-prepare').click();await saved();
@@ -156,6 +172,22 @@ test('Lesson 1 interaction reference and Lessons 3–6: responsive task, model a
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
       await target.evaluate(el=>el.scrollIntoView({block:'start'}));
       if(outDir)await page.screenshot({path:join(outDir,`${width}-${theme}-${slug}.jpg`),type:'jpeg',quality:78});
+      let control;
+      if(slug==='first-value')control=page.getByRole('button',{name:'Next',exact:true});
+      if(slug==='grid-stride')control=id('stride-array').locator('[data-index="7"]');
+      if(slug==='transfers')control=page.getByRole('button',{name:'Next transfer step'});
+      if(slug==='coalescing')control=id('sector-lanes').locator('[data-index="7"]');
+      if(slug==='divergence')control=id('divergence-warps').locator('[data-index="7"]');
+      await control.scrollIntoViewIfNeeded();await control.tap();await control.focus();
+      const before=await page.evaluate(()=>scrollY);
+      if(slug==='first-value'||slug==='transfers')await control.press('Enter');
+      else{
+        await control.press('Enter');
+        assert.equal(await control.getAttribute('aria-pressed'),'true');
+      }
+      assert.equal(await control.evaluate(el=>el===document.activeElement),true);
+      assert.equal(await page.evaluate(()=>scrollY),before);
+      if(outDir)await page.screenshot({path:join(outDir,`${width}-${theme}-${slug}-model.jpg`),type:'jpeg',quality:78});
       const heading=await page.locator('h1').innerText();
       const visibleText=await target.innerText();
       records.push({width,theme,slug,heading,visibleText});
