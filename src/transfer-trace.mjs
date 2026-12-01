@@ -56,7 +56,7 @@ export const transferPractical = `<div id="transfer-practical">
   <button type="button" class="button" id="transfer-apply">Apply comparison to Python</button>
   <p>Check the proposed changes, apply, write your prediction and use <strong>Run</strong>. In the Console, open the execution timeline to compare copy requests and launches for each policy.</p>
   <details><summary>Try a new copy calculation</summary>
-    <p>Three launches use unchanged x and y with 10 float32 elements each. Only the last output is needed by Python. How many bytes must the three arrays copy in total if the copies are kept outside the loop? What if Python needs every result?</p>
+    <p>Three launches use unchanged x and y with 10 float32 elements each. Only the last output is needed by Python. How many bytes must the three arrays copy in total if the copies are kept outside the loop? What if Python must read out after each launch before the next starts?</p>
     <details><summary>Check your reasoning</summary><p>Copy the two inputs once (80 bytes) and the final output once (40 bytes): 120 bytes. Copy all three results instead: 80 + 120 = 200 bytes. The number of kernel reads and writes is unchanged.</p></details>
   </details>
 </div>`;
