@@ -1,5 +1,6 @@
 import {mapPrediction,vectorPrograms} from "./thread-map-model.mjs";
 import {stridePrediction, stridePrograms} from "./grid-stride-model.mjs";
+import {supportedTransfers} from "./transfer-model.mjs";
 import {transposePrediction} from "./coalescing-model.mjs";
 import {caseQuestion, edits, gatherQuestion, gatherVariant, guides, precisionQuestion, precisionVariant, softmaxQuestion, softmaxVariant, stencilQuestion, stencilVariant, syncDebugQuestion, syncDebugVariant, variant} from "./guided-experiments.mjs";
 import {standaloneProgram} from "./host-program.mjs";
@@ -109,7 +110,15 @@ export function makeNotebook({slug, lesson, kernel, source, fixture, selectedTas
   const strideExport = slug === "grid-stride"
     ? gridStrideExport(stridePrograms(exportedStarter, fixture).get(source), fixture)
     : undefined;
-  const exportIdentity = vectorExportIdentity ?? strideExport?.identity;
+  const transferProgram = slug === "transfers" ? supportedTransfers(exportedStarter,fixture).get(source) : undefined;
+  const transferIdentity = slug === "transfers"
+    ? `**Starter case (reference only)** · ${fixture.label} · \`${fixture.id}\`
+
+**Current exported program** · ${transferProgram
+      ? `${transferProgram.launches} ${transferProgram.launches===1?'launch':'launches'} · ${transferProgram.format==='counts'?(transferProgram.policy==='every'?'Copy on every launch':'Keep data on the GPU'):'Starter copy policy'}`
+      : 'Custom Python; read its copy calls and launch before predicting.'}`
+    : undefined;
+  const exportIdentity = vectorExportIdentity ?? strideExport?.identity ?? transferIdentity;
   const vectorFoundations = slug === "vector-add" ? `## From Lesson 1 to three additions (fixed worked example)
 
 In Lesson 1, one GPU thread ran the kernel. For three additions, use input arrays a = [1, 2, 3] and b = [10, 20, 30], output out initially [0, 0, 0], and array length n = 3. A block groups threads; the grid is all blocks in a launch. The first launch bracket counts blocks and the second counts threads per block: \`kernel[2, 2](a, b, out, 3)\` launches 2 blocks of 2 threads. The CPU launches the grid on the GPU. Streaming multiprocessors (SMs) execute blocks; more than one block can be resident on one SM if resources permit. Blocks may execute at different times. Placement does not determine logical indices.
@@ -133,6 +142,22 @@ This is the fixed 2 × 2 starter example, not a description of your exported pro
       : slug === "reduction" && source !== exportedStarter
         ? "**Predict the output of your exported program.** Does your edited program still produce one partial per block? Inspect its inputs, launch and synchronization before predicting its result."
         : predict(fixture);
+  if (slug === "transfers") {
+    const question = transferProgram?.format==='counts'
+      ? 'Predict the two logical byte counts printed by this program, then predict the final array. Count the actual copy calls rather than kernel reads and writes.'
+      : transferProgram?.format==='sizes'
+        ? 'Predict the three printed array sizes in bytes and the final array.'
+        : transferProgram
+          ? caseQuestion(slug,lesson,fixture) + ' Predict the final printed array.'
+          : 'What does your edited program print? Follow its copy calls and kernel before predicting totals.';
+    exportedPrediction = "**Predict the output of your exported program.** " + question;
+  }
+  if (slug === "divergence" && (source===exportedStarter || source===variant(exportedStarter,["counts"]))) {
+    exportedPrediction = "**Predict the output of your exported program.** What are its first two output values? " +
+      (source===exportedStarter ? "The starter prints the array, not per-block counts. Which warps contain both paths?" :
+        "Predict the printed negative counts for Blocks 0 and 1. Which warps contain both paths?") +
+      " The source mask is not an instruction timing measurement.";
+  }
   if (slug === "vector-add") {
     const context = mapPrediction(vectorProgram);
     exportedPrediction = "**Predict the output of your exported program.** " + context.question + " " + context.evidence;
