@@ -118,6 +118,7 @@ h3 { font-size: 1rem; line-height: 1.35; font-weight: 650; }
 .experiment h2, .lesson-explanation h2 { margin-bottom: .55rem; }
 .experiment p { margin-bottom: .55rem; }
 .experiment ol, .resource-page .reading ol { padding-left: 1.35rem; }
+:is(#soft-experiment, #gather-experiment, #stencil-experiment) code { overflow-wrap:anywhere; }
 .experiment li + li, .resource-page .reading li + li { margin-top: .35rem; }
 .lesson-explanation { margin-top: 1.65rem; }
 

@@ -67,7 +67,7 @@ export const stencilMarkup=`<section class="value-trace stencil-trace" aria-labe
 export const stencilPractical=`<ol id="stencil-experiment">
   <li>Predict and run both <strong>16 values · direct reads</strong> and <strong>16 values · shared tile</strong> with their starters. Compare every output. Count only valid reads of the global input in the two source paths.</li>
   <li>In the shared trace select Block 1, then output 8. Find the global input for its left neighbor and which slot stages it. In the editor replace the left halo assignment with <code>tile[0] = 0.0</code>. Predict which outputs change, run and compare.</li>
-  <li>Choose <strong>13 values · partial tile</strong>, then use <strong>Editor tools → Restore starter</strong>. Select output 12 and locate the lane that supplies its right boundary zero. Predict the last sum and run.</li>
+  <li>Choose <strong>13 values · partial tile</strong>, then use <strong>Editor tools → Restore starter</strong>. Select Block 1, then output 12. Locate the lane that supplies its right boundary zero. Predict the last sum and run.</li>
   <li>Before the input transfer in <code>main()</code>, insert <code>values_host[-1] = np.float32(20)</code>. Predict which sums change and rerun. The same zero boundary rule still applies.</li>
 </ol>`;
 export const stencilConsole='<p id="stencil-observed" role="status" hidden></p>';
