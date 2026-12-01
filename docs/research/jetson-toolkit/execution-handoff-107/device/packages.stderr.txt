@@ -1,0 +1,6 @@
+dpkg-query: no packages found matching nvidia-jetpack*
+dpkg-query: no packages found matching nvidia-l4t-core
+dpkg-query: no packages found matching nvidia-l4t-cuda*
+dpkg-query: no packages found matching cuda-*
+dpkg-query: no packages found matching nsight-*
+dpkg-query: no packages found matching nvidia-l4t-cudadebuggingsupport

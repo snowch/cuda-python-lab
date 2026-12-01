@@ -1,0 +1,15 @@
+{
+  "classification": "native attempt; inspect evidence",
+  "kit_sha256": {
+    "device_probe.py": "6cf7846720e5a205da599f4212aa65ee0fff37be1dc19b5a4bc3d98a807e03bb",
+    "reference.cu": "ab9e54f28e7fa8eb18476180339e063bdc7db24ed69ce29a707d8010c291117b",
+    "vector_add.py": "cf5eda9c6f37465dced8aa012ebe92015fada67d084d532f906e60fe09158a8d",
+    "verify.py": "07e4abd95ee312d897f0b494bdb9631943175896d49957a49c850ded41fe676f"
+  },
+  "native_opt_in": true,
+  "schema": 1,
+  "source_base": "314663526852e866e9c70062e9a734d3141f99af",
+  "stage": "device",
+  "started_utc": "2026-12-01T00:16:55.516082+00:00",
+  "target": null
+}

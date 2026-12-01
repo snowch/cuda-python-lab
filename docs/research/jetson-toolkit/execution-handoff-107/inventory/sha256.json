@@ -1,0 +1,30 @@
+{
+  "commands.json": {
+    "bytes": 1692,
+    "sha256": "ff849bbc0cb21007ecd70ace7015c1fdc0bc510c945973145c369cdc8f411a40"
+  },
+  "cupti-candidates.json": {
+    "bytes": 3,
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "inventory.json": {
+    "bytes": 1131,
+    "sha256": "5f56b26a37e54be42effc3a1dd02aa943c1e3906e35822543fffb5790e5ff3e3"
+  },
+  "packages.stderr.txt": {
+    "bytes": 331,
+    "sha256": "84cdc517312bf893174c0f3861f740f040a0a4b1dded73495062ba2c09bfcc64"
+  },
+  "packages.stdout.txt": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "provenance.json": {
+    "bytes": 614,
+    "sha256": "9d425705f48cb5623a02cc1fced5af4a2159e4f5a4ae089699a3d757bfd48a6c"
+  },
+  "summary.json": {
+    "bytes": 169,
+    "sha256": "8e9033b67677b0f3cf072b1fed6363c34ed8e938881e1642f9ff479382488d42"
+  }
+}

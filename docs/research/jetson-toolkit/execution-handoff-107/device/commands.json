@@ -1,0 +1,81 @@
+[
+  {
+    "argv": [
+      "dpkg-query",
+      "-W",
+      "-f=${Package}\t${Version}\t${Status}\n",
+      "nvidia-jetpack*",
+      "nvidia-l4t-core",
+      "nvidia-l4t-cuda*",
+      "cuda-*",
+      "nsight-*",
+      "nvidia-l4t-cudadebuggingsupport"
+    ],
+    "elapsed_host_s": 0.025514,
+    "exit_code": 1,
+    "finished_utc": "2026-12-01T00:16:55.542487+00:00",
+    "name": "packages",
+    "started_utc": "2026-12-01T00:16:55.516940+00:00",
+    "status": "exited",
+    "stderr_bytes_before_redaction": 331,
+    "stderr_truncated": false,
+    "stdout_bytes_before_redaction": 0,
+    "stdout_truncated": false,
+    "timeout_s": 30
+  },
+  {
+    "name": "nvcc-version",
+    "reason": "executable not on PATH",
+    "status": "skipped"
+  },
+  {
+    "name": "cuda-gdb-version",
+    "reason": "executable not on PATH",
+    "status": "skipped"
+  },
+  {
+    "name": "ncu-version",
+    "reason": "executable not on PATH",
+    "status": "skipped"
+  },
+  {
+    "name": "nsys-version",
+    "reason": "executable not on PATH",
+    "status": "skipped"
+  },
+  {
+    "name": "compute-sanitizer-version",
+    "reason": "executable not on PATH",
+    "status": "skipped"
+  },
+  {
+    "name": "ptxas-version",
+    "reason": "executable not on PATH",
+    "status": "skipped"
+  },
+  {
+    "name": "cuobjdump-version",
+    "reason": "executable not on PATH",
+    "status": "skipped"
+  },
+  {
+    "name": "nvdisasm-version",
+    "reason": "executable not on PATH",
+    "status": "skipped"
+  },
+  {
+    "name": "power-mode",
+    "reason": "not detected as Jetson Orin Nano",
+    "status": "skipped"
+  },
+  {
+    "name": "clock-status",
+    "reason": "not detected as Jetson Orin Nano",
+    "status": "skipped"
+  },
+  {
+    "name": "native-gate",
+    "reason": "requires aarch64 Orin Nano model, L4T and simulator disabled",
+    "status": "skipped"
+  }
+]
