@@ -1,0 +1,5 @@
+stable-compaction--worked 05124a31-e895-4e5d-a10b-1ef69044795d 0f9143667a8bfd950fbdc779ff5cbc76dbd2aee855edb750dca6ce4a5b1c975b reference match 23 integers
+stable-compaction--skip-later-blocks 824acc1e-b852-491e-bad0-3c6457550604 6514fe64bdf46601a8d21778ec8c5bc995f961ac455bf2209427ec1cf120a2d7 safe counterexample 23 integers
+stable-compaction--held-out-empty-middle-block 99bf1ac1-cc40-46ca-864f-26c8094b8de7 7c6a3d90b0079eec37715b2a05efe6f111d618384dce1ad9e87e6bcf64e28101 reference match 30 integers
+stable-compaction--held-out-all-discarded 2e2b00c2-75bc-4e82-9be7-a01932b2dd4a c6cde45f742a918f2dde2ab2057695b6dbdb431e769e32c2debaf5ebe299efdf reference match 17 integers
+Independent raw verification: 4 unique fresh runs; 93 integers, all shapes and dtypes; all source hashes and visible/stored identities match.
