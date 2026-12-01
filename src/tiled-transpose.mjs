@@ -26,7 +26,7 @@ export const tiledMarkup=`<section class="value-trace tiled-trace" aria-labelled
   <p id="case-note" class="editor-note">Each case saves its host code and prediction. Kernel edits are shared.</p>
   <p id="tile-identity" role="status"></p>
   <div id="tile-model">
-    <p>A tile is a rectangular part of a matrix. Each block stages an 8 × 8 tile in its own shared array.</p>
+    <p>A tile is a rectangular part of a matrix. Each block stages an 8 × 8 tile in its own shared array. Thread coordinates are (x, y): x selects a column and y a row. Array indices are [row, column]. A valid input thread writes tile[ty, tx]; after the common block barrier a valid output thread reads tile[tx, ty]. On an edge tile, the input and output guards test their respective matrix bounds.</p>
     <p>In Block (0, 0), Thread (2, 0) writes <code>out[0, 2]</code>. Which thread loaded that value?</p>
     <details id="tile-owner-check">
       <summary>Reveal and explore the tile</summary>
@@ -85,9 +85,11 @@ export const tiledMarkup=`<section class="value-trace tiled-trace" aria-labelled
 
 export const tiledPractical=`<ol id="tile-experiment">
   <li>Choose <strong>8 rows × 8 columns</strong>. Start with <code>PADDING = 1</code>. In <code>main()</code>, insert <code>print(result[0, 2])</code> just before <code>return result</code>, with the same indentation. Predict the value and select <strong>Run</strong>.</li>
-  <li>Open <strong>Reveal and explore the first warp</strong>. Keep Block (0, 0) and choose Warp 0. Compare both pitches for <strong>Shared write (tile load)</strong> and <strong>Transposed shared read</strong>. Then change <code>PADDING = 1</code> to <code>PADDING = 0</code> in the editor and run again. Compare the printed values and check what changed in the bank model.</li>
+  <li>Open <strong>Reveal and explore the first warp</strong>. Keep Block (0, 0) and choose Warp 0. Compare both pitches for <strong>Shared write (tile load)</strong> and <strong>Transposed shared read</strong>. For Thread (2, 0), the shared read is tile[2, 0]. Predict its word offset (2 × pitch) and bank at each pitch, then change <code>PADDING = 1</code> to <code>PADDING = 0</code> in the editor and run again. Compare the full printed values and the modeled offsets.</li>
   <li>Choose <strong>11 rows × 13 columns</strong> and use <strong>Editor tools → Restore starter</strong> to open the padded version. Open <strong>Reveal and explore the tile</strong> if closed. Select Block (1, 1) and step to <strong>Read and write</strong>. Select <code>out[12, 10]</code> in the output tile, then run and check that value.</li>
-</ol>`;
+</ol>
+<details><summary>Try a new shared read</summary><p>In a full block, Thread (3, 1) reads tile[3, 1]. Which word and bank does it read at pitch 9 and pitch 8?</p><details><summary>Check your reasoning</summary><p>Pitch 9: word 28, bank 28. Pitch 8: word 25, bank 25. Both values use the modeled 32-bank, four-byte-word assumption; neither is a measured bank conflict.</p></details></details>
+<p class="editor-note">Native traffic and bank-conflict measurements need supported hardware and tools. Browser operation intervals do not measure them.</p>`;
 export const tiledConsole='<p id="tile-observed" role="status" hidden></p>';
 
 function grid(root,count){
@@ -293,7 +295,7 @@ export function mountTiled({find,lesson,fixture,starter,source,runState}){
     if(current){
       const {rows,cols}=f.scalars, match=checkTiledOutput(result.output,rows,cols,known.print);
       show('tile-observed',match?
-        `The full ${cols} × ${rows} output matches the CPU transpose.${known.print?` The extra line prints out[0, 2] = ${2*cols+1}.`:f.id==='edges'?' The last value is out[12, 10] = 143.':''} The bank view calculates addresses separately.`:
+        `The full ${cols} × ${rows} output matches the CPU transpose.${known.print?` The extra line prints out[0, 2] = ${2*cols+1}.`:f.id==='edges'?' The last value is out[12, 10] = 143.':''} The bank view calculates addresses separately; equal output values do not establish equal physical traffic or performance.`:
         'The printed values differ from the CPU transpose reference. Inspect the Console.');
     }
   }
