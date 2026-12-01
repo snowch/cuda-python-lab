@@ -1,0 +1,17 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:38719/#lesson/histogram
+Call log:
+[2m  - navigating to "http://127.0.0.1:38719/#lesson/histogram", waiting until "load"[22m
+
+    at open (/tmp/cuda119-evidence.judd6m/targeted-resume.mjs:30:55)
+    at /tmp/cuda119-evidence.judd6m/targeted-resume.mjs:62:18 {
+  log: [
+    '  - navigating to "http://127.0.0.1:38719/#lesson/histogram", waiting until "load"'
+  ],
+  name: 'Error'
+}
+
+Node.js v24.22.3

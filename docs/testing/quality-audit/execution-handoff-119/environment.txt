@@ -1,0 +1,5 @@
+314663526852e866e9c70062e9a734d3141f99af
+v24.22.3
+Python 3.12.14
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+Linux x86_64

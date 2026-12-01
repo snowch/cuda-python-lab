@@ -1,0 +1,26 @@
+Archive:  /tmp/cuda119-evidence.judd6m/targeted/native.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+       46  1980-01-01 00:00   requirements.txt
+    10982  1980-01-01 00:00   profile_workloads.py
+     1596  1980-01-01 00:00   debug_workloads.py
+     8634  1980-01-01 00:00   INVESTIGATIONS.md
+       78  1980-01-01 00:00   kernels/first-value.py
+      135  1980-01-01 00:00   kernels/vector-add.py
+      213  1980-01-01 00:00   kernels/grid-stride.py
+      150  1980-01-01 00:00   kernels/transfers.py
+      185  1980-01-01 00:00   kernels/coalescing.py
+      215  1980-01-01 00:00   kernels/divergence.py
+      540  1980-01-01 00:00   kernels/reduction.py
+      157  1980-01-01 00:00   kernels/histogram.py
+      587  1980-01-01 00:00   kernels/scan.py
+      633  1980-01-01 00:00   kernels/tiled-transpose.py
+      790  1980-01-01 00:00   kernels/matmul.py
+     1226  1980-01-01 00:00   kernels/softmax.py
+      153  1980-01-01 00:00   kernels/gather.py
+      782  1980-01-01 00:00   kernels/stencil.py
+      227  1980-01-01 00:00   kernels/precision.py
+      310  1980-01-01 00:00   kernels/sync-debug.py
+      333  1980-01-01 00:00   kernels/fusion.py
+---------                     -------
+    27972                     21 files
