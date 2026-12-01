@@ -1,0 +1,74 @@
+{
+  "issue": 120,
+  "pinnedMain": "314663526852e866e9c70062e9a734d3141f99af",
+  "status": "staged-not-deployed",
+  "part": 1,
+  "chapter": "Independent kernel programming and correctness",
+  "lessons": [
+    {
+      "slug": "mastery-rectangular",
+      "source": "rectangular.py",
+      "prerequisites": [
+        "vector-add",
+        "grid-stride",
+        "coalescing"
+      ],
+      "caseGroup": "rectangular",
+      "model": "coordinate/cell selection; no fabricated placement"
+    },
+    {
+      "slug": "mastery-adversarial",
+      "source": "adversarial.py",
+      "prerequisites": [
+        "vector-add",
+        "grid-stride",
+        "histogram"
+      ],
+      "caseGroup": "adversarial",
+      "model": "output/expected/visit count table; separate diagnostics"
+    },
+    {
+      "slug": "mastery-hierarchical-reduction",
+      "source": "hierarchical-reduction.py",
+      "prerequisites": [
+        "reduction",
+        "sync-debug"
+      ],
+      "caseGroup": "hierarchical-reduction",
+      "model": "two ordered launch stages, partials and result"
+    },
+    {
+      "slug": "mastery-stable-compaction",
+      "source": "stable-compaction.py",
+      "prerequisites": [
+        "scan",
+        "mastery-hierarchical-reduction"
+      ],
+      "caseGroup": "stable-compaction",
+      "model": "select index, local/global counts and destination"
+    }
+  ],
+  "existingFilesToCoordinate": [
+    "src/course.mjs",
+    "src/app.mjs",
+    "src/host-program.mjs",
+    "src/notebook.mjs",
+    "scripts/build.mjs",
+    "tests/runner.test.mjs"
+  ],
+  "adapterRequirements": [
+    "support full multi-kernel standalone starter (not only generated single kernel host template)",
+    "source-derived tasks and case selection; keep current draft/undo/restore/offline/export functionality",
+    "trusted independent held-out case runner, first mismatch feedback, actual source identity",
+    "existing compact Learn/Debug/Profile shell; no new production site",
+    "test exact source and all new UI journeys at required widths/themes"
+  ],
+  "references": {
+    "content": "README.md",
+    "fixtures": "cases.mjs",
+    "browserHarness": "browser.test.mjs",
+    "cpuReferenceCheck": "oracle-check.mjs"
+  },
+  "integrationOwner": "D coordinates separately after A shared shell stable",
+  "compatibility": "no obsolete migration requirement; keep current intended behavior"
+}
