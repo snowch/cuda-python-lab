@@ -6,12 +6,42 @@ import {join} from 'node:path';
 import {lessons} from '../src/course.mjs';
 import {standaloneProgram} from '../src/host-program.mjs';
 import {variant} from '../src/guided-experiments.mjs';
+import {makeNotebook} from '../src/notebook.mjs';
+import {supportedTransfers} from '../src/transfer-model.mjs';
 import {serveBuild,launchChromium,reviewPreparation} from './browser-support.mjs';
 
 const outDir=process.env.CUDA118_EVIDENCE_DIR;
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const slugs=['grid-stride','transfers','coalescing','divergence'];
 const labels=['stride-proposal','transfer-practical','sector-read-count','divergence-experiment'];
+
+test('current notebook questions name the exact transfer policy and divergence print',async()=>{
+  for(const slug of ['transfers','divergence']){
+    const lesson=lessons[slug],kernel=await readFile(new URL('../src/kernels/'+slug+'.py',import.meta.url),'utf8');
+    for(const fixture of lesson.cases){
+      const starter=standaloneProgram(kernel,fixture);
+      const book=source=>makeNotebook({slug,lesson,kernel,source,fixture,runtime:''});
+      const intro=source=>book(source).cells[0].source;
+      assert.equal(book(starter).cells[4].source.split('\n').slice(1).join('\n'),starter);
+      if(slug==='transfers'){
+        for(const p of supportedTransfers(starter,fixture).values()){
+          const markdown=intro(p.source);
+          assert.match(markdown,/Starter case \(reference only\)/);
+          if(p.format==='counts'){
+            assert.ok(markdown.includes(p.launches+' '+(p.launches===1?'launch':'launches')));
+            assert.match(markdown,/printed by this program.*inspect the printed byte counts yourself/);
+            assert.ok(markdown.includes(p.policy==='every'?'Copy on every launch':'Keep data on the GPU'));
+          }else if(p.format==='sizes')assert.match(markdown,/three printed array sizes/);
+        }
+        assert.match(intro(starter+'# custom\n'),/Custom Python.*edited program print/s);
+      }else{
+        assert.match(intro(starter),/starter prints the array, not per-block counts/);
+        assert.match(intro(variant(starter,['counts'])),/printed negative counts for Blocks 0 and 1/);
+        assert.match(intro(starter+'# custom\n'),/open program differs/);
+      }
+    }
+  }
+});
 
 test('Lessons 3–6: actual diagnosis and correction runs, source-linked exports, and held-out safe edits', {timeout:240000}, async t=>{
   const url=await serveBuild(t),browser=await launchChromium(t);
