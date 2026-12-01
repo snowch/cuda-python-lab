@@ -74,7 +74,12 @@ test('direct selection, phase barriers, real partials, learner notes, source wit
   assert.match(await id('reduction-question').innerText(),/which lane writes the first partner/);
   assert.equal(await id('reduction-slots').locator('button[data-role="Unset"]').count(),8);
   assert.match(await id('reduction-capacity').innerText(),/Slots 8–31 are unused/);
-  assert.ok(await id('run').evaluate(el=>el.closest('.workbench-controls').previousElementSibling.matches('.prediction')));
+  assert.ok(await id('run').evaluate(el=>{
+    const prediction=document.querySelector('.prediction'),source=document.querySelector('#source');
+    return Boolean(prediction.compareDocumentPosition(source)&Node.DOCUMENT_POSITION_FOLLOWING)
+      && Boolean(source.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING)
+      && el.getBoundingClientRect().top-source.getBoundingClientRect().bottom<=44;
+  }));
   await id('reduction-check').locator('summary').press('Enter');
   assert.match(await id('reduction-answer').innerText(),/Lane 5 writes the partner/);
   await slot(1).tap();

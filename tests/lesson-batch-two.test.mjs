@@ -8,12 +8,36 @@ import {standaloneProgram} from '../src/host-program.mjs';
 import {variant} from '../src/guided-experiments.mjs';
 import {makeNotebook} from '../src/notebook.mjs';
 import {serveBuild,launchChromium,reviewPreparation} from './browser-support.mjs';
+import {measureCompactFlow,compactTasks} from './compact-experiment-support.mjs';
 
 const dir=process.env.CUDA124_EVIDENCE_DIR;
 const slugs=['reduction','histogram','scan','tiled-transpose'];
 const refs={reduction:'reduction-experiment',histogram:'histogram-experiment',scan:'scan-experiment','tiled-transpose':'tile-title'};
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const kernelOf=slug=>readFile(new URL('../src/kernels/'+slug+'.py',import.meta.url),'utf8');
+async function freshRun(page,slug,index,fixture,py,activate=()=>page.locator('#run').click()){
+  const read=({slug,index})=>JSON.parse(localStorage.getItem('cuda-python-lab-v1')||'{}')?.results?.[slug]?.[index]??null;
+  const previous=await page.evaluate(read,{slug,index});
+  const previousId=previous?.runId??null;
+  await activate();
+  await page.waitForFunction(({slug,index,py,previousId,caseId})=>{
+    const r=JSON.parse(localStorage.getItem('cuda-python-lab-v1')||'{}')?.results?.[slug]?.[index];
+    return r?.source===py&&r.caseId===caseId&&typeof r.runId==='string'&&r.runId.length>0
+      &&r.runId!==previousId&&r.status==='Ran in GPGPU-Sim.';
+  },{slug,index,py,previousId,caseId:fixture.id},{timeout:90000});
+  const result=await page.evaluate(read,{slug,index});
+  assert.equal(result.source,py);
+  assert.equal(result.caseId,fixture.id);
+  assert.ok(result.runId&&result.runId!==previousId);
+  assert.equal(result.launchReport.runId,result.runId);
+  await page.waitForFunction(({status,output})=>{
+    const statusEl=document.querySelector('#run-status'),out=document.querySelector('#run-output');
+    return statusEl?.textContent===status&&out?.textContent===output&&!out.hidden;
+  },{status:result.status,output:result.output});
+  const visibleStatus=await page.locator('#run-status').textContent(),visibleOutput=await page.locator('#run-output').textContent();
+  assert.equal(visibleStatus,result.status);assert.equal(visibleOutput,result.output);
+  return {result,previousId,visibleStatus,visibleOutput};
+}
 test('Notebook prediction distinguishes current plain/atomic and actual padded/printed variants',async()=>{
   for(const slug of ['histogram','tiled-transpose']){
     const lesson=lessons[slug],kernel=await kernelOf(slug);
@@ -47,13 +71,13 @@ test('Lessons 7–10 actual full arrays, safe diagnosis and correction, exact so
     await page.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
     await page.goto(url+'#lesson/'+slug);
     const id=n=>page.locator('#'+n),editor=page.getByRole('textbox',{name:'Python program source'});
-    let index=0,fixture=lesson.cases[0],previousId;
+    let index=0,fixture=lesson.cases[0];
     const starter=()=>standaloneProgram(kernel,fixture);
     const saved=()=>id('work-status').filter({hasText:'Learner work saved'}).waitFor();
     async function download(n){const [d]=await Promise.all([page.waitForEvent('download'),id(n).click()]);return readFile(await d.path(),'utf8');}
     async function source(){await id('editor-tools').evaluate(e=>e.open=true);const py=await download('download-source');await id('editor-tools').evaluate(e=>e.open=false);return py;}
     async function edit(py){await editor.press('Control+a');await page.keyboard.insertText(py);await saved();}
-    async function choose(n){await id('case').selectOption(String(n));index=n;fixture=lesson.cases[n];previousId=undefined;await saved();
+    async function choose(n){await id('case').selectOption(String(n));index=n;fixture=lesson.cases[n];await saved();
       if(slug==='scan'&&n===1)assert.match(await id('prediction-prompt').innerText(),/out\[12\]/);
       if(slug==='tiled-transpose'&&n===0)assert.doesNotMatch(await id('prediction-prompt').innerText(),/out\[12, 10\]/);
     }
@@ -62,18 +86,12 @@ test('Lessons 7–10 actual full arrays, safe diagnosis and correction, exact so
     const trans=()=>Array.from({length:fixture.scalars.cols},(_,c)=>Array.from({length:fixture.scalars.rows},(_,r)=>r*fixture.scalars.cols+c+1));
     async function run(label,expected,extra=[],exported=false){
       const py=await source();
-      await id('run').click();
-      await page.waitForFunction(({slug,index,py,previousId})=>{
-        const r=JSON.parse(localStorage.getItem('cuda-python-lab-v1'))?.results?.[slug]?.[index];
-        return r?.source===py&&r.runId!==previousId&&r.status==='Ran in GPGPU-Sim.';
-      },{slug,index,py,previousId},{timeout:90000});
-      const result=await page.evaluate(({slug,index})=>JSON.parse(localStorage.getItem('cuda-python-lab-v1')).results[slug][index],{slug,index});
-      previousId=result.runId;assert.equal(result.caseId,fixture.id);assert.equal(result.launchReport.runId,result.runId);
+      const {result,previousId,visibleStatus,visibleOutput}=await freshRun(page,slug,index,fixture,py);
       const [line,...rest]=result.output.split('\n'),actual=JSON.parse(line.slice(line.indexOf(' = ')+3));
       if(expected!==null)assert.deepEqual(actual,expected,label);
       else {assert.equal(actual.length,4);assert.ok(actual.every(Number.isInteger));} // a race observation, not an oracle
       assert.deepEqual(rest,extra,label);
-      records.push({slug,label,sourceSha256:hash(py),result,expected,actual,extra});
+      records.push({slug,label,sourceSha256:hash(py),result,expected,actual,extra,previousId,visibleStatus,visibleOutput});
       if(dir)await writeFile(join(dir,'runs.json'),JSON.stringify(records,null,2));
       if(exported){
         const raw=await download('download-notebook'),book=JSON.parse(raw);
@@ -162,4 +180,120 @@ test('Lessons 7–10 responsive model and task inspection', {timeout:180000},asy
     assert.deepEqual(errors,[]);await page.close();
   }
   if(dir)await writeFile(join(dir,'responsive.json'),JSON.stringify(records,null,2));
+});
+
+const correctionDir=process.env.CUDA124_CORRECTION_DIR;
+function compactAssertions(g,width){
+  assert.equal(g.scrollWidth,width);
+  assert.ok(g.task&&g.continuation&&g.prompt&&g.prediction&&g.source&&g.run&&g.console);
+  assert.ok(g.task.bottom<=g.continuation.top&&g.continuation.bottom<=g.prompt.top);
+  assert.ok(g.prompt.bottom<=g.prediction.top&&g.prediction.bottom<=g.source.top);
+  assert.ok(g.editorToRun>=0&&g.editorToRun<=44,'Run must follow the editor locally: '+g.editorToRun);
+  assert.ok(g.run.bottom<=g.console.top);
+  assert.ok(g.continuation.height>=44);
+}
+test('Compact task to Run layout at all widths, both themes and disclosure states', {timeout:180000},async t=>{
+  const url=await serveBuild(t),browser=await launchChromium(t),records=[];
+  if(correctionDir)await mkdir(correctionDir,{recursive:true});
+  for(const width of [320,390,820,1440])for(const theme of ['light','dark']){
+    const page=await browser.newPage({viewport:{width,height:900},colorScheme:theme,hasTouch:true,reducedMotion:'reduce'});
+    const errors=[];page.on('pageerror',e=>errors.push(e.message));
+    for(const [slug,task] of Object.entries(compactTasks)){
+      await page.goto(url+'#lesson/'+slug);await page.locator('#source .cm-content').waitFor();
+      const measure=async state=>{
+        const g=await measureCompactFlow(page);compactAssertions(g,width);
+        records.push({slug,width,theme,state,...g});return g;
+      };
+      const initial=await measure('initial');assert.equal(initial.disclosure,false);
+      await page.locator('#program-options summary').click();
+      await page.locator('#guided-task').selectOption(task);
+      await page.locator('#work-status').filter({hasText:'Learner work saved'}).waitFor();
+      const open=await measure('selected-task-open');assert.equal(open.selectedTask,task);assert.equal(open.disclosure,true);
+      await page.locator('#program-options summary').click();
+      const closed=await measure('selected-task-closed');assert.equal(closed.disclosure,false);
+      assert.equal(closed.taskText,open.taskText);
+      assert.equal(await page.locator('#task-action').isVisible(),true);
+      assert.equal(await page.locator('#task-line').isVisible(),true);
+      if(correctionDir&&((width===320&&theme==='dark')||(width===390&&theme==='light')||(width===820&&theme==='dark')||(width===1440&&theme==='light'))){
+        await page.locator('#task-action').evaluate(e=>e.scrollIntoView({block:'start'}));
+        await page.screenshot({path:join(correctionDir,width+'-'+theme+'-'+slug+'-task.jpg'),type:'jpeg',quality:72});
+      }
+      const continuation=page.locator('#continue-to-prediction');
+      if(width<=390)await continuation.tap();else await continuation.press('Enter');
+      assert.equal(await page.locator(':focus').getAttribute('id'),'prediction');
+      const prompt=await page.locator('#prediction-prompt').boundingBox();
+      assert.ok(prompt.y>=0&&prompt.y+prompt.height<=900,'question remains visible after continuation');
+      if(correctionDir){
+        await page.screenshot({path:join(correctionDir,width+'-'+theme+'-'+slug+'-prediction.jpg'),type:'jpeg',quality:72});
+        await page.locator('#run').evaluate(e=>e.scrollIntoView({block:'center'}));
+        await page.screenshot({path:join(correctionDir,width+'-'+theme+'-'+slug+'-run.jpg'),type:'jpeg',quality:72});
+      }
+    }
+    assert.deepEqual(errors,[]);await page.close();
+  }
+  if(correctionDir)await writeFile(join(correctionDir,'geometry.json'),JSON.stringify(records,null,2));
+});
+
+test('Compact named task journeys and fresh selected-case result after revisit, restore and offline', {timeout:180000},async t=>{
+  const url=await serveBuild(t),browser=await launchChromium(t),records=[],geometry=[];
+  for(const [slug,task] of Object.entries(compactTasks)){
+    const lesson=lessons[slug],kernel=await kernelOf(slug);
+    const page=await browser.newPage({viewport:{width:390,height:900},hasTouch:true,reducedMotion:'reduce',colorScheme:'light'});
+    const id=n=>page.locator('#'+n),editor=page.getByRole('textbox',{name:'Python program source'});
+    const errors=[];page.on('pageerror',e=>errors.push(e.message));
+    await page.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
+    await page.goto(url+'#lesson/'+slug);
+    await id('program-options').locator('summary').tap();await id('guided-task').selectOption(task);
+    await id('program-options').locator('summary').tap();
+    const index=Number(await id('case').inputValue()),fixture=lesson.cases[index];
+    assert.equal(fixture.id,({reduction:'tail-19',histogram:'hot',scan:'weights','tiled-transpose':'edges'})[slug]);
+    const saved=()=>id('work-status').filter({hasText:'Learner work saved'}).waitFor();
+    const note='Predict '+fixture.label+' before running; compare all outputs.';
+    await id('continue-to-prediction').tap();await id('prediction').fill(note);await saved();
+    const source=standaloneProgram(kernel,fixture);
+    const expected=slug==='reduction'?[36,100,54]:slug==='histogram'?[0,0,32,0]:
+      slug==='scan'?[2,6,6,9,10,15,15,15,16,18,21,25,26]:
+      Array.from({length:fixture.scalars.cols},(_,c)=>Array.from({length:fixture.scalars.rows},(_,r)=>r*fixture.scalars.cols+c+1));
+    async function run(label,i,f,py,values,activate){
+      const r=await freshRun(page,slug,i,f,py,activate);
+      assert.deepEqual(JSON.parse(r.result.output.split(' = ')[1]),values);
+      records.push({slug,label,...r,sourceSha256:hash(py),expected:values});
+      if(correctionDir)await writeFile(join(correctionDir,'focused-runs.json'),JSON.stringify(records,null,2));
+      return r;
+    }
+    const first=await run('selected-task',index,fixture,source,expected,()=>id('run').tap());
+    for(const width of [390,1440]){
+      await page.setViewportSize({width,height:900});
+      const g=await measureCompactFlow(page);compactAssertions(g,width);assert.ok(g.output);
+      geometry.push({slug,width,state:'fresh-result',runId:first.result.runId,...g});
+      await id('run').evaluate(e=>e.scrollIntoView({block:'center'}));
+      if(correctionDir)await page.screenshot({path:join(correctionDir,width+'-'+slug+'-fresh-result.jpg'),type:'jpeg',quality:78});
+    }
+    await id('compare-prediction').press('Enter');assert.equal(await id('prediction').inputValue(),note);
+    if(slug==='scan'){
+      await id('case').selectOption('0');await saved();
+      const f=lesson.cases[0],py=standaloneProgram(kernel,f),flags=[1,1,2,3,3,3,4];
+      const earlier=await run('flags',0,f,py,flags);
+      await id('prediction').fill('Keep this flag prediction.');await saved();
+      await id('case').selectOption(String(index));await saved();
+      assert.equal(await id('prediction').inputValue(),note);
+      await id('case').selectOption('0');await saved();
+      assert.equal(await id('prediction').inputValue(),'Keep this flag prediction.');
+      const revisited=await run('revisit-same-source',0,f,py,flags,()=>id('run').press('Enter'));
+      assert.equal(revisited.previousId,earlier.result.runId);
+      const edited=py.replace('distance *= 2','distance *= 4');
+      await editor.press('Control+a');await page.keyboard.insertText(edited);await saved();
+      await run('safe-diagnostic',0,f,edited,[1,1,1,2,2,1,2]);
+      await id('editor-tools').evaluate(e=>e.open=true);await id('restore').click();await saved();
+      assert.equal(await id('prediction').inputValue(),'Keep this flag prediction.');
+      await run('restored',0,f,py,flags);
+      await page.context().setOffline(true);
+      try{const offline=await run('warm-offline',0,f,py,flags);assert.ok(offline.previousId);}
+      finally{await page.context().setOffline(false);}
+    }
+    await page.reload();await id('prediction').waitFor();
+    assert.equal(await id('prediction').inputValue(),slug==='scan'?'Keep this flag prediction.':note);
+    assert.deepEqual(errors,[]);await page.close();
+  }
+  if(correctionDir)await writeFile(join(correctionDir,'fresh-geometry.json'),JSON.stringify(geometry,null,2));
 });
