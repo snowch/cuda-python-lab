@@ -1,0 +1,8 @@
+volume--worked e48002f6-1fde-4493-b60c-d953b5dad9df reference match [{'ordinal': 1, 'kernel': 'volume', 'grid': [3, 1, 2], 'block': [2, 2, 2], 'totalThreads': 48}]
+volume--skip-last-slice e951aba3-9d92-495a-bf05-aa60c84da903 safe counterexample [{'ordinal': 1, 'kernel': 'volume', 'grid': [3, 1, 2], 'block': [2, 2, 2], 'totalThreads': 48}]
+volume--held-out-noncubic 9245e7ea-3f9c-4dc7-b8fd-f0523e934788 reference match [{'ordinal': 1, 'kernel': 'volume', 'grid': [1, 2, 1], 'block': [2, 2, 2], 'totalThreads': 16}]
+volume--held-out-single-depth 74eb833c-f601-4959-88eb-b8ca5b53075d reference match [{'ordinal': 1, 'kernel': 'volume', 'grid': [1, 2, 1], 'block': [2, 2, 2], 'totalThreads': 16}]
+scatter--worked 93b2c83e-839f-4255-a7cf-862a74164ade reference match [{'ordinal': 1, 'kernel': 'scatter', 'grid': [3, 1, 1], 'block': [2, 1, 1], 'totalThreads': 6}]
+scatter--skip-one-contribution e85c7f71-f8e0-43b2-95e2-8954c6aaa695 safe counterexample [{'ordinal': 1, 'kernel': 'scatter', 'grid': [3, 1, 1], 'block': [2, 1, 1], 'totalThreads': 6}]
+scatter--held-out-mixed 4da08e41-5a3b-42f6-9b78-a5385fdeb29b reference match [{'ordinal': 1, 'kernel': 'scatter', 'grid': [3, 1, 1], 'block': [2, 1, 1], 'totalThreads': 6}]
+scatter--held-out-distinct f552e5b5-371c-4cbc-8383-6f616cdd42ad reference match [{'ordinal': 1, 'kernel': 'scatter', 'grid': [2, 1, 1], 'block': [2, 1, 1], 'totalThreads': 4}]
