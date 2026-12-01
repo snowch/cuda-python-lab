@@ -1,0 +1,14 @@
+{
+  "focusedEvidenceHead": "d4db117cd34559a42b30262f86d281712b7eea2d",
+  "fullSuiteCheckout": "f0424a433bded5f864ad0edce62cdd30ff0debed",
+  "testOnlyFileSHA256": {
+    "tests/browser.test.mjs": "a4de19ec14cbfddee71b3d5781eb1dfab804834a33f7276ca33228de5fe548d1",
+    "tests/learner-work.test.mjs": "5095bf2b53e8ef5fc62223156c2dceccd528093215ba7a687302cb179d87fa8b"
+  },
+  "focusedRelease": "11df93df9a7d59ff76016051399bdd258a4729cf814d7f34b5d2cd2c7bb8aa06",
+  "suiteRelease": "e9b7deb00a0ce28127f6e53a2e28e6023053feb5888875b6aaaecfeff6a546f0",
+  "suiteManifestSHA256": "c023d95d96c559eead6453dda999ba97ac8563f8c41bc8e8cf77ceb0a9476aa3",
+  "matchingPublishedAssetHashes": 160,
+  "onlyChangedAsset": "index.html",
+  "reason": "The clean focused build injects Git metadata into a hidden footer. The suite rebuild while evidence was staged labels it Development build."
+}

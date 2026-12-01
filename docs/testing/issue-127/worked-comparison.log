@@ -1,0 +1,22 @@
+Browser: 156.0.8078.79
+390 light first-value
+390 light matmul
+390 light softmax
+390 light gather
+390 light stencil
+390 dark first-value
+390 dark matmul
+390 dark softmax
+390 dark gather
+390 dark stencil
+820 light first-value
+820 light matmul
+820 light softmax
+820 light gather
+820 light stencil
+820 dark first-value
+820 dark matmul
+820 dark softmax
+820 dark gather
+820 dark stencil
+Verified 20 Lesson 1 and Lessons 11–14 worked-control states.

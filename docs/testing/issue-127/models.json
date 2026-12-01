@@ -1,0 +1,2402 @@
+[
+  {
+    "slug": "matmul",
+    "width": 320,
+    "dpr": 1,
+    "colorScheme": "light",
+    "description": "Row 4 of A and column 6 of B share 6 inner indices. Their dot product gives out[4, 6] = 6.5.",
+    "scrollY": 1263,
+    "task": {
+      "top": 6453.703125,
+      "bottom": 6539.203125,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 6746.625,
+      "bottom": 6818.625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 6681.734375,
+      "bottom": 6737.828125,
+      "width": 288,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 6982.125,
+      "bottom": 7400.125,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 7410.515625,
+      "bottom": 7454.515625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 7557.25,
+      "bottom": 7580.25,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 6548,
+      "bottom": 6618.46875,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "softmax",
+    "width": 320,
+    "dpr": 1,
+    "colorScheme": "light",
+    "description": "Lane 0 visits columns 0 and 32.",
+    "scrollY": 3504,
+    "task": {
+      "top": 6012.4375,
+      "bottom": 6097.9375,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 6361.453125,
+      "bottom": 6433.453125,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 6268.515625,
+      "bottom": 6352.65625,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 6596.953125,
+      "bottom": 7014.953125,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 7025.34375,
+      "bottom": 7069.34375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 7172.078125,
+      "bottom": 7195.078125,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 6106.734375,
+      "bottom": 6177.203125,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "gather",
+    "width": 320,
+    "dpr": 1,
+    "colorScheme": "light",
+    "description": "Lane 1 reads indices[1] at byte 4 and gets 8. It reads values[8] at byte 32 (sector 1) and writes 108 to out[1] at byte 4.",
+    "scrollY": 2337,
+    "task": {
+      "top": 5055.21875,
+      "bottom": 5140.71875,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 5432.28125,
+      "bottom": 5504.28125,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 5311.296875,
+      "bottom": 5423.484375,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 5667.78125,
+      "bottom": 6085.78125,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 6096.171875,
+      "bottom": 6140.171875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 6242.90625,
+      "bottom": 6265.90625,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 5149.515625,
+      "bottom": 5219.984375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "stencil",
+    "width": 320,
+    "dpr": 1,
+    "colorScheme": "light",
+    "description": "Lane 4 will read tile[4], tile[5], tile[6] for out[12]. From left to right, the terms are values[11] = 12, values[12] = 13, zero outside the array at 13.",
+    "scrollY": 2783,
+    "task": {
+      "top": 4510.09375,
+      "bottom": 4595.59375,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 4887.15625,
+      "bottom": 4959.15625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4766.171875,
+      "bottom": 4878.359375,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 5122.65625,
+      "bottom": 5540.65625,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 5551.046875,
+      "bottom": 5595.046875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5697.78125,
+      "bottom": 5720.78125,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4604.390625,
+      "bottom": 4674.859375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "matmul",
+    "width": 320,
+    "dpr": 1,
+    "colorScheme": "dark",
+    "description": "Row 4 of A and column 6 of B share 6 inner indices. Their dot product gives out[4, 6] = 6.5.",
+    "scrollY": 1263,
+    "task": {
+      "top": 6453.703125,
+      "bottom": 6539.203125,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 6746.625,
+      "bottom": 6818.625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 6681.734375,
+      "bottom": 6737.828125,
+      "width": 288,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 6982.125,
+      "bottom": 7400.125,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 7410.515625,
+      "bottom": 7454.515625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 7557.25,
+      "bottom": 7580.25,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 6548,
+      "bottom": 6618.46875,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "softmax",
+    "width": 320,
+    "dpr": 1,
+    "colorScheme": "dark",
+    "description": "Lane 0 visits columns 0 and 32.",
+    "scrollY": 3504,
+    "task": {
+      "top": 6012.4375,
+      "bottom": 6097.9375,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 6361.453125,
+      "bottom": 6433.453125,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 6268.515625,
+      "bottom": 6352.65625,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 6596.953125,
+      "bottom": 7014.953125,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 7025.34375,
+      "bottom": 7069.34375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 7172.078125,
+      "bottom": 7195.078125,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 6106.734375,
+      "bottom": 6177.203125,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "gather",
+    "width": 320,
+    "dpr": 1,
+    "colorScheme": "dark",
+    "description": "Lane 1 reads indices[1] at byte 4 and gets 8. It reads values[8] at byte 32 (sector 1) and writes 108 to out[1] at byte 4.",
+    "scrollY": 2337,
+    "task": {
+      "top": 5055.21875,
+      "bottom": 5140.71875,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 5432.28125,
+      "bottom": 5504.28125,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 5311.296875,
+      "bottom": 5423.484375,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 5667.78125,
+      "bottom": 6085.78125,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 6096.171875,
+      "bottom": 6140.171875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 6242.90625,
+      "bottom": 6265.90625,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 5149.515625,
+      "bottom": 5219.984375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "stencil",
+    "width": 320,
+    "dpr": 1,
+    "colorScheme": "dark",
+    "description": "Lane 4 will read tile[4], tile[5], tile[6] for out[12]. From left to right, the terms are values[11] = 12, values[12] = 13, zero outside the array at 13.",
+    "scrollY": 2783,
+    "task": {
+      "top": 4510.09375,
+      "bottom": 4595.59375,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 4887.15625,
+      "bottom": 4959.15625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4766.171875,
+      "bottom": 4878.359375,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 5122.65625,
+      "bottom": 5540.65625,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 5551.046875,
+      "bottom": 5595.046875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5697.78125,
+      "bottom": 5720.78125,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4604.390625,
+      "bottom": 4674.859375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "matmul",
+    "width": 390,
+    "dpr": 1,
+    "colorScheme": "light",
+    "description": "Row 4 of A and column 6 of B share 6 inner indices. Their dot product gives out[4, 6] = 6.5.",
+    "scrollY": 1026,
+    "task": {
+      "top": 5656.8125,
+      "bottom": 5713.8125,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 5894.765625,
+      "bottom": 5966.765625,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 5829.875,
+      "bottom": 5885.96875,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 6105.984375,
+      "bottom": 6523.984375,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 6534.375,
+      "bottom": 6578.375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 6681.109375,
+      "bottom": 6704.109375,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 5722.609375,
+      "bottom": 5766.609375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "softmax",
+    "width": 390,
+    "dpr": 1,
+    "colorScheme": "light",
+    "description": "Lane 0 visits columns 0 and 32.",
+    "scrollY": 3161,
+    "task": {
+      "top": 5451.296875,
+      "bottom": 5508.296875,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 5717.296875,
+      "bottom": 5789.296875,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 5624.359375,
+      "bottom": 5708.5,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 5928.515625,
+      "bottom": 6346.515625,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 6356.90625,
+      "bottom": 6400.90625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 6503.640625,
+      "bottom": 6526.640625,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 5517.09375,
+      "bottom": 5561.09375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "gather",
+    "width": 390,
+    "dpr": 1,
+    "colorScheme": "light",
+    "description": "Lane 1 reads indices[1] at byte 4 and gets 8. It reads values[8] at byte 32 (sector 1) and writes 108 to out[1] at byte 4.",
+    "scrollY": 1949,
+    "task": {
+      "top": 4482.78125,
+      "bottom": 4539.78125,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 4748.78125,
+      "bottom": 4820.78125,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4655.84375,
+      "bottom": 4739.984375,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 4960,
+      "bottom": 5378,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 5388.390625,
+      "bottom": 5432.390625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5535.125,
+      "bottom": 5558.125,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4548.578125,
+      "bottom": 4592.578125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "stencil",
+    "width": 390,
+    "dpr": 1,
+    "colorScheme": "light",
+    "description": "Lane 4 will read tile[4], tile[5], tile[6] for out[12]. From left to right, the terms are values[11] = 12, values[12] = 13, zero outside the array at 13.",
+    "scrollY": 2454,
+    "task": {
+      "top": 3934.78125,
+      "bottom": 3991.78125,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 4200.78125,
+      "bottom": 4272.78125,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4107.84375,
+      "bottom": 4191.984375,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 4412,
+      "bottom": 4830,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 4840.390625,
+      "bottom": 4884.390625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4987.125,
+      "bottom": 5010.125,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4000.578125,
+      "bottom": 4044.578125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "matmul",
+    "width": 390,
+    "dpr": 1,
+    "colorScheme": "dark",
+    "description": "Row 4 of A and column 6 of B share 6 inner indices. Their dot product gives out[4, 6] = 6.5.",
+    "scrollY": 1026,
+    "task": {
+      "top": 5656.8125,
+      "bottom": 5713.8125,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 5894.765625,
+      "bottom": 5966.765625,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 5829.875,
+      "bottom": 5885.96875,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 6105.984375,
+      "bottom": 6523.984375,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 6534.375,
+      "bottom": 6578.375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 6681.109375,
+      "bottom": 6704.109375,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 5722.609375,
+      "bottom": 5766.609375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "softmax",
+    "width": 390,
+    "dpr": 1,
+    "colorScheme": "dark",
+    "description": "Lane 0 visits columns 0 and 32.",
+    "scrollY": 3161,
+    "task": {
+      "top": 5451.296875,
+      "bottom": 5508.296875,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 5717.296875,
+      "bottom": 5789.296875,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 5624.359375,
+      "bottom": 5708.5,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 5928.515625,
+      "bottom": 6346.515625,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 6356.90625,
+      "bottom": 6400.90625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 6503.640625,
+      "bottom": 6526.640625,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 5517.09375,
+      "bottom": 5561.09375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "gather",
+    "width": 390,
+    "dpr": 1,
+    "colorScheme": "dark",
+    "description": "Lane 1 reads indices[1] at byte 4 and gets 8. It reads values[8] at byte 32 (sector 1) and writes 108 to out[1] at byte 4.",
+    "scrollY": 1949,
+    "task": {
+      "top": 4482.78125,
+      "bottom": 4539.78125,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 4748.78125,
+      "bottom": 4820.78125,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4655.84375,
+      "bottom": 4739.984375,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 4960,
+      "bottom": 5378,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 5388.390625,
+      "bottom": 5432.390625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5535.125,
+      "bottom": 5558.125,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4548.578125,
+      "bottom": 4592.578125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "stencil",
+    "width": 390,
+    "dpr": 1,
+    "colorScheme": "dark",
+    "description": "Lane 4 will read tile[4], tile[5], tile[6] for out[12]. From left to right, the terms are values[11] = 12, values[12] = 13, zero outside the array at 13.",
+    "scrollY": 2454,
+    "task": {
+      "top": 3934.78125,
+      "bottom": 3991.78125,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 4200.78125,
+      "bottom": 4272.78125,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4107.84375,
+      "bottom": 4191.984375,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 4412,
+      "bottom": 4830,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 4840.390625,
+      "bottom": 4884.390625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4987.125,
+      "bottom": 5010.125,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4000.578125,
+      "bottom": 4044.578125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "matmul",
+    "width": 720,
+    "dpr": 2,
+    "colorScheme": "light",
+    "description": "Row 4 of A and column 6 of B share 6 inner indices. Their dot product gives out[4, 6] = 6.5.",
+    "scrollY": 542,
+    "task": {
+      "top": 4479.125,
+      "bottom": 4536.125,
+      "width": 662.40625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 4689.03125,
+      "bottom": 4761.03125,
+      "width": 662.40625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4652.1875,
+      "bottom": 4680.234375,
+      "width": 662.40625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 4900.25,
+      "bottom": 5318.25,
+      "width": 662.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 5328.640625,
+      "bottom": 5372.640625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5453.296875,
+      "bottom": 5476.296875,
+      "width": 662.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4544.921875,
+      "bottom": 4588.921875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 80.65625,
+    "viewport": 720,
+    "scrollWidth": 720
+  },
+  {
+    "slug": "softmax",
+    "width": 720,
+    "dpr": 2,
+    "colorScheme": "light",
+    "description": "Lane 0 visits columns 0 and 32.",
+    "scrollY": 1957,
+    "task": {
+      "top": 3621.421875,
+      "bottom": 3678.421875,
+      "width": 662.40625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3859.375,
+      "bottom": 3931.375,
+      "width": 662.40625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3794.484375,
+      "bottom": 3850.578125,
+      "width": 662.40625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 4070.59375,
+      "bottom": 4488.59375,
+      "width": 662.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 4498.984375,
+      "bottom": 4542.984375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4623.640625,
+      "bottom": 4646.640625,
+      "width": 662.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3687.21875,
+      "bottom": 3731.21875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 80.65625,
+    "viewport": 720,
+    "scrollWidth": 720
+  },
+  {
+    "slug": "gather",
+    "width": 720,
+    "dpr": 2,
+    "colorScheme": "light",
+    "description": "Lane 1 reads indices[1] at byte 4 and gets 8. It reads values[8] at byte 32 (sector 1) and writes 108 to out[1] at byte 4.",
+    "scrollY": 1180,
+    "task": {
+      "top": 2885.59375,
+      "bottom": 2942.59375,
+      "width": 662.40625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3123.546875,
+      "bottom": 3195.546875,
+      "width": 662.40625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3058.65625,
+      "bottom": 3114.75,
+      "width": 662.40625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3334.765625,
+      "bottom": 3752.765625,
+      "width": 662.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3763.15625,
+      "bottom": 3807.15625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3887.8125,
+      "bottom": 3910.8125,
+      "width": 662.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2951.390625,
+      "bottom": 2995.390625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 80.65625,
+    "viewport": 720,
+    "scrollWidth": 720
+  },
+  {
+    "slug": "stencil",
+    "width": 720,
+    "dpr": 2,
+    "colorScheme": "light",
+    "description": "Lane 4 will read tile[4], tile[5], tile[6] for out[12]. From left to right, the terms are values[11] = 12, values[12] = 13, zero outside the array at 13.",
+    "scrollY": 1575,
+    "task": {
+      "top": 2763.21875,
+      "bottom": 2820.21875,
+      "width": 662.40625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3001.171875,
+      "bottom": 3073.171875,
+      "width": 662.40625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2936.28125,
+      "bottom": 2992.375,
+      "width": 662.40625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3212.390625,
+      "bottom": 3630.390625,
+      "width": 662.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3640.78125,
+      "bottom": 3684.78125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3765.4375,
+      "bottom": 3788.4375,
+      "width": 662.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2829.015625,
+      "bottom": 2873.015625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 80.65625,
+    "viewport": 720,
+    "scrollWidth": 720
+  },
+  {
+    "slug": "matmul",
+    "width": 720,
+    "dpr": 2,
+    "colorScheme": "dark",
+    "description": "Row 4 of A and column 6 of B share 6 inner indices. Their dot product gives out[4, 6] = 6.5.",
+    "scrollY": 542,
+    "task": {
+      "top": 4479.125,
+      "bottom": 4536.125,
+      "width": 662.40625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 4689.03125,
+      "bottom": 4761.03125,
+      "width": 662.40625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4652.1875,
+      "bottom": 4680.234375,
+      "width": 662.40625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 4900.25,
+      "bottom": 5318.25,
+      "width": 662.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 5328.640625,
+      "bottom": 5372.640625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5453.296875,
+      "bottom": 5476.296875,
+      "width": 662.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 4544.921875,
+      "bottom": 4588.921875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 80.65625,
+    "viewport": 720,
+    "scrollWidth": 720
+  },
+  {
+    "slug": "softmax",
+    "width": 720,
+    "dpr": 2,
+    "colorScheme": "dark",
+    "description": "Lane 0 visits columns 0 and 32.",
+    "scrollY": 1957,
+    "task": {
+      "top": 3621.421875,
+      "bottom": 3678.421875,
+      "width": 662.40625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3859.375,
+      "bottom": 3931.375,
+      "width": 662.40625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3794.484375,
+      "bottom": 3850.578125,
+      "width": 662.40625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 4070.59375,
+      "bottom": 4488.59375,
+      "width": 662.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 4498.984375,
+      "bottom": 4542.984375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4623.640625,
+      "bottom": 4646.640625,
+      "width": 662.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3687.21875,
+      "bottom": 3731.21875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 80.65625,
+    "viewport": 720,
+    "scrollWidth": 720
+  },
+  {
+    "slug": "gather",
+    "width": 720,
+    "dpr": 2,
+    "colorScheme": "dark",
+    "description": "Lane 1 reads indices[1] at byte 4 and gets 8. It reads values[8] at byte 32 (sector 1) and writes 108 to out[1] at byte 4.",
+    "scrollY": 1180,
+    "task": {
+      "top": 2885.59375,
+      "bottom": 2942.59375,
+      "width": 662.40625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3123.546875,
+      "bottom": 3195.546875,
+      "width": 662.40625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3058.65625,
+      "bottom": 3114.75,
+      "width": 662.40625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3334.765625,
+      "bottom": 3752.765625,
+      "width": 662.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3763.15625,
+      "bottom": 3807.15625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3887.8125,
+      "bottom": 3910.8125,
+      "width": 662.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2951.390625,
+      "bottom": 2995.390625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 80.65625,
+    "viewport": 720,
+    "scrollWidth": 720
+  },
+  {
+    "slug": "stencil",
+    "width": 720,
+    "dpr": 2,
+    "colorScheme": "dark",
+    "description": "Lane 4 will read tile[4], tile[5], tile[6] for out[12]. From left to right, the terms are values[11] = 12, values[12] = 13, zero outside the array at 13.",
+    "scrollY": 1575,
+    "task": {
+      "top": 2763.21875,
+      "bottom": 2820.21875,
+      "width": 662.40625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3001.171875,
+      "bottom": 3073.171875,
+      "width": 662.40625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2936.28125,
+      "bottom": 2992.375,
+      "width": 662.40625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3212.390625,
+      "bottom": 3630.390625,
+      "width": 662.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3640.78125,
+      "bottom": 3684.78125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3765.4375,
+      "bottom": 3788.4375,
+      "width": 662.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2829.015625,
+      "bottom": 2873.015625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 80.65625,
+    "viewport": 720,
+    "scrollWidth": 720
+  },
+  {
+    "slug": "matmul",
+    "width": 820,
+    "dpr": 1,
+    "colorScheme": "light",
+    "description": "Row 4 of A and column 6 of B share 6 inner indices. Their dot product gives out[4, 6] = 6.5.",
+    "scrollY": 501,
+    "task": {
+      "top": 3710.09375,
+      "bottom": 3738.59375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3891.5,
+      "bottom": 3963.5,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3854.65625,
+      "bottom": 3882.703125,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 4102.71875,
+      "bottom": 4520.71875,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 4531.109375,
+      "bottom": 4575.109375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4608.109375,
+      "bottom": 4631.109375,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3747.390625,
+      "bottom": 3791.390625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "softmax",
+    "width": 820,
+    "dpr": 1,
+    "colorScheme": "light",
+    "description": "Lane 0 visits columns 0 and 32.",
+    "scrollY": 1902,
+    "task": {
+      "top": 3565.109375,
+      "bottom": 3593.609375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3774.5625,
+      "bottom": 3846.5625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3709.671875,
+      "bottom": 3765.765625,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3985.78125,
+      "bottom": 4403.78125,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 4414.171875,
+      "bottom": 4458.171875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4491.171875,
+      "bottom": 4514.171875,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3602.40625,
+      "bottom": 3646.40625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "gather",
+    "width": 820,
+    "dpr": 1,
+    "colorScheme": "light",
+    "description": "Lane 1 reads indices[1] at byte 4 and gets 8. It reads values[8] at byte 32 (sector 1) and writes 108 to out[1] at byte 4.",
+    "scrollY": 1125,
+    "task": {
+      "top": 2830.28125,
+      "bottom": 2858.78125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3039.734375,
+      "bottom": 3111.734375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2974.84375,
+      "bottom": 3030.9375,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3250.953125,
+      "bottom": 3668.953125,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3679.34375,
+      "bottom": 3723.34375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3756.34375,
+      "bottom": 3779.34375,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2867.578125,
+      "bottom": 2911.578125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "stencil",
+    "width": 820,
+    "dpr": 1,
+    "colorScheme": "light",
+    "description": "Lane 4 will read tile[4], tile[5], tile[6] for out[12]. From left to right, the terms are values[11] = 12, values[12] = 13, zero outside the array at 13.",
+    "scrollY": 1535,
+    "task": {
+      "top": 2611.8125,
+      "bottom": 2640.3125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2821.265625,
+      "bottom": 2893.265625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2756.375,
+      "bottom": 2812.46875,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3032.484375,
+      "bottom": 3450.484375,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3460.875,
+      "bottom": 3504.875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3537.875,
+      "bottom": 3560.875,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2649.109375,
+      "bottom": 2693.109375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "matmul",
+    "width": 820,
+    "dpr": 1,
+    "colorScheme": "dark",
+    "description": "Row 4 of A and column 6 of B share 6 inner indices. Their dot product gives out[4, 6] = 6.5.",
+    "scrollY": 501,
+    "task": {
+      "top": 3710.09375,
+      "bottom": 3738.59375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3891.5,
+      "bottom": 3963.5,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3854.65625,
+      "bottom": 3882.703125,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 4102.71875,
+      "bottom": 4520.71875,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 4531.109375,
+      "bottom": 4575.109375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4608.109375,
+      "bottom": 4631.109375,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3747.390625,
+      "bottom": 3791.390625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "softmax",
+    "width": 820,
+    "dpr": 1,
+    "colorScheme": "dark",
+    "description": "Lane 0 visits columns 0 and 32.",
+    "scrollY": 1902,
+    "task": {
+      "top": 3565.109375,
+      "bottom": 3593.609375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3774.5625,
+      "bottom": 3846.5625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3709.671875,
+      "bottom": 3765.765625,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3985.78125,
+      "bottom": 4403.78125,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 4414.171875,
+      "bottom": 4458.171875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4491.171875,
+      "bottom": 4514.171875,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3602.40625,
+      "bottom": 3646.40625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "gather",
+    "width": 820,
+    "dpr": 1,
+    "colorScheme": "dark",
+    "description": "Lane 1 reads indices[1] at byte 4 and gets 8. It reads values[8] at byte 32 (sector 1) and writes 108 to out[1] at byte 4.",
+    "scrollY": 1125,
+    "task": {
+      "top": 2830.28125,
+      "bottom": 2858.78125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3039.734375,
+      "bottom": 3111.734375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2974.84375,
+      "bottom": 3030.9375,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3250.953125,
+      "bottom": 3668.953125,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3679.34375,
+      "bottom": 3723.34375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3756.34375,
+      "bottom": 3779.34375,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2867.578125,
+      "bottom": 2911.578125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "stencil",
+    "width": 820,
+    "dpr": 1,
+    "colorScheme": "dark",
+    "description": "Lane 4 will read tile[4], tile[5], tile[6] for out[12]. From left to right, the terms are values[11] = 12, values[12] = 13, zero outside the array at 13.",
+    "scrollY": 1535,
+    "task": {
+      "top": 2611.8125,
+      "bottom": 2640.3125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2821.265625,
+      "bottom": 2893.265625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2756.375,
+      "bottom": 2812.46875,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3032.484375,
+      "bottom": 3450.484375,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3460.875,
+      "bottom": 3504.875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3537.875,
+      "bottom": 3560.875,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2649.109375,
+      "bottom": 2693.109375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "matmul",
+    "width": 1440,
+    "dpr": 1,
+    "colorScheme": "light",
+    "description": "Row 4 of A and column 6 of B share 6 inner indices. Their dot product gives out[4, 6] = 6.5.",
+    "scrollY": 543,
+    "task": {
+      "top": 3696.796875,
+      "bottom": 3725.296875,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3878.203125,
+      "bottom": 3950.203125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3841.359375,
+      "bottom": 3869.40625,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 4089.421875,
+      "bottom": 4507.421875,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 4517.8125,
+      "bottom": 4561.8125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4594.8125,
+      "bottom": 4617.8125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3734.09375,
+      "bottom": 3778.09375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "softmax",
+    "width": 1440,
+    "dpr": 1,
+    "colorScheme": "light",
+    "description": "Lane 0 visits columns 0 and 32.",
+    "scrollY": 1841,
+    "task": {
+      "top": 3527.234375,
+      "bottom": 3555.734375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3736.6875,
+      "bottom": 3808.6875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3671.796875,
+      "bottom": 3727.890625,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3947.90625,
+      "bottom": 4365.90625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 4376.296875,
+      "bottom": 4420.296875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4453.296875,
+      "bottom": 4476.296875,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3564.53125,
+      "bottom": 3608.53125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "gather",
+    "width": 1440,
+    "dpr": 1,
+    "colorScheme": "light",
+    "description": "Lane 1 reads indices[1] at byte 4 and gets 8. It reads values[8] at byte 32 (sector 1) and writes 108 to out[1] at byte 4.",
+    "scrollY": 970,
+    "task": {
+      "top": 2676.71875,
+      "bottom": 2705.21875,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2886.171875,
+      "bottom": 2958.171875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2821.28125,
+      "bottom": 2877.375,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3097.390625,
+      "bottom": 3515.390625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3525.78125,
+      "bottom": 3569.78125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3602.78125,
+      "bottom": 3625.78125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2714.015625,
+      "bottom": 2758.015625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "stencil",
+    "width": 1440,
+    "dpr": 1,
+    "colorScheme": "light",
+    "description": "Lane 4 will read tile[4], tile[5], tile[6] for out[12]. From left to right, the terms are values[11] = 12, values[12] = 13, zero outside the array at 13.",
+    "scrollY": 1464,
+    "task": {
+      "top": 2514.375,
+      "bottom": 2542.875,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2723.828125,
+      "bottom": 2795.828125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2658.9375,
+      "bottom": 2715.03125,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2935.046875,
+      "bottom": 3353.046875,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3363.4375,
+      "bottom": 3407.4375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3440.4375,
+      "bottom": 3463.4375,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2551.671875,
+      "bottom": 2595.671875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "matmul",
+    "width": 1440,
+    "dpr": 1,
+    "colorScheme": "dark",
+    "description": "Row 4 of A and column 6 of B share 6 inner indices. Their dot product gives out[4, 6] = 6.5.",
+    "scrollY": 543,
+    "task": {
+      "top": 3696.796875,
+      "bottom": 3725.296875,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3878.203125,
+      "bottom": 3950.203125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3841.359375,
+      "bottom": 3869.40625,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 4089.421875,
+      "bottom": 4507.421875,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 4517.8125,
+      "bottom": 4561.8125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4594.8125,
+      "bottom": 4617.8125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3734.09375,
+      "bottom": 3778.09375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "softmax",
+    "width": 1440,
+    "dpr": 1,
+    "colorScheme": "dark",
+    "description": "Lane 0 visits columns 0 and 32.",
+    "scrollY": 1841,
+    "task": {
+      "top": 3527.234375,
+      "bottom": 3555.734375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3736.6875,
+      "bottom": 3808.6875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3671.796875,
+      "bottom": 3727.890625,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3947.90625,
+      "bottom": 4365.90625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 4376.296875,
+      "bottom": 4420.296875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4453.296875,
+      "bottom": 4476.296875,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3564.53125,
+      "bottom": 3608.53125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "gather",
+    "width": 1440,
+    "dpr": 1,
+    "colorScheme": "dark",
+    "description": "Lane 1 reads indices[1] at byte 4 and gets 8. It reads values[8] at byte 32 (sector 1) and writes 108 to out[1] at byte 4.",
+    "scrollY": 970,
+    "task": {
+      "top": 2676.71875,
+      "bottom": 2705.21875,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2886.171875,
+      "bottom": 2958.171875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2821.28125,
+      "bottom": 2877.375,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3097.390625,
+      "bottom": 3515.390625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3525.78125,
+      "bottom": 3569.78125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3602.78125,
+      "bottom": 3625.78125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2714.015625,
+      "bottom": 2758.015625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "stencil",
+    "width": 1440,
+    "dpr": 1,
+    "colorScheme": "dark",
+    "description": "Lane 4 will read tile[4], tile[5], tile[6] for out[12]. From left to right, the terms are values[11] = 12, values[12] = 13, zero outside the array at 13.",
+    "scrollY": 1464,
+    "task": {
+      "top": 2514.375,
+      "bottom": 2542.875,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2723.828125,
+      "bottom": 2795.828125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2658.9375,
+      "bottom": 2715.03125,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2935.046875,
+      "bottom": 3353.046875,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3363.4375,
+      "bottom": 3407.4375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3440.4375,
+      "bottom": 3463.4375,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2551.671875,
+      "bottom": 2595.671875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  }
+]

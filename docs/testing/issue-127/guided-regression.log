@@ -1,0 +1,16 @@
+✔ notebook and whole-work backup preserve independent and shared programs (2625.615387ms)
+ℹ Browser: 156.0.8078.79
+✔ case answers remain separate and an ambiguous legacy answer stays available (2543.486103ms)
+ℹ Browser: 156.0.8078.79
+✔ undo restores the independent complete program and the displaced shared kernel as one transaction (40404.189025ms)
+ℹ Browser: 156.0.8078.79
+ℹ After failed undo the checkpoint retained both prepared fields. Retry restored the original shared draft and both serialized complete programs byte for byte; both fresh case exports matched.
+ℹ A stale Undo was blocked. After explicit review/load, Undo disclosed its cross-case scope, restored both original effective sources and retained the exact newer kernel in the recovery archive and swap slot.
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 46275.786369

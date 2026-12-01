@@ -1,0 +1,27 @@
+{
+  "base": "79d846de52c91a0e96712b8b9d44cdc5478a4611",
+  "head": "d4db117cd34559a42b30262f86d281712b7eea2d",
+  "release": "11df93df9a7d59ff76016051399bdd258a4729cf814d7f34b5d2cd2c7bb8aa06",
+  "manifestHash": "b1a4d907d52a6687aeee327c7af7bf38acec53a7dcb0a4cfbee4311d52f785d6",
+  "node": "v24.22.3",
+  "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+  "fileSHA256": {
+    "docs/testing/issue-127/inspect-models.mjs": "bf66e1527d521f8935d5e32551cd834a12766c802194800dfadb5916762fe85c",
+    "package.json": "3957f89e86dae208fdf65596a888cf8addcb0796d859fb32991c51b2947f7ab0",
+    "src/app.mjs": "92f6a11c3e7a6989c1dc18b225610eec9b331c25b20712f4f3610da3730d66af",
+    "src/course.mjs": "1c2b1748e8946127f73350d92f475846cd8d052fdae79350747bada7c4937bb1",
+    "src/gather-trace.mjs": "5b7259c76067a994c4bc1835fcb35a6b5a49a5458b87dfdc127247ee866e58d3",
+    "src/guided-experiments.mjs": "f45f42b65639d88ac0878b147591e945e98333bc7c8481893af01a9f9d2cca3f",
+    "src/matmul-trace.mjs": "ef4ca5e69d302dbf76547dca8b4bff17d46a4d4007256fffe556983cdeff74ce",
+    "src/notebook-runtime.py": "f158b96e45fac304d4eb1c9d971b9ee2da626122f7d8b7113c2c38eb2bcf7457",
+    "src/notebook.mjs": "642d10cb379d98d7d4dfdafc4adc5984c00ccb91a80a400b7ab386a5d6fecb07",
+    "src/softmax-trace.mjs": "430dc2e0005e3ca00df5b61839f215fb4253ea7119a0aab611da5a0d46ee72dd",
+    "src/stencil-trace.mjs": "9479f94152495ea14670c1bd10e75d850a9b13b477f6dc47b60899d59562d551",
+    "src/styles.css": "0a391bcc16f107974bf977a8f97b17f5b1515c457848b7f979fe7cc40eb0b5ef",
+    "tests/compact-experiment-support.mjs": "359070d1597f604394225bb4d0042b581cd5acbc6434078b3e76db27da65e070",
+    "tests/lesson-batch-three.test.mjs": "8f5cc7d280d8902bc3bc2ecf74fbc4a6aec67200126999c4bdb4d3482e764a1a",
+    "tests/lesson-batch-two.test.mjs": "a0072f289a9f6ba4191528d0d14b173a500c95607d64523c1177cc1fffcc2136",
+    "tests/stencil.test.mjs": "6dd9b720d9c3c81a3683e17fb091d5b8e74b8af071286b899e2938a46e197f34",
+    "tests/test_notebooks.py": "3bd5b253135d437945393bc53ad8fe82b120fd4bfe285c1bf24f9f8d8f244057"
+  }
+}

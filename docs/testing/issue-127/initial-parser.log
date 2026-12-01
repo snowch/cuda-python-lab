@@ -1,0 +1,24 @@
+✔ Lessons 11–14 keep the named task and compact experiment usable across layouts (14059.556211ms)
+ℹ Browser: 156.0.8078.79
+✖ Lessons 11–14 actual CUDA experiments, held-out inputs, downloadable source and current Console (23214.81595ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37701.754396
+
+✖ failing tests:
+
+test at tests/lesson-batch-three.test.mjs:102:1
+✖ Lessons 11–14 actual CUDA experiments, held-out inputs, downloadable source and current Console (23214.81595ms)
+  SyntaxError [Error]: Unexpected token 'a', "[[nan, nan, n"... is not valid JSON
+      at JSON.parse (<anonymous>)
+      at parseArray (file:///workspace/cuda-90/tests/lesson-batch-three.test.mjs:99:15)
+      at run (file:///workspace/cuda-90/tests/lesson-batch-three.test.mjs:145:20)
+      at async TestContext.<anonymous> (file:///workspace/cuda-90/tests/lesson-batch-three.test.mjs:215:7)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
