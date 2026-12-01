@@ -1,9 +1,9 @@
 import {syncDebugMarkup,syncDebugPractical,syncDebugConsole,mountSyncDebug} from './sync-debug-trace.mjs';
 import {timelineMarkup,mountTimeline} from "./execution-timeline.mjs";
 import {observedLaunchMarkup} from './cuda-inspector.mjs';
-import {softmaxMarkup,softmaxConsole,mountSoftmax} from './softmax-trace.mjs';
-import {gatherMarkup,gatherConsole,mountGather} from './gather-trace.mjs';
-import {stencilMarkup,stencilConsole,mountStencil} from './stencil-trace.mjs';
+import {softmaxMarkup,softmaxPractical,softmaxConsole,mountSoftmax} from './softmax-trace.mjs';
+import {gatherMarkup,gatherPractical,gatherConsole,mountGather} from './gather-trace.mjs';
+import {stencilMarkup,stencilPractical,stencilConsole,mountStencil} from './stencil-trace.mjs';
 import {precisionMarkup,precisionConsole,mountPrecision} from './precision-trace.mjs';
 import {matmulMarkup,matmulPractical,matmulConsole,mountMatmul} from './matmul-trace.mjs';
 import {tiledMarkup,tiledPractical,tiledConsole,mountTiled} from './tiled-transpose.mjs';
@@ -400,8 +400,8 @@ function showLesson(slug) {
   const stencil = slug === 'stencil';
   const precision = slug === 'precision';
   const syncDebug = slug === 'sync-debug';
-  const compactExperiment = reduction || histogram || scan || tiled;
-  const localPrediction = divergence || compactExperiment || matmul;
+  const compactExperiment = reduction || histogram || scan || tiled || matmul || softmax || gather || stencil;
+  const localPrediction = divergence || compactExperiment;
   const mapped = vectorAdd || gridStride;
   const modeled = firstValue || mapped || transfers || coalescing || localPrediction || softmax || gather || stencil || precision || syncDebug;
   const retiredTranscript = gridStride ? gridStrideTranscript : undefined;
@@ -443,7 +443,7 @@ function showLesson(slug) {
         </label>`}
         ${firstValue || mapped || transfers || coalescing || localPrediction ? "" : '<label for="guided-task">Guided task<select id="guided-task"></select></label>'}
       </div>
-      ${vectorAdd ? mapperPractical : gridStride ? stridePractical : transfers ? transferPractical : coalescing ? coalescingPractical : divergence ? divergencePractical : reduction ? reductionPractical : histogram ? histogramPractical : scan ? scanPractical : tiled ? tiledPractical : matmul ? matmulPractical : syncDebug ? syncDebugPractical : ""}
+      ${vectorAdd ? mapperPractical : gridStride ? stridePractical : transfers ? transferPractical : coalescing ? coalescingPractical : divergence ? divergencePractical : reduction ? reductionPractical : histogram ? histogramPractical : scan ? scanPractical : tiled ? tiledPractical : matmul ? matmulPractical : softmax ? softmaxPractical : gather ? gatherPractical : stencil ? stencilPractical : syncDebug ? syncDebugPractical : ""}
       ${guidedMarkup(vectorAdd ? '<input type="hidden" id="guided-task" value="explore">' : firstValue ? '<label for="guided-task">Starting point<select id="guided-task"></select></label>' :
         localPrediction ? '<label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' :
         mapped || transfers || coalescing ? '<p id="case-note">Cases share kernel edits and keep separate host code and predictions.</p><label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' : "", compactExperiment)}
