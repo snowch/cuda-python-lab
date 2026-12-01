@@ -2,7 +2,7 @@ import {mapPrediction,vectorPrograms} from "./thread-map-model.mjs";
 import {stridePrediction, stridePrograms} from "./grid-stride-model.mjs";
 import {supportedTransfers} from "./transfer-model.mjs";
 import {transposePrediction} from "./coalescing-model.mjs";
-import {caseQuestion, histogramProgramQuestion, tiledProgramQuestion, edits, gatherQuestion, gatherVariant, guides, precisionQuestion, precisionVariant, softmaxQuestion, softmaxVariant, stencilQuestion, stencilVariant, syncDebugQuestion, syncDebugVariant, variant} from "./guided-experiments.mjs";
+import {caseQuestion, histogramProgramQuestion, tiledProgramQuestion, edits, gatherQuestion, gatherVariant, guides, matmulQuestion, matmulVariant, precisionQuestion, precisionVariant, softmaxQuestion, softmaxVariant, stencilQuestion, stencilVariant, syncDebugQuestion, syncDebugVariant, variant} from "./guided-experiments.mjs";
 import {standaloneProgram} from "./host-program.mjs";
 import {migrateCudaImports} from "./source-migration.mjs";
 
@@ -174,6 +174,10 @@ This is the fixed 2 × 2 starter example, not a description of your exported pro
   if (strideExport) {
     exportedPrediction = (strideExport.introduction ?? "") +
       "**Predict the output of your exported program.** " + strideExport.prediction;
+  }
+  if (slug === "matmul") {
+    exportedPrediction = "**Predict the output of your exported program.** " +
+      matmulQuestion(matmulVariant(source,exportedStarter,fixture.scalars),lesson,fixture);
   }
   if (slug === "softmax" && source !== exportedStarter) {
     exportedPrediction = "**Predict the output of your exported program.** " +

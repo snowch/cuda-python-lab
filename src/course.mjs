@@ -343,7 +343,7 @@ export const lessons = {
     title: "Reuse inputs in matrix multiplication",
     summary: "Reuse pieces of the two input matrices while computing a matrix product.",
     intro: [
-      "To compute out[row, col], take one row of a and one column of b. Multiply entries at the same position and sum the products. The number of products is the inner dimension k, the number of columns in a and rows in b.",
+      "To compute out[row, col], take one row of a and one column of b. Multiply entries at the same inner index and add the products. This calculation is a dot product. The number of products is the inner dimension k, the number of columns in a and rows in b.",
       { label: "Choose which inputs to stage for this pass", from: "a_col = start + tx",
         through: "tile_b[ty, tx] = b[b_row, col] if b_row < k and col < n else 0" },
       "In each pass the block copies one 4 × 4 tile from each input into shared memory, using zero for positions outside the input. A barrier makes both tiles ready. Each thread adds four products to its own total. A second barrier waits for the threads to finish using both tiles before loading the next pair.",
