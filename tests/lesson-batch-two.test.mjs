@@ -53,7 +53,10 @@ test('Lessons 7–10 actual full arrays, safe diagnosis and correction, exact so
     async function download(n){const [d]=await Promise.all([page.waitForEvent('download'),id(n).click()]);return readFile(await d.path(),'utf8');}
     async function source(){await id('editor-tools').evaluate(e=>e.open=true);const py=await download('download-source');await id('editor-tools').evaluate(e=>e.open=false);return py;}
     async function edit(py){await editor.press('Control+a');await page.keyboard.insertText(py);await saved();}
-    async function choose(n){await id('case').selectOption(String(n));index=n;fixture=lesson.cases[n];previousId=undefined;await saved();}
+    async function choose(n){await id('case').selectOption(String(n));index=n;fixture=lesson.cases[n];previousId=undefined;await saved();
+      if(slug==='scan'&&n===1)assert.match(await id('prediction-prompt').innerText(),/out\[12\]/);
+      if(slug==='tiled-transpose'&&n===0)assert.doesNotMatch(await id('prediction-prompt').innerText(),/out\[12, 10\]/);
+    }
     async function restore(){await id('editor-tools').evaluate(e=>e.open=true);await id('restore').click();await saved();}
     const prefix=xs=>xs.map((_,i)=>xs.slice(0,i+1).reduce((a,b)=>a+b,0));
     const trans=()=>Array.from({length:fixture.scalars.cols},(_,c)=>Array.from({length:fixture.scalars.rows},(_,r)=>r*fixture.scalars.cols+c+1));
@@ -152,7 +155,8 @@ test('Lessons 7–10 responsive model and task inspection', {timeout:180000},asy
       assert.equal(await control.evaluate(e=>e===document.activeElement),true);
       assert.equal(await page.evaluate(()=>scrollY),before);
       if(dir)await page.screenshot({path:join(dir,width+'-'+theme+'-'+slug+'-model.jpg'),type:'jpeg',quality:72});
-      records.push({width,theme,slug,visibleText:await target.innerText()});
+      const bounds=await control.boundingBox();
+      records.push({width,theme,slug,visibleText:await target.innerText(),selectedControl:{width:bounds.width,height:bounds.height},name:await control.getAttribute('aria-label')});
     }
     assert.deepEqual(errors,[]);await page.close();
   }
