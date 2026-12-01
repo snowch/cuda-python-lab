@@ -1,0 +1,41 @@
+✔ row-major offsets and aligned versus shifted sectors (3.356141ms)
+✔ transpose warp groups with actual block width, pitches and edge guard (0.97806ms)
+✔ complete printed values and original slice match independent CPU oracle (1.693063ms)
+✔ actual output probes and notebook questions distinguish starter, slice, custom and analytical reasoning (23.123048ms)
+✔ accessible model controls, case independence, prediction and real simulator interpretation (10894.692905ms)
+ℹ Browser: 156.0.8078.79
+✔ equal signed multisets, all lane memberships, full warps, masks and output values (3.62619ms)
+✔ direct lane selection, source identity, preparation and exact run evidence at tablet width (12340.506509ms)
+ℹ Browser: 156.0.8078.79
+✔ bounded, ordered traces have actual measured intervals, identities and terminal status (7.825668ms)
+✔ real Lesson 2 timeline: cold/warm, launch edit, requests, cache reuse, failures, cancellation and local JSON (23696.875518ms)
+ℹ Browser: 156.0.8078.79
+✔ notebook headings and predictions describe all exact grid-stride programs (16.582119ms)
+✔ grid and block-width stride agree with independent modular arithmetic for every thread and element (3.090348ms)
+✔ a simulator array comparison cannot hide a repeated visit or certify another cell (0.491384ms)
+✔ the visit map, preview, shared kernel, prediction and undo agree with the open editor (3508.343087ms)
+ℹ Browser: 156.0.8078.79
+✔ actual grid-stride notebook downloads follow the applied program and its simulator output (20300.73985ms)
+ℹ Browser: 156.0.8078.79
+✔ current notebook questions name the exact transfer policy and divergence print (25.513165ms)
+✔ Lessons 3–6: actual diagnosis and correction runs, source-linked exports, and held-out safe edits (57598.264586ms)
+ℹ Browser: 156.0.8078.79
+✔ Lesson 1 interaction reference and Lessons 3–6: responsive task, model and keyboard checks (17757.90605ms)
+ℹ Browser: 156.0.8078.79
+✔ direct tablet exploration highlights actual relationships without menu or page jumps (3046.612083ms)
+ℹ Browser: 156.0.8078.79
+✔ transfer allocations stay in fixed positions and local active statement is fully shown (12421.03008ms)
+ℹ Browser: 156.0.8078.79
+✔ prepared affine programs keep allocations and accesses separate from copy payload (3.613971ms)
+✔ walkthrough and preparation track current case and preserve edited program and prediction (2378.205554ms)
+ℹ Browser: 156.0.8078.79
+✔ host creation, directional copies and source highlights follow the starter in both cases (1831.04394ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 168749.00024

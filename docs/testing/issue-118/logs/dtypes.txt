@@ -1,0 +1,23 @@
+Browser: 156.0.8078.79
+grid-stride starter returned = (35,) float32
+grid-stride eight returned = (35,) float32
+grid-stride duplicate-counter returned = (35,) int32
+grid-stride corrected-counter returned = (35,) int32
+grid-stride counter-type returned = (35,) int32
+grid-stride held-out returned = (7,) float32
+transfers starter returned = (33,) float32
+transfers sizes returned = (33,) float32
+transfers every returned = (33,) float32
+transfers resident returned = (33,) float32
+transfers resident-offline returned = (33,) float32
+transfers short-sizes returned = (8,) float32
+transfers held-out returned = (8,) float32
+coalescing starter returned = (32, 8) float32
+coalescing slice returned = (32, 8) float32
+coalescing edge returned = (13, 5) float32
+coalescing held-out returned = (13, 5) float32
+divergence starter returned = (64,) float32
+divergence alternating-count returned = (64,) float32
+divergence grouped returned = (64,) float32
+divergence grouped-count returned = (64,) float32
+divergence held-out returned = (64,) float32

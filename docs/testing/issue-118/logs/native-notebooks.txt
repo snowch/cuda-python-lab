@@ -1,0 +1,8 @@
+........
+----------------------------------------------------------------------
+Ran 8 tests in 1.855s
+
+OK
+36/36 exports validated with nbformat; each exact selected program and every authored start compiled as Python.
+41 distinct starting sources matched archived simulator runs across 58 phases. Checked all 47 runnable starts, including 21 with a different target.
+CPU checker consumed 36 pristine and 47 authored target results from the archived GPGPU-Sim ledger; 11 tasks are source reasoning.
