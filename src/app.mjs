@@ -424,7 +424,7 @@ function showLesson(slug) {
       <div class="reading lesson-context">
         ${firstValue ? `<p>The CPU runs Python. We call it the <strong>host</strong>. The GPU is the <strong>device</strong>. A function the host launches on the GPU is called a <strong>kernel</strong>. Each thread runs one instance of that function. Here you can follow a single thread from launch to result.</p>
           <p>NumPy creates the arrays. Numba defines and compiles the kernel. The course runs the compiled instructions in GPGPU-Sim, a GPU simulator in your browser.</p>` : `
-          ${coalescing || vectorAdd ? "" : formatLessonIntro(lesson.intro.slice(0,1), defaultProgram)}
+          ${coalescing || vectorAdd || gridStride ? "" : formatLessonIntro(lesson.intro.slice(0,1), defaultProgram)}
 
           ${mapped || transfers || coalescing || localPrediction || softmax || gather || stencil || precision || syncDebug ? '' : `<details id="starter-notes"><summary>Read the starter program</summary>
             ${formatLessonIntro(lesson.intro.slice(1), defaultProgram)}</details>`}`}

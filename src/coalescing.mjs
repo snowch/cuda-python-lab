@@ -25,7 +25,7 @@ export const coalescingMarkup = `<section class="reading sector-lesson" aria-lab
   </div>
   <p>Warps resident on an SM have resources assigned to them. The scheduler can issue an instruction from an eligible warp while another waits. This is one possible choice, not a timeline or a fixed latency model.</p>
   <h2>Group one instruction's addresses</h2>
-  <p>A sector is an aligned range of 32 bytes. Eight adjacent float32 values can fit in one sector. <strong>Coalescing</strong> groups a warp's memory accesses so an instruction can use fewer sectors when addresses are close together. Count distinct sector numbers: round down (base address + byte offset) / 32. Try changing the stride (distance in words between neighboring lanes) or the base.</p>
+  <p>A sector spans 32 bytes, starting at a multiple of 32. An aligned array starts on one of those boundaries. Eight adjacent float32 values can fit in one sector. <strong>Coalescing</strong> groups a warp's memory accesses so an instruction can use fewer sectors when addresses are close together. Count distinct sector numbers: round down (base address + byte offset) / 32. Try changing the stride (distance in words between neighboring lanes) or the base.</p>
   <div class="sector-controls">
     ${select('linear-count','Active lanes',[8,32])}
     ${select('linear-stride','Stride (words)',[1,2,4,8,32])}
@@ -41,7 +41,7 @@ export const coalescingMarkup = `<section class="reading sector-lesson" aria-lab
     <div class="actions" id="sector-quiz" role="group" aria-label="Choose a sector">${[0,1,2,7].map(n=>'<button type="button" class="button" aria-pressed="false">'+n+'</button>').join('')}</div>
     <p id="sector-quiz-feedback" role="status"></p></div>
   <h2>Read and write a transpose</h2>
-  <p>Use the same address calculation on the CUDA starter. Each active thread reads one element and writes it with its row and column swapped. The two arrays have different row lengths, or pitches in words.</p>
+  <p>Use the same address calculation on the CUDA starter. <code>cuda.grid(2)</code> returns two global indices: x (column) and y (row). For example, in block (0, 0), local thread (7, 0) gets column 7, row 0. A transpose swaps row and column. Each active thread reads one element and writes it at the swapped coordinates. The pitch is the distance between row starts, in four-byte words here; the input and output have different row lengths.</p>
   <div class="worked-source sector-code" tabindex="0" role="region" aria-label="Transpose kernel excerpt"><code id="sector-code"></code></div>
   <p id="sector-case"></p>
   <div class="sector-controls">
