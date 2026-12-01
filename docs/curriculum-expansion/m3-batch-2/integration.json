@@ -1,0 +1,48 @@
+{
+  "status": "staged",
+  "issue": 126,
+  "base": "e54cbfb1feb7790ef4121992270de93dcae738a7",
+  "lessons": [
+    {
+      "slug": "mastery-volume",
+      "source": "volume.py",
+      "prerequisites": [
+        "vector-add",
+        "coalescing",
+        "batch-1 rectangular"
+      ],
+      "caseIds": [
+        "worked",
+        "skip-last-slice",
+        "held-out-noncubic",
+        "held-out-single-depth"
+      ],
+      "feedback": "first mismatching flat index and logical coordinate, expected/actual/sentinel"
+    },
+    {
+      "slug": "mastery-scatter",
+      "source": "scatter.py",
+      "prerequisites": [
+        "histogram",
+        "gather",
+        "batch-1 adversarial"
+      ],
+      "caseIds": [
+        "worked",
+        "skip-one-contribution",
+        "held-out-mixed",
+        "held-out-distinct"
+      ],
+      "feedback": "first mismatching destination and contributors, expected/actual, total conservation"
+    }
+  ],
+  "integrationGates": [
+    "D coordinates shared shell",
+    "actual held-out submission",
+    "source/run/case attribution",
+    "save/undo/offline/export",
+    "responsive keyboard/touch/AT",
+    "independent review"
+  ],
+  "productionChanges": false
+}
