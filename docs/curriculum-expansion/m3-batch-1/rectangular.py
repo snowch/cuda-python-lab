@@ -17,6 +17,8 @@ def kernel(values, out, rows, cols):
 def main():
     host = np.array(INPUT, dtype=np.int32)
     rows, cols = host.shape
+    if rows == 0 or cols == 0:
+        raise ValueError("Choose a nonempty rectangular matrix.")
     threads = (2, 2)
     blocks = ((cols + 1) // 2, (rows + 1) // 2)
     values = cuda.to_device(host)
