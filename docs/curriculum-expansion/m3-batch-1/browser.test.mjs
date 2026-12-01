@@ -12,6 +12,11 @@ const digest = text => createHash("sha256").update(text).digest("hex");
 const outdir = process.env.E120_EVIDENCE;
 if (!outdir) throw Error("Set E120_EVIDENCE to a new external directory");
 const records = resolve(outdir,"runs.jsonl");
+// Only the reviewer-released compaction correction may use the focused rerun.
+const focus = process.env.E120_LAB;
+if (focus !== undefined && focus !== "stable-compaction") throw Error("E120_LAB must be stable-compaction or unset");
+const selectedCases = focus ? cases.filter(c => c.lab === focus) : cases;
+assert.equal(selectedCases.length, focus ? 4 : 17);
 // Keep this predicate self-contained: Playwright evaluates it in the page.
 // A repeated output is not proof of a fresh run (especially the masked case).
 function currentResult({source, previousId, caseId}) {
@@ -58,7 +63,7 @@ test("E120 staged programs: actual WASM, independent correctness and safe counte
   const editor=page.getByRole("textbox",{name:"Python program source"});
   await editor.waitFor();
   const seenRunIds = new Set();
-  for (const fixture of cases) {
+  for (const fixture of selectedCases) {
     const source = program(await readFile(new URL(fixture.lab+".py", import.meta.url),"utf8"),fixture);
     const {oracle, observed}=expected(fixture);
     const id=fixture.lab+"--"+fixture.id;
