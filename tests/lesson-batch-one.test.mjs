@@ -173,7 +173,7 @@ test('Lesson 1 interaction reference and Lessons 3–6: responsive task, model a
       await target.evaluate(el=>el.scrollIntoView({block:'start'}));
       if(outDir)await page.screenshot({path:join(outDir,`${width}-${theme}-${slug}.jpg`),type:'jpeg',quality:78});
       let control;
-      if(slug==='first-value')control=page.getByRole('button',{name:'Next',exact:true});
+      if(slug==='first-value')control=page.getByRole('button',{name:'Next walkthrough step',exact:true});
       if(slug==='grid-stride')control=id('stride-array').locator('[data-index="7"]');
       if(slug==='transfers')control=page.getByRole('button',{name:'Next transfer step'});
       if(slug==='coalescing')control=id('sector-lanes').locator('[data-index="7"]');
