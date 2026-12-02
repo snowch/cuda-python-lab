@@ -17,6 +17,7 @@ const save=async(name,data)=>{if(evidence){await mkdir(evidence,{recursive:true}
 const widths=[320,390,820,1440],themes=['light','dark'];
 const sha=s=>createHash('sha256').update(s).digest('hex');
 const volume=routes[0],scatter=routes[1],choice=routes[2];
+const choiceOrder=['worked-32','compare-64','omit-final-block','held-out-129'];
 const outputOf=fields=>Object.entries(fields).map(([key,v])=>key+' = '+(key.endsWith('dtype')?v:JSON.stringify(v))).join('\n');
 const descriptor=source=>source.replace(/^"""[\s\S]*?"""/,'"""Independent practice: fill the blank kernel body in the course task."""');
 async function referenceSource(slug,f){
@@ -45,6 +46,7 @@ function wrong(slug,f,source){
 function blankFields(slug,f){return {...f.oracle,out:f.oracle.out.map(()=>slug===scatter?0:-9999)};}
 
 test('Extended admission, logical shape, bin feedback, exact run and launch identity',async()=>{
+  assert.deepEqual(masteryLessons[choice].cases.map(f=>f.id),choiceOrder);
   for(const slug of routes)for(const f of masteryLessons[slug].cases){
     const api=slug===choice?batch3:batch2,staged=api.cases.find(c=>c.id===f.id&&(slug===choice||c.lab===slug.slice(8)));
     assert.deepEqual(f.oracle,api.expected(staged).oracle);assert.deepEqual(f.observed,api.expected(staged).observed);
@@ -87,6 +89,13 @@ test('Extended admission, logical shape, bin feedback, exact run and launch iden
     [choice,b,b.program.replace('WIDTH = 32','WIDTH = 0')],
     [choice,b,b.program.replace('OMIT_LAST_BLOCK = False','OMIT_LAST_BLOCK = True')],
   ];
+  const smaller=v.program.replace('threads = (2, 2, 2)','threads = (1, 2, 2)');
+  assert.match(admitMastery(volume,v,smaller).error,/divides each dimension by 2/);
+  const larger=v.program.replace('threads = (2, 2, 2)','threads = (3, 2, 2)');
+  const covering=admitMastery(volume,v,larger);
+  assert.equal(covering.error,undefined);
+  assert.deepEqual(covering.launches[0].grid,[3,1,2]);
+  assert.deepEqual(covering.launches[0].block,[3,2,2]);
   const rejected=bad.map(([slug,f,py])=>{assert.notEqual(py,f.program);const a=admitMastery(slug,f,py);assert.ok(a.error,py);return {slug,case:f.id,sourceSha256:sha(py),error:a.error,executed:false};});
   await save('admission-rejections.json',rejected);
 });
@@ -123,6 +132,8 @@ test('New practice models and compact task flow at all widths in both themes', {
       await page.goto(base+'#lesson/'+slug);await page.locator('#source .cm-content').waitFor();
       const id=n=>page.locator('#'+n),g=await measureCompactFlow(page);assertFlow(g,width);records.push({slug,width,theme,...g});
       if(slug===volume){
+        const wording=await id('mastery-supported').innerText();assert.match(wording,/divides each dimension by 2 for threads \(2, 2, 2\)/);assert.match(wording,/explicit covering block triples unless the unchanged formula still covers every axis/);
+        await capture(page,`${width}-${theme}-volume-patterns`,'#mastery-supported');
         await id('mastery-slice').selectOption('2');const cells=id('mastery-coordinates').locator('button');await cells.first().tap();await cells.first().press('End');
         assert.match(await id('mastery-coordinate').textContent(),/flat offset 29/);
         assert.equal(await cells.last().getAttribute('aria-pressed'),'true');
@@ -131,6 +142,10 @@ test('New practice models and compact task flow at all widths in both themes', {
         assert.match(await id('mastery-coordinate').textContent(),/input\[0\] = 5, input\[1\] = -2, input\[3\] = 7/);
         await cells.nth(1).press('End');assert.match(await id('mastery-coordinate').textContent(),/no contributions/);
       }else{
+        const optionLabels=await id('case').locator('option').allTextContents();
+        assert.deepEqual(optionLabels,choiceOrder.map(caseId=>masteryLessons[choice].cases.find(f=>f.id===caseId).label));
+        assert.deepEqual(await id('guided-task').locator('option').evaluateAll(es=>es.map(e=>e.value)),['explore','worked','compare','omit','held']);
+        records.at(-1).optionLabels=optionLabels;
         const editorSource=await id('source').innerText(),runStatus=await id('run-status').textContent();
         for(const [value,shared,blocks,message] of [[64,512,5,/capacity 4; finite-grid bound 4; minimum toy groups 2/],[33,0,5,/capacity 4/],[32,1025,5,/capacity 0/]]){
           await id('budget-width').fill(String(value));await id('budget-shared').fill(String(shared));await id('budget-blocks').fill(String(blocks));
@@ -168,8 +183,29 @@ test('All prescribed integrated cases plus blank, wrong and independent correct 
       if(evidence){const path=join(evidence,slug+'--'+f.id+'--'+label);await writeFile(path+'.py',actual);await writeFile(path+'.ipynb',raw);}
       return {sourceSha256:sha(actual),notebookSourceSha256:sha(book.cells.at(-1).source),notebookFileSha256:sha(raw)};
     }
-    for(const [index,f] of l.cases.entries()){
-      await id('case').selectOption(String(index));await saved();
+    let guidedChoice,independentChoice;
+    const selectIdentity=async caseId=>{
+      const f=l.cases.find(c=>c.id===caseId),index=l.cases.findIndex(c=>c.id===caseId);
+      assert.ok(f);await id('case').selectOption({label:f.label});await saved();
+      assert.equal(await id('case').inputValue(),String(index));
+      assert.equal(await id('case').locator('option:checked').textContent(),f.label);
+      return {f,index};
+    };
+    for(const f of l.cases){
+      const {index}=await selectIdentity(f.id);
+      if(slug===choice&&f.id==='omit-final-block'){
+        assert.equal(await id('guided-task').inputValue(),'omit');
+        assert.match(await id('task-action').textContent(),/OMIT_LAST_BLOCK = True/);
+        await capture(page,'block-choice-guided-task','#task-action');
+      }
+      if(slug===choice&&f.id==='held-out-129'){
+        assert.ok(guidedChoice,'guided diagnostic must have executed before independent');
+        assert.equal(await id('guided-task').inputValue(),'held');
+        assert.match(await id('task-action').textContent(),/Choose WIDTH 32 or 64 for N=129/);
+        assert.equal(await id('prediction').inputValue(),'');
+        assert.ok(await id('mastery-result-table').isHidden());
+        await capture(page,'block-choice-independent-task','#task-action');
+      }
       const run=async(label,source,expected,pass)=>{
         try{
           const response=await freshRun(page,slug,index,f,source,()=>id('run').tap());
@@ -196,7 +232,8 @@ test('All prescribed integrated cases plus blank, wrong and independent correct 
         const accepted=await referenceSource(slug,f);await edit(accepted);await run('staged-reference',accepted,f.oracle,true);
         const py=solution(slug,f),bad=wrong(slug,f,py);assert.notEqual(py,accepted);
         await edit(bad.py);assert.ok(await id('mastery-result-table').isHidden());await run('wrong',bad.py,bad.fields,false);
-        await edit(py);await run('independent-correct',py,f.oracle,true);
+        await edit(py);const correctRun=await run('independent-correct',py,f.oracle,true);
+        if(slug===choice)independentChoice={caseId:f.id,index,source:py,runId:correctRun.result.runId,output:correctRun.result.output};
         if(index===l.cases.findIndex(c=>c.challenge)){
           for(const width of widths)for(const theme of themes){
             await page.setViewportSize({width,height:900});await page.emulateMedia({colorScheme:theme});const g=await measureCompactFlow(page);assertFlow(g,width);
@@ -213,12 +250,34 @@ test('All prescribed integrated cases plus blank, wrong and independent correct 
         assert.ok(await id('mastery-result-table').isHidden());await id('mastery-review-patterns').click();assert.equal(await page.locator(':focus').evaluate(e=>e.parentElement.id),'mastery-supported');
         await edit(py);await id('prediction').fill('Independent prediction '+f.id);await saved();
       }else if(f.guided){
-        await edit(f.guided);await run('guided-negative',f.guided,f.observed,false);await capture(page,slug+'--'+f.id+'--negative','#mastery-feedback');
+        await edit(f.guided);const guidedRun=await run('guided-negative',f.guided,f.observed,false);
+        if(slug===choice){guidedChoice={caseId:f.id,index,source:f.guided,runId:guidedRun.result.runId,output:guidedRun.result.output};await id('prediction').fill('Guided omission leaves six sentinels');await saved();}
+        await capture(page,slug+'--'+f.id+'--negative','#mastery-feedback');
       }else await run('worked',f.program,f.oracle,true);
     }
-    const first=l.cases.findIndex(f=>f.challenge);await id('case').selectOption(String(first));await saved();
-    assert.equal(await id('prediction').inputValue(),'Independent prediction '+l.cases[first].id);
-    await exports(solution(slug,l.cases[first]),l.cases[first],'revisited');
+    const first=l.cases.find(f=>f.challenge);
+    if(slug===choice){
+      // Reopen both by identity; exact run and separate draft/prediction must survive.
+      assert.ok(guidedChoice&&independentChoice);
+      const readStored=async c=>page.evaluate(({slug,index})=>{
+        const s=JSON.parse(localStorage.getItem('cuda-python-lab-v1'));return {result:s.results[slug][index],program:s.programs[slug][index]};
+      },{slug,index:c.index});
+      await selectIdentity(guidedChoice.caseId);
+      assert.equal(await id('prediction').inputValue(),'Guided omission leaves six sentinels');
+      assert.equal(await id('run-output').textContent(),guidedChoice.output);
+      assert.match(await id('mastery-verdict').textContent(),/Inspect the difference/);
+      const guidedStored=await readStored(guidedChoice);
+      assert.equal(guidedStored.result.caseId,guidedChoice.caseId);assert.equal(guidedStored.result.runId,guidedChoice.runId);assert.equal(guidedStored.program,guidedChoice.source);
+      await capture(page,'block-choice-guided-revisit','#mastery-verdict');
+      await selectIdentity(independentChoice.caseId);
+      const independentStored=await readStored(independentChoice);
+      assert.equal(independentStored.result.caseId,independentChoice.caseId);assert.equal(independentStored.result.runId,independentChoice.runId);assert.equal(independentStored.program,independentChoice.source);
+      assert.match(await id('mastery-verdict').textContent(),/Independent case passed/);
+      await capture(page,'block-choice-independent-revisit','#mastery-verdict');
+      await save('block-choice-identity-transition.json',{displayedOrder:await id('case').locator('option').allTextContents(),fixtureOrder:l.cases.map(f=>f.id),guidedChoice,independentChoice,guidedStored,independentStored});
+    }else await selectIdentity(first.id);
+    assert.equal(await id('prediction').inputValue(),'Independent prediction '+first.id);
+    await exports(solution(slug,first),first,'revisited');
     assert.deepEqual(errors,[]);await page.close();
   }
   await save('fresh-geometry.json',freshGeometry);

@@ -63,7 +63,14 @@ export async function buildMasteryCatalog(){
     const slug='mastery-'+lab;
     const blockChallenge=batch===3?await readFile(new URL('../docs/curriculum-expansion/m3-batch-3/challenge.py',import.meta.url),'utf8'):null;
     const description=(source,challenge)=>source.replace(/^"""[\s\S]*?"""/,challenge?'"""Independent practice: fill the blank kernel body in the course task."""':'"""Course practice: read the selected task and predict before Run."""');
-    const fixtures=api.cases.filter(f=>batch===3||f.lab===lab).map(f=>{
+    // The production learning path puts the diagnostic before independent work.
+    // Preserve the accepted staged source/case identity; only order its presentation.
+    const ordered=batch===3?['worked-32','compare-64','omit-final-block','held-out-129'].map(id=>{
+      const fixture=api.cases.find(f=>f.id===id);
+      if(!fixture)throw new Error('Missing accepted block-choice case '+id);
+      return fixture;
+    }):api.cases.filter(f=>f.lab===lab);
+    const fixtures=ordered.map(f=>{
       const canonicalCase=batch===1?{...f,edits:[]}:batch===2?{...f,edit:undefined}:{...f,negative:false};
       const challenge=f.id.startsWith('held-out');
       const canonical=description(api.program(base,canonicalCase),challenge);

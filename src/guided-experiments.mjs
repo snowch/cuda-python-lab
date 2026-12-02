@@ -78,8 +78,8 @@ export const guides = {
   'mastery-block-choice':[
     phase(1,'worked','worked-32','Cover 70 inputs with width 32','Compare the expected grid and actual launch.',{instruction:'Predict grid size, extra lanes and the full output. Run width 32.'}),
     phase(2,'compare','compare-64','Compare width 64','Check the different launch and same values.',{instruction:'Run the supplied 64-thread case. Predict what changes compared with width 32.'}),
-    phase(3,'held','held-out-129','Choose a width and write the map','Check the exact independent output and launch.',{instruction:'Choose WIDTH 32 or 64 for N=129, predict the covering grid and fill the blank map kernel.'}),
     phase(2,'omit','omit-final-block','Omit a covering block','Find the first unwritten sentinel.',{instruction:'Set OMIT_LAST_BLOCK = True and predict the first missing index. Run; then restore False.',after:['masteryOmit'],anchor:'OMIT_LAST_BLOCK ='}),
+    phase(3,'held','held-out-129','Choose a width and write the map','Check the exact independent output and launch.',{instruction:'Choose WIDTH 32 or 64 for N=129, predict the covering grid and fill the blank map kernel.'}),
   ],
   'first-value': [
     phase(1,'copy','one','Find the device copy','Read the argument to cuda.to_device in main().',{...read,anchor:'cuda.to_device(out_host)'}),

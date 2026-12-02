@@ -27,7 +27,7 @@ export function admitExtension(slug,f,source,current,original,{bodyLines,express
     block=parseTriple(t,4);
     grid=b===line(original.host,'blocks')?[width,height,depth].map(n=>Math.ceil(n/2)):parseTriple(b,8);
     if(!grid||!block||grid.some((n,i)=>n*block[i]<[width,height,depth][i]))
-      return error('Choose positive threads (each axis 1–4) and blocks (each axis 1–8) that cover width, height and depth. The supplied ceiling formula is also allowed.');
+      return error('Choose positive threads (each axis 1–4) and blocks (each axis 1–8) that cover width, height and depth. The supplied ceiling formula divides each dimension by 2 for threads (2, 2, 2); if you change the thread widths, use explicit covering block triples unless the unchanged formula still covers every axis.');
     const normalized=current.host.replace(/^    threads = .*$/m,'    threads = '+line(original.host,'threads')).replace(/^    blocks = .*$/m,'    blocks = '+line(original.host,'blocks'));
     if(normalized!==original.host)return error('Only the two named launch settings can change in the supplied host.');
     kernel='volume';
@@ -120,7 +120,7 @@ export const extensionContent={
     question:'Predict the flat output and the logical depth, height and width. Which threads have no cell?',
     model:'<p id="mastery-launch-model"></p><label for="mastery-slice">Depth slice (z)</label> <select id="mastery-slice"></select><p>Choose a cell in the selected slice. The row is y, the column is x. This is a logical source model, not physical thread movement.</p><div id="mastery-coordinates" role="group" aria-label="Select a volume cell"></div><p id="mastery-coordinate" role="status"></p>',
     challenge:'Use cuda.grid(3), guard x, y, z and compute the flat offset. Add 100 × z + 10 × y + x to the input value. Choose covering launch triples in the supplied host.',
-    domain:'The fixed volume has dimensions 1–8, at most 128 signed integer values from −100 to 100. The case fixes SHAPE, INPUT and all host code except threads and blocks. Use explicit positive triples: each thread axis 1–4, each grid axis 1–8, and grid × block covers every dimension (x is width, y is height, z is depth). The supplied ceiling formula is also allowed.',
+    domain:'The fixed volume has dimensions 1–8, at most 128 signed integer values from −100 to 100. The case fixes SHAPE, INPUT and all host code except threads and blocks. Use explicit positive triples: each thread axis 1–4, each grid axis 1–8, and grid × block covers every dimension (x is width, y is height, z is depth). The supplied ceiling formula divides each dimension by 2 for threads (2, 2, 2); if you change the thread widths, use explicit covering block triples unless the unchanged formula still covers every axis.',
     pattern:'Use three distinct coordinate names from cuda.grid(3); one if checking x < width and y < height and z < depth, in that order; assign a named flat offset (z * height + y) * width + x; write out[offset] using values[offset], the matching coordinates and +, - or *. Only the named omitted-slice case admits depth - 1.',
     guided:'Select Guided · omit the last slice. Change the z guard to z < depth - 1. Predict the first sentinel offset, then run.',
     hint:'Multiply the number of preceding slices by height × width, then add the preceding rows and columns. Why can the grid cover every voxel but an edited guard still omit a slice?',
