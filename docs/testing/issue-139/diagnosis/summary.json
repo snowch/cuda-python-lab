@@ -1,0 +1,174 @@
+[
+  {
+    "name": "all-headers-native",
+    "actual_native_api": true,
+    "first_fault_paths": [
+      "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/first-value.css",
+      "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/compile_kernel.py",
+      "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/editor.LICENSE.txt"
+    ],
+    "plateau_bytes": 709915,
+    "plateau_start_ms": 9105,
+    "plateau_end_ms": 45430,
+    "native_last_bytes": {
+      "downloaded": 0,
+      "downloadTotal": 56994107,
+      "result": "",
+      "failureReason": ""
+    },
+    "paused_error": null,
+    "ready": "Up to date. Downloaded and ready to use offline.",
+    "ready_bytes": 57704022,
+    "cache_entries": 167,
+    "offline_reload": {
+      "t": 48221,
+      "type": "offline-reload",
+      "prediction": "P0 diagnostic: saved work survives retry",
+      "release": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2"
+    }
+  },
+  {
+    "name": "all-headers-warm-native",
+    "actual_native_api": true,
+    "first_fault_paths": [
+      "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/header-controls.mjs",
+      "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/editor.LICENSE.txt",
+      "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/compile_kernel.py"
+    ],
+    "plateau_bytes": 856236,
+    "plateau_start_ms": 9072,
+    "plateau_end_ms": 45435,
+    "native_last_bytes": {
+      "downloaded": 0,
+      "downloadTotal": 56847786,
+      "result": "",
+      "failureReason": ""
+    },
+    "paused_error": null,
+    "ready": "Up to date. Downloaded and ready to use offline.",
+    "ready_bytes": 57704022,
+    "cache_entries": 167,
+    "offline_reload": {
+      "t": 48389,
+      "type": "offline-reload",
+      "prediction": "P0 diagnostic: saved work survives retry",
+      "release": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2"
+    }
+  },
+  {
+    "name": "body-native",
+    "actual_native_api": true,
+    "first_fault_paths": [
+      "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/coalescing/walkthrough.mp4"
+    ],
+    "plateau_bytes": 55480712,
+    "plateau_start_ms": 5271,
+    "plateau_end_ms": 45974,
+    "native_last_bytes": {
+      "downloaded": 54087387,
+      "downloadTotal": 56310697,
+      "result": "",
+      "failureReason": ""
+    },
+    "paused_error": null,
+    "ready": "Up to date. Downloaded and ready to use offline.",
+    "ready_bytes": 57704022,
+    "cache_entries": 167,
+    "offline_reload": {
+      "t": 48018,
+      "type": "offline-reload",
+      "prediction": "P0 diagnostic: saved work survives retry",
+      "release": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2"
+    }
+  },
+  {
+    "name": "missing-headers-native",
+    "actual_native_api": true,
+    "first_fault_paths": [
+      "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/editor.LICENSE.txt",
+      "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/compile_kernel.py"
+    ],
+    "plateau_bytes": 1393325,
+    "plateau_start_ms": 3223,
+    "plateau_end_ms": 45690,
+    "native_last_bytes": {
+      "downloaded": 0,
+      "downloadTotal": 56310697,
+      "result": "",
+      "failureReason": ""
+    },
+    "paused_error": null,
+    "ready": "Up to date. Downloaded and ready to use offline.",
+    "ready_bytes": 57704022,
+    "cache_entries": 167,
+    "offline_reload": {
+      "t": 48566,
+      "type": "offline-reload",
+      "prediction": "P0 diagnostic: saved work survives retry",
+      "release": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2"
+    }
+  },
+  {
+    "name": "body-foreground",
+    "actual_native_api": false,
+    "first_fault_paths": [
+      "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/coalescing/walkthrough.mp4"
+    ],
+    "plateau_bytes": 1163710,
+    "plateau_start_ms": 3278,
+    "plateau_end_ms": 15335,
+    "native_last_bytes": null,
+    "paused_error": "signal timed out",
+    "ready": "Up to date. Downloaded and ready to use offline.",
+    "ready_bytes": 57704022,
+    "cache_entries": 167,
+    "offline_reload": {
+      "t": 19606,
+      "type": "offline-reload",
+      "prediction": "P0 diagnostic: saved work survives retry",
+      "release": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2"
+    }
+  },
+  {
+    "name": "headers-foreground",
+    "actual_native_api": false,
+    "first_fault_paths": [
+      "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/coalescing/walkthrough.mp4"
+    ],
+    "plateau_bytes": 1163710,
+    "plateau_start_ms": 3276,
+    "plateau_end_ms": 15345,
+    "native_last_bytes": null,
+    "paused_error": "signal timed out",
+    "ready": "Up to date. Downloaded and ready to use offline.",
+    "ready_bytes": 57704022,
+    "cache_entries": 167,
+    "offline_reload": {
+      "t": 20054,
+      "type": "offline-reload",
+      "prediction": "P0 diagnostic: saved work survives retry",
+      "release": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2"
+    }
+  },
+  {
+    "name": "slow-foreground",
+    "actual_native_api": false,
+    "first_fault_paths": [
+      "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/coalescing/walkthrough.mp4"
+    ],
+    "plateau_bytes": 1163710,
+    "plateau_start_ms": 3183,
+    "plateau_end_ms": 15261,
+    "native_last_bytes": null,
+    "paused_error": "signal timed out",
+    "ready": "Up to date. Downloaded and ready to use offline.",
+    "ready_bytes": 57704022,
+    "cache_entries": 167,
+    "offline_reload": {
+      "t": 19528,
+      "type": "offline-reload",
+      "prediction": "P0 diagnostic: saved work survives retry",
+      "release": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2"
+    }
+  }
+]

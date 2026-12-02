@@ -1,0 +1,29 @@
+HTTP/1.1 200 OK
+date: Wed, 02 Dec 2026 08:03:40 GMT
+server: envoy
+
+HTTP/2 206 
+server: envoy
+content-type: video/mp4
+last-modified: Wed, 02 Dec 2026 07:13:49 GMT
+access-control-allow-origin: *
+etag: "6b0fc52d-22ecce"
+expires: Wed, 02 Dec 2026 08:13:40 GMT
+cache-control: max-age=600
+x-proxy-cache: MISS
+x-github-request-id: 8D1C:276137:69637C:76892D:6B0FD0DC
+x-github-edge-region: iad
+accept-ranges: bytes
+age: 5
+content-range: bytes 0-65535/2288846
+date: Wed, 02 Dec 2026 08:03:45 GMT
+via: 1.1 varnish
+x-served-by: cache-dfw-kdfw8210090-DFW
+x-cache: HIT
+x-cache-hits: 0
+x-timer: S1796198626.729179,VS0,VE2
+vary: Accept-Encoding
+x-fastly-request-id: e3227dcca9a19b67489474c5680cb9b7c5a755b0
+content-length: 65536
+x-envoy-upstream-service-time: 4547
+

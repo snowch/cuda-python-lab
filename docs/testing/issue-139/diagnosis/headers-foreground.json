@@ -1,0 +1,1891 @@
+{
+  "release": {
+    "id": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2",
+    "commit": "2113a6af98a9361437a91136aa43f7fdf6b4e42a",
+    "bytes": 57704022
+  },
+  "browser": "156.0.8078.79",
+  "native": false,
+  "initialFault": "headers",
+  "target": "media/coalescing/walkthrough.mp4",
+  "requests": [
+    {
+      "t": 469,
+      "path": "index.html",
+      "bytes": 6511,
+      "status": 200
+    },
+    {
+      "t": 519,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/styles.css",
+      "bytes": 64516,
+      "status": 200
+    },
+    {
+      "t": 525,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/first-value.css",
+      "bytes": 8014,
+      "status": 200
+    },
+    {
+      "t": 526,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/material-symbols.css",
+      "bytes": 173,
+      "status": 200
+    },
+    {
+      "t": 526,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/home-architecture.css",
+      "bytes": 2082,
+      "status": 200
+    },
+    {
+      "t": 526,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/code-runner.css",
+      "bytes": 2283,
+      "status": 200
+    },
+    {
+      "t": 526,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/execution-timeline.css",
+      "bytes": 763,
+      "status": 200
+    },
+    {
+      "t": 527,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/runtime-recovery.css",
+      "bytes": 1024,
+      "status": 200
+    },
+    {
+      "t": 533,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/app-status.css",
+      "bytes": 6342,
+      "status": 200
+    },
+    {
+      "t": 533,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/app.mjs",
+      "bytes": 63865,
+      "status": 200
+    },
+    {
+      "t": 533,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/offline.mjs",
+      "bytes": 34107,
+      "status": 200
+    },
+    {
+      "t": 596,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/fonts/plex-sans.woff2",
+      "bytes": 45712,
+      "status": 200
+    },
+    {
+      "t": 600,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/header-controls.mjs",
+      "bytes": 11289,
+      "status": 200
+    },
+    {
+      "t": 600,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/experiment-state.mjs",
+      "bytes": 3911,
+      "status": 200
+    },
+    {
+      "t": 600,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/sync-debug-trace.mjs",
+      "bytes": 11869,
+      "status": 200
+    },
+    {
+      "t": 601,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/release-metadata.mjs",
+      "bytes": 1063,
+      "status": 200
+    },
+    {
+      "t": 601,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/execution-timeline.mjs",
+      "bytes": 7275,
+      "status": 200
+    },
+    {
+      "t": 602,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/cuda-inspector.mjs",
+      "bytes": 12162,
+      "status": 200
+    },
+    {
+      "t": 619,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/softmax-trace.mjs",
+      "bytes": 17101,
+      "status": 200
+    },
+    {
+      "t": 619,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/gather-trace.mjs",
+      "bytes": 11524,
+      "status": 200
+    },
+    {
+      "t": 625,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/stencil-trace.mjs",
+      "bytes": 16052,
+      "status": 200
+    },
+    {
+      "t": 625,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/precision-trace.mjs",
+      "bytes": 9892,
+      "status": 200
+    },
+    {
+      "t": 625,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/fusion-trace.mjs",
+      "bytes": 5993,
+      "status": 200
+    },
+    {
+      "t": 625,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/matmul-trace.mjs",
+      "bytes": 18210,
+      "status": 200
+    },
+    {
+      "t": 628,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/tiled-transpose.mjs",
+      "bytes": 21100,
+      "status": 200
+    },
+    {
+      "t": 629,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/scan-trace.mjs",
+      "bytes": 15443,
+      "status": 200
+    },
+    {
+      "t": 637,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/histogram.mjs",
+      "bytes": 14904,
+      "status": 200
+    },
+    {
+      "t": 638,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/divergence.mjs",
+      "bytes": 12530,
+      "status": 200
+    },
+    {
+      "t": 638,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/reduction-trace.mjs",
+      "bytes": 15342,
+      "status": 200
+    },
+    {
+      "t": 638,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/coalescing.mjs",
+      "bytes": 16896,
+      "status": 200
+    },
+    {
+      "t": 638,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/transfer-trace.mjs",
+      "bytes": 14724,
+      "status": 200
+    },
+    {
+      "t": 638,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/grid-stride-map.mjs",
+      "bytes": 15223,
+      "status": 200
+    },
+    {
+      "t": 646,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/thread-mapper.mjs",
+      "bytes": 16156,
+      "status": 200
+    },
+    {
+      "t": 646,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/first-value-model.mjs",
+      "bytes": 5243,
+      "status": 200
+    },
+    {
+      "t": 646,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/guided-panel.mjs",
+      "bytes": 11223,
+      "status": 200
+    },
+    {
+      "t": 646,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/first-value-trace.mjs",
+      "bytes": 12907,
+      "status": 200
+    },
+    {
+      "t": 646,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/guided-experiments.mjs",
+      "bytes": 26727,
+      "status": 200
+    },
+    {
+      "t": 646,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/material-symbols.mjs",
+      "bytes": 5958,
+      "status": 200
+    },
+    {
+      "t": 654,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/home-architecture.mjs",
+      "bytes": 3208,
+      "status": 200
+    },
+    {
+      "t": 654,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/lesson-resources.mjs",
+      "bytes": 7047,
+      "status": 200
+    },
+    {
+      "t": 654,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media-durations.mjs",
+      "bytes": 383,
+      "status": 200
+    },
+    {
+      "t": 655,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/compiler-lab.mjs",
+      "bytes": 8005,
+      "status": 200
+    },
+    {
+      "t": 655,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/saved-version.mjs",
+      "bytes": 4545,
+      "status": 200
+    },
+    {
+      "t": 655,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/source-migration.mjs",
+      "bytes": 734,
+      "status": 200
+    },
+    {
+      "t": 658,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/learner-work.mjs",
+      "bytes": 11687,
+      "status": 200
+    },
+    {
+      "t": 658,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/course.mjs",
+      "bytes": 43287,
+      "status": 200
+    },
+    {
+      "t": 658,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/mastery-catalog.mjs",
+      "bytes": 45649,
+      "status": 200
+    },
+    {
+      "t": 658,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/mastery.mjs",
+      "bytes": 22991,
+      "status": 200
+    },
+    {
+      "t": 660,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/diagrams.mjs",
+      "bytes": 7335,
+      "status": 200
+    },
+    {
+      "t": 660,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/editor.mjs",
+      "bytes": 469098,
+      "status": 200
+    },
+    {
+      "t": 664,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/notebook-support.mjs",
+      "bytes": 13713,
+      "status": 200
+    },
+    {
+      "t": 664,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/host-program.mjs",
+      "bytes": 2754,
+      "status": 200
+    },
+    {
+      "t": 664,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/notebook.mjs",
+      "bytes": 25971,
+      "status": 200
+    },
+    {
+      "t": 667,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/walkthroughs.mjs",
+      "bytes": 24419,
+      "status": 200
+    },
+    {
+      "t": 668,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/browser-runner.mjs",
+      "bytes": 4397,
+      "status": 200
+    },
+    {
+      "t": 679,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/release-contract.mjs",
+      "bytes": 1337,
+      "status": 200
+    },
+    {
+      "t": 682,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/step-controller.mjs",
+      "bytes": 1632,
+      "status": 200
+    },
+    {
+      "t": 683,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/visual-selection.mjs",
+      "bytes": 3307,
+      "status": 200
+    },
+    {
+      "t": 683,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/sync-debug-model.mjs",
+      "bytes": 2646,
+      "status": 200
+    },
+    {
+      "t": 683,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/execution-trace.mjs",
+      "bytes": 9450,
+      "status": 200
+    },
+    {
+      "t": 683,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/softmax-model.mjs",
+      "bytes": 1841,
+      "status": 200
+    },
+    {
+      "t": 683,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/gather-model.mjs",
+      "bytes": 1365,
+      "status": 200
+    },
+    {
+      "t": 698,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/stencil-model.mjs",
+      "bytes": 2361,
+      "status": 200
+    },
+    {
+      "t": 700,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/precision-model.mjs",
+      "bytes": 1901,
+      "status": 200
+    },
+    {
+      "t": 701,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/matmul-model.mjs",
+      "bytes": 2330,
+      "status": 200
+    },
+    {
+      "t": 701,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/coalescing-model.mjs",
+      "bytes": 3431,
+      "status": 200
+    },
+    {
+      "t": 701,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/tiled-transpose-model.mjs",
+      "bytes": 1395,
+      "status": 200
+    },
+    {
+      "t": 703,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/scan-model.mjs",
+      "bytes": 2438,
+      "status": 200
+    },
+    {
+      "t": 706,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/divergence-model.mjs",
+      "bytes": 1679,
+      "status": 200
+    },
+    {
+      "t": 708,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/transfer-model.mjs",
+      "bytes": 3377,
+      "status": 200
+    },
+    {
+      "t": 713,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/grid-stride-model.mjs",
+      "bytes": 5832,
+      "status": 200
+    },
+    {
+      "t": 715,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/histogram-model.mjs",
+      "bytes": 1834,
+      "status": 200
+    },
+    {
+      "t": 716,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/reduction-model.mjs",
+      "bytes": 2667,
+      "status": 200
+    },
+    {
+      "t": 717,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/thread-map-model.mjs",
+      "bytes": 4620,
+      "status": 200
+    },
+    {
+      "t": 718,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/launch-observation.mjs",
+      "bytes": 2927,
+      "status": 200
+    },
+    {
+      "t": 719,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/mastery-extension.mjs",
+      "bytes": 22270,
+      "status": 200
+    },
+    {
+      "t": 719,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/code-runner-host.mjs",
+      "bytes": 12027,
+      "status": 200
+    },
+    {
+      "t": 725,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/mastery-budget.mjs",
+      "bytes": 1199,
+      "status": 200
+    },
+    {
+      "t": 726,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/code-runner.mjs",
+      "bytes": 6460,
+      "status": 200
+    },
+    {
+      "t": 726,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/runtime-recovery.mjs",
+      "bytes": 3513,
+      "status": 200
+    },
+    {
+      "t": 726,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/code-runner-settings.mjs",
+      "bytes": 569,
+      "status": 200
+    },
+    {
+      "t": 800,
+      "path": "release.json",
+      "bytes": 20851,
+      "status": 200
+    },
+    {
+      "t": 801,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/release.json",
+      "bytes": 20851,
+      "status": 200
+    },
+    {
+      "t": 804,
+      "path": "sw.js",
+      "bytes": 44530,
+      "status": 200
+    },
+    {
+      "t": 826,
+      "path": "/favicon.ico",
+      "status": 404
+    },
+    {
+      "t": 836,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/starters.json",
+      "bytes": 12877,
+      "status": 200
+    },
+    {
+      "t": 922,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/fonts/plex-mono-400.woff2",
+      "bytes": 14708,
+      "status": 200
+    },
+    {
+      "t": 989,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/app-status.css",
+      "bytes": 6342,
+      "status": 200
+    },
+    {
+      "t": 994,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/app.mjs",
+      "bytes": 63865,
+      "status": 200
+    },
+    {
+      "t": 1002,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/browser-runner.mjs",
+      "bytes": 4397,
+      "status": 200
+    },
+    {
+      "t": 1005,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/coalescing-model.mjs",
+      "bytes": 3431,
+      "status": 200
+    },
+    {
+      "t": 1009,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/coalescing.mjs",
+      "bytes": 16896,
+      "status": 200
+    },
+    {
+      "t": 1012,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/code-runner-host.mjs",
+      "bytes": 12027,
+      "status": 200
+    },
+    {
+      "t": 1016,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/code-runner-settings.mjs",
+      "bytes": 569,
+      "status": 200
+    },
+    {
+      "t": 1020,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/code-runner.css",
+      "bytes": 2283,
+      "status": 200
+    },
+    {
+      "t": 1023,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/code-runner.mjs",
+      "bytes": 6460,
+      "status": 200
+    },
+    {
+      "t": 1026,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/compiler-lab.mjs",
+      "bytes": 8005,
+      "status": 200
+    },
+    {
+      "t": 1029,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/course.mjs",
+      "bytes": 43287,
+      "status": 200
+    },
+    {
+      "t": 1038,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/cuda-inspector.mjs",
+      "bytes": 12162,
+      "status": 200
+    },
+    {
+      "t": 1046,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/diagrams.mjs",
+      "bytes": 7335,
+      "status": 200
+    },
+    {
+      "t": 1050,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/divergence-model.mjs",
+      "bytes": 1679,
+      "status": 200
+    },
+    {
+      "t": 1054,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/divergence.mjs",
+      "bytes": 12530,
+      "status": 200
+    },
+    {
+      "t": 1058,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/editor.mjs",
+      "bytes": 469098,
+      "status": 200
+    },
+    {
+      "t": 1076,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/execution-timeline.css",
+      "bytes": 763,
+      "status": 200
+    },
+    {
+      "t": 1096,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/execution-timeline.mjs",
+      "bytes": 7275,
+      "status": 200
+    },
+    {
+      "t": 1106,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/execution-trace.mjs",
+      "bytes": 9450,
+      "status": 200
+    },
+    {
+      "t": 1111,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/experiment-state.mjs",
+      "bytes": 3911,
+      "status": 200
+    },
+    {
+      "t": 1115,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/first-value-model.mjs",
+      "bytes": 5243,
+      "status": 200
+    },
+    {
+      "t": 1121,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/first-value-trace.mjs",
+      "bytes": 12907,
+      "status": 200
+    },
+    {
+      "t": 1125,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/first-value.css",
+      "bytes": 8014,
+      "status": 200
+    },
+    {
+      "t": 1139,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/fonts/plex-mono-400.woff2",
+      "bytes": 14708,
+      "status": 200
+    },
+    {
+      "t": 1156,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/fonts/plex-sans.woff2",
+      "bytes": 45712,
+      "status": 200
+    },
+    {
+      "t": 1168,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/fusion-trace.mjs",
+      "bytes": 5993,
+      "status": 200
+    },
+    {
+      "t": 1172,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/gather-model.mjs",
+      "bytes": 1365,
+      "status": 200
+    },
+    {
+      "t": 1175,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/gather-trace.mjs",
+      "bytes": 11524,
+      "status": 200
+    },
+    {
+      "t": 1178,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/grid-stride-map.mjs",
+      "bytes": 15223,
+      "status": 200
+    },
+    {
+      "t": 1181,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/grid-stride-model.mjs",
+      "bytes": 5832,
+      "status": 200
+    },
+    {
+      "t": 1186,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/guided-experiments.mjs",
+      "bytes": 26727,
+      "status": 200
+    },
+    {
+      "t": 1193,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/guided-panel.mjs",
+      "bytes": 11223,
+      "status": 200
+    },
+    {
+      "t": 1197,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/header-controls.mjs",
+      "bytes": 11289,
+      "status": 200
+    },
+    {
+      "t": 1202,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/histogram-model.mjs",
+      "bytes": 1834,
+      "status": 200
+    },
+    {
+      "t": 1218,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/histogram.mjs",
+      "bytes": 14904,
+      "status": 200
+    },
+    {
+      "t": 1223,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/home-architecture.css",
+      "bytes": 2082,
+      "status": 200
+    },
+    {
+      "t": 1227,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/home-architecture.mjs",
+      "bytes": 3208,
+      "status": 200
+    },
+    {
+      "t": 1231,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/host-program.mjs",
+      "bytes": 2754,
+      "status": 200
+    },
+    {
+      "t": 1235,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/index.html",
+      "bytes": 6511,
+      "status": 200
+    },
+    {
+      "t": 1238,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/launch-observation.mjs",
+      "bytes": 2927,
+      "status": 200
+    },
+    {
+      "t": 1241,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/learner-work.mjs",
+      "bytes": 11687,
+      "status": 200
+    },
+    {
+      "t": 1244,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/lesson-resources.mjs",
+      "bytes": 7047,
+      "status": 200
+    },
+    {
+      "t": 1247,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/mastery-budget.mjs",
+      "bytes": 1199,
+      "status": 200
+    },
+    {
+      "t": 1250,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/mastery-catalog.mjs",
+      "bytes": 45649,
+      "status": 200
+    },
+    {
+      "t": 1257,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/mastery-extension.mjs",
+      "bytes": 22270,
+      "status": 200
+    },
+    {
+      "t": 1262,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/mastery.mjs",
+      "bytes": 22991,
+      "status": 200
+    },
+    {
+      "t": 1266,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/material-symbols.css",
+      "bytes": 173,
+      "status": 200
+    },
+    {
+      "t": 1270,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/material-symbols.mjs",
+      "bytes": 5958,
+      "status": 200
+    },
+    {
+      "t": 1275,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/matmul-model.mjs",
+      "bytes": 2330,
+      "status": 200
+    },
+    {
+      "t": 1278,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/matmul-trace.mjs",
+      "bytes": 18210,
+      "status": 200
+    },
+    {
+      "t": 1308,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media-durations.mjs",
+      "bytes": 383,
+      "status": 200
+    },
+    {
+      "t": 1312,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/notebook-support.mjs",
+      "bytes": 13713,
+      "status": 200
+    },
+    {
+      "t": 1320,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/notebook.mjs",
+      "bytes": 25971,
+      "status": 200
+    },
+    {
+      "t": 1325,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/offline.mjs",
+      "bytes": 34107,
+      "status": 200
+    },
+    {
+      "t": 1329,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/precision-model.mjs",
+      "bytes": 1901,
+      "status": 200
+    },
+    {
+      "t": 1332,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/precision-trace.mjs",
+      "bytes": 9892,
+      "status": 200
+    },
+    {
+      "t": 1335,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/reduction-model.mjs",
+      "bytes": 2667,
+      "status": 200
+    },
+    {
+      "t": 1338,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/reduction-trace.mjs",
+      "bytes": 15342,
+      "status": 200
+    },
+    {
+      "t": 1341,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/release-contract.mjs",
+      "bytes": 1337,
+      "status": 200
+    },
+    {
+      "t": 1344,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/release-metadata.mjs",
+      "bytes": 1063,
+      "status": 200
+    },
+    {
+      "t": 1349,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/runtime-recovery.css",
+      "bytes": 1024,
+      "status": 200
+    },
+    {
+      "t": 1358,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/runtime-recovery.mjs",
+      "bytes": 3513,
+      "status": 200
+    },
+    {
+      "t": 1362,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/saved-version.mjs",
+      "bytes": 4545,
+      "status": 200
+    },
+    {
+      "t": 1366,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/scan-model.mjs",
+      "bytes": 2438,
+      "status": 200
+    },
+    {
+      "t": 1369,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/scan-trace.mjs",
+      "bytes": 15443,
+      "status": 200
+    },
+    {
+      "t": 1372,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/softmax-model.mjs",
+      "bytes": 1841,
+      "status": 200
+    },
+    {
+      "t": 1375,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/softmax-trace.mjs",
+      "bytes": 17101,
+      "status": 200
+    },
+    {
+      "t": 1379,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/source-migration.mjs",
+      "bytes": 734,
+      "status": 200
+    },
+    {
+      "t": 1382,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/starters.json",
+      "bytes": 12877,
+      "status": 200
+    },
+    {
+      "t": 1386,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/stencil-model.mjs",
+      "bytes": 2361,
+      "status": 200
+    },
+    {
+      "t": 1389,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/stencil-trace.mjs",
+      "bytes": 16052,
+      "status": 200
+    },
+    {
+      "t": 1392,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/step-controller.mjs",
+      "bytes": 1632,
+      "status": 200
+    },
+    {
+      "t": 1395,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/styles.css",
+      "bytes": 64516,
+      "status": 200
+    },
+    {
+      "t": 1400,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/sync-debug-model.mjs",
+      "bytes": 2646,
+      "status": 200
+    },
+    {
+      "t": 1403,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/sync-debug-trace.mjs",
+      "bytes": 11869,
+      "status": 200
+    },
+    {
+      "t": 1408,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/thread-map-model.mjs",
+      "bytes": 4620,
+      "status": 200
+    },
+    {
+      "t": 1411,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/thread-mapper.mjs",
+      "bytes": 16156,
+      "status": 200
+    },
+    {
+      "t": 1414,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/tiled-transpose-model.mjs",
+      "bytes": 1395,
+      "status": 200
+    },
+    {
+      "t": 1417,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/tiled-transpose.mjs",
+      "bytes": 21100,
+      "status": 200
+    },
+    {
+      "t": 1420,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/transfer-model.mjs",
+      "bytes": 3377,
+      "status": 200
+    },
+    {
+      "t": 1423,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/transfer-trace.mjs",
+      "bytes": 14724,
+      "status": 200
+    },
+    {
+      "t": 1426,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/visual-selection.mjs",
+      "bytes": 3307,
+      "status": 200
+    },
+    {
+      "t": 1429,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/walkthroughs.mjs",
+      "bytes": 24419,
+      "status": 200
+    },
+    {
+      "t": 1491,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/compile_kernel.py",
+      "bytes": 8167,
+      "status": 200
+    },
+    {
+      "t": 1524,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/editor.LICENSE.txt",
+      "bytes": 21760,
+      "status": 200
+    },
+    {
+      "t": 1561,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/fonts/README.txt",
+      "bytes": 499,
+      "status": 200
+    },
+    {
+      "t": 1568,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/fonts/ibmplexmono-OFL.txt",
+      "bytes": 4456,
+      "status": 200
+    },
+    {
+      "t": 1575,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/fonts/ibmplexsans-OFL.txt",
+      "bytes": 4456,
+      "status": 200
+    },
+    {
+      "t": 1586,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/fonts/plex-mono-600.woff2",
+      "bytes": 15620,
+      "status": 200
+    },
+    {
+      "t": 1608,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/gpgpu-device.mjs",
+      "bytes": 8405,
+      "status": 200
+    },
+    {
+      "t": 1618,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/gpu/cuda-python-investigations.zip",
+      "bytes": 13590,
+      "status": 200
+    },
+    {
+      "t": 1624,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/gpu/requirements.txt",
+      "bytes": 46,
+      "status": 200
+    },
+    {
+      "t": 1645,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/header-controls.LICENSE.txt",
+      "bytes": 11357,
+      "status": 200
+    },
+    {
+      "t": 1677,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/icons/material/LICENSE.txt",
+      "bytes": 11357,
+      "status": 200
+    },
+    {
+      "t": 1685,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/icons/material/README.md",
+      "bytes": 214,
+      "status": 200
+    },
+    {
+      "t": 1692,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/icons/material/check.svg",
+      "bytes": 300,
+      "status": 200
+    },
+    {
+      "t": 1698,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/icons/material/chevron_right.svg",
+      "bytes": 309,
+      "status": 200
+    },
+    {
+      "t": 1705,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/icons/material/expand_more.svg",
+      "bytes": 313,
+      "status": 200
+    },
+    {
+      "t": 1712,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/icons/material/explore.svg",
+      "bytes": 608,
+      "status": 200
+    },
+    {
+      "t": 1718,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/icons/material/memory.svg",
+      "bytes": 853,
+      "status": 200
+    },
+    {
+      "t": 1726,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/icons/material/menu_book.svg",
+      "bytes": 1138,
+      "status": 200
+    },
+    {
+      "t": 1731,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/icons/material/play_circle.svg",
+      "bytes": 485,
+      "status": 200
+    },
+    {
+      "t": 1738,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/icons/material/science.svg",
+      "bytes": 345,
+      "status": 200
+    },
+    {
+      "t": 1744,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/icons/material/smart_display.svg",
+      "bytes": 346,
+      "status": 200
+    },
+    {
+      "t": 1751,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/icons/material/terminal.svg",
+      "bytes": 502,
+      "status": 200
+    },
+    {
+      "t": 1805,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media-range.mjs",
+      "bytes": 1221,
+      "status": 200
+    },
+    {
+      "t": 1812,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/coalescing/captions.vtt",
+      "bytes": 1159,
+      "status": 200
+    },
+    {
+      "t": 1820,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/coalescing/poster.webp",
+      "bytes": 16562,
+      "status": 200
+    },
+    {
+      "t": 1828,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/coalescing/walkthrough.mp4",
+      "bytes": 2288846,
+      "status": 200,
+      "fault": "headers"
+    },
+    {
+      "t": 17671,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/coalescing/walkthrough.mp4",
+      "bytes": 2288846,
+      "status": 200
+    },
+    {
+      "t": 17731,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/divergence/captions.vtt",
+      "bytes": 918,
+      "status": 200
+    },
+    {
+      "t": 17738,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/divergence/poster.webp",
+      "bytes": 18042,
+      "status": 200
+    },
+    {
+      "t": 17748,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/divergence/walkthrough.mp4",
+      "bytes": 1749376,
+      "status": 200
+    },
+    {
+      "t": 17778,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/fusion/captions.vtt",
+      "bytes": 728,
+      "status": 200
+    },
+    {
+      "t": 17786,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/fusion/poster.webp",
+      "bytes": 10080,
+      "status": 200
+    },
+    {
+      "t": 17795,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/fusion/walkthrough.mp4",
+      "bytes": 1236925,
+      "status": 200
+    },
+    {
+      "t": 17824,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/gather/captions.vtt",
+      "bytes": 660,
+      "status": 200
+    },
+    {
+      "t": 17831,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/gather/poster.webp",
+      "bytes": 10904,
+      "status": 200
+    },
+    {
+      "t": 17840,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/gather/walkthrough.mp4",
+      "bytes": 1088769,
+      "status": 200
+    },
+    {
+      "t": 17863,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/histogram/captions.vtt",
+      "bytes": 785,
+      "status": 200
+    },
+    {
+      "t": 17870,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/histogram/poster.webp",
+      "bytes": 13652,
+      "status": 200
+    },
+    {
+      "t": 17879,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/histogram/walkthrough.mp4",
+      "bytes": 1474055,
+      "status": 200
+    },
+    {
+      "t": 17919,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/matmul/captions.vtt",
+      "bytes": 713,
+      "status": 200
+    },
+    {
+      "t": 17924,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/matmul/poster.webp",
+      "bytes": 12400,
+      "status": 200
+    },
+    {
+      "t": 17936,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/matmul/walkthrough.mp4",
+      "bytes": 1220270,
+      "status": 200
+    },
+    {
+      "t": 17963,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/precision/captions.vtt",
+      "bytes": 690,
+      "status": 200
+    },
+    {
+      "t": 17970,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/precision/poster.webp",
+      "bytes": 10436,
+      "status": 200
+    },
+    {
+      "t": 17986,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/precision/walkthrough.mp4",
+      "bytes": 1140037,
+      "status": 200
+    },
+    {
+      "t": 18020,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/reduction/captions.vtt",
+      "bytes": 886,
+      "status": 200
+    },
+    {
+      "t": 18026,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/reduction/poster.webp",
+      "bytes": 13796,
+      "status": 200
+    },
+    {
+      "t": 18037,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/reduction/walkthrough.mp4",
+      "bytes": 1716773,
+      "status": 200
+    },
+    {
+      "t": 18086,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/scan/captions.vtt",
+      "bytes": 833,
+      "status": 200
+    },
+    {
+      "t": 18092,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/scan/poster.webp",
+      "bytes": 13568,
+      "status": 200
+    },
+    {
+      "t": 18100,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/scan/walkthrough.mp4",
+      "bytes": 1668611,
+      "status": 200
+    },
+    {
+      "t": 18136,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/softmax/captions.vtt",
+      "bytes": 598,
+      "status": 200
+    },
+    {
+      "t": 18142,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/softmax/poster.webp",
+      "bytes": 10356,
+      "status": 200
+    },
+    {
+      "t": 18151,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/softmax/walkthrough.mp4",
+      "bytes": 1156164,
+      "status": 200
+    },
+    {
+      "t": 18180,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/stencil/captions.vtt",
+      "bytes": 601,
+      "status": 200
+    },
+    {
+      "t": 18187,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/stencil/poster.webp",
+      "bytes": 14608,
+      "status": 200
+    },
+    {
+      "t": 18196,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/stencil/walkthrough.mp4",
+      "bytes": 1113799,
+      "status": 200
+    },
+    {
+      "t": 18225,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/sync-debug/captions.vtt",
+      "bytes": 621,
+      "status": 200
+    },
+    {
+      "t": 18231,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/sync-debug/poster.webp",
+      "bytes": 12710,
+      "status": 200
+    },
+    {
+      "t": 18240,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/sync-debug/walkthrough.mp4",
+      "bytes": 1156224,
+      "status": 200
+    },
+    {
+      "t": 18272,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/tiled-transpose/captions.vtt",
+      "bytes": 549,
+      "status": 200
+    },
+    {
+      "t": 18278,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/tiled-transpose/poster.webp",
+      "bytes": 11412,
+      "status": 200
+    },
+    {
+      "t": 18285,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/tiled-transpose/walkthrough.mp4",
+      "bytes": 1079960,
+      "status": 200
+    },
+    {
+      "t": 18309,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/transfers/captions.vtt",
+      "bytes": 900,
+      "status": 200
+    },
+    {
+      "t": 18315,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/transfers/poster.webp",
+      "bytes": 9660,
+      "status": 200
+    },
+    {
+      "t": 18325,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/transfers/walkthrough.mp4",
+      "bytes": 1632440,
+      "status": 200
+    },
+    {
+      "t": 18400,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/run-worker.mjs",
+      "bytes": 2983,
+      "status": 200
+    },
+    {
+      "t": 18406,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/runner_host.py",
+      "bytes": 6178,
+      "status": 200
+    },
+    {
+      "t": 18417,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/runtime/gpgpu-sim-LICENSE.txt",
+      "bytes": 65526,
+      "status": 200
+    },
+    {
+      "t": 18423,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/runtime/gpgpu-sim.mjs",
+      "bytes": 163633,
+      "status": 200
+    },
+    {
+      "t": 18430,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/runtime/gpgpu-sim.wasm",
+      "bytes": 2984982,
+      "status": 200
+    },
+    {
+      "t": 18501,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/runtime/llvmlite.zip",
+      "bytes": 37999,
+      "status": 200
+    },
+    {
+      "t": 18511,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/runtime/numba-0.68.1-cp312-cp312-pyodide_2024_0_wasm32.whl",
+      "bytes": 2694277,
+      "status": 200
+    },
+    {
+      "t": 18569,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/runtime/numpy-2.0.2-cp312-cp312-pyodide_2024_0_wasm32.whl",
+      "bytes": 3061133,
+      "status": 200
+    },
+    {
+      "t": 18625,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/runtime/nvptx.mjs",
+      "bytes": 70664,
+      "status": 200
+    },
+    {
+      "t": 18641,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/runtime/nvptx.wasm",
+      "bytes": 13330610,
+      "status": 200
+    },
+    {
+      "t": 18935,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/runtime/pyodide-LICENSE.txt",
+      "bytes": 16725,
+      "status": 200
+    },
+    {
+      "t": 18942,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/runtime/pyodide-lock.json",
+      "bytes": 112205,
+      "status": 200
+    },
+    {
+      "t": 18962,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/runtime/pyodide.asm.js",
+      "bytes": 1255688,
+      "status": 200
+    },
+    {
+      "t": 19010,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/runtime/pyodide.asm.wasm",
+      "bytes": 10105545,
+      "status": 200
+    },
+    {
+      "t": 19180,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/runtime/pyodide.mjs",
+      "bytes": 13887,
+      "status": 200
+    },
+    {
+      "t": 19190,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/runtime/python_stdlib.zip",
+      "bytes": 2360737,
+      "status": 200
+    },
+    {
+      "t": 19281,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/wasm-compiler.mjs",
+      "bytes": 4134,
+      "status": 200
+    },
+    {
+      "t": 19287,
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/wasm-numba.py",
+      "bytes": 6368,
+      "status": 200
+    }
+  ],
+  "states": [
+    {
+      "t": 1230,
+      "label": "Checking files",
+      "status": "Up to date online. Not saved for offline use.",
+      "progress": "",
+      "bar": 0,
+      "total": 1,
+      "notice": "Completed files are kept. Return here to resume if your browser pauses the download.",
+      "error": "",
+      "downloadButtonVisible": true,
+      "downloadButtonDisabled": false,
+      "job": null,
+      "cacheCount": 0,
+      "nativeState": null,
+      "backgroundFetch": false,
+      "online": true,
+      "visibility": "visible",
+      "release": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2"
+    },
+    {
+      "t": 3276,
+      "label": "Checking files",
+      "status": "Downloading course",
+      "progress": "1.2 MB of 57.7 MB checked",
+      "bar": 1163710,
+      "total": 57704022,
+      "notice": "Completed files are kept. Return here to resume if your browser pauses the download.",
+      "error": "",
+      "downloadButtonVisible": false,
+      "downloadButtonDisabled": true,
+      "job": {
+        "id": "cuda-python-lab-8ee6491b-9872-432a-8637-dc931c7d69b2",
+        "release": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2",
+        "running": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2",
+        "mode": "offline",
+        "save": true,
+        "wanted": true,
+        "state": "foreground",
+        "started": 1796198811509,
+        "bytes": 1163710,
+        "cachedBytes": 0,
+        "total": 57704022,
+        "error": null
+      },
+      "cacheCount": 109,
+      "nativeState": null,
+      "backgroundFetch": false,
+      "online": true,
+      "visibility": "visible",
+      "release": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2"
+    },
+    {
+      "t": 5302,
+      "label": "Checking files",
+      "status": "Downloading course",
+      "progress": "1.2 MB of 57.7 MB checked",
+      "bar": 1163710,
+      "total": 57704022,
+      "notice": "Completed files are kept. Return here to resume if your browser pauses the download.",
+      "error": "",
+      "downloadButtonVisible": false,
+      "downloadButtonDisabled": true,
+      "job": {
+        "id": "cuda-python-lab-8ee6491b-9872-432a-8637-dc931c7d69b2",
+        "release": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2",
+        "running": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2",
+        "mode": "offline",
+        "save": true,
+        "wanted": true,
+        "state": "foreground",
+        "started": 1796198811509,
+        "bytes": 1163710,
+        "cachedBytes": 0,
+        "total": 57704022,
+        "error": null
+      },
+      "cacheCount": 109,
+      "nativeState": null,
+      "backgroundFetch": false,
+      "online": true,
+      "visibility": "visible",
+      "release": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2"
+    },
+    {
+      "t": 7310,
+      "label": "Checking files",
+      "status": "Downloading course",
+      "progress": "1.2 MB of 57.7 MB checked",
+      "bar": 1163710,
+      "total": 57704022,
+      "notice": "Completed files are kept. Return here to resume if your browser pauses the download.",
+      "error": "",
+      "downloadButtonVisible": false,
+      "downloadButtonDisabled": true,
+      "job": {
+        "id": "cuda-python-lab-8ee6491b-9872-432a-8637-dc931c7d69b2",
+        "release": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2",
+        "running": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2",
+        "mode": "offline",
+        "save": true,
+        "wanted": true,
+        "state": "foreground",
+        "started": 1796198811509,
+        "bytes": 1163710,
+        "cachedBytes": 0,
+        "total": 57704022,
+        "error": null
+      },
+      "cacheCount": 109,
+      "nativeState": null,
+      "backgroundFetch": false,
+      "online": true,
+      "visibility": "visible",
+      "release": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2"
+    },
+    {
+      "t": 9318,
+      "label": "Checking files",
+      "status": "Downloading course",
+      "progress": "1.2 MB of 57.7 MB checked",
+      "bar": 1163710,
+      "total": 57704022,
+      "notice": "Completed files are kept. Return here to resume if your browser pauses the download.",
+      "error": "",
+      "downloadButtonVisible": false,
+      "downloadButtonDisabled": true,
+      "job": {
+        "id": "cuda-python-lab-8ee6491b-9872-432a-8637-dc931c7d69b2",
+        "release": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2",
+        "running": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2",
+        "mode": "offline",
+        "save": true,
+        "wanted": true,
+        "state": "foreground",
+        "started": 1796198811509,
+        "bytes": 1163710,
+        "cachedBytes": 0,
+        "total": 57704022,
+        "error": null
+      },
+      "cacheCount": 109,
+      "nativeState": null,
+      "backgroundFetch": false,
+      "online": true,
+      "visibility": "visible",
+      "release": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2"
+    },
+    {
+      "t": 11327,
+      "label": "Checking files",
+      "status": "Downloading course",
+      "progress": "1.2 MB of 57.7 MB checked",
+      "bar": 1163710,
+      "total": 57704022,
+      "notice": "Completed files are kept. Return here to resume if your browser pauses the download.",
+      "error": "",
+      "downloadButtonVisible": false,
+      "downloadButtonDisabled": true,
+      "job": {
+        "id": "cuda-python-lab-8ee6491b-9872-432a-8637-dc931c7d69b2",
+        "release": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2",
+        "running": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2",
+        "mode": "offline",
+        "save": true,
+        "wanted": true,
+        "state": "foreground",
+        "started": 1796198811509,
+        "bytes": 1163710,
+        "cachedBytes": 0,
+        "total": 57704022,
+        "error": null
+      },
+      "cacheCount": 109,
+      "nativeState": null,
+      "backgroundFetch": false,
+      "online": true,
+      "visibility": "visible",
+      "release": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2"
+    },
+    {
+      "t": 13336,
+      "label": "Checking files",
+      "status": "Downloading course",
+      "progress": "1.2 MB of 57.7 MB checked",
+      "bar": 1163710,
+      "total": 57704022,
+      "notice": "Completed files are kept. Return here to resume if your browser pauses the download.",
+      "error": "",
+      "downloadButtonVisible": false,
+      "downloadButtonDisabled": true,
+      "job": {
+        "id": "cuda-python-lab-8ee6491b-9872-432a-8637-dc931c7d69b2",
+        "release": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2",
+        "running": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2",
+        "mode": "offline",
+        "save": true,
+        "wanted": true,
+        "state": "foreground",
+        "started": 1796198811509,
+        "bytes": 1163710,
+        "cachedBytes": 0,
+        "total": 57704022,
+        "error": null
+      },
+      "cacheCount": 109,
+      "nativeState": null,
+      "backgroundFetch": false,
+      "online": true,
+      "visibility": "visible",
+      "release": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2"
+    },
+    {
+      "t": 15345,
+      "label": "Checking files",
+      "status": "Downloading course",
+      "progress": "1.2 MB of 57.7 MB checked",
+      "bar": 1163710,
+      "total": 57704022,
+      "notice": "Completed files are kept. Return here to resume if your browser pauses the download.",
+      "error": "",
+      "downloadButtonVisible": false,
+      "downloadButtonDisabled": true,
+      "job": {
+        "id": "cuda-python-lab-8ee6491b-9872-432a-8637-dc931c7d69b2",
+        "release": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2",
+        "running": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2",
+        "mode": "offline",
+        "save": true,
+        "wanted": true,
+        "state": "foreground",
+        "started": 1796198811509,
+        "bytes": 1163710,
+        "cachedBytes": 0,
+        "total": 57704022,
+        "error": null
+      },
+      "cacheCount": 109,
+      "nativeState": null,
+      "backgroundFetch": false,
+      "online": true,
+      "visibility": "visible",
+      "release": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2"
+    },
+    {
+      "t": 17353,
+      "label": "Checking files",
+      "status": "Download paused",
+      "progress": "1.2 MB of 57.7 MB checked",
+      "bar": 1163710,
+      "total": 57704022,
+      "notice": "",
+      "error": "signal timed out",
+      "downloadButtonVisible": true,
+      "downloadButtonDisabled": false,
+      "job": {
+        "id": "cuda-python-lab-8ee6491b-9872-432a-8637-dc931c7d69b2",
+        "release": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2",
+        "running": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2",
+        "mode": "offline",
+        "save": true,
+        "wanted": true,
+        "state": "paused",
+        "started": 1796198811509,
+        "bytes": 1163710,
+        "cachedBytes": 0,
+        "total": 57704022,
+        "error": "Download paused. Completed files are kept. Reconnect or return to resume."
+      },
+      "cacheCount": 109,
+      "nativeState": null,
+      "backgroundFetch": false,
+      "online": true,
+      "visibility": "visible",
+      "release": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2"
+    },
+    {
+      "t": 17386,
+      "label": "Checking files",
+      "status": "Download paused",
+      "progress": "1.2 MB of 57.7 MB checked",
+      "bar": 1163710,
+      "total": 57704022,
+      "notice": "",
+      "error": "signal timed out",
+      "downloadButtonVisible": true,
+      "downloadButtonDisabled": false,
+      "job": {
+        "id": "cuda-python-lab-8ee6491b-9872-432a-8637-dc931c7d69b2",
+        "release": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2",
+        "running": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2",
+        "mode": "offline",
+        "save": true,
+        "wanted": true,
+        "state": "paused",
+        "started": 1796198811509,
+        "bytes": 1163710,
+        "cachedBytes": 0,
+        "total": 57704022,
+        "error": "Download paused. Completed files are kept. Reconnect or return to resume."
+      },
+      "cacheCount": 109,
+      "nativeState": null,
+      "backgroundFetch": false,
+      "online": true,
+      "visibility": "visible",
+      "release": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2"
+    },
+    {
+      "t": 19733,
+      "label": "Checking files",
+      "status": "Up to date. Downloaded and ready to use offline.",
+      "progress": "57.7 MB of 57.7 MB checked",
+      "bar": 57704022,
+      "total": 57704022,
+      "notice": "Completed files are kept. Return here to resume if your browser pauses the download.",
+      "error": "",
+      "downloadButtonVisible": false,
+      "downloadButtonDisabled": false,
+      "job": {
+        "id": "cuda-python-lab-0602d555-6eb6-49bb-912d-97d794d8feec",
+        "release": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2",
+        "running": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2",
+        "mode": "offline",
+        "save": true,
+        "wanted": false,
+        "state": "ready",
+        "started": 1796198827507,
+        "bytes": 57704022,
+        "cachedBytes": 0,
+        "total": 57704022,
+        "error": null
+      },
+      "cacheCount": 167,
+      "nativeState": null,
+      "backgroundFetch": false,
+      "online": true,
+      "visibility": "visible",
+      "release": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2"
+    }
+  ],
+  "events": [
+    {
+      "t": 16827,
+      "type": "headers-request-closed",
+      "path": "releases/a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2/media/coalescing/walkthrough.mp4"
+    },
+    {
+      "t": 20054,
+      "type": "offline-reload",
+      "prediction": "P0 diagnostic: saved work survives retry",
+      "release": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2"
+    }
+  ]
+}
