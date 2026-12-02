@@ -30,6 +30,20 @@ test("tile accumulator: literal nonzero starting matrix and independent full res
  assert.deepEqual(chapters.mma.expected(g).oracle.out,[[22,2],[8,-8]]);
  assert.deepEqual(chapters.mma.expected(held).oracle.out,[[0,4,-2],[8,9,1],[16,0,9]]);
 });
+test("MMA uses three device matrices and an owned in-place accumulator",()=>{
+ for(const fixture of chapters.mma.fixtures){
+  const f={...fixture,lab:"mma"};
+  const source=program(f),blank=blankProgram(f),negative=Boolean(f.counterexample);
+  assert.equal((source.match(/cuda\.to_device\(/g)||[]).length,3);
+  assert.ok(source.includes("def mma_scalar(a, b, out, m, kdim, n):"));
+  assert.ok(source.includes("out = cuda.to_device(np.array(C, dtype=np.float32))"));
+  assert.ok(source.includes("mma_scalar[(M*N+7)//8, 8](a, b, out, M, K, N)"));
+  assert.ok(source.includes(negative?"acc = 0.0":"acc = out[row, col]"));
+  assert.ok(blank.includes("out = cuda.to_device(np.array(C, dtype=np.float32))"));
+  assert.ok(source.includes("out[row, col] = acc"));
+  assert.equal(close(f.c,expected(f).oracle.out),false,"blank initial C must not pass full reference");
+ }
+});
 test("GEMM source-level counts and partial pair store",()=>{
  assert.deepEqual(counts(2,3,3).map(x=>[x["Useful FLOPs"],x["A requests"],x["B requests"]]),[[36,18,18],[36,12,18]]);
  assert.deepEqual(counts(2,3,4).map(x=>x["A requests"]),[24,12]);
