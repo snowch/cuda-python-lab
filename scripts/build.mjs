@@ -8,6 +8,7 @@ import { execFileSync } from "node:child_process";
 import { buildOffline } from "./offline.mjs";
 import {retainPublishedReleases} from './retain-releases.mjs';
 import { lessons, modules } from "../src/course.mjs";
+import {buildMasteryCatalog} from "../src/mastery-catalog-build.mjs";
 
 const root = new URL("../", import.meta.url);
 const src = new URL("src/", root);
@@ -22,7 +23,7 @@ for (const directory of ["", "gpu/", "runtime/"]) {
   await mkdir(new URL(directory, dist), { recursive: true });
 }
 await Promise.all(
-  ["index.html", "app.mjs", "styles.css", "runtime-recovery.mjs", "runtime-recovery.css", "home-architecture.mjs", "home-architecture.css", "course.mjs", "diagrams.mjs", "host-program.mjs", "notebook.mjs", "walkthroughs.mjs",
+  ["index.html", "app.mjs", "mastery.mjs", "styles.css", "runtime-recovery.mjs", "runtime-recovery.css", "home-architecture.mjs", "home-architecture.css", "course.mjs", "diagrams.mjs", "host-program.mjs", "notebook.mjs", "walkthroughs.mjs",
     "code-runner.mjs", "code-runner-host.mjs", "code-runner-settings.mjs", "code-runner.css", "app-status.css", "offline.mjs", "header-controls.mjs", "header-controls.LICENSE.txt", "release-contract.mjs", "release-metadata.mjs", "media-range.mjs", "experiment-state.mjs", "learner-work.mjs", "saved-version.mjs", "guided-experiments.mjs", "guided-panel.mjs", "thread-map-model.mjs", "thread-mapper.mjs", "cuda-inspector.mjs", "launch-observation.mjs", "execution-trace.mjs", "execution-timeline.mjs", "execution-timeline.css", "grid-stride-model.mjs", "grid-stride-map.mjs", "divergence-model.mjs", "divergence.mjs", "reduction-model.mjs", "reduction-trace.mjs", "histogram-model.mjs", "histogram.mjs", "scan-model.mjs", "scan-trace.mjs", "tiled-transpose-model.mjs", "tiled-transpose.mjs", "matmul-model.mjs", "matmul-trace.mjs", "softmax-model.mjs", "softmax-trace.mjs", "gather-model.mjs", "gather-trace.mjs", "fusion-trace.mjs", "stencil-model.mjs", "stencil-trace.mjs", "precision-model.mjs", "precision-trace.mjs", "sync-debug-model.mjs", "sync-debug-trace.mjs", "coalescing-model.mjs", "coalescing.mjs", "transfer-model.mjs", "transfer-trace.mjs", "first-value-model.mjs", "first-value-trace.mjs", "first-value.css", "step-controller.mjs", "visual-selection.mjs", "source-migration.mjs", "compiler-lab.mjs", "material-symbols.mjs", "material-symbols.css", "lesson-resources.mjs", "media-durations.mjs", "browser-runner.mjs", "run-worker.mjs", "wasm-compiler.mjs", "wasm-numba.py", "gpgpu-device.mjs", "runner_host.py"]
     .map((name) => cp(new URL(name, src), new URL(name, dist))),
 );
@@ -114,7 +115,10 @@ await writeFile(new URL("notebook-support.mjs",dist), "export default " + JSON.s
 const starters = Object.fromEntries(await Promise.all(slugs.map(async (slug) => [
   slug, await readFile(new URL(`kernels/${slug}.py`, src), "utf8"),
 ])));
-await writeFile(new URL("starters.json", dist), JSON.stringify(starters));
+const masteryLessons=await buildMasteryCatalog();
+const masteryModule={title:"Part 1 independent practice",description:"After the core lessons, write and test your own kernels. Each case keeps its own full program.",lessons:Object.keys(masteryLessons)};
+await writeFile(new URL("mastery-catalog.mjs",dist),'export const masteryLessons='+JSON.stringify(masteryLessons)+';\nexport const masteryModule='+JSON.stringify(masteryModule)+';\n');
+await writeFile(new URL("starters.json", dist), JSON.stringify({...starters,...Object.fromEntries(Object.entries(masteryLessons).map(([slug,lesson])=>[slug,lesson.cases[0].program]))}));
 
 const gpuFiles = ["requirements.txt", "profile_workloads.py", "debug_workloads.py", "INVESTIGATIONS.md"];
 const archive = Object.fromEntries(await Promise.all(gpuFiles.map(async (name) => [
@@ -126,7 +130,7 @@ for (const [slug, source] of Object.entries(starters)) {
 
 await writeFile(new URL("gpu/requirements.txt", dist), archive["requirements.txt"]);
 await writeFile(new URL("gpu/cuda-python-investigations.zip", dist), zipSync(archive,archiveOptions));
-console.log(`Built ${slugs.length} lessons in ${fileURLToPath(dist)}`);
+console.log(`Built ${slugs.length} core lessons and ${Object.keys(masteryLessons).length} independent practice labs in ${fileURLToPath(dist)}`);
 
 let identity = {commit:null,date:null};
 let version = '<span class="build-info">Development build</span>';

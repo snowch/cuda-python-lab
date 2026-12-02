@@ -21,6 +21,10 @@ export const edits = {
   halo: ['tile[0] = values[i - 1] if i > 0 else 0.0', 'tile[0] = 0.0'],
   regroup: ['a[i] + b[i]', 'a[i] + c[i]', 'first + c[i]', 'first + b[i]'],
   sentinel: ['else -1', 'else -9'],
+  masteryFloor: ["blocks = ((cols + 1) // 2, (rows + 1) // 2)", "blocks = (cols // 2, (rows + 1) // 2)"],
+  masteryShort: ["blocks = (n + 1) // 2", "blocks = 1"],
+  masteryPoison: ["out = cuda.to_device(np.zeros(n, dtype=np.int32))", "out = cuda.to_device(np.full(n, -9999, dtype=np.int32))"],
+  masteryOverlap: ["stride = cuda.gridDim.x * cuda.blockDim.x", "stride = cuda.blockDim.x"],
   bypass: ['if use_temp:', 'if False:'],
 };
 
@@ -43,6 +47,12 @@ function phase(step, id, fixture, title, evidence, options = {}) {
 }
 const read = {kind:'reason'};
 export const guides = {
+  'mastery-rectangular':[
+    phase(1,'worked','worked','Predict the rectangular output','Check row 2, column 4 and every value.',{instruction:'Predict the output at row 2, column 4, then run and compare the full matrix.'}),
+    phase(2,'floor','floor-grid','Expose a missing column','Inspect the final column after the safe under-launch.',{instruction:'Change blocks = ((cols + 1) // 2, (rows + 1) // 2) to blocks = (cols // 2, (rows + 1) // 2). Predict the missing column.',after:['masteryFloor'],anchor:'blocks ='}),
+    phase(3,'tall','held-out-tall','Write your own rectangular kernel','Run your submission and compare the full array.',{instruction:'The kernel is blank. Write a guarded operation for the tall matrix; preserve the supplied host.'}),
+    phase(3,'thin','held-out-thin','Test a thin rectangle','Compare every output and explain the extra threads.',{instruction:'The kernel is blank for this one-row case. Write your own guarded operation and run it.'}),
+  ],
   'first-value': [
     phase(1,'copy','one','Find the device copy','Read the argument to cuda.to_device in main().',{...read,anchor:'cuda.to_device(out_host)'}),
     phase(2,'run','one','Run the starter','Read the value printed by main() in the Console.'),

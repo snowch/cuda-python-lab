@@ -18,7 +18,7 @@ export function attachRunner(root, { getSource, getCase, filename, getResult=()=
     output.textContent=previous?.output??'';output.hidden=!output.textContent;
     ptx.textContent=previous?.ptx??'';ptxPanel.hidden=!ptx.textContent;
     status.classList.toggle('error',Boolean(result?.error||validationFailure));
-    status.textContent=validationFailure?'Program not run. '+validationFailure:loadFailure?loadFailure.status:result ? result.source===getSource() && (!result.caseId || result.caseId===getCase()) ? result.status : 'Previous run shown. Run the edited program to update the result.' : '';
+    status.textContent=validationFailure?'Program not run. '+validationFailure+(previous?.output?' Previous output belongs to an earlier run.':''):loadFailure?loadFailure.status:result ? result.source===getSource() && (!result.caseId || result.caseId===getCase()) ? result.status : 'Previous run shown. Run the edited program to update the result.' : '';
     recovery.hidden=!loadFailure;run.classList.toggle('primary',!loadFailure);
     root.querySelector('#runtime-error').textContent=loadFailure?.output??'';
     root.querySelector('#runtime-previous-note').hidden=!loadFailure||!saved?.output;

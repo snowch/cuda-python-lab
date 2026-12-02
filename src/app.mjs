@@ -188,7 +188,7 @@ const escape = (value) => String(value).replaceAll("&", "&amp;").replaceAll("<",
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 const number = (slug) => String(order.indexOf(slug) + 1).padStart(2, "0");
 const lessonURL = (slug) => `#lesson/${slug}`;
-const lessonLink = (slug) => `<a data-progress-lesson="${slug}" href="${lessonURL(slug)}">${escape(lessons[slug].title)}<span class="lesson-done" role="img" aria-label="Complete" ${state.completed[slug]?'':'hidden'}>${materialSymbol('check')}</span></a>`;
+const lessonLink = (slug) => `<a data-progress-lesson="${slug}" href="${lessonURL(slug)}">${escape(lessons[slug].title)}<span class="lesson-done" role="img" aria-label="${masteryLessons[slug]?'Reading complete':'Complete'}" ${state.completed[slug]?'':'hidden'}>${materialSymbol('check')}</span></a>`;
 const themeControl = document.querySelector("#theme");
 const prefersDark = matchMedia("(prefers-color-scheme: dark)");
 let themeChoice;
@@ -239,7 +239,7 @@ function updateNav(page) {
         <li><a class="lesson-link" href="${lessonURL(slug)}" ${page === slug ? 'aria-current="page"' : ""}>
           <span class="lesson-index">${number(slug)}</span>
           <span>${escape(lessons[slug].title)}</span>
-          ${state.completed[slug] ? '<span class="lesson-done" role="img" aria-label="Complete">'+materialSymbol('check')+'</span>' : ""}
+          ${state.completed[slug] ? '<span class="lesson-done" role="img" aria-label="'+(masteryLessons[slug]?'Reading complete':'Complete')+'">'+materialSymbol('check')+'</span>' : ""}
         </a></li>`).join("")}
       </ul>
     </section>`).join("");
@@ -856,7 +856,7 @@ function showLesson(slug) {
   });
   find("backup-work").onclick = exportLearnerWork;
   find("download-source").addEventListener("click", () => {
-    download(`${slug}.py`, migrateCudaImports(editor.source), "text/x-python");
+    download(`${slug}.py`, mastery ? editor.source : migrateCudaImports(editor.source), "text/x-python");
   });
   find("complete").addEventListener("change", () => {
     work.change(['completed',slug],find("complete").checked);

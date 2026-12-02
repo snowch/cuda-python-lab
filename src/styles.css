@@ -870,3 +870,14 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
 #fusion-threads { grid-template-columns:repeat(4,minmax(0,1fr)); }
 #fusion-threads button { padding:.35rem; text-align:center; }
 @media (min-width: 820px) { #fusion-threads { grid-template-columns:repeat(8,minmax(0,1fr)); } }
+
+/* Independent practice: compact logical cells, not a simulated hardware trace. */
+#mastery-coordinates { display:grid; gap:3px; max-width:27rem; }
+#mastery-coordinates button { min-height:44px; min-width:0; padding:.15rem; background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:5px; font:inherit; font-variant-numeric:tabular-nums; }
+#mastery-coordinates button[aria-pressed="true"] { outline:2px solid var(--accent); outline-offset:-2px; background:var(--accent-soft); font-weight:650; }
+#mastery-coordinates button:focus-visible { outline:3px solid var(--ink); outline-offset:1px; }
+#mastery-result-table { max-width:100%; }
+.mastery-instructions { overflow-wrap:anywhere; }
+#mastery-result-table table { table-layout:fixed; }
+#mastery-result-table th, #mastery-result-table td { white-space:normal; overflow-wrap:anywhere; padding:.3rem .25rem; }
+#mastery-result-table th:first-child, #mastery-result-table td:first-child { width:16%; }
