@@ -1,4 +1,6 @@
 import {fusionQuestion,fusionVariant} from './guided-experiments.mjs';
+import {renderPythonLines} from './editor.mjs';
+import {splitProgram} from './host-program.mjs';
 import {visualSelection} from './visual-selection.mjs';
 
 export const fusionMarkup=`<section class="value-trace fusion-trace" aria-labelledby="fusion-title">
@@ -8,6 +10,7 @@ export const fusionMarkup=`<section class="value-trace fusion-trace" aria-labell
   <p id="case-note" class="editor-note">Each case saves its host code and prediction. Kernel edits are shared.</p>
   <p id="fusion-identity" role="status"></p>
   <div id="fusion-model">
+    <pre class="worked-source" tabindex="0" aria-label="Current fusion kernel"><code id="fusion-code"></code></pre>
     <p>Select a launched thread to follow its input, temporary path and output. Count array operations requested by the source.</p>
     <div id="fusion-threads" class="precision-threads" role="group" aria-label="Select a launched thread"></div>
     <p id="fusion-path" role="status"></p>
@@ -29,13 +32,18 @@ export const fusionConsole='<p id="fusion-observed" role="status" hidden></p>';
 
 export function mountFusion({find,lesson,fixture,starter,source,runState}){
   const get=id=>find('fusion-'+id);
-  let program,config,kind,thread=0;
+  let program,config,kind,thread=0,lines=[];
   const selection=visualSelection(get('threads'),i=>{thread=i;draw();});
   function draw(){
     selection.refresh([thread]);
     const {n,alpha,use_temp}=config.scalars;
     const temporary=kind==='starter'&&use_temp!==0;
     const active=thread<n;
+    for(const line of lines){
+      const text=line.textContent.trim();
+      const used=text==='if i < n:'||active&&(text.startsWith('value = float32')||text.startsWith('if ')||text.startsWith('out[i]')||temporary&&(text.startsWith('temp[i]')||text==='value = temp[i]'));
+      line.classList.toggle('current-line',used);
+    }
     const {x,y}=config.buffers;
     const value=active?Math.fround(alpha*x.values[thread]+y.values[thread]):null;
     get('path').textContent=active?
@@ -56,6 +64,8 @@ export function mountFusion({find,lesson,fixture,starter,source,runState}){
       find('prediction-prompt').textContent=fusionQuestion(kind,lesson,config);
       if(kind){
         thread=0;
+        const code=get('code');code.replaceChildren();
+        lines=renderPythonLines(splitProgram(program).kernel.trimEnd(),code);
         get('threads').replaceChildren(...Array.from({length:config.blocks[0]*config.threads[0]},(_,i)=>{
           const b=document.createElement('button');b.type='button';b.dataset.index=i;b.textContent=`Thread ${i}`;return b;
         }));
