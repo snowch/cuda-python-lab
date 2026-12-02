@@ -9,7 +9,7 @@ export default {
   ],
   heading:'Predict cache hits, misses and eviction',
   prereqs:[['coalescing','Memory addresses and sectors'],['gather','Indexed reads']],
-  model:'<p>Direct mapped: predict the result of address 4 after 0 (one line). Next, 0 and 16 conflict in set 0. Compare Two-way at the same capacity, then Three lines. Inspect the reason, evicted line and slots.</p><div id="architecture-model"></div>',
+  model:'<p>Direct mapped: predict the result of address 4 after 0 (one line). Next, 0 and 16 conflict in set 0. Compare Two-way at the same capacity, then Three lines. Inspect the reason, evicted line and slots in set order (least to most recently used within a set).</p><div id="architecture-model"></div>',
   labels:{reuse:'Worked · repeated indices',distinct:'Compare · distinct indices',subtract:'Guided · subtract second read','held-out':'Independent · five index pairs'},
   question:'Predict each indexed sum and count the distinct indices in LEFT and RIGHT. Which arithmetic values should match?',
   explain:'The sequential model is not a concurrent GPU trace. Unique indices and browser elapsed time do not measure cache hit rates; a hit does not mean an instruction disappeared. Native comparison would hold workload and outputs fixed and sweep working set/stride with identified hardware counters.',

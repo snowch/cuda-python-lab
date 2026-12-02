@@ -5,7 +5,7 @@ export default {
   summary:'Compare ready warps in a small scheduling model, then run two equivalent integer sums.',
   intro:[
     'An SM (streaming multiprocessor) holds blocks. A warp groups up to 32 threads for instruction execution. Resident warps have resources assigned; eligible warps have a next instruction ready. An issued warp has been selected; a waiting warp cannot issue yet, and a completed warp has finished its instructions.',
-    'In the model, each warp issues a load, waits two intervening slots, then issues a dependent add. A load in slot 0 is ready in slot 3; round-robin chooses an eligible warp. One issue opportunity per slot is a teaching assumption, not a measured GPU cycle.'
+    'In the model, each warp issues a load, waits two intervening slots, then issues a dependent add. A load in slot 0 is ready in slot 3; round-robin chooses an eligible warp. Each row lists readiness at the start of a slot and that slot’s chosen instruction. One issue opportunity per slot is a teaching assumption, not a measured GPU cycle.'
   ],
   heading:'Predict eligible and unused issue slots',
   prereqs:[['vector-add','Threads and blocks'],['grid-stride','Indexing'],['divergence','Warps and branches']],

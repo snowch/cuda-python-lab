@@ -30,10 +30,11 @@ import {mountSavedReview} from "./saved-version.mjs";
 import {openLearnerWork, workKey} from "./learner-work.mjs";
 import { registerReadingState, savedReadingState, legacyReadingWork, clearLegacyReadingWork, restoreReadingState } from "./experiment-state.mjs";
 import { lessons as coreLessons, modules as coreModules } from "./course.mjs";
-import { masteryLessons, masteryModule } from "./mastery-catalog.mjs";
+import { masteryLessons, masteryModule, architectureLessons, architectureModule } from "./mastery-catalog.mjs";
+const practiceLessons={...masteryLessons,...architectureLessons};
 import { masteryMarkup, masteryPractical, masteryReference, masteryConsole, mountMastery, admitMastery, masteryNotebook } from "./mastery.mjs";
-const lessons={...coreLessons,...masteryLessons};
-const modules=[...coreModules,masteryModule];
+const lessons={...coreLessons,...practiceLessons};
+const modules=[...coreModules,masteryModule,architectureModule];
 import { diagrams } from "./diagrams.mjs";
 import { mountProgramEditor } from "./editor.mjs";
 import { joinProgram, programExcerpt, splitProgram, standaloneProgram } from "./host-program.mjs";
@@ -53,9 +54,9 @@ syncCourseNav();
 courseNav.addEventListener("toggle", syncCourseNav);
 courseContents.addEventListener('click',event=>{
   const link=event.target.closest('a');
-  if(link?.id==='mastery-contents-jump'){
+  if(link?.id==='mastery-contents-jump'||link?.id==='architecture-contents-jump'){
     event.preventDefault();
-    const heading=document.querySelector('#contents-mastery-title');
+    const heading=document.querySelector(link.id==='mastery-contents-jump'?'#contents-mastery-title':'#contents-architecture-title');
     heading.focus({preventScroll:true});
     heading.scrollIntoView({block:'start'});
     return;
@@ -195,7 +196,7 @@ const escape = (value) => String(value).replaceAll("&", "&amp;").replaceAll("<",
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 const number = (slug) => String(order.indexOf(slug) + 1).padStart(2, "0");
 const lessonURL = (slug) => `#lesson/${slug}`;
-const lessonLink = (slug) => `<a data-progress-lesson="${slug}" href="${lessonURL(slug)}">${escape(lessons[slug].title)}<span class="lesson-done" role="img" aria-label="${masteryLessons[slug]?'Reading complete':'Complete'}" ${state.completed[slug]?'':'hidden'}>${materialSymbol('check')}</span></a>`;
+const lessonLink = (slug) => `<a data-progress-lesson="${slug}" href="${lessonURL(slug)}">${escape(lessons[slug].title)}<span class="lesson-done" role="img" aria-label="${practiceLessons[slug]?'Reading complete':'Complete'}" ${state.completed[slug]?'':'hidden'}>${materialSymbol('check')}</span></a>`;
 const themeControl = document.querySelector("#theme");
 const prefersDark = matchMedia("(prefers-color-scheme: dark)");
 let themeChoice;
@@ -225,6 +226,7 @@ themeControl.addEventListener("click", () => {
 
 const sectionID=module=>"section-"+modules.indexOf(module);
 const masterySectionURL=()=> "#course/"+sectionID(masteryModule);
+const architectureSectionURL=()=> "#course/"+sectionID(architectureModule);
 function updateNav(page) {
   const module = modules.find((part) => part.lessons.includes(page));
   const current = lessons[page]?.title ?? { course: "Course outline", gpu: "Appendix A", compiler: "Compiler lab" }[page];
@@ -241,20 +243,24 @@ function updateNav(page) {
   });
   document.querySelector("#mastery-contents-jump").href=masterySectionURL();
   document.querySelector("#mastery-contents-jump").textContent=`Mastery labs — ${masteryModule.lessons.length} active`;
+  document.querySelector("#architecture-contents-jump").href=architectureSectionURL();
+  document.querySelector("#architecture-contents-jump").textContent=`Architecture foundations — ${architectureModule.lessons.length} active`;
   const focusedMastery=document.activeElement?.id==="contents-mastery-title";
+  const focusedArchitecture=document.activeElement?.id==="contents-architecture-title";
   const focusedHref=document.activeElement?.closest("#lesson-nav a")?.getAttribute("href");
   document.querySelector("#lesson-nav").innerHTML = modules.map((module) => `
-    <section class="nav-group" ${module===masteryModule?'id="contents-mastery" aria-labelledby="contents-mastery-title"':''}>
-      <h2 ${module===masteryModule?'id="contents-mastery-title" tabindex="-1"':''}>${escape(module.title)}</h2>
+    <section class="nav-group" ${module===masteryModule?'id="contents-mastery" aria-labelledby="contents-mastery-title"':module===architectureModule?'id="contents-architecture" aria-labelledby="contents-architecture-title"':''}>
+      <h2 ${module===masteryModule?'id="contents-mastery-title" tabindex="-1"':module===architectureModule?'id="contents-architecture-title" tabindex="-1"':''}>${escape(module.title)}</h2>
       <ul>${module.lessons.map((slug) => `
         <li><a class="lesson-link" href="${lessonURL(slug)}" ${page === slug ? 'aria-current="page"' : ""}>
           <span class="lesson-index">${number(slug)}</span>
           <span>${escape(lessons[slug].title)}</span>
-          ${state.completed[slug] ? '<span class="lesson-done" role="img" aria-label="'+(masteryLessons[slug]?'Reading complete':'Complete')+'">'+materialSymbol('check')+'</span>' : ""}
+          ${state.completed[slug] ? '<span class="lesson-done" role="img" aria-label="'+(practiceLessons[slug]?'Reading complete':'Complete')+'">'+materialSymbol('check')+'</span>' : ""}
         </a></li>`).join("")}
       </ul>
     </section>`).join("");
   if(focusedMastery)document.querySelector('#contents-mastery-title')?.focus({preventScroll:true});
+  if(focusedArchitecture)document.querySelector('#contents-architecture-title')?.focus({preventScroll:true});
   if(focusedHref)document.querySelector('#lesson-nav a[href="'+focusedHref+'"]')?.focus({preventScroll:true});
   for(const link of main.querySelectorAll('[data-progress-lesson]'))link.querySelector('.lesson-done').hidden=!state.completed[link.dataset.progressLesson];
 }
@@ -264,11 +270,11 @@ function showCourse() {
     <div class="course-home-opening"><div class="course-home-copy">
     <h1>CUDA Python Lab</h1>
     <p class="lead">Learn GPU programming with CUDA Python. Edit complete programs and run them with GPGPU-Sim in the browser or in a notebook on an NVIDIA GPU.</p>
-    <p><a id="mastery-outline-jump" class="button" href="${masterySectionURL()}">Jump to mastery labs (${masteryModule.lessons.length} active)</a></p>
+    <p><a id="mastery-outline-jump" class="button" href="${masterySectionURL()}">Jump to mastery labs (${masteryModule.lessons.length} active)</a> <a id="architecture-outline-jump" class="button" href="${architectureSectionURL()}">Jump to architecture foundations (${architectureModule.lessons.length} active)</a></p>
     <section class="reading course-start">
       <h2>Before you start</h2>
       <p>You’ll need to know how to read Python functions, loops, and array indices. The browser simulator needs no GPU or installation. For optional hardware experiments, use an NVIDIA GPU with Jupyter or a hosted GPU runtime such as Google Colab. Diagrams and recordings show how CUDA maps your code to hardware.</p>
-      <p>Start with twelve core labs, then continue with five follow-up labs on memory access, precision, synchronization, and tuning. Then put your skills together in seven independent mastery labs.</p>
+      <p>Start with twelve core labs, then continue with five follow-up labs on memory access, precision, synchronization, and tuning. Then put your skills together in seven independent mastery labs and three architecture foundations chapters.</p>
       <p><a href="#gpu">Appendix A</a> covers notebook setup, debugging, and profiling.</p>
       <a class="button primary" href="${lessonURL(order[0])}">Start the first lab</a>
     </section></div>${homeArchitecture('python')}</div>
@@ -281,7 +287,7 @@ function showCourse() {
         </ol>
       </section>`).join("")}
     </div>
-    <p class="credit">These seven mastery labs are available in this course release. Future roadmap parts are planned, not active. If using an older saved course, open App status and offline access to check for an update; apply the downloaded update or reload online without deleting your saved work.</p>
+    <p class="credit">These seven mastery labs and three architecture foundations chapters are available in this course release. Future roadmap parts are planned, not active. If using an older saved course, open App status and offline access to check for an update; apply the downloaded update or reload online without deleting your saved work.</p>
     <p class="credit"><a href="#compiler">Optional GPU lab · What happens at the first launch?</a></p>
     <p class="credit">Inspired by the predict, run, and explain activities in <a href="https://snowch.github.io/cuda-cpp-lab/v2/">CUDA C++ Lab</a>.</p>
   </div>`;
@@ -420,8 +426,8 @@ function showLesson(slug) {
   const precision = slug === 'precision';
   const syncDebug = slug === 'sync-debug';
   const fusion = slug === 'fusion';
-  const mastery = Boolean(masteryLessons[slug]);
-  const cooperative = slug==='mastery-hierarchical-reduction'||slug==='mastery-stable-compaction';
+  const mastery = Boolean(practiceLessons[slug]);
+  const cooperative = slug==='mastery-hierarchical-reduction'||slug==='mastery-stable-compaction'||Boolean(architectureLessons[slug]);
   const compactExperiment = mastery || reduction || histogram || scan || tiled || matmul || softmax || gather || stencil || precision || syncDebug || fusion;
   const localPrediction = divergence || compactExperiment;
   const mapped = vectorAdd || gridStride;

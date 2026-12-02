@@ -52,6 +52,7 @@ export function mountArchitectureModel(slug,root){
   mountModel(root,architectureContent[slug].lab);
   // The accepted model owns its step controls; tag groups for the existing
   // course style without replacing the model or its state/logic.
+  for(const button of root.querySelectorAll('button'))button.classList.add('button');
   root.querySelector('[aria-label="Model case"]').classList.add('architecture-model-choices');
   root.querySelector('[aria-label="Model steps"]').classList.add('architecture-model-steps');
 }

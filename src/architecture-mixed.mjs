@@ -5,7 +5,7 @@ export default {
   summary:'Predict input rounding and accumulator precision; run FP32 pairwise addition.',
   intro:[
     'Binary16 (FP16) uses a sign, five exponent and ten explicit fraction bits; FP32 uses eight exponent and 23 fraction bits. Near 1, adjacent FP16 numbers differ by 2⁻¹⁰; near 2048 they differ by 2. Halfway values round to the even low significand bit (ties-to-even). Finite FP16 values extend to ±65504, with subnormal values below 2⁻¹⁴.',
-    'An accumulator is a running total. Widening rounded inputs cannot recover lost bits; each addition may also round the accumulator. The model compares original FP32 inputs, FP16-rounded inputs with FP32 accumulation, and hypothetical FP16 accumulation.'
+    'An accumulator is a running total. Widening rounded inputs cannot recover lost bits; each addition may also round the accumulator. The model compares original FP32 inputs, FP16-rounded inputs with FP32 accumulation, and hypothetical FP16 accumulation. Actual pairwise addition uses FP32 device arrays; the browser FP16 allocation probe was rejected.'
   ],
   heading:'Predict input rounding and running totals',
   prereqs:[['precision','Floating-point addition'],['vector-add','One output per thread']],

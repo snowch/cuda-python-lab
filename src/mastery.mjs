@@ -1,9 +1,11 @@
 import {visualSelection} from './visual-selection.mjs';
+import {isArchitecture,architectureContent,admitArchitecture,mountArchitectureModel} from './mastery-architecture.mjs';
 import {isCooperative,admitCooperative,cooperativeArrays,shapeKey,dtypeKey,cooperativeContent,mountCooperativeModel} from './mastery-cooperative.mjs';
 import {isExtension,admitExtension,extensionFeedback,extensionContent,mountExtensionModel,budgetMarkup,mountBudget} from './mastery-extension.mjs';
 
-const practiceContent={...extensionContent,...cooperativeContent};
-const hasCustomContent=slug=>isExtension(slug)||isCooperative(slug);
+const practiceContent={...extensionContent,...cooperativeContent,...architectureContent};
+const taskFirst=slug=>isCooperative(slug)||isArchitecture(slug);
+const hasCustomContent=slug=>isExtension(slug)||taskFirst(slug);
 const rectangular=slug=>slug==='mastery-rectangular';
 const adversarial=slug=>slug==='mastery-adversarial';
 const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -91,6 +93,7 @@ function reference(input,matrix){
 // certificate for arbitrary CUDA programs.
 export function admitMastery(slug,fixture,source){
   const matrix=rectangular(slug),current=parts(source),original=parts(fixture.program);
+  if(isArchitecture(slug))return admitArchitecture(slug,fixture,source);
   if(isCooperative(slug))return admitCooperative(slug,fixture,source,current,original,bodyLines);
   if(isExtension(slug))return admitExtension(slug,fixture,source,current,original,{bodyLines,expressionSafe});
   if(!current||!original)return invalid('Keep the supplied imports, signatures and host program; restore the case if needed.');
@@ -135,7 +138,7 @@ function firstDifference(name,actual,expected){
 }
 function compareArray(fields,oracle,name,shapeKey,dtypeKey){
   if(!equal(fields[shapeKey],oracle[shapeKey]))return `${name} shape: expected ${JSON.stringify(oracle[shapeKey])}, actual ${JSON.stringify(fields[shapeKey])}.`;
-  if(fields[dtypeKey]!==oracle[dtypeKey])return `${name} dtype: expected int32, actual ${fields[dtypeKey]??'missing'}.`;
+  if(fields[dtypeKey]!==oracle[dtypeKey])return `${name} dtype: expected ${oracle[dtypeKey]}, actual ${fields[dtypeKey]??'missing'}.`;
   return firstDifference(name,fields[name],oracle[name]);
 }
 export function evaluateMastery(slug,fixture,source,result){
@@ -145,7 +148,7 @@ export function evaluateMastery(slug,fixture,source,result){
   const launchMatch=result.launchReport?.runId===result.runId&&Array.isArray(launches)&&launches.length===admitted.launches.length&&
     launches.every((l,i)=>l.ordinal===i+1&&l.kernel===admitted.launches[i].kernel&&equal(l.grid,admitted.launches[i].grid)&&equal(l.block,admitted.launches[i].block));
   const fields=consoleFields(result.output);
-  if(!fields||!launchMatch)return {passed:false,message:'Missing or mismatched observed launch or Console fields; no assessment.',fields:null};
+  if(!fields||!launchMatch||(isArchitecture(slug)&&!equal(Object.keys(fields).sort(),['dtype','out','shape'])))return {passed:false,message:'Missing or mismatched observed launch or Console fields; no assessment.',fields:null};
   const valueError=compareArray(fields,admitted.oracle,'out',shapeKey(slug,'out'),dtypeKey(slug,'out'));
   const intermediates=isCooperative(slug)?cooperativeArrays(slug).filter(name=>name!=='out').map(name=>({name,error:compareArray(fields,admitted.oracle,name,shapeKey(slug,name),dtypeKey(slug,name))})):[];
   const intermediatePass=intermediates.every(x=>!x.error);
@@ -171,17 +174,17 @@ const prereqs=slug=>hasCustomContent(slug)?practiceContent[slug].prereqs.map(([r
 export const masteryMarkup=slug=>`<section class="value-trace" aria-labelledby="mastery-title">
   <h2 id="mastery-title">${practiceContent[slug]?.heading??(rectangular(slug)?'Map a thread to an output cell':'Compare output values and visits')}</h2>
   <p>Prerequisites: ${prereqs(slug)}. <a href="#course">Course outline</a>.</p>
-  ${isCooperative(slug)?'':`<div id="${slug}-choice"></div><p id="case-note" class="editor-note">Each case keeps its own complete program and prediction.</p>`}
+  ${taskFirst(slug)?'':`<div id="${slug}-choice"></div><p id="case-note" class="editor-note">Each case keeps its own complete program and prediction.</p>`}
   <p id="mastery-identity"></p>
   <div id="mastery-model" hidden>
     ${practiceContent[slug]?.model??(rectangular(slug)?'<p id="mastery-launch-model"></p><p>Choose a global thread coordinate (x, y). The row is y and the column is x. The model describes the selected source and its logical launch.</p><div id="mastery-coordinates" role="group" aria-label="Select a global thread coordinate"></div><p id="mastery-coordinate" role="status"></p>':'<p>Follow the two launches in the source. The first writes values; the second independently increments visit counters. The diagnostic cannot establish the first kernel’s actual visits.</p>')}
   </div>
-  ${isCooperative(slug)?'':`<div id="mastery-challenge" hidden>
+  ${taskFirst(slug)?'':`<div id="mastery-challenge" hidden>
     <h3>Independent submission</h3>
     <p>${practiceContent[slug]?.challenge??(rectangular(slug)?'Implement out[row, col] = values[row, col] + 10 × row + col. Use cuda.grid(2) to choose column and row.':'Implement a guarded doubling kernel and a separate atomic visit-count kernel. Each valid output has one writer. Count each index once using a grid-stride loop.')}</p>
     <p>Keep the supplied signatures and input; make only the permitted launch edits for this case. The starter has blank kernel bodies. Use the allowed patterns below. The reproducible case is visible in this client-side exercise; its checks are not hidden or tamper-proof.</p>
   </div>`}
-  ${isCooperative(slug)?'':`<details id="mastery-supported" open><summary>Supported practice code and input limits</summary>
+  ${taskFirst(slug)?'':`<details id="mastery-supported" open><summary>Supported practice code and input limits</summary>
     <p>${practiceContent[slug]?.domain??'Use nonempty arrays, at most 16 entries on each axis, with integer values between −100 and 100. You may change the INPUT literal in worked and guided cases. Independent inputs are fixed. Keep the supplied Python imports, signatures and host apart from the exact guided launch/initialization edits.'}</p>
     <p>${practiceContent[slug]?.pattern??(rectangular(slug)?'Use two distinct variable names for cuda.grid(2), followed by one if testing both upper bounds with and. Inside that guard write the output cell indexed in row, column order. The right side may use the matching input cell, coordinate variables and integer arithmetic (use +, - and *; no powers).':'Use cuda.grid(1) with a named index, one if testing the upper bound, and one indexed output assignment inside that guard. The diagnostic accepts either a bounded range loop using grid or block width as stride, or a direct guarded atomic increment. The right side of the output assignment may use matching input, index and integer arithmetic (+, - and *; no powers).')}</p>
     <p>Use ordinary four-space indentation, with another four spaces inside the guard or loop. Blank bodies may use pass. These narrow exercise checks prevent the prescribed unsafe input/launch patterns; they are not a general CUDA safety verifier.</p>
@@ -192,18 +195,18 @@ const cooperativeChallenge=slug=>`<div id="mastery-challenge" hidden>
     <p>${practiceContent[slug].challenge}</p>
     <p>Start from blank kernel bodies. Follow the visible constraints; exact code recipes are optional. These client-side checks are reproducible, not hidden or tamper-proof.</p>
   </div>`;
-export const masteryReference=slug=>isCooperative(slug)?`<section class="reading mastery-reference" aria-label="Optional practice reference">
+export const masteryReference=slug=>taskFirst(slug)?`<section class="reading mastery-reference" aria-label="Optional practice reference">
   <details id="mastery-supported"><summary>Exact code recipes (optional help)</summary>
     <div id="mastery-recipe-body"><p>Try the independent kernels before opening these recipes. They describe the precise bounded code forms the checker accepts, including complete solutions.</p>
       ${practiceContent[slug].patterns.map(p=>`<p>${p}</p>`).join("")}</div>
   </details>
 </section>`:'';
-export const masteryPractical=slug=>`${isCooperative(slug)?'<p>Try worked → guided → independent. Compare the full result with the CPU reference below Console. An independent attempt unlocks a hint and teach-back; reading completion is separate from passing the case.</p>':`<ol class="mastery-instructions">
+export const masteryPractical=slug=>`${taskFirst(slug)?'<p>Try worked → guided → independent. Compare the full result with the CPU reference below Console. An independent attempt unlocks a hint and teach-back; reading completion is separate from passing the case.</p>':`<ol class="mastery-instructions">
   <li>Run the worked case. Predict first, then compare the full output to the CPU reference below the Console.</li>
   <li>${practiceContent[slug]?.guided??(rectangular(slug)?'Choose Guided · floor division. Make the named launch edit and predict the missing column. The remaining sentinel values show the uncovered cells.':'Choose each guided case in turn: under-launch with zeros, under-launch with a sentinel, then repeated atomic visits. Try a different signed INPUT in the masked case to expose a missing write without the sentinel.')}</li>
   <li>Choose an Independent case. Start with blank kernels, make your own submission and run it. After an attempt, a hint and teach-back question become available. Reading completion is separate from passing a case.</li>
 </ol>`}
-  ${isCooperative(slug)?`<p id="case-note" class="editor-note">Each case keeps its own complete program and prediction.</p>${cooperativeChallenge(slug)}
+  ${taskFirst(slug)?`<p id="case-note" class="editor-note">Each case keeps its own complete program and prediction.</p>${cooperativeChallenge(slug)}
     <div id="mastery-constraints"><h3>Required practice constraints</h3>
       <p>${practiceContent[slug].domain}</p>
       <p>${practiceContent[slug].constraints} Use consistent local names and four-space indentation. Blank bodies may use pass. These narrow checks bound this exercise; they are not a general CUDA safety verifier.</p>
@@ -224,9 +227,10 @@ export function mountMastery({find,slug,fixture,source,runState}){
   const coords=matrix?find('mastery-coordinates'):null;
   const extension=isCooperative(slug)?mountCooperativeModel({slug,find}):isExtension(slug)?mountExtensionModel({slug,find}):null;
   if(slug==='mastery-block-choice')mountBudget(find);
-  const openRecipes=()=>{const d=find('mastery-supported');d.open=true;d.querySelector('summary').focus({preventScroll:true});d.scrollIntoView({block:isCooperative(slug)?'start':'center'});};
+  if(isArchitecture(slug))mountArchitectureModel(slug,find('architecture-model'));
+  const openRecipes=()=>{const d=find('mastery-supported');d.open=true;d.querySelector('summary').focus({preventScroll:true});d.scrollIntoView({block:taskFirst(slug)?'start':'center'});};
   find('mastery-review-patterns').onclick=openRecipes;
-  if(isCooperative(slug))find('mastery-open-recipes').onclick=openRecipes;
+  if(taskFirst(slug))find('mastery-open-recipes').onclick=openRecipes;
   const selection=coords&&visualSelection(coords,i=>drawCoordinate(i));
   function drawCoordinate(i){
     const [gx,gy]=admitted.launches[0].grid,[bx,by]=admitted.launches[0].block;
@@ -240,10 +244,10 @@ export function mountMastery({find,slug,fixture,source,runState}){
   function update(){
     const f=fixture(),py=source();
     if(lastSource!==py||lastFixture!==f){
-      if(isCooperative(slug)&&lastFixture!==f)find('mastery-supported').open=false;
+      if(taskFirst(slug)&&lastFixture!==f)find('mastery-supported').open=false;
       lastSource=py;lastFixture=f;admitted=admitMastery(slug,f,py);
-      find('mastery-identity').textContent=f.label+' · '+(admitted.error?'Unsupported edit; review the supported patterns.':admitted.known?'Authored source model.':'Current custom source; model unavailable.');
-      find('mastery-model').hidden=!admitted.known;
+      find('mastery-identity').textContent=f.label+' · '+(isArchitecture(slug)?'Calculated model is independent of the submitted source.':admitted.error?'Unsupported edit; review the supported patterns.':admitted.known?'Authored source model.':'Current custom source; model unavailable.');
+      find('mastery-model').hidden=!isArchitecture(slug)&&!admitted.known;
       find('mastery-challenge').hidden=!f.challenge;
       find('prediction-prompt').textContent=f.challenge?'Predict the result of your own submission before Run.':practiceContent[slug]?.question??(matrix?'Which row/column cells should be written, and which remain untouched?':'Which output values and diagnostic counts do you expect?');
       if(extension&&admitted.known)extension(admitted,f);
