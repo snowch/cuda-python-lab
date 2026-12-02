@@ -15,6 +15,7 @@ export const precisionMarkup=`<section class="value-trace precision-trace" aria-
   <p id="precision-identity" role="status"></p>
   <div id="precision-model">
     <p>Float32 has a fixed number of bits for significant digits. At powers of two, the gap to the next larger value doubles. Around 2<sup>24</sup> (16,777,216), the gap below is 1 and the gap above is 2.</p>
+    <p>At a midpoint, round-to-nearest ties-to-even chooses the representable value whose last stored significand bit is zero. For example, imagine just three significant binary bits: 10 (101 × 2) and 12 (110 × 2) are adjacent, so 11 rounds to 12. Both endpoints are even decimal integers; the stored bits decide. Normal float32 numbers use 24 significant bits, including the leading bit.</p>
     <p>Select a thread. Predict whether <code>(a + b) + c</code> or <code>(a + c) + b</code> keeps 1 for the selected output. The inputs below are the values stored in the float32 arrays.</p>
     <div id="precision-threads" class="precision-threads" role="group" aria-label="Select a thread">
       <button type="button" data-index="0"></button><button type="button" data-index="1"></button>
@@ -48,6 +49,12 @@ export const precisionMarkup=`<section class="value-trace precision-trace" aria-
   </div>
 </section>`;
 
+export const precisionPractical=`<ol id="precision-experiment">
+  <li>Choose <strong>Near the precision limit</strong>. Predict both outputs, Run and compare each with the exact sum 1.</li>
+  <li>Change <code>a[i] + b[i]</code> to <code>a[i] + c[i]</code> and <code>first + c[i]</code> to <code>first + b[i]</code>. Predict and rerun. Compare the rounding steps and absolute errors.</li>
+  <li>Choose <strong>Smaller integers</strong>, then use <strong>Editor tools → Restore starter</strong>. Predict and Run the original grouping.</li>
+  <li>Return to Near the precision limit and restore the starter. In <code>main()</code>, set <code>a_host[0] = np.float32(16777218)</code> and <code>c_host[0] = -a_host[0]</code> immediately before their respective transfers (after each array has been created). Predict both rounded results and compare with the exact sum 1. Use the current code for this new input.</li>
+</ol>`;
 export const precisionConsole=`<div id="precision-observed" hidden role="status">
   <p id="precision-expected"></p>
   <p id="precision-starter-match"></p>

@@ -1,0 +1,25 @@
+✔ Lessons 15–17 keep the named task and compact experiment usable across layouts (10838.659937ms)
+ℹ Browser: 156.0.8078.79
+✔ Lessons 15–17 execute safe authored and held-out programs with current-source exports (45325.437214ms)
+ℹ Browser: 156.0.8078.79
+✔ Compiler download orders read-only preflight, guarded program and same-type comparison (898.591691ms)
+ℹ Browser: 156.0.8078.79
+✔ Worked models retain one local sequence and keyboard focus or a direct lane path (12264.655093ms)
+ℹ Browser: 156.0.8078.79
+✔ FP32 local spacing and both choices at a midpoint follow ties to even (1.404046ms)
+✔ precision model matches both additions and the exact sum for the authored cases (0.487278ms)
+✔ the source gate distinguishes both groupings in both cases (0.527999ms)
+✔ precision selects threads and rounds in two steps while retaining notes and drafts (2046.06004ms)
+ℹ Browser: 156.0.8078.79
+✔ all lanes, block-private slots, wraparound, barrier participation and conceptual defects (2.173831ms)
+✔ exact case/source variants only, including shared fallback edit in full case (0.465745ms)
+✔ phone model follows local steps and selection, exact source, actual runner and saved case work (13995.883224ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 86396.182492

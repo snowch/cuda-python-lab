@@ -1,0 +1,14 @@
+fusion-alpha.py 46 a3c6e95d-3ec3-418b-afad-1d0fdae34c75 exact source / valid notebook / Python syntax
+fusion-bypass.py 40 261e9b47-3bfe-4545-9200-3e5695c5603b exact source / valid notebook / Python syntax
+precision-boundary.py 39 a9946079-14ab-4fff-bf12-caf0cdb8b729 exact source / valid notebook / Python syntax
+precision-regroup.py 37 04eb6f33-b649-46da-8371-b3acbdd2514d exact source / valid notebook / Python syntax
+sync-debug-fallback.py 31 5b2f429e-131e-4ef7-bb0b-58b105b78277 exact source / valid notebook / Python syntax
+sync-debug-one-block.py 32 699f7eda-854a-456e-a67d-7e5c176a0c37 exact source / valid notebook / Python syntax
+compiler cell 2 syntax valid
+compiler cell 3 syntax valid
+compiler cell 5 syntax valid
+compiler cell 7 syntax valid
+CPU reference only, bias 1 first 1.0 last 1024.0 shape (1024,) dtype float32
+CPU reference only, bias 7 first 7.0 last 1030.0 shape (1024,) dtype float32
+CPU reference only, bias 11 first 11.0 last 1034.0 shape (1024,) dtype float32
+Validated actual downloads and CPU references; no native execution or package install.

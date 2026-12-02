@@ -118,7 +118,7 @@ h3 { font-size: 1rem; line-height: 1.35; font-weight: 650; }
 .experiment h2, .lesson-explanation h2 { margin-bottom: .55rem; }
 .experiment p { margin-bottom: .55rem; }
 .experiment ol, .resource-page .reading ol { padding-left: 1.35rem; }
-:is(#soft-experiment, #gather-experiment, #stencil-experiment) code { overflow-wrap:anywhere; }
+:is(#soft-experiment, #gather-experiment, #stencil-experiment, #precision-experiment, #fusion-experiment, .sync-debug-trace) code { overflow-wrap:anywhere; }
 .experiment li + li, .resource-page .reading li + li { margin-top: .35rem; }
 .lesson-explanation { margin-top: 1.65rem; }
 
@@ -245,7 +245,7 @@ td, th { padding: .3rem .4rem; border-bottom: 1px solid var(--line); white-space
 .compiler-pipeline strong { color:var(--accent); }
 .compiler-pipeline span { color:var(--muted); font-size:.88rem; }
 .compiler-pipeline figcaption { flex-basis:100%; margin-top:12px; color:var(--muted); font-size:.88rem; }
-@media(max-width:500px) { .compiler-pipeline { display:grid; } .compiler-pipeline>span[aria-hidden] { transform:rotate(90deg); justify-self:center; } }
+@media(max-width:900px) { .compiler-pipeline { display:grid; } .compiler-pipeline>span[aria-hidden] { transform:rotate(90deg); justify-self:center; } }
 
 /* Shared course design guide: locally bundled type and a compact reading flow. */
 @font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:100 700;font-display:swap;src:url('./fonts/plex-sans.woff2') format('woff2')}
@@ -866,3 +866,7 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
 .debug-comparison dd { font-family: 'IBM Plex Mono', monospace; font-weight: 600; }
 .debug-comparison #debug-status { font-weight: 600; overflow-wrap: anywhere; }
 #map-small-tasks li { margin-block: .55rem; }
+
+#fusion-threads { grid-template-columns:repeat(4,minmax(0,1fr)); }
+#fusion-threads button { padding:.35rem; text-align:center; }
+@media (min-width: 820px) { #fusion-threads { grid-template-columns:repeat(8,minmax(0,1fr)); } }

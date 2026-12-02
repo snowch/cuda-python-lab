@@ -2,7 +2,7 @@ import {mapPrediction,vectorPrograms} from "./thread-map-model.mjs";
 import {stridePrediction, stridePrograms} from "./grid-stride-model.mjs";
 import {supportedTransfers} from "./transfer-model.mjs";
 import {transposePrediction} from "./coalescing-model.mjs";
-import {caseQuestion, histogramProgramQuestion, tiledProgramQuestion, edits, gatherQuestion, gatherVariant, guides, matmulQuestion, matmulVariant, precisionQuestion, precisionVariant, softmaxQuestion, softmaxVariant, stencilQuestion, stencilVariant, syncDebugQuestion, syncDebugVariant, variant} from "./guided-experiments.mjs";
+import {caseQuestion, histogramProgramQuestion, tiledProgramQuestion, edits, fusionQuestion, fusionVariant, gatherQuestion, gatherVariant, guides, matmulQuestion, matmulVariant, precisionQuestion, precisionVariant, softmaxQuestion, softmaxVariant, stencilQuestion, stencilVariant, syncDebugQuestion, syncDebugVariant, variant} from "./guided-experiments.mjs";
 import {standaloneProgram} from "./host-program.mjs";
 import {migrateCudaImports} from "./source-migration.mjs";
 
@@ -118,7 +118,7 @@ export function makeNotebook({slug, lesson, kernel, source, fixture, selectedTas
       ? `${transferProgram.launches} ${transferProgram.launches===1?'launch':'launches'} · ${transferProgram.format==='counts'?(transferProgram.policy==='every'?'Copy on every launch':'Keep data on the GPU'):'Starter copy policy'}`
       : 'Custom Python; read its copy calls and launch before predicting.'}`
     : undefined;
-  const editedMatrixOrArray = ["matmul","softmax","gather","stencil"].includes(slug) && source !== exportedStarter;
+  const editedMatrixOrArray = ["matmul","softmax","gather","stencil","precision","sync-debug","fusion"].includes(slug) && source !== exportedStarter;
   const editedIdentity = editedMatrixOrArray
     ? `**Starter case (reference only)** · ${fixture.label} · \`${fixture.id}\``
     : undefined;
@@ -197,14 +197,17 @@ This is the fixed 2 × 2 starter example, not a description of your exported pro
   }
   if (slug === "precision" && source !== exportedStarter) {
     exportedPrediction = "**Predict the output of your exported program.** " +
-      precisionQuestion(precisionVariant(source,exportedStarter),lesson,fixture) + "\n\n" + predict(fixture);
+      precisionQuestion(precisionVariant(source,exportedStarter),lesson,fixture);
+  }
+  if (slug === "fusion") {
+    exportedPrediction = "**Predict the output of your exported program.** " + fusionQuestion(fusionVariant(source,exportedStarter),lesson,fixture);
   }
   if (slug === "sync-debug") {
     const kind=syncDebugVariant(source,exportedStarter);
     exportedPrediction = "**Predict the output of your exported program.** " + syncDebugQuestion(kind,lesson,fixture);
-    if(kind!=="starter")exportedPrediction += "\n\n" + predict(fixture);
+    if(kind && kind!=="starter")exportedPrediction += "\n\n" + predict(fixture);
   }
-  const syncFoundations = slug === "sync-debug" ? "Two blocks of four threads launch. Each block owns four private shared slots. Local lane 2 in Block 1 has global i = 4 × 1 + 2 = 6: it writes slot[2]. The next slot is (2 + 1) % 4 = 3; lane 3 wraps to slot[0]. Threads with i >= n write a fallback and reach cuda.syncthreads() before skipping their output store. All four threads must reach the barrier in this algorithm; the barrier orders writes before reads within their block, not between blocks. A barrier cannot initialize a missing value. If lane 3 exits before writing slot[3] in the partial case, lane 2 lacks its source value. CUDA block barriers wait for non-exited threads to reach the same call or exit; exit alone is not proof of an invalid barrier. Omitting only the write while all four reach the barrier still leaves the value missing. Separately, imagine all four write their slots but only lanes with i < n call the common barrier while lane 3 remains live and does other work instead. That live nonuniform participation is a synchronization hazard even with all slots supplied. These examples are conceptual only; do not execute them or predict a barrier outcome or defined faulty result.\n\n" : "";
+  const syncFoundations = slug === "sync-debug" ? "## Fixed two-block worked example\n\nThis example describes the starter geometry; use your actual exported source for any changed launch. Two blocks of four threads launch. Each block owns four private shared slots. Local lane 2 in Block 1 has global i = 4 × 1 + 2 = 6: it writes slot[2]. The next slot is (2 + 1) % 4 = 3; lane 3 wraps to slot[0]. Threads with i >= n write a fallback and reach cuda.syncthreads() before skipping their output store. All four threads must reach the barrier in this algorithm; the barrier orders writes before reads within their block, not between blocks. A barrier cannot initialize a missing value. If lane 3 exits before writing slot[3] in the partial case, lane 2 lacks its source value. CUDA block barriers wait for non-exited threads to reach the same call or exit; exit alone is not proof of an invalid barrier. Omitting only the write while all four reach the barrier still leaves the value missing. Separately, imagine all four write their slots but only lanes with i < n call the common barrier while lane 3 remains live and does other work instead. That live nonuniform participation is a synchronization hazard even with all slots supplied. These examples are conceptual only; do not execute them or predict a barrier outcome or defined faulty result.\n\n" : "";
   function predict(f) { return '**Predict for the starter case.** ' + caseQuestion(slug,lesson,f); }
   const tolerance = slug === "softmax"
     ? "Float32 exponentials and parallel sums can round slightly differently. Each probability has absolute tolerance 1e-7 plus relative tolerance 1e-5 times the reference magnitude. Stable row sums must be within 2e-6 of one."

@@ -1,0 +1,25 @@
+{
+  "base": "b1534480f098462e03853e9d13cc57c7c124d317",
+  "head": "fe77cf84f0e7d3455403a20230cc96b0e60691f7",
+  "release": "bf6c1f46fb64aef1b2463f4dbc099d26f4424227c89ca40cc3ac4b2f499c0aab",
+  "manifestSha256": "067407e016d107bd4ba6f266ce31932ffb366f9245f1c7356e1fba39a6bad5a8",
+  "node": "v24.22.3",
+  "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+  "fileSHA256": {
+    "package.json": "02b1816bf80b216819146f2232d116e0806aa8ce116cbd0e0ca7b158e451a1ba",
+    "scripts/build.mjs": "c030fa9de38b20f3d6838be22b0499cbd0084eacc08c480d398cf094f76fa701",
+    "src/app.mjs": "cdbff6ec4f1e3e11f8b236d399c70c471d73e43c1f353078fb3b62b4cd750201",
+    "src/compiler-lab.mjs": "51e76cfe949315ba488e615e4c447de271890bcc172a5cef2cd42009d295bbd6",
+    "src/course.mjs": "e64a6f067a9ec5362552dfd65eccc6383d434cea233499af061a12082fde95c6",
+    "src/fusion-trace.mjs": "5e1c13da2502c90128b41c19167f0fd3e77c3b9664eec01eb4965bff4495dcea",
+    "src/guided-experiments.mjs": "b17cf92f6049c1baf1eb4a1bd472f49d2b83e3b99a5ecace937223832a2abdc8",
+    "src/notebook.mjs": "958a01f5bea0a35e5151e08ea1229d3a3fc0cd7771f9978d2ae1cf0a5d4d99c8",
+    "src/precision-trace.mjs": "38c0fa1ae646dcf29776edf8eef69362963b18453f0b9cfa4b99ddce2d2fef5a",
+    "src/styles.css": "cc94f1390748bd78deb4bb150916f41f8d473e79a77cd2391f230d537bf56e4c",
+    "src/sync-debug-trace.mjs": "5ebbe19438403d6a89740069471473ad37db12f3cc7e30aa29f8dfd18674763e",
+    "tests/lesson-batch-four.test.mjs": "1524033bd217d1f9b9a40da104a4a611adf3439355e242f6ad4cd337033dd10f",
+    "tests/precision.test.mjs": "b7e7494c27caeb5e2d6c2f6b2f869a33b1267f69de3fff3ebedb2206543e25a9",
+    "tests/sync-debug.test.mjs": "12453008a38b902f6b3e240de8e3355ebea1d08d08249be15a4b67686b63d86d",
+    "tests/test_notebooks.py": "f0659ca42e8e1e2d3bd2a2dd24ef6840698e6e6c1d986ae8ee2424e04ddf7127"
+  }
+}

@@ -122,7 +122,7 @@ export const guides = {
   precision: [
     phase(1,'round','near','Observe float32 rounding','Compare both outputs with the exact sum of one.'),
     phase(2,'regroup','near','Change the grouping','Identify which thread’s output changes.',{after:['regroup']}),
-    phase(3,'small','small','Check the original grouping','Check the first addition in the source as well as both outputs.'),
+    phase(3,'small','small','Check the original grouping','Check the first addition in the source as well as both outputs.',{instruction:'Choose Smaller integers, restore the starter and predict both outputs before Run.'}),
   ],
   'sync-debug': [
     phase(1,'full','full','Read from a full block','Record out[6] and identify its producer.',{instruction:'Run 8 outputs · two full blocks. Follow the shared read that supplies out[6].'}),
@@ -131,9 +131,10 @@ export const guides = {
     phase(3,'barrier','partial','Reason about an early return','Identify the missing producer when lane 3 exits. Contrast a still-live lane bypassing the common barrier with all slots written. Do not run the hypothetical variants.',{...read,before:['sentinel'],anchor:'cuda.syncthreads()'}),
   ],
   fusion: [
-    phase(1,'store','temporary','Count temporary traffic','Count the logical array operations per active thread.'),
+    phase(1,'store','temporary','Count temporary-array accesses','Count the logical array operations per active thread.'),
     phase(2,'keep','local','Keep the intermediate local','Compare outputs and multiply the eliminated operations by eight.'),
     phase(3,'bypass','temporary','Bypass the temporary branch','Compare the output with the eight-value keep-local run.',{after:['bypass']}),
+    phase(3,'tail','tail','Check the edge threads','Compare the 13 values and count only active threads.',{instruction:'Choose 13 values · keep local, restore the starter, predict the last output and count only the 13 active threads.'}),
   ],
 };
 
@@ -150,7 +151,7 @@ const questions = {
   stencil:{direct:'In 16 values · direct reads, what sum will the program print at out[8]? Add the values at positions 7, 8 and 9.',tail:'In 13 values · partial tile, what sums will the program print at out[8] and out[12]? Use zero for the neighbor outside the array.'},
   precision:{small:'In Smaller integers, what values will the original grouping print at out[0] and out[1]?'},
   'sync-debug':{full:'In Block 1, which lane writes slot[3]? Which thread reads it into out[6]? What does lane 3 read after wraparound?'},
-  fusion:{local:'With eight active threads keeping the intermediate local, how many temporary-array accesses do they perform?',tail:'For thirteen active threads, how many temporary reads and writes does keeping intermediates local avoid?'},
+  fusion:{local:'In 8 values · keep local, predict the output. How many temporary-array accesses do eight active threads perform?',tail:'In 13 values · keep local, predict the last output and the temporary reads and writes avoided by thirteen active threads.'},
 };
 export const caseQuestion = (slug,lesson,fixture) => questions[slug]?.[fixture.id] ?? lesson.predict;
 
@@ -258,4 +259,15 @@ export function syncDebugQuestion(kind,lesson,fixture){
   if(!kind)return 'What will your edited program print? Use the code and inputs currently open.';
   if(kind==='starter'||fixture.id==='full')return caseQuestion('sync-debug',lesson,fixture);
   return `In Block 1, which thread writes slot[3] = ${kind==='fallback'?'−9':'−1'}? Which surviving thread reads it? What would be missing if lane 3 exited before writing?`;
+}
+
+export function fusionVariant(program,starter){
+  if(program===starter)return 'starter';
+  if(program===variant(starter,['bypass']))return 'bypass';
+  return null;
+}
+export function fusionQuestion(kind,lesson,fixture){
+  if(!kind)return 'What will your edited program print? Use the code and inputs currently open.';
+  if(kind==='bypass')return 'With if False, predict the complete output and count the temporary-array reads and writes. Which host allocation remains?';
+  return caseQuestion('fusion',lesson,fixture);
 }

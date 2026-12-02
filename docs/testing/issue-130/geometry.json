@@ -1,0 +1,4178 @@
+[
+  {
+    "slug": "precision",
+    "width": 320,
+    "theme": "light",
+    "state": "initial",
+    "task": {
+      "top": 2942.984375,
+      "bottom": 3028.484375,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3292,
+      "bottom": 3364,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3199.0625,
+      "bottom": 3283.203125,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3527.5,
+      "bottom": 3945.5,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 3955.890625,
+      "bottom": 3999.890625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4102.625,
+      "bottom": 4125.625,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3037.28125,
+      "bottom": 3107.75,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "precision",
+    "width": 320,
+    "theme": "light",
+    "state": "selected-open",
+    "task": {
+      "top": 3001.046875,
+      "bottom": 3086.546875,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3423.375,
+      "bottom": 3495.375,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3330.4375,
+      "bottom": 3414.578125,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3658.875,
+      "bottom": 4076.875,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4087.265625,
+      "bottom": 4131.265625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4234,
+      "bottom": 4257,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3196.703125,
+      "bottom": 3267.171875,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Choose Smaller integers, restore the starter and predict both outputs before Run.",
+    "disclosure": true,
+    "selectedTask": "small",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "precision",
+    "width": 320,
+    "theme": "light",
+    "state": "selected-closed",
+    "task": {
+      "top": 2886.890625,
+      "bottom": 2972.390625,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3309.21875,
+      "bottom": 3381.21875,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3216.28125,
+      "bottom": 3300.421875,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3544.71875,
+      "bottom": 3962.71875,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 3973.109375,
+      "bottom": 4017.109375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4119.84375,
+      "bottom": 4142.84375,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3082.546875,
+      "bottom": 3153.015625,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Choose Smaller integers, restore the starter and predict both outputs before Run.",
+    "disclosure": false,
+    "selectedTask": "small",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "sync-debug",
+    "width": 320,
+    "theme": "light",
+    "state": "initial",
+    "task": {
+      "top": 6017.734375,
+      "bottom": 6103.234375,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 6394.796875,
+      "bottom": 6466.796875,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 6273.8125,
+      "bottom": 6386,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 6630.296875,
+      "bottom": 7048.296875,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 7058.6875,
+      "bottom": 7102.6875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 7205.421875,
+      "bottom": 7228.421875,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 6112.03125,
+      "bottom": 6182.5,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "sync-debug",
+    "width": 320,
+    "theme": "light",
+    "state": "selected-open",
+    "task": {
+      "top": 6131.890625,
+      "bottom": 6331.390625,
+      "width": 288,
+      "height": 199.5
+    },
+    "prediction": {
+      "top": 6700.03125,
+      "bottom": 6772.03125,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 6579.046875,
+      "bottom": 6691.234375,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 6935.53125,
+      "bottom": 7353.53125,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 7363.921875,
+      "bottom": 7407.921875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 7510.65625,
+      "bottom": 7533.65625,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 6417.265625,
+      "bottom": 6487.734375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Choose 7 outputs · partial block. Predict out[6], then change the fallback in slot[lane] = i if i < n else -1 from -1 to -9 and Run. Compare out[6] with your previous run; explain why no other output changes.",
+    "disclosure": true,
+    "selectedTask": "sentinel",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "sync-debug",
+    "width": 320,
+    "theme": "light",
+    "state": "selected-closed",
+    "task": {
+      "top": 6017.734375,
+      "bottom": 6217.234375,
+      "width": 288,
+      "height": 199.5
+    },
+    "prediction": {
+      "top": 6585.875,
+      "bottom": 6657.875,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 6464.890625,
+      "bottom": 6577.078125,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 6821.375,
+      "bottom": 7239.375,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 7249.765625,
+      "bottom": 7293.765625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 7396.5,
+      "bottom": 7419.5,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 6303.109375,
+      "bottom": 6373.578125,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Choose 7 outputs · partial block. Predict out[6], then change the fallback in slot[lane] = i if i < n else -1 from -1 to -9 and Run. Compare out[6] with your previous run; explain why no other output changes.",
+    "disclosure": false,
+    "selectedTask": "sentinel",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "fusion",
+    "width": 320,
+    "theme": "light",
+    "state": "initial",
+    "task": {
+      "top": 2959.828125,
+      "bottom": 3045.328125,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3336.890625,
+      "bottom": 3408.890625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3215.90625,
+      "bottom": 3328.09375,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 3572.390625,
+      "bottom": 3990.390625,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4000.78125,
+      "bottom": 4044.78125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4147.515625,
+      "bottom": 4170.515625,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3054.125,
+      "bottom": 3124.59375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "fusion",
+    "width": 320,
+    "theme": "light",
+    "state": "selected-open",
+    "task": {
+      "top": 3177.984375,
+      "bottom": 3291.984375,
+      "width": 288,
+      "height": 114
+    },
+    "prediction": {
+      "top": 3684.90625,
+      "bottom": 3756.90625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3563.921875,
+      "bottom": 3676.109375,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 3920.40625,
+      "bottom": 4338.40625,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4348.796875,
+      "bottom": 4392.796875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4495.53125,
+      "bottom": 4518.53125,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3402.140625,
+      "bottom": 3472.609375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Choose 13 values · keep local, restore the starter, predict the last output and count only the 13 active threads.",
+    "disclosure": true,
+    "selectedTask": "tail",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "fusion",
+    "width": 320,
+    "theme": "light",
+    "state": "selected-closed",
+    "task": {
+      "top": 3063.828125,
+      "bottom": 3177.828125,
+      "width": 288,
+      "height": 114
+    },
+    "prediction": {
+      "top": 3570.75,
+      "bottom": 3642.75,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3449.765625,
+      "bottom": 3561.953125,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 3806.25,
+      "bottom": 4224.25,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4234.640625,
+      "bottom": 4278.640625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4381.375,
+      "bottom": 4404.375,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3287.984375,
+      "bottom": 3358.453125,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Choose 13 values · keep local, restore the starter, predict the last output and count only the 13 active threads.",
+    "disclosure": false,
+    "selectedTask": "tail",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "precision",
+    "width": 320,
+    "theme": "dark",
+    "state": "initial",
+    "task": {
+      "top": 2942.984375,
+      "bottom": 3028.484375,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3292,
+      "bottom": 3364,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3199.0625,
+      "bottom": 3283.203125,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3527.5,
+      "bottom": 3945.5,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 3955.890625,
+      "bottom": 3999.890625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4102.625,
+      "bottom": 4125.625,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3037.28125,
+      "bottom": 3107.75,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "precision",
+    "width": 320,
+    "theme": "dark",
+    "state": "selected-open",
+    "task": {
+      "top": 3001.046875,
+      "bottom": 3086.546875,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3423.375,
+      "bottom": 3495.375,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3330.4375,
+      "bottom": 3414.578125,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3658.875,
+      "bottom": 4076.875,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4087.265625,
+      "bottom": 4131.265625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4234,
+      "bottom": 4257,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3196.703125,
+      "bottom": 3267.171875,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Choose Smaller integers, restore the starter and predict both outputs before Run.",
+    "disclosure": true,
+    "selectedTask": "small",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "precision",
+    "width": 320,
+    "theme": "dark",
+    "state": "selected-closed",
+    "task": {
+      "top": 2886.890625,
+      "bottom": 2972.390625,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3309.21875,
+      "bottom": 3381.21875,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3216.28125,
+      "bottom": 3300.421875,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3544.71875,
+      "bottom": 3962.71875,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 3973.109375,
+      "bottom": 4017.109375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4119.84375,
+      "bottom": 4142.84375,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3082.546875,
+      "bottom": 3153.015625,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Choose Smaller integers, restore the starter and predict both outputs before Run.",
+    "disclosure": false,
+    "selectedTask": "small",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "sync-debug",
+    "width": 320,
+    "theme": "dark",
+    "state": "initial",
+    "task": {
+      "top": 6017.734375,
+      "bottom": 6103.234375,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 6394.796875,
+      "bottom": 6466.796875,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 6273.8125,
+      "bottom": 6386,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 6630.296875,
+      "bottom": 7048.296875,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 7058.6875,
+      "bottom": 7102.6875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 7205.421875,
+      "bottom": 7228.421875,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 6112.03125,
+      "bottom": 6182.5,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "sync-debug",
+    "width": 320,
+    "theme": "dark",
+    "state": "selected-open",
+    "task": {
+      "top": 6131.890625,
+      "bottom": 6331.390625,
+      "width": 288,
+      "height": 199.5
+    },
+    "prediction": {
+      "top": 6700.03125,
+      "bottom": 6772.03125,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 6579.046875,
+      "bottom": 6691.234375,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 6935.53125,
+      "bottom": 7353.53125,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 7363.921875,
+      "bottom": 7407.921875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 7510.65625,
+      "bottom": 7533.65625,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 6417.265625,
+      "bottom": 6487.734375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Choose 7 outputs · partial block. Predict out[6], then change the fallback in slot[lane] = i if i < n else -1 from -1 to -9 and Run. Compare out[6] with your previous run; explain why no other output changes.",
+    "disclosure": true,
+    "selectedTask": "sentinel",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "sync-debug",
+    "width": 320,
+    "theme": "dark",
+    "state": "selected-closed",
+    "task": {
+      "top": 6017.734375,
+      "bottom": 6217.234375,
+      "width": 288,
+      "height": 199.5
+    },
+    "prediction": {
+      "top": 6585.875,
+      "bottom": 6657.875,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 6464.890625,
+      "bottom": 6577.078125,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 6821.375,
+      "bottom": 7239.375,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 7249.765625,
+      "bottom": 7293.765625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 7396.5,
+      "bottom": 7419.5,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 6303.109375,
+      "bottom": 6373.578125,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Choose 7 outputs · partial block. Predict out[6], then change the fallback in slot[lane] = i if i < n else -1 from -1 to -9 and Run. Compare out[6] with your previous run; explain why no other output changes.",
+    "disclosure": false,
+    "selectedTask": "sentinel",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "fusion",
+    "width": 320,
+    "theme": "dark",
+    "state": "initial",
+    "task": {
+      "top": 2959.828125,
+      "bottom": 3045.328125,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3336.890625,
+      "bottom": 3408.890625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3215.90625,
+      "bottom": 3328.09375,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 3572.390625,
+      "bottom": 3990.390625,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4000.78125,
+      "bottom": 4044.78125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4147.515625,
+      "bottom": 4170.515625,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3054.125,
+      "bottom": 3124.59375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "fusion",
+    "width": 320,
+    "theme": "dark",
+    "state": "selected-open",
+    "task": {
+      "top": 3177.984375,
+      "bottom": 3291.984375,
+      "width": 288,
+      "height": 114
+    },
+    "prediction": {
+      "top": 3684.90625,
+      "bottom": 3756.90625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3563.921875,
+      "bottom": 3676.109375,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 3920.40625,
+      "bottom": 4338.40625,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4348.796875,
+      "bottom": 4392.796875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4495.53125,
+      "bottom": 4518.53125,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3402.140625,
+      "bottom": 3472.609375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Choose 13 values · keep local, restore the starter, predict the last output and count only the 13 active threads.",
+    "disclosure": true,
+    "selectedTask": "tail",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "fusion",
+    "width": 320,
+    "theme": "dark",
+    "state": "selected-closed",
+    "task": {
+      "top": 3063.828125,
+      "bottom": 3177.828125,
+      "width": 288,
+      "height": 114
+    },
+    "prediction": {
+      "top": 3570.75,
+      "bottom": 3642.75,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3449.765625,
+      "bottom": 3561.953125,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 3806.25,
+      "bottom": 4224.25,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4234.640625,
+      "bottom": 4278.640625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4381.375,
+      "bottom": 4404.375,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3287.984375,
+      "bottom": 3358.453125,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Choose 13 values · keep local, restore the starter, predict the last output and count only the 13 active threads.",
+    "disclosure": false,
+    "selectedTask": "tail",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "precision",
+    "width": 390,
+    "theme": "light",
+    "state": "initial",
+    "task": {
+      "top": 2532.890625,
+      "bottom": 2589.890625,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2770.84375,
+      "bottom": 2842.84375,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2705.953125,
+      "bottom": 2762.046875,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2982.0625,
+      "bottom": 3400.0625,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3410.453125,
+      "bottom": 3454.453125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3557.1875,
+      "bottom": 3580.1875,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2598.6875,
+      "bottom": 2642.6875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "precision",
+    "width": 390,
+    "theme": "light",
+    "state": "selected-open",
+    "task": {
+      "top": 2590.953125,
+      "bottom": 2647.953125,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2930.265625,
+      "bottom": 3002.265625,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2865.375,
+      "bottom": 2921.46875,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3141.484375,
+      "bottom": 3559.484375,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3569.875,
+      "bottom": 3613.875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3716.609375,
+      "bottom": 3739.609375,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2758.109375,
+      "bottom": 2802.109375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose Smaller integers, restore the starter and predict both outputs before Run.",
+    "disclosure": true,
+    "selectedTask": "small",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "precision",
+    "width": 390,
+    "theme": "light",
+    "state": "selected-closed",
+    "task": {
+      "top": 2476.796875,
+      "bottom": 2533.796875,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2816.109375,
+      "bottom": 2888.109375,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2751.21875,
+      "bottom": 2807.3125,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3027.328125,
+      "bottom": 3445.328125,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3455.71875,
+      "bottom": 3499.71875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3602.453125,
+      "bottom": 3625.453125,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2643.953125,
+      "bottom": 2687.953125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose Smaller integers, restore the starter and predict both outputs before Run.",
+    "disclosure": false,
+    "selectedTask": "small",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "sync-debug",
+    "width": 390,
+    "theme": "light",
+    "state": "initial",
+    "task": {
+      "top": 5188.6875,
+      "bottom": 5245.6875,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 5454.6875,
+      "bottom": 5526.6875,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 5361.75,
+      "bottom": 5445.890625,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 5665.90625,
+      "bottom": 6083.90625,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 6094.296875,
+      "bottom": 6138.296875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 6241.03125,
+      "bottom": 6264.03125,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 5254.484375,
+      "bottom": 5298.484375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "sync-debug",
+    "width": 390,
+    "theme": "light",
+    "state": "selected-open",
+    "task": {
+      "top": 5302.84375,
+      "bottom": 5445.34375,
+      "width": 358,
+      "height": 142.5
+    },
+    "prediction": {
+      "top": 5731.421875,
+      "bottom": 5803.421875,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 5638.484375,
+      "bottom": 5722.625,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 5942.640625,
+      "bottom": 6360.640625,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 6371.03125,
+      "bottom": 6415.03125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 6517.765625,
+      "bottom": 6540.765625,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 5531.21875,
+      "bottom": 5575.21875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose 7 outputs · partial block. Predict out[6], then change the fallback in slot[lane] = i if i < n else -1 from -1 to -9 and Run. Compare out[6] with your previous run; explain why no other output changes.",
+    "disclosure": true,
+    "selectedTask": "sentinel",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "sync-debug",
+    "width": 390,
+    "theme": "light",
+    "state": "selected-closed",
+    "task": {
+      "top": 5188.6875,
+      "bottom": 5331.1875,
+      "width": 358,
+      "height": 142.5
+    },
+    "prediction": {
+      "top": 5617.265625,
+      "bottom": 5689.265625,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 5524.328125,
+      "bottom": 5608.46875,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 5828.484375,
+      "bottom": 6246.484375,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 6256.875,
+      "bottom": 6300.875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 6403.609375,
+      "bottom": 6426.609375,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 5417.0625,
+      "bottom": 5461.0625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose 7 outputs · partial block. Predict out[6], then change the fallback in slot[lane] = i if i < n else -1 from -1 to -9 and Run. Compare out[6] with your previous run; explain why no other output changes.",
+    "disclosure": false,
+    "selectedTask": "sentinel",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "fusion",
+    "width": 390,
+    "theme": "light",
+    "state": "initial",
+    "task": {
+      "top": 2628.21875,
+      "bottom": 2685.21875,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2950.3125,
+      "bottom": 3022.3125,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2829.328125,
+      "bottom": 2941.515625,
+      "width": 358,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 3161.53125,
+      "bottom": 3579.53125,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3589.921875,
+      "bottom": 3633.921875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3736.65625,
+      "bottom": 3759.65625,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2694.015625,
+      "bottom": 2738.015625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "fusion",
+    "width": 390,
+    "theme": "light",
+    "state": "selected-open",
+    "task": {
+      "top": 2846.375,
+      "bottom": 2931.875,
+      "width": 358,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3217.953125,
+      "bottom": 3289.953125,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3125.015625,
+      "bottom": 3209.15625,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3429.171875,
+      "bottom": 3847.171875,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3857.5625,
+      "bottom": 3901.5625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4004.296875,
+      "bottom": 4027.296875,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3017.75,
+      "bottom": 3061.75,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose 13 values · keep local, restore the starter, predict the last output and count only the 13 active threads.",
+    "disclosure": true,
+    "selectedTask": "tail",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "fusion",
+    "width": 390,
+    "theme": "light",
+    "state": "selected-closed",
+    "task": {
+      "top": 2732.21875,
+      "bottom": 2817.71875,
+      "width": 358,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3103.796875,
+      "bottom": 3175.796875,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3010.859375,
+      "bottom": 3095,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3315.015625,
+      "bottom": 3733.015625,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3743.40625,
+      "bottom": 3787.40625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3890.140625,
+      "bottom": 3913.140625,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2903.59375,
+      "bottom": 2947.59375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose 13 values · keep local, restore the starter, predict the last output and count only the 13 active threads.",
+    "disclosure": false,
+    "selectedTask": "tail",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "precision",
+    "width": 390,
+    "theme": "dark",
+    "state": "initial",
+    "task": {
+      "top": 2532.890625,
+      "bottom": 2589.890625,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2770.84375,
+      "bottom": 2842.84375,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2705.953125,
+      "bottom": 2762.046875,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2982.0625,
+      "bottom": 3400.0625,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3410.453125,
+      "bottom": 3454.453125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3557.1875,
+      "bottom": 3580.1875,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2598.6875,
+      "bottom": 2642.6875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "precision",
+    "width": 390,
+    "theme": "dark",
+    "state": "selected-open",
+    "task": {
+      "top": 2590.953125,
+      "bottom": 2647.953125,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2930.265625,
+      "bottom": 3002.265625,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2865.375,
+      "bottom": 2921.46875,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3141.484375,
+      "bottom": 3559.484375,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3569.875,
+      "bottom": 3613.875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3716.609375,
+      "bottom": 3739.609375,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2758.109375,
+      "bottom": 2802.109375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose Smaller integers, restore the starter and predict both outputs before Run.",
+    "disclosure": true,
+    "selectedTask": "small",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "precision",
+    "width": 390,
+    "theme": "dark",
+    "state": "selected-closed",
+    "task": {
+      "top": 2476.796875,
+      "bottom": 2533.796875,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2816.109375,
+      "bottom": 2888.109375,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2751.21875,
+      "bottom": 2807.3125,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3027.328125,
+      "bottom": 3445.328125,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3455.71875,
+      "bottom": 3499.71875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3602.453125,
+      "bottom": 3625.453125,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2643.953125,
+      "bottom": 2687.953125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose Smaller integers, restore the starter and predict both outputs before Run.",
+    "disclosure": false,
+    "selectedTask": "small",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "sync-debug",
+    "width": 390,
+    "theme": "dark",
+    "state": "initial",
+    "task": {
+      "top": 5188.6875,
+      "bottom": 5245.6875,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 5454.6875,
+      "bottom": 5526.6875,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 5361.75,
+      "bottom": 5445.890625,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 5665.90625,
+      "bottom": 6083.90625,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 6094.296875,
+      "bottom": 6138.296875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 6241.03125,
+      "bottom": 6264.03125,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 5254.484375,
+      "bottom": 5298.484375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "sync-debug",
+    "width": 390,
+    "theme": "dark",
+    "state": "selected-open",
+    "task": {
+      "top": 5302.84375,
+      "bottom": 5445.34375,
+      "width": 358,
+      "height": 142.5
+    },
+    "prediction": {
+      "top": 5731.421875,
+      "bottom": 5803.421875,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 5638.484375,
+      "bottom": 5722.625,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 5942.640625,
+      "bottom": 6360.640625,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 6371.03125,
+      "bottom": 6415.03125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 6517.765625,
+      "bottom": 6540.765625,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 5531.21875,
+      "bottom": 5575.21875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose 7 outputs · partial block. Predict out[6], then change the fallback in slot[lane] = i if i < n else -1 from -1 to -9 and Run. Compare out[6] with your previous run; explain why no other output changes.",
+    "disclosure": true,
+    "selectedTask": "sentinel",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "sync-debug",
+    "width": 390,
+    "theme": "dark",
+    "state": "selected-closed",
+    "task": {
+      "top": 5188.6875,
+      "bottom": 5331.1875,
+      "width": 358,
+      "height": 142.5
+    },
+    "prediction": {
+      "top": 5617.265625,
+      "bottom": 5689.265625,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 5524.328125,
+      "bottom": 5608.46875,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 5828.484375,
+      "bottom": 6246.484375,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 6256.875,
+      "bottom": 6300.875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 6403.609375,
+      "bottom": 6426.609375,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 5417.0625,
+      "bottom": 5461.0625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose 7 outputs · partial block. Predict out[6], then change the fallback in slot[lane] = i if i < n else -1 from -1 to -9 and Run. Compare out[6] with your previous run; explain why no other output changes.",
+    "disclosure": false,
+    "selectedTask": "sentinel",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "fusion",
+    "width": 390,
+    "theme": "dark",
+    "state": "initial",
+    "task": {
+      "top": 2628.21875,
+      "bottom": 2685.21875,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2950.3125,
+      "bottom": 3022.3125,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2829.328125,
+      "bottom": 2941.515625,
+      "width": 358,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 3161.53125,
+      "bottom": 3579.53125,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3589.921875,
+      "bottom": 3633.921875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3736.65625,
+      "bottom": 3759.65625,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2694.015625,
+      "bottom": 2738.015625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "fusion",
+    "width": 390,
+    "theme": "dark",
+    "state": "selected-open",
+    "task": {
+      "top": 2846.375,
+      "bottom": 2931.875,
+      "width": 358,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3217.953125,
+      "bottom": 3289.953125,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3125.015625,
+      "bottom": 3209.15625,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3429.171875,
+      "bottom": 3847.171875,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3857.5625,
+      "bottom": 3901.5625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4004.296875,
+      "bottom": 4027.296875,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3017.75,
+      "bottom": 3061.75,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose 13 values · keep local, restore the starter, predict the last output and count only the 13 active threads.",
+    "disclosure": true,
+    "selectedTask": "tail",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "fusion",
+    "width": 390,
+    "theme": "dark",
+    "state": "selected-closed",
+    "task": {
+      "top": 2732.21875,
+      "bottom": 2817.71875,
+      "width": 358,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3103.796875,
+      "bottom": 3175.796875,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3010.859375,
+      "bottom": 3095,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3315.015625,
+      "bottom": 3733.015625,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3743.40625,
+      "bottom": 3787.40625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3890.140625,
+      "bottom": 3913.140625,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2903.59375,
+      "bottom": 2947.59375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose 13 values · keep local, restore the starter, predict the last output and count only the 13 active threads.",
+    "disclosure": false,
+    "selectedTask": "tail",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "precision",
+    "width": 820,
+    "theme": "light",
+    "state": "initial",
+    "task": {
+      "top": 1517.75,
+      "bottom": 1546.25,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1699.15625,
+      "bottom": 1771.15625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1662.3125,
+      "bottom": 1690.359375,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1910.375,
+      "bottom": 2328.375,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2338.765625,
+      "bottom": 2382.765625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2415.765625,
+      "bottom": 2438.765625,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1555.046875,
+      "bottom": 1599.046875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "precision",
+    "width": 820,
+    "theme": "light",
+    "state": "selected-open",
+    "task": {
+      "top": 1603.859375,
+      "bottom": 1632.359375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1862.34375,
+      "bottom": 1934.34375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1825.5,
+      "bottom": 1853.546875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2073.5625,
+      "bottom": 2491.5625,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2501.953125,
+      "bottom": 2545.953125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2578.953125,
+      "bottom": 2601.953125,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1718.234375,
+      "bottom": 1762.234375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose Smaller integers, restore the starter and predict both outputs before Run.",
+    "disclosure": true,
+    "selectedTask": "small",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "precision",
+    "width": 820,
+    "theme": "light",
+    "state": "selected-closed",
+    "task": {
+      "top": 1489.703125,
+      "bottom": 1518.203125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1748.1875,
+      "bottom": 1820.1875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1711.34375,
+      "bottom": 1739.390625,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1959.40625,
+      "bottom": 2377.40625,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2387.796875,
+      "bottom": 2431.796875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2464.796875,
+      "bottom": 2487.796875,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1604.078125,
+      "bottom": 1648.078125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose Smaller integers, restore the starter and predict both outputs before Run.",
+    "disclosure": false,
+    "selectedTask": "small",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "sync-debug",
+    "width": 820,
+    "theme": "light",
+    "state": "initial",
+    "task": {
+      "top": 3314.53125,
+      "bottom": 3343.03125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3523.984375,
+      "bottom": 3595.984375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3459.09375,
+      "bottom": 3515.1875,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3735.203125,
+      "bottom": 4153.203125,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 4163.59375,
+      "bottom": 4207.59375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4240.59375,
+      "bottom": 4263.59375,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3351.828125,
+      "bottom": 3395.828125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "sync-debug",
+    "width": 820,
+    "theme": "light",
+    "state": "selected-open",
+    "task": {
+      "top": 3428.6875,
+      "bottom": 3514.1875,
+      "width": 725.140625,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3772.21875,
+      "bottom": 3844.21875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3707.328125,
+      "bottom": 3763.421875,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3983.4375,
+      "bottom": 4401.4375,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 4411.828125,
+      "bottom": 4455.828125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4488.828125,
+      "bottom": 4511.828125,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3600.0625,
+      "bottom": 3644.0625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose 7 outputs · partial block. Predict out[6], then change the fallback in slot[lane] = i if i < n else -1 from -1 to -9 and Run. Compare out[6] with your previous run; explain why no other output changes.",
+    "disclosure": true,
+    "selectedTask": "sentinel",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "sync-debug",
+    "width": 820,
+    "theme": "light",
+    "state": "selected-closed",
+    "task": {
+      "top": 3314.53125,
+      "bottom": 3400.03125,
+      "width": 725.140625,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3658.0625,
+      "bottom": 3730.0625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3593.171875,
+      "bottom": 3649.265625,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3869.28125,
+      "bottom": 4287.28125,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 4297.671875,
+      "bottom": 4341.671875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4374.671875,
+      "bottom": 4397.671875,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3485.90625,
+      "bottom": 3529.90625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose 7 outputs · partial block. Predict out[6], then change the fallback in slot[lane] = i if i < n else -1 from -1 to -9 and Run. Compare out[6] with your previous run; explain why no other output changes.",
+    "disclosure": false,
+    "selectedTask": "sentinel",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "fusion",
+    "width": 820,
+    "theme": "light",
+    "state": "initial",
+    "task": {
+      "top": 1806.859375,
+      "bottom": 1835.359375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2016.3125,
+      "bottom": 2088.3125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1951.421875,
+      "bottom": 2007.515625,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2227.53125,
+      "bottom": 2645.53125,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2655.921875,
+      "bottom": 2699.921875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2732.921875,
+      "bottom": 2755.921875,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1844.15625,
+      "bottom": 1888.15625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "fusion",
+    "width": 820,
+    "theme": "light",
+    "state": "selected-open",
+    "task": {
+      "top": 1973.015625,
+      "bottom": 2030.015625,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2288.046875,
+      "bottom": 2360.046875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2223.15625,
+      "bottom": 2279.25,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2499.265625,
+      "bottom": 2917.265625,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2927.65625,
+      "bottom": 2971.65625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3004.65625,
+      "bottom": 3027.65625,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2115.890625,
+      "bottom": 2159.890625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose 13 values · keep local, restore the starter, predict the last output and count only the 13 active threads.",
+    "disclosure": true,
+    "selectedTask": "tail",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "fusion",
+    "width": 820,
+    "theme": "light",
+    "state": "selected-closed",
+    "task": {
+      "top": 1858.859375,
+      "bottom": 1915.859375,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2173.890625,
+      "bottom": 2245.890625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2109,
+      "bottom": 2165.09375,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2385.109375,
+      "bottom": 2803.109375,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2813.5,
+      "bottom": 2857.5,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2890.5,
+      "bottom": 2913.5,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2001.734375,
+      "bottom": 2045.734375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose 13 values · keep local, restore the starter, predict the last output and count only the 13 active threads.",
+    "disclosure": false,
+    "selectedTask": "tail",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "precision",
+    "width": 820,
+    "theme": "dark",
+    "state": "initial",
+    "task": {
+      "top": 1517.75,
+      "bottom": 1546.25,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1699.15625,
+      "bottom": 1771.15625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1662.3125,
+      "bottom": 1690.359375,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1910.375,
+      "bottom": 2328.375,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2338.765625,
+      "bottom": 2382.765625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2415.765625,
+      "bottom": 2438.765625,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1555.046875,
+      "bottom": 1599.046875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "precision",
+    "width": 820,
+    "theme": "dark",
+    "state": "selected-open",
+    "task": {
+      "top": 1603.859375,
+      "bottom": 1632.359375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1862.34375,
+      "bottom": 1934.34375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1825.5,
+      "bottom": 1853.546875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2073.5625,
+      "bottom": 2491.5625,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2501.953125,
+      "bottom": 2545.953125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2578.953125,
+      "bottom": 2601.953125,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1718.234375,
+      "bottom": 1762.234375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose Smaller integers, restore the starter and predict both outputs before Run.",
+    "disclosure": true,
+    "selectedTask": "small",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "precision",
+    "width": 820,
+    "theme": "dark",
+    "state": "selected-closed",
+    "task": {
+      "top": 1489.703125,
+      "bottom": 1518.203125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1748.1875,
+      "bottom": 1820.1875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1711.34375,
+      "bottom": 1739.390625,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1959.40625,
+      "bottom": 2377.40625,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2387.796875,
+      "bottom": 2431.796875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2464.796875,
+      "bottom": 2487.796875,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1604.078125,
+      "bottom": 1648.078125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose Smaller integers, restore the starter and predict both outputs before Run.",
+    "disclosure": false,
+    "selectedTask": "small",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "sync-debug",
+    "width": 820,
+    "theme": "dark",
+    "state": "initial",
+    "task": {
+      "top": 3314.53125,
+      "bottom": 3343.03125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3523.984375,
+      "bottom": 3595.984375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3459.09375,
+      "bottom": 3515.1875,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3735.203125,
+      "bottom": 4153.203125,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 4163.59375,
+      "bottom": 4207.59375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4240.59375,
+      "bottom": 4263.59375,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3351.828125,
+      "bottom": 3395.828125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "sync-debug",
+    "width": 820,
+    "theme": "dark",
+    "state": "selected-open",
+    "task": {
+      "top": 3428.6875,
+      "bottom": 3514.1875,
+      "width": 725.140625,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3772.21875,
+      "bottom": 3844.21875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3707.328125,
+      "bottom": 3763.421875,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3983.4375,
+      "bottom": 4401.4375,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 4411.828125,
+      "bottom": 4455.828125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4488.828125,
+      "bottom": 4511.828125,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3600.0625,
+      "bottom": 3644.0625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose 7 outputs · partial block. Predict out[6], then change the fallback in slot[lane] = i if i < n else -1 from -1 to -9 and Run. Compare out[6] with your previous run; explain why no other output changes.",
+    "disclosure": true,
+    "selectedTask": "sentinel",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "sync-debug",
+    "width": 820,
+    "theme": "dark",
+    "state": "selected-closed",
+    "task": {
+      "top": 3314.53125,
+      "bottom": 3400.03125,
+      "width": 725.140625,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3658.0625,
+      "bottom": 3730.0625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3593.171875,
+      "bottom": 3649.265625,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3869.28125,
+      "bottom": 4287.28125,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 4297.671875,
+      "bottom": 4341.671875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4374.671875,
+      "bottom": 4397.671875,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3485.90625,
+      "bottom": 3529.90625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose 7 outputs · partial block. Predict out[6], then change the fallback in slot[lane] = i if i < n else -1 from -1 to -9 and Run. Compare out[6] with your previous run; explain why no other output changes.",
+    "disclosure": false,
+    "selectedTask": "sentinel",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "fusion",
+    "width": 820,
+    "theme": "dark",
+    "state": "initial",
+    "task": {
+      "top": 1806.859375,
+      "bottom": 1835.359375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2016.3125,
+      "bottom": 2088.3125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1951.421875,
+      "bottom": 2007.515625,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2227.53125,
+      "bottom": 2645.53125,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2655.921875,
+      "bottom": 2699.921875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2732.921875,
+      "bottom": 2755.921875,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1844.15625,
+      "bottom": 1888.15625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "fusion",
+    "width": 820,
+    "theme": "dark",
+    "state": "selected-open",
+    "task": {
+      "top": 1973.015625,
+      "bottom": 2030.015625,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2288.046875,
+      "bottom": 2360.046875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2223.15625,
+      "bottom": 2279.25,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2499.265625,
+      "bottom": 2917.265625,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2927.65625,
+      "bottom": 2971.65625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3004.65625,
+      "bottom": 3027.65625,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2115.890625,
+      "bottom": 2159.890625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose 13 values · keep local, restore the starter, predict the last output and count only the 13 active threads.",
+    "disclosure": true,
+    "selectedTask": "tail",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "fusion",
+    "width": 820,
+    "theme": "dark",
+    "state": "selected-closed",
+    "task": {
+      "top": 1858.859375,
+      "bottom": 1915.859375,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2173.890625,
+      "bottom": 2245.890625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2109,
+      "bottom": 2165.09375,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2385.109375,
+      "bottom": 2803.109375,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2813.5,
+      "bottom": 2857.5,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2890.5,
+      "bottom": 2913.5,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2001.734375,
+      "bottom": 2045.734375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose 13 values · keep local, restore the starter, predict the last output and count only the 13 active threads.",
+    "disclosure": false,
+    "selectedTask": "tail",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "precision",
+    "width": 1440,
+    "theme": "light",
+    "state": "initial",
+    "task": {
+      "top": 1526.875,
+      "bottom": 1555.375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1708.28125,
+      "bottom": 1780.28125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1671.4375,
+      "bottom": 1699.484375,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1919.5,
+      "bottom": 2337.5,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2347.890625,
+      "bottom": 2391.890625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2424.890625,
+      "bottom": 2447.890625,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1564.171875,
+      "bottom": 1608.171875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "precision",
+    "width": 1440,
+    "theme": "light",
+    "state": "selected-open",
+    "task": {
+      "top": 1641.03125,
+      "bottom": 1669.53125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1899.515625,
+      "bottom": 1971.515625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1862.671875,
+      "bottom": 1890.71875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2110.734375,
+      "bottom": 2528.734375,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2539.125,
+      "bottom": 2583.125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2616.125,
+      "bottom": 2639.125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1755.40625,
+      "bottom": 1799.40625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose Smaller integers, restore the starter and predict both outputs before Run.",
+    "disclosure": true,
+    "selectedTask": "small",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "precision",
+    "width": 1440,
+    "theme": "light",
+    "state": "selected-closed",
+    "task": {
+      "top": 1526.875,
+      "bottom": 1555.375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1785.359375,
+      "bottom": 1857.359375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1748.515625,
+      "bottom": 1776.5625,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1996.578125,
+      "bottom": 2414.578125,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2424.96875,
+      "bottom": 2468.96875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2501.96875,
+      "bottom": 2524.96875,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1641.25,
+      "bottom": 1685.25,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose Smaller integers, restore the starter and predict both outputs before Run.",
+    "disclosure": false,
+    "selectedTask": "small",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "sync-debug",
+    "width": 1440,
+    "theme": "light",
+    "state": "initial",
+    "task": {
+      "top": 3272.234375,
+      "bottom": 3300.734375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3481.6875,
+      "bottom": 3553.6875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3416.796875,
+      "bottom": 3472.890625,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3692.90625,
+      "bottom": 4110.90625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 4121.296875,
+      "bottom": 4165.296875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4198.296875,
+      "bottom": 4221.296875,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3309.53125,
+      "bottom": 3353.53125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "sync-debug",
+    "width": 1440,
+    "theme": "light",
+    "state": "selected-open",
+    "task": {
+      "top": 3386.390625,
+      "bottom": 3471.890625,
+      "width": 725.140625,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3729.921875,
+      "bottom": 3801.921875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3665.03125,
+      "bottom": 3721.125,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3941.140625,
+      "bottom": 4359.140625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 4369.53125,
+      "bottom": 4413.53125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4446.53125,
+      "bottom": 4469.53125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3557.765625,
+      "bottom": 3601.765625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose 7 outputs · partial block. Predict out[6], then change the fallback in slot[lane] = i if i < n else -1 from -1 to -9 and Run. Compare out[6] with your previous run; explain why no other output changes.",
+    "disclosure": true,
+    "selectedTask": "sentinel",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "sync-debug",
+    "width": 1440,
+    "theme": "light",
+    "state": "selected-closed",
+    "task": {
+      "top": 3272.234375,
+      "bottom": 3357.734375,
+      "width": 725.140625,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3615.765625,
+      "bottom": 3687.765625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3550.875,
+      "bottom": 3606.96875,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3826.984375,
+      "bottom": 4244.984375,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 4255.375,
+      "bottom": 4299.375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4332.375,
+      "bottom": 4355.375,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3443.609375,
+      "bottom": 3487.609375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose 7 outputs · partial block. Predict out[6], then change the fallback in slot[lane] = i if i < n else -1 from -1 to -9 and Run. Compare out[6] with your previous run; explain why no other output changes.",
+    "disclosure": false,
+    "selectedTask": "sentinel",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "fusion",
+    "width": 1440,
+    "theme": "light",
+    "state": "initial",
+    "task": {
+      "top": 1815.984375,
+      "bottom": 1844.484375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2025.4375,
+      "bottom": 2097.4375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1960.546875,
+      "bottom": 2016.640625,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2236.65625,
+      "bottom": 2654.65625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2665.046875,
+      "bottom": 2709.046875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2742.046875,
+      "bottom": 2765.046875,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1853.28125,
+      "bottom": 1897.28125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "fusion",
+    "width": 1440,
+    "theme": "light",
+    "state": "selected-open",
+    "task": {
+      "top": 1982.140625,
+      "bottom": 2039.140625,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2297.171875,
+      "bottom": 2369.171875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2232.28125,
+      "bottom": 2288.375,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2508.390625,
+      "bottom": 2926.390625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2936.78125,
+      "bottom": 2980.78125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3013.78125,
+      "bottom": 3036.78125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2125.015625,
+      "bottom": 2169.015625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose 13 values · keep local, restore the starter, predict the last output and count only the 13 active threads.",
+    "disclosure": true,
+    "selectedTask": "tail",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "fusion",
+    "width": 1440,
+    "theme": "light",
+    "state": "selected-closed",
+    "task": {
+      "top": 1867.984375,
+      "bottom": 1924.984375,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2183.015625,
+      "bottom": 2255.015625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2118.125,
+      "bottom": 2174.21875,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2394.234375,
+      "bottom": 2812.234375,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2822.625,
+      "bottom": 2866.625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2899.625,
+      "bottom": 2922.625,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2010.859375,
+      "bottom": 2054.859375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose 13 values · keep local, restore the starter, predict the last output and count only the 13 active threads.",
+    "disclosure": false,
+    "selectedTask": "tail",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "precision",
+    "width": 1440,
+    "theme": "dark",
+    "state": "initial",
+    "task": {
+      "top": 1526.875,
+      "bottom": 1555.375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1708.28125,
+      "bottom": 1780.28125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1671.4375,
+      "bottom": 1699.484375,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1919.5,
+      "bottom": 2337.5,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2347.890625,
+      "bottom": 2391.890625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2424.890625,
+      "bottom": 2447.890625,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1564.171875,
+      "bottom": 1608.171875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "precision",
+    "width": 1440,
+    "theme": "dark",
+    "state": "selected-open",
+    "task": {
+      "top": 1641.03125,
+      "bottom": 1669.53125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1899.515625,
+      "bottom": 1971.515625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1862.671875,
+      "bottom": 1890.71875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2110.734375,
+      "bottom": 2528.734375,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2539.125,
+      "bottom": 2583.125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2616.125,
+      "bottom": 2639.125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1755.40625,
+      "bottom": 1799.40625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose Smaller integers, restore the starter and predict both outputs before Run.",
+    "disclosure": true,
+    "selectedTask": "small",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "precision",
+    "width": 1440,
+    "theme": "dark",
+    "state": "selected-closed",
+    "task": {
+      "top": 1526.875,
+      "bottom": 1555.375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1785.359375,
+      "bottom": 1857.359375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1748.515625,
+      "bottom": 1776.5625,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1996.578125,
+      "bottom": 2414.578125,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2424.96875,
+      "bottom": 2468.96875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2501.96875,
+      "bottom": 2524.96875,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1641.25,
+      "bottom": 1685.25,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose Smaller integers, restore the starter and predict both outputs before Run.",
+    "disclosure": false,
+    "selectedTask": "small",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "sync-debug",
+    "width": 1440,
+    "theme": "dark",
+    "state": "initial",
+    "task": {
+      "top": 3272.234375,
+      "bottom": 3300.734375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3481.6875,
+      "bottom": 3553.6875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3416.796875,
+      "bottom": 3472.890625,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3692.90625,
+      "bottom": 4110.90625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 4121.296875,
+      "bottom": 4165.296875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4198.296875,
+      "bottom": 4221.296875,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3309.53125,
+      "bottom": 3353.53125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "sync-debug",
+    "width": 1440,
+    "theme": "dark",
+    "state": "selected-open",
+    "task": {
+      "top": 3386.390625,
+      "bottom": 3471.890625,
+      "width": 725.140625,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3729.921875,
+      "bottom": 3801.921875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3665.03125,
+      "bottom": 3721.125,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3941.140625,
+      "bottom": 4359.140625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 4369.53125,
+      "bottom": 4413.53125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4446.53125,
+      "bottom": 4469.53125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3557.765625,
+      "bottom": 3601.765625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose 7 outputs · partial block. Predict out[6], then change the fallback in slot[lane] = i if i < n else -1 from -1 to -9 and Run. Compare out[6] with your previous run; explain why no other output changes.",
+    "disclosure": true,
+    "selectedTask": "sentinel",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "sync-debug",
+    "width": 1440,
+    "theme": "dark",
+    "state": "selected-closed",
+    "task": {
+      "top": 3272.234375,
+      "bottom": 3357.734375,
+      "width": 725.140625,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3615.765625,
+      "bottom": 3687.765625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3550.875,
+      "bottom": 3606.96875,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3826.984375,
+      "bottom": 4244.984375,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 4255.375,
+      "bottom": 4299.375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4332.375,
+      "bottom": 4355.375,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3443.609375,
+      "bottom": 3487.609375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose 7 outputs · partial block. Predict out[6], then change the fallback in slot[lane] = i if i < n else -1 from -1 to -9 and Run. Compare out[6] with your previous run; explain why no other output changes.",
+    "disclosure": false,
+    "selectedTask": "sentinel",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "fusion",
+    "width": 1440,
+    "theme": "dark",
+    "state": "initial",
+    "task": {
+      "top": 1815.984375,
+      "bottom": 1844.484375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2025.4375,
+      "bottom": 2097.4375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1960.546875,
+      "bottom": 2016.640625,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2236.65625,
+      "bottom": 2654.65625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2665.046875,
+      "bottom": 2709.046875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2742.046875,
+      "bottom": 2765.046875,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1853.28125,
+      "bottom": 1897.28125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Follow the experiment above for the selected case. Predict, edit if requested, then run.",
+    "disclosure": false,
+    "selectedTask": "explore",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "fusion",
+    "width": 1440,
+    "theme": "dark",
+    "state": "selected-open",
+    "task": {
+      "top": 1982.140625,
+      "bottom": 2039.140625,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2297.171875,
+      "bottom": 2369.171875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2232.28125,
+      "bottom": 2288.375,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2508.390625,
+      "bottom": 2926.390625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2936.78125,
+      "bottom": 2980.78125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3013.78125,
+      "bottom": 3036.78125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2125.015625,
+      "bottom": 2169.015625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose 13 values · keep local, restore the starter, predict the last output and count only the 13 active threads.",
+    "disclosure": true,
+    "selectedTask": "tail",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "fusion",
+    "width": 1440,
+    "theme": "dark",
+    "state": "selected-closed",
+    "task": {
+      "top": 1867.984375,
+      "bottom": 1924.984375,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2183.015625,
+      "bottom": 2255.015625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2118.125,
+      "bottom": 2174.21875,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2394.234375,
+      "bottom": 2812.234375,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2822.625,
+      "bottom": 2866.625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2899.625,
+      "bottom": 2922.625,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2010.859375,
+      "bottom": 2054.859375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose 13 values · keep local, restore the starter, predict the last output and count only the 13 active threads.",
+    "disclosure": false,
+    "selectedTask": "tail",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  }
+]

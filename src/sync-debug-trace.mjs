@@ -47,7 +47,8 @@ export const syncDebugMarkup=`<section class="value-trace sync-debug-trace" aria
 export const syncDebugPractical=`<h3>Compare the full and partial blocks</h3>
   <ol><li>Choose <strong>8 outputs · two full blocks</strong>. Select Block 1, lane 2 in the map. Predict out[6] and Run. Inspect the printed array.</li>
   <li>Choose <strong>7 outputs · partial block</strong>. Select Block 1, lane 3, then lane 2. Predict and Run. Compare out[6] with the full block.</li>
-  <li>Keep the seven-output case. Change <code>else -1</code> to <code>else -9</code> in the editor. Predict out[6], Run, and compare all output positions. Use Restore starter if you need the original fallback. The Guided task control offers the same comparisons and preparation/recovery.</li></ol>`;
+  <li>Keep the seven-output case. Change <code>else -1</code> to <code>else -9</code> in the editor. Predict out[6], Run, and compare all output positions. Use Restore starter if you need the original fallback. The guided tasks offer the same comparisons and preparation.</li>
+  <li>Choose <strong>8 outputs · two full blocks</strong> and restore the starter. In <code>main()</code>, initialize <code>out_host</code> to −99 using <code>out_host.fill(-99)</code> before its device transfer. Change <code>kernel[2, 4]</code> to <code>kernel[1, 4]</code>. Predict which outputs retain −99 and Run. All four launched lanes still write their own shared slot and reach the barrier. Restore the starter afterward.</li></ol>`;
 export const syncDebugConsole=`<p id="sync-debug-observed" role="status" hidden></p>`;
 
 export function mountSyncDebug({find,lesson,fixture,starter,source,runState}){

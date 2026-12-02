@@ -1,0 +1,322 @@
+[
+  {
+    "slug": "first-value",
+    "width": 320,
+    "dpr": 1,
+    "theme": "light",
+    "before": 1220,
+    "description": "Prepare the program"
+  },
+  {
+    "slug": "precision",
+    "width": 320,
+    "dpr": 1,
+    "theme": "light",
+    "before": 1969,
+    "description": "Rounded value: 0."
+  },
+  {
+    "slug": "sync-debug",
+    "width": 320,
+    "dpr": 1,
+    "theme": "light",
+    "before": 1981,
+    "description": "All four lanes in Block 1 reach the barrier, including lane 2 (i = 6)."
+  },
+  {
+    "slug": "fusion",
+    "width": 320,
+    "dpr": 1,
+    "theme": "light",
+    "before": 1436,
+    "description": "Thread 12: x[12] = 8, y[12] = 0.5. The intermediate is 12.5. Keep it in the local value. Store max(value, 0) = 12.5 in out[12]."
+  },
+  {
+    "slug": "first-value",
+    "width": 320,
+    "dpr": 1,
+    "theme": "dark",
+    "before": 1220,
+    "description": "Prepare the program"
+  },
+  {
+    "slug": "precision",
+    "width": 320,
+    "dpr": 1,
+    "theme": "dark",
+    "before": 1969,
+    "description": "Rounded value: 0."
+  },
+  {
+    "slug": "sync-debug",
+    "width": 320,
+    "dpr": 1,
+    "theme": "dark",
+    "before": 1981,
+    "description": "All four lanes in Block 1 reach the barrier, including lane 2 (i = 6)."
+  },
+  {
+    "slug": "fusion",
+    "width": 320,
+    "dpr": 1,
+    "theme": "dark",
+    "before": 1436,
+    "description": "Thread 12: x[12] = 8, y[12] = 0.5. The intermediate is 12.5. Keep it in the local value. Store max(value, 0) = 12.5 in out[12]."
+  },
+  {
+    "slug": "first-value",
+    "width": 390,
+    "dpr": 1,
+    "theme": "light",
+    "before": 1044,
+    "description": "Prepare the program"
+  },
+  {
+    "slug": "precision",
+    "width": 390,
+    "dpr": 1,
+    "theme": "light",
+    "before": 1655,
+    "description": "Rounded value: 0."
+  },
+  {
+    "slug": "sync-debug",
+    "width": 390,
+    "dpr": 1,
+    "theme": "light",
+    "before": 1592,
+    "description": "All four lanes in Block 1 reach the barrier, including lane 2 (i = 6)."
+  },
+  {
+    "slug": "fusion",
+    "width": 390,
+    "dpr": 1,
+    "theme": "light",
+    "before": 1273,
+    "description": "Thread 12: x[12] = 8, y[12] = 0.5. The intermediate is 12.5. Keep it in the local value. Store max(value, 0) = 12.5 in out[12]."
+  },
+  {
+    "slug": "first-value",
+    "width": 390,
+    "dpr": 1,
+    "theme": "dark",
+    "before": 1044,
+    "description": "Prepare the program"
+  },
+  {
+    "slug": "precision",
+    "width": 390,
+    "dpr": 1,
+    "theme": "dark",
+    "before": 1655,
+    "description": "Rounded value: 0."
+  },
+  {
+    "slug": "sync-debug",
+    "width": 390,
+    "dpr": 1,
+    "theme": "dark",
+    "before": 1592,
+    "description": "All four lanes in Block 1 reach the barrier, including lane 2 (i = 6)."
+  },
+  {
+    "slug": "fusion",
+    "width": 390,
+    "dpr": 1,
+    "theme": "dark",
+    "before": 1273,
+    "description": "Thread 12: x[12] = 8, y[12] = 0.5. The intermediate is 12.5. Keep it in the local value. Store max(value, 0) = 12.5 in out[12]."
+  },
+  {
+    "slug": "first-value",
+    "width": 720,
+    "dpr": 2,
+    "theme": "light",
+    "before": 723,
+    "description": "Prepare the program"
+  },
+  {
+    "slug": "precision",
+    "width": 720,
+    "dpr": 2,
+    "theme": "light",
+    "before": 884,
+    "description": "Rounded value: 0."
+  },
+  {
+    "slug": "sync-debug",
+    "width": 720,
+    "dpr": 2,
+    "theme": "light",
+    "before": 811,
+    "description": "All four lanes in Block 1 reach the barrier, including lane 2 (i = 6)."
+  },
+  {
+    "slug": "fusion",
+    "width": 720,
+    "dpr": 2,
+    "theme": "light",
+    "before": 804,
+    "description": "Thread 12: x[12] = 8, y[12] = 0.5. The intermediate is 12.5. Keep it in the local value. Store max(value, 0) = 12.5 in out[12]."
+  },
+  {
+    "slug": "first-value",
+    "width": 720,
+    "dpr": 2,
+    "theme": "dark",
+    "before": 723,
+    "description": "Prepare the program"
+  },
+  {
+    "slug": "precision",
+    "width": 720,
+    "dpr": 2,
+    "theme": "dark",
+    "before": 884,
+    "description": "Rounded value: 0."
+  },
+  {
+    "slug": "sync-debug",
+    "width": 720,
+    "dpr": 2,
+    "theme": "dark",
+    "before": 811,
+    "description": "All four lanes in Block 1 reach the barrier, including lane 2 (i = 6)."
+  },
+  {
+    "slug": "fusion",
+    "width": 720,
+    "dpr": 2,
+    "theme": "dark",
+    "before": 804,
+    "description": "Thread 12: x[12] = 8, y[12] = 0.5. The intermediate is 12.5. Keep it in the local value. Store max(value, 0) = 12.5 in out[12]."
+  },
+  {
+    "slug": "first-value",
+    "width": 820,
+    "dpr": 1,
+    "theme": "light",
+    "before": 703,
+    "description": "Prepare the program"
+  },
+  {
+    "slug": "precision",
+    "width": 820,
+    "dpr": 1,
+    "theme": "light",
+    "before": 830,
+    "description": "Rounded value: 0."
+  },
+  {
+    "slug": "sync-debug",
+    "width": 820,
+    "dpr": 1,
+    "theme": "light",
+    "before": 754,
+    "description": "All four lanes in Block 1 reach the barrier, including lane 2 (i = 6)."
+  },
+  {
+    "slug": "fusion",
+    "width": 820,
+    "dpr": 1,
+    "theme": "light",
+    "before": 660,
+    "description": "Thread 12: x[12] = 8, y[12] = 0.5. The intermediate is 12.5. Keep it in the local value. Store max(value, 0) = 12.5 in out[12]."
+  },
+  {
+    "slug": "first-value",
+    "width": 820,
+    "dpr": 1,
+    "theme": "dark",
+    "before": 703,
+    "description": "Prepare the program"
+  },
+  {
+    "slug": "precision",
+    "width": 820,
+    "dpr": 1,
+    "theme": "dark",
+    "before": 830,
+    "description": "Rounded value: 0."
+  },
+  {
+    "slug": "sync-debug",
+    "width": 820,
+    "dpr": 1,
+    "theme": "dark",
+    "before": 754,
+    "description": "All four lanes in Block 1 reach the barrier, including lane 2 (i = 6)."
+  },
+  {
+    "slug": "fusion",
+    "width": 820,
+    "dpr": 1,
+    "theme": "dark",
+    "before": 660,
+    "description": "Thread 12: x[12] = 8, y[12] = 0.5. The intermediate is 12.5. Keep it in the local value. Store max(value, 0) = 12.5 in out[12]."
+  },
+  {
+    "slug": "first-value",
+    "width": 1440,
+    "dpr": 1,
+    "theme": "light",
+    "before": 722,
+    "description": "Prepare the program"
+  },
+  {
+    "slug": "precision",
+    "width": 1440,
+    "dpr": 1,
+    "theme": "light",
+    "before": 816,
+    "description": "Rounded value: 0."
+  },
+  {
+    "slug": "sync-debug",
+    "width": 1440,
+    "dpr": 1,
+    "theme": "light",
+    "before": 796,
+    "description": "All four lanes in Block 1 reach the barrier, including lane 2 (i = 6)."
+  },
+  {
+    "slug": "fusion",
+    "width": 1440,
+    "dpr": 1,
+    "theme": "light",
+    "before": 673,
+    "description": "Thread 12: x[12] = 8, y[12] = 0.5. The intermediate is 12.5. Keep it in the local value. Store max(value, 0) = 12.5 in out[12]."
+  },
+  {
+    "slug": "first-value",
+    "width": 1440,
+    "dpr": 1,
+    "theme": "dark",
+    "before": 722,
+    "description": "Prepare the program"
+  },
+  {
+    "slug": "precision",
+    "width": 1440,
+    "dpr": 1,
+    "theme": "dark",
+    "before": 816,
+    "description": "Rounded value: 0."
+  },
+  {
+    "slug": "sync-debug",
+    "width": 1440,
+    "dpr": 1,
+    "theme": "dark",
+    "before": 796,
+    "description": "All four lanes in Block 1 reach the barrier, including lane 2 (i = 6)."
+  },
+  {
+    "slug": "fusion",
+    "width": 1440,
+    "dpr": 1,
+    "theme": "dark",
+    "before": 673,
+    "description": "Thread 12: x[12] = 8, y[12] = 0.5. The intermediate is 12.5. Keep it in the local value. Store max(value, 0) = 12.5 in out[12]."
+  }
+]

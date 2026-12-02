@@ -1,0 +1,3074 @@
+[
+  {
+    "slug": "precision",
+    "width": 320,
+    "theme": "light",
+    "label": "near",
+    "runId": "471d5925-51dd-42ed-9b5a-a75c6c9f5f28",
+    "task": {
+      "top": 2942.984375,
+      "bottom": 3085.484375,
+      "width": 288,
+      "height": 142.5
+    },
+    "prediction": {
+      "top": 3393,
+      "bottom": 3465.46875,
+      "width": 288,
+      "height": 72.46875
+    },
+    "prompt": {
+      "top": 3300.0625,
+      "bottom": 3384.203125,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3628.96875,
+      "bottom": 4046.96875,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4057.359375,
+      "bottom": 4101.359375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4204.09375,
+      "bottom": 4227.09375,
+      "width": 288,
+      "height": 23
+    },
+    "output": {
+      "top": 4265.515625,
+      "bottom": 4309.359375,
+      "width": 288,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 3138.28125,
+      "bottom": 3208.75,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Run Near the precision limit. Thread 0 starts with 16,777,216 and Thread 1 starts with 8,388,608. Both add 1 and then subtract their starting value. Compare the two outputs.",
+    "disclosure": false,
+    "selectedTask": "round",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "precision",
+    "width": 320,
+    "theme": "dark",
+    "label": "near",
+    "runId": "471d5925-51dd-42ed-9b5a-a75c6c9f5f28",
+    "task": {
+      "top": 2942.984375,
+      "bottom": 3085.484375,
+      "width": 288,
+      "height": 142.5
+    },
+    "prediction": {
+      "top": 3393,
+      "bottom": 3465.46875,
+      "width": 288,
+      "height": 72.46875
+    },
+    "prompt": {
+      "top": 3300.0625,
+      "bottom": 3384.203125,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3628.96875,
+      "bottom": 4046.96875,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4057.359375,
+      "bottom": 4101.359375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4204.09375,
+      "bottom": 4227.09375,
+      "width": 288,
+      "height": 23
+    },
+    "output": {
+      "top": 4265.515625,
+      "bottom": 4309.359375,
+      "width": 288,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 3138.28125,
+      "bottom": 3208.75,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Run Near the precision limit. Thread 0 starts with 16,777,216 and Thread 1 starts with 8,388,608. Both add 1 and then subtract their starting value. Compare the two outputs.",
+    "disclosure": false,
+    "selectedTask": "round",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "precision",
+    "width": 390,
+    "theme": "light",
+    "label": "near",
+    "runId": "471d5925-51dd-42ed-9b5a-a75c6c9f5f28",
+    "task": {
+      "top": 2532.890625,
+      "bottom": 2646.890625,
+      "width": 358,
+      "height": 114
+    },
+    "prediction": {
+      "top": 2871.84375,
+      "bottom": 2944.3125,
+      "width": 358,
+      "height": 72.46875
+    },
+    "prompt": {
+      "top": 2806.953125,
+      "bottom": 2863.046875,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3083.53125,
+      "bottom": 3501.53125,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3511.921875,
+      "bottom": 3555.921875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3658.65625,
+      "bottom": 3681.65625,
+      "width": 358,
+      "height": 23
+    },
+    "output": {
+      "top": 3720.078125,
+      "bottom": 3763.921875,
+      "width": 358,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 2699.6875,
+      "bottom": 2743.6875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run Near the precision limit. Thread 0 starts with 16,777,216 and Thread 1 starts with 8,388,608. Both add 1 and then subtract their starting value. Compare the two outputs.",
+    "disclosure": false,
+    "selectedTask": "round",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "precision",
+    "width": 390,
+    "theme": "dark",
+    "label": "near",
+    "runId": "471d5925-51dd-42ed-9b5a-a75c6c9f5f28",
+    "task": {
+      "top": 2532.890625,
+      "bottom": 2646.890625,
+      "width": 358,
+      "height": 114
+    },
+    "prediction": {
+      "top": 2871.84375,
+      "bottom": 2944.3125,
+      "width": 358,
+      "height": 72.46875
+    },
+    "prompt": {
+      "top": 2806.953125,
+      "bottom": 2863.046875,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3083.53125,
+      "bottom": 3501.53125,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3511.921875,
+      "bottom": 3555.921875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3658.65625,
+      "bottom": 3681.65625,
+      "width": 358,
+      "height": 23
+    },
+    "output": {
+      "top": 3720.078125,
+      "bottom": 3763.921875,
+      "width": 358,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 2699.6875,
+      "bottom": 2743.6875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run Near the precision limit. Thread 0 starts with 16,777,216 and Thread 1 starts with 8,388,608. Both add 1 and then subtract their starting value. Compare the two outputs.",
+    "disclosure": false,
+    "selectedTask": "round",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "precision",
+    "width": 820,
+    "theme": "light",
+    "label": "near",
+    "runId": "471d5925-51dd-42ed-9b5a-a75c6c9f5f28",
+    "task": {
+      "top": 1517.75,
+      "bottom": 1574.75,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 1771.65625,
+      "bottom": 1843.65625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1734.8125,
+      "bottom": 1762.859375,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1982.875,
+      "bottom": 2400.875,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2411.265625,
+      "bottom": 2455.265625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2488.265625,
+      "bottom": 2511.265625,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": {
+      "top": 2549.6875,
+      "bottom": 2593.53125,
+      "width": 754.40625,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 1627.546875,
+      "bottom": 1671.546875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run Near the precision limit. Thread 0 starts with 16,777,216 and Thread 1 starts with 8,388,608. Both add 1 and then subtract their starting value. Compare the two outputs.",
+    "disclosure": false,
+    "selectedTask": "round",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "precision",
+    "width": 820,
+    "theme": "dark",
+    "label": "near",
+    "runId": "471d5925-51dd-42ed-9b5a-a75c6c9f5f28",
+    "task": {
+      "top": 1517.75,
+      "bottom": 1574.75,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 1771.65625,
+      "bottom": 1843.65625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1734.8125,
+      "bottom": 1762.859375,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1982.875,
+      "bottom": 2400.875,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2411.265625,
+      "bottom": 2455.265625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2488.265625,
+      "bottom": 2511.265625,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": {
+      "top": 2549.6875,
+      "bottom": 2593.53125,
+      "width": 754.40625,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 1627.546875,
+      "bottom": 1671.546875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run Near the precision limit. Thread 0 starts with 16,777,216 and Thread 1 starts with 8,388,608. Both add 1 and then subtract their starting value. Compare the two outputs.",
+    "disclosure": false,
+    "selectedTask": "round",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "precision",
+    "width": 1440,
+    "theme": "light",
+    "label": "near",
+    "runId": "471d5925-51dd-42ed-9b5a-a75c6c9f5f28",
+    "task": {
+      "top": 1526.875,
+      "bottom": 1583.875,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 1780.78125,
+      "bottom": 1852.78125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1743.9375,
+      "bottom": 1771.984375,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1992,
+      "bottom": 2410,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2420.390625,
+      "bottom": 2464.390625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2497.390625,
+      "bottom": 2520.390625,
+      "width": 1032,
+      "height": 23
+    },
+    "output": {
+      "top": 2558.8125,
+      "bottom": 2602.65625,
+      "width": 1032,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 1636.671875,
+      "bottom": 1680.671875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run Near the precision limit. Thread 0 starts with 16,777,216 and Thread 1 starts with 8,388,608. Both add 1 and then subtract their starting value. Compare the two outputs.",
+    "disclosure": false,
+    "selectedTask": "round",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "precision",
+    "width": 1440,
+    "theme": "dark",
+    "label": "near",
+    "runId": "471d5925-51dd-42ed-9b5a-a75c6c9f5f28",
+    "task": {
+      "top": 1526.875,
+      "bottom": 1583.875,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 1780.78125,
+      "bottom": 1852.78125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1743.9375,
+      "bottom": 1771.984375,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1992,
+      "bottom": 2410,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2420.390625,
+      "bottom": 2464.390625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2497.390625,
+      "bottom": 2520.390625,
+      "width": 1032,
+      "height": 23
+    },
+    "output": {
+      "top": 2558.8125,
+      "bottom": 2602.65625,
+      "width": 1032,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 1636.671875,
+      "bottom": 1680.671875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run Near the precision limit. Thread 0 starts with 16,777,216 and Thread 1 starts with 8,388,608. Both add 1 and then subtract their starting value. Compare the two outputs.",
+    "disclosure": false,
+    "selectedTask": "round",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "precision",
+    "width": 320,
+    "theme": "light",
+    "label": "near-stale",
+    "runId": "471d5925-51dd-42ed-9b5a-a75c6c9f5f28",
+    "task": {
+      "top": 1975.59375,
+      "bottom": 2118.09375,
+      "width": 288,
+      "height": 142.5
+    },
+    "prediction": {
+      "top": 2425.609375,
+      "bottom": 2498.078125,
+      "width": 288,
+      "height": 72.46875
+    },
+    "prompt": {
+      "top": 2332.671875,
+      "bottom": 2416.8125,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 2661.578125,
+      "bottom": 3079.578125,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 3089.96875,
+      "bottom": 3133.96875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3236.703125,
+      "bottom": 3259.703125,
+      "width": 288,
+      "height": 23
+    },
+    "output": {
+      "top": 3320.546875,
+      "bottom": 3364.390625,
+      "width": 288,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 2170.890625,
+      "bottom": 2241.359375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Run Near the precision limit. Thread 0 starts with 16,777,216 and Thread 1 starts with 8,388,608. Both add 1 and then subtract their starting value. Compare the two outputs.",
+    "disclosure": false,
+    "selectedTask": "round",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "precision",
+    "width": 320,
+    "theme": "dark",
+    "label": "near-stale",
+    "runId": "471d5925-51dd-42ed-9b5a-a75c6c9f5f28",
+    "task": {
+      "top": 1975.59375,
+      "bottom": 2118.09375,
+      "width": 288,
+      "height": 142.5
+    },
+    "prediction": {
+      "top": 2425.609375,
+      "bottom": 2498.078125,
+      "width": 288,
+      "height": 72.46875
+    },
+    "prompt": {
+      "top": 2332.671875,
+      "bottom": 2416.8125,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 2661.578125,
+      "bottom": 3079.578125,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 3089.96875,
+      "bottom": 3133.96875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3236.703125,
+      "bottom": 3259.703125,
+      "width": 288,
+      "height": 23
+    },
+    "output": {
+      "top": 3320.546875,
+      "bottom": 3364.390625,
+      "width": 288,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 2170.890625,
+      "bottom": 2241.359375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Run Near the precision limit. Thread 0 starts with 16,777,216 and Thread 1 starts with 8,388,608. Both add 1 and then subtract their starting value. Compare the two outputs.",
+    "disclosure": false,
+    "selectedTask": "round",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "precision",
+    "width": 390,
+    "theme": "light",
+    "label": "near-stale",
+    "runId": "471d5925-51dd-42ed-9b5a-a75c6c9f5f28",
+    "task": {
+      "top": 1677.6875,
+      "bottom": 1791.6875,
+      "width": 358,
+      "height": 114
+    },
+    "prediction": {
+      "top": 2016.640625,
+      "bottom": 2089.109375,
+      "width": 358,
+      "height": 72.46875
+    },
+    "prompt": {
+      "top": 1951.75,
+      "bottom": 2007.84375,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2228.328125,
+      "bottom": 2646.328125,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 2656.71875,
+      "bottom": 2700.71875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2803.453125,
+      "bottom": 2826.453125,
+      "width": 358,
+      "height": 23
+    },
+    "output": {
+      "top": 2887.296875,
+      "bottom": 2931.140625,
+      "width": 358,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 1844.484375,
+      "bottom": 1888.484375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run Near the precision limit. Thread 0 starts with 16,777,216 and Thread 1 starts with 8,388,608. Both add 1 and then subtract their starting value. Compare the two outputs.",
+    "disclosure": false,
+    "selectedTask": "round",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "precision",
+    "width": 390,
+    "theme": "dark",
+    "label": "near-stale",
+    "runId": "471d5925-51dd-42ed-9b5a-a75c6c9f5f28",
+    "task": {
+      "top": 1677.6875,
+      "bottom": 1791.6875,
+      "width": 358,
+      "height": 114
+    },
+    "prediction": {
+      "top": 2016.640625,
+      "bottom": 2089.109375,
+      "width": 358,
+      "height": 72.46875
+    },
+    "prompt": {
+      "top": 1951.75,
+      "bottom": 2007.84375,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2228.328125,
+      "bottom": 2646.328125,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 2656.71875,
+      "bottom": 2700.71875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2803.453125,
+      "bottom": 2826.453125,
+      "width": 358,
+      "height": 23
+    },
+    "output": {
+      "top": 2887.296875,
+      "bottom": 2931.140625,
+      "width": 358,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 1844.484375,
+      "bottom": 1888.484375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run Near the precision limit. Thread 0 starts with 16,777,216 and Thread 1 starts with 8,388,608. Both add 1 and then subtract their starting value. Compare the two outputs.",
+    "disclosure": false,
+    "selectedTask": "round",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "precision",
+    "width": 820,
+    "theme": "light",
+    "label": "near-stale",
+    "runId": "471d5925-51dd-42ed-9b5a-a75c6c9f5f28",
+    "task": {
+      "top": 1054.75,
+      "bottom": 1111.75,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 1308.65625,
+      "bottom": 1380.65625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1271.8125,
+      "bottom": 1299.859375,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1519.875,
+      "bottom": 1937.875,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 1948.265625,
+      "bottom": 1992.265625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2025.265625,
+      "bottom": 2048.265625,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": {
+      "top": 2086.6875,
+      "bottom": 2130.53125,
+      "width": 754.40625,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 1164.546875,
+      "bottom": 1208.546875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run Near the precision limit. Thread 0 starts with 16,777,216 and Thread 1 starts with 8,388,608. Both add 1 and then subtract their starting value. Compare the two outputs.",
+    "disclosure": false,
+    "selectedTask": "round",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "precision",
+    "width": 820,
+    "theme": "dark",
+    "label": "near-stale",
+    "runId": "471d5925-51dd-42ed-9b5a-a75c6c9f5f28",
+    "task": {
+      "top": 1054.75,
+      "bottom": 1111.75,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 1308.65625,
+      "bottom": 1380.65625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1271.8125,
+      "bottom": 1299.859375,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1519.875,
+      "bottom": 1937.875,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 1948.265625,
+      "bottom": 1992.265625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2025.265625,
+      "bottom": 2048.265625,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": {
+      "top": 2086.6875,
+      "bottom": 2130.53125,
+      "width": 754.40625,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 1164.546875,
+      "bottom": 1208.546875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run Near the precision limit. Thread 0 starts with 16,777,216 and Thread 1 starts with 8,388,608. Both add 1 and then subtract their starting value. Compare the two outputs.",
+    "disclosure": false,
+    "selectedTask": "round",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "precision",
+    "width": 1440,
+    "theme": "light",
+    "label": "near-stale",
+    "runId": "471d5925-51dd-42ed-9b5a-a75c6c9f5f28",
+    "task": {
+      "top": 1119.96875,
+      "bottom": 1176.96875,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 1373.875,
+      "bottom": 1445.875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1337.03125,
+      "bottom": 1365.078125,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1585.09375,
+      "bottom": 2003.09375,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2013.484375,
+      "bottom": 2057.484375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2090.484375,
+      "bottom": 2113.484375,
+      "width": 1032,
+      "height": 23
+    },
+    "output": {
+      "top": 2151.90625,
+      "bottom": 2195.75,
+      "width": 1032,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 1229.765625,
+      "bottom": 1273.765625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run Near the precision limit. Thread 0 starts with 16,777,216 and Thread 1 starts with 8,388,608. Both add 1 and then subtract their starting value. Compare the two outputs.",
+    "disclosure": false,
+    "selectedTask": "round",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "precision",
+    "width": 1440,
+    "theme": "dark",
+    "label": "near-stale",
+    "runId": "471d5925-51dd-42ed-9b5a-a75c6c9f5f28",
+    "task": {
+      "top": 1119.96875,
+      "bottom": 1176.96875,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 1373.875,
+      "bottom": 1445.875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1337.03125,
+      "bottom": 1365.078125,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1585.09375,
+      "bottom": 2003.09375,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2013.484375,
+      "bottom": 2057.484375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2090.484375,
+      "bottom": 2113.484375,
+      "width": 1032,
+      "height": 23
+    },
+    "output": {
+      "top": 2151.90625,
+      "bottom": 2195.75,
+      "width": 1032,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 1229.765625,
+      "bottom": 1273.765625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run Near the precision limit. Thread 0 starts with 16,777,216 and Thread 1 starts with 8,388,608. Both add 1 and then subtract their starting value. Compare the two outputs.",
+    "disclosure": false,
+    "selectedTask": "round",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "sync-debug",
+    "width": 320,
+    "theme": "light",
+    "label": "full",
+    "runId": "240dd56e-724f-4472-8be9-644d885a9399",
+    "task": {
+      "top": 4860.578125,
+      "bottom": 4946.078125,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 5314.71875,
+      "bottom": 5386.71875,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 5193.734375,
+      "bottom": 5305.921875,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 5550.21875,
+      "bottom": 5968.21875,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 5978.609375,
+      "bottom": 6022.609375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 6125.34375,
+      "bottom": 6148.34375,
+      "width": 288,
+      "height": 23
+    },
+    "output": {
+      "top": 6186.765625,
+      "bottom": 6230.609375,
+      "width": 288,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 5031.953125,
+      "bottom": 5102.421875,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Run 8 outputs · two full blocks. Follow the shared read that supplies out[6].",
+    "disclosure": false,
+    "selectedTask": "full",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "sync-debug",
+    "width": 320,
+    "theme": "dark",
+    "label": "full",
+    "runId": "240dd56e-724f-4472-8be9-644d885a9399",
+    "task": {
+      "top": 4860.578125,
+      "bottom": 4946.078125,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 5314.71875,
+      "bottom": 5386.71875,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 5193.734375,
+      "bottom": 5305.921875,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 5550.21875,
+      "bottom": 5968.21875,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 5978.609375,
+      "bottom": 6022.609375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 6125.34375,
+      "bottom": 6148.34375,
+      "width": 288,
+      "height": 23
+    },
+    "output": {
+      "top": 6186.765625,
+      "bottom": 6230.609375,
+      "width": 288,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 5031.953125,
+      "bottom": 5102.421875,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Run 8 outputs · two full blocks. Follow the shared read that supplies out[6].",
+    "disclosure": false,
+    "selectedTask": "full",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "sync-debug",
+    "width": 390,
+    "theme": "light",
+    "label": "full",
+    "runId": "240dd56e-724f-4472-8be9-644d885a9399",
+    "task": {
+      "top": 4232.109375,
+      "bottom": 4289.109375,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 4603.234375,
+      "bottom": 4675.234375,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4510.296875,
+      "bottom": 4594.4375,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 4814.453125,
+      "bottom": 5232.453125,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 5242.84375,
+      "bottom": 5286.84375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5389.578125,
+      "bottom": 5412.578125,
+      "width": 358,
+      "height": 23
+    },
+    "output": {
+      "top": 5451,
+      "bottom": 5494.84375,
+      "width": 358,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 4374.984375,
+      "bottom": 4418.984375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 8 outputs · two full blocks. Follow the shared read that supplies out[6].",
+    "disclosure": false,
+    "selectedTask": "full",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "sync-debug",
+    "width": 390,
+    "theme": "dark",
+    "label": "full",
+    "runId": "240dd56e-724f-4472-8be9-644d885a9399",
+    "task": {
+      "top": 4232.109375,
+      "bottom": 4289.109375,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 4603.234375,
+      "bottom": 4675.234375,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 4510.296875,
+      "bottom": 4594.4375,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 4814.453125,
+      "bottom": 5232.453125,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 5242.84375,
+      "bottom": 5286.84375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 5389.578125,
+      "bottom": 5412.578125,
+      "width": 358,
+      "height": 23
+    },
+    "output": {
+      "top": 5451,
+      "bottom": 5494.84375,
+      "width": 358,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 4374.984375,
+      "bottom": 4418.984375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 8 outputs · two full blocks. Follow the shared read that supplies out[6].",
+    "disclosure": false,
+    "selectedTask": "full",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "sync-debug",
+    "width": 820,
+    "theme": "light",
+    "label": "full",
+    "runId": "240dd56e-724f-4472-8be9-644d885a9399",
+    "task": {
+      "top": 2610.375,
+      "bottom": 2638.875,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2896.90625,
+      "bottom": 2968.90625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2832.015625,
+      "bottom": 2888.109375,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3108.125,
+      "bottom": 3526.125,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3536.515625,
+      "bottom": 3580.515625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3613.515625,
+      "bottom": 3636.515625,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": {
+      "top": 3674.9375,
+      "bottom": 3718.78125,
+      "width": 754.40625,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 2724.75,
+      "bottom": 2768.75,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 8 outputs · two full blocks. Follow the shared read that supplies out[6].",
+    "disclosure": false,
+    "selectedTask": "full",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "sync-debug",
+    "width": 820,
+    "theme": "dark",
+    "label": "full",
+    "runId": "240dd56e-724f-4472-8be9-644d885a9399",
+    "task": {
+      "top": 2610.375,
+      "bottom": 2638.875,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2896.90625,
+      "bottom": 2968.90625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2832.015625,
+      "bottom": 2888.109375,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3108.125,
+      "bottom": 3526.125,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 3536.515625,
+      "bottom": 3580.515625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3613.515625,
+      "bottom": 3636.515625,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": {
+      "top": 3674.9375,
+      "bottom": 3718.78125,
+      "width": 754.40625,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 2724.75,
+      "bottom": 2768.75,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 8 outputs · two full blocks. Follow the shared read that supplies out[6].",
+    "disclosure": false,
+    "selectedTask": "full",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "sync-debug",
+    "width": 1440,
+    "theme": "light",
+    "label": "full",
+    "runId": "240dd56e-724f-4472-8be9-644d885a9399",
+    "task": {
+      "top": 2675.59375,
+      "bottom": 2704.09375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2962.125,
+      "bottom": 3034.125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2897.234375,
+      "bottom": 2953.328125,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3173.34375,
+      "bottom": 3591.34375,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3601.734375,
+      "bottom": 3645.734375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3678.734375,
+      "bottom": 3701.734375,
+      "width": 1032,
+      "height": 23
+    },
+    "output": {
+      "top": 3740.15625,
+      "bottom": 3784,
+      "width": 1032,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 2789.96875,
+      "bottom": 2833.96875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 8 outputs · two full blocks. Follow the shared read that supplies out[6].",
+    "disclosure": false,
+    "selectedTask": "full",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "sync-debug",
+    "width": 1440,
+    "theme": "dark",
+    "label": "full",
+    "runId": "240dd56e-724f-4472-8be9-644d885a9399",
+    "task": {
+      "top": 2675.59375,
+      "bottom": 2704.09375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2962.125,
+      "bottom": 3034.125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2897.234375,
+      "bottom": 2953.328125,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3173.34375,
+      "bottom": 3591.34375,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 3601.734375,
+      "bottom": 3645.734375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3678.734375,
+      "bottom": 3701.734375,
+      "width": 1032,
+      "height": 23
+    },
+    "output": {
+      "top": 3740.15625,
+      "bottom": 3784,
+      "width": 1032,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 2789.96875,
+      "bottom": 2833.96875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 8 outputs · two full blocks. Follow the shared read that supplies out[6].",
+    "disclosure": false,
+    "selectedTask": "full",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "sync-debug",
+    "width": 320,
+    "theme": "light",
+    "label": "full-stale",
+    "runId": "240dd56e-724f-4472-8be9-644d885a9399",
+    "task": {
+      "top": 2821.109375,
+      "bottom": 2906.609375,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3247.203125,
+      "bottom": 3319.203125,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3154.265625,
+      "bottom": 3238.40625,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3482.703125,
+      "bottom": 3900.703125,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 3911.09375,
+      "bottom": 3955.09375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4057.828125,
+      "bottom": 4080.828125,
+      "width": 288,
+      "height": 23
+    },
+    "output": {
+      "top": 4141.671875,
+      "bottom": 4185.515625,
+      "width": 288,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 2992.484375,
+      "bottom": 3062.953125,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Run 8 outputs · two full blocks. Follow the shared read that supplies out[6].",
+    "disclosure": false,
+    "selectedTask": "full",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "sync-debug",
+    "width": 320,
+    "theme": "dark",
+    "label": "full-stale",
+    "runId": "240dd56e-724f-4472-8be9-644d885a9399",
+    "task": {
+      "top": 2821.109375,
+      "bottom": 2906.609375,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3247.203125,
+      "bottom": 3319.203125,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3154.265625,
+      "bottom": 3238.40625,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3482.703125,
+      "bottom": 3900.703125,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 3911.09375,
+      "bottom": 3955.09375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4057.828125,
+      "bottom": 4080.828125,
+      "width": 288,
+      "height": 23
+    },
+    "output": {
+      "top": 4141.671875,
+      "bottom": 4185.515625,
+      "width": 288,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 2992.484375,
+      "bottom": 3062.953125,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Run 8 outputs · two full blocks. Follow the shared read that supplies out[6].",
+    "disclosure": false,
+    "selectedTask": "full",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "sync-debug",
+    "width": 390,
+    "theme": "light",
+    "label": "full-stale",
+    "runId": "240dd56e-724f-4472-8be9-644d885a9399",
+    "task": {
+      "top": 2387.765625,
+      "bottom": 2444.765625,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2730.84375,
+      "bottom": 2802.84375,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2665.953125,
+      "bottom": 2722.046875,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2942.0625,
+      "bottom": 3360.0625,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3370.453125,
+      "bottom": 3414.453125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3517.1875,
+      "bottom": 3540.1875,
+      "width": 358,
+      "height": 23
+    },
+    "output": {
+      "top": 3601.03125,
+      "bottom": 3644.875,
+      "width": 358,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 2530.640625,
+      "bottom": 2574.640625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 8 outputs · two full blocks. Follow the shared read that supplies out[6].",
+    "disclosure": false,
+    "selectedTask": "full",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "sync-debug",
+    "width": 390,
+    "theme": "dark",
+    "label": "full-stale",
+    "runId": "240dd56e-724f-4472-8be9-644d885a9399",
+    "task": {
+      "top": 2387.765625,
+      "bottom": 2444.765625,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2730.84375,
+      "bottom": 2802.84375,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2665.953125,
+      "bottom": 2722.046875,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2942.0625,
+      "bottom": 3360.0625,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3370.453125,
+      "bottom": 3414.453125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3517.1875,
+      "bottom": 3540.1875,
+      "width": 358,
+      "height": 23
+    },
+    "output": {
+      "top": 3601.03125,
+      "bottom": 3644.875,
+      "width": 358,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 2530.640625,
+      "bottom": 2574.640625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 8 outputs · two full blocks. Follow the shared read that supplies out[6].",
+    "disclosure": false,
+    "selectedTask": "full",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "sync-debug",
+    "width": 820,
+    "theme": "light",
+    "label": "full-stale",
+    "runId": "240dd56e-724f-4472-8be9-644d885a9399",
+    "task": {
+      "top": 1423.8125,
+      "bottom": 1452.3125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1682.296875,
+      "bottom": 1754.296875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1645.453125,
+      "bottom": 1673.5,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1893.515625,
+      "bottom": 2311.515625,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2321.90625,
+      "bottom": 2365.90625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2398.90625,
+      "bottom": 2421.90625,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": {
+      "top": 2460.328125,
+      "bottom": 2504.171875,
+      "width": 754.40625,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 1538.1875,
+      "bottom": 1582.1875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 8 outputs · two full blocks. Follow the shared read that supplies out[6].",
+    "disclosure": false,
+    "selectedTask": "full",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "sync-debug",
+    "width": 820,
+    "theme": "dark",
+    "label": "full-stale",
+    "runId": "240dd56e-724f-4472-8be9-644d885a9399",
+    "task": {
+      "top": 1423.8125,
+      "bottom": 1452.3125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1682.296875,
+      "bottom": 1754.296875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1645.453125,
+      "bottom": 1673.5,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1893.515625,
+      "bottom": 2311.515625,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2321.90625,
+      "bottom": 2365.90625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2398.90625,
+      "bottom": 2421.90625,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": {
+      "top": 2460.328125,
+      "bottom": 2504.171875,
+      "width": 754.40625,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 1538.1875,
+      "bottom": 1582.1875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 8 outputs · two full blocks. Follow the shared read that supplies out[6].",
+    "disclosure": false,
+    "selectedTask": "full",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "sync-debug",
+    "width": 1440,
+    "theme": "light",
+    "label": "full-stale",
+    "runId": "240dd56e-724f-4472-8be9-644d885a9399",
+    "task": {
+      "top": 1489.03125,
+      "bottom": 1517.53125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1747.515625,
+      "bottom": 1819.515625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1710.671875,
+      "bottom": 1738.71875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1958.734375,
+      "bottom": 2376.734375,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2387.125,
+      "bottom": 2431.125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2464.125,
+      "bottom": 2487.125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": {
+      "top": 2525.546875,
+      "bottom": 2569.390625,
+      "width": 1032,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 1603.40625,
+      "bottom": 1647.40625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 8 outputs · two full blocks. Follow the shared read that supplies out[6].",
+    "disclosure": false,
+    "selectedTask": "full",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "sync-debug",
+    "width": 1440,
+    "theme": "dark",
+    "label": "full-stale",
+    "runId": "240dd56e-724f-4472-8be9-644d885a9399",
+    "task": {
+      "top": 1489.03125,
+      "bottom": 1517.53125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1747.515625,
+      "bottom": 1819.515625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1710.671875,
+      "bottom": 1738.71875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1958.734375,
+      "bottom": 2376.734375,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2387.125,
+      "bottom": 2431.125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2464.125,
+      "bottom": 2487.125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": {
+      "top": 2525.546875,
+      "bottom": 2569.390625,
+      "width": 1032,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 1603.40625,
+      "bottom": 1647.40625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 8 outputs · two full blocks. Follow the shared read that supplies out[6].",
+    "disclosure": false,
+    "selectedTask": "full",
+    "selectedCase": "1",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "fusion",
+    "width": 320,
+    "theme": "light",
+    "label": "temporary",
+    "runId": "8b680b59-b01b-4707-94d7-1a06f4eabef2",
+    "task": {
+      "top": 2959.828125,
+      "bottom": 3102.328125,
+      "width": 288,
+      "height": 142.5
+    },
+    "prediction": {
+      "top": 3437.890625,
+      "bottom": 3510.359375,
+      "width": 288,
+      "height": 72.46875
+    },
+    "prompt": {
+      "top": 3316.90625,
+      "bottom": 3429.09375,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 3673.859375,
+      "bottom": 4091.859375,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4102.25,
+      "bottom": 4146.25,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4248.984375,
+      "bottom": 4271.984375,
+      "width": 288,
+      "height": 23
+    },
+    "output": {
+      "top": 4310.40625,
+      "bottom": 4375.3125,
+      "width": 288,
+      "height": 64.90625
+    },
+    "continuation": {
+      "top": 3155.125,
+      "bottom": 3225.59375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Run 8 values · store temporary. Record the output. Count the input reads, temporary reads, temporary writes, and output writes performed by one active thread.",
+    "disclosure": false,
+    "selectedTask": "store",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "fusion",
+    "width": 320,
+    "theme": "dark",
+    "label": "temporary",
+    "runId": "8b680b59-b01b-4707-94d7-1a06f4eabef2",
+    "task": {
+      "top": 2959.828125,
+      "bottom": 3102.328125,
+      "width": 288,
+      "height": 142.5
+    },
+    "prediction": {
+      "top": 3437.890625,
+      "bottom": 3510.359375,
+      "width": 288,
+      "height": 72.46875
+    },
+    "prompt": {
+      "top": 3316.90625,
+      "bottom": 3429.09375,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 3673.859375,
+      "bottom": 4091.859375,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4102.25,
+      "bottom": 4146.25,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4248.984375,
+      "bottom": 4271.984375,
+      "width": 288,
+      "height": 23
+    },
+    "output": {
+      "top": 4310.40625,
+      "bottom": 4375.3125,
+      "width": 288,
+      "height": 64.90625
+    },
+    "continuation": {
+      "top": 3155.125,
+      "bottom": 3225.59375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Run 8 values · store temporary. Record the output. Count the input reads, temporary reads, temporary writes, and output writes performed by one active thread.",
+    "disclosure": false,
+    "selectedTask": "store",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "fusion",
+    "width": 390,
+    "theme": "light",
+    "label": "temporary",
+    "runId": "8b680b59-b01b-4707-94d7-1a06f4eabef2",
+    "task": {
+      "top": 2628.21875,
+      "bottom": 2742.21875,
+      "width": 358,
+      "height": 114
+    },
+    "prediction": {
+      "top": 3051.3125,
+      "bottom": 3123.78125,
+      "width": 358,
+      "height": 72.46875
+    },
+    "prompt": {
+      "top": 2930.328125,
+      "bottom": 3042.515625,
+      "width": 358,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 3263,
+      "bottom": 3681,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3691.390625,
+      "bottom": 3735.390625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3838.125,
+      "bottom": 3861.125,
+      "width": 358,
+      "height": 23
+    },
+    "output": {
+      "top": 3899.546875,
+      "bottom": 3964.453125,
+      "width": 358,
+      "height": 64.90625
+    },
+    "continuation": {
+      "top": 2795.015625,
+      "bottom": 2839.015625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 8 values · store temporary. Record the output. Count the input reads, temporary reads, temporary writes, and output writes performed by one active thread.",
+    "disclosure": false,
+    "selectedTask": "store",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "fusion",
+    "width": 390,
+    "theme": "dark",
+    "label": "temporary",
+    "runId": "8b680b59-b01b-4707-94d7-1a06f4eabef2",
+    "task": {
+      "top": 2628.21875,
+      "bottom": 2742.21875,
+      "width": 358,
+      "height": 114
+    },
+    "prediction": {
+      "top": 3051.3125,
+      "bottom": 3123.78125,
+      "width": 358,
+      "height": 72.46875
+    },
+    "prompt": {
+      "top": 2930.328125,
+      "bottom": 3042.515625,
+      "width": 358,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 3263,
+      "bottom": 3681,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3691.390625,
+      "bottom": 3735.390625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3838.125,
+      "bottom": 3861.125,
+      "width": 358,
+      "height": 23
+    },
+    "output": {
+      "top": 3899.546875,
+      "bottom": 3964.453125,
+      "width": 358,
+      "height": 64.90625
+    },
+    "continuation": {
+      "top": 2795.015625,
+      "bottom": 2839.015625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 8 values · store temporary. Record the output. Count the input reads, temporary reads, temporary writes, and output writes performed by one active thread.",
+    "disclosure": false,
+    "selectedTask": "store",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "fusion",
+    "width": 820,
+    "theme": "light",
+    "label": "temporary",
+    "runId": "8b680b59-b01b-4707-94d7-1a06f4eabef2",
+    "task": {
+      "top": 1806.859375,
+      "bottom": 1863.859375,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2088.8125,
+      "bottom": 2160.8125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2023.921875,
+      "bottom": 2080.015625,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2300.03125,
+      "bottom": 2718.03125,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2728.421875,
+      "bottom": 2772.421875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2805.421875,
+      "bottom": 2828.421875,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": {
+      "top": 2866.84375,
+      "bottom": 2910.6875,
+      "width": 754.40625,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 1916.65625,
+      "bottom": 1960.65625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 8 values · store temporary. Record the output. Count the input reads, temporary reads, temporary writes, and output writes performed by one active thread.",
+    "disclosure": false,
+    "selectedTask": "store",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "fusion",
+    "width": 820,
+    "theme": "dark",
+    "label": "temporary",
+    "runId": "8b680b59-b01b-4707-94d7-1a06f4eabef2",
+    "task": {
+      "top": 1806.859375,
+      "bottom": 1863.859375,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2088.8125,
+      "bottom": 2160.8125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2023.921875,
+      "bottom": 2080.015625,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2300.03125,
+      "bottom": 2718.03125,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2728.421875,
+      "bottom": 2772.421875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2805.421875,
+      "bottom": 2828.421875,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": {
+      "top": 2866.84375,
+      "bottom": 2910.6875,
+      "width": 754.40625,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 1916.65625,
+      "bottom": 1960.65625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 8 values · store temporary. Record the output. Count the input reads, temporary reads, temporary writes, and output writes performed by one active thread.",
+    "disclosure": false,
+    "selectedTask": "store",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "fusion",
+    "width": 1440,
+    "theme": "light",
+    "label": "temporary",
+    "runId": "8b680b59-b01b-4707-94d7-1a06f4eabef2",
+    "task": {
+      "top": 1815.984375,
+      "bottom": 1872.984375,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2097.9375,
+      "bottom": 2169.9375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2033.046875,
+      "bottom": 2089.140625,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2309.15625,
+      "bottom": 2727.15625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2737.546875,
+      "bottom": 2781.546875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2814.546875,
+      "bottom": 2837.546875,
+      "width": 1032,
+      "height": 23
+    },
+    "output": {
+      "top": 2875.96875,
+      "bottom": 2919.8125,
+      "width": 1032,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 1925.78125,
+      "bottom": 1969.78125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 8 values · store temporary. Record the output. Count the input reads, temporary reads, temporary writes, and output writes performed by one active thread.",
+    "disclosure": false,
+    "selectedTask": "store",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "fusion",
+    "width": 1440,
+    "theme": "dark",
+    "label": "temporary",
+    "runId": "8b680b59-b01b-4707-94d7-1a06f4eabef2",
+    "task": {
+      "top": 1815.984375,
+      "bottom": 1872.984375,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2097.9375,
+      "bottom": 2169.9375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2033.046875,
+      "bottom": 2089.140625,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2309.15625,
+      "bottom": 2727.15625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2737.546875,
+      "bottom": 2781.546875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2814.546875,
+      "bottom": 2837.546875,
+      "width": 1032,
+      "height": 23
+    },
+    "output": {
+      "top": 2875.96875,
+      "bottom": 2919.8125,
+      "width": 1032,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 1925.78125,
+      "bottom": 1969.78125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 8 values · store temporary. Record the output. Count the input reads, temporary reads, temporary writes, and output writes performed by one active thread.",
+    "disclosure": false,
+    "selectedTask": "store",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "fusion",
+    "width": 320,
+    "theme": "light",
+    "label": "temporary-stale",
+    "runId": "8b680b59-b01b-4707-94d7-1a06f4eabef2",
+    "task": {
+      "top": 2043.734375,
+      "bottom": 2186.234375,
+      "width": 288,
+      "height": 142.5
+    },
+    "prediction": {
+      "top": 2493.75,
+      "bottom": 2566.21875,
+      "width": 288,
+      "height": 72.46875
+    },
+    "prompt": {
+      "top": 2400.8125,
+      "bottom": 2484.953125,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 2729.71875,
+      "bottom": 3147.71875,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 3158.109375,
+      "bottom": 3202.109375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3304.84375,
+      "bottom": 3327.84375,
+      "width": 288,
+      "height": 23
+    },
+    "output": {
+      "top": 3388.6875,
+      "bottom": 3453.59375,
+      "width": 288,
+      "height": 64.90625
+    },
+    "continuation": {
+      "top": 2239.03125,
+      "bottom": 2309.5,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Run 8 values · store temporary. Record the output. Count the input reads, temporary reads, temporary writes, and output writes performed by one active thread.",
+    "disclosure": false,
+    "selectedTask": "store",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "fusion",
+    "width": 320,
+    "theme": "dark",
+    "label": "temporary-stale",
+    "runId": "8b680b59-b01b-4707-94d7-1a06f4eabef2",
+    "task": {
+      "top": 2043.734375,
+      "bottom": 2186.234375,
+      "width": 288,
+      "height": 142.5
+    },
+    "prediction": {
+      "top": 2493.75,
+      "bottom": 2566.21875,
+      "width": 288,
+      "height": 72.46875
+    },
+    "prompt": {
+      "top": 2400.8125,
+      "bottom": 2484.953125,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 2729.71875,
+      "bottom": 3147.71875,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 3158.109375,
+      "bottom": 3202.109375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3304.84375,
+      "bottom": 3327.84375,
+      "width": 288,
+      "height": 23
+    },
+    "output": {
+      "top": 3388.6875,
+      "bottom": 3453.59375,
+      "width": 288,
+      "height": 64.90625
+    },
+    "continuation": {
+      "top": 2239.03125,
+      "bottom": 2309.5,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Run 8 values · store temporary. Record the output. Count the input reads, temporary reads, temporary writes, and output writes performed by one active thread.",
+    "disclosure": false,
+    "selectedTask": "store",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "fusion",
+    "width": 390,
+    "theme": "light",
+    "label": "temporary-stale",
+    "runId": "8b680b59-b01b-4707-94d7-1a06f4eabef2",
+    "task": {
+      "top": 1768.21875,
+      "bottom": 1882.21875,
+      "width": 358,
+      "height": 114
+    },
+    "prediction": {
+      "top": 2135.21875,
+      "bottom": 2207.6875,
+      "width": 358,
+      "height": 72.46875
+    },
+    "prompt": {
+      "top": 2070.328125,
+      "bottom": 2126.421875,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2346.90625,
+      "bottom": 2764.90625,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 2775.296875,
+      "bottom": 2819.296875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2922.03125,
+      "bottom": 2945.03125,
+      "width": 358,
+      "height": 23
+    },
+    "output": {
+      "top": 3005.875,
+      "bottom": 3070.78125,
+      "width": 358,
+      "height": 64.90625
+    },
+    "continuation": {
+      "top": 1935.015625,
+      "bottom": 1979.015625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 8 values · store temporary. Record the output. Count the input reads, temporary reads, temporary writes, and output writes performed by one active thread.",
+    "disclosure": false,
+    "selectedTask": "store",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "fusion",
+    "width": 390,
+    "theme": "dark",
+    "label": "temporary-stale",
+    "runId": "8b680b59-b01b-4707-94d7-1a06f4eabef2",
+    "task": {
+      "top": 1768.21875,
+      "bottom": 1882.21875,
+      "width": 358,
+      "height": 114
+    },
+    "prediction": {
+      "top": 2135.21875,
+      "bottom": 2207.6875,
+      "width": 358,
+      "height": 72.46875
+    },
+    "prompt": {
+      "top": 2070.328125,
+      "bottom": 2126.421875,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2346.90625,
+      "bottom": 2764.90625,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 2775.296875,
+      "bottom": 2819.296875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2922.03125,
+      "bottom": 2945.03125,
+      "width": 358,
+      "height": 23
+    },
+    "output": {
+      "top": 3005.875,
+      "bottom": 3070.78125,
+      "width": 358,
+      "height": 64.90625
+    },
+    "continuation": {
+      "top": 1935.015625,
+      "bottom": 1979.015625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 8 values · store temporary. Record the output. Count the input reads, temporary reads, temporary writes, and output writes performed by one active thread.",
+    "disclosure": false,
+    "selectedTask": "store",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "fusion",
+    "width": 820,
+    "theme": "light",
+    "label": "temporary-stale",
+    "runId": "8b680b59-b01b-4707-94d7-1a06f4eabef2",
+    "task": {
+      "top": 1099.796875,
+      "bottom": 1156.796875,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 1353.703125,
+      "bottom": 1425.703125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1316.859375,
+      "bottom": 1344.90625,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1564.921875,
+      "bottom": 1982.921875,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 1993.3125,
+      "bottom": 2037.3125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2070.3125,
+      "bottom": 2093.3125,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": {
+      "top": 2131.734375,
+      "bottom": 2175.578125,
+      "width": 754.40625,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 1209.59375,
+      "bottom": 1253.59375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 8 values · store temporary. Record the output. Count the input reads, temporary reads, temporary writes, and output writes performed by one active thread.",
+    "disclosure": false,
+    "selectedTask": "store",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "fusion",
+    "width": 820,
+    "theme": "dark",
+    "label": "temporary-stale",
+    "runId": "8b680b59-b01b-4707-94d7-1a06f4eabef2",
+    "task": {
+      "top": 1099.796875,
+      "bottom": 1156.796875,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 1353.703125,
+      "bottom": 1425.703125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1316.859375,
+      "bottom": 1344.90625,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1564.921875,
+      "bottom": 1982.921875,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 1993.3125,
+      "bottom": 2037.3125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2070.3125,
+      "bottom": 2093.3125,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": {
+      "top": 2131.734375,
+      "bottom": 2175.578125,
+      "width": 754.40625,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 1209.59375,
+      "bottom": 1253.59375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 8 values · store temporary. Record the output. Count the input reads, temporary reads, temporary writes, and output writes performed by one active thread.",
+    "disclosure": false,
+    "selectedTask": "store",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "fusion",
+    "width": 1440,
+    "theme": "light",
+    "label": "temporary-stale",
+    "runId": "8b680b59-b01b-4707-94d7-1a06f4eabef2",
+    "task": {
+      "top": 1165.015625,
+      "bottom": 1222.015625,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 1418.921875,
+      "bottom": 1490.921875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1382.078125,
+      "bottom": 1410.125,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1630.140625,
+      "bottom": 2048.140625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2058.53125,
+      "bottom": 2102.53125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2135.53125,
+      "bottom": 2158.53125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": {
+      "top": 2196.953125,
+      "bottom": 2240.796875,
+      "width": 1032,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 1274.8125,
+      "bottom": 1318.8125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 8 values · store temporary. Record the output. Count the input reads, temporary reads, temporary writes, and output writes performed by one active thread.",
+    "disclosure": false,
+    "selectedTask": "store",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "fusion",
+    "width": 1440,
+    "theme": "dark",
+    "label": "temporary-stale",
+    "runId": "8b680b59-b01b-4707-94d7-1a06f4eabef2",
+    "task": {
+      "top": 1165.015625,
+      "bottom": 1222.015625,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 1418.921875,
+      "bottom": 1490.921875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1382.078125,
+      "bottom": 1410.125,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1630.140625,
+      "bottom": 2048.140625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2058.53125,
+      "bottom": 2102.53125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2135.53125,
+      "bottom": 2158.53125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": {
+      "top": 2196.953125,
+      "bottom": 2240.796875,
+      "width": 1032,
+      "height": 43.84375
+    },
+    "continuation": {
+      "top": 1274.8125,
+      "bottom": 1318.8125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Run 8 values · store temporary. Record the output. Count the input reads, temporary reads, temporary writes, and output writes performed by one active thread.",
+    "disclosure": false,
+    "selectedTask": "store",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  }
+]

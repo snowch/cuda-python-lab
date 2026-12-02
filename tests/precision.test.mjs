@@ -90,6 +90,7 @@ test('precision selects threads and rounds in two steps while retaining notes an
   await edit(variant(near,['regroup'])+'# draft\n');
   assert.equal(await get('precision-model').isVisible(),false);
   assert.match(await get('prediction-prompt').innerText(),/edited program print/);
+  await reviewPreparation(page);
   await get('guided-task').selectOption('small');
   await reviewPreparation(page);await get('prepare-task').click();await get('precision-model').waitFor();
   assert.equal(await get('case').inputValue(),'1');
