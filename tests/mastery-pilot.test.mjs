@@ -28,7 +28,7 @@ test('Bounded admission, exact run identity and all mismatch fields',()=>{
       const source=solution(slug,f),admitted=admitMastery(slug,f,source);
       assert.equal(admitted.blank,false);
       assert.deepEqual(admitted.oracle,reference(slug.slice(8),f.input));
-      const fields=admitted.oracle,make=values=>({source,caseId:f.id,status:'Ran in GPGPU-Sim.',runId:'synthetic-unit-test',launchReport:{runId:'synthetic-unit-test',launches:admitted.launches},output:outputOf(values)});
+      const fields=admitted.oracle,make=values=>({source,caseId:f.id,status:'Ran in GPGPU-Sim.',runId:'synthetic-unit-test',launchReport:{runId:'synthetic-unit-test',launches:admitted.launches.map((l,i)=>({...l,ordinal:i+1}))},output:outputOf(values)});
       assert.equal(evaluateMastery(slug,f,source,make(fields)).passed,true);
       for(const key of Object.keys(fields)){
         const wrong={...fields,[key]:key.endsWith('dtype')?'float32':key.endsWith('shape')?[123]:fields[key].map((n,i)=>i===0?(Array.isArray(n)?n.map(v=>v+1):n+1):n)};
@@ -97,6 +97,8 @@ test('Actual Chromium practice runs, independent edits, restore and export', {ti
         assert.equal(assessment.passed,pass,assessment.message);
         assert.deepEqual(assessment.fields,expected);
         assert.equal(await id('mastery-verdict').textContent(),assessment.message);
+        assert.equal(await id('mastery-launches').locator('li').count(),assessment.launches.length);
+        for(const [i,l] of assessment.launches.entries())assert.equal(await id('mastery-launches').locator('li').nth(i).textContent(),`${l.kernel}: grid (${l.grid.join(', ')}), block (${l.block.join(', ')}).`);
         records.push({slug,fixture:f.id,label,sha256:createHash('sha256').update(source).digest('hex'),...response,assessment});
         await save('runs.json',records);
         return response;

@@ -881,3 +881,6 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
 #mastery-result-table table { table-layout:fixed; }
 #mastery-result-table th, #mastery-result-table td { white-space:normal; overflow-wrap:anywhere; padding:.3rem .25rem; }
 #mastery-result-table th:first-child, #mastery-result-table td:first-child { width:16%; }
+#mastery-result-table thead th { font-family:'IBM Plex Sans',system-ui,sans-serif; font-size:.8rem; }
+#mastery-observed h4 { margin:.8rem 0 .15rem; }
+#mastery-launches { margin:.2rem 0 .7rem; padding-inline-start:1.4rem; }

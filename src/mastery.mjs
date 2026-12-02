@@ -103,7 +103,7 @@ export function admitMastery(slug,fixture,source){
   const grid=[x,matrix?Math.ceil(height/2):1,1],block=[2,matrix?2:1,1];
   return {input,oracle:equal(input,fixture.input)?fixture.oracle:reference(input,matrix),blank:kernels.blank,
     known:!fixture.challenge&&(source===fixture.program||source===fixture.guided),
-    launches:matrix?[{grid,block}]:[{grid,block},{grid:[2,1,1],block:[2,1,1]}],
+    launches:matrix?[{kernel:'kernel',grid,block}]:[{kernel:'double',grid,block},{kernel:'count_visits',grid:[2,1,1],block:[2,1,1]}],
     coverage:x*2>=width};
 }
 function consoleFields(output){
@@ -136,7 +136,7 @@ export function evaluateMastery(slug,fixture,source,result){
   if(admitted.error||result?.source!==source||result?.caseId!==fixture.id||result?.status!=='Ran in GPGPU-Sim.'||result.error||!result.runId)return null;
   const launches=result.launchReport?.launches;
   const launchMatch=result.launchReport?.runId===result.runId&&Array.isArray(launches)&&launches.length===admitted.launches.length&&
-    launches.every((l,i)=>equal(l.grid,admitted.launches[i].grid)&&equal(l.block,admitted.launches[i].block));
+    launches.every((l,i)=>l.ordinal===i+1&&l.kernel===admitted.launches[i].kernel&&equal(l.grid,admitted.launches[i].grid)&&equal(l.block,admitted.launches[i].block));
   const fields=consoleFields(result.output);
   if(!fields||!launchMatch)return {passed:false,message:'Missing or mismatched observed launch or Console fields; no assessment.',fields:null};
   const valueError=compareArray(fields,admitted.oracle,'out','shape','dtype');
@@ -147,7 +147,7 @@ export function evaluateMastery(slug,fixture,source,result){
     admitted.coverage?'Observed launch dimensions cover the prescribed input domain; this alone does not establish writes.':'Observed output launch leaves input positions without owners.',
     admitted.blank?'At least one kernel is still blank.':null,
     fixture.challenge?(passed?'Independent case passed for this exact submission.':'Independent case needs another attempt.'):(passed?'Reference case matches for this run.':'Inspect the difference before restoring or correcting the program.')];
-  return {passed,message:lines.filter(Boolean).join(' '),fields,oracle:admitted.oracle};
+  return {passed,message:lines.filter(Boolean).join(' '),fields,oracle:admitted.oracle,launches};
 }
 
 const prereqs=slug=>rectangular(slug)?
@@ -181,6 +181,7 @@ export const masteryPractical=slug=>`<ol class="mastery-instructions">
 export const masteryConsole=`<section id="mastery-feedback" aria-labelledby="mastery-feedback-title">
   <h3 id="mastery-feedback-title">Practice feedback</h3>
   <p id="mastery-verdict" role="status">Run the current program to compare its result.</p>
+  <div id="mastery-observed" hidden><h4>Observed launches · GPGPU-Sim</h4><ol id="mastery-launches"></ol></div>
   <div id="mastery-result-table" class="table-scroll" tabindex="0" role="region" aria-label="Expected and observed practice results" hidden><table><thead><tr><th scope="col">Index</th><th scope="col">Expected value</th><th scope="col">Actual value</th><th scope="col" id="mastery-expected-visits">Expected visits</th><th scope="col" id="mastery-actual-visits">Actual visits</th></tr></thead><tbody id="mastery-result-rows"></tbody></table></div>
   <details id="mastery-hint" hidden><summary>Hint and teach-back</summary><p>Check the global index against every applicable dimension before accessing an array. For the separate diagnostic, use the total launched thread count as the stride. Explain why one matching output cannot establish coverage or race freedom.</p></details>
 </section>`;
@@ -227,6 +228,13 @@ export function mountMastery({find,slug,fixture,source,runState}){
     find('mastery-hint').hidden=!f.challenge||!(current||state.validationFailure);
     const table=find('mastery-result-table'),rows=find('mastery-result-rows');
     table.hidden=!assessment?.fields;
+    const observed=find('mastery-observed'),observedList=find('mastery-launches');
+    observed.hidden=!assessment?.launches;
+    observedList.replaceChildren(...(assessment?.launches??[]).map(launch=>{
+      const item=document.createElement('li');
+      item.textContent=`${launch.kernel}: grid (${launch.grid.join(', ')}), block (${launch.block.join(', ')}).`;
+      return item;
+    }));
     find('mastery-expected-visits').hidden=matrix;find('mastery-actual-visits').hidden=matrix;
     rows.replaceChildren();
     if(assessment?.fields){
