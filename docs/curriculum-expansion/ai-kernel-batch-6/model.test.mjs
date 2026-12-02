@@ -92,3 +92,14 @@ test("stable permutation including empty experts, skew and rank",()=>{
  assert.deepEqual(held.counts,[1,0,1,5]);assert.deepEqual(held.starts,[0,1,1,2]);assert.deepEqual(held.permutation,[2,4,0,1,3,5,6]);
  assert.throws(()=>routing([4],4),RangeError);
 });
+
+test("attention and cached decode explicitly lower shifted exponential arguments to float32",()=>{
+ for(const f of cases.filter(f=>["attention","kv-cache"].includes(f.lab))){
+  const source=program(f);
+  assert.ok(source.includes("from numba_cuda_mlir.types import float32"));
+  assert.equal((source.match(/math\.exp\(/g)||[]).length,2);
+  assert.ok(source.includes("math.exp(float32(maximum-newmax))"));
+  assert.ok(source.includes("math.exp(float32(score-newmax))"));
+  assert.ok(!source.includes("math.exp(maximum-newmax)")&&!source.includes("math.exp(score-newmax)"));
+ }
+});
