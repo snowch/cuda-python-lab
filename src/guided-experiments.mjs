@@ -53,6 +53,13 @@ export const guides = {
     phase(3,'tall','held-out-tall','Write your own rectangular kernel','Run your submission and compare the full array.',{instruction:'The kernel is blank. Write a guarded operation for the tall matrix; preserve the supplied host.'}),
     phase(3,'thin','held-out-thin','Test a thin rectangle','Compare every output and explain the extra threads.',{instruction:'The kernel is blank for this one-row case. Write your own guarded operation and run it.'}),
   ],
+  'mastery-adversarial':[
+    phase(1,'worked','worked','Predict values and visits','Compare both printed arrays.',{instruction:'Predict the doubled values and the separate atomic visit counts. Run and compare each array.'}),
+    phase(2,'masked','masked-missing-writes','Expose masked missing writes','Check launch coverage as well as values.',{instruction:'Change blocks = (n + 1) // 2 to blocks = 1. Predict whether zeros hide missing output writes.',after:['masteryShort'],anchor:'blocks ='}),
+    phase(2,'sentinel','sentinel-reveals','Reveal the missing owners','Observe the untouched sentinel values.',{instruction:'Change blocks = (n + 1) // 2 to blocks = 1 and initialize out with np.full(n, -9999, dtype=np.int32). Predict which entries retain the sentinel.',after:['masteryShort','masteryPoison'],anchor:'out ='}),
+    phase(2,'overlap','duplicate-visits','Count repeated visits','The counter alone repeats atomic increments.',{instruction:'In count_visits, change stride = cuda.gridDim.x * cuda.blockDim.x to stride = cuda.blockDim.x. Predict the counts.',after:['masteryOverlap'],anchor:'stride ='}),
+    phase(3,'independent','held-out','Write both kernels','Compare values and the separate diagnostic.',{instruction:'Both kernels are blank. Write your guarded doubling and atomic counting code for seven inputs; keep the supplied host.'}),
+  ],
   'first-value': [
     phase(1,'copy','one','Find the device copy','Read the argument to cuda.to_device in main().',{...read,anchor:'cuda.to_device(out_host)'}),
     phase(2,'run','one','Run the starter','Read the value printed by main() in the Console.'),
