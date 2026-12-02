@@ -22,10 +22,11 @@ test("register resource bounds and last-use arithmetic, independently enumerated
 test("warp participation, independent bit patterns and source legality",()=>{
  const rows=maskRows([3,0,7,2],7,2);
  assert.deepEqual(rows[1],{operation:"Ballot (positive)",ballot:5,any:true,all:false});
- assert.deepEqual(rows[2].result,[7,7,7]);assert.equal(rows[3].result,10);
+ assert.deepEqual(rows[2].result,[7,7,7]);assert.equal(rows.at(-1).result,10);
+ assert.equal(rows[3].remaining,"Lane 0: 3; Lane 2: 7");assert.equal(rows[4].remaining,"Lane 0: 10");
  const held=maskRows([-2,6,4,9],10,1);
  assert.equal(held[1].ballot,10);assert.equal(held[1].all,true);
- assert.deepEqual(held[2].result,[6,6]);assert.equal(held[3].result,15);
+ assert.deepEqual(held[2].result,[6,6]);assert.equal(held.at(-1).result,15);
  assert.equal(maskRows([0,-1,-2,-3],15,0)[1].any,false);
  assert.throws(()=>maskRows([3,0,7,2],7,3));
  assert.equal(probes.length,5);
