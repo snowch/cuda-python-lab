@@ -40,13 +40,14 @@ export function mountModel(root,lab){
   const value=v=>v===null?"None":Array.isArray(v)?v.length?v.map(value).join(", "):"None":String(v);
   function render(){
     choiceButtons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===scenario)));
-    prev.disabled=index<0;next.disabled=index===rows.length-1;
+    prev.setAttribute("aria-disabled",String(index<0));next.setAttribute("aria-disabled",String(index===rows.length-1));
     status.textContent=index<0?"Before first step. Make your prediction.":("Step "+(index+1)+" of "+rows.length);
+    if(index>=0&&lab==="warp"){const shown=rows.slice(0,index+1);const issued=shown.filter(r=>r.issued!==null).length;status.textContent+=" · Issued "+issued+" · Unused "+(shown.length-issued);}
     caption.textContent=c.scenarios[scenario].label;
     body.replaceChildren();
     if(index<0){const tr=element("tr",undefined,body);element("td","No row revealed yet.",tr);return;}
     for(const [key,v] of Object.entries(rows[index])){
-      const tr=element("tr",undefined,body),th=element("th",key.replace(/([A-Z])/g," $1"),tr);th.scope="row";
+      const tr=element("tr",undefined,body),th=element("th",key.replace(/([A-Z])/g," $1"),tr);th.scope="row";th.style.overflowWrap="anywhere";
       const td=element("td",value(v),tr);td.style.overflowWrap="anywhere";
     }
   }
