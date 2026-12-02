@@ -1,0 +1,42 @@
+✖ E149 staged programs: actual WASM and independent correctness (17959.987071ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18402.637824
+
+✖ failing tests:
+
+test at docs/curriculum-expansion/ai-kernel-batch-6/browser.test.mjs:57:1
+✖ E149 staged programs: actual WASM and independent correctness (17959.987071ms)
+  AssertionError [ERR_ASSERTION]: attention--worked
+  Traceback (most recent call last):
+    File "<exec>", line 143, in run_program
+    File "first-value.py", line 57, in <module>
+    File "<exec>", line 108, in launch
+    File "http://127.0.0.1:44751/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/gpgpu-device.mjs", line 163, in Object.launch
+    File "http://127.0.0.1:44751/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/gpgpu-device.mjs", line 90, in linked
+    File "http://127.0.0.1:44751/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/gpgpu-device.mjs", line 39, in span
+    File "http://127.0.0.1:44751/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/execution-trace.mjs", line 69, in Object.span
+    File "http://127.0.0.1:44751/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/gpgpu-device.mjs", line 90, in ???
+  pyodide.ffi.JsException: Error: This device math function (exp) needs NVIDIA libdevice. Run it in the GPU notebook.
+  
+  + actual - expected
+  
+  + 'Execution stopped with an error.'
+  - 'Ran in GPGPU-Sim.'
+  
+      at TestContext.<anonymous> (file:///workspace/cuda149-revised-a/docs/curriculum-expansion/ai-kernel-batch-6/browser.test.mjs:143:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Execution stopped with an error.',
+    expected: 'Ran in GPGPU-Sim.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
