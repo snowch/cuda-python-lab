@@ -118,7 +118,7 @@ h3 { font-size: 1rem; line-height: 1.35; font-weight: 650; }
 .experiment h2, .lesson-explanation h2 { margin-bottom: .55rem; }
 .experiment p { margin-bottom: .55rem; }
 .experiment ol, .resource-page .reading ol { padding-left: 1.35rem; }
-:is(#soft-experiment, #gather-experiment, #stencil-experiment) code { overflow-wrap:anywhere; }
+:is(#soft-experiment, #gather-experiment, #stencil-experiment, #precision-experiment, #fusion-experiment, .sync-debug-trace) code { overflow-wrap:anywhere; }
 .experiment li + li, .resource-page .reading li + li { margin-top: .35rem; }
 .lesson-explanation { margin-top: 1.65rem; }
 
@@ -866,3 +866,5 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
 .debug-comparison dd { font-family: 'IBM Plex Mono', monospace; font-weight: 600; }
 .debug-comparison #debug-status { font-weight: 600; overflow-wrap: anywhere; }
 #map-small-tasks li { margin-block: .55rem; }
+
+#fusion-threads button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset:-3px; }

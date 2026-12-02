@@ -4,7 +4,8 @@ import {observedLaunchMarkup} from './cuda-inspector.mjs';
 import {softmaxMarkup,softmaxPractical,softmaxConsole,mountSoftmax} from './softmax-trace.mjs';
 import {gatherMarkup,gatherPractical,gatherConsole,mountGather} from './gather-trace.mjs';
 import {stencilMarkup,stencilPractical,stencilConsole,mountStencil} from './stencil-trace.mjs';
-import {precisionMarkup,precisionConsole,mountPrecision} from './precision-trace.mjs';
+import {precisionMarkup,precisionPractical,precisionConsole,mountPrecision} from './precision-trace.mjs';
+import {fusionMarkup,fusionPractical,fusionConsole,mountFusion} from './fusion-trace.mjs';
 import {matmulMarkup,matmulPractical,matmulConsole,mountMatmul} from './matmul-trace.mjs';
 import {tiledMarkup,tiledPractical,tiledConsole,mountTiled} from './tiled-transpose.mjs';
 import {scanMarkup,scanPractical,scanConsole,mountScan} from './scan-trace.mjs';
@@ -400,7 +401,8 @@ function showLesson(slug) {
   const stencil = slug === 'stencil';
   const precision = slug === 'precision';
   const syncDebug = slug === 'sync-debug';
-  const compactExperiment = reduction || histogram || scan || tiled || matmul || softmax || gather || stencil;
+  const fusion = slug === 'fusion';
+  const compactExperiment = reduction || histogram || scan || tiled || matmul || softmax || gather || stencil || precision || syncDebug || fusion;
   const localPrediction = divergence || compactExperiment;
   const mapped = vectorAdd || gridStride;
   const modeled = firstValue || mapped || transfers || coalescing || localPrediction || softmax || gather || stencil || precision || syncDebug;
@@ -432,7 +434,7 @@ function showLesson(slug) {
       </div>
     </header>
 
-    ${firstValue?traceMarkup:vectorAdd?mapperMarkup:gridStride?strideMarkup:transfers?transferTrace:coalescing?coalescingMarkup:divergence?divergenceMarkup:reduction?reductionMarkup:histogram?histogramMarkup:scan?scanMarkup:tiled?tiledMarkup:matmul?matmulMarkup:softmax?softmaxMarkup:gather?gatherMarkup:stencil?stencilMarkup:precision?precisionMarkup:syncDebug?syncDebugMarkup:''}
+    ${firstValue?traceMarkup:vectorAdd?mapperMarkup:gridStride?strideMarkup:transfers?transferTrace:coalescing?coalescingMarkup:divergence?divergenceMarkup:reduction?reductionMarkup:histogram?histogramMarkup:scan?scanMarkup:tiled?tiledMarkup:matmul?matmulMarkup:softmax?softmaxMarkup:gather?gatherMarkup:stencil?stencilMarkup:precision?precisionMarkup:syncDebug?syncDebugMarkup:fusion?fusionMarkup:''}
     <div class="lab-layout">
     <section class="reading experiment guided" aria-labelledby="guided-title">
       <h2 id="guided-title">${firstValue ? "Try it yourself" : "Run the experiment"}</h2>
@@ -443,7 +445,7 @@ function showLesson(slug) {
         </label>`}
         ${firstValue || mapped || transfers || coalescing || localPrediction ? "" : '<label for="guided-task">Guided task<select id="guided-task"></select></label>'}
       </div>
-      ${vectorAdd ? mapperPractical : gridStride ? stridePractical : transfers ? transferPractical : coalescing ? coalescingPractical : divergence ? divergencePractical : reduction ? reductionPractical : histogram ? histogramPractical : scan ? scanPractical : tiled ? tiledPractical : matmul ? matmulPractical : softmax ? softmaxPractical : gather ? gatherPractical : stencil ? stencilPractical : syncDebug ? syncDebugPractical : ""}
+      ${vectorAdd ? mapperPractical : gridStride ? stridePractical : transfers ? transferPractical : coalescing ? coalescingPractical : divergence ? divergencePractical : reduction ? reductionPractical : histogram ? histogramPractical : scan ? scanPractical : tiled ? tiledPractical : matmul ? matmulPractical : softmax ? softmaxPractical : gather ? gatherPractical : stencil ? stencilPractical : precision ? precisionPractical : syncDebug ? syncDebugPractical : fusion ? fusionPractical : ""}
       ${guidedMarkup(vectorAdd ? '<input type="hidden" id="guided-task" value="explore">' : firstValue ? '<label for="guided-task">Starting point<select id="guided-task"></select></label>' :
         localPrediction ? '<label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' :
         mapped || transfers || coalescing ? '<p id="case-note">Cases share kernel edits and keep separate host code and predictions.</p><label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' : "", compactExperiment)}
@@ -491,7 +493,7 @@ function showLesson(slug) {
         ${firstValue ? '<p id="first-run-empty" class="editor-note">Run your program to see what it prints here.</p>' : ""}
         <p class="editor-note" id="runtime-previous-note" hidden>Previous program output is shown. The current program has not run.</p>
         <pre id="run-output" tabindex="0" aria-label="Program output" hidden></pre>
-        ${vectorAdd ? debugConsole + '<p id="map-observed" role="status" hidden></p>' : gridStride ? '<p id="stride-observed" role="status" hidden></p>' : transfers ? '<p id="transfer-observed" role="status" hidden></p>' : coalescing ? '<p id="coalescing-observed" role="status" hidden></p>' : divergence ? divergenceConsole : reduction ? reductionConsole : histogram ? histogramConsole : scan ? scanConsole : tiled ? tiledConsole : matmul ? matmulConsole : softmax ? softmaxConsole : gather ? gatherConsole : stencil ? stencilConsole : precision ? precisionConsole : syncDebug ? syncDebugConsole : ""}
+        ${vectorAdd ? debugConsole + '<p id="map-observed" role="status" hidden></p>' : gridStride ? '<p id="stride-observed" role="status" hidden></p>' : transfers ? '<p id="transfer-observed" role="status" hidden></p>' : coalescing ? '<p id="coalescing-observed" role="status" hidden></p>' : divergence ? divergenceConsole : reduction ? reductionConsole : histogram ? histogramConsole : scan ? scanConsole : tiled ? tiledConsole : matmul ? matmulConsole : softmax ? softmaxConsole : gather ? gatherConsole : stencil ? stencilConsole : precision ? precisionConsole : syncDebug ? syncDebugConsole : fusion ? fusionConsole : ""}
         ${vectorAdd ? observedLaunchMarkup : ""}
         ${vectorAdd || transfers ? timelineMarkup(slug) : ""}
         <div id="runtime-recovery" hidden><p class="editor-note" id="runtime-recovery-note">Choose Reload lesson while online to load the current runner files. The page saves your code and prediction first. After the lesson reloads, click Run.</p><button class="button primary" id="reload-runner-files" type="button">Reload lesson</button><details id="runtime-error-details"><summary>File download details</summary><pre id="runtime-error" tabindex="0" role="region" aria-label="Runner file error"></pre></details></div>
@@ -523,7 +525,7 @@ function showLesson(slug) {
       </details>` : ''}
       ${walkthrough ? `<details id="walkthrough" class="walkthrough resource-details resource-row">
         ${resourceSummary("smart_display",walkthrough.title,`${durationLabel(mediaDurations[slug])} · ${divergence?"Earlier fixture walkthrough, captions and transcript":reduction?"First add in an eight-thread block, captions and transcript":histogram?"Hot-bin example, captions and transcript":scan?"Seven keep flags, captions and transcript":tiled?"One value in the 8 × 8 tile, captions and transcript":matmul?"Second-pass padding, captions and transcript":softmax?"Maximum shift in one extreme row, captions and transcript":"Starter walkthrough, captions and transcript"}`)}<div class="resource-body">
-        ${divergence?'<p>Recorded with the earlier grouped fixture (−1 through −32, then 33 through 64). The current experiment instead reorders the identical signed values used in Alternating signs; the lane counts and mask concept are unchanged.</p>':syncDebug?'<p>Recorded with the seven-output starter and fallback −1; not a trace of your edited program.</p>':""}
+        ${divergence?'<p>Recorded with the earlier grouped fixture (−1 through −32, then 33 through 64). The current experiment instead reorders the identical signed values used in Alternating signs; the lane counts and mask concept are unchanged.</p>':syncDebug?'<p>Recorded with the seven-output starter and fallback −1. An early return omits the shared write and leaves a missing producer even if the barrier releases. Exiting alone does not establish an invalid barrier. A still-live lane bypassing a common barrier is a separate hazard.</p>':""}
         <video data-walkthrough="${slug}" controls playsinline preload="none" width="960" height="540" aria-label="${escape(walkthrough.title)}" poster="${new URL(`./media/${slug}/poster.webp`,import.meta.url).href}">
           <source src="${new URL(`./media/${slug}/walkthrough.mp4`,import.meta.url).href}" type="video/mp4">
           <track src="${new URL(`./media/${slug}/captions.vtt`,import.meta.url).href}" kind="captions" srclang="en" label="English" default>
@@ -817,6 +819,9 @@ function showLesson(slug) {
   } else if (syncDebug) {
     viewTrace=mountSyncDebug({find,lesson,starter:()=>starter,fixture:()=>fixture,source:()=>editor.source,runState:runner.read});
     view.trace=viewTrace;
+  } else if (fusion) {
+    viewTrace=mountFusion({find,lesson,starter:()=>starter,fixture:()=>fixture,source:()=>editor.source,runState:runner.read});
+    view.trace=viewTrace;
   } else if (mapped) {
     const mountMap = gridStride ? mountGridStride : mountThreadMapper;
     viewTrace=mountMap({root:find('trace-title').closest('section'),starter:()=>starter,
@@ -882,7 +887,7 @@ function route(moveFocus = false) {
   else if (page === "gpu") showGpu();
   else if (page === "compiler") {
     main.innerHTML=compilerLabHTML();
-    document.querySelector("#download-compiler-notebook").addEventListener("click",()=>download("first-launch-mlir.ipynb",JSON.stringify(compilerNotebook(),null,2),"application/json"));
+    document.querySelector("#download-compiler-notebook").addEventListener("click",()=>download("first-launch-mlir.ipynb",JSON.stringify(compilerNotebook(notebookRuntime),null,2),"application/json"));
   }
   else showLesson(page);
   (main.querySelector('.first-value-lesson .workbench-controls')?.parentElement ?? main.querySelector('.prediction') ?? main).append(workPanel);

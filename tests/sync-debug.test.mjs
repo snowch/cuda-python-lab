@@ -117,6 +117,7 @@ test('phone model follows local steps and selection, exact source, actual runner
   await run('partial',partial,[1,2,3,0,5,6,-1]);
   await get('editor-tools').evaluate(el=>el.open=true);await get('undo-restore').click();await get('sync-debug-identity').filter({hasText:'Fallback changed'}).waitFor();
   await edit(edited+'# custom\n');await get('sync-debug-model').waitFor({state:'hidden'});assert.equal(await get('sync-debug-observed').isVisible(),false);
+  await reviewPreparation(page);
   await get('guided-task').selectOption('partial');await reviewPreparation(page);await get('prepare-task').click();await get('sync-debug-model').waitFor();
   await reviewPreparation(page);await get('undo-prepare').click();await get('sync-debug-model').waitFor({state:'hidden'});
   await get('editor-tools').evaluate(el=>el.open=true);await get('restore').click();await get('sync-debug-model').waitFor();
