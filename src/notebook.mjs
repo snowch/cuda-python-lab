@@ -2,7 +2,7 @@ import {mapPrediction,vectorPrograms} from "./thread-map-model.mjs";
 import {stridePrediction, stridePrograms} from "./grid-stride-model.mjs";
 import {supportedTransfers} from "./transfer-model.mjs";
 import {transposePrediction} from "./coalescing-model.mjs";
-import {caseQuestion, histogramProgramQuestion, tiledProgramQuestion, edits, gatherQuestion, gatherVariant, guides, matmulQuestion, matmulVariant, precisionQuestion, precisionVariant, softmaxQuestion, softmaxVariant, stencilQuestion, stencilVariant, syncDebugQuestion, syncDebugVariant, variant} from "./guided-experiments.mjs";
+import {caseQuestion, histogramProgramQuestion, tiledProgramQuestion, edits, fusionQuestion, fusionVariant, gatherQuestion, gatherVariant, guides, matmulQuestion, matmulVariant, precisionQuestion, precisionVariant, softmaxQuestion, softmaxVariant, stencilQuestion, stencilVariant, syncDebugQuestion, syncDebugVariant, variant} from "./guided-experiments.mjs";
 import {standaloneProgram} from "./host-program.mjs";
 import {migrateCudaImports} from "./source-migration.mjs";
 
@@ -118,7 +118,7 @@ export function makeNotebook({slug, lesson, kernel, source, fixture, selectedTas
       ? `${transferProgram.launches} ${transferProgram.launches===1?'launch':'launches'} · ${transferProgram.format==='counts'?(transferProgram.policy==='every'?'Copy on every launch':'Keep data on the GPU'):'Starter copy policy'}`
       : 'Custom Python; read its copy calls and launch before predicting.'}`
     : undefined;
-  const editedMatrixOrArray = ["matmul","softmax","gather","stencil"].includes(slug) && source !== exportedStarter;
+  const editedMatrixOrArray = ["matmul","softmax","gather","stencil","precision","sync-debug","fusion"].includes(slug) && source !== exportedStarter;
   const editedIdentity = editedMatrixOrArray
     ? `**Starter case (reference only)** · ${fixture.label} · \`${fixture.id}\``
     : undefined;
@@ -197,7 +197,10 @@ This is the fixed 2 × 2 starter example, not a description of your exported pro
   }
   if (slug === "precision" && source !== exportedStarter) {
     exportedPrediction = "**Predict the output of your exported program.** " +
-      precisionQuestion(precisionVariant(source,exportedStarter),lesson,fixture) + "\n\n" + predict(fixture);
+      precisionQuestion(precisionVariant(source,exportedStarter),lesson,fixture);
+  }
+  if (slug === "fusion") {
+    exportedPrediction = "**Predict the output of your exported program.** " + fusionQuestion(fusionVariant(source,exportedStarter),lesson,fixture);
   }
   if (slug === "sync-debug") {
     const kind=syncDebugVariant(source,exportedStarter);

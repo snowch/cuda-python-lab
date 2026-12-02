@@ -131,9 +131,10 @@ export const guides = {
     phase(3,'barrier','partial','Reason about an early return','Identify the missing producer when lane 3 exits. Contrast a still-live lane bypassing the common barrier with all slots written. Do not run the hypothetical variants.',{...read,before:['sentinel'],anchor:'cuda.syncthreads()'}),
   ],
   fusion: [
-    phase(1,'store','temporary','Count temporary traffic','Count the logical array operations per active thread.'),
+    phase(1,'store','temporary','Count temporary-array accesses','Count the logical array operations per active thread.'),
     phase(2,'keep','local','Keep the intermediate local','Compare outputs and multiply the eliminated operations by eight.'),
     phase(3,'bypass','temporary','Bypass the temporary branch','Compare the output with the eight-value keep-local run.',{after:['bypass']}),
+    phase(3,'tail','tail','Check the edge threads','Compare the 13 values and count only active threads.',{instruction:'Choose 13 values · keep local, restore the starter, predict the last output and count only the 13 active threads.'}),
   ],
 };
 
@@ -258,4 +259,15 @@ export function syncDebugQuestion(kind,lesson,fixture){
   if(!kind)return 'What will your edited program print? Use the code and inputs currently open.';
   if(kind==='starter'||fixture.id==='full')return caseQuestion('sync-debug',lesson,fixture);
   return `In Block 1, which thread writes slot[3] = ${kind==='fallback'?'−9':'−1'}? Which surviving thread reads it? What would be missing if lane 3 exited before writing?`;
+}
+
+export function fusionVariant(program,starter){
+  if(program===starter)return 'starter';
+  if(program===variant(starter,['bypass']))return 'bypass';
+  return null;
+}
+export function fusionQuestion(kind,lesson,fixture){
+  if(!kind)return 'What will your edited program print? Use the code and inputs currently open.';
+  if(kind==='bypass')return 'With if False, predict the complete output and count the temporary-array reads and writes. Which host allocation remains?';
+  return caseQuestion('fusion',lesson,fixture);
 }

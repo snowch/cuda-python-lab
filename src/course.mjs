@@ -448,13 +448,13 @@ export const lessons = {
   },
   fusion: {
     sourceTarget: "if use_temp:",
-    title: "Remove an intermediate array",
+    title: "Avoid temporary-array reads and writes",
     summary: "Keep a value inside a thread instead of writing it out and reading it back.",
     intro: [
       "The first operation scales x and adds y. The second replaces negative results with zero. Putting both operations in one kernel is called fusion. A thread can keep an intermediate value locally and avoid reading or writing a temporary array.",
       { label: "Use the local value or take the temporary-array path", from: "value = float32(alpha * x[i] + y[i])",
         through: "out[i] = max(value, float32(0))" },
-      "These two cases each launch one kernel. One case stores temp and reads it back. The other keeps the value in a local variable. The profiling capstone compares separate launches with a fused launch.",
+      "The two eight-value cases each launch one kernel. Store temporary writes temp and reads it back; Keep local skips those accesses. The host still allocates and copies temp in both cases. The profiling capstone separately compares two launches with one fused launch.",
     ],
     predict: "For eight inputs, how many global reads and writes can you remove if each thread skips its write to temp and its read from temp?",
     exercise: [
@@ -462,7 +462,7 @@ export const lessons = {
       "Run 8 values · keep local. Compare the output and identify the two temporary-array operations that disappear. Multiply the per-thread counts by eight for each case.",
       "In the store-temporary program, change if use_temp: to if False: and rerun. Compare the result with the keep-local case.",
     ],
-    explain: "For eight elements, the temporary adds eight reads and eight writes. The local version reads x and y and writes only out, for 16 reads and eight writes. Both versions produce the same values. The access counts are a source-level prediction for the hardware capstone, since memory traffic also depends on what the compiler and caches do.",
+    explain: "For eight elements, Store temporary requests 24 array reads and 16 writes. Keep local requests 16 reads and eight writes. Both return the same values. These source counts exclude host transfers, and compiler transformations and caches can change the physical traffic. The separate native capstone compares two launches with one fused launch.",
     native: "In Appendix A, run the capstone. Compare two launches with a fused launch across input sizes and block sizes. Check whether the measured times support your access-count prediction.",
     cases: [caseOf("temporary", "8 values · store temporary", fusion(8, 1)), caseOf("local", "8 values · keep local", fusion(8, 0)),
       caseOf("tail", "13 values · keep local", fusion(13, 0))],
