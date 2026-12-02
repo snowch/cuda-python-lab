@@ -1,0 +1,3 @@
+Rebuild after npm test and before runner: release manifests byte-identical.
+400ea0f418dee82ac5dff7a3bf6e83b0f401689b49d9485000459711cdacde98  /tmp/137-final/release.json
+400ea0f418dee82ac5dff7a3bf6e83b0f401689b49d9485000459711cdacde98  dist/release.json

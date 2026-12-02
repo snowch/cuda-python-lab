@@ -1,0 +1,88 @@
+{
+  "beforeSha256": "e15e5110ad0294726994411c4e7fc79d62b98d5ba04396b9565e61d01a15315e",
+  "afterSha256": "4f668bd702d641cd52a940c174713640d050fd0cf3c32e03944a4c0e73c7210a",
+  "records": [
+    {
+      "slug": "mastery-rectangular",
+      "before": [
+        "worked",
+        "floor-grid",
+        "held-out-tall",
+        "held-out-thin"
+      ],
+      "after": [
+        "worked",
+        "floor-grid",
+        "held-out-tall",
+        "held-out-thin"
+      ],
+      "identicalCaseObjects": 4
+    },
+    {
+      "slug": "mastery-adversarial",
+      "before": [
+        "worked",
+        "masked-missing-writes",
+        "sentinel-reveals",
+        "duplicate-visits",
+        "held-out"
+      ],
+      "after": [
+        "worked",
+        "masked-missing-writes",
+        "sentinel-reveals",
+        "duplicate-visits",
+        "held-out"
+      ],
+      "identicalCaseObjects": 5
+    },
+    {
+      "slug": "mastery-volume",
+      "before": [
+        "worked",
+        "skip-last-slice",
+        "held-out-noncubic",
+        "held-out-single-depth"
+      ],
+      "after": [
+        "worked",
+        "skip-last-slice",
+        "held-out-noncubic",
+        "held-out-single-depth"
+      ],
+      "identicalCaseObjects": 4
+    },
+    {
+      "slug": "mastery-scatter",
+      "before": [
+        "worked",
+        "skip-one-contribution",
+        "held-out-mixed",
+        "held-out-distinct"
+      ],
+      "after": [
+        "worked",
+        "skip-one-contribution",
+        "held-out-mixed",
+        "held-out-distinct"
+      ],
+      "identicalCaseObjects": 4
+    },
+    {
+      "slug": "mastery-block-choice",
+      "before": [
+        "worked-32",
+        "compare-64",
+        "held-out-129",
+        "omit-final-block"
+      ],
+      "after": [
+        "worked-32",
+        "compare-64",
+        "omit-final-block",
+        "held-out-129"
+      ],
+      "identicalCaseObjects": 4
+    }
+  ]
+}

@@ -1,0 +1,1514 @@
+[
+  {
+    "slug": "mastery-volume",
+    "fixture": "held-out-noncubic",
+    "width": 320,
+    "theme": "light",
+    "task": {
+      "top": 3420.578125,
+      "bottom": 3534.578125,
+      "width": 288,
+      "height": 114
+    },
+    "prediction": {
+      "top": 3847.125,
+      "bottom": 3919.125,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3782.234375,
+      "bottom": 3838.328125,
+      "width": 288,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 4082.625,
+      "bottom": 4500.625,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4511.015625,
+      "bottom": 4555.015625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4657.75,
+      "bottom": 4680.75,
+      "width": 288,
+      "height": 23
+    },
+    "output": {
+      "top": 4719.171875,
+      "bottom": 4847.265625,
+      "width": 288,
+      "height": 128.09375
+    },
+    "continuation": {
+      "top": 3620.453125,
+      "bottom": 3690.921875,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Fill the blank kernel for the noncubic volume. Select covering grid/block triples; keep the supplied shape and input.",
+    "disclosure": false,
+    "selectedTask": "noncubic",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "mastery-volume",
+    "fixture": "held-out-noncubic",
+    "width": 320,
+    "theme": "dark",
+    "task": {
+      "top": 3420.578125,
+      "bottom": 3534.578125,
+      "width": 288,
+      "height": 114
+    },
+    "prediction": {
+      "top": 3847.125,
+      "bottom": 3919.125,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3782.234375,
+      "bottom": 3838.328125,
+      "width": 288,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 4082.625,
+      "bottom": 4500.625,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4511.015625,
+      "bottom": 4555.015625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4657.75,
+      "bottom": 4680.75,
+      "width": 288,
+      "height": 23
+    },
+    "output": {
+      "top": 4719.171875,
+      "bottom": 4847.265625,
+      "width": 288,
+      "height": 128.09375
+    },
+    "continuation": {
+      "top": 3620.453125,
+      "bottom": 3690.921875,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Fill the blank kernel for the noncubic volume. Select covering grid/block triples; keep the supplied shape and input.",
+    "disclosure": false,
+    "selectedTask": "noncubic",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "mastery-volume",
+    "fixture": "held-out-noncubic",
+    "width": 390,
+    "theme": "light",
+    "task": {
+      "top": 2834.015625,
+      "bottom": 2919.515625,
+      "width": 358,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3205.59375,
+      "bottom": 3277.59375,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3140.703125,
+      "bottom": 3196.796875,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3416.8125,
+      "bottom": 3834.8125,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3845.203125,
+      "bottom": 3889.203125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3991.9375,
+      "bottom": 4014.9375,
+      "width": 358,
+      "height": 23
+    },
+    "output": {
+      "top": 4053.359375,
+      "bottom": 4181.453125,
+      "width": 358,
+      "height": 128.09375
+    },
+    "continuation": {
+      "top": 3005.390625,
+      "bottom": 3049.390625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Fill the blank kernel for the noncubic volume. Select covering grid/block triples; keep the supplied shape and input.",
+    "disclosure": false,
+    "selectedTask": "noncubic",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "mastery-volume",
+    "fixture": "held-out-noncubic",
+    "width": 390,
+    "theme": "dark",
+    "task": {
+      "top": 2834.015625,
+      "bottom": 2919.515625,
+      "width": 358,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3205.59375,
+      "bottom": 3277.59375,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3140.703125,
+      "bottom": 3196.796875,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3416.8125,
+      "bottom": 3834.8125,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3845.203125,
+      "bottom": 3889.203125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3991.9375,
+      "bottom": 4014.9375,
+      "width": 358,
+      "height": 23
+    },
+    "output": {
+      "top": 4053.359375,
+      "bottom": 4181.453125,
+      "width": 358,
+      "height": 128.09375
+    },
+    "continuation": {
+      "top": 3005.390625,
+      "bottom": 3049.390625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Fill the blank kernel for the noncubic volume. Select covering grid/block triples; keep the supplied shape and input.",
+    "disclosure": false,
+    "selectedTask": "noncubic",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "mastery-volume",
+    "fixture": "held-out-noncubic",
+    "width": 820,
+    "theme": "light",
+    "task": {
+      "top": 1739.234375,
+      "bottom": 1796.234375,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2026.21875,
+      "bottom": 2098.21875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1989.375,
+      "bottom": 2017.421875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2237.4375,
+      "bottom": 2655.4375,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2665.828125,
+      "bottom": 2709.828125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2742.828125,
+      "bottom": 2765.828125,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": {
+      "top": 2804.25,
+      "bottom": 2911.28125,
+      "width": 754.40625,
+      "height": 107.03125
+    },
+    "continuation": {
+      "top": 1882.109375,
+      "bottom": 1926.109375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Fill the blank kernel for the noncubic volume. Select covering grid/block triples; keep the supplied shape and input.",
+    "disclosure": false,
+    "selectedTask": "noncubic",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "mastery-volume",
+    "fixture": "held-out-noncubic",
+    "width": 820,
+    "theme": "dark",
+    "task": {
+      "top": 1739.234375,
+      "bottom": 1796.234375,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2026.21875,
+      "bottom": 2098.21875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1989.375,
+      "bottom": 2017.421875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2237.4375,
+      "bottom": 2655.4375,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2665.828125,
+      "bottom": 2709.828125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2742.828125,
+      "bottom": 2765.828125,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": {
+      "top": 2804.25,
+      "bottom": 2911.28125,
+      "width": 754.40625,
+      "height": 107.03125
+    },
+    "continuation": {
+      "top": 1882.109375,
+      "bottom": 1926.109375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Fill the blank kernel for the noncubic volume. Select covering grid/block triples; keep the supplied shape and input.",
+    "disclosure": false,
+    "selectedTask": "noncubic",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "mastery-volume",
+    "fixture": "held-out-noncubic",
+    "width": 1440,
+    "theme": "light",
+    "task": {
+      "top": 1776.40625,
+      "bottom": 1833.40625,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2063.390625,
+      "bottom": 2135.390625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2026.546875,
+      "bottom": 2054.59375,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2274.609375,
+      "bottom": 2692.609375,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2703,
+      "bottom": 2747,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2780,
+      "bottom": 2803,
+      "width": 1032,
+      "height": 23
+    },
+    "output": {
+      "top": 2841.421875,
+      "bottom": 2948.453125,
+      "width": 1032,
+      "height": 107.03125
+    },
+    "continuation": {
+      "top": 1919.28125,
+      "bottom": 1963.28125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Fill the blank kernel for the noncubic volume. Select covering grid/block triples; keep the supplied shape and input.",
+    "disclosure": false,
+    "selectedTask": "noncubic",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "mastery-volume",
+    "fixture": "held-out-noncubic",
+    "width": 1440,
+    "theme": "dark",
+    "task": {
+      "top": 1776.40625,
+      "bottom": 1833.40625,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2063.390625,
+      "bottom": 2135.390625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2026.546875,
+      "bottom": 2054.59375,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2274.609375,
+      "bottom": 2692.609375,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2703,
+      "bottom": 2747,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2780,
+      "bottom": 2803,
+      "width": 1032,
+      "height": 23
+    },
+    "output": {
+      "top": 2841.421875,
+      "bottom": 2948.453125,
+      "width": 1032,
+      "height": 107.03125
+    },
+    "continuation": {
+      "top": 1919.28125,
+      "bottom": 1963.28125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Fill the blank kernel for the noncubic volume. Select covering grid/block triples; keep the supplied shape and input.",
+    "disclosure": false,
+    "selectedTask": "noncubic",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "mastery-scatter",
+    "fixture": "held-out-mixed",
+    "width": 320,
+    "theme": "light",
+    "task": {
+      "top": 3103.53125,
+      "bottom": 3189.03125,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3501.578125,
+      "bottom": 3573.578125,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3436.6875,
+      "bottom": 3492.78125,
+      "width": 288,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3737.078125,
+      "bottom": 4155.078125,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4165.46875,
+      "bottom": 4209.46875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4312.203125,
+      "bottom": 4335.203125,
+      "width": 288,
+      "height": 23
+    },
+    "output": {
+      "top": 4373.625,
+      "bottom": 4459.59375,
+      "width": 288,
+      "height": 85.96875
+    },
+    "continuation": {
+      "top": 3274.90625,
+      "bottom": 3345.375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Fill the blank kernel using guarded atomic additions. Predict and run the mixed-sign case.",
+    "disclosure": false,
+    "selectedTask": "mixed",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "mastery-scatter",
+    "fixture": "held-out-mixed",
+    "width": 320,
+    "theme": "dark",
+    "task": {
+      "top": 3103.53125,
+      "bottom": 3189.03125,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3501.578125,
+      "bottom": 3573.578125,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3436.6875,
+      "bottom": 3492.78125,
+      "width": 288,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3737.078125,
+      "bottom": 4155.078125,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4165.46875,
+      "bottom": 4209.46875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4312.203125,
+      "bottom": 4335.203125,
+      "width": 288,
+      "height": 23
+    },
+    "output": {
+      "top": 4373.625,
+      "bottom": 4459.59375,
+      "width": 288,
+      "height": 85.96875
+    },
+    "continuation": {
+      "top": 3274.90625,
+      "bottom": 3345.375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Fill the blank kernel using guarded atomic additions. Predict and run the mixed-sign case.",
+    "disclosure": false,
+    "selectedTask": "mixed",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "mastery-scatter",
+    "fixture": "held-out-mixed",
+    "width": 390,
+    "theme": "light",
+    "task": {
+      "top": 2698.234375,
+      "bottom": 2783.734375,
+      "width": 358,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3069.8125,
+      "bottom": 3141.8125,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3004.921875,
+      "bottom": 3061.015625,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3281.03125,
+      "bottom": 3699.03125,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3709.421875,
+      "bottom": 3753.421875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3856.15625,
+      "bottom": 3879.15625,
+      "width": 358,
+      "height": 23
+    },
+    "output": {
+      "top": 3917.578125,
+      "bottom": 4003.546875,
+      "width": 358,
+      "height": 85.96875
+    },
+    "continuation": {
+      "top": 2869.609375,
+      "bottom": 2913.609375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Fill the blank kernel using guarded atomic additions. Predict and run the mixed-sign case.",
+    "disclosure": false,
+    "selectedTask": "mixed",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "mastery-scatter",
+    "fixture": "held-out-mixed",
+    "width": 390,
+    "theme": "dark",
+    "task": {
+      "top": 2698.234375,
+      "bottom": 2783.734375,
+      "width": 358,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3069.8125,
+      "bottom": 3141.8125,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3004.921875,
+      "bottom": 3061.015625,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3281.03125,
+      "bottom": 3699.03125,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3709.421875,
+      "bottom": 3753.421875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3856.15625,
+      "bottom": 3879.15625,
+      "width": 358,
+      "height": 23
+    },
+    "output": {
+      "top": 3917.578125,
+      "bottom": 4003.546875,
+      "width": 358,
+      "height": 85.96875
+    },
+    "continuation": {
+      "top": 2869.609375,
+      "bottom": 2913.609375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Fill the blank kernel using guarded atomic additions. Predict and run the mixed-sign case.",
+    "disclosure": false,
+    "selectedTask": "mixed",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "mastery-scatter",
+    "fixture": "held-out-mixed",
+    "width": 820,
+    "theme": "light",
+    "task": {
+      "top": 1627.046875,
+      "bottom": 1655.546875,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1885.53125,
+      "bottom": 1957.53125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1848.6875,
+      "bottom": 1876.734375,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2096.75,
+      "bottom": 2514.75,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2525.140625,
+      "bottom": 2569.140625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2602.140625,
+      "bottom": 2625.140625,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": {
+      "top": 2663.5625,
+      "bottom": 2749.53125,
+      "width": 754.40625,
+      "height": 85.96875
+    },
+    "continuation": {
+      "top": 1741.421875,
+      "bottom": 1785.421875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Fill the blank kernel using guarded atomic additions. Predict and run the mixed-sign case.",
+    "disclosure": false,
+    "selectedTask": "mixed",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "mastery-scatter",
+    "fixture": "held-out-mixed",
+    "width": 820,
+    "theme": "dark",
+    "task": {
+      "top": 1627.046875,
+      "bottom": 1655.546875,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1885.53125,
+      "bottom": 1957.53125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1848.6875,
+      "bottom": 1876.734375,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2096.75,
+      "bottom": 2514.75,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2525.140625,
+      "bottom": 2569.140625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2602.140625,
+      "bottom": 2625.140625,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": {
+      "top": 2663.5625,
+      "bottom": 2749.53125,
+      "width": 754.40625,
+      "height": 85.96875
+    },
+    "continuation": {
+      "top": 1741.421875,
+      "bottom": 1785.421875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Fill the blank kernel using guarded atomic additions. Predict and run the mixed-sign case.",
+    "disclosure": false,
+    "selectedTask": "mixed",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "mastery-scatter",
+    "fixture": "held-out-mixed",
+    "width": 1440,
+    "theme": "light",
+    "task": {
+      "top": 1664.21875,
+      "bottom": 1692.71875,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1922.703125,
+      "bottom": 1994.703125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1885.859375,
+      "bottom": 1913.90625,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2133.921875,
+      "bottom": 2551.921875,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2562.3125,
+      "bottom": 2606.3125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2639.3125,
+      "bottom": 2662.3125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": {
+      "top": 2700.734375,
+      "bottom": 2786.703125,
+      "width": 1032,
+      "height": 85.96875
+    },
+    "continuation": {
+      "top": 1778.59375,
+      "bottom": 1822.59375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Fill the blank kernel using guarded atomic additions. Predict and run the mixed-sign case.",
+    "disclosure": false,
+    "selectedTask": "mixed",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "mastery-scatter",
+    "fixture": "held-out-mixed",
+    "width": 1440,
+    "theme": "dark",
+    "task": {
+      "top": 1664.21875,
+      "bottom": 1692.71875,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1922.703125,
+      "bottom": 1994.703125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1885.859375,
+      "bottom": 1913.90625,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2133.921875,
+      "bottom": 2551.921875,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2562.3125,
+      "bottom": 2606.3125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2639.3125,
+      "bottom": 2662.3125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": {
+      "top": 2700.734375,
+      "bottom": 2786.703125,
+      "width": 1032,
+      "height": 85.96875
+    },
+    "continuation": {
+      "top": 1778.59375,
+      "bottom": 1822.59375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Fill the blank kernel using guarded atomic additions. Predict and run the mixed-sign case.",
+    "disclosure": false,
+    "selectedTask": "mixed",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "mastery-block-choice",
+    "fixture": "held-out-129",
+    "width": 320,
+    "theme": "light",
+    "task": {
+      "top": 3056.140625,
+      "bottom": 3141.640625,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3478.46875,
+      "bottom": 3550.46875,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3413.578125,
+      "bottom": 3469.671875,
+      "width": 288,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3713.96875,
+      "bottom": 4131.96875,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4142.359375,
+      "bottom": 4186.359375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4289.09375,
+      "bottom": 4312.09375,
+      "width": 288,
+      "height": 23
+    },
+    "output": {
+      "top": 4350.515625,
+      "bottom": 4670.515625,
+      "width": 288,
+      "height": 320
+    },
+    "continuation": {
+      "top": 3251.796875,
+      "bottom": 3322.265625,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Choose WIDTH 32 or 64 for N=129, predict the covering grid and fill the blank map kernel.",
+    "disclosure": false,
+    "selectedTask": "held",
+    "selectedCase": "3",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "mastery-block-choice",
+    "fixture": "held-out-129",
+    "width": 320,
+    "theme": "dark",
+    "task": {
+      "top": 3056.140625,
+      "bottom": 3141.640625,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3478.46875,
+      "bottom": 3550.46875,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3413.578125,
+      "bottom": 3469.671875,
+      "width": 288,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3713.96875,
+      "bottom": 4131.96875,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4142.359375,
+      "bottom": 4186.359375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4289.09375,
+      "bottom": 4312.09375,
+      "width": 288,
+      "height": 23
+    },
+    "output": {
+      "top": 4350.515625,
+      "bottom": 4670.515625,
+      "width": 288,
+      "height": 320
+    },
+    "continuation": {
+      "top": 3251.796875,
+      "bottom": 3322.265625,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Choose WIDTH 32 or 64 for N=129, predict the covering grid and fill the blank map kernel.",
+    "disclosure": false,
+    "selectedTask": "held",
+    "selectedCase": "3",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "mastery-block-choice",
+    "fixture": "held-out-129",
+    "width": 390,
+    "theme": "light",
+    "task": {
+      "top": 2589.953125,
+      "bottom": 2646.953125,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2933.03125,
+      "bottom": 3005.03125,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2868.140625,
+      "bottom": 2924.234375,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3144.25,
+      "bottom": 3562.25,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3572.640625,
+      "bottom": 3616.640625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3719.375,
+      "bottom": 3742.375,
+      "width": 358,
+      "height": 23
+    },
+    "output": {
+      "top": 3780.796875,
+      "bottom": 4100.796875,
+      "width": 358,
+      "height": 320
+    },
+    "continuation": {
+      "top": 2732.828125,
+      "bottom": 2776.828125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose WIDTH 32 or 64 for N=129, predict the covering grid and fill the blank map kernel.",
+    "disclosure": false,
+    "selectedTask": "held",
+    "selectedCase": "3",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "mastery-block-choice",
+    "fixture": "held-out-129",
+    "width": 390,
+    "theme": "dark",
+    "task": {
+      "top": 2589.953125,
+      "bottom": 2646.953125,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2933.03125,
+      "bottom": 3005.03125,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2868.140625,
+      "bottom": 2924.234375,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3144.25,
+      "bottom": 3562.25,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3572.640625,
+      "bottom": 3616.640625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3719.375,
+      "bottom": 3742.375,
+      "width": 358,
+      "height": 23
+    },
+    "output": {
+      "top": 3780.796875,
+      "bottom": 4100.796875,
+      "width": 358,
+      "height": 320
+    },
+    "continuation": {
+      "top": 2732.828125,
+      "bottom": 2776.828125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose WIDTH 32 or 64 for N=129, predict the covering grid and fill the blank map kernel.",
+    "disclosure": false,
+    "selectedTask": "held",
+    "selectedCase": "3",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "mastery-block-choice",
+    "fixture": "held-out-129",
+    "width": 820,
+    "theme": "light",
+    "task": {
+      "top": 1611.640625,
+      "bottom": 1640.140625,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1870.125,
+      "bottom": 1942.125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1833.28125,
+      "bottom": 1861.328125,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2081.34375,
+      "bottom": 2499.34375,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2509.734375,
+      "bottom": 2553.734375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2586.734375,
+      "bottom": 2609.734375,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": {
+      "top": 2648.15625,
+      "bottom": 2839.4375,
+      "width": 754.40625,
+      "height": 191.28125
+    },
+    "continuation": {
+      "top": 1726.015625,
+      "bottom": 1770.015625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose WIDTH 32 or 64 for N=129, predict the covering grid and fill the blank map kernel.",
+    "disclosure": false,
+    "selectedTask": "held",
+    "selectedCase": "3",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "mastery-block-choice",
+    "fixture": "held-out-129",
+    "width": 820,
+    "theme": "dark",
+    "task": {
+      "top": 1611.640625,
+      "bottom": 1640.140625,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1870.125,
+      "bottom": 1942.125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1833.28125,
+      "bottom": 1861.328125,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2081.34375,
+      "bottom": 2499.34375,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2509.734375,
+      "bottom": 2553.734375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2586.734375,
+      "bottom": 2609.734375,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": {
+      "top": 2648.15625,
+      "bottom": 2839.4375,
+      "width": 754.40625,
+      "height": 191.28125
+    },
+    "continuation": {
+      "top": 1726.015625,
+      "bottom": 1770.015625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose WIDTH 32 or 64 for N=129, predict the covering grid and fill the blank map kernel.",
+    "disclosure": false,
+    "selectedTask": "held",
+    "selectedCase": "3",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "mastery-block-choice",
+    "fixture": "held-out-129",
+    "width": 1440,
+    "theme": "light",
+    "task": {
+      "top": 1644.171875,
+      "bottom": 1672.671875,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1902.65625,
+      "bottom": 1974.65625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1865.8125,
+      "bottom": 1893.859375,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2113.875,
+      "bottom": 2531.875,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2542.265625,
+      "bottom": 2586.265625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2619.265625,
+      "bottom": 2642.265625,
+      "width": 1032,
+      "height": 23
+    },
+    "output": {
+      "top": 2680.6875,
+      "bottom": 2850.90625,
+      "width": 1032,
+      "height": 170.21875
+    },
+    "continuation": {
+      "top": 1758.546875,
+      "bottom": 1802.546875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose WIDTH 32 or 64 for N=129, predict the covering grid and fill the blank map kernel.",
+    "disclosure": false,
+    "selectedTask": "held",
+    "selectedCase": "3",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "mastery-block-choice",
+    "fixture": "held-out-129",
+    "width": 1440,
+    "theme": "dark",
+    "task": {
+      "top": 1644.171875,
+      "bottom": 1672.671875,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1902.65625,
+      "bottom": 1974.65625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1865.8125,
+      "bottom": 1893.859375,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2113.875,
+      "bottom": 2531.875,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2542.265625,
+      "bottom": 2586.265625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2619.265625,
+      "bottom": 2642.265625,
+      "width": 1032,
+      "height": 23
+    },
+    "output": {
+      "top": 2680.6875,
+      "bottom": 2850.90625,
+      "width": 1032,
+      "height": 170.21875
+    },
+    "continuation": {
+      "top": 1758.546875,
+      "bottom": 1802.546875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Choose WIDTH 32 or 64 for N=129, predict the covering grid and fill the blank map kernel.",
+    "disclosure": false,
+    "selectedTask": "held",
+    "selectedCase": "3",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  }
+]

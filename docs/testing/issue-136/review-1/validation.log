@@ -1,0 +1,43 @@
+validated mastery-volume--worked--worked d32f69aabb0c41d16b52ce81b87304574f5f590627e733efa87b0b7a89cd8b6b 885fa927-b31f-488b-af4a-9f223ecffca4
+validated mastery-volume--skip-last-slice--guided-negative 58fa6e814224c4cd0e23d93224938e5928c139f867ba672663cc696b97ded41e 3a315ab7-c7e4-485f-8907-4064aedc2510
+validated mastery-volume--held-out-noncubic--blank 9c412379237f84e09664f5973f697cb99aaea85812686d712b79aa1f83db3c25 eebb4b96-2200-4732-be1d-5db1509ccdeb
+validated mastery-volume--held-out-noncubic--staged-reference 618eeb3731468d21b4c39f99af25d7cd6d3e8903f2683a9d1223dcbb58254c41 44b4140a-f47e-4cd7-b454-68ffc53d4685
+validated mastery-volume--held-out-noncubic--wrong 849f0050079589378f92301144f2415466912a18df00a26d96b52e87ea33a1e5 2796a6ce-6321-452c-9291-e74f20b74033
+validated mastery-volume--held-out-noncubic--independent-correct e2a896d902ad8c8893565ab6cfbb1cf05465134412f90ed0a24b3ccba4cfb6ca 6825fa3c-fabb-44b8-9a32-8ed18a482d86
+validated mastery-volume--held-out-single-depth--blank 8bc47ac7b7cb96d6a3bc68d9594c171867394767258b3e761461fe6f3a57d4b3 2f2f2abd-d329-492c-adb3-a230bd08f36f
+validated mastery-volume--held-out-single-depth--staged-reference 571e90480864d9a48200505fef0ea2e374ce5ef1a28963872eeac7260e1061c9 c3f1e661-5f9f-4e36-95bc-99edf3afce76
+validated mastery-volume--held-out-single-depth--wrong 085cd72c9d5774b16fa1d6a92b0769a3451ebb56c71c0d92650588c1ee207024 8a07729a-dcec-45c4-b745-f5c3d14d76dc
+validated mastery-volume--held-out-single-depth--independent-correct 859cc8d9b207d8bf9f62eb69d9b34ba7bede1b12bf52a67377b9c5ce47423f01 d6aedcb3-8b79-4b9e-bb05-73796d88db75
+validated mastery-scatter--worked--worked 30b284bc1e938bdb852b7f7392910e2081fc1a5f2a933d5b4d8b225ebbf884c5 bd3b6fab-b8cb-448e-8c29-5ec515d7c806
+validated mastery-scatter--skip-one-contribution--guided-negative 7bdcbf2af2ded9842cc5fcbe780b39beac21885b0494fe6e54283b09d2d7beb2 f149f807-2b22-43d1-84be-b4f7b05bcaae
+validated mastery-scatter--held-out-mixed--blank be5cab6c5228b45d45a24e7d77f549b47244fd56879719f559a5c7a39a38803d 1bea8e77-1f3a-4e8a-bcc9-a7919ce39e0f
+validated mastery-scatter--held-out-mixed--staged-reference b7fa16d9764c7a7b160db4e232d00289facd77f0657c4eba6ae9cf1329858b35 5e281188-a4c1-41c5-8b82-753b629e1b32
+validated mastery-scatter--held-out-mixed--wrong c7a9a81e371fd310c049d6815431e03daf02be11fd502e04f229d9af7b80439d 9fc44f75-6958-4687-8485-3f9118ad0e9c
+validated mastery-scatter--held-out-mixed--independent-correct 2c4af9943f0f18d9e6c5708b76b644226f19b61930af840c91ee066840917b8f fc7ff5f4-91ad-485a-8fde-1b578e08757f
+validated mastery-scatter--held-out-distinct--blank 9565ac65be780fe8e134688904656641c319ef9e0bb803f7ce495dc1d1ed775b f033211f-ed21-464a-a23f-e2ef7b1632ff
+validated mastery-scatter--held-out-distinct--staged-reference 83d195ea7b5590fa61b5fec9064e06f3124028577ac3f6ee619874d12e24b370 bbe44b46-7284-4e9f-a668-3eb2ac1092c7
+validated mastery-scatter--held-out-distinct--wrong 397eca137b6ddac730f9e005d01b3e867632b619304f8b1d33fb589ddfb0f8a0 473f0e6f-55fe-416b-b084-52fdb5dcb10d
+validated mastery-scatter--held-out-distinct--independent-correct 2fd37605ed6fe0d85d4dcce58abee5fb904642aaa5e7b56770970b05a6d5c6cc 8ce1c5fd-3184-4fe5-a3d1-2431a067fe30
+validated mastery-block-choice--worked-32--worked 4c292642b87c253e02093bba9f710c2efaafac959e20fde90862bf28b9a6127a 1717c72e-9054-4f4d-b3d7-28c2f3e1e592
+validated mastery-block-choice--compare-64--worked 3705ebb712d7bc49054d03b6691ecc529edf29410b4cf624ee7c16279dde221a 29b6d52a-38d9-4291-8fe0-637d11bb75b8
+validated mastery-block-choice--omit-final-block--guided-negative 90a9d85cd4828427a9177a73e88fb625e44dbf6ad2f8e7c707e79cd1e0e42dcc 2f82879d-506c-4e78-895d-f4c0d59f0766
+validated mastery-block-choice--held-out-129--blank 16bd43c06a1429c7f53b006f96562021a323d4dd3a1f3adb9f45336575be820f be9474e7-a12f-4fef-a186-eac04f6ca62a
+validated mastery-block-choice--held-out-129--staged-reference 559fd3085c8156d08f019b1bd9c114f81cd789eabb75d377fa5a41ce2a34cc58 c5dc16d0-eb09-4554-8b6d-5bc71ed7b5dd
+validated mastery-block-choice--held-out-129--wrong 1c8e749f694ea929a1dfc648012a4d3297ba8f544a225cead40caac2c61a9d48 841cd771-2cd2-486f-b9ca-47828b34b0c3
+validated mastery-block-choice--held-out-129--independent-correct 923f70ba9edbf6a19cc879d23b42f09c15b8b281cb4b30442cba0929d01c94d4 22d9c27e-e6bd-414e-9ef8-4928c1fbcfbf
+validated mastery-block-choice--held-out-129--revisited.ipynb 923f70ba9edbf6a19cc879d23b42f09c15b8b281cb4b30442cba0929d01c94d4
+validated mastery-scatter--held-out-mixed--revisited.ipynb 2c4af9943f0f18d9e6c5708b76b644226f19b61930af840c91ee066840917b8f
+validated mastery-volume--held-out-noncubic--revisited.ipynb e2a896d902ad8c8893565ab6cfbb1cf05465134412f90ed0a24b3ccba4cfb6ca
+{
+  "primary_runs": 27,
+  "offline_runs": 3,
+  "unique_run_ids": 30,
+  "actual_values": 1001,
+  "prescribed_cases": 12,
+  "prescribed_values": 434,
+  "distinct_submitted_sources": 27,
+  "geometry_records": 48,
+  "max_editor_to_run_css_px": 10.390625,
+  "max_root_overflow_css_px": 0,
+  "screenshots": 112
+}
