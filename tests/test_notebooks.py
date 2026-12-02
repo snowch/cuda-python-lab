@@ -89,6 +89,39 @@ class NotebookTests(unittest.TestCase):
                     self.assertIn(f["label"], book["cells"][0]["source"])
         print("36/36 exports validated with nbformat; each exact selected program and every authored start compiled as Python.")
 
+    def test_mastery_pilot_preserves_current_standalone_source(self):
+        # The optional pilot notebook is intentionally plain Python, not a
+        # browser assessment or a native execution claim.
+        probe = """
+import {readFile} from 'node:fs/promises';
+import {buildMasteryCatalog} from './src/mastery-catalog-build.mjs';
+import {masteryNotebook} from './src/mastery.mjs';
+const runtime=await readFile('./src/notebook-runtime.py','utf8');
+const lessons=await buildMasteryCatalog();
+const rows=[];
+for(const [slug,lesson] of Object.entries(lessons))
+  for(const fixture of lesson.cases)
+    for(const source of [fixture.program,fixture.guided].filter(Boolean))
+      rows.push({slug,caseId:fixture.id,challenge:fixture.challenge,source,
+        book:masteryNotebook({lesson,fixture,source,runtime})});
+process.stdout.write(JSON.stringify(rows));
+"""
+        rows = json.loads(subprocess.check_output(["node", "--input-type=module", "-e", probe], cwd=ROOT))
+        self.assertEqual(len(rows), 13)
+        for row in rows:
+            with self.subTest(slug=row["slug"], selected=row["caseId"]):
+                book = row["book"]
+                nbformat.validate(nbformat.from_dict(book))
+                self.assertEqual(book["metadata"]["cuda_lab"]["case"], row["caseId"])
+                self.assertEqual(book["cells"][-1]["source"], row["source"])
+                self.assertEqual(book["cells"][-1]["outputs"], [])
+                for c in book["cells"]:
+                    if c["cell_type"] == "code":
+                        compile(c["source"], "<mastery-notebook-test>", "exec")
+                if row["challenge"]:
+                    self.assertIn("    pass", row["source"])
+        print("13 mastery-pilot starter/guided exports validated with nbformat and exact Python source syntax (no GPU execution).")
+
     def test_all_task_contracts_against_archived_simulator_observations(self):
         totals = {"pristine":0, "run":0, "reason":0}
         for slug, lesson in SUITE.items():
