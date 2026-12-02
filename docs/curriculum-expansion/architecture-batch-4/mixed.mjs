@@ -4,7 +4,7 @@ export const explanation=`Binary16 (FP16) stores 16 bits: sign, five exponent bi
 
 Select Near one. Predict the sum of 1 + 2^-11 and -1 before and after rounding both inputs to binary16. Step through original FP32 inputs, rounded inputs and FP32 addition. Compare 0.00048828125 with 0. Select Near 2048: 2049 and -2048. Why does rounding lose the difference of 1? Challenge: 2051 is halfway between 2050 and 2052. Predict which wins before stepping.
 
-Run Original and CPU-rounded in the real editor. The GPU kernel adds FP32 arrays. In CPU-rounded, the host first quantizes to binary16 and widens to FP32 before transfer. No FP16 device storage, conversion or arithmetic is demonstrated by this fallback. A separate probe tests actual binary16 storage and conversion; do not claim support until it executes. Compare out, shape and dtype with the independent reference. Change + to - and restore. In Held out, implement FP32 addition yourself for fresh pairs; explain why widening cannot recover lost bits. Exact binary fixture values permit exact comparisons; general numerical experiments need a justified tolerance and higher-precision reference. Matrix multiplication introduces multiple products and an accumulator; cooperative tensor-core operations need a supported binding/device, not assumed here.`;
+An accumulator is a running total. Select Running total: 2049, 1, -2048. Start three totals at zero: original FP32 terms with FP32 accumulation, binary16-rounded terms with FP32 accumulation, and the same rounded terms with hypothetical binary16 accumulation. Predict each next total before pressing Next. Each addition rounds to its accumulator format. Which total loses the input difference of 1? Which loses the next term of 1 because the accumulator itself rounds? Then select Small term: 2048, 2^-24, -2048. Predict whether even FP32 accumulation retains that tiny term. Both are calculated examples, not device FP16 execution.\n\nRun Original and CPU-rounded in the real editor. The GPU kernel adds one pair of FP32 values per thread; it does not perform a multi-term reduction. In CPU-rounded, the host first quantizes to binary16 and widens to FP32 before transfer. No FP16 device storage, conversion or arithmetic is demonstrated by this fallback. A separate probe tests actual binary16 storage and conversion; do not claim support until it executes. Compare out, shape and dtype with the independent reference. Change + to - and restore. In Held out, implement FP32 addition yourself for fresh pairs; explain why widening cannot recover lost bits. Exact binary fixture values permit exact comparisons; general numerical experiments need a justified tolerance and higher-precision reference. Matrix multiplication introduces multiple products and an accumulator; cooperative tensor-core operations need a supported binding/device, not assumed here.`;
 export function half(x){
   if(!Number.isFinite(x)||Math.abs(x)>65504)throw new RangeError("Finite bounded input required");
   if(x===0)return x;
@@ -21,10 +21,28 @@ export function precisionRows(a,b){
     {stage:"FP32 addition",a:h[0],b:h[1],sum:Math.fround(h[0]+h[1]),originalSum:Math.fround(Math.fround(a)+Math.fround(b))}
   ];
 }
+// A bounded three-term sum. Round each input and each accumulator update
+// separately; no arbitrary FP16 arithmetic or hardware timing is implied.
+export function accumulationRows(terms){
+  if(!Array.isArray(terms)||terms.length!==3||terms.some(x=>!Number.isFinite(x)||Math.abs(x)>4096))
+    throw new RangeError("Three finite terms of magnitude at most 4096 required");
+  let original=0,wide=0,narrow=0;
+  const rows=[{stage:"Start: each accumulator is zero",term:null,roundedTerm:null,originalFP32Total:0,roundedFP32Total:0,hypotheticalFP16Total:0}];
+  for(const [i,x] of terms.entries()){
+    const fp32=Math.fround(x),rounded=half(fp32);
+    original=Math.fround(original+fp32);
+    wide=Math.fround(wide+rounded);
+    narrow=half(narrow+rounded);
+    rows.push({stage:"Add term "+(i+1),term:fp32,roundedTerm:rounded,originalFP32Total:original,roundedFP32Total:wide,hypotheticalFP16Total:narrow});
+  }
+  return rows;
+}
 export const scenarios=[
   {label:"Near one",rows:()=>precisionRows(1+2**-11,-1)},
   {label:"Near 2048",rows:()=>precisionRows(2049,-2048)},
-  {label:"Odd halfway",rows:()=>precisionRows(2051,-2048)}
+  {label:"Odd halfway",rows:()=>precisionRows(2051,-2048)},
+  {label:"Running total",rows:()=>accumulationRows([2049,1,-2048])},
+  {label:"Small term",rows:()=>accumulationRows([2048,2**-24,-2048])}
 ];
 // Explicit independently calculated binary fractions; not produced by half().
 const a=[1.00048828125,2049,2051],b=[-1,-2048,-2048];
