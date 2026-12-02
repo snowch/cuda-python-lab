@@ -36,7 +36,9 @@ function solution(slug,f){
   return f.program.replace('WIDTH = 32','WIDTH = 64').replace('    pass','    idx = cuda.grid(1)\n    if idx < n:\n        out[idx] = values[idx] * 3 - 2');
 }
 function wrong(slug,f,source){
-  const py=slug===volume?source.replace('100 * sl','100 * sl + 1'):slug===scatter?source.replace('values[idx])','values[idx] + 1)'):source.replace(' - 2',' - 1');
+  const py=slug===volume?source.replace('100 * sl','100 * sl + 1'):slug===scatter?source.replace('values[idx])','values[idx] + 1)'):source.replace('out[idx] = values[idx] * 3 - 2','out[idx] = values[idx] * 3 - 1');
+  assert.notEqual(py,source,'wrong test must change executable source');
+  if(slug===choice)assert.match(py,/^        out\[idx\] = values\[idx\] \* 3 - 1$/m);
   const out=slug===scatter?f.oracle.out.map((v,i)=>v+f.dest.filter(d=>d===i).length):f.oracle.out.map(v=>v+1);
   return {py,fields:{...f.oracle,out}};
 }
