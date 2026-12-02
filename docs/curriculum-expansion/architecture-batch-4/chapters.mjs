@@ -26,6 +26,7 @@ export function mountModel(root,lab){
   element("h3","Explore the calculated model",root);
   element("p","Choose a case. Predict the next row, then step to reveal it. This is not a hardware trace.",root);
   const choices=element("div",undefined,root);choices.setAttribute("role","group");choices.setAttribute("aria-label","Model case");
+  const question=element("p","",root);question.hidden=true;
   const controls=element("div",undefined,root);controls.setAttribute("role","group");controls.setAttribute("aria-label","Model steps");
   const button=(parent,label,action)=>{const b=element("button",label,parent);b.type="button";b.style.minHeight="44px";b.addEventListener("click",action);return b;};
   let scenario=0,index=-1,rows=c.scenarios[0].rows();
@@ -43,6 +44,7 @@ export function mountModel(root,lab){
     prev.setAttribute("aria-disabled",String(index<0));next.setAttribute("aria-disabled",String(index===rows.length-1));
     status.textContent=index<0?"Before first step. Make your prediction.":("Step "+(index+1)+" of "+rows.length);
     if(index>=0&&lab==="warp"){const shown=rows.slice(0,index+1);const issued=shown.filter(r=>r.issued!==null).length;status.textContent+=" · Issued "+issued+" · Unused "+(shown.length-issued);}
+    question.textContent=c.scenarios[scenario].question??"";question.hidden=!question.textContent;
     caption.textContent=c.scenarios[scenario].label;
     body.replaceChildren();
     if(index<0){const tr=element("tr",undefined,body);element("td","No row revealed yet.",tr);return;}
