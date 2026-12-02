@@ -2,7 +2,8 @@
 // a fixed-host, bounded kernel grammar; it is not a general CUDA safety verifier.
 import {chapters,program,blankProgram,mountModel} from './architecture-model.mjs';
 
-export const architectureContent={};
+import warp from './architecture-warp.mjs';
+export const architectureContent={'mastery-warp-eligibility':warp};
 export const isArchitecture=slug=>Object.hasOwn(architectureContent,slug);
 const invalid=error=>({error});
 const split=source=>{
