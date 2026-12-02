@@ -2,7 +2,7 @@ export const title="How can lanes exchange values?";
 export const prerequisite=["warp-eligibility","mastery-hierarchical-reduction"];
 export const explanation=`A warp contains 32 lanes on NVIDIA GPUs. The active mask is a bit mask naming participating lanes (bit zero names lane zero). A shuffle copies a value from a named participating lane, a ballot collects predicate bits, and a vote answers whether any or all participating lanes satisfy a predicate. All named lanes must execute the same synchronized operation with the same mask. A shuffle source must participate; do not execute an inactive-lane read. In a four-lane model, values [3,0,7,2] with mask 7 name lanes 0,1,2. A positive predicate has ballot 5 (bits 0 and 2); any is true and all is false. Shuffle from lane 2 gives 7 to each participant. A warp sum can combine values in pairs: for lanes 0,1,2, first lane 0 adds lane 1, lane 2 carries its own value, then lane 0 adds lane 2. Every named lane would still participate in each synchronized exchange; lanes not combining select themselves as a legal source. This is a calculated reduction tree, not a claim that the browser executes a warp shuffle. A non-power-of-two active group needs care and must not assume every partner exists.
 
-Predict the next result for All four, Three lanes and Held out. The step table is calculated, not a device trace. Change one predicate by changing one input. Explain why the partial mask excludes a lane even when its value is positive. The browser program computes the same masked sum and predicate count by reading a bounded array with one thread; it is a functional reference experiment, not a warp primitive. Restore addition after the safe negative. Held out: finish the blank guarded aggregate on the unseen mask. Separate capability probes use full 32-lane warps and uniform full masks; if compilation fails, retain the exact error and use the analytical model, not a fake intrinsic. A supported probe establishes only its exact program, not arbitrary masks or hardware timings. Native follow-up: run legal full-mask and explicitly converged partial-mask cases with an installed CUDA binding and compare full outputs.`;
+Predict the next result for All four, Three lanes and Held out. The step table is calculated, not a device trace. Compare Three lanes with One predicate changes: only lane 1 changes from 0 to 1, mask 7 stays fixed. Predict the ballot and sum. In the browser editor select the partial case, edit VALUES from [3,0,7,2] to [3,1,7,2], and Run. Independently calculate out[0] (3+1+7 = 11) and out[1] (three positive participants). The ballot 7 belongs to the model, not to this kernel's output. Explain why the partial mask excludes a lane even when its value is positive. The browser program computes the same masked sum and predicate count by reading a bounded array with one thread; it is a functional reference experiment, not a warp primitive. Restore addition after the safe negative. Held out: finish the blank guarded aggregate on the unseen mask. Separate capability probes use full 32-lane warps and uniform full masks; if compilation fails, retain the exact error and use the analytical model, not a fake intrinsic. A supported probe establishes only its exact program, not arbitrary masks or hardware timings. Native follow-up: run legal full-mask and explicitly converged partial-mask cases with an installed CUDA binding and compare full outputs.`;
 export function maskRows(values,mask,source){
   if(values.length!==4||values.some(v=>!Number.isInteger(v)||Math.abs(v)>100)||!Number.isInteger(mask)||mask<1||mask>15||!Number.isInteger(source)||source<0||source>3||!(mask&(1<<source)))throw RangeError("Source lane must participate");
   const lanes=values.map((v,i)=>({v,i})).filter(({i})=>mask&(1<<i));
@@ -19,13 +19,14 @@ export function maskRows(values,mask,source){
     active=next;
   }
   return [{operation:"Participation",mask,lanes:lanes.map(x=>x.i).join(", ")},
-    {operation:"Ballot (positive)",ballot,any:ballot!==0,all:ballot===mask},
+    {operation:"Ballot (positive)",ballot,positiveCount:lanes.filter(x=>x.v>0).length,any:ballot!==0,all:ballot===mask},
     {operation:"Shuffle from lane "+source,result:lanes.map(()=>values[source])},
     ...stages,{operation:"Sum",result:active[0].total}];
 }
 export const scenarios=[
  {label:"All four",question:"Values 3, 0, 7, 2; mask 15; source lane 2. Predict the ballot and sum.",rows:()=>maskRows([3,0,7,2],15,2)},
  {label:"Three lanes",question:"Same values, mask 7; source lane 2. Which bit disappears?",rows:()=>maskRows([3,0,7,2],7,2)},
+ {label:"One predicate changes",question:"Values 3, 1, 7, 2; mask 7; source lane 2. Only lane 1 changes from zero to positive. Predict ballot, positive count and sum.",rows:()=>maskRows([3,1,7,2],7,2)},
  {label:"Held out",question:"Values −2, 6, 4, 9; mask 10; source lane 1. Predict ballot, shuffle and sum.",rows:()=>maskRows([-2,6,4,9],10,1)}
 ];
 export const fixtures=[
