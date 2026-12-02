@@ -61,6 +61,7 @@ export async function buildMasteryCatalog(){
     const batch=info.batch??1, api=[null,batch1,batch2,batch3][batch];
     const base=await readFile(new URL('../docs/curriculum-expansion/m3-batch-'+batch+'/'+lab+'.py',import.meta.url),'utf8');
     const slug='mastery-'+lab;
+    const blockChallenge=batch===3?await readFile(new URL('../docs/curriculum-expansion/m3-batch-3/challenge.py',import.meta.url),'utf8'):null;
     const description=(source,challenge)=>source.replace(/^"""[\s\S]*?"""/,challenge?'"""Independent practice: fill the blank kernel body in the course task."""':'"""Course practice: read the selected task and predict before Run."""');
     const fixtures=api.cases.filter(f=>batch===3||f.lab===lab).map(f=>{
       const canonicalCase=batch===1?{...f,edits:[]}:batch===2?{...f,edit:undefined}:{...f,negative:false};
@@ -68,7 +69,7 @@ export async function buildMasteryCatalog(){
       const canonical=description(api.program(base,canonicalCase),challenge);
       const guided=(f.edits||f.edit||f.negative)?description(api.program(base,f),false):null;
       const {oracle,observed}=api.expected(f);
-      return {...f,id:f.id,label:info.labels[f.id],challenge,program:challenge?blank(canonical):canonical,
+      return {...f,id:f.id,label:info.labels[f.id],challenge,program:challenge?(blockChallenge?description(api.program(blockChallenge,{...f,width:64,negative:false}),true):blank(canonical)):canonical,
         guided,oracle,observed};
     });
     result[slug]={title:info.title,summary:info.summary,intro:info.intro,prerequisites:info.prerequisites,

@@ -97,6 +97,8 @@ export function contributorText(f,bin,omit=false){
 export function extensionFeedback(slug,f,a,fields,valueError){
   const messages=[];
   if(slug==='mastery-volume'){
+    const {grid,block}=a.launches[0], extents=grid.map((v,i)=>v*block[i]), [depth,height,width]=a.shape;
+    messages.push(`Observed axis extents: x=${extents[0]} for width ${width}, y=${extents[1]} for height ${height}, z=${extents[2]} for depth ${depth}. ${extents.reduce((x,y)=>x*y,1)-a.input.length} launched threads lie outside at least one axis.`);
     if(!same(fields.logical_shape,a.shape))messages.push(`Logical shape: expected ${JSON.stringify(a.shape)}, actual ${JSON.stringify(fields.logical_shape)}.`);
     const i=Array.isArray(fields.out)?a.oracle.out.findIndex((v,i)=>v!==fields.out[i]):-1;
     if(i>=0&&valueError){const [z,y,x]=flatCoordinate(i,a.shape);messages.push(`Flat index ${i} refers to voxel (z=${z}, y=${y}, x=${x}).`);}
@@ -107,6 +109,7 @@ export function extensionFeedback(slug,f,a,fields,valueError){
     const actual=Array.isArray(fields.out)&&fields.out.every(Number.isFinite)?fields.out.reduce((x,y)=>x+y,0):null;
     messages.push(`Conservation: input total ${total}; observed bin total ${actual??'unavailable'}. ${actual===total?'Totals match, but that does not establish correct bins.':'Totals do not match.'}`);
   }
+  if(slug==='mastery-block-choice'){const {grid,block}=a.launches[0],count=grid[0]*block[0];messages.push(`Observed launch: ${count} logical threads for ${f.n} values. ${count>=f.n?`${count-f.n} lie beyond the input.`:`${f.n-count} positions have no launched owner.`}`);}
   if(a.skip)messages.push(a.skip);
   return {messages,valid:!(slug==='mastery-volume'&&!same(fields.logical_shape,a.shape))&&!a.skip};
 }
@@ -117,7 +120,7 @@ export const extensionContent={
     question:'Predict the flat output and the logical depth, height and width. Which threads have no cell?',
     model:'<p id="mastery-launch-model"></p><label for="mastery-slice">Depth slice (z)</label> <select id="mastery-slice"></select><p>Choose a cell in the selected slice. The row is y, the column is x. This is a logical source model, not physical thread movement.</p><div id="mastery-coordinates" role="group" aria-label="Select a volume cell"></div><p id="mastery-coordinate" role="status"></p>',
     challenge:'Use cuda.grid(3), guard x, y, z and compute the flat offset. Add 100 × z + 10 × y + x to the input value. Choose covering launch triples in the supplied host.',
-    domain:'The case fixes SHAPE, INPUT and all host code except threads and blocks. Use explicit positive triples: each thread axis 1–4, each grid axis 1–8, and grid × block covers every dimension (x is width, y is height, z is depth). The supplied ceiling formula is also allowed.',
+    domain:'The fixed volume has dimensions 1–8, at most 128 signed integer values from −100 to 100. The case fixes SHAPE, INPUT and all host code except threads and blocks. Use explicit positive triples: each thread axis 1–4, each grid axis 1–8, and grid × block covers every dimension (x is width, y is height, z is depth). The supplied ceiling formula is also allowed.',
     pattern:'Use three distinct coordinate names from cuda.grid(3); one if checking x < width and y < height and z < depth, in that order; assign a named flat offset (z * height + y) * width + x; write out[offset] using values[offset], the matching coordinates and +, - or *. Only the named omitted-slice case admits depth - 1.',
     guided:'Select Guided · omit the last slice. Change the z guard to z < depth - 1. Predict the first sentinel offset, then run.',
     hint:'Multiply the number of preceding slices by height × width, then add the preceding rows and columns. Why can the grid cover every voxel but an edited guard still omit a slice?',
@@ -128,7 +131,7 @@ export const extensionContent={
     question:'Predict each bin, including unused bins, and the sum of the bins.',
     model:'<p>Choose an output bin to see the signed inputs targeting it. These are source-defined contributors and reference values, not measured arrival order.</p><div id="mastery-coordinates" role="group" aria-label="Select a destination bin"></div><p id="mastery-coordinate" role="status"></p>',
     challenge:'For each input, read its destination after guarding the input index. Guard both bounds of the destination. Atomically add the signed contribution to its bin.',
-    domain:'The case fixes INPUT, DEST, BINS and the host. The equal-length signed input and destination arrays are nonempty, and every destination is within the allocated bins.',
+    domain:'The case fixes INPUT, DEST, BINS and the host. The equal-length arrays contain 1–128 signed values from −100 to 100 and their destinations; 1–16 bins are allocated and every destination is in range.',
     pattern:'Use cuda.grid(1), one if checking i < n, read d = destinations[i] inside it, then guard 0 <= d and d < bins (d >= 0 is also allowed). Use cuda.atomic.add(out, d, values[i]) or bounded +, - and * arithmetic on that matching input and index. No non-atomic updates or other destinations. Only the named omission case admits i != 1.',
     guided:'Select Guided · omit contribution 1. Add and i != 1 to the input guard. Predict the affected bin and total; compare every bin after Run.',
     hint:'Check destination bounds before updating. Why can equal input and output totals hide a wrong destination? Why must colliding additions be atomic?',
@@ -139,7 +142,7 @@ export const extensionContent={
     question:'Predict the grid width, surplus threads and full result.',
     model:'<p id="mastery-launch-model"></p><p>Both widths map one input per in-bounds thread. The counts are logical, not observed placement or hardware speed.</p>',
     challenge:'For N=129 choose WIDTH 32 or 64, predict the covering grid and extra threads, then write the guarded map of 3 × input − 2. Use the separate hypothetical worksheet below to predict admission with 512 shared bytes per block; it does not alter your program.',
-    domain:'Keep N, all imports and host fixed. WIDTH may be 32 or 64; OMIT_LAST_BLOCK stays False except the exact named safe omission experiment with at least two covering blocks.',
+    domain:'Keep the supplied N (1–160), all imports and host fixed. WIDTH may be 32 or 64; OMIT_LAST_BLOCK stays False except the exact named safe omission experiment with at least two covering blocks.',
     pattern:'Use cuda.grid(1) with a distinct index name, one if testing that index < n, then one matching out[index] assignment with values[index] and bounded +, - or * arithmetic.',
     guided:'Compare the 32- and 64-thread cases. Select Guided · omit the final block and set OMIT_LAST_BLOCK = True. Predict the first missing index.',
     hint:'Round N/WIDTH upward. Use one global index and guard it before accessing either array. Explain why distinct block widths can produce the same array yet do not establish speed.',

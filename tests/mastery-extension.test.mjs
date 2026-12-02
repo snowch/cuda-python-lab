@@ -44,6 +44,8 @@ function blankFields(slug,f){return {...f.oracle,out:f.oracle.out.map(()=>slug==
 
 test('Extended admission, logical shape, bin feedback, exact run and launch identity',async()=>{
   for(const slug of routes)for(const f of masteryLessons[slug].cases){
+    const api=slug===choice?batch3:batch2,staged=api.cases.find(c=>c.id===f.id&&(slug===choice||c.lab===slug.slice(8)));
+    assert.deepEqual(f.oracle,api.expected(staged).oracle);assert.deepEqual(f.observed,api.expected(staged).observed);
     assert.ok(!admitMastery(slug,f,f.program).error,f.id);
     if(f.guided)assert.ok(!admitMastery(slug,f,f.guided).error);
     if(!f.challenge)continue;
@@ -127,7 +129,7 @@ test('New practice models and compact task flow at all widths in both themes', {
         assert.match(await id('mastery-coordinate').textContent(),/input\[0\] = 5, input\[1\] = -2, input\[3\] = 7/);
         await cells.nth(1).press('End');assert.match(await id('mastery-coordinate').textContent(),/no contributions/);
       }else{
-        const editorSource=await id('source').innerText();
+        const editorSource=await id('source').innerText(),runStatus=await id('run-status').textContent();
         for(const [value,shared,blocks,message] of [[64,512,5,/capacity 4; finite-grid bound 4; minimum toy groups 2/],[33,0,5,/capacity 4/],[32,1025,5,/capacity 0/]]){
           await id('budget-width').fill(String(value));await id('budget-shared').fill(String(shared));await id('budget-blocks').fill(String(blocks));
           assert.match(await id('budget-summary').textContent(),message);
@@ -136,7 +138,7 @@ test('New practice models and compact task flow at all widths in both themes', {
         await capture(page,`${width}-${theme}-budget-impossible`,'#budget-results');
         await id('budget-width').fill('0');assert.ok(await id('budget-results').isHidden());
         assert.match(await id('budget-status').textContent(),/No program was run/);
-        assert.equal(await id('source').innerText(),editorSource);
+        assert.equal(await id('source').innerText(),editorSource);assert.equal(await id('run-status').textContent(),runStatus);
         await id('budget-width').fill('32');await id('budget-shared').fill('256');await id('budget-blocks').fill('3');
         await capture(page,`${width}-${theme}-budget-worked`,'#budget-results');
       }
@@ -172,6 +174,9 @@ test('All prescribed integrated cases plus blank, wrong and independent correct 
           assert.ok(!ids.has(response.result.runId));ids.add(response.result.runId);
           const a=evaluateMastery(slug,f,source,response.result);assert.ok(a,JSON.stringify(response.result));assert.equal(a.passed,pass,a.message);assert.deepEqual(a.fields,expected);
           assert.equal(await id('mastery-verdict').textContent(),a.message);
+          if(slug===volume)assert.match(a.message,/Observed axis extents/);
+          if(slug===choice)assert.match(a.message,/Observed launch: .*logical threads/);
+          if(slug===scatter)assert.match(a.message,/Conservation: input total/);
           for(const [i,l] of a.launches.entries())assert.equal(await id('mastery-launches').locator('li').nth(i).textContent(),`${l.kernel}: grid (${l.grid.join(', ')}), block (${l.block.join(', ')}).`);
           const exported=await exports(source,f,label);
           records.push({slug,fixture:f.id,label,...response,assessment:a,...exported});await save('runs.json',records);return response;
