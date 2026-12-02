@@ -1,0 +1,36 @@
+{
+  "testedHead": "efdfdc754065eb1e5c6319f7064b7a6a0d21f291",
+  "syntaxJS": 10,
+  "syntaxNativeCompileOnly": true,
+  "modelPassed": 6,
+  "buildExit": 0,
+  "browserExit": 1,
+  "firstFailure": {
+    "id": "mma--worked",
+    "runId": "9473a99c-8f1d-48c5-ab43-8e53ed37b543",
+    "sourceSHA256": "d4ae527448ccc265eaaf52e4177f98662923097992aa51bc59bad2cc265def96",
+    "submittedSourceSHA256": "d4ae527448ccc265eaaf52e4177f98662923097992aa51bc59bad2cc265def96",
+    "resultSourceSHA256": "d4ae527448ccc265eaaf52e4177f98662923097992aa51bc59bad2cc265def96",
+    "caseId": "one",
+    "resultCaseId": "one",
+    "status": "Execution stopped with an error.",
+    "stdout": "Traceback (most recent call last):\n  File \"<exec>\", line 143, in run_program\n  File \"first-value.py\", line 30, in <module>\n  File \"<exec>\", line 108, in launch\n  File \"http://127.0.0.1:39623/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/gpgpu-device.mjs\", line 172, in Object.launch\n  File \"http://127.0.0.1:39623/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/gpgpu-device.mjs\", line 58, in temporary\n  File \"http://127.0.0.1:39623/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/gpgpu-device.mjs\", line 172, in ???\n  File \"http://127.0.0.1:39623/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/gpgpu-device.mjs\", line 58, in temporary\n  File \"http://127.0.0.1:39623/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/gpgpu-device.mjs\", line 173, in ???\npyodide.ffi.JsException: Error: GPGPU-Sim could not launch this kernel.\n",
+    "displayStatus": "Execution stopped with an error.",
+    "displayStdout": "Traceback (most recent call last):\n  File \"<exec>\", line 143, in run_program\n  File \"first-value.py\", line 30, in <module>\n  File \"<exec>\", line 108, in launch\n  File \"http://127.0.0.1:39623/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/gpgpu-device.mjs\", line 172, in Object.launch\n  File \"http://127.0.0.1:39623/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/gpgpu-device.mjs\", line 58, in temporary\n  File \"http://127.0.0.1:39623/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/gpgpu-device.mjs\", line 172, in ???\n  File \"http://127.0.0.1:39623/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/gpgpu-device.mjs\", line 58, in temporary\n  File \"http://127.0.0.1:39623/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/gpgpu-device.mjs\", line 173, in ???\npyodide.ffi.JsException: Error: GPGPU-Sim could not launch this kernel.\n",
+    "lastStored": {
+      "runId": "9473a99c-8f1d-48c5-ab43-8e53ed37b543",
+      "caseId": "one",
+      "sourceSHA256": "d4ae527448ccc265eaaf52e4177f98662923097992aa51bc59bad2cc265def96",
+      "status": "Execution stopped with an error.",
+      "stdout": "Traceback (most recent call last):\n  File \"<exec>\", line 143, in run_program\n  File \"first-value.py\", line 30, in <module>\n  File \"<exec>\", line 108, in launch\n  File \"http://127.0.0.1:39623/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/gpgpu-device.mjs\", line 172, in Object.launch\n  File \"http://127.0.0.1:39623/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/gpgpu-device.mjs\", line 58, in temporary\n  File \"http://127.0.0.1:39623/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/gpgpu-device.mjs\", line 172, in ???\n  File \"http://127.0.0.1:39623/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/gpgpu-device.mjs\", line 58, in temporary\n  File \"http://127.0.0.1:39623/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/gpgpu-device.mjs\", line 173, in ???\npyodide.ffi.JsException: Error: GPGPU-Sim could not launch this kernel.\n",
+      "matchesSubmitted": true
+    },
+    "error": "AssertionError [ERR_ASSERTION]: mma--worked\nTraceback (most recent call last):\n  File \"<exec>\", line 143, in run_program\n  File \"first-value.py\", line 30, in <module>\n  File \"<exec>\", line 108, in launch\n  File \"http://127.0.0.1:39623/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/gpgpu-device.mjs\", line 172, in Object.launch\n  File \"http://127.0.0.1:39623/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/gpgpu-device.mjs\", line 58, in temporary\n  File \"http://127.0.0.1:39623/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/gpgpu-device.mjs\", line 172, in ???\n  File \"http://127.0.0.1:39623/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/gpgpu-device.mjs\", line 58, in temporary\n  File \"http://127.0.0.1:39623/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/gpgpu-device.mjs\", line 173, in ???\npyodide.ffi.JsException: Error: GPGPU-Sim could not launch this kernel.\n\n+ actual - expected\n\n+ 'Execution stopped with an error.'\n- 'Ran in GPGPU-Sim.'\n"
+  },
+  "functionalAttempted": 1,
+  "functionalPassed": 0,
+  "functionalNotRun": 19,
+  "modelUIExecuted": false,
+  "nativeExecuted": false,
+  "release": "1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae"
+}

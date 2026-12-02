@@ -1,0 +1,14 @@
+✔ every staged case has bounded full source, reference and discriminating safe negatives (5.026383ms)
+✔ tile accumulator: literal nonzero starting matrix and independent full results (0.864978ms)
+✔ GEMM source-level counts and partial pair store (0.528399ms)
+✔ online attention: two tiles, increasing max, empty and extreme rows (0.298121ms)
+✔ cache shape, head grouping, logical payload and full capacity (0.431342ms)
+✔ stable permutation including empty experts, skew and rank (0.311581ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 73.190709
