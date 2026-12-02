@@ -27,6 +27,20 @@ function readResult() {
   return JSON.parse(localStorage.getItem("cuda-python-lab-v1") || "{}")
     ?.results?.["first-value"]?.[0] ?? null;
 }
+// Independent launch contract from fixture dimensions, not parsed from generated source.
+export function expectedLaunches(f) {
+  const one=(kernel,blocks)=>({kernel,grid:[blocks,1,1],block:[8,1,1],totalThreads:blocks*8});
+  let launches;
+  switch(f.lab){
+    case "mma": launches=[one("mma_scalar",Math.ceil(f.a.length*f.b[0].length/8))];break;
+    case "gemm": launches=[one("gemm",Math.ceil(f.a.length*(f.mode==="paired"?Math.ceil(f.b[0].length/2):f.b[0].length)/8))];break;
+    case "attention": launches=[one("online",Math.ceil(f.q.length*(f.v[0].length+1)/8))];break;
+    case "kv-cache": launches=[one("decode",Math.ceil(f.qHeads*f.d/8))];break;
+    case "routing": launches=[one("count_experts",1),one("prefix",1),one("scatter",Math.ceil(f.a.length/8))];break;
+    default: throw Error("Unknown fixture");
+  }
+  return launches.map((x,i)=>({ordinal:i+1,...x}));
+}
 const caseId = "one"; // pinned course's actual editor fixture; not the staged exercise ID
 function parse(stdout, keys) {
   const rows = stdout.split("\n");
@@ -114,6 +128,11 @@ test("E149 staged programs: actual WASM and independent correctness", {timeout: 
       assert.equal(row.status,"Ran in GPGPU-Sim.",id+"\n"+row.stdout);
       row.actual=parse(row.stdout,Object.keys(observed));
       row.launchReport=result.launchReport??null;
+      row.expectedLaunches=expectedLaunches(fixture);
+      assert.ok(row.launchReport,id+" launch metadata unavailable; stop and retain raw result");
+      assert.equal(row.launchReport.runId,row.runId,id+" launch run identity");
+      assert.equal(row.launchReport.version,1,id+" launch report schema");
+      assert.deepEqual(row.launchReport.launches,row.expectedLaunches,id+" actual launch order/dimensions");
       // Capture only PTX associated with the durable current result when available.
       // The panel is also retained as display evidence, not a hardware count.
       if(["mma","gemm","attention","kv-cache"].includes(fixture.lab)){
