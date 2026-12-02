@@ -177,6 +177,8 @@ test("E149 staged programs: actual WASM and independent correctness", {timeout: 
         if(ptx){
           await writeFile(resolve(outdir,id+".ptx"),ptx,{flag:"wx"});
           row.ptxSHA256=digest(ptx);row.ptxPanelMatches=ptx===shown;
+          row.ptxEntryParams=Array.from(ptx.matchAll(/\.entry\s+([^\s(]+)\s*\(([\s\S]*?)\)/g),
+            match=>({entry:match[1],params:(match[2].match(/\.param\b/g)||[]).length}));
         }
       }
       if(fixture.probe && row.status!=="Ran in GPGPU-Sim."){
@@ -186,6 +188,10 @@ test("E149 staged programs: actual WASM and independent correctness", {timeout: 
       assert.equal(row.status,"Ran in GPGPU-Sim.",id+"\n"+row.stdout);
       if(["attention","kv-cache"].includes(fixture.lab)){
         assert.ok(row.ptxStoredAvailable&&row.ptxPanelMatches,id+" exact current PTX required");
+        const target=fixture.lab==="attention"?"online":"decode";
+        const entries=row.ptxEntryParams.filter(e=>e.entry.includes(target));
+        assert.equal(entries.length,1,id+" actual PTX kernel entry");
+        assert.equal(entries[0].params,fixture.lab==="attention"?30:24,id+" actual compact parameter footprint");
         assert.match(result.ptx,/\bex2\.approx(?:\.ftz)?\.f32\b/,id+" actual single-precision exponential instruction");
       }
       row.actual=parse(row.stdout,Object.keys(observed));
