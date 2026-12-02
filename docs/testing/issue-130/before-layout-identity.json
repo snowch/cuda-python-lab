@@ -1,0 +1,27 @@
+{
+  "base": "b1534480f098462e03853e9d13cc57c7c124d317",
+  "head": "ad4048aa1fd39d92501a63f662288711d8aa4b54",
+  "release": "cff995c9e9b2ce756a25ce9a33813635bbdb3b4054bb9e7fa0799fbf9ab996bc",
+  "manifestSha256": "34aba53efc176dd44049e1798c04d4e1ae5111ace99b84b7e40b9e6bdbae7f15",
+  "node": "v24.22.3",
+  "chromium": "Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)",
+  "fileSHA256": {
+    "package.json": "02b1816bf80b216819146f2232d116e0806aa8ce116cbd0e0ca7b158e451a1ba",
+    "scripts/build.mjs": "c030fa9de38b20f3d6838be22b0499cbd0084eacc08c480d398cf094f76fa701",
+    "src/app.mjs": "cdbff6ec4f1e3e11f8b236d399c70c471d73e43c1f353078fb3b62b4cd750201",
+    "src/compiler-lab.mjs": "51e76cfe949315ba488e615e4c447de271890bcc172a5cef2cd42009d295bbd6",
+    "src/course.mjs": "1183d18d3547eb448dc1191f89fe3827f5796a56b5668c0dd10fec1a158fade6",
+    "src/diagrams.mjs": "8a8fe6859586310309782c9b2ef62f19e9aeab9e65b208039391afa6d8ef6c55",
+    "src/fusion-trace.mjs": "92e676f12c61ccec2629ce846eef7380ec5bef06b60c7246aabcff7767722e2b",
+    "src/guided-experiments.mjs": "0435f3cf3de78764b3f4639d01a1738c918c1e68821ce0bb74a5e8b549f3219a",
+    "src/notebook.mjs": "958a01f5bea0a35e5151e08ea1229d3a3fc0cd7771f9978d2ae1cf0a5d4d99c8",
+    "src/precision-trace.mjs": "c066ed9bc5884a7bc3beda8327fd2a49cee8839cec50460e38ac307b92c4132e",
+    "src/styles.css": "cc94f1390748bd78deb4bb150916f41f8d473e79a77cd2391f230d537bf56e4c",
+    "src/sync-debug-trace.mjs": "5ebbe19438403d6a89740069471473ad37db12f3cc7e30aa29f8dfd18674763e",
+    "tests/browser.test.mjs": "445bc3b575e78925a85d6b14b780103d7870f3dc447879209e49e7426886969b",
+    "tests/lesson-batch-four.test.mjs": "bc85b26ee750c833534382e42d523906421e54840b6ff94abb265ea51e37f901",
+    "tests/precision.test.mjs": "b7e7494c27caeb5e2d6c2f6b2f869a33b1267f69de3fff3ebedb2206543e25a9",
+    "tests/sync-debug.test.mjs": "12453008a38b902f6b3e240de8e3355ebea1d08d08249be15a4b67686b63d86d",
+    "tests/test_notebooks.py": "f0659ca42e8e1e2d3bd2a2dd24ef6840698e6e6c1d986ae8ee2424e04ddf7127"
+  }
+}

@@ -1,0 +1,194 @@
+[
+  {
+    "slug": "compiler",
+    "width": 320,
+    "theme": "light",
+    "root": 320,
+    "definition": "MLIR is an intermediate compiler representation. PTX (Parallel Thread Execution) is a virtual GPU instruction representation that the driver translates into target GPU machine code.",
+    "before": true,
+    "text": "Python kernel\nWritten on the CPU\n→\nMLIR → PTX\nCompiled on the CPU\n→\nGPU machine code\nPrepared by the driver\n→\nGPU threads\nExecute on SMs\nMLIR is a compiler representation. An SM (streaming multiprocessor) is hardware inside the GPU that executes groups of threads."
+  },
+  {
+    "slug": "precision",
+    "width": 320,
+    "theme": "light",
+    "tie": "At a midpoint, round-to-nearest ties-to-even chooses the representable value whose last stored significand bit is zero. For example, imagine just three significant binary bits: 10 (101 × 2) and 12 (110 × 2) are adjacent, so 11 rounds to 12. Both endpoints are even decimal integers; the stored bits decide. Normal float32 numbers use 24 significant bits, including the leading bit.",
+    "beforeThreadSelection": true
+  },
+  {
+    "slug": "sync-debug",
+    "width": 320,
+    "theme": "light",
+    "note": "Recorded with the seven-output starter and fallback −1. An early return omits the shared write and leaves a missing producer even if the barrier releases. Exiting alone does not establish an invalid barrier. A still-live lane bypassing a common barrier is a separate hazard.",
+    "captionStatus": 200,
+    "captionSource": "http://127.0.0.1:43595/releases/002b240b4182407c3701bd2f4d76da2fb711a74e460bafc6be74015b915c8315/media/sync-debug/captions.vtt"
+  },
+  {
+    "slug": "compiler",
+    "width": 320,
+    "theme": "dark",
+    "root": 320,
+    "definition": "MLIR is an intermediate compiler representation. PTX (Parallel Thread Execution) is a virtual GPU instruction representation that the driver translates into target GPU machine code.",
+    "before": true,
+    "text": "Python kernel\nWritten on the CPU\n→\nMLIR → PTX\nCompiled on the CPU\n→\nGPU machine code\nPrepared by the driver\n→\nGPU threads\nExecute on SMs\nMLIR is a compiler representation. An SM (streaming multiprocessor) is hardware inside the GPU that executes groups of threads."
+  },
+  {
+    "slug": "precision",
+    "width": 320,
+    "theme": "dark",
+    "tie": "At a midpoint, round-to-nearest ties-to-even chooses the representable value whose last stored significand bit is zero. For example, imagine just three significant binary bits: 10 (101 × 2) and 12 (110 × 2) are adjacent, so 11 rounds to 12. Both endpoints are even decimal integers; the stored bits decide. Normal float32 numbers use 24 significant bits, including the leading bit.",
+    "beforeThreadSelection": true
+  },
+  {
+    "slug": "sync-debug",
+    "width": 320,
+    "theme": "dark",
+    "note": "Recorded with the seven-output starter and fallback −1. An early return omits the shared write and leaves a missing producer even if the barrier releases. Exiting alone does not establish an invalid barrier. A still-live lane bypassing a common barrier is a separate hazard.",
+    "captionStatus": 200,
+    "captionSource": "http://127.0.0.1:43595/releases/002b240b4182407c3701bd2f4d76da2fb711a74e460bafc6be74015b915c8315/media/sync-debug/captions.vtt"
+  },
+  {
+    "slug": "compiler",
+    "width": 390,
+    "theme": "light",
+    "root": 390,
+    "definition": "MLIR is an intermediate compiler representation. PTX (Parallel Thread Execution) is a virtual GPU instruction representation that the driver translates into target GPU machine code.",
+    "before": true,
+    "text": "Python kernel\nWritten on the CPU\n→\nMLIR → PTX\nCompiled on the CPU\n→\nGPU machine code\nPrepared by the driver\n→\nGPU threads\nExecute on SMs\nMLIR is a compiler representation. An SM (streaming multiprocessor) is hardware inside the GPU that executes groups of threads."
+  },
+  {
+    "slug": "precision",
+    "width": 390,
+    "theme": "light",
+    "tie": "At a midpoint, round-to-nearest ties-to-even chooses the representable value whose last stored significand bit is zero. For example, imagine just three significant binary bits: 10 (101 × 2) and 12 (110 × 2) are adjacent, so 11 rounds to 12. Both endpoints are even decimal integers; the stored bits decide. Normal float32 numbers use 24 significant bits, including the leading bit.",
+    "beforeThreadSelection": true
+  },
+  {
+    "slug": "sync-debug",
+    "width": 390,
+    "theme": "light",
+    "note": "Recorded with the seven-output starter and fallback −1. An early return omits the shared write and leaves a missing producer even if the barrier releases. Exiting alone does not establish an invalid barrier. A still-live lane bypassing a common barrier is a separate hazard.",
+    "captionStatus": 200,
+    "captionSource": "http://127.0.0.1:43595/releases/002b240b4182407c3701bd2f4d76da2fb711a74e460bafc6be74015b915c8315/media/sync-debug/captions.vtt"
+  },
+  {
+    "slug": "compiler",
+    "width": 390,
+    "theme": "dark",
+    "root": 390,
+    "definition": "MLIR is an intermediate compiler representation. PTX (Parallel Thread Execution) is a virtual GPU instruction representation that the driver translates into target GPU machine code.",
+    "before": true,
+    "text": "Python kernel\nWritten on the CPU\n→\nMLIR → PTX\nCompiled on the CPU\n→\nGPU machine code\nPrepared by the driver\n→\nGPU threads\nExecute on SMs\nMLIR is a compiler representation. An SM (streaming multiprocessor) is hardware inside the GPU that executes groups of threads."
+  },
+  {
+    "slug": "precision",
+    "width": 390,
+    "theme": "dark",
+    "tie": "At a midpoint, round-to-nearest ties-to-even chooses the representable value whose last stored significand bit is zero. For example, imagine just three significant binary bits: 10 (101 × 2) and 12 (110 × 2) are adjacent, so 11 rounds to 12. Both endpoints are even decimal integers; the stored bits decide. Normal float32 numbers use 24 significant bits, including the leading bit.",
+    "beforeThreadSelection": true
+  },
+  {
+    "slug": "sync-debug",
+    "width": 390,
+    "theme": "dark",
+    "note": "Recorded with the seven-output starter and fallback −1. An early return omits the shared write and leaves a missing producer even if the barrier releases. Exiting alone does not establish an invalid barrier. A still-live lane bypassing a common barrier is a separate hazard.",
+    "captionStatus": 200,
+    "captionSource": "http://127.0.0.1:43595/releases/002b240b4182407c3701bd2f4d76da2fb711a74e460bafc6be74015b915c8315/media/sync-debug/captions.vtt"
+  },
+  {
+    "slug": "compiler",
+    "width": 820,
+    "theme": "light",
+    "root": 820,
+    "definition": "MLIR is an intermediate compiler representation. PTX (Parallel Thread Execution) is a virtual GPU instruction representation that the driver translates into target GPU machine code.",
+    "before": true,
+    "text": "Python kernel\nWritten on the CPU\n→\nMLIR → PTX\nCompiled on the CPU\n→\nGPU machine code\nPrepared by the driver\n→\nGPU threads\nExecute on SMs\nMLIR is a compiler representation. An SM (streaming multiprocessor) is hardware inside the GPU that executes groups of threads."
+  },
+  {
+    "slug": "precision",
+    "width": 820,
+    "theme": "light",
+    "tie": "At a midpoint, round-to-nearest ties-to-even chooses the representable value whose last stored significand bit is zero. For example, imagine just three significant binary bits: 10 (101 × 2) and 12 (110 × 2) are adjacent, so 11 rounds to 12. Both endpoints are even decimal integers; the stored bits decide. Normal float32 numbers use 24 significant bits, including the leading bit.",
+    "beforeThreadSelection": true
+  },
+  {
+    "slug": "sync-debug",
+    "width": 820,
+    "theme": "light",
+    "note": "Recorded with the seven-output starter and fallback −1. An early return omits the shared write and leaves a missing producer even if the barrier releases. Exiting alone does not establish an invalid barrier. A still-live lane bypassing a common barrier is a separate hazard.",
+    "captionStatus": 200,
+    "captionSource": "http://127.0.0.1:43595/releases/002b240b4182407c3701bd2f4d76da2fb711a74e460bafc6be74015b915c8315/media/sync-debug/captions.vtt"
+  },
+  {
+    "slug": "compiler",
+    "width": 820,
+    "theme": "dark",
+    "root": 820,
+    "definition": "MLIR is an intermediate compiler representation. PTX (Parallel Thread Execution) is a virtual GPU instruction representation that the driver translates into target GPU machine code.",
+    "before": true,
+    "text": "Python kernel\nWritten on the CPU\n→\nMLIR → PTX\nCompiled on the CPU\n→\nGPU machine code\nPrepared by the driver\n→\nGPU threads\nExecute on SMs\nMLIR is a compiler representation. An SM (streaming multiprocessor) is hardware inside the GPU that executes groups of threads."
+  },
+  {
+    "slug": "precision",
+    "width": 820,
+    "theme": "dark",
+    "tie": "At a midpoint, round-to-nearest ties-to-even chooses the representable value whose last stored significand bit is zero. For example, imagine just three significant binary bits: 10 (101 × 2) and 12 (110 × 2) are adjacent, so 11 rounds to 12. Both endpoints are even decimal integers; the stored bits decide. Normal float32 numbers use 24 significant bits, including the leading bit.",
+    "beforeThreadSelection": true
+  },
+  {
+    "slug": "sync-debug",
+    "width": 820,
+    "theme": "dark",
+    "note": "Recorded with the seven-output starter and fallback −1. An early return omits the shared write and leaves a missing producer even if the barrier releases. Exiting alone does not establish an invalid barrier. A still-live lane bypassing a common barrier is a separate hazard.",
+    "captionStatus": 200,
+    "captionSource": "http://127.0.0.1:43595/releases/002b240b4182407c3701bd2f4d76da2fb711a74e460bafc6be74015b915c8315/media/sync-debug/captions.vtt"
+  },
+  {
+    "slug": "compiler",
+    "width": 1440,
+    "theme": "light",
+    "root": 1440,
+    "definition": "MLIR is an intermediate compiler representation. PTX (Parallel Thread Execution) is a virtual GPU instruction representation that the driver translates into target GPU machine code.",
+    "before": true,
+    "text": "Python kernel\nWritten on the CPU\n→\nMLIR → PTX\nCompiled on the CPU\n→\nGPU machine code\nPrepared by the driver\n→\nGPU threads\nExecute on SMs\nMLIR is a compiler representation. An SM (streaming multiprocessor) is hardware inside the GPU that executes groups of threads."
+  },
+  {
+    "slug": "precision",
+    "width": 1440,
+    "theme": "light",
+    "tie": "At a midpoint, round-to-nearest ties-to-even chooses the representable value whose last stored significand bit is zero. For example, imagine just three significant binary bits: 10 (101 × 2) and 12 (110 × 2) are adjacent, so 11 rounds to 12. Both endpoints are even decimal integers; the stored bits decide. Normal float32 numbers use 24 significant bits, including the leading bit.",
+    "beforeThreadSelection": true
+  },
+  {
+    "slug": "sync-debug",
+    "width": 1440,
+    "theme": "light",
+    "note": "Recorded with the seven-output starter and fallback −1. An early return omits the shared write and leaves a missing producer even if the barrier releases. Exiting alone does not establish an invalid barrier. A still-live lane bypassing a common barrier is a separate hazard.",
+    "captionStatus": 200,
+    "captionSource": "http://127.0.0.1:43595/releases/002b240b4182407c3701bd2f4d76da2fb711a74e460bafc6be74015b915c8315/media/sync-debug/captions.vtt"
+  },
+  {
+    "slug": "compiler",
+    "width": 1440,
+    "theme": "dark",
+    "root": 1440,
+    "definition": "MLIR is an intermediate compiler representation. PTX (Parallel Thread Execution) is a virtual GPU instruction representation that the driver translates into target GPU machine code.",
+    "before": true,
+    "text": "Python kernel\nWritten on the CPU\n→\nMLIR → PTX\nCompiled on the CPU\n→\nGPU machine code\nPrepared by the driver\n→\nGPU threads\nExecute on SMs\nMLIR is a compiler representation. An SM (streaming multiprocessor) is hardware inside the GPU that executes groups of threads."
+  },
+  {
+    "slug": "precision",
+    "width": 1440,
+    "theme": "dark",
+    "tie": "At a midpoint, round-to-nearest ties-to-even chooses the representable value whose last stored significand bit is zero. For example, imagine just three significant binary bits: 10 (101 × 2) and 12 (110 × 2) are adjacent, so 11 rounds to 12. Both endpoints are even decimal integers; the stored bits decide. Normal float32 numbers use 24 significant bits, including the leading bit.",
+    "beforeThreadSelection": true
+  },
+  {
+    "slug": "sync-debug",
+    "width": 1440,
+    "theme": "dark",
+    "note": "Recorded with the seven-output starter and fallback −1. An early return omits the shared write and leaves a missing producer even if the barrier releases. Exiting alone does not establish an invalid barrier. A still-live lane bypassing a common barrier is a separate hazard.",
+    "captionStatus": 200,
+    "captionSource": "http://127.0.0.1:43595/releases/002b240b4182407c3701bd2f4d76da2fb711a74e460bafc6be74015b915c8315/media/sync-debug/captions.vtt"
+  }
+]
