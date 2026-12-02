@@ -1,0 +1,13 @@
+{
+  "primary_runs": 27,
+  "offline_runs": 3,
+  "unique_run_ids": 30,
+  "actual_values": 1001,
+  "prescribed_cases": 12,
+  "prescribed_values": 434,
+  "distinct_submitted_sources": 27,
+  "geometry_records": 48,
+  "max_editor_to_run_css_px": 10.390625,
+  "max_root_overflow_css_px": 0,
+  "screenshots": 112
+}

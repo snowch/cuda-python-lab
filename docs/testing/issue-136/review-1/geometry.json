@@ -1,0 +1,1418 @@
+[
+  {
+    "slug": "mastery-volume",
+    "width": 320,
+    "theme": "light",
+    "task": {
+      "top": 3563.03125,
+      "bottom": 3620.03125,
+      "width": 288,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3960.625,
+      "bottom": 4032.625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3867.6875,
+      "bottom": 3951.828125,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 4196.125,
+      "bottom": 4614.125,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4624.515625,
+      "bottom": 4668.515625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4771.25,
+      "bottom": 4794.25,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3705.90625,
+      "bottom": 3776.375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Select a voxel, predict its flat offset and value, then run.",
+    "disclosure": false,
+    "selectedTask": "worked",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "mastery-scatter",
+    "width": 320,
+    "theme": "light",
+    "task": {
+      "top": 2960.609375,
+      "bottom": 3046.109375,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3358.65625,
+      "bottom": 3430.65625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3293.765625,
+      "bottom": 3349.859375,
+      "width": 288,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3594.15625,
+      "bottom": 4012.15625,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4022.546875,
+      "bottom": 4066.546875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4169.28125,
+      "bottom": 4192.28125,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3131.984375,
+      "bottom": 3202.453125,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Select a bin to identify each contributor. Predict every sum including unused bins; run.",
+    "disclosure": false,
+    "selectedTask": "worked",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "mastery-block-choice",
+    "width": 320,
+    "theme": "light",
+    "task": {
+      "top": 2738.078125,
+      "bottom": 2795.078125,
+      "width": 288,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3131.90625,
+      "bottom": 3203.90625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3067.015625,
+      "bottom": 3123.109375,
+      "width": 288,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3367.40625,
+      "bottom": 3785.40625,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 3795.796875,
+      "bottom": 3839.796875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3942.53125,
+      "bottom": 3965.53125,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2905.234375,
+      "bottom": 2975.703125,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Predict grid size, extra lanes and the full output. Run width 32.",
+    "disclosure": false,
+    "selectedTask": "worked",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320,
+    "optionLabels": [
+      "Worked · 70 values, width 32",
+      "Compare · 70 values, width 64",
+      "Guided · omit the final block",
+      "Independent · 129 values, choose width"
+    ]
+  },
+  {
+    "slug": "mastery-volume",
+    "width": 320,
+    "theme": "dark",
+    "task": {
+      "top": 3563.03125,
+      "bottom": 3620.03125,
+      "width": 288,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3960.625,
+      "bottom": 4032.625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3867.6875,
+      "bottom": 3951.828125,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 4196.125,
+      "bottom": 4614.125,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4624.515625,
+      "bottom": 4668.515625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4771.25,
+      "bottom": 4794.25,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3705.90625,
+      "bottom": 3776.375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Select a voxel, predict its flat offset and value, then run.",
+    "disclosure": false,
+    "selectedTask": "worked",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "mastery-scatter",
+    "width": 320,
+    "theme": "dark",
+    "task": {
+      "top": 2960.609375,
+      "bottom": 3046.109375,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 3358.65625,
+      "bottom": 3430.65625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3293.765625,
+      "bottom": 3349.859375,
+      "width": 288,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3594.15625,
+      "bottom": 4012.15625,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4022.546875,
+      "bottom": 4066.546875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4169.28125,
+      "bottom": 4192.28125,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3131.984375,
+      "bottom": 3202.453125,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Select a bin to identify each contributor. Predict every sum including unused bins; run.",
+    "disclosure": false,
+    "selectedTask": "worked",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "mastery-block-choice",
+    "width": 320,
+    "theme": "dark",
+    "task": {
+      "top": 2738.078125,
+      "bottom": 2795.078125,
+      "width": 288,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3131.90625,
+      "bottom": 3203.90625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3067.015625,
+      "bottom": 3123.109375,
+      "width": 288,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3367.40625,
+      "bottom": 3785.40625,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 3795.796875,
+      "bottom": 3839.796875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3942.53125,
+      "bottom": 3965.53125,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2905.234375,
+      "bottom": 2975.703125,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Predict grid size, extra lanes and the full output. Run width 32.",
+    "disclosure": false,
+    "selectedTask": "worked",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320,
+    "optionLabels": [
+      "Worked · 70 values, width 32",
+      "Compare · 70 values, width 64",
+      "Guided · omit the final block",
+      "Independent · 129 values, choose width"
+    ]
+  },
+  {
+    "slug": "mastery-volume",
+    "width": 390,
+    "theme": "light",
+    "task": {
+      "top": 3032.5625,
+      "bottom": 3089.5625,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3375.640625,
+      "bottom": 3447.640625,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3310.75,
+      "bottom": 3366.84375,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3586.859375,
+      "bottom": 4004.859375,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 4015.25,
+      "bottom": 4059.25,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4161.984375,
+      "bottom": 4184.984375,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3175.4375,
+      "bottom": 3219.4375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Select a voxel, predict its flat offset and value, then run.",
+    "disclosure": false,
+    "selectedTask": "worked",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "mastery-scatter",
+    "width": 390,
+    "theme": "light",
+    "task": {
+      "top": 2611.40625,
+      "bottom": 2668.40625,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2954.484375,
+      "bottom": 3026.484375,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2889.59375,
+      "bottom": 2945.6875,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3165.703125,
+      "bottom": 3583.703125,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3594.09375,
+      "bottom": 3638.09375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3740.828125,
+      "bottom": 3763.828125,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2754.28125,
+      "bottom": 2798.28125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Select a bin to identify each contributor. Predict every sum including unused bins; run.",
+    "disclosure": false,
+    "selectedTask": "worked",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "mastery-block-choice",
+    "width": 390,
+    "theme": "light",
+    "task": {
+      "top": 2384.078125,
+      "bottom": 2441.078125,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2727.15625,
+      "bottom": 2799.15625,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2662.265625,
+      "bottom": 2718.359375,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2938.375,
+      "bottom": 3356.375,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3366.765625,
+      "bottom": 3410.765625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3513.5,
+      "bottom": 3536.5,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2526.953125,
+      "bottom": 2570.953125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict grid size, extra lanes and the full output. Run width 32.",
+    "disclosure": false,
+    "selectedTask": "worked",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390,
+    "optionLabels": [
+      "Worked · 70 values, width 32",
+      "Compare · 70 values, width 64",
+      "Guided · omit the final block",
+      "Independent · 129 values, choose width"
+    ]
+  },
+  {
+    "slug": "mastery-volume",
+    "width": 390,
+    "theme": "dark",
+    "task": {
+      "top": 3032.5625,
+      "bottom": 3089.5625,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3375.640625,
+      "bottom": 3447.640625,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3310.75,
+      "bottom": 3366.84375,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3586.859375,
+      "bottom": 4004.859375,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 4015.25,
+      "bottom": 4059.25,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4161.984375,
+      "bottom": 4184.984375,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3175.4375,
+      "bottom": 3219.4375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Select a voxel, predict its flat offset and value, then run.",
+    "disclosure": false,
+    "selectedTask": "worked",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "mastery-scatter",
+    "width": 390,
+    "theme": "dark",
+    "task": {
+      "top": 2611.40625,
+      "bottom": 2668.40625,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2954.484375,
+      "bottom": 3026.484375,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2889.59375,
+      "bottom": 2945.6875,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3165.703125,
+      "bottom": 3583.703125,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3594.09375,
+      "bottom": 3638.09375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3740.828125,
+      "bottom": 3763.828125,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2754.28125,
+      "bottom": 2798.28125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Select a bin to identify each contributor. Predict every sum including unused bins; run.",
+    "disclosure": false,
+    "selectedTask": "worked",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "mastery-block-choice",
+    "width": 390,
+    "theme": "dark",
+    "task": {
+      "top": 2384.078125,
+      "bottom": 2441.078125,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2727.15625,
+      "bottom": 2799.15625,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2662.265625,
+      "bottom": 2718.359375,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2938.375,
+      "bottom": 3356.375,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3366.765625,
+      "bottom": 3410.765625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3513.5,
+      "bottom": 3536.5,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2526.953125,
+      "bottom": 2570.953125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict grid size, extra lanes and the full output. Run width 32.",
+    "disclosure": false,
+    "selectedTask": "worked",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390,
+    "optionLabels": [
+      "Worked · 70 values, width 32",
+      "Compare · 70 values, width 64",
+      "Guided · omit the final block",
+      "Independent · 129 values, choose width"
+    ]
+  },
+  {
+    "slug": "mastery-volume",
+    "width": 820,
+    "theme": "light",
+    "task": {
+      "top": 1909.734375,
+      "bottom": 1938.234375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2168.21875,
+      "bottom": 2240.21875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2131.375,
+      "bottom": 2159.421875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2379.4375,
+      "bottom": 2797.4375,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2807.828125,
+      "bottom": 2851.828125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2884.828125,
+      "bottom": 2907.828125,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2024.109375,
+      "bottom": 2068.109375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Select a voxel, predict its flat offset and value, then run.",
+    "disclosure": false,
+    "selectedTask": "worked",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "mastery-scatter",
+    "width": 820,
+    "theme": "light",
+    "task": {
+      "top": 1624.359375,
+      "bottom": 1652.859375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1882.84375,
+      "bottom": 1954.84375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1846,
+      "bottom": 1874.046875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2094.0625,
+      "bottom": 2512.0625,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2522.453125,
+      "bottom": 2566.453125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2599.453125,
+      "bottom": 2622.453125,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1738.734375,
+      "bottom": 1782.734375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Select a bin to identify each contributor. Predict every sum including unused bins; run.",
+    "disclosure": false,
+    "selectedTask": "worked",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "mastery-block-choice",
+    "width": 820,
+    "theme": "light",
+    "task": {
+      "top": 1517.953125,
+      "bottom": 1546.453125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1776.4375,
+      "bottom": 1848.4375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1739.59375,
+      "bottom": 1767.640625,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1987.65625,
+      "bottom": 2405.65625,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2416.046875,
+      "bottom": 2460.046875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2493.046875,
+      "bottom": 2516.046875,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1632.328125,
+      "bottom": 1676.328125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict grid size, extra lanes and the full output. Run width 32.",
+    "disclosure": false,
+    "selectedTask": "worked",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820,
+    "optionLabels": [
+      "Worked · 70 values, width 32",
+      "Compare · 70 values, width 64",
+      "Guided · omit the final block",
+      "Independent · 129 values, choose width"
+    ]
+  },
+  {
+    "slug": "mastery-volume",
+    "width": 820,
+    "theme": "dark",
+    "task": {
+      "top": 1909.734375,
+      "bottom": 1938.234375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2168.21875,
+      "bottom": 2240.21875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2131.375,
+      "bottom": 2159.421875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2379.4375,
+      "bottom": 2797.4375,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2807.828125,
+      "bottom": 2851.828125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2884.828125,
+      "bottom": 2907.828125,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2024.109375,
+      "bottom": 2068.109375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Select a voxel, predict its flat offset and value, then run.",
+    "disclosure": false,
+    "selectedTask": "worked",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "mastery-scatter",
+    "width": 820,
+    "theme": "dark",
+    "task": {
+      "top": 1624.359375,
+      "bottom": 1652.859375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1882.84375,
+      "bottom": 1954.84375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1846,
+      "bottom": 1874.046875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2094.0625,
+      "bottom": 2512.0625,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2522.453125,
+      "bottom": 2566.453125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2599.453125,
+      "bottom": 2622.453125,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1738.734375,
+      "bottom": 1782.734375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Select a bin to identify each contributor. Predict every sum including unused bins; run.",
+    "disclosure": false,
+    "selectedTask": "worked",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "mastery-block-choice",
+    "width": 820,
+    "theme": "dark",
+    "task": {
+      "top": 1517.953125,
+      "bottom": 1546.453125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1776.4375,
+      "bottom": 1848.4375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1739.59375,
+      "bottom": 1767.640625,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1987.65625,
+      "bottom": 2405.65625,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2416.046875,
+      "bottom": 2460.046875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2493.046875,
+      "bottom": 2516.046875,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1632.328125,
+      "bottom": 1676.328125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict grid size, extra lanes and the full output. Run width 32.",
+    "disclosure": false,
+    "selectedTask": "worked",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820,
+    "optionLabels": [
+      "Worked · 70 values, width 32",
+      "Compare · 70 values, width 64",
+      "Guided · omit the final block",
+      "Independent · 129 values, choose width"
+    ]
+  },
+  {
+    "slug": "mastery-volume",
+    "width": 1440,
+    "theme": "light",
+    "task": {
+      "top": 1918.859375,
+      "bottom": 1947.359375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2177.34375,
+      "bottom": 2249.34375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2140.5,
+      "bottom": 2168.546875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2388.5625,
+      "bottom": 2806.5625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2816.953125,
+      "bottom": 2860.953125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2893.953125,
+      "bottom": 2916.953125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2033.234375,
+      "bottom": 2077.234375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Select a voxel, predict its flat offset and value, then run.",
+    "disclosure": false,
+    "selectedTask": "worked",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "mastery-scatter",
+    "width": 1440,
+    "theme": "light",
+    "task": {
+      "top": 1689.578125,
+      "bottom": 1718.078125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1948.0625,
+      "bottom": 2020.0625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1911.21875,
+      "bottom": 1939.265625,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2159.28125,
+      "bottom": 2577.28125,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2587.671875,
+      "bottom": 2631.671875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2664.671875,
+      "bottom": 2687.671875,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1803.953125,
+      "bottom": 1847.953125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Select a bin to identify each contributor. Predict every sum including unused bins; run.",
+    "disclosure": false,
+    "selectedTask": "worked",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "mastery-block-choice",
+    "width": 1440,
+    "theme": "light",
+    "task": {
+      "top": 1550.484375,
+      "bottom": 1578.984375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1808.96875,
+      "bottom": 1880.96875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1772.125,
+      "bottom": 1800.171875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2020.1875,
+      "bottom": 2438.1875,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2448.578125,
+      "bottom": 2492.578125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2525.578125,
+      "bottom": 2548.578125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1664.859375,
+      "bottom": 1708.859375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict grid size, extra lanes and the full output. Run width 32.",
+    "disclosure": false,
+    "selectedTask": "worked",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "optionLabels": [
+      "Worked · 70 values, width 32",
+      "Compare · 70 values, width 64",
+      "Guided · omit the final block",
+      "Independent · 129 values, choose width"
+    ]
+  },
+  {
+    "slug": "mastery-volume",
+    "width": 1440,
+    "theme": "dark",
+    "task": {
+      "top": 1918.859375,
+      "bottom": 1947.359375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2177.34375,
+      "bottom": 2249.34375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2140.5,
+      "bottom": 2168.546875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2388.5625,
+      "bottom": 2806.5625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2816.953125,
+      "bottom": 2860.953125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2893.953125,
+      "bottom": 2916.953125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2033.234375,
+      "bottom": 2077.234375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Select a voxel, predict its flat offset and value, then run.",
+    "disclosure": false,
+    "selectedTask": "worked",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "mastery-scatter",
+    "width": 1440,
+    "theme": "dark",
+    "task": {
+      "top": 1689.578125,
+      "bottom": 1718.078125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1948.0625,
+      "bottom": 2020.0625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1911.21875,
+      "bottom": 1939.265625,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2159.28125,
+      "bottom": 2577.28125,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2587.671875,
+      "bottom": 2631.671875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2664.671875,
+      "bottom": 2687.671875,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1803.953125,
+      "bottom": 1847.953125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Select a bin to identify each contributor. Predict every sum including unused bins; run.",
+    "disclosure": false,
+    "selectedTask": "worked",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "mastery-block-choice",
+    "width": 1440,
+    "theme": "dark",
+    "task": {
+      "top": 1550.484375,
+      "bottom": 1578.984375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1808.96875,
+      "bottom": 1880.96875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1772.125,
+      "bottom": 1800.171875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2020.1875,
+      "bottom": 2438.1875,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2448.578125,
+      "bottom": 2492.578125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2525.578125,
+      "bottom": 2548.578125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1664.859375,
+      "bottom": 1708.859375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict grid size, extra lanes and the full output. Run width 32.",
+    "disclosure": false,
+    "selectedTask": "worked",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "optionLabels": [
+      "Worked · 70 values, width 32",
+      "Compare · 70 values, width 64",
+      "Guided · omit the final block",
+      "Independent · 129 values, choose width"
+    ]
+  }
+]

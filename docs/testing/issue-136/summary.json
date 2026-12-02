@@ -1,0 +1,23 @@
+{
+  "actual_run_ids": 30,
+  "primary_runs": 27,
+  "downloaded_offline_runs": 3,
+  "actual_values": 1001,
+  "prescribed_cases": 12,
+  "prescribed_values": 434,
+  "direct_in_run_export_pairs": 27,
+  "revisited_export_pairs": 3,
+  "distinct_submitted_sources": 27,
+  "geometry_records": 48,
+  "editor_to_run_gap_css_px": [
+    10.390625,
+    10.390625
+  ],
+  "screenshots": 116,
+  "static_rejections": 14,
+  "supplemental_run_ids": 1,
+  "supplemental_values": 129,
+  "all_actual_run_ids": 31,
+  "all_actual_values": 1130,
+  "exact_candidate_screenshots": 115
+}

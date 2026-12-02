@@ -1,0 +1,100 @@
+[
+  {
+    "slug": "mastery-volume",
+    "case": "worked",
+    "sourceSha256": "98e6d388779b9d1be176b8403c714590fe928e7014290e503a7ec2260ca60ea6",
+    "error": "Guard x, y and z in that order. Only the named omission case may skip the last slice.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-volume",
+    "case": "worked",
+    "sourceSha256": "253d507cc884d00c122f7cdf755edaa0dd425b68a419c8bb78acd3a60ac7380b",
+    "error": "Use the flat offset (z * height + y) * width + x with your coordinate names.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-volume",
+    "case": "worked",
+    "sourceSha256": "4eabb26f063d42e82b744b40c0067c7b35f36f87e82aa8e0b1eeb1816e3b346b",
+    "error": "Write only the guarded flat index. Use the matching input value and bounded integer arithmetic.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-volume",
+    "case": "worked",
+    "sourceSha256": "5a32dd94211b1a652b66273dfc8c5fb70a68a0267f9232328ed22bad792efbba",
+    "error": "Write only the guarded flat index. Use the matching input value and bounded integer arithmetic.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-volume",
+    "case": "worked",
+    "sourceSha256": "c049e36c85fc43910c7a50983896366476ff8352a8e8f3446cc64cc036fe77c8",
+    "error": "Choose positive threads (each axis 1–4) and blocks (each axis 1–8) that cover width, height and depth. The supplied ceiling formula is also allowed.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-volume",
+    "case": "worked",
+    "sourceSha256": "b87f6157c65142a56f142b36e1c48cac7c0a2424637a3f609ea1fec7c833c9e4",
+    "error": "Choose positive threads (each axis 1–4) and blocks (each axis 1–8) that cover width, height and depth. The supplied ceiling formula is also allowed.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-volume",
+    "case": "worked",
+    "sourceSha256": "88fad151efc7590128f6572cab6b4a6d229003f0ad5e35347ec80c4c0114c8d0",
+    "error": "Choose positive threads (each axis 1–4) and blocks (each axis 1–8) that cover width, height and depth. The supplied ceiling formula is also allowed.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-volume",
+    "case": "worked",
+    "sourceSha256": "7316ccedc98eca47a6d29f0399fb73debed295ec212f1a107afa912c5c6209c0",
+    "error": "Keep the supplied SHAPE and INPUT literals, imports and header. Each case has a fixed nonempty volume.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-scatter",
+    "case": "worked",
+    "sourceSha256": "2e5eccd0dd177d2591c7fadc91f8bbcc1dcdb0968220ecaf1cb573e86ab628b2",
+    "error": "Keep the supplied INPUT, DEST, BINS, imports and host. The fixed destinations are within the output bins.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-scatter",
+    "case": "worked",
+    "sourceSha256": "e4088a5a764a3263fe7ffbc28450d56d1149c61008c4a800cf833f210d97801a",
+    "error": "Guard the destination against both zero and bins before the update.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-scatter",
+    "case": "worked",
+    "sourceSha256": "67f030621b351561b9ccd5fa4cd8d0d4b5e3084ca3d11a3f78de2716fa6f779b",
+    "error": "Use cuda.atomic.add(out, destination, contribution). Non-atomic writes or other destinations are not supported.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-scatter",
+    "case": "worked",
+    "sourceSha256": "e99fa64efeee5dce625f68cfe4c5c094b65ab154b7525cd90fca275a8dbf4374",
+    "error": "Use a guarded global index, read only its destination, guard the bin, then atomically add one contribution.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-block-choice",
+    "case": "worked-32",
+    "sourceSha256": "beba3fc86670e7106ec4c0f858822463b399b962a7dd0d832745f9b791a39ba8",
+    "error": "Choose WIDTH 32 or 64. OMIT_LAST_BLOCK=True is only allowed in the named omission case with at least two covering blocks.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-block-choice",
+    "case": "worked-32",
+    "sourceSha256": "90a9d85cd4828427a9177a73e88fb625e44dbf6ad2f8e7c707e79cd1e0e42dcc",
+    "error": "Choose WIDTH 32 or 64. OMIT_LAST_BLOCK=True is only allowed in the named omission case with at least two covering blocks.",
+    "executed": false
+  }
+]

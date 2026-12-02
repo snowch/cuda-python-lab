@@ -24,6 +24,9 @@ export const edits = {
   masteryFloor: ["blocks = ((cols + 1) // 2, (rows + 1) // 2)", "blocks = (cols // 2, (rows + 1) // 2)"],
   masteryShort: ["blocks = (n + 1) // 2", "blocks = 1"],
   masteryPoison: ["out = cuda.to_device(np.zeros(n, dtype=np.int32))", "out = cuda.to_device(np.full(n, -9999, dtype=np.int32))"],
+  masterySlice: ["z < depth:", "z < depth - 1:"],
+  masterySkip: ["if i < n:", "if i < n and i != 1:"],
+  masteryOmit: ["OMIT_LAST_BLOCK = False", "OMIT_LAST_BLOCK = True"],
   masteryOverlap: ["stride = cuda.gridDim.x * cuda.blockDim.x", "stride = cuda.blockDim.x"],
   bypass: ['if use_temp:', 'if False:'],
 };
@@ -59,6 +62,24 @@ export const guides = {
     phase(2,'sentinel','sentinel-reveals','Reveal the missing owners','Observe the untouched sentinel values.',{instruction:'Change blocks = (n + 1) // 2 to blocks = 1 and initialize out with np.full(n, -9999, dtype=np.int32). Predict which entries retain the sentinel.',after:['masteryShort','masteryPoison'],anchor:'out ='}),
     phase(2,'overlap','duplicate-visits','Count repeated visits','The counter alone repeats atomic increments.',{instruction:'In count_visits, change stride = cuda.gridDim.x * cuda.blockDim.x to stride = cuda.blockDim.x. Predict the counts.',after:['masteryOverlap'],anchor:'stride ='}),
     phase(3,'independent','held-out','Write both kernels','Compare values and the separate diagnostic.',{instruction:'Both kernels are blank. Write your guarded doubling and atomic counting code for seven inputs; keep the supplied host.'}),
+  ],
+  'mastery-volume':[
+    phase(1,'worked','worked','Predict the flat volume','Compare logical shape and flat output.',{instruction:'Select a voxel, predict its flat offset and value, then run.'}),
+    phase(2,'slice','skip-last-slice','Omit the final slice','Find its first sentinel in the flat buffer.',{instruction:'Change z < depth to z < depth - 1. Predict the first untouched offset and run.',after:['masterySlice'],anchor:'z < depth'}),
+    phase(3,'noncubic','held-out-noncubic','Write an independent volume kernel','Check each value and both shapes.',{instruction:'Fill the blank kernel for the noncubic volume. Select covering grid/block triples; keep the supplied shape and input.'}),
+    phase(3,'single','held-out-single-depth','Test a volume of depth one','Explain why extra z threads cannot write.',{instruction:'Write your own guarded flat mapping for the single-depth volume. Predict and run.'}),
+  ],
+  'mastery-scatter':[
+    phase(1,'worked','worked','Predict each bin','Compare bin values and total.',{instruction:'Select a bin to identify each contributor. Predict every sum including unused bins; run.'}),
+    phase(2,'skip','skip-one-contribution','Omit a signed input','Check the first incorrect bin and total.',{instruction:'Change if i < n: to if i < n and i != 1:. Predict the affected bin and total.',after:['masterySkip'],anchor:'if i < n'}),
+    phase(3,'mixed','held-out-mixed','Sum mixed signed inputs','Compare each bin, not just the total.',{instruction:'Fill the blank kernel using guarded atomic additions. Predict and run the mixed-sign case.'}),
+    phase(3,'distinct','held-out-distinct','Check distinct destinations','Explain why unused bins remain zero.',{instruction:'Write the guarded atomic addition for the distinct destination case. Predict and run.'}),
+  ],
+  'mastery-block-choice':[
+    phase(1,'worked','worked-32','Cover 70 inputs with width 32','Compare the expected grid and actual launch.',{instruction:'Predict grid size, extra lanes and the full output. Run width 32.'}),
+    phase(2,'compare','compare-64','Compare width 64','Check the different launch and same values.',{instruction:'Run the supplied 64-thread case. Predict what changes compared with width 32.'}),
+    phase(2,'omit','omit-final-block','Omit a covering block','Find the first unwritten sentinel.',{instruction:'Set OMIT_LAST_BLOCK = True and predict the first missing index. Run; then restore False.',after:['masteryOmit'],anchor:'OMIT_LAST_BLOCK ='}),
+    phase(3,'held','held-out-129','Choose a width and write the map','Check the exact independent output and launch.',{instruction:'Choose WIDTH 32 or 64 for N=129, predict the covering grid and fill the blank map kernel.'}),
   ],
   'first-value': [
     phase(1,'copy','one','Find the device copy','Read the argument to cuda.to_device in main().',{...read,anchor:'cuda.to_device(out_host)'}),

@@ -1,0 +1,51 @@
+✔ course location shares the outline row across routes, sizes and themes (10709.017746ms)
+ℹ Browser: 156.0.8078.79
+✔ every case exports a CUDA notebook containing its complete program (14200.324968ms)
+ℹ Browser: 156.0.8078.79
+✔ the full first program is keyboard accessible and edits reach both exports (1482.25625ms)
+ℹ Browser: 156.0.8078.79
+✔ notebook and whole-work backup preserve independent and shared programs (2079.258106ms)
+ℹ Browser: 156.0.8078.79
+✔ case changes preserve the shared kernel and the host draft for each case (2033.724503ms)
+ℹ Browser: 156.0.8078.79
+✔ kernel-only drafts reopen with main and can still be restored (1518.093061ms)
+ℹ Browser: 156.0.8078.79
+✔ architecture walkthroughs play with captions and expose transcripts by keyboard (6595.743662ms)
+ℹ Browser: 156.0.8078.79
+✔ the GPU appendix gives notebook setup, investigations and the occupancy worksheet (1306.919442ms)
+ℹ Browser: 156.0.8078.79
+✔ optional compiler lab exports an MLIR notebook and names the quantities to compare (910.705013ms)
+ℹ Browser: 156.0.8078.79
+✔ Extended admission, logical shape, bin feedback, exact run and launch identity (22.687285ms)
+✔ Accepted hypothetical budget: independent enumeration, all cap ties, finite grids, warp rounding and invalid model inputs (1.256608ms)
+✔ New practice models and compact task flow at all widths in both themes (12704.330913ms)
+ℹ Browser: 156.0.8078.79
+✔ All prescribed integrated cases plus blank, wrong and independent correct real simulator submissions (71871.118126ms)
+ℹ Browser: 156.0.8078.79
+✔ All three new routes execute after a downloaded offline reload (24338.153768ms)
+ℹ Browser: 156.0.8078.79
+✔ Each new route retains exact current source during quota failure and retry (3925.511423ms)
+ℹ Browser: 156.0.8078.79
+✔ Bounded admission, exact run identity and all mismatch fields (5.326435ms)
+✔ Practice layout, coordinate selection, keyboard and touch at all viewports (6915.474533ms)
+ℹ Browser: 156.0.8078.79
+✔ Actual Chromium practice runs, independent edits, restore and export (55852.358613ms)
+ℹ Browser: 156.0.8078.79
+✔ Independent practice preserves exact unsaved source in recovery export and retry (1341.728988ms)
+ℹ Browser: 156.0.8078.79
+✔ Downloaded release opens both independent practice routes and runs after offline reload (20153.211308ms)
+ℹ Browser: 156.0.8078.79
+✔ the bare homepage orients visitors and the start link preserves saved lesson work (1213.749215ms)
+ℹ Browser: 156.0.8078.79
+✔ all lesson topic references and shared ending components are present (6864.706299ms)
+ℹ Browser: 156.0.8078.79
+✔ completion survives stale snapshots and concurrent edits in another tab (6369.063485ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 253626.364966

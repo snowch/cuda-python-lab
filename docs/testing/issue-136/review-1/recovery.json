@@ -1,0 +1,167 @@
+[
+  {
+    "slug": "mastery-volume",
+    "case": "held-out-noncubic",
+    "source": "\"\"\"Independent practice: fill the blank kernel body in the course task.\"\"\"\nfrom numba_cuda_mlir import cuda\nimport numpy as np\n\nSHAPE = [2,3,2]\nINPUT = [-5,1,0,4,9,-3,7,0,2,1,-8,3]\n\n\n@cuda.jit\ndef volume(values, out, depth, height, width):\n    col, row, sl = cuda.grid(3)\n    if col < width and row < height and sl < depth:\n        flat = (sl * height + row) * width + col\n        out[flat] = values[flat] + col + 10 * row + 100 * sl\n\ndef main():\n    depth, height, width = SHAPE\n    n = depth * height * width\n    if depth < 1 or height < 1 or width < 1 or len(INPUT) != n:\n        raise ValueError(\"Use a nonempty volume with exactly depth*height*width values.\")\n    values = cuda.to_device(np.array(INPUT, dtype=np.int32))\n    out = cuda.to_device(np.full(n, -9999, dtype=np.int32))\n    threads = (1, 2, 2)\n    blocks = (2, 2, 1)\n    volume[blocks, threads](values, out, depth, height, width)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    print(\"shape =\", list(result.shape))\n    print(\"dtype =\", str(result.dtype))\n    print(\"logical_shape =\", SHAPE)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+    "backup": {
+      "format": "cuda-python-lab-work-backup-1",
+      "tab": {
+        "drafts": {},
+        "programs": {
+          "mastery-volume": {
+            "2": "\"\"\"Independent practice: fill the blank kernel body in the course task.\"\"\"\nfrom numba_cuda_mlir import cuda\nimport numpy as np\n\nSHAPE = [2,3,2]\nINPUT = [-5,1,0,4,9,-3,7,0,2,1,-8,3]\n\n\n@cuda.jit\ndef volume(values, out, depth, height, width):\n    col, row, sl = cuda.grid(3)\n    if col < width and row < height and sl < depth:\n        flat = (sl * height + row) * width + col\n        out[flat] = values[flat] + col + 10 * row + 100 * sl\n\ndef main():\n    depth, height, width = SHAPE\n    n = depth * height * width\n    if depth < 1 or height < 1 or width < 1 or len(INPUT) != n:\n        raise ValueError(\"Use a nonempty volume with exactly depth*height*width values.\")\n    values = cuda.to_device(np.array(INPUT, dtype=np.int32))\n    out = cuda.to_device(np.full(n, -9999, dtype=np.int32))\n    threads = (1, 2, 2)\n    blocks = (2, 2, 1)\n    volume[blocks, threads](values, out, depth, height, width)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    print(\"shape =\", list(result.shape))\n    print(\"dtype =\", str(result.dtype))\n    print(\"logical_shape =\", SHAPE)\n\n\nif __name__ == \"__main__\":\n    main()\n"
+          }
+        },
+        "restoredDrafts": {},
+        "restoredPrograms": {},
+        "results": {},
+        "predictions": {},
+        "caseAnswers": {
+          "mastery-volume": {
+            "held-out-noncubic": "Recovery retains mastery-volume"
+          }
+        },
+        "preparations": {},
+        "completed": {},
+        "cases": {
+          "mastery-volume": 2
+        }
+      },
+      "durable": {
+        "drafts": {},
+        "programs": {},
+        "restoredDrafts": {},
+        "restoredPrograms": {},
+        "results": {},
+        "predictions": {},
+        "caseAnswers": {},
+        "preparations": {},
+        "completed": {},
+        "cases": {
+          "mastery-volume": 2
+        },
+        "recoveryCopies": [],
+        "workRevision": 1
+      },
+      "recoveryCopies": [],
+      "openLesson": {
+        "slug": "mastery-volume",
+        "caseIndex": 2,
+        "caseId": "held-out-noncubic",
+        "program": "\"\"\"Independent practice: fill the blank kernel body in the course task.\"\"\"\nfrom numba_cuda_mlir import cuda\nimport numpy as np\n\nSHAPE = [2,3,2]\nINPUT = [-5,1,0,4,9,-3,7,0,2,1,-8,3]\n\n\n@cuda.jit\ndef volume(values, out, depth, height, width):\n    col, row, sl = cuda.grid(3)\n    if col < width and row < height and sl < depth:\n        flat = (sl * height + row) * width + col\n        out[flat] = values[flat] + col + 10 * row + 100 * sl\n\ndef main():\n    depth, height, width = SHAPE\n    n = depth * height * width\n    if depth < 1 or height < 1 or width < 1 or len(INPUT) != n:\n        raise ValueError(\"Use a nonempty volume with exactly depth*height*width values.\")\n    values = cuda.to_device(np.array(INPUT, dtype=np.int32))\n    out = cuda.to_device(np.full(n, -9999, dtype=np.int32))\n    threads = (1, 2, 2)\n    blocks = (2, 2, 1)\n    volume[blocks, threads](values, out, depth, height, width)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    print(\"shape =\", list(result.shape))\n    print(\"dtype =\", str(result.dtype))\n    print(\"logical_shape =\", SHAPE)\n\n\nif __name__ == \"__main__\":\n    main()\n",
+        "prediction": "Recovery retains mastery-volume"
+      }
+    },
+    "restoredPrediction": "Recovery retains mastery-volume"
+  },
+  {
+    "slug": "mastery-scatter",
+    "case": "held-out-mixed",
+    "source": "\"\"\"Independent practice: fill the blank kernel body in the course task.\"\"\"\nfrom numba_cuda_mlir import cuda\nimport numpy as np\n\nINPUT = [-5,2,6,-1,7,-8]\nDEST = [0,2,0,2,0,4]\nBINS = 6\n\n\n@cuda.jit\ndef scatter(values, destinations, out, n, bins):\n    idx = cuda.grid(1)\n    if idx < n:\n        target = destinations[idx]\n        if target >= 0 and target < bins:\n            cuda.atomic.add(out, target, values[idx])\n\ndef main():\n    n = len(INPUT)\n    if n == 0 or len(DEST) != n or BINS < 1:\n        raise ValueError(\"Use matching nonempty values/destinations and positive bins.\")\n    values = cuda.to_device(np.array(INPUT, dtype=np.int32))\n    destinations = cuda.to_device(np.array(DEST, dtype=np.int32))\n    out = cuda.to_device(np.zeros(BINS, dtype=np.int32))\n    blocks = (n + 1) // 2\n    scatter[blocks, 2](values, destinations, out, n, BINS)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    print(\"shape =\", list(result.shape))\n    print(\"dtype =\", str(result.dtype))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+    "backup": {
+      "format": "cuda-python-lab-work-backup-1",
+      "tab": {
+        "drafts": {},
+        "programs": {
+          "mastery-scatter": {
+            "2": "\"\"\"Independent practice: fill the blank kernel body in the course task.\"\"\"\nfrom numba_cuda_mlir import cuda\nimport numpy as np\n\nINPUT = [-5,2,6,-1,7,-8]\nDEST = [0,2,0,2,0,4]\nBINS = 6\n\n\n@cuda.jit\ndef scatter(values, destinations, out, n, bins):\n    idx = cuda.grid(1)\n    if idx < n:\n        target = destinations[idx]\n        if target >= 0 and target < bins:\n            cuda.atomic.add(out, target, values[idx])\n\ndef main():\n    n = len(INPUT)\n    if n == 0 or len(DEST) != n or BINS < 1:\n        raise ValueError(\"Use matching nonempty values/destinations and positive bins.\")\n    values = cuda.to_device(np.array(INPUT, dtype=np.int32))\n    destinations = cuda.to_device(np.array(DEST, dtype=np.int32))\n    out = cuda.to_device(np.zeros(BINS, dtype=np.int32))\n    blocks = (n + 1) // 2\n    scatter[blocks, 2](values, destinations, out, n, BINS)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    print(\"shape =\", list(result.shape))\n    print(\"dtype =\", str(result.dtype))\n\n\nif __name__ == \"__main__\":\n    main()\n"
+          }
+        },
+        "restoredDrafts": {},
+        "restoredPrograms": {},
+        "results": {},
+        "predictions": {},
+        "caseAnswers": {
+          "mastery-scatter": {
+            "held-out-mixed": "Recovery retains mastery-scatter"
+          }
+        },
+        "preparations": {},
+        "completed": {},
+        "cases": {
+          "mastery-scatter": 2
+        }
+      },
+      "durable": {
+        "drafts": {},
+        "programs": {},
+        "restoredDrafts": {},
+        "restoredPrograms": {},
+        "results": {},
+        "predictions": {},
+        "caseAnswers": {},
+        "preparations": {},
+        "completed": {},
+        "cases": {
+          "mastery-scatter": 2
+        },
+        "recoveryCopies": [],
+        "workRevision": 1
+      },
+      "recoveryCopies": [],
+      "openLesson": {
+        "slug": "mastery-scatter",
+        "caseIndex": 2,
+        "caseId": "held-out-mixed",
+        "program": "\"\"\"Independent practice: fill the blank kernel body in the course task.\"\"\"\nfrom numba_cuda_mlir import cuda\nimport numpy as np\n\nINPUT = [-5,2,6,-1,7,-8]\nDEST = [0,2,0,2,0,4]\nBINS = 6\n\n\n@cuda.jit\ndef scatter(values, destinations, out, n, bins):\n    idx = cuda.grid(1)\n    if idx < n:\n        target = destinations[idx]\n        if target >= 0 and target < bins:\n            cuda.atomic.add(out, target, values[idx])\n\ndef main():\n    n = len(INPUT)\n    if n == 0 or len(DEST) != n or BINS < 1:\n        raise ValueError(\"Use matching nonempty values/destinations and positive bins.\")\n    values = cuda.to_device(np.array(INPUT, dtype=np.int32))\n    destinations = cuda.to_device(np.array(DEST, dtype=np.int32))\n    out = cuda.to_device(np.zeros(BINS, dtype=np.int32))\n    blocks = (n + 1) // 2\n    scatter[blocks, 2](values, destinations, out, n, BINS)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    print(\"shape =\", list(result.shape))\n    print(\"dtype =\", str(result.dtype))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+        "prediction": "Recovery retains mastery-scatter"
+      }
+    },
+    "restoredPrediction": "Recovery retains mastery-scatter"
+  },
+  {
+    "slug": "mastery-block-choice",
+    "case": "held-out-129",
+    "source": "\"\"\"Independent practice: fill the blank kernel body in the course task.\"\"\"\nfrom numba_cuda_mlir import cuda\nimport numpy as np\n\nN = 129\nWIDTH = 64\nOMIT_LAST_BLOCK = False\n\n@cuda.jit\ndef map_values(values, out, n):\n    # TODO: calculate your index, guard it, and write 3 * input - 2.\n    idx = cuda.grid(1)\n    if idx < n:\n        out[idx] = values[idx] * 3 - 2\n\ndef main():\n    if N < 1 or N > 160 or WIDTH not in (32, 64):\n        raise ValueError(\"Use length 1..160 and width 32 or 64.\")\n    blocks = (N + WIDTH - 1) // WIDTH\n    if OMIT_LAST_BLOCK:\n        if blocks < 2:\n            raise ValueError(\"Omission requires at least two blocks.\")\n        blocks -= 1\n    values = cuda.to_device(np.array([i % 11 - 5 for i in range(N)], dtype=np.int32))\n    out = cuda.to_device(np.full(N, -9999, dtype=np.int32))\n    map_values[blocks, WIDTH](values, out, N)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    print(\"shape =\", list(result.shape))\n    print(\"dtype =\", str(result.dtype))\n\nif __name__ == \"__main__\":\n    main()\n",
+    "backup": {
+      "format": "cuda-python-lab-work-backup-1",
+      "tab": {
+        "drafts": {},
+        "programs": {
+          "mastery-block-choice": {
+            "3": "\"\"\"Independent practice: fill the blank kernel body in the course task.\"\"\"\nfrom numba_cuda_mlir import cuda\nimport numpy as np\n\nN = 129\nWIDTH = 64\nOMIT_LAST_BLOCK = False\n\n@cuda.jit\ndef map_values(values, out, n):\n    # TODO: calculate your index, guard it, and write 3 * input - 2.\n    idx = cuda.grid(1)\n    if idx < n:\n        out[idx] = values[idx] * 3 - 2\n\ndef main():\n    if N < 1 or N > 160 or WIDTH not in (32, 64):\n        raise ValueError(\"Use length 1..160 and width 32 or 64.\")\n    blocks = (N + WIDTH - 1) // WIDTH\n    if OMIT_LAST_BLOCK:\n        if blocks < 2:\n            raise ValueError(\"Omission requires at least two blocks.\")\n        blocks -= 1\n    values = cuda.to_device(np.array([i % 11 - 5 for i in range(N)], dtype=np.int32))\n    out = cuda.to_device(np.full(N, -9999, dtype=np.int32))\n    map_values[blocks, WIDTH](values, out, N)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    print(\"shape =\", list(result.shape))\n    print(\"dtype =\", str(result.dtype))\n\nif __name__ == \"__main__\":\n    main()\n"
+          }
+        },
+        "restoredDrafts": {},
+        "restoredPrograms": {},
+        "results": {},
+        "predictions": {},
+        "caseAnswers": {
+          "mastery-block-choice": {
+            "held-out-129": "Recovery retains mastery-block-choice"
+          }
+        },
+        "preparations": {},
+        "completed": {},
+        "cases": {
+          "mastery-block-choice": 3
+        }
+      },
+      "durable": {
+        "drafts": {},
+        "programs": {},
+        "restoredDrafts": {},
+        "restoredPrograms": {},
+        "results": {},
+        "predictions": {},
+        "caseAnswers": {},
+        "preparations": {},
+        "completed": {},
+        "cases": {
+          "mastery-block-choice": 3
+        },
+        "recoveryCopies": [],
+        "workRevision": 1
+      },
+      "recoveryCopies": [],
+      "openLesson": {
+        "slug": "mastery-block-choice",
+        "caseIndex": 3,
+        "caseId": "held-out-129",
+        "program": "\"\"\"Independent practice: fill the blank kernel body in the course task.\"\"\"\nfrom numba_cuda_mlir import cuda\nimport numpy as np\n\nN = 129\nWIDTH = 64\nOMIT_LAST_BLOCK = False\n\n@cuda.jit\ndef map_values(values, out, n):\n    # TODO: calculate your index, guard it, and write 3 * input - 2.\n    idx = cuda.grid(1)\n    if idx < n:\n        out[idx] = values[idx] * 3 - 2\n\ndef main():\n    if N < 1 or N > 160 or WIDTH not in (32, 64):\n        raise ValueError(\"Use length 1..160 and width 32 or 64.\")\n    blocks = (N + WIDTH - 1) // WIDTH\n    if OMIT_LAST_BLOCK:\n        if blocks < 2:\n            raise ValueError(\"Omission requires at least two blocks.\")\n        blocks -= 1\n    values = cuda.to_device(np.array([i % 11 - 5 for i in range(N)], dtype=np.int32))\n    out = cuda.to_device(np.full(N, -9999, dtype=np.int32))\n    map_values[blocks, WIDTH](values, out, N)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    print(\"shape =\", list(result.shape))\n    print(\"dtype =\", str(result.dtype))\n\nif __name__ == \"__main__\":\n    main()\n",
+        "prediction": "Recovery retains mastery-block-choice"
+      }
+    },
+    "restoredPrediction": "Recovery retains mastery-block-choice"
+  }
+]
