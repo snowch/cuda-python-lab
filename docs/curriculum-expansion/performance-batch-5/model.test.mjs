@@ -2,7 +2,7 @@ import {test} from "node:test";
 import assert from "node:assert/strict";
 import {budget,liveRows} from "./registers.mjs";
 import {maskRows} from "./primitives.mjs";
-import {timeline,reuseAllowed} from "./streams.mjs";
+import {timeline,reuseAllowed,dependencySchedule} from "./streams.mjs";
 import {distribution,compare} from "./benchmark.mjs";
 import {ceiling} from "./roofline.mjs";
 import {cases,chapters,expected,program,blankProgram,probes} from "./chapters.mjs";
@@ -18,15 +18,19 @@ test("register resource bounds and last-use arithmetic, independently enumerated
  assert.deepEqual(rows.map(r=>r.extraLocations),[0,0,1,1,0]);
  assert.equal(rows.at(-1).after,"None");
  assert.throws(()=>liveRows([{statement:"bad",define:"z",use:["x"]}],2));
+ assert.throws(()=>liveRows([{statement:"a=1",define:"a",use:[]},{statement:"read a",define:null,use:["a"]},{statement:"read again",define:null,use:["a"]}],2),/Repeated reads/);
 });
 test("warp participation, independent bit patterns and source legality",()=>{
  const rows=maskRows([3,0,7,2],7,2);
- assert.deepEqual(rows[1],{operation:"Ballot (positive)",ballot:5,any:true,all:false});
+ assert.deepEqual(rows[1],{operation:"Ballot (positive)",ballot:5,positiveCount:2,any:true,all:false});
  assert.deepEqual(rows[2].result,[7,7,7]);assert.equal(rows.at(-1).result,10);
  assert.equal(rows[3].remaining,"Lane 0: 3; Lane 2: 7");assert.equal(rows[4].remaining,"Lane 0: 10");
  const held=maskRows([-2,6,4,9],10,1);
  assert.equal(held[1].ballot,10);assert.equal(held[1].all,true);
  assert.deepEqual(held[2].result,[6,6]);assert.equal(held.at(-1).result,15);
+ const changed=chapters.primitives.scenarios.find(s=>s.label==="One predicate changes").rows();
+ assert.deepEqual(changed[1],{operation:"Ballot (positive)",ballot:7,positiveCount:3,any:true,all:true});
+ assert.equal(changed.at(-1).result,11);
  assert.equal(maskRows([0,-1,-2,-3],15,0)[1].any,false);
  assert.throws(()=>maskRows([3,0,7,2],7,3));
  assert.equal(probes.length,5);
@@ -40,6 +44,17 @@ test("resource queue model, exact hand-scheduled intervals and reuse",()=>{
  assert.deepEqual(times(timeline(3,[1,4,1],2)),[[0,1],[1,5],[5,6],[1,2],[5,9],[9,10],[6,7],[9,13],[13,14]]);
  assert.equal(reuseAllowed(two,"A",5),false);assert.equal(reuseAllowed(two,"A",7),true);
  assert.throws(()=>timeline(2,[0,3,2],2));
+});
+test("cross-stream event dependency, independently enumerated intervals",()=>{
+ const legal=dependencySchedule(true),missing=dependencySchedule(false);
+ const interval=(rows,op)=>{const r=rows.find(r=>r.operation===op);return [r.startTick,r.endTick];};
+ assert.deepEqual(["Upload","Produce","Record event","Wait for A event","Consume","Download"].map(op=>interval(legal,op)),[[0,2],[2,5],[5,5],[0,5],[5,8],[8,10]]);
+ assert.deepEqual(["Upload","Produce","Record event","No event wait","Consume","Download"].map(op=>interval(missing,op)),[[0,2],[3,6],[6,6],[0,0],[0,3],[3,5]]);
+ assert.deepEqual([legal.at(-1).dependencySatisfied,missing.at(-1).dependencySatisfied],[true,false]);
+ assert.deepEqual([legal.at(-1).endTick,missing.at(-1).endTick],[10,6]);
+ assert.deepEqual([legal.at(-1).producerReadyTick,missing.at(-1).producerReadyTick],[5,6]);
+ assert.deepEqual([legal.at(-1).consumerStartTick,missing.at(-1).consumerStartTick],[5,0]);
+ assert.throws(()=>dependencySchedule("false"));
 });
 test("fair timing comparison rejects unlike boundaries and invalid samples",()=>{
  assert.deepEqual(distribution([9,7,90,10,8]),{medianMs:9,minMs:7,maxMs:90});
