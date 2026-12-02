@@ -48,7 +48,8 @@ test("online attention: two tiles, increasing max, empty and extreme rows",()=>{
  const masked=onlineRows([1000,-1000,2],[1,4,7],[0,0,1]);
  assert.equal(masked[0].Valid,false);assert.equal(masked[0].Output,0);assert.equal(masked[1].Output,7);
  assert.deepEqual(chapters.attention.expected(chapters.attention.fixtures[2]).oracle.out,[[7,-2,1],[0,0,0]]);
- assert.equal(chapters.attention.expected(chapters.attention.fixtures[3]).oracle.shape[1],4);
+ assert.deepEqual(chapters.attention.expected(chapters.attention.fixtures[3]).oracle.shape,[3,4]);
+ assert.deepEqual(chapters.attention.expected(chapters.attention.fixtures[3]).oracle.out[2],[0,0,0,0]);
 });
 test("cache shape, head grouping, logical payload and full capacity",()=>{
  const f={length:2,capacity:4,qHeads:4,kvHeads:2,width:4,bytes:2,head:3};
