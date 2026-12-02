@@ -1,0 +1,217 @@
+{
+  "source_commit": "ccaa9bd9293bb8462558fb011188bd5a6baf6e10",
+  "online_runs": 21,
+  "offline_runs": 3,
+  "unique_run_ids": 24,
+  "actual_launch_records": 24,
+  "labels": {
+    "prescribed": 6,
+    "prescribed-negative": 3,
+    "blank": 3,
+    "prescribed-held-out": 3,
+    "wrong": 3,
+    "distinct-correct": 3
+  },
+  "prescribed_output_elements": 42,
+  "all_online_output_elements": 87,
+  "static_rejections": 21,
+  "quota_recovery_cases": 3,
+  "geometry_rows": 24,
+  "max_task_top": 2515.859375,
+  "max_editor_to_run": 10.390625,
+  "max_root_overflow": 0,
+  "cold_geometry": [
+    {
+      "slug": "mastery-warp-eligibility",
+      "width": 320,
+      "theme": "light",
+      "task_top": 2310.828125,
+      "run_top": 4184.96875,
+      "jump_task_y": 185.78125
+    },
+    {
+      "slug": "mastery-cache-reuse",
+      "width": 320,
+      "theme": "light",
+      "task_top": 2329.0625,
+      "run_top": 4177.609375,
+      "jump_task_y": 185.515625
+    },
+    {
+      "slug": "mastery-mixed-precision",
+      "width": 320,
+      "theme": "light",
+      "task_top": 2515.859375,
+      "run_top": 4390,
+      "jump_task_y": 185.171875
+    },
+    {
+      "slug": "mastery-warp-eligibility",
+      "width": 320,
+      "theme": "dark",
+      "task_top": 2310.828125,
+      "run_top": 4184.96875,
+      "jump_task_y": 185.78125
+    },
+    {
+      "slug": "mastery-cache-reuse",
+      "width": 320,
+      "theme": "dark",
+      "task_top": 2329.0625,
+      "run_top": 4177.609375,
+      "jump_task_y": 185.515625
+    },
+    {
+      "slug": "mastery-mixed-precision",
+      "width": 320,
+      "theme": "dark",
+      "task_top": 2515.859375,
+      "run_top": 4390,
+      "jump_task_y": 185.171875
+    },
+    {
+      "slug": "mastery-warp-eligibility",
+      "width": 390,
+      "theme": "light",
+      "task_top": 2007.5625,
+      "run_top": 3612.34375,
+      "jump_task_y": 185.5625
+    },
+    {
+      "slug": "mastery-cache-reuse",
+      "width": 390,
+      "theme": "light",
+      "task_top": 2025.453125,
+      "run_top": 3686.78125,
+      "jump_task_y": 185.953125
+    },
+    {
+      "slug": "mastery-mixed-precision",
+      "width": 390,
+      "theme": "light",
+      "task_top": 2063.65625,
+      "run_top": 3696.9375,
+      "jump_task_y": 186.015625
+    },
+    {
+      "slug": "mastery-warp-eligibility",
+      "width": 390,
+      "theme": "dark",
+      "task_top": 2007.5625,
+      "run_top": 3612.34375,
+      "jump_task_y": 185.5625
+    },
+    {
+      "slug": "mastery-cache-reuse",
+      "width": 390,
+      "theme": "dark",
+      "task_top": 2025.453125,
+      "run_top": 3686.78125,
+      "jump_task_y": 185.953125
+    },
+    {
+      "slug": "mastery-mixed-precision",
+      "width": 390,
+      "theme": "dark",
+      "task_top": 2063.65625,
+      "run_top": 3696.9375,
+      "jump_task_y": 186.015625
+    },
+    {
+      "slug": "mastery-warp-eligibility",
+      "width": 820,
+      "theme": "light",
+      "task_top": 1351.0625,
+      "run_top": 2681,
+      "jump_task_y": 186.0625
+    },
+    {
+      "slug": "mastery-cache-reuse",
+      "width": 820,
+      "theme": "light",
+      "task_top": 1351.40625,
+      "run_top": 2681.34375,
+      "jump_task_y": 185.90625
+    },
+    {
+      "slug": "mastery-mixed-precision",
+      "width": 820,
+      "theme": "light",
+      "task_top": 1351.40625,
+      "run_top": 2653.296875,
+      "jump_task_y": 186
+    },
+    {
+      "slug": "mastery-warp-eligibility",
+      "width": 820,
+      "theme": "dark",
+      "task_top": 1351.0625,
+      "run_top": 2681,
+      "jump_task_y": 186.0625
+    },
+    {
+      "slug": "mastery-cache-reuse",
+      "width": 820,
+      "theme": "dark",
+      "task_top": 1351.40625,
+      "run_top": 2681.34375,
+      "jump_task_y": 185.90625
+    },
+    {
+      "slug": "mastery-mixed-precision",
+      "width": 820,
+      "theme": "dark",
+      "task_top": 1351.40625,
+      "run_top": 2653.296875,
+      "jump_task_y": 186
+    },
+    {
+      "slug": "mastery-warp-eligibility",
+      "width": 1440,
+      "theme": "light",
+      "task_top": 1420.25,
+      "run_top": 2750.1875,
+      "jump_task_y": 185.25
+    },
+    {
+      "slug": "mastery-cache-reuse",
+      "width": 1440,
+      "theme": "light",
+      "task_top": 1388.578125,
+      "run_top": 2718.515625,
+      "jump_task_y": 185.078125
+    },
+    {
+      "slug": "mastery-mixed-precision",
+      "width": 1440,
+      "theme": "light",
+      "task_top": 1388.578125,
+      "run_top": 2690.46875,
+      "jump_task_y": 185.171875
+    },
+    {
+      "slug": "mastery-warp-eligibility",
+      "width": 1440,
+      "theme": "dark",
+      "task_top": 1420.25,
+      "run_top": 2750.1875,
+      "jump_task_y": 185.25
+    },
+    {
+      "slug": "mastery-cache-reuse",
+      "width": 1440,
+      "theme": "dark",
+      "task_top": 1388.578125,
+      "run_top": 2718.515625,
+      "jump_task_y": 185.078125
+    },
+    {
+      "slug": "mastery-mixed-precision",
+      "width": 1440,
+      "theme": "dark",
+      "task_top": 1388.578125,
+      "run_top": 2690.46875,
+      "jump_task_y": 185.171875
+    }
+  ]
+}

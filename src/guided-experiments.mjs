@@ -30,6 +30,9 @@ export const edits = {
   masteryFixup: ["if i < n:\n        offset = 0", "if i < n and block == 0:\n        offset = 0"],
   masteryOmit: ["OMIT_LAST_BLOCK = False", "OMIT_LAST_BLOCK = True"],
   masteryOverlap: ["stride = cuda.gridDim.x * cuda.blockDim.x", "stride = cuda.blockDim.x"],
+  architectureWarpMinus: ['out[i] = y + values[3*n+i]', 'out[i] = y - values[3*n+i]'],
+  architectureCacheMinus: ['out[i] = a + b', 'out[i] = a - b'],
+  architectureMixedMinus: ['out[i] = a[i] + b[i]', 'out[i] = a[i] - b[i]'],
   bypass: ['if use_temp:', 'if False:'],
 };
 
@@ -52,6 +55,24 @@ function phase(step, id, fixture, title, evidence, options = {}) {
 }
 const read = {kind:'reason'};
 export const guides = {
+  'mastery-warp-eligibility':[
+    phase(1,'chain','chain','Predict the chain sum','Compare every integer output, not timing.',{instruction:'Predict all three sums in Chain, then run.'}),
+    phase(1,'tree','tree','Compare the tree sum','Check the same full output; inspect PTX before instruction claims.',{instruction:'Predict the same sums in Tree. Run and compare.'}),
+    phase(2,'subtract','subtract','Change the final addition','Compare the last term’s contribution in every output.',{instruction:'Change the final + in the chain to - before Run; predict the result.',after:['architectureWarpMinus'],anchor:'out[i] = y +'}),
+    phase(3,'held','held-out','Write a guarded four-term sum','Check the five outputs, including the partial block.',{instruction:'Fill the blank kernel for the supplied packed groups. Predict the full output before Run.'}),
+  ],
+  'mastery-cache-reuse':[
+    phase(1,'reuse','reuse','Predict repeated-index sums','Compare all outputs, not measured cache rates.',{instruction:'Predict the sums and count distinct indices in LEFT/RIGHT, then run.'}),
+    phase(1,'distinct','distinct','Compare distinct indices','Compare every value and the index set.',{instruction:'Predict the new sums and distinct indices, then run.'}),
+    phase(2,'subtract','subtract','Subtract the second read','Check the first differing output.',{instruction:'Change a + b to a - b in pair_sum, predict, then run.',after:['architectureCacheMinus'],anchor:'out[i] = a + b'}),
+    phase(3,'held','held-out','Write a two-load guarded sum','Check all five indexed pairs.',{instruction:'Fill the blank kernel. Predict each result, including repeated and nonconsecutive indices.'}),
+  ],
+  'mastery-mixed-precision':[
+    phase(1,'original','original','Predict original FP32 sums','Compare exact binary fixture values.',{instruction:'Predict the three FP32 sums without host rounding, then run.'}),
+    phase(1,'rounded','cpu-rounded','Compare CPU-rounded inputs','The device arrays and addition remain FP32.',{instruction:'Predict the sums after CPU binary16 quantization and widening, then run.'}),
+    phase(2,'subtract','subtract','Subtract the rounded pair','Check full values, shape and FP32 dtype.',{instruction:'Change + to - in add, predict every result, then run.',after:['architectureMixedMinus'],anchor:'out[i] = a[i] + b[i]'}),
+    phase(3,'held','held-out','Write guarded FP32 addition','Check all five rounded pairs, not FP16 device arithmetic.',{instruction:'Fill the blank kernel; predict the five sums after CPU rounding.'}),
+  ],
   'mastery-rectangular':[
     phase(1,'worked','worked','Predict the rectangular output','Check row 2, column 4 and every value.',{instruction:'Predict the output at row 2, column 4, then run and compare the full matrix.'}),
     phase(2,'floor','floor-grid','Expose a missing column','Inspect the final column after the safe under-launch.',{instruction:'Change blocks = ((cols + 1) // 2, (rows + 1) // 2) to blocks = (cols // 2, (rows + 1) // 2). Predict the missing column.',after:['masteryFloor'],anchor:'blocks ='}),

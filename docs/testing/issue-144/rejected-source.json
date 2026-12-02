@@ -1,0 +1,149 @@
+[
+  {
+    "slug": "mastery-warp-eligibility",
+    "case": "held-out",
+    "sourceSHA256": "dc1eb0c048e0d924ec6a2aa174fdd0b0ccb4940ff2cce58ba09e947cae1a9433",
+    "reason": "Use the supported guarded kernel structure and exact indexed accesses. Optional code recipes list the accepted forms; no other statements, memory accesses or launch edits are admitted.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-warp-eligibility",
+    "case": "held-out",
+    "sourceSHA256": "49dfd490b7af00f1bb1aec508285d3de8d55f51ccaa09909c60163aee7368ea4",
+    "reason": "Use the supported guarded kernel structure and exact indexed accesses. Optional code recipes list the accepted forms; no other statements, memory accesses or launch edits are admitted.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-warp-eligibility",
+    "case": "held-out",
+    "sourceSHA256": "84d441494d27ad9f3bd21a4093624b9eca04e8cd7cbf60f13a3ca35bee0bad8c",
+    "reason": "Use the supported guarded kernel structure and exact indexed accesses. Optional code recipes list the accepted forms; no other statements, memory accesses or launch edits are admitted.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-warp-eligibility",
+    "case": "held-out",
+    "sourceSHA256": "048a45cb947390fb89ab5117b0cbca9720fd8bfe32ba80ff474fb7f56f14615b",
+    "reason": "Keep the supplied imports, inputs, kernel signature and host launch exactly. Only the kernel body may change.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-warp-eligibility",
+    "case": "held-out",
+    "sourceSHA256": "ad6e58fa8f268d46b9b20ceaa8144665e64e69477f80c5242b35db6ec964a9da",
+    "reason": "Keep the supplied imports, inputs, kernel signature and host launch exactly. Only the kernel body may change.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-warp-eligibility",
+    "case": "held-out",
+    "sourceSHA256": "13dccb5e1a24a6140c7e1604b8de0cd399b2ee83d2556dc9b248aeceafde53db",
+    "reason": "Keep the supplied imports, inputs, kernel signature and host launch exactly. Only the kernel body may change.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-warp-eligibility",
+    "case": "held-out",
+    "sourceSHA256": "9f0ef4f864abd38119cd1798c496d11d9cc40b49efed5211b358ee2e2606a4c6",
+    "reason": "Use the supported guarded kernel structure and exact indexed accesses. Optional code recipes list the accepted forms; no other statements, memory accesses or launch edits are admitted.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-cache-reuse",
+    "case": "held-out",
+    "sourceSHA256": "023f7fdab0959e7f4749c20463d7ce54ba22f841c075f01b7c371b34fb7a8ce9",
+    "reason": "Use the supported guarded kernel structure and exact indexed accesses. Optional code recipes list the accepted forms; no other statements, memory accesses or launch edits are admitted.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-cache-reuse",
+    "case": "held-out",
+    "sourceSHA256": "f261c99756f0e49d796ec1a7076af47bdec04ebac6322199082407b84763b398",
+    "reason": "Use the supported guarded kernel structure and exact indexed accesses. Optional code recipes list the accepted forms; no other statements, memory accesses or launch edits are admitted.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-cache-reuse",
+    "case": "held-out",
+    "sourceSHA256": "a269a0b51f15faf88b0e2cbe1bbb47b83a230801e20e3f0fba08fcbbf2616925",
+    "reason": "Use the supported guarded kernel structure and exact indexed accesses. Optional code recipes list the accepted forms; no other statements, memory accesses or launch edits are admitted.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-cache-reuse",
+    "case": "held-out",
+    "sourceSHA256": "515e18f0c35ddef6bb470e95ad8bcc8876f85f5614b9ad52ba18ba7f823f4d88",
+    "reason": "Keep the supplied imports, inputs, kernel signature and host launch exactly. Only the kernel body may change.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-cache-reuse",
+    "case": "held-out",
+    "sourceSHA256": "d2bbdf5e3d9db51ef6ebd64c838f378b77398545fe57380d35075c7b77652f7a",
+    "reason": "Keep the supplied imports, inputs, kernel signature and host launch exactly. Only the kernel body may change.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-cache-reuse",
+    "case": "held-out",
+    "sourceSHA256": "ce08e132746626dfbf9f619ddf97601b996bb2dd072edf9615385a4ce3eb6d33",
+    "reason": "Keep the supplied imports, inputs, kernel signature and host launch exactly. Only the kernel body may change.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-cache-reuse",
+    "case": "held-out",
+    "sourceSHA256": "d03e4b71d8e8cb7ada09cd330d5e246613e06d3529f3da75a3be2cd2b157a89b",
+    "reason": "Use the supported guarded kernel structure and exact indexed accesses. Optional code recipes list the accepted forms; no other statements, memory accesses or launch edits are admitted.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-mixed-precision",
+    "case": "held-out",
+    "sourceSHA256": "79bce635f121444222628266addd901843788702ba3bf44d9bd25b81f33892b9",
+    "reason": "Use the supported guarded kernel structure and exact indexed accesses. Optional code recipes list the accepted forms; no other statements, memory accesses or launch edits are admitted.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-mixed-precision",
+    "case": "held-out",
+    "sourceSHA256": "8f54f65841dde831cbd7549cf456e9ad30cdd67bc0d0fb4058970f088e15f854",
+    "reason": "Use the supported guarded kernel structure and exact indexed accesses. Optional code recipes list the accepted forms; no other statements, memory accesses or launch edits are admitted.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-mixed-precision",
+    "case": "held-out",
+    "sourceSHA256": "0c6d1afe029deec3e710b200d1ab0076f75abf07220c329d5e948057f506b39c",
+    "reason": "Use the supported guarded kernel structure and exact indexed accesses. Optional code recipes list the accepted forms; no other statements, memory accesses or launch edits are admitted.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-mixed-precision",
+    "case": "held-out",
+    "sourceSHA256": "ad4c15f40e395f66ea8cfc28acbb46a8a9579075f2f754e6d76dfb5899ab3c55",
+    "reason": "Keep the supplied imports, inputs, kernel signature and host launch exactly. Only the kernel body may change.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-mixed-precision",
+    "case": "held-out",
+    "sourceSHA256": "c37af05357ed048a52111847a59092a01594b5ac5d140ba8fa7d6798b52da3ce",
+    "reason": "Keep the supplied imports, inputs, kernel signature and host launch exactly. Only the kernel body may change.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-mixed-precision",
+    "case": "held-out",
+    "sourceSHA256": "a88ef4d65be5190eb7ddc85c885945de25326aa561ace8301c43347e547c0409",
+    "reason": "Keep the supplied imports, inputs, kernel signature and host launch exactly. Only the kernel body may change.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-mixed-precision",
+    "case": "held-out",
+    "sourceSHA256": "59dca45d98c710824bf001218dc544af2ccab5fb68fb6f0bcbdd0ca89c5bb019",
+    "reason": "Use the supported guarded kernel structure and exact indexed accesses. Optional code recipes list the accepted forms; no other statements, memory accesses or launch edits are admitted.",
+    "executed": false
+  }
+]

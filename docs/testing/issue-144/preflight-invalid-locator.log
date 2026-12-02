@@ -1,0 +1,55 @@
+IEEE reference: {"inputs":[0,0,1,1.00048828125,1.00146484375,2049,2051,-2049,-2051,65504,5.960464477539063e-8,2.9802322387695312e-8,8.940696716308594e-8,0.000061005353927612305,0.00006103515625],"reference":[0,0,1,1,1.001953125,2048,2052,-2048,-2052,65504,5.960464477539063e-8,0,1.1920928955078125e-7,0.00006103515625,0.00006103515625]}
+Accumulation reference: {"terms":[2049,1,-2048],"reference":[[0,0,0],[2049,2048,2048],[2050,2049,2048],[2,1,0]]}
+Accumulation reference: {"terms":[2048,5.960464477539063e-8,-2048],"reference":[[0,0,0],[2048,2048,2048],[2048,2048,2048],[0,0,0]]}
+Accumulation reference: {"terms":[-2049,-1,2048],"reference":[[0,0,0],[-2049,-2048,-2048],[-2050,-2049,-2048],[-2,-1,0]]}
+Accumulation reference: {"terms":[2051,1,-2048],"reference":[[0,0,0],[2051,2052,2052],[2052,2053,2052],[4,5,4]]}
+warp/chain {"oracle":{"out":[10,2,6],"shape":[3],"dtype":"int32"},"observed":{"out":[10,2,6],"shape":[3],"dtype":"int32"}}
+warp/tree {"oracle":{"out":[10,2,6],"shape":[3],"dtype":"int32"},"observed":{"out":[10,2,6],"shape":[3],"dtype":"int32"}}
+warp/subtract {"oracle":{"out":[10,2,6],"shape":[3],"dtype":"int32"},"observed":{"out":[2,-8,10],"shape":[3],"dtype":"int32"}}
+warp/held-out {"oracle":{"out":[7,0,6,12,3],"shape":[5],"dtype":"int32"},"observed":{"out":[7,0,6,12,3],"shape":[5],"dtype":"int32"}}
+cache/reuse {"oracle":{"out":[1,1,14],"shape":[3],"dtype":"int32"},"observed":{"out":[1,1,14],"shape":[3],"dtype":"int32"}}
+cache/distinct {"oracle":{"out":[1,8,1],"shape":[3],"dtype":"int32"},"observed":{"out":[1,8,1],"shape":[3],"dtype":"int32"}}
+cache/subtract {"oracle":{"out":[1,1,14],"shape":[3],"dtype":"int32"},"observed":{"out":[5,5,0],"shape":[3],"dtype":"int32"}}
+cache/held-out {"oracle":{"out":[7,14,-1,5,9],"shape":[5],"dtype":"int32"},"observed":{"out":[7,14,-1,5,9],"shape":[5],"dtype":"int32"}}
+mixed/original {"oracle":{"out":[0.00048828125,1,3],"shape":[3],"dtype":"float32"},"observed":{"out":[0.00048828125,1,3],"shape":[3],"dtype":"float32"}}
+mixed/cpu-rounded {"oracle":{"out":[0,0,4],"shape":[3],"dtype":"float32"},"observed":{"out":[0,0,4],"shape":[3],"dtype":"float32"}}
+mixed/subtract {"oracle":{"out":[0,0,4],"shape":[3],"dtype":"float32"},"observed":{"out":[2,4096,4100],"shape":[3],"dtype":"float32"}}
+mixed/held-out {"oracle":{"out":[0,0.001953125,0,0,0],"shape":[5],"dtype":"float32"},"observed":{"out":[0,0.001953125,0,0,0],"shape":[5],"dtype":"float32"}}
+✔ warp schedules match manually enumerated issue orders and eligibility (2.171207ms)
+✔ cache mapping, LRU and miss classification match hand-calculated traces (0.47562ms)
+✔ binary16 nearest-even model independently compared with Python struct IEEE e (29.466452ms)
+✔ multi-term accumulator steps match hand-calculated and independent IEEE packing oracles (24.736323ms)
+✔ all exact fixture oracles, safe counterexamples and blank program syntax (56.730292ms)
+✔ Architecture catalog preserves exact staged domains, independent assessment and guarded admission (20.354282ms)
+✔ 12 prescribed architecture cases and independent blank/wrong/distinct correct run in real WASM (47341.772517ms)
+ℹ Browser: 159.0.8154.6
+✖ Integrated architecture models, seven existing mastery links, task jumps and responsive controls (3792.175635ms)
+ℹ Browser: 159.0.8154.6
+✔ Downloaded release opens all new chapters from Contents and runs exact offline programs (27516.320679ms)
+ℹ Browser: 159.0.8154.6
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 80123.105217
+
+✖ failing tests:
+
+test at tests/architecture-layout-offline.test.mjs:24:1
+✖ Integrated architecture models, seven existing mastery links, task jumps and responsive controls (3792.175635ms)
+  locator.innerText: SyntaxError: Failed to execute 'evaluate' on 'Document': The string '.. td' is not a valid XPath expression.
+      at Object.queryAll (<anonymous>:6532:25)
+      at InjectedScript._queryEngineAll (<anonymous>:7292:49)
+      at InjectedScript.querySelectorAll (<anonymous>:7279:30)
+      at eval (eval at evaluate (:370:30), <anonymous>:2:42)
+      at UtilityScript.evaluate (<anonymous>:372:16)
+      at UtilityScript.<anonymous> (<anonymous>:1:44)
+  Call log:
+  [2m  - waiting for locator('#architecture-model').getByRole('rowheader', { name: 'Original FP32 total' }).locator('.. td')[22m
+  
+      at TestContext.<anonymous> (/workspace/cuda-90/tests/architecture-layout-offline.test.mjs:49:102) {
+    log: [ "  - waiting for locator('#architecture-model').getByRole('rowheader', { name: 'Original FP32 total' }).locator('.. td')" ]
+  }

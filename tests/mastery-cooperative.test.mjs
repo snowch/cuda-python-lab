@@ -166,8 +166,8 @@ test('Contents gives direct touch and keyboard access to all seven active labs, 
    await page.goto(base+'#course');await id('mastery-outline-jump').waitFor();
    await capture(page,`${width}-${theme}-outline-jump`,'#mastery-outline-jump');
    await id('mastery-outline-jump').tap();
-   assert.equal(await page.locator('.course-module').last().locator('[data-progress-lesson]').count(),7);
-   await capture(page,`${width}-${theme}-outline-mastery`,'.course-module:last-child h2');
+   assert.equal(await page.locator('.course-module').filter({has:page.getByRole('heading',{name:'Part 1 — Mastery labs',exact:true})}).locator('[data-progress-lesson]').count(),7);
+   await capture(page,`${width}-${theme}-outline-mastery`,'.course-module:has(h2:text-is("Part 1 — Mastery labs")) h2');
    await firstLesson(page,base);
    if([390,820].includes(width))await capture(page,`${width}-${theme}-first-value`,'#run');
    for(const slug of masteryModule.lessons){

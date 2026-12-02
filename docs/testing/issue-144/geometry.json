@@ -1,0 +1,1418 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "mastery-warp-eligibility",
+    "task": {
+      "top": 2310.828125,
+      "bottom": 2367.828125,
+      "width": 288,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3471.203125,
+      "bottom": 3543.203125,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3378.265625,
+      "bottom": 3462.40625,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3756.578125,
+      "bottom": 4174.578125,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4184.96875,
+      "bottom": 4228.96875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4331.703125,
+      "bottom": 4354.703125,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3244.53125,
+      "bottom": 3315,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Predict all three sums in Chain, then run.",
+    "disclosure": false,
+    "selectedTask": "chain",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320,
+    "jumpTaskY": 185.78125,
+    "actualCaseVisible": true
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "mastery-cache-reuse",
+    "task": {
+      "top": 2329.0625,
+      "bottom": 2386.0625,
+      "width": 288,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3513.71875,
+      "bottom": 3585.71875,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3392.734375,
+      "bottom": 3504.921875,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 3749.21875,
+      "bottom": 4167.21875,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4177.609375,
+      "bottom": 4221.609375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4324.34375,
+      "bottom": 4347.34375,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3230.953125,
+      "bottom": 3301.421875,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Predict the sums and count distinct indices in LEFT/RIGHT, then run.",
+    "disclosure": false,
+    "selectedTask": "reuse",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320,
+    "jumpTaskY": 185.515625,
+    "actualCaseVisible": true
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "mastery-mixed-precision",
+    "task": {
+      "top": 2515.859375,
+      "bottom": 2572.859375,
+      "width": 288,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3676.234375,
+      "bottom": 3748.234375,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3583.296875,
+      "bottom": 3667.4375,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3961.609375,
+      "bottom": 4379.609375,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4390,
+      "bottom": 4434,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4536.734375,
+      "bottom": 4559.734375,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3421.515625,
+      "bottom": 3491.984375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Predict the three FP32 sums without host rounding, then run.",
+    "disclosure": false,
+    "selectedTask": "original",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320,
+    "jumpTaskY": 185.171875,
+    "actualCaseVisible": true
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "mastery-warp-eligibility",
+    "task": {
+      "top": 2310.828125,
+      "bottom": 2367.828125,
+      "width": 288,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3471.203125,
+      "bottom": 3543.203125,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3378.265625,
+      "bottom": 3462.40625,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3756.578125,
+      "bottom": 4174.578125,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4184.96875,
+      "bottom": 4228.96875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4331.703125,
+      "bottom": 4354.703125,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3244.53125,
+      "bottom": 3315,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Predict all three sums in Chain, then run.",
+    "disclosure": false,
+    "selectedTask": "chain",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320,
+    "jumpTaskY": 185.78125,
+    "actualCaseVisible": true
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "mastery-cache-reuse",
+    "task": {
+      "top": 2329.0625,
+      "bottom": 2386.0625,
+      "width": 288,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3513.71875,
+      "bottom": 3585.71875,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3392.734375,
+      "bottom": 3504.921875,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 3749.21875,
+      "bottom": 4167.21875,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4177.609375,
+      "bottom": 4221.609375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4324.34375,
+      "bottom": 4347.34375,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3230.953125,
+      "bottom": 3301.421875,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Predict the sums and count distinct indices in LEFT/RIGHT, then run.",
+    "disclosure": false,
+    "selectedTask": "reuse",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320,
+    "jumpTaskY": 185.515625,
+    "actualCaseVisible": true
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "mastery-mixed-precision",
+    "task": {
+      "top": 2515.859375,
+      "bottom": 2572.859375,
+      "width": 288,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3676.234375,
+      "bottom": 3748.234375,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3583.296875,
+      "bottom": 3667.4375,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3961.609375,
+      "bottom": 4379.609375,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4390,
+      "bottom": 4434,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4536.734375,
+      "bottom": 4559.734375,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3421.515625,
+      "bottom": 3491.984375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Predict the three FP32 sums without host rounding, then run.",
+    "disclosure": false,
+    "selectedTask": "original",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320,
+    "jumpTaskY": 185.171875,
+    "actualCaseVisible": true
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "mastery-warp-eligibility",
+    "task": {
+      "top": 2007.5625,
+      "bottom": 2036.0625,
+      "width": 358,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2972.734375,
+      "bottom": 3044.734375,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2879.796875,
+      "bottom": 2963.9375,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3183.953125,
+      "bottom": 3601.953125,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3612.34375,
+      "bottom": 3656.34375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3759.078125,
+      "bottom": 3782.078125,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2772.53125,
+      "bottom": 2816.53125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict all three sums in Chain, then run.",
+    "disclosure": false,
+    "selectedTask": "chain",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390,
+    "jumpTaskY": 185.5625,
+    "actualCaseVisible": true
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "mastery-cache-reuse",
+    "task": {
+      "top": 2025.453125,
+      "bottom": 2082.453125,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3047.171875,
+      "bottom": 3119.171875,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2954.234375,
+      "bottom": 3038.375,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3258.390625,
+      "bottom": 3676.390625,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3686.78125,
+      "bottom": 3730.78125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3833.515625,
+      "bottom": 3856.515625,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2818.921875,
+      "bottom": 2862.921875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict the sums and count distinct indices in LEFT/RIGHT, then run.",
+    "disclosure": false,
+    "selectedTask": "reuse",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390,
+    "jumpTaskY": 185.953125,
+    "actualCaseVisible": true
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "mastery-mixed-precision",
+    "task": {
+      "top": 2063.65625,
+      "bottom": 2120.65625,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3057.328125,
+      "bottom": 3129.328125,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2964.390625,
+      "bottom": 3048.53125,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3268.546875,
+      "bottom": 3686.546875,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3696.9375,
+      "bottom": 3740.9375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3843.671875,
+      "bottom": 3866.671875,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2857.125,
+      "bottom": 2901.125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict the three FP32 sums without host rounding, then run.",
+    "disclosure": false,
+    "selectedTask": "original",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390,
+    "jumpTaskY": 186.015625,
+    "actualCaseVisible": true
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "mastery-warp-eligibility",
+    "task": {
+      "top": 2007.5625,
+      "bottom": 2036.0625,
+      "width": 358,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2972.734375,
+      "bottom": 3044.734375,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2879.796875,
+      "bottom": 2963.9375,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3183.953125,
+      "bottom": 3601.953125,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3612.34375,
+      "bottom": 3656.34375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3759.078125,
+      "bottom": 3782.078125,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2772.53125,
+      "bottom": 2816.53125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict all three sums in Chain, then run.",
+    "disclosure": false,
+    "selectedTask": "chain",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390,
+    "jumpTaskY": 185.5625,
+    "actualCaseVisible": true
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "mastery-cache-reuse",
+    "task": {
+      "top": 2025.453125,
+      "bottom": 2082.453125,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3047.171875,
+      "bottom": 3119.171875,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2954.234375,
+      "bottom": 3038.375,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3258.390625,
+      "bottom": 3676.390625,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3686.78125,
+      "bottom": 3730.78125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3833.515625,
+      "bottom": 3856.515625,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2818.921875,
+      "bottom": 2862.921875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict the sums and count distinct indices in LEFT/RIGHT, then run.",
+    "disclosure": false,
+    "selectedTask": "reuse",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390,
+    "jumpTaskY": 185.953125,
+    "actualCaseVisible": true
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "mastery-mixed-precision",
+    "task": {
+      "top": 2063.65625,
+      "bottom": 2120.65625,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3057.328125,
+      "bottom": 3129.328125,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2964.390625,
+      "bottom": 3048.53125,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3268.546875,
+      "bottom": 3686.546875,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3696.9375,
+      "bottom": 3740.9375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3843.671875,
+      "bottom": 3866.671875,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2857.125,
+      "bottom": 2901.125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict the three FP32 sums without host rounding, then run.",
+    "disclosure": false,
+    "selectedTask": "original",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390,
+    "jumpTaskY": 186.015625,
+    "actualCaseVisible": true
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "slug": "mastery-warp-eligibility",
+    "task": {
+      "top": 1351.0625,
+      "bottom": 1379.5625,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2041.390625,
+      "bottom": 2113.390625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1976.5,
+      "bottom": 2032.59375,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2252.609375,
+      "bottom": 2670.609375,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2681,
+      "bottom": 2725,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2758,
+      "bottom": 2781,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1869.234375,
+      "bottom": 1913.234375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict all three sums in Chain, then run.",
+    "disclosure": false,
+    "selectedTask": "chain",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820,
+    "jumpTaskY": 186.0625,
+    "actualCaseVisible": true
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "slug": "mastery-cache-reuse",
+    "task": {
+      "top": 1351.40625,
+      "bottom": 1379.90625,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2041.734375,
+      "bottom": 2113.734375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1976.84375,
+      "bottom": 2032.9375,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2252.953125,
+      "bottom": 2670.953125,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2681.34375,
+      "bottom": 2725.34375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2758.34375,
+      "bottom": 2781.34375,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1869.578125,
+      "bottom": 1913.578125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict the sums and count distinct indices in LEFT/RIGHT, then run.",
+    "disclosure": false,
+    "selectedTask": "reuse",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820,
+    "jumpTaskY": 185.90625,
+    "actualCaseVisible": true
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "slug": "mastery-mixed-precision",
+    "task": {
+      "top": 1351.40625,
+      "bottom": 1379.90625,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2013.6875,
+      "bottom": 2085.6875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1976.84375,
+      "bottom": 2004.890625,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2224.90625,
+      "bottom": 2642.90625,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2653.296875,
+      "bottom": 2697.296875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2730.296875,
+      "bottom": 2753.296875,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1869.578125,
+      "bottom": 1913.578125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict the three FP32 sums without host rounding, then run.",
+    "disclosure": false,
+    "selectedTask": "original",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820,
+    "jumpTaskY": 186,
+    "actualCaseVisible": true
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "slug": "mastery-warp-eligibility",
+    "task": {
+      "top": 1351.0625,
+      "bottom": 1379.5625,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2041.390625,
+      "bottom": 2113.390625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1976.5,
+      "bottom": 2032.59375,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2252.609375,
+      "bottom": 2670.609375,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2681,
+      "bottom": 2725,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2758,
+      "bottom": 2781,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1869.234375,
+      "bottom": 1913.234375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict all three sums in Chain, then run.",
+    "disclosure": false,
+    "selectedTask": "chain",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820,
+    "jumpTaskY": 186.0625,
+    "actualCaseVisible": true
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "slug": "mastery-cache-reuse",
+    "task": {
+      "top": 1351.40625,
+      "bottom": 1379.90625,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2041.734375,
+      "bottom": 2113.734375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1976.84375,
+      "bottom": 2032.9375,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2252.953125,
+      "bottom": 2670.953125,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2681.34375,
+      "bottom": 2725.34375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2758.34375,
+      "bottom": 2781.34375,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1869.578125,
+      "bottom": 1913.578125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict the sums and count distinct indices in LEFT/RIGHT, then run.",
+    "disclosure": false,
+    "selectedTask": "reuse",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820,
+    "jumpTaskY": 185.90625,
+    "actualCaseVisible": true
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "slug": "mastery-mixed-precision",
+    "task": {
+      "top": 1351.40625,
+      "bottom": 1379.90625,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2013.6875,
+      "bottom": 2085.6875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1976.84375,
+      "bottom": 2004.890625,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2224.90625,
+      "bottom": 2642.90625,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2653.296875,
+      "bottom": 2697.296875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2730.296875,
+      "bottom": 2753.296875,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1869.578125,
+      "bottom": 1913.578125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict the three FP32 sums without host rounding, then run.",
+    "disclosure": false,
+    "selectedTask": "original",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820,
+    "jumpTaskY": 186,
+    "actualCaseVisible": true
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "mastery-warp-eligibility",
+    "task": {
+      "top": 1420.25,
+      "bottom": 1448.75,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2110.578125,
+      "bottom": 2182.578125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2045.6875,
+      "bottom": 2101.78125,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2321.796875,
+      "bottom": 2739.796875,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2750.1875,
+      "bottom": 2794.1875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2827.1875,
+      "bottom": 2850.1875,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1938.421875,
+      "bottom": 1982.421875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict all three sums in Chain, then run.",
+    "disclosure": false,
+    "selectedTask": "chain",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "jumpTaskY": 185.25,
+    "actualCaseVisible": true
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "mastery-cache-reuse",
+    "task": {
+      "top": 1388.578125,
+      "bottom": 1417.078125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2078.90625,
+      "bottom": 2150.90625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2014.015625,
+      "bottom": 2070.109375,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2290.125,
+      "bottom": 2708.125,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2718.515625,
+      "bottom": 2762.515625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2795.515625,
+      "bottom": 2818.515625,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1906.75,
+      "bottom": 1950.75,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict the sums and count distinct indices in LEFT/RIGHT, then run.",
+    "disclosure": false,
+    "selectedTask": "reuse",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "jumpTaskY": 185.078125,
+    "actualCaseVisible": true
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "mastery-mixed-precision",
+    "task": {
+      "top": 1388.578125,
+      "bottom": 1417.078125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2050.859375,
+      "bottom": 2122.859375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2014.015625,
+      "bottom": 2042.0625,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2262.078125,
+      "bottom": 2680.078125,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2690.46875,
+      "bottom": 2734.46875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2767.46875,
+      "bottom": 2790.46875,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1906.75,
+      "bottom": 1950.75,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict the three FP32 sums without host rounding, then run.",
+    "disclosure": false,
+    "selectedTask": "original",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "jumpTaskY": 185.171875,
+    "actualCaseVisible": true
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "mastery-warp-eligibility",
+    "task": {
+      "top": 1420.25,
+      "bottom": 1448.75,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2110.578125,
+      "bottom": 2182.578125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2045.6875,
+      "bottom": 2101.78125,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2321.796875,
+      "bottom": 2739.796875,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2750.1875,
+      "bottom": 2794.1875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2827.1875,
+      "bottom": 2850.1875,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1938.421875,
+      "bottom": 1982.421875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict all three sums in Chain, then run.",
+    "disclosure": false,
+    "selectedTask": "chain",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "jumpTaskY": 185.25,
+    "actualCaseVisible": true
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "mastery-cache-reuse",
+    "task": {
+      "top": 1388.578125,
+      "bottom": 1417.078125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2078.90625,
+      "bottom": 2150.90625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2014.015625,
+      "bottom": 2070.109375,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2290.125,
+      "bottom": 2708.125,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2718.515625,
+      "bottom": 2762.515625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2795.515625,
+      "bottom": 2818.515625,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1906.75,
+      "bottom": 1950.75,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict the sums and count distinct indices in LEFT/RIGHT, then run.",
+    "disclosure": false,
+    "selectedTask": "reuse",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "jumpTaskY": 185.078125,
+    "actualCaseVisible": true
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "mastery-mixed-precision",
+    "task": {
+      "top": 1388.578125,
+      "bottom": 1417.078125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2050.859375,
+      "bottom": 2122.859375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2014.015625,
+      "bottom": 2042.0625,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2262.078125,
+      "bottom": 2680.078125,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2690.46875,
+      "bottom": 2734.46875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2767.46875,
+      "bottom": 2790.46875,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1906.75,
+      "bottom": 1950.75,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict the three FP32 sums without host rounding, then run.",
+    "disclosure": false,
+    "selectedTask": "original",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "jumpTaskY": 185.171875,
+    "actualCaseVisible": true
+  }
+]
