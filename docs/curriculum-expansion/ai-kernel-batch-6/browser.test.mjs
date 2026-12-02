@@ -74,7 +74,50 @@ test("E149 staged programs: actual WASM and independent correctness", {timeout: 
   const editor=page.getByRole("textbox",{name:"Python program source"});
   await editor.waitFor();
   const seenRunIds = new Set();
-  for (const fixture of selectedCases) {
+  let pending = selectedCases;
+  // Optional exact-source continuation after the archived 8/20 success prefix.
+  // Never manufacture new runs for reused evidence or skip on a changed source.
+  if (process.env.E149_PRIOR_RUNS) {
+    const raw = await readFile(process.env.E149_PRIOR_RUNS,"utf8");
+    const hash = digest(raw);
+    assert.equal(hash,"05f77cea1612a3ca590800f64a8ae80b370ce1e52715d352bb178ef5cce054c1","immutable prior raw ledger");
+    const prior = raw.trim().split("\n").map(JSON.parse);
+    assert.equal(prior.length,9);
+    assert.equal(prior[8].id,"attention--worked");
+    assert.equal(prior[8].passed,false);
+    assert.match(prior[8].stdout,/device math function \(exp\) needs NVIDIA libdevice/);
+    const reused=[];
+    for (const [i,fixture] of selectedCases.slice(0,8).entries()) {
+      const row=prior[i],id=fixture.lab+"--"+fixture.id,sourceHash=digest(program(fixture));
+      const {oracle,observed}=expected(fixture);
+      assert.ok(["mma","gemm"].includes(fixture.lab));
+      assert.equal(row.id,id);
+      assert.equal(row.passed,true);
+      assert.equal(row.status,"Ran in GPGPU-Sim.");
+      assert.equal(row.displayStatus,row.status);
+      assert.equal(row.displayStdout,row.stdout);
+      for(const field of ["sourceSHA256","submittedSourceSHA256","resultSourceSHA256"])assert.equal(row[field],sourceHash,id+" byte-identical source");
+      assert.equal(row.caseId,caseId);
+      assert.equal(row.resultCaseId,caseId);
+      assert.ok(typeof row.runId==="string"&&row.runId&&!seenRunIds.has(row.runId));
+      assert.equal(row.launchReport.runId,row.runId);
+      assert.equal(row.launchReport.version,1);
+      assert.deepEqual(row.launchReport.launches,expectedLaunches(fixture));
+      assert.deepEqual(parse(row.stdout,Object.keys(observed)),row.actual);
+      assert.ok(close(row.actual,observed));
+      assert.equal(close(row.actual,oracle),!fixture.counterexample);
+      assert.equal(row.ptxPanelMatches,true);
+      seenRunIds.add(row.runId);
+      reused.push({id,sourceSHA256:sourceHash,runId:row.runId});
+    }
+    await writeFile(resolve(outdir,"reused-prefix.json"),JSON.stringify({
+      previousHead:"3043d59acfa1bcb027f57709e6d99a410318c668",
+      rawEvidenceCommit:"a90079584082177b04ce2e63740273c8a816525e",rawSHA256:hash,
+      classification:"Earlier actual executions verified byte-identical; not fresh runs",reused
+    },null,2)+"\n",{flag:"wx"});
+    pending=selectedCases.slice(8);
+  }
+  for (const fixture of pending) {
     const source = program(fixture);
     const {oracle, observed}=expected(fixture);
     const id=fixture.lab+"--"+fixture.id;
@@ -141,6 +184,10 @@ test("E149 staged programs: actual WASM and independent correctness", {timeout: 
         row.passed=false;continue;
       }
       assert.equal(row.status,"Ran in GPGPU-Sim.",id+"\n"+row.stdout);
+      if(["attention","kv-cache"].includes(fixture.lab)){
+        assert.ok(row.ptxStoredAvailable&&row.ptxPanelMatches,id+" exact current PTX required");
+        assert.match(result.ptx,/\bex2\.approx(?:\.ftz)?\.f32\b/,id+" actual single-precision exponential instruction");
+      }
       row.actual=parse(row.stdout,Object.keys(observed));
       assert.ok(row.launchReport,id+" launch metadata unavailable; stop and retain raw result");
       assert.equal(row.launchReport.runId,row.runId,id+" launch run identity");
