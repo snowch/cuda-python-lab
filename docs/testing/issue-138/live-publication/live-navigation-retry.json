@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "mastery-rectangular",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796220760619#lesson/mastery-rectangular",
+    "release": "07a462b04907de2e7d4aeccbb5e2a23a51f2d0088f38a3f622ee83ccdfe6f185",
+    "title": "Own a rectangular output cell"
+  },
+  {
+    "slug": "mastery-adversarial",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796220760619#lesson/mastery-adversarial",
+    "release": "07a462b04907de2e7d4aeccbb5e2a23a51f2d0088f38a3f622ee83ccdfe6f185",
+    "title": "Design a test that exposes a missing write"
+  },
+  {
+    "slug": "mastery-volume",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796220760619#lesson/mastery-volume",
+    "release": "07a462b04907de2e7d4aeccbb5e2a23a51f2d0088f38a3f622ee83ccdfe6f185",
+    "title": "Own a cell in a three-dimensional volume"
+  },
+  {
+    "slug": "mastery-scatter",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796220760619#lesson/mastery-scatter",
+    "release": "07a462b04907de2e7d4aeccbb5e2a23a51f2d0088f38a3f622ee83ccdfe6f185",
+    "title": "Sum contributions into destination bins"
+  },
+  {
+    "slug": "mastery-block-choice",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796220760619#lesson/mastery-block-choice",
+    "release": "07a462b04907de2e7d4aeccbb5e2a23a51f2d0088f38a3f622ee83ccdfe6f185",
+    "title": "Choose a block width and reason about resource limits"
+  },
+  {
+    "slug": "mastery-hierarchical-reduction",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796220760619#lesson/mastery-hierarchical-reduction",
+    "release": "07a462b04907de2e7d4aeccbb5e2a23a51f2d0088f38a3f622ee83ccdfe6f185",
+    "title": "Combine partial block sums"
+  },
+  {
+    "slug": "mastery-stable-compaction",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796220760619#lesson/mastery-stable-compaction",
+    "release": "07a462b04907de2e7d4aeccbb5e2a23a51f2d0088f38a3f622ee83ccdfe6f185",
+    "title": "Compact kept values in their original order"
+  }
+]
