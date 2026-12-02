@@ -268,7 +268,7 @@ function showCourse() {
         </ol>
       </section>`).join("")}
     </div>
-    <p class="credit">Four independent-practice labs are available. Block choice, hierarchical reduction and stable compaction remain staged; the future five-part roadmap is not yet deployed.</p>
+    <p class="credit">Five independent-practice labs are available. Hierarchical reduction and stable compaction remain staged; the future five-part roadmap is not yet deployed.</p>
     <p class="credit"><a href="#compiler">Optional GPU lab · What happens at the first launch?</a></p>
     <p class="credit">Inspired by the predict, run, and explain activities in <a href="https://snowch.github.io/cuda-cpp-lab/v2/">CUDA C++ Lab</a>.</p>
   </div>`;

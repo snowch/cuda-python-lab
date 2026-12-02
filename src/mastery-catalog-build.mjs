@@ -41,7 +41,15 @@ const details={
     explain:'Conservation compares the sum of input contributions with the sum of the bins. Equal totals alone cannot prove that the contributions reached the correct bins; compare each bin with its independently grouped reference.',
     sourceTarget:'def scatter(',batch:2,
   },
-
+  'block-choice':{
+    title:'Choose a block width and reason about resource limits',
+    summary:'Compare actual covering launches, then calculate hypothetical whole-block admission bounds.',
+    intro:['A block is a group of threads, not a streaming multiprocessor (SM). CUDA groups threads in warps of 32 lanes. A partial warp still needs a warp slot. A ceiling launch rounds the number of blocks up to cover an input; extra threads must skip their work under a bounds guard.'],
+    prerequisites:['vector-add','divergence','mastery-volume'],
+    labels:{'worked-32':'Worked · 70 values, width 32','compare-64':'Compare · 70 values, width 64','held-out-129':'Independent · 129 values, choose width','omit-final-block':'Guided · omit the final block'},
+    explain:'Different launch widths can produce the same output. Resource budgets constrain simultaneous resident blocks; actual placement, occupancy, and speed need other evidence. The hypothetical worksheet is not a measurement of this map kernel.',
+    sourceTarget:'def map_values(',batch:3,
+  },
 };
 function blank(source){
   // Preserve accepted imports, signatures, input and host, replacing every body.
