@@ -1,0 +1,10 @@
+✔ A vanished persisted job cannot leave an overlapping native download on retry (5377.918598ms)
+ℹ Chromium 156.0.8078.79
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5683.397062

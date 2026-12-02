@@ -1,0 +1,43 @@
+✔ Slow progressing large foreground video is not aborted and reports received versus verified (37671.348247ms)
+ℹ Chromium 156.0.8078.79
+✔ Foreground headers pauses explicitly, retains verified files and resumes (20109.669961ms)
+ℹ Chromium 156.0.8078.79
+✔ Foreground body pauses explicitly, retains verified files and resumes (19735.234285ms)
+ℹ Chromium 156.0.8078.79
+✔ Foreground disconnect pauses explicitly, retains verified files and resumes (5162.798806ms)
+ℹ Chromium 156.0.8078.79
+✔ Foreground hash pauses explicitly, retains verified files and resumes (3810.845011ms)
+ℹ Chromium 156.0.8078.79
+✔ Actual native stalled headers recover with no page progress events, close/reopen and exact-ID retry (25193.408259ms)
+ℹ Chromium 156.0.8078.79
+✖ Stale missing native job is recovered on reload; cancel/retry uses exact job IDs (2488.261035ms)
+ℹ Chromium 156.0.8078.79
+✔ Actual quota refusal preserves verified files and learner work; freeing space enables retry (5453.637645ms)
+ℹ Chromium 156.0.8078.79
+ℹ tests 8
+ℹ suites 0
+ℹ pass 7
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 120069.035572
+
+✖ failing tests:
+
+test at tests/download-recovery.test.mjs:184:1
+✖ Stale missing native job is recovered on reload; cancel/retry uses exact job IDs (2488.261035ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /no longer available/. Input:
+  
+  ''
+  
+      at TestContext.<anonymous> (file:///workspace/cuda-139/tests/download-recovery.test.mjs:199:45)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: /no longer available/,
+    operator: 'match',
+    diff: 'simple'
+  }

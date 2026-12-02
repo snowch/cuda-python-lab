@@ -1,0 +1,90 @@
+✖ Slow progressing large foreground video is not aborted and reports received versus verified (476.401243ms)
+ℹ Chromium 156.0.8078.79
+✖ Foreground headers pauses explicitly, retains verified files and resumes (327.840459ms)
+ℹ Chromium 156.0.8078.79
+✖ Foreground body pauses explicitly, retains verified files and resumes (359.460886ms)
+ℹ Chromium 156.0.8078.79
+✖ Foreground disconnect pauses explicitly, retains verified files and resumes (356.20908ms)
+ℹ Chromium 156.0.8078.79
+✖ Foreground hash pauses explicitly, retains verified files and resumes (346.670401ms)
+ℹ Chromium 156.0.8078.79
+✖ Actual native stalled headers recover with no page progress events, close/reopen and exact-ID retry (351.448234ms)
+ℹ Chromium 156.0.8078.79
+✖ Stale missing native job is recovered on reload; cancel/retry uses exact job IDs (341.086478ms)
+ℹ Chromium 156.0.8078.79
+✖ Actual quota refusal preserves verified files and learner work; freeing space enables retry (397.867937ms)
+ℹ Chromium 156.0.8078.79
+ℹ tests 8
+ℹ suites 0
+ℹ pass 0
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3287.870316
+
+✖ failing tests:
+
+test at tests/download-recovery.test.mjs:132:1
+✖ Slow progressing large foreground video is not aborted and reports received versus verified (476.401243ms)
+  TypeError [Error]: URL is not a constructor
+      at Server.<anonymous> (file:///workspace/cuda-139/tests/download-recovery.test.mjs:20:16)
+      at Server.emit (node:events:514:28)
+      at parserOnIncoming (node:_http_server:1293:12)
+      at HTTPParser.parserOnHeadersComplete (node:_http_common:125:17)
+
+test at tests/download-recovery.test.mjs:146:59
+✖ Foreground headers pauses explicitly, retains verified files and resumes (327.840459ms)
+  TypeError [Error]: URL is not a constructor
+      at Server.<anonymous> (file:///workspace/cuda-139/tests/download-recovery.test.mjs:20:16)
+      at Server.emit (node:events:514:28)
+      at parserOnIncoming (node:_http_server:1293:12)
+      at HTTPParser.parserOnHeadersComplete (node:_http_common:125:17)
+
+test at tests/download-recovery.test.mjs:146:59
+✖ Foreground body pauses explicitly, retains verified files and resumes (359.460886ms)
+  TypeError [Error]: URL is not a constructor
+      at Server.<anonymous> (file:///workspace/cuda-139/tests/download-recovery.test.mjs:20:16)
+      at Server.emit (node:events:514:28)
+      at parserOnIncoming (node:_http_server:1293:12)
+      at HTTPParser.parserOnHeadersComplete (node:_http_common:125:17)
+
+test at tests/download-recovery.test.mjs:146:59
+✖ Foreground disconnect pauses explicitly, retains verified files and resumes (356.20908ms)
+  TypeError [Error]: URL is not a constructor
+      at Server.<anonymous> (file:///workspace/cuda-139/tests/download-recovery.test.mjs:20:16)
+      at Server.emit (node:events:514:28)
+      at parserOnIncoming (node:_http_server:1293:12)
+      at HTTPParser.parserOnHeadersComplete (node:_http_common:125:17)
+
+test at tests/download-recovery.test.mjs:146:59
+✖ Foreground hash pauses explicitly, retains verified files and resumes (346.670401ms)
+  TypeError [Error]: URL is not a constructor
+      at Server.<anonymous> (file:///workspace/cuda-139/tests/download-recovery.test.mjs:20:16)
+      at Server.emit (node:events:514:28)
+      at parserOnIncoming (node:_http_server:1293:12)
+      at HTTPParser.parserOnHeadersComplete (node:_http_common:125:17)
+
+test at tests/download-recovery.test.mjs:164:1
+✖ Actual native stalled headers recover with no page progress events, close/reopen and exact-ID retry (351.448234ms)
+  TypeError [Error]: URL is not a constructor
+      at Server.<anonymous> (file:///workspace/cuda-139/tests/download-recovery.test.mjs:20:16)
+      at Server.emit (node:events:514:28)
+      at parserOnIncoming (node:_http_server:1293:12)
+      at HTTPParser.parserOnHeadersComplete (node:_http_common:125:17)
+
+test at tests/download-recovery.test.mjs:184:1
+✖ Stale missing native job is recovered on reload; cancel/retry uses exact job IDs (341.086478ms)
+  TypeError [Error]: URL is not a constructor
+      at Server.<anonymous> (file:///workspace/cuda-139/tests/download-recovery.test.mjs:20:16)
+      at Server.emit (node:events:514:28)
+      at parserOnIncoming (node:_http_server:1293:12)
+      at HTTPParser.parserOnHeadersComplete (node:_http_common:125:17)
+
+test at tests/download-recovery.test.mjs:203:1
+✖ Actual quota refusal preserves verified files and learner work; freeing space enables retry (397.867937ms)
+  TypeError [Error]: URL is not a constructor
+      at Server.<anonymous> (file:///workspace/cuda-139/tests/download-recovery.test.mjs:20:16)
+      at Server.emit (node:events:514:28)
+      at parserOnIncoming (node:_http_server:1293:12)
+      at HTTPParser.parserOnHeadersComplete (node:_http_common:125:17)

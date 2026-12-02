@@ -1,0 +1,359 @@
+{
+  "foreground-body": {
+    "browser": "156.0.8078.79",
+    "hasNative": false,
+    "completion_ms": 19052,
+    "verified_bytes": 57706791,
+    "cache_entries": 167,
+    "offline_prediction": "Saved learner work foreground-body",
+    "offline_release": "33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af",
+    "first_pause": {
+      "t": 16666,
+      "status": "Download paused",
+      "reason": "No new file bytes arrived for 15 seconds. Verified files are kept; resume the download.",
+      "progress": "1.2 MB of 57.7 MB verified",
+      "action": "Resume download in this tab"
+    },
+    "video_requests": [
+      {
+        "t": 1402,
+        "path": "releases/33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af/media/coalescing/walkthrough.mp4",
+        "bytes": 2288846,
+        "fault": "body",
+        "event": "request"
+      },
+      {
+        "t": 16975,
+        "path": "releases/33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af/media/coalescing/walkthrough.mp4",
+        "bytes": 2288846,
+        "fault": null,
+        "event": "request"
+      }
+    ],
+    "video_chunk_count": 1,
+    "video_chunk_first": {
+      "t": 1403,
+      "path": "releases/33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af/media/coalescing/walkthrough.mp4",
+      "event": "bytes",
+      "sent": 65536
+    },
+    "video_chunk_last": {
+      "t": 1403,
+      "path": "releases/33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af/media/coalescing/walkthrough.mp4",
+      "event": "bytes",
+      "sent": 65536
+    },
+    "video_chunk_span_ms": 0
+  },
+  "foreground-disconnect": {
+    "browser": "156.0.8078.79",
+    "hasNative": false,
+    "completion_ms": 3737,
+    "verified_bytes": 57706791,
+    "cache_entries": 167,
+    "offline_prediction": "Saved learner work foreground-disconnect",
+    "offline_release": "33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af",
+    "first_pause": {
+      "t": 1817,
+      "status": "Download paused",
+      "reason": "Connection interrupted. Verified files are kept; reconnect and resume.",
+      "progress": "1.2 MB of 57.7 MB verified",
+      "action": "Resume download in this tab"
+    },
+    "video_requests": [
+      {
+        "t": 1353,
+        "path": "releases/33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af/media/coalescing/walkthrough.mp4",
+        "bytes": 2288846,
+        "fault": "disconnect",
+        "event": "request"
+      },
+      {
+        "t": 2136,
+        "path": "releases/33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af/media/coalescing/walkthrough.mp4",
+        "bytes": 2288846,
+        "fault": null,
+        "event": "request"
+      }
+    ],
+    "video_chunk_count": 1,
+    "video_chunk_first": {
+      "t": 1353,
+      "path": "releases/33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af/media/coalescing/walkthrough.mp4",
+      "event": "bytes",
+      "sent": 65536
+    },
+    "video_chunk_last": {
+      "t": 1353,
+      "path": "releases/33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af/media/coalescing/walkthrough.mp4",
+      "event": "bytes",
+      "sent": 65536
+    },
+    "video_chunk_span_ms": 0
+  },
+  "foreground-hash": {
+    "browser": "156.0.8078.79",
+    "hasNative": false,
+    "completion_ms": 4327,
+    "verified_bytes": 57706791,
+    "cache_entries": 167,
+    "offline_prediction": "Saved learner work foreground-hash",
+    "offline_release": "33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af",
+    "first_pause": {
+      "t": 1837,
+      "status": "Download paused",
+      "reason": "A downloaded file did not match the release. Retry after deployment finishes.",
+      "progress": "1.2 MB of 57.7 MB verified",
+      "action": "Resume download in this tab"
+    },
+    "video_requests": [
+      {
+        "t": 1337,
+        "path": "releases/33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af/media/coalescing/walkthrough.mp4",
+        "bytes": 2288846,
+        "fault": "hash",
+        "event": "request"
+      },
+      {
+        "t": 2743,
+        "path": "releases/33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af/media/coalescing/walkthrough.mp4",
+        "bytes": 2288846,
+        "fault": null,
+        "event": "request"
+      }
+    ],
+    "video_chunk_count": 0,
+    "video_chunk_first": null,
+    "video_chunk_last": null,
+    "video_chunk_span_ms": null
+  },
+  "foreground-headers": {
+    "browser": "156.0.8078.79",
+    "hasNative": false,
+    "completion_ms": 18792,
+    "verified_bytes": 57706791,
+    "cache_entries": 167,
+    "offline_prediction": "Saved learner work foreground-headers",
+    "offline_release": "33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af",
+    "first_pause": {
+      "t": 16401,
+      "status": "Download paused",
+      "reason": "No new file bytes arrived for 15 seconds. Verified files are kept; resume the download.",
+      "progress": "1.2 MB of 57.7 MB verified",
+      "action": "Resume download in this tab"
+    },
+    "video_requests": [
+      {
+        "t": 1270,
+        "path": "releases/33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af/media/coalescing/walkthrough.mp4",
+        "bytes": 2288846,
+        "fault": "headers",
+        "event": "request"
+      },
+      {
+        "t": 16711,
+        "path": "releases/33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af/media/coalescing/walkthrough.mp4",
+        "bytes": 2288846,
+        "fault": null,
+        "event": "request"
+      }
+    ],
+    "video_chunk_count": 0,
+    "video_chunk_first": null,
+    "video_chunk_last": null,
+    "video_chunk_span_ms": null
+  },
+  "native-slow": {
+    "browser": "156.0.8078.79",
+    "hasNative": true,
+    "completion_ms": 38388,
+    "verified_bytes": 57706791,
+    "cache_entries": 167,
+    "offline_prediction": "Saved learner work native-slow",
+    "offline_release": "33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af",
+    "first_pause": null,
+    "video_requests": [
+      {
+        "t": 3080,
+        "path": "releases/33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af/media/coalescing/walkthrough.mp4",
+        "bytes": 2288846,
+        "fault": "slow",
+        "event": "request"
+      }
+    ],
+    "video_chunk_count": 35,
+    "video_chunk_first": {
+      "t": 3081,
+      "path": "releases/33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af/media/coalescing/walkthrough.mp4",
+      "event": "bytes",
+      "sent": 65536
+    },
+    "video_chunk_last": {
+      "t": 37090,
+      "path": "releases/33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af/media/coalescing/walkthrough.mp4",
+      "event": "bytes",
+      "sent": 2288846
+    },
+    "video_chunk_span_ms": 34009
+  },
+  "native-stall-reopen": {
+    "browser": "156.0.8078.79",
+    "hasNative": true,
+    "completion_ms": 58099,
+    "verified_bytes": 57706791,
+    "cache_entries": 167,
+    "offline_prediction": "Saved learner work native-stall-reopen",
+    "offline_release": "33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af",
+    "first_pause": {
+      "t": 21699,
+      "status": "Download paused",
+      "reason": "No new download bytes arrived for 20 seconds. Verified files are kept; resume in this tab.",
+      "progress": "1.4 MB of 57.7 MB verified",
+      "action": "Resume download in this tab"
+    },
+    "video_requests": [
+      {
+        "t": 22110,
+        "path": "releases/33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af/media/coalescing/walkthrough.mp4",
+        "bytes": 2288846,
+        "fault": "slow",
+        "event": "request"
+      }
+    ],
+    "video_chunk_count": 35,
+    "video_chunk_first": {
+      "t": 22110,
+      "path": "releases/33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af/media/coalescing/walkthrough.mp4",
+      "event": "bytes",
+      "sent": 65536
+    },
+    "video_chunk_last": {
+      "t": 56136,
+      "path": "releases/33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af/media/coalescing/walkthrough.mp4",
+      "event": "bytes",
+      "sent": 2288846
+    },
+    "video_chunk_span_ms": 34026
+  },
+  "orphan-native-record": {
+    "browser": "156.0.8078.79",
+    "hasNative": true,
+    "completion_ms": 3905,
+    "verified_bytes": 57706791,
+    "cache_entries": 167,
+    "offline_prediction": "Saved learner work orphan-native-record",
+    "offline_release": "33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af",
+    "first_pause": null,
+    "video_requests": [
+      {
+        "t": 2516,
+        "path": "releases/33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af/media/coalescing/walkthrough.mp4",
+        "bytes": 2288846,
+        "fault": null,
+        "event": "request"
+      }
+    ],
+    "video_chunk_count": 0,
+    "video_chunk_first": null,
+    "video_chunk_last": null,
+    "video_chunk_span_ms": null
+  },
+  "quota": {
+    "browser": "156.0.8078.79",
+    "hasNative": false,
+    "completion_ms": 3945,
+    "verified_bytes": 57706791,
+    "cache_entries": 167,
+    "offline_prediction": "Saved learner work quota",
+    "offline_release": "33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af",
+    "first_pause": {
+      "t": 2069,
+      "status": "Download paused",
+      "reason": "Browser storage is full. Free space and resume the download.",
+      "progress": "1.2 MB of 57.7 MB verified",
+      "action": "Resume download in this tab"
+    },
+    "video_requests": [
+      {
+        "t": 1525,
+        "path": "releases/33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af/media/coalescing/walkthrough.mp4",
+        "bytes": 2288846,
+        "fault": null,
+        "event": "request"
+      },
+      {
+        "t": 2348,
+        "path": "releases/33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af/media/coalescing/walkthrough.mp4",
+        "bytes": 2288846,
+        "fault": null,
+        "event": "request"
+      }
+    ],
+    "video_chunk_count": 0,
+    "video_chunk_first": null,
+    "video_chunk_last": null,
+    "video_chunk_span_ms": null
+  },
+  "slow-foreground": {
+    "browser": "156.0.8078.79",
+    "hasNative": false,
+    "completion_ms": 37756,
+    "verified_bytes": 57706791,
+    "cache_entries": 167,
+    "offline_prediction": "Saved learner work slow-foreground",
+    "offline_release": "33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af",
+    "first_pause": null,
+    "video_requests": [
+      {
+        "t": 1546,
+        "path": "releases/33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af/media/coalescing/walkthrough.mp4",
+        "bytes": 2288846,
+        "fault": "slow",
+        "event": "request"
+      }
+    ],
+    "video_chunk_count": 35,
+    "video_chunk_first": {
+      "t": 1546,
+      "path": "releases/33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af/media/coalescing/walkthrough.mp4",
+      "event": "bytes",
+      "sent": 65536
+    },
+    "video_chunk_last": {
+      "t": 35731,
+      "path": "releases/33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af/media/coalescing/walkthrough.mp4",
+      "event": "bytes",
+      "sent": 2288846
+    },
+    "video_chunk_span_ms": 34185
+  },
+  "stale-native-record": {
+    "browser": "156.0.8078.79",
+    "hasNative": true,
+    "completion_ms": 4909,
+    "verified_bytes": 57706791,
+    "cache_entries": 167,
+    "offline_prediction": "Saved learner work stale-native-record",
+    "offline_release": "33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af",
+    "first_pause": {
+      "t": 2479,
+      "status": "Download paused",
+      "reason": "The browser download is no longer available. Verified files are kept; resume in this tab.",
+      "progress": "1.4 MB of 57.7 MB verified",
+      "action": "Resume download in this tab"
+    },
+    "video_requests": [
+      {
+        "t": 2923,
+        "path": "releases/33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af/media/coalescing/walkthrough.mp4",
+        "bytes": 2288846,
+        "fault": null,
+        "event": "request"
+      }
+    ],
+    "video_chunk_count": 0,
+    "video_chunk_first": null,
+    "video_chunk_last": null,
+    "video_chunk_span_ms": null
+  }
+}

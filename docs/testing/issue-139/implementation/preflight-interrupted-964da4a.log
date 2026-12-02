@@ -1,0 +1,222 @@
+
+> cuda-python-lab@0.1.0 test
+> npm run build && node --test --test-concurrency=1 --test-timeout=180000 tests/deployment-assets.test.mjs tests/shared-style.test.mjs tests/code-runner.test.mjs tests/offline.test.mjs tests/browser.test.mjs tests/lifecycle.test.mjs tests/learner-work.test.mjs tests/workbench.test.mjs tests/thread-map.test.mjs tests/inspector.test.mjs tests/launch-observation.test.mjs tests/execution-timeline.test.mjs tests/grid-stride.test.mjs tests/first-value-connectors.test.mjs tests/transfer-trace.test.mjs tests/coalescing.test.mjs tests/lesson-interactions.test.mjs tests/divergence.test.mjs tests/reduction.test.mjs tests/histogram.test.mjs tests/scan.test.mjs tests/tiled-transpose.test.mjs tests/matmul.test.mjs tests/softmax.test.mjs tests/gather.test.mjs tests/stencil.test.mjs tests/precision.test.mjs tests/sync-debug.test.mjs tests/lesson-batch-one.test.mjs tests/lesson-batch-two.test.mjs tests/lesson-batch-three.test.mjs tests/lesson-batch-four.test.mjs tests/mastery-pilot.test.mjs tests/mastery-extension.test.mjs tests/download-recovery.test.mjs
+
+
+> cuda-python-lab@0.1.0 build
+> node scripts/build.mjs
+
+Built 17 core lessons and 5 independent practice labs in /workspace/cuda-139/dist/
+✔ course location shares the outline row across routes, sizes and themes (10849.29265ms)
+ℹ Browser: 156.0.8078.79
+✔ every case exports a CUDA notebook containing its complete program (14243.791844ms)
+ℹ Browser: 156.0.8078.79
+✔ the full first program is keyboard accessible and edits reach both exports (1442.524921ms)
+ℹ Browser: 156.0.8078.79
+✔ notebook and whole-work backup preserve independent and shared programs (2044.493327ms)
+ℹ Browser: 156.0.8078.79
+✔ case changes preserve the shared kernel and the host draft for each case (2301.590234ms)
+ℹ Browser: 156.0.8078.79
+✔ kernel-only drafts reopen with main and can still be restored (1968.810348ms)
+ℹ Browser: 156.0.8078.79
+✔ architecture walkthroughs play with captions and expose transcripts by keyboard (7498.025126ms)
+ℹ Browser: 156.0.8078.79
+✔ the GPU appendix gives notebook setup, investigations and the occupancy worksheet (1218.781836ms)
+ℹ Browser: 156.0.8078.79
+✔ optional compiler lab exports an MLIR notebook and names the quantities to compare (972.124705ms)
+ℹ Browser: 156.0.8078.79
+✔ row-major offsets and aligned versus shifted sectors (1.575774ms)
+✔ transpose warp groups with actual block width, pitches and edge guard (0.519486ms)
+✔ complete printed values and original slice match independent CPU oracle (0.870477ms)
+✔ actual output probes and notebook questions distinguish starter, slice, custom and analytical reasoning (24.148127ms)
+✔ accessible model controls, case independence, prediction and real simulator interpretation (11597.60191ms)
+ℹ Browser: 156.0.8078.79
+✔ reuses one worker across clients, while messages/results belong to each current run (2.498048ms)
+✔ idle release counts from completion and never interrupts a running job (0.389771ms)
+✔ explicit stop cancels the owner, ignores late replies and allows a fresh worker (0.352925ms)
+✔ timeout and crashes release memory and next run can start again (0.355479ms)
+✔ a second client cannot replace the busy job, and detaching another client cannot cancel it (0.219974ms)
+✔ manual startup prepares without running code, and compile errors keep the toolchain ready (0.299915ms)
+✔ Compile during manual startup waits, then runs automatically on the same worker (0.318313ms)
+✔ stopping or detaching a queued compile cancels startup without running that code (0.261427ms)
+✔ startup errors reach the queued compile without leaving an editor waiting (0.306285ms)
+✔ default idle policy is thirty minutes and settings keep the last completion as the deadline origin (0.487339ms)
+✔ shortening an expired idle policy releases memory; changing it during a run does not interrupt code (0.230419ms)
+✔ telemetry updates allocation without completing a job; elapsed time includes queued startup and survives memory release (0.357612ms)
+✔ Python program errors keep the toolchain and do not count as completed runs (0.242779ms)
+✔ only infrastructure download failures emit runtime recovery (0.349309ms)
+✔ a worker import failure during startup opens infrastructure recovery (1.091685ms)
+✔ unchanged builds keep compiler and GPU archive bytes stable across build times (2918.124124ms)
+✔ retention verifies prior bytes, keeps a bounded history and rejects corruption (114.5401ms)
+✔ an open lesson runs after deployment; an expired runtime recovers without losing 43 or the prior result (28375.013859ms)
+ℹ Browser: 156.0.8078.79
+✔ equal signed multisets, all lane memberships, full warps, masks and output values (2.725846ms)
+
+Interrupted while running:
+
+⚠ tests/divergence.test.mjs (tests/divergence.test.mjs:1:1)
+✖ tests/divergence.test.mjs (3428.356174ms)
+✖ tests/download-recovery.test.mjs
+✖ tests/execution-timeline.test.mjs
+✖ tests/first-value-connectors.test.mjs
+✖ tests/gather.test.mjs
+✖ tests/grid-stride.test.mjs
+✖ tests/histogram.test.mjs
+✖ tests/inspector.test.mjs
+✖ tests/launch-observation.test.mjs
+✖ tests/learner-work.test.mjs
+✖ tests/lesson-batch-four.test.mjs
+✖ tests/lesson-batch-one.test.mjs
+✖ tests/lesson-batch-three.test.mjs
+✖ tests/lesson-batch-two.test.mjs
+✖ tests/lesson-interactions.test.mjs
+✖ tests/lifecycle.test.mjs
+✖ tests/mastery-extension.test.mjs
+✖ tests/mastery-pilot.test.mjs
+✖ tests/matmul.test.mjs
+✖ tests/offline.test.mjs
+✖ tests/precision.test.mjs
+✖ tests/reduction.test.mjs
+✖ tests/scan.test.mjs
+✖ tests/shared-style.test.mjs
+✖ tests/softmax.test.mjs
+✖ tests/stencil.test.mjs
+✖ tests/sync-debug.test.mjs
+✖ tests/thread-map.test.mjs
+✖ tests/tiled-transpose.test.mjs
+✖ tests/transfer-trace.test.mjs
+✖ tests/workbench.test.mjs
+ℹ tests 64
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 31
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 90215.19725
+
+✖ failing tests:
+
+test at tests/divergence.test.mjs:1:1
+✖ tests/divergence.test.mjs (3428.356174ms)
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/download-recovery.test.mjs:1:1
+✖ tests/download-recovery.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/execution-timeline.test.mjs:1:1
+✖ tests/execution-timeline.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/first-value-connectors.test.mjs:1:1
+✖ tests/first-value-connectors.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/gather.test.mjs:1:1
+✖ tests/gather.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/grid-stride.test.mjs:1:1
+✖ tests/grid-stride.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/histogram.test.mjs:1:1
+✖ tests/histogram.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/inspector.test.mjs:1:1
+✖ tests/inspector.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/launch-observation.test.mjs:1:1
+✖ tests/launch-observation.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/learner-work.test.mjs:1:1
+✖ tests/learner-work.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/lesson-batch-four.test.mjs:1:1
+✖ tests/lesson-batch-four.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/lesson-batch-one.test.mjs:1:1
+✖ tests/lesson-batch-one.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/lesson-batch-three.test.mjs:1:1
+✖ tests/lesson-batch-three.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/lesson-batch-two.test.mjs:1:1
+✖ tests/lesson-batch-two.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/lesson-interactions.test.mjs:1:1
+✖ tests/lesson-interactions.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/lifecycle.test.mjs:1:1
+✖ tests/lifecycle.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/mastery-extension.test.mjs:1:1
+✖ tests/mastery-extension.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/mastery-pilot.test.mjs:1:1
+✖ tests/mastery-pilot.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/matmul.test.mjs:1:1
+✖ tests/matmul.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/offline.test.mjs:1:1
+✖ tests/offline.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/precision.test.mjs:1:1
+✖ tests/precision.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/reduction.test.mjs:1:1
+✖ tests/reduction.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/scan.test.mjs:1:1
+✖ tests/scan.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/shared-style.test.mjs:1:1
+✖ tests/shared-style.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/softmax.test.mjs:1:1
+✖ tests/softmax.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/stencil.test.mjs:1:1
+✖ tests/stencil.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/sync-debug.test.mjs:1:1
+✖ tests/sync-debug.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/thread-map.test.mjs:1:1
+✖ tests/thread-map.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/tiled-transpose.test.mjs:1:1
+✖ tests/tiled-transpose.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/transfer-trace.test.mjs:1:1
+✖ tests/transfer-trace.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/workbench.test.mjs:1:1
+✖ tests/workbench.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
