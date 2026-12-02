@@ -178,12 +178,12 @@ export const masteryPractical=slug=>`<ol class="mastery-instructions">
   <li>${rectangular(slug)?'Choose Guided · floor division. Make the named launch edit and predict the missing column. The remaining sentinel values show the uncovered cells.':'Choose each guided case in turn: under-launch with zeros, under-launch with a sentinel, then repeated atomic visits. Try a different signed INPUT in the masked case to expose a missing write without the sentinel.'}</li>
   <li>Choose an Independent case. Start with blank kernels, make your own submission and run it. After an attempt, a hint and teach-back question become available. Reading completion is separate from passing a case.</li>
 </ol>`;
-export const masteryConsole=`<section id="mastery-feedback" aria-labelledby="mastery-feedback-title">
+export const masteryConsole=slug=>`<section id="mastery-feedback" aria-labelledby="mastery-feedback-title">
   <h3 id="mastery-feedback-title">Practice feedback</h3>
   <p id="mastery-verdict" role="status">Run the current program to compare its result.</p>
   <div id="mastery-observed" hidden><h4>Observed launches · GPGPU-Sim</h4><ol id="mastery-launches"></ol></div>
   <div id="mastery-result-table" class="table-scroll" tabindex="0" role="region" aria-label="Expected and observed practice results" hidden><table><thead><tr><th scope="col">Index</th><th scope="col">Expected value</th><th scope="col">Actual value</th><th scope="col" id="mastery-expected-visits">Expected visits</th><th scope="col" id="mastery-actual-visits">Actual visits</th></tr></thead><tbody id="mastery-result-rows"></tbody></table></div>
-  <details id="mastery-hint" hidden><summary>Hint and teach-back</summary><p>Check the global index against every applicable dimension before accessing an array. For the separate diagnostic, use the total launched thread count as the stride. Explain why one matching output cannot establish coverage or race freedom.</p></details>
+  <details id="mastery-hint" hidden><summary>Hint and teach-back</summary><p>${rectangular(slug)?'Use cuda.grid(2) to obtain two coordinates. Guard both axes before reading or writing. Explain why floor division can leave a column untouched even when the guard is correct.':'Guard each global index before the output write. Use the total launched thread count as the diagnostic stride. Explain why a matching output with zeros can hide missing writes, and why the separate diagnostic cannot prove race freedom.'}</p></details>
 </section>`;
 export function mountMastery({find,slug,fixture,source,runState}){
   const matrix=rectangular(slug);
@@ -257,8 +257,8 @@ export function masteryNotebook({lesson,source,fixture,runtime}){
   const code=text=>({cell_type:'code',metadata:{},source:text,execution_count:null,outputs:[]});
   return {nbformat:4,nbformat_minor:2,metadata:{kernelspec:{display_name:'Python 3',language:'python',name:'python3'},language_info:{name:'python'},accelerator:'GPU',
     cuda_lab:{case:fixture.id,practice:fixture.challenge?'independent':'worked-guided'}},
-    cells:[markdown(`# ${lesson.title}\n\nCurrent exported case: ${fixture.label}. Predict from the exact Python below. Browser assessment is based on the current executed program, and this optional native notebook does not certify it. Use a supported NVIDIA environment; review the read-only preflight first.`),
-      code(runtime.trimEnd()+'\n\nNATIVE_READY = lab_preflight()'),
+    cells:[markdown(`# ${lesson.title}\n\nCurrent exported case: ${fixture.label}. Predict from the exact Python below. Browser assessment is based on the current executed program, and this optional native notebook does not certify it. Use the pinned Numba-CUDA-MLIR 0.6.0 / CUDA 12 environment described in the course GPU appendix. Review the read-only preflight first.`),
+      code(runtime.trimEnd()+'\n\nNATIVE_READY = lab_preflight()\nif not NATIVE_READY:\n    raise RuntimeError("Review the GPU environment before running the program.")'),
       markdown('Run the current exported program only after confirming the compatible environment and reviewing its bounds guards. The independent case preserves the open editor, including any blank bodies.'),
       code(source)]};
 }
