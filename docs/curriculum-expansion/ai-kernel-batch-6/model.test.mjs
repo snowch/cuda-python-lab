@@ -103,3 +103,70 @@ test("attention and cached decode explicitly lower shifted exponential arguments
   assert.ok(!source.includes("math.exp(maximum-newmax)")&&!source.includes("math.exp(score-newmax)"));
  }
 });
+
+test("packed attention and cached decode preserve exact fixture coordinates and compact argument footprints",()=>{
+ const literal=(source,name)=>{
+  const line=source.split("\n").find(s=>s.startsWith(name+" = "));
+  assert.ok(line,name+" exact source literal");
+  return JSON.parse(line.slice(name.length+3));
+ };
+ // Independent materialized weighted average; no online recurrence or compiler simulation.
+ const average=(q,k,v,divisor)=>{
+  if(!k.length)return Array(v.width).fill(0);
+  const scores=k.map(row=>row.reduce((sum,x,z)=>sum+x*q[z],0)/divisor);
+  const max=Math.max(...scores),weights=scores.map(x=>Math.exp(x-max));
+  const sum=weights.reduce((a,b)=>a+b,0);
+  return v.rows[0].map((_,col)=>Math.fround(v.rows.reduce((acc,row,j)=>acc+weights[j]*row[col],0)/sum));
+ };
+ for(const f of cases.filter(f=>["attention","kv-cache"].includes(f.lab))){
+  const source=program(f),divisor=literal(source,"SCALE_DIVISOR");
+  assert.equal(1/divisor,f.scale);
+  assert.ok(source.includes("score /= scale_divisor"));
+  const Q=literal(source,"Q");
+  assert.deepEqual(Q,f.q);
+  if(f.lab==="attention"){
+   const M=literal(source,"M"),N=literal(source,"N"),D=literal(source,"D"),W=literal(source,"W");
+   const K=literal(source,"K"),V=literal(source,"V"),pos=literal(source,"POS");
+   assert.deepEqual([K,V,pos],[f.k,f.v,f.pos]);
+   assert.deepEqual([M,N,D,W],[Q.length,K.length,Q[0].length,V[0].length]);
+   const packed=[...Q,...K,...V].map(row=>[...row,...Array(Math.max(D,W)-row.length).fill(0)]);
+   assert.equal(packed.length,M+2*N);
+   assert.ok(packed.every(row=>row.length===Math.max(D,W)));
+   assert.ok(source.includes("packed = np.zeros((M+2*N,max(D,W)),dtype=np.float32)"));
+   for(const line of ["packed[:M,:D] = Q","packed[M:M+N,:D] = K","packed[M+N:,:W] = V",
+    "def online(data,pos,out,m,n,d,w,scale_divisor):","score += data[row,z]*data[m+j,z]","weight*data[m+n+j,col]",
+    "](data,pos,out,M,N,D,W,SCALE_DIVISOR)"])assert.ok(source.includes(line),line);
+   assert.equal((source.match(/cuda\.to_device\(/g)||[]).length,3);
+   assert.equal(9+7+9+5,30);
+   assert.ok(source.includes(f.counterexample?"numer = numer*1.0+":"numer = numer*factor+"));
+   const unpacked=Q.map((_,i)=>{
+    const n=pos[i]+1,keys=packed.slice(M,M+n).map(row=>row.slice(0,D));
+    const values=packed.slice(M+N,M+N+n).map(row=>row.slice(0,W));
+    return [...average(packed[i].slice(0,D),keys,{rows:values,width:W},divisor),Number(n>0)];
+   });
+   assert.ok(close(unpacked,expected(f).oracle.out),f.id+" unpacked materialized attention");
+  }else{
+   const H=literal(source,"H"),G=literal(source,"G"),D=literal(source,"D"),C=literal(source,"CAPACITY"),L=literal(source,"LENGTH");
+   const K=literal(source,"K_CACHE"),V=literal(source,"V_CACHE");
+   assert.equal(K.length,G*C);assert.equal(V.length,G*C);
+   for(let g=0;g<G;g++){
+    assert.deepEqual(K.slice(g*C,g*C+L),f.k[g]);
+    assert.deepEqual(V.slice(g*C,g*C+L),f.v[g]);
+    for(const row of [...K.slice(g*C+L,(g+1)*C),...V.slice(g*C+L,(g+1)*C)])assert.deepEqual(row,Array(D).fill(0));
+   }
+   const packed=[...Q,...K,...V];
+   assert.equal(packed.length,H+2*G*C);assert.ok(packed.every(row=>row.length===D));
+   for(const line of ["packed = np.zeros((H+2*G*CAPACITY,D),dtype=np.float32)","packed[:H,:] = Q",
+    "packed[H:H+G*CAPACITY,:] = K_CACHE","packed[H+G*CAPACITY:,:] = V_CACHE",
+    "def decode(data,out,length,capacity,h,g,d,scale_divisor):","score += data[head,z]*data[h+base+j,z]",
+    "weight*data[h+g*capacity+base+j,col]","](data,out,LENGTH,CAPACITY,H,G,D,SCALE_DIVISOR)"])assert.ok(source.includes(line),line);
+   assert.equal((source.match(/cuda\.to_device\(/g)||[]).length,2);
+   assert.equal(9+9+6,24);
+   const unpacked=Q.map((_,i)=>{
+    const group=f.counterexample?i%G:Math.floor(i/(H/G)),base=group*C;
+    return average(packed[i],packed.slice(H+base,H+base+L),{rows:packed.slice(H+G*C+base,H+G*C+base+L),width:D},divisor);
+   });
+   assert.ok(close(unpacked,expected(f).observed.out),f.id+" unpacked cached decode");
+  }
+ }
+});
