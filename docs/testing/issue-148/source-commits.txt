@@ -1,0 +1,7 @@
+0f552af Compact the mobile benchmarking prediction and correct warp reference link (#148)
+b9f0d42 Integrate performance foundations into the shared course, offline build and verification gates (#148)
+728d814 Define roofline and recurrence chapter (#148)
+e72d7f2 Define conceptual fair benchmarking chapter (#148)
+b32c602 Define stream ordering and event-dependency chapter (#148)
+8262b43 Define participation and actual masked-reference chapter (#148)
+8f92784 Define register-pressure and dependency chapter (#148)

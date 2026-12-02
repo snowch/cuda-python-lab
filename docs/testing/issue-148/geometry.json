@@ -1,0 +1,2018 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "mastery-registers",
+    "task": {
+      "top": 2485.953125,
+      "bottom": 2514.453125,
+      "width": 288,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3533.6875,
+      "bottom": 3605.6875,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3440.75,
+      "bottom": 3524.890625,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3769.1875,
+      "bottom": 4187.1875,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4197.578125,
+      "bottom": 4241.578125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4344.3125,
+      "bottom": 4367.3125,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3307.015625,
+      "bottom": 3377.484375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Predict all tuple sums, then Run.",
+    "disclosure": false,
+    "selectedTask": "chain",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320,
+    "jumpTaskY": 185.578125,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "mastery-primitives",
+    "task": {
+      "top": 2388.828125,
+      "bottom": 2445.828125,
+      "width": 288,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3605.296875,
+      "bottom": 3677.296875,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3484.3125,
+      "bottom": 3596.5,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 3840.796875,
+      "bottom": 4258.796875,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4269.1875,
+      "bottom": 4313.1875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4415.921875,
+      "bottom": 4438.921875,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3322.53125,
+      "bottom": 3393,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "With mask 15, predict sum and positive count, then Run.",
+    "disclosure": false,
+    "selectedTask": "all",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320,
+    "jumpTaskY": 185.375,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "mastery-streams",
+    "task": {
+      "top": 2593.234375,
+      "bottom": 2621.734375,
+      "width": 288,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3697.0625,
+      "bottom": 3769.0625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3632.171875,
+      "bottom": 3688.265625,
+      "width": 288,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3932.5625,
+      "bottom": 4350.5625,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4360.953125,
+      "bottom": 4404.953125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4507.6875,
+      "bottom": 4530.6875,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3470.390625,
+      "bottom": 3540.859375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Predict all six values, then Run.",
+    "disclosure": false,
+    "selectedTask": "ab",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320,
+    "jumpTaskY": 185.265625,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "mastery-benchmark",
+    "scrollWidth": 320,
+    "task": {
+      "top": 1453.203125
+    },
+    "jumpTaskY": 199.203125,
+    "actualCaseVisible": true,
+    "conceptual": true
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "mastery-roofline",
+    "task": {
+      "top": 2682.28125,
+      "bottom": 2739.28125,
+      "width": 288,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3810.84375,
+      "bottom": 3882.84375,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3717.90625,
+      "bottom": 3802.046875,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 4046.34375,
+      "bottom": 4464.34375,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4474.734375,
+      "bottom": 4518.734375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4621.46875,
+      "bottom": 4644.46875,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3556.125,
+      "bottom": 3626.59375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Predict all four outputs using the recurrence, then Run.",
+    "disclosure": false,
+    "selectedTask": "four",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320,
+    "jumpTaskY": 185.671875,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "mastery-registers",
+    "task": {
+      "top": 2485.953125,
+      "bottom": 2514.453125,
+      "width": 288,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3533.6875,
+      "bottom": 3605.6875,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3440.75,
+      "bottom": 3524.890625,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3769.1875,
+      "bottom": 4187.1875,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4197.578125,
+      "bottom": 4241.578125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4344.3125,
+      "bottom": 4367.3125,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3307.015625,
+      "bottom": 3377.484375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Predict all tuple sums, then Run.",
+    "disclosure": false,
+    "selectedTask": "chain",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320,
+    "jumpTaskY": 185.578125,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "mastery-primitives",
+    "task": {
+      "top": 2388.828125,
+      "bottom": 2445.828125,
+      "width": 288,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3605.296875,
+      "bottom": 3677.296875,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3484.3125,
+      "bottom": 3596.5,
+      "width": 288,
+      "height": 112.1875
+    },
+    "source": {
+      "top": 3840.796875,
+      "bottom": 4258.796875,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4269.1875,
+      "bottom": 4313.1875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4415.921875,
+      "bottom": 4438.921875,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3322.53125,
+      "bottom": 3393,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "With mask 15, predict sum and positive count, then Run.",
+    "disclosure": false,
+    "selectedTask": "all",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320,
+    "jumpTaskY": 185.375,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "mastery-streams",
+    "task": {
+      "top": 2593.234375,
+      "bottom": 2621.734375,
+      "width": 288,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3697.0625,
+      "bottom": 3769.0625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3632.171875,
+      "bottom": 3688.265625,
+      "width": 288,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3932.5625,
+      "bottom": 4350.5625,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4360.953125,
+      "bottom": 4404.953125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4507.6875,
+      "bottom": 4530.6875,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3470.390625,
+      "bottom": 3540.859375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Predict all six values, then Run.",
+    "disclosure": false,
+    "selectedTask": "ab",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320,
+    "jumpTaskY": 185.265625,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "mastery-benchmark",
+    "scrollWidth": 320,
+    "task": {
+      "top": 1453.203125
+    },
+    "jumpTaskY": 199.203125,
+    "actualCaseVisible": true,
+    "conceptual": true
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "mastery-roofline",
+    "task": {
+      "top": 2682.28125,
+      "bottom": 2739.28125,
+      "width": 288,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3810.84375,
+      "bottom": 3882.84375,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3717.90625,
+      "bottom": 3802.046875,
+      "width": 288,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 4046.34375,
+      "bottom": 4464.34375,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 4474.734375,
+      "bottom": 4518.734375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4621.46875,
+      "bottom": 4644.46875,
+      "width": 288,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3556.125,
+      "bottom": 3626.59375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Predict all four outputs using the recurrence, then Run.",
+    "disclosure": false,
+    "selectedTask": "four",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320,
+    "jumpTaskY": 185.671875,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "mastery-registers",
+    "task": {
+      "top": 2192.5,
+      "bottom": 2221,
+      "width": 358,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3101.578125,
+      "bottom": 3173.578125,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3036.6875,
+      "bottom": 3092.78125,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3312.796875,
+      "bottom": 3730.796875,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3741.1875,
+      "bottom": 3785.1875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3887.921875,
+      "bottom": 3910.921875,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2929.421875,
+      "bottom": 2973.421875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict all tuple sums, then Run.",
+    "disclosure": false,
+    "selectedTask": "chain",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390,
+    "jumpTaskY": 185.359375,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "mastery-primitives",
+    "task": {
+      "top": 2164.453125,
+      "bottom": 2221.453125,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3186.171875,
+      "bottom": 3258.171875,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3093.234375,
+      "bottom": 3177.375,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3397.390625,
+      "bottom": 3815.390625,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3825.78125,
+      "bottom": 3869.78125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3972.515625,
+      "bottom": 3995.515625,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2985.96875,
+      "bottom": 3029.96875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "With mask 15, predict sum and positive count, then Run.",
+    "disclosure": false,
+    "selectedTask": "all",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390,
+    "jumpTaskY": 186,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "mastery-streams",
+    "task": {
+      "top": 2248.59375,
+      "bottom": 2277.09375,
+      "width": 358,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3213.765625,
+      "bottom": 3285.765625,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3148.875,
+      "bottom": 3204.96875,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3424.984375,
+      "bottom": 3842.984375,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3853.375,
+      "bottom": 3897.375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4000.109375,
+      "bottom": 4023.109375,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3041.609375,
+      "bottom": 3085.609375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict all six values, then Run.",
+    "disclosure": false,
+    "selectedTask": "ab",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390,
+    "jumpTaskY": 185.625,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "mastery-benchmark",
+    "scrollWidth": 390,
+    "task": {
+      "top": 1244.234375
+    },
+    "jumpTaskY": 199.234375,
+    "actualCaseVisible": true,
+    "conceptual": true
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "mastery-roofline",
+    "task": {
+      "top": 2401.8125,
+      "bottom": 2458.8125,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3339.390625,
+      "bottom": 3411.390625,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3246.453125,
+      "bottom": 3330.59375,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3550.609375,
+      "bottom": 3968.609375,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3979,
+      "bottom": 4023,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4125.734375,
+      "bottom": 4148.734375,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3139.1875,
+      "bottom": 3183.1875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict all four outputs using the recurrence, then Run.",
+    "disclosure": false,
+    "selectedTask": "four",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390,
+    "jumpTaskY": 185.53125,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "mastery-registers",
+    "task": {
+      "top": 2192.5,
+      "bottom": 2221,
+      "width": 358,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3101.578125,
+      "bottom": 3173.578125,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3036.6875,
+      "bottom": 3092.78125,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3312.796875,
+      "bottom": 3730.796875,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3741.1875,
+      "bottom": 3785.1875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3887.921875,
+      "bottom": 3910.921875,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2929.421875,
+      "bottom": 2973.421875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict all tuple sums, then Run.",
+    "disclosure": false,
+    "selectedTask": "chain",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390,
+    "jumpTaskY": 185.359375,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "mastery-primitives",
+    "task": {
+      "top": 2164.453125,
+      "bottom": 2221.453125,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3186.171875,
+      "bottom": 3258.171875,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3093.234375,
+      "bottom": 3177.375,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3397.390625,
+      "bottom": 3815.390625,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3825.78125,
+      "bottom": 3869.78125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3972.515625,
+      "bottom": 3995.515625,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2985.96875,
+      "bottom": 3029.96875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "With mask 15, predict sum and positive count, then Run.",
+    "disclosure": false,
+    "selectedTask": "all",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390,
+    "jumpTaskY": 186,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "mastery-streams",
+    "task": {
+      "top": 2248.59375,
+      "bottom": 2277.09375,
+      "width": 358,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 3213.765625,
+      "bottom": 3285.765625,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3148.875,
+      "bottom": 3204.96875,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3424.984375,
+      "bottom": 3842.984375,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3853.375,
+      "bottom": 3897.375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4000.109375,
+      "bottom": 4023.109375,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3041.609375,
+      "bottom": 3085.609375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict all six values, then Run.",
+    "disclosure": false,
+    "selectedTask": "ab",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390,
+    "jumpTaskY": 185.625,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "mastery-benchmark",
+    "scrollWidth": 390,
+    "task": {
+      "top": 1244.234375
+    },
+    "jumpTaskY": 199.234375,
+    "actualCaseVisible": true,
+    "conceptual": true
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "mastery-roofline",
+    "task": {
+      "top": 2401.8125,
+      "bottom": 2458.8125,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 3339.390625,
+      "bottom": 3411.390625,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 3246.453125,
+      "bottom": 3330.59375,
+      "width": 358,
+      "height": 84.140625
+    },
+    "source": {
+      "top": 3550.609375,
+      "bottom": 3968.609375,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3979,
+      "bottom": 4023,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 4125.734375,
+      "bottom": 4148.734375,
+      "width": 358,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 3139.1875,
+      "bottom": 3183.1875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict all four outputs using the recurrence, then Run.",
+    "disclosure": false,
+    "selectedTask": "four",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390,
+    "jumpTaskY": 185.53125,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "slug": "mastery-registers",
+    "task": {
+      "top": 1452.203125,
+      "bottom": 1480.703125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2114.484375,
+      "bottom": 2186.484375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2077.640625,
+      "bottom": 2105.6875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2325.703125,
+      "bottom": 2743.703125,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2754.09375,
+      "bottom": 2798.09375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2831.09375,
+      "bottom": 2854.09375,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1970.375,
+      "bottom": 2014.375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict all tuple sums, then Run.",
+    "disclosure": false,
+    "selectedTask": "chain",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820,
+    "jumpTaskY": 185.15625,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "slug": "mastery-primitives",
+    "task": {
+      "top": 1452.203125,
+      "bottom": 1480.703125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2142.53125,
+      "bottom": 2214.53125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2077.640625,
+      "bottom": 2133.734375,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2353.75,
+      "bottom": 2771.75,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2782.140625,
+      "bottom": 2826.140625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2859.140625,
+      "bottom": 2882.140625,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1970.375,
+      "bottom": 2014.375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "With mask 15, predict sum and positive count, then Run.",
+    "disclosure": false,
+    "selectedTask": "all",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820,
+    "jumpTaskY": 185.75,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "slug": "mastery-streams",
+    "task": {
+      "top": 1452.203125,
+      "bottom": 1480.703125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2114.484375,
+      "bottom": 2186.484375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2077.640625,
+      "bottom": 2105.6875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2325.703125,
+      "bottom": 2743.703125,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2754.09375,
+      "bottom": 2798.09375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2831.09375,
+      "bottom": 2854.09375,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1970.375,
+      "bottom": 2014.375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict all six values, then Run.",
+    "disclosure": false,
+    "selectedTask": "ab",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820,
+    "jumpTaskY": 185.75,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "slug": "mastery-benchmark",
+    "scrollWidth": 820,
+    "task": {
+      "top": 690.625
+    },
+    "jumpTaskY": 91.625,
+    "actualCaseVisible": true,
+    "conceptual": true
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "slug": "mastery-roofline",
+    "task": {
+      "top": 1480.59375,
+      "bottom": 1509.09375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2170.921875,
+      "bottom": 2242.921875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2106.03125,
+      "bottom": 2162.125,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2382.140625,
+      "bottom": 2800.140625,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2810.53125,
+      "bottom": 2854.53125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2887.53125,
+      "bottom": 2910.53125,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1998.765625,
+      "bottom": 2042.765625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict all four outputs using the recurrence, then Run.",
+    "disclosure": false,
+    "selectedTask": "four",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820,
+    "jumpTaskY": 185.59375,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "slug": "mastery-registers",
+    "task": {
+      "top": 1452.203125,
+      "bottom": 1480.703125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2114.484375,
+      "bottom": 2186.484375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2077.640625,
+      "bottom": 2105.6875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2325.703125,
+      "bottom": 2743.703125,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2754.09375,
+      "bottom": 2798.09375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2831.09375,
+      "bottom": 2854.09375,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1970.375,
+      "bottom": 2014.375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict all tuple sums, then Run.",
+    "disclosure": false,
+    "selectedTask": "chain",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820,
+    "jumpTaskY": 185.15625,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "slug": "mastery-primitives",
+    "task": {
+      "top": 1452.203125,
+      "bottom": 1480.703125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2142.53125,
+      "bottom": 2214.53125,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2077.640625,
+      "bottom": 2133.734375,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2353.75,
+      "bottom": 2771.75,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2782.140625,
+      "bottom": 2826.140625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2859.140625,
+      "bottom": 2882.140625,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1970.375,
+      "bottom": 2014.375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "With mask 15, predict sum and positive count, then Run.",
+    "disclosure": false,
+    "selectedTask": "all",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820,
+    "jumpTaskY": 185.75,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "slug": "mastery-streams",
+    "task": {
+      "top": 1452.203125,
+      "bottom": 1480.703125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2114.484375,
+      "bottom": 2186.484375,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2077.640625,
+      "bottom": 2105.6875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2325.703125,
+      "bottom": 2743.703125,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2754.09375,
+      "bottom": 2798.09375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2831.09375,
+      "bottom": 2854.09375,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1970.375,
+      "bottom": 2014.375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict all six values, then Run.",
+    "disclosure": false,
+    "selectedTask": "ab",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820,
+    "jumpTaskY": 185.75,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "slug": "mastery-benchmark",
+    "scrollWidth": 820,
+    "task": {
+      "top": 690.625
+    },
+    "jumpTaskY": 91.625,
+    "actualCaseVisible": true,
+    "conceptual": true
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "slug": "mastery-roofline",
+    "task": {
+      "top": 1480.59375,
+      "bottom": 1509.09375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2170.921875,
+      "bottom": 2242.921875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2106.03125,
+      "bottom": 2162.125,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2382.140625,
+      "bottom": 2800.140625,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2810.53125,
+      "bottom": 2854.53125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2887.53125,
+      "bottom": 2910.53125,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 1998.765625,
+      "bottom": 2042.765625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict all four outputs using the recurrence, then Run.",
+    "disclosure": false,
+    "selectedTask": "four",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820,
+    "jumpTaskY": 185.59375,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "mastery-registers",
+    "task": {
+      "top": 1521.390625,
+      "bottom": 1549.890625,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2183.671875,
+      "bottom": 2255.671875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2146.828125,
+      "bottom": 2174.875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2394.890625,
+      "bottom": 2812.890625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2823.28125,
+      "bottom": 2867.28125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2900.28125,
+      "bottom": 2923.28125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2039.5625,
+      "bottom": 2083.5625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict all tuple sums, then Run.",
+    "disclosure": false,
+    "selectedTask": "chain",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "jumpTaskY": 185.34375,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "mastery-primitives",
+    "task": {
+      "top": 1493.34375,
+      "bottom": 1521.84375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2183.671875,
+      "bottom": 2255.671875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2118.78125,
+      "bottom": 2174.875,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2394.890625,
+      "bottom": 2812.890625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2823.28125,
+      "bottom": 2867.28125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2900.28125,
+      "bottom": 2923.28125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2011.515625,
+      "bottom": 2055.515625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "With mask 15, predict sum and positive count, then Run.",
+    "disclosure": false,
+    "selectedTask": "all",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "jumpTaskY": 185.890625,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "mastery-streams",
+    "task": {
+      "top": 1521.390625,
+      "bottom": 1549.890625,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2183.671875,
+      "bottom": 2255.671875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2146.828125,
+      "bottom": 2174.875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2394.890625,
+      "bottom": 2812.890625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2823.28125,
+      "bottom": 2867.28125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2900.28125,
+      "bottom": 2923.28125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2039.5625,
+      "bottom": 2083.5625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict all six values, then Run.",
+    "disclosure": false,
+    "selectedTask": "ab",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "jumpTaskY": 185.9375,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "mastery-benchmark",
+    "scrollWidth": 1440,
+    "task": {
+      "top": 652.0625
+    },
+    "jumpTaskY": 91.0625,
+    "actualCaseVisible": true,
+    "conceptual": true
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "mastery-roofline",
+    "task": {
+      "top": 1545.8125,
+      "bottom": 1574.3125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2236.140625,
+      "bottom": 2308.140625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2171.25,
+      "bottom": 2227.34375,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2447.359375,
+      "bottom": 2865.359375,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2875.75,
+      "bottom": 2919.75,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2952.75,
+      "bottom": 2975.75,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2063.984375,
+      "bottom": 2107.984375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict all four outputs using the recurrence, then Run.",
+    "disclosure": false,
+    "selectedTask": "four",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "jumpTaskY": 185.8125,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "mastery-registers",
+    "task": {
+      "top": 1521.390625,
+      "bottom": 1549.890625,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2183.671875,
+      "bottom": 2255.671875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2146.828125,
+      "bottom": 2174.875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2394.890625,
+      "bottom": 2812.890625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2823.28125,
+      "bottom": 2867.28125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2900.28125,
+      "bottom": 2923.28125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2039.5625,
+      "bottom": 2083.5625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict all tuple sums, then Run.",
+    "disclosure": false,
+    "selectedTask": "chain",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "jumpTaskY": 185.34375,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "mastery-primitives",
+    "task": {
+      "top": 1493.34375,
+      "bottom": 1521.84375,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2183.671875,
+      "bottom": 2255.671875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2118.78125,
+      "bottom": 2174.875,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2394.890625,
+      "bottom": 2812.890625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2823.28125,
+      "bottom": 2867.28125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2900.28125,
+      "bottom": 2923.28125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2011.515625,
+      "bottom": 2055.515625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "With mask 15, predict sum and positive count, then Run.",
+    "disclosure": false,
+    "selectedTask": "all",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "jumpTaskY": 185.890625,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "mastery-streams",
+    "task": {
+      "top": 1521.390625,
+      "bottom": 1549.890625,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2183.671875,
+      "bottom": 2255.671875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2146.828125,
+      "bottom": 2174.875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 2394.890625,
+      "bottom": 2812.890625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2823.28125,
+      "bottom": 2867.28125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2900.28125,
+      "bottom": 2923.28125,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2039.5625,
+      "bottom": 2083.5625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict all six values, then Run.",
+    "disclosure": false,
+    "selectedTask": "ab",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "jumpTaskY": 185.9375,
+    "actualCaseVisible": true,
+    "conceptual": false
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "mastery-benchmark",
+    "scrollWidth": 1440,
+    "task": {
+      "top": 652.0625
+    },
+    "jumpTaskY": 91.0625,
+    "actualCaseVisible": true,
+    "conceptual": true
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "mastery-roofline",
+    "task": {
+      "top": 1545.8125,
+      "bottom": 1574.3125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 2236.140625,
+      "bottom": 2308.140625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2171.25,
+      "bottom": 2227.34375,
+      "width": 734.390625,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2447.359375,
+      "bottom": 2865.359375,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2875.75,
+      "bottom": 2919.75,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2952.75,
+      "bottom": 2975.75,
+      "width": 1032,
+      "height": 23
+    },
+    "output": null,
+    "continuation": {
+      "top": 2063.984375,
+      "bottom": 2107.984375,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Predict all four outputs using the recurrence, then Run.",
+    "disclosure": false,
+    "selectedTask": "four",
+    "selectedCase": "0",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "jumpTaskY": 185.8125,
+    "actualCaseVisible": true,
+    "conceptual": false
+  }
+]

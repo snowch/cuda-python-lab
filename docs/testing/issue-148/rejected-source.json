@@ -1,0 +1,198 @@
+[
+  {
+    "slug": "mastery-registers",
+    "case": "held-out",
+    "sourceSHA256": "5da4e2f2e7014ce1f183521aa80e3a60e3505a0025193c96382da8617b69d924",
+    "reason": "Use the supported guarded structure, fixed accesses and named arithmetic forms. Blank pass is permitted; optional recipes describe exact accepted forms.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-registers",
+    "case": "held-out",
+    "sourceSHA256": "c33edd1fd6580d1dd163cbae01f4cb3b9ca43de6e46bb9674939d511704ddc25",
+    "reason": "Use the supported guarded structure, fixed accesses and named arithmetic forms. Blank pass is permitted; optional recipes describe exact accepted forms.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-registers",
+    "case": "held-out",
+    "sourceSHA256": "0a16856b97fed0241843dd92542799e9647e1dd63bb55237b5d11313a2cff697",
+    "reason": "Use the supported guarded structure, fixed accesses and named arithmetic forms. Blank pass is permitted; optional recipes describe exact accepted forms.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-registers",
+    "case": "held-out",
+    "sourceSHA256": "b88aea692addb0291db554b114b2f54cfb26691107061943f178950142ce2634",
+    "reason": "Keep the supplied imports, inputs, signature and host exactly. Only the bounded kernel body and named predicate edit are supported.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-registers",
+    "case": "held-out",
+    "sourceSHA256": "89a12c765f8f5fcaf6b82930e4400a1c69422fcae615060ad0d189c03e1d2f7c",
+    "reason": "Keep the supplied imports, inputs, signature and host exactly. Only the bounded kernel body and named predicate edit are supported.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-registers",
+    "case": "held-out",
+    "sourceSHA256": "948954a5d20b519e4af30ba293b2ef0642b3a7172891e3228152023bfb11b311",
+    "reason": "Keep the supplied inputs. Only the exact guided lane 1 predicate change is supported in that case.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-registers",
+    "case": "held-out",
+    "sourceSHA256": "336ff8496c5e41c64771278a505efac269413747d5e282fbb100af65e96de3a1",
+    "reason": "Use the supported guarded structure, fixed accesses and named arithmetic forms. Blank pass is permitted; optional recipes describe exact accepted forms.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-primitives",
+    "case": "held-out",
+    "sourceSHA256": "410b70ae4accd0769dd05b0622cc6a1eb3260992ecf44ea3d4e7692fafdbb02d",
+    "reason": "Use the supported guarded structure, fixed accesses and named arithmetic forms. Blank pass is permitted; optional recipes describe exact accepted forms.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-primitives",
+    "case": "held-out",
+    "sourceSHA256": "2630ae51a598befeb397209d3a6ad0a3987afa41d1d0c72de0aecd5d9e5d86a7",
+    "reason": "Use the supported guarded structure, fixed accesses and named arithmetic forms. Blank pass is permitted; optional recipes describe exact accepted forms.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-primitives",
+    "case": "held-out",
+    "sourceSHA256": "a8ee416c73398fab43b4642e0b5bb99eb0ac7ca7e53fd2531ff4376935058bb5",
+    "reason": "Use the supported guarded structure, fixed accesses and named arithmetic forms. Blank pass is permitted; optional recipes describe exact accepted forms.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-primitives",
+    "case": "held-out",
+    "sourceSHA256": "66b871e0f51601f699ff427479d8809d0c08e84c64507664f40e9f0fd09ed158",
+    "reason": "Keep the supplied imports, inputs, signature and host exactly. Only the bounded kernel body and named predicate edit are supported.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-primitives",
+    "case": "held-out",
+    "sourceSHA256": "7c2c7a4e378fc91c50d3dba38386626cb8b45a43c783f90c57681a074a9e5788",
+    "reason": "Keep the supplied imports, inputs, signature and host exactly. Only the bounded kernel body and named predicate edit are supported.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-primitives",
+    "case": "held-out",
+    "sourceSHA256": "145d9dcd0f255c47b0896e875117f753e90c2f8a17735d4b4a8457eae52d872c",
+    "reason": "Keep the supplied inputs. Only the exact guided lane 1 predicate change is supported in that case.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-primitives",
+    "case": "held-out",
+    "sourceSHA256": "e5b8c347a4466f6aa48a93ff3fa3a6b2d3b4de229f4cb0215667c89928809172",
+    "reason": "Use the supported guarded structure, fixed accesses and named arithmetic forms. Blank pass is permitted; optional recipes describe exact accepted forms.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-streams",
+    "case": "held-out",
+    "sourceSHA256": "b6c54df0064385d2534d48a7ac57c28b12500c1c8e16634c9e4037773edea2bc",
+    "reason": "Use the supported guarded structure, fixed accesses and named arithmetic forms. Blank pass is permitted; optional recipes describe exact accepted forms.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-streams",
+    "case": "held-out",
+    "sourceSHA256": "6cb8627df99d2365dd482cc6bb86dafa2fd793994ae6d892807a2e8175e47de5",
+    "reason": "Use the supported guarded structure, fixed accesses and named arithmetic forms. Blank pass is permitted; optional recipes describe exact accepted forms.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-streams",
+    "case": "held-out",
+    "sourceSHA256": "c278cf8b9d80f316d3b4a5514bbc8a9b11c58f14eeba58f918d89eb6ce2c7fe0",
+    "reason": "Use the supported guarded structure, fixed accesses and named arithmetic forms. Blank pass is permitted; optional recipes describe exact accepted forms.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-streams",
+    "case": "held-out",
+    "sourceSHA256": "ddb9feb5b40985cfa9539ec3dc439b566f859af5677bd625d0f26713c023faa6",
+    "reason": "Keep the supplied imports, inputs, signature and host exactly. Only the bounded kernel body and named predicate edit are supported.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-streams",
+    "case": "held-out",
+    "sourceSHA256": "bb45d9271b04e1d085136de5bb10813b88e95cc2e23be749ba9860608baf9d99",
+    "reason": "Keep the supplied imports, inputs, signature and host exactly. Only the bounded kernel body and named predicate edit are supported.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-streams",
+    "case": "held-out",
+    "sourceSHA256": "4c8a48b93ba12361c32269ebe49fcfd7073dfe5cdd1f881f87ebfffc95186555",
+    "reason": "Keep the supplied inputs. Only the exact guided lane 1 predicate change is supported in that case.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-streams",
+    "case": "held-out",
+    "sourceSHA256": "e30f6d5ed101146399dcedc21e66b34608e1d7475d7f4a2d95ab41081e88645a",
+    "reason": "Use the supported guarded structure, fixed accesses and named arithmetic forms. Blank pass is permitted; optional recipes describe exact accepted forms.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-roofline",
+    "case": "held-out",
+    "sourceSHA256": "becbeda989a05c9a635ff2471693a4b25d10f3607cd36dcba451e65893b4e6e3",
+    "reason": "Use the supported guarded structure, fixed accesses and named arithmetic forms. Blank pass is permitted; optional recipes describe exact accepted forms.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-roofline",
+    "case": "held-out",
+    "sourceSHA256": "0d6fd4ab4135acfac90af66bce2bfea6b2958abb2553f09680fc7dc63569a641",
+    "reason": "Use the supported guarded structure, fixed accesses and named arithmetic forms. Blank pass is permitted; optional recipes describe exact accepted forms.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-roofline",
+    "case": "held-out",
+    "sourceSHA256": "f37ab9f0e711489b14b23755e1b76eda919a6fae82f71aebcb2a3d5cd705d3cf",
+    "reason": "Use the supported guarded structure, fixed accesses and named arithmetic forms. Blank pass is permitted; optional recipes describe exact accepted forms.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-roofline",
+    "case": "held-out",
+    "sourceSHA256": "1e6d337fc911f1c56b759939d1121a62288ada65d4e4f46bd68c7762d6ee24e4",
+    "reason": "Keep the supplied imports, inputs, signature and host exactly. Only the bounded kernel body and named predicate edit are supported.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-roofline",
+    "case": "held-out",
+    "sourceSHA256": "2de8d68801e91932d1b119bb9e11ebb35604f31b2e38e26af55657ac21588403",
+    "reason": "Keep the supplied imports, inputs, signature and host exactly. Only the bounded kernel body and named predicate edit are supported.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-roofline",
+    "case": "held-out",
+    "sourceSHA256": "252f92e123850edd85045e6a14a4c84d73c089383f6caf4a998b6db9a225951a",
+    "reason": "Keep the supplied inputs. Only the exact guided lane 1 predicate change is supported in that case.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-roofline",
+    "case": "held-out",
+    "sourceSHA256": "cd339692f0c749e2215ff8dcaa472d8fad45d8009ac858f3acb172f38baf53fa",
+    "reason": "Use the supported guarded structure, fixed accesses and named arithmetic forms. Blank pass is permitted; optional recipes describe exact accepted forms.",
+    "executed": false
+  }
+]

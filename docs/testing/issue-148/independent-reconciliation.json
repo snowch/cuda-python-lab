@@ -1,0 +1,880 @@
+[
+  {
+    "slug": "mastery-registers",
+    "case": "chain",
+    "label": "prescribed",
+    "runId": "4366fed3-9d82-4d35-ae42-88edccb22142",
+    "observed": {
+      "out": [
+        10,
+        2,
+        6
+      ],
+      "shape": [
+        3
+      ],
+      "dtype": "int32"
+    },
+    "expected": [
+      10,
+      2,
+      6
+    ],
+    "sourceSHA256": "476b76d2e4fba78b350fbbba62cacac6689b28afbf04fbc669e8973ecf041700",
+    "launches": 1
+  },
+  {
+    "slug": "mastery-registers",
+    "case": "independent",
+    "label": "prescribed",
+    "runId": "18cbdc14-57d3-47d0-acfb-34055d0919ce",
+    "observed": {
+      "out": [
+        10,
+        2,
+        6
+      ],
+      "shape": [
+        3
+      ],
+      "dtype": "int32"
+    },
+    "expected": [
+      10,
+      2,
+      6
+    ],
+    "sourceSHA256": "9f31a44316e19394108b3b225265e64313d94dc0c5ffcac83dd52c3cac511ee1",
+    "launches": 1
+  },
+  {
+    "slug": "mastery-registers",
+    "case": "subtract",
+    "label": "prescribed-negative",
+    "runId": "f67b47be-296f-4220-81ec-ee046b29990e",
+    "observed": {
+      "out": [
+        -4,
+        -4,
+        8
+      ],
+      "shape": [
+        3
+      ],
+      "dtype": "int32"
+    },
+    "expected": [
+      -4,
+      -4,
+      8
+    ],
+    "sourceSHA256": "b5d0fa177b1ae33c3b60ac0efa607b8d0d64184ebffbf1c0fadb110336326703",
+    "launches": 1
+  },
+  {
+    "slug": "mastery-registers",
+    "case": "held-out",
+    "label": "blank",
+    "runId": "9f5b97cb-c324-49c9-8763-aefa88e4811a",
+    "observed": {
+      "out": [
+        -9999,
+        -9999,
+        -9999,
+        -9999,
+        -9999
+      ],
+      "shape": [
+        5
+      ],
+      "dtype": "int32"
+    },
+    "expected": [
+      -9999,
+      -9999,
+      -9999,
+      -9999,
+      -9999
+    ],
+    "sourceSHA256": "797893ed08e702576f3a8a1a94137e3cba3f4a3ac8ff229e30361d0115711486",
+    "launches": 1
+  },
+  {
+    "slug": "mastery-registers",
+    "case": "held-out",
+    "label": "prescribed-held-out",
+    "runId": "b75f6c0e-df3c-46dd-8de5-680db155a3bf",
+    "observed": {
+      "out": [
+        8,
+        1,
+        9,
+        4,
+        0
+      ],
+      "shape": [
+        5
+      ],
+      "dtype": "int32"
+    },
+    "expected": [
+      8,
+      1,
+      9,
+      4,
+      0
+    ],
+    "sourceSHA256": "7ebd0fbf636151a0d8b44efccf90d73949be7fd8666a261f438cfddfe58b2f37",
+    "launches": 1
+  },
+  {
+    "slug": "mastery-registers",
+    "case": "held-out",
+    "label": "wrong",
+    "runId": "96fe6181-819f-467b-83b3-a4e1fec0f35b",
+    "observed": {
+      "out": [
+        2,
+        -1,
+        -15,
+        18,
+        -12
+      ],
+      "shape": [
+        5
+      ],
+      "dtype": "int32"
+    },
+    "expected": [
+      2,
+      -1,
+      -15,
+      18,
+      -12
+    ],
+    "sourceSHA256": "8081b9e297c0dbfb3efe9fc024bf1107240727431a152670ef3cd3878345f395",
+    "launches": 1
+  },
+  {
+    "slug": "mastery-registers",
+    "case": "held-out",
+    "label": "distinct-correct",
+    "runId": "b9d39aea-54bb-4c1d-818b-eabb489a9093",
+    "observed": {
+      "out": [
+        8,
+        1,
+        9,
+        4,
+        0
+      ],
+      "shape": [
+        5
+      ],
+      "dtype": "int32"
+    },
+    "expected": [
+      8,
+      1,
+      9,
+      4,
+      0
+    ],
+    "sourceSHA256": "a6818f7d67d16e02536d8b61a6128e07dc7a3e63a99b5c7659add28b6633be4d",
+    "launches": 1
+  },
+  {
+    "slug": "mastery-primitives",
+    "case": "all",
+    "label": "prescribed",
+    "runId": "19316666-f758-45f7-a419-c4ce2da4f133",
+    "observed": {
+      "out": [
+        12,
+        3
+      ],
+      "shape": [
+        2
+      ],
+      "dtype": "int32"
+    },
+    "expected": [
+      12,
+      3
+    ],
+    "sourceSHA256": "a6be6a5d638881e23a7d1c4d1b2cdb5ba185f787195d97f821ebb7b76b67fda0",
+    "launches": 1
+  },
+  {
+    "slug": "mastery-primitives",
+    "case": "partial",
+    "label": "prescribed",
+    "runId": "19a79e47-06c6-42af-b694-06445e50ff2b",
+    "observed": {
+      "out": [
+        10,
+        2
+      ],
+      "shape": [
+        2
+      ],
+      "dtype": "int32"
+    },
+    "expected": [
+      10,
+      2
+    ],
+    "sourceSHA256": "6ea0eb7c92113611b55fd73ab52adbba12b5e304b7d2c2753e78dc5444c27e00",
+    "launches": 1
+  },
+  {
+    "slug": "mastery-primitives",
+    "case": "predicate",
+    "label": "guided-predicate",
+    "runId": "a9f3373c-834e-44a3-b268-202a3db5ea22",
+    "observed": {
+      "out": [
+        11,
+        3
+      ],
+      "shape": [
+        2
+      ],
+      "dtype": "int32"
+    },
+    "expected": [
+      11,
+      3
+    ],
+    "sourceSHA256": "80463b6f024effd0232d551c248d3afcf76ad9265ffa5c8e03b3d4a3a92d968b",
+    "launches": 1
+  },
+  {
+    "slug": "mastery-primitives",
+    "case": "subtract",
+    "label": "prescribed-negative",
+    "runId": "186b6c4c-7fd6-48b7-ac46-b9656efb2c91",
+    "observed": {
+      "out": [
+        -10,
+        2
+      ],
+      "shape": [
+        2
+      ],
+      "dtype": "int32"
+    },
+    "expected": [
+      -10,
+      2
+    ],
+    "sourceSHA256": "9312bf4ca67301c1307eef62013d93625e53355eb54b056eb69c98fce18e5b92",
+    "launches": 1
+  },
+  {
+    "slug": "mastery-primitives",
+    "case": "held-out",
+    "label": "blank",
+    "runId": "59df98cb-0d4c-4f5d-93ce-fcf7f7a6fb7b",
+    "observed": {
+      "out": [
+        -9999,
+        -9999
+      ],
+      "shape": [
+        2
+      ],
+      "dtype": "int32"
+    },
+    "expected": [
+      -9999,
+      -9999
+    ],
+    "sourceSHA256": "ab3617e48584184f93fffea6b1ed34c09331639fa8491c6d45bf7fab2909a2e1",
+    "launches": 1
+  },
+  {
+    "slug": "mastery-primitives",
+    "case": "held-out",
+    "label": "prescribed-held-out",
+    "runId": "d4a53d71-d083-4fe4-bafa-f34b96c92e1a",
+    "observed": {
+      "out": [
+        15,
+        2
+      ],
+      "shape": [
+        2
+      ],
+      "dtype": "int32"
+    },
+    "expected": [
+      15,
+      2
+    ],
+    "sourceSHA256": "b1754d9e879acc5bd051ba85efb9ef558a4b718c5741afed205cdb267ad616b1",
+    "launches": 1
+  },
+  {
+    "slug": "mastery-primitives",
+    "case": "held-out",
+    "label": "wrong",
+    "runId": "1f614535-a1ae-43ee-a588-85cfa8244768",
+    "observed": {
+      "out": [
+        -15,
+        2
+      ],
+      "shape": [
+        2
+      ],
+      "dtype": "int32"
+    },
+    "expected": [
+      -15,
+      2
+    ],
+    "sourceSHA256": "c2ed51c80a87f13ed8980166ea7f606c147013c5208150b28384f69935711e3c",
+    "launches": 1
+  },
+  {
+    "slug": "mastery-primitives",
+    "case": "held-out",
+    "label": "distinct-correct",
+    "runId": "4a9bea7e-6ba8-4122-8880-e54a13a62d73",
+    "observed": {
+      "out": [
+        15,
+        2
+      ],
+      "shape": [
+        2
+      ],
+      "dtype": "int32"
+    },
+    "expected": [
+      15,
+      2
+    ],
+    "sourceSHA256": "1b3261572d7c45f4fb645fd21555bdf0c134720d8d881048e2746018476a56ac",
+    "launches": 1
+  },
+  {
+    "slug": "mastery-streams",
+    "case": "a-then-b",
+    "label": "prescribed",
+    "runId": "ebd1d565-3e0f-49c6-a9e6-492b6cb25026",
+    "observed": {
+      "out": [
+        5,
+        -1,
+        9,
+        1,
+        11,
+        -5
+      ],
+      "shape": [
+        6
+      ],
+      "dtype": "int32"
+    },
+    "expected": [
+      5,
+      -1,
+      9,
+      1,
+      11,
+      -5
+    ],
+    "sourceSHA256": "7460d09c374ed663ee4c3cee5c82bce77732de479b0ff2a0214cc60391102e0e",
+    "launches": 2
+  },
+  {
+    "slug": "mastery-streams",
+    "case": "b-then-a",
+    "label": "prescribed",
+    "runId": "c25d154f-5996-4174-a41b-4c711fa9c54c",
+    "observed": {
+      "out": [
+        5,
+        -1,
+        9,
+        1,
+        11,
+        -5
+      ],
+      "shape": [
+        6
+      ],
+      "dtype": "int32"
+    },
+    "expected": [
+      5,
+      -1,
+      9,
+      1,
+      11,
+      -5
+    ],
+    "sourceSHA256": "10b51f76321b67af6e419d2e666a66ae2f0319a9decbb961570c9df7e5c56a7e",
+    "launches": 2
+  },
+  {
+    "slug": "mastery-streams",
+    "case": "wrong-factor",
+    "label": "prescribed-negative",
+    "runId": "f33aa6cd-39c1-4517-922a-9244869936aa",
+    "observed": {
+      "out": [
+        7,
+        -2,
+        13,
+        1,
+        16,
+        -8
+      ],
+      "shape": [
+        6
+      ],
+      "dtype": "int32"
+    },
+    "expected": [
+      7,
+      -2,
+      13,
+      1,
+      16,
+      -8
+    ],
+    "sourceSHA256": "3d95e97d20587e14633c1e48de8be89b74471a360ad511c8e085af553f4a49b5",
+    "launches": 2
+  },
+  {
+    "slug": "mastery-streams",
+    "case": "held-out",
+    "label": "blank",
+    "runId": "2d84ae21-5f23-4682-bc14-ed41b966ab13",
+    "observed": {
+      "out": [
+        -9999,
+        -9999,
+        -9999,
+        -9999,
+        -9999,
+        -9999,
+        -9999,
+        -9999
+      ],
+      "shape": [
+        8
+      ],
+      "dtype": "int32"
+    },
+    "expected": [
+      -9999,
+      -9999,
+      -9999,
+      -9999,
+      -9999,
+      -9999,
+      -9999,
+      -9999
+    ],
+    "sourceSHA256": "4ad2a178610f0d0c4ae46f5f157c96b6e6b74fff732c757b04fbb3bf5e973ec7",
+    "launches": 2
+  },
+  {
+    "slug": "mastery-streams",
+    "case": "held-out",
+    "label": "prescribed-held-out",
+    "runId": "0ba7d700-13e1-4f04-9d6e-be9f21eff8b4",
+    "observed": {
+      "out": [
+        17,
+        -7,
+        1,
+        7,
+        3,
+        -13,
+        13,
+        5
+      ],
+      "shape": [
+        8
+      ],
+      "dtype": "int32"
+    },
+    "expected": [
+      17,
+      -7,
+      1,
+      7,
+      3,
+      -13,
+      13,
+      5
+    ],
+    "sourceSHA256": "00c09dbcb5a537882e7d2eeb85921c130dac8d0e4467a68257b4ef900f7f5f93",
+    "launches": 2
+  },
+  {
+    "slug": "mastery-streams",
+    "case": "held-out",
+    "label": "wrong",
+    "runId": "c8f6df21-04bb-493c-a021-4232cc83ebdd",
+    "observed": {
+      "out": [
+        25,
+        -11,
+        1,
+        10,
+        4,
+        -20,
+        19,
+        7
+      ],
+      "shape": [
+        8
+      ],
+      "dtype": "int32"
+    },
+    "expected": [
+      25,
+      -11,
+      1,
+      10,
+      4,
+      -20,
+      19,
+      7
+    ],
+    "sourceSHA256": "09478e94a0e4c4a2235662dd34078f5cc2464b8d369b2e8a226a9a479df919be",
+    "launches": 2
+  },
+  {
+    "slug": "mastery-streams",
+    "case": "held-out",
+    "label": "distinct-correct",
+    "runId": "d6d5b2cf-b9be-4259-adaf-de3c49b0e2d5",
+    "observed": {
+      "out": [
+        17,
+        -7,
+        1,
+        7,
+        3,
+        -13,
+        13,
+        5
+      ],
+      "shape": [
+        8
+      ],
+      "dtype": "int32"
+    },
+    "expected": [
+      17,
+      -7,
+      1,
+      7,
+      3,
+      -13,
+      13,
+      5
+    ],
+    "sourceSHA256": "e2ae1efc1408cf485ab60fa01725c1275aecc87ea854b46fbb1ffc9f66d79e4d",
+    "launches": 2
+  },
+  {
+    "slug": "mastery-roofline",
+    "case": "four",
+    "label": "prescribed",
+    "runId": "2b3cd713-da3d-469d-81ae-382b950de616",
+    "observed": {
+      "out": [
+        -17.0,
+        15.0,
+        31.0,
+        63.0
+      ],
+      "shape": [
+        4
+      ],
+      "dtype": "float32"
+    },
+    "expected": [
+      -17,
+      15,
+      31,
+      63
+    ],
+    "sourceSHA256": "a3b37f048255db8d2e7c48fc2ce5133c0b63306a70f089c7287f871bdf41100a",
+    "launches": 1
+  },
+  {
+    "slug": "mastery-roofline",
+    "case": "eight",
+    "label": "prescribed",
+    "runId": "49aefb2b-a11c-40d5-ac3e-47b2b0f2829a",
+    "observed": {
+      "out": [
+        -257.0,
+        255.0,
+        511.0,
+        1023.0
+      ],
+      "shape": [
+        4
+      ],
+      "dtype": "float32"
+    },
+    "expected": [
+      -257,
+      255,
+      511,
+      1023
+    ],
+    "sourceSHA256": "e9a7ff70ee8b65d661e9a7bf0801313fa601c0817cc607273be4f237d4bf1bc7",
+    "launches": 1
+  },
+  {
+    "slug": "mastery-roofline",
+    "case": "wrong-add",
+    "label": "prescribed-negative",
+    "runId": "982787de-fed7-4aa2-af87-e97874f126ff",
+    "observed": {
+      "out": [
+        -32.0,
+        0.0,
+        16.0,
+        48.0
+      ],
+      "shape": [
+        4
+      ],
+      "dtype": "float32"
+    },
+    "expected": [
+      -32,
+      0,
+      16,
+      48
+    ],
+    "sourceSHA256": "83730ede91c7b0e3c56e6aa247f521ebe14b4379ff544280e699930f561ccd50",
+    "launches": 1
+  },
+  {
+    "slug": "mastery-roofline",
+    "case": "held-out",
+    "label": "blank",
+    "runId": "869bdf01-c915-440b-b981-3898e7521601",
+    "observed": {
+      "out": [
+        -9999.0,
+        -9999.0,
+        -9999.0,
+        -9999.0,
+        -9999.0
+      ],
+      "shape": [
+        5
+      ],
+      "dtype": "float32"
+    },
+    "expected": [
+      -9999,
+      -9999,
+      -9999,
+      -9999,
+      -9999
+    ],
+    "sourceSHA256": "f17e85eb8ca80546b201181676e48aece912b2e2649e00ea66f57c2829160cbc",
+    "launches": 1
+  },
+  {
+    "slug": "mastery-roofline",
+    "case": "held-out",
+    "label": "prescribed-held-out",
+    "runId": "bea5bfdd-f90b-49f5-a0d3-bd7b8358e16e",
+    "observed": {
+      "out": [
+        -65.0,
+        95.0,
+        191.0,
+        31.0,
+        -1.0
+      ],
+      "shape": [
+        5
+      ],
+      "dtype": "float32"
+    },
+    "expected": [
+      -65,
+      95,
+      191,
+      31,
+      -1
+    ],
+    "sourceSHA256": "bdd46500032479eec53d1ec518469bb6cb64524b1b2cc832077fd68b95b32966",
+    "launches": 1
+  },
+  {
+    "slug": "mastery-roofline",
+    "case": "held-out",
+    "label": "wrong",
+    "runId": "44a41259-4e28-499d-8c8b-d5fa9519f71e",
+    "observed": {
+      "out": [
+        -96.0,
+        64.0,
+        160.0,
+        0.0,
+        -32.0
+      ],
+      "shape": [
+        5
+      ],
+      "dtype": "float32"
+    },
+    "expected": [
+      -96,
+      64,
+      160,
+      0,
+      -32
+    ],
+    "sourceSHA256": "dfbcac14e828cc81946fb503f9b2a3c2419849325d33a879c985a5c66e300e0b",
+    "launches": 1
+  },
+  {
+    "slug": "mastery-roofline",
+    "case": "held-out",
+    "label": "distinct-correct",
+    "runId": "6ab7716b-39b6-4f29-a05b-c00f8433fea6",
+    "observed": {
+      "out": [
+        -65.0,
+        95.0,
+        191.0,
+        31.0,
+        -1.0
+      ],
+      "shape": [
+        5
+      ],
+      "dtype": "float32"
+    },
+    "expected": [
+      -65,
+      95,
+      191,
+      31,
+      -1
+    ],
+    "sourceSHA256": "a334003173a8c582fc93d1184c52457cf2b7cd4db4c1117993d43a5bb7bf01fa",
+    "launches": 1
+  },
+  {
+    "slug": "mastery-registers",
+    "case": "chain",
+    "label": "offline",
+    "runId": "ddef7905-6601-420c-a3f4-edb3769db119",
+    "observed": {
+      "out": [
+        10,
+        2,
+        6
+      ],
+      "shape": [
+        3
+      ],
+      "dtype": "int32"
+    },
+    "expected": [
+      10,
+      2,
+      6
+    ],
+    "sourceSHA256": "476b76d2e4fba78b350fbbba62cacac6689b28afbf04fbc669e8973ecf041700",
+    "launches": 1
+  },
+  {
+    "slug": "mastery-primitives",
+    "case": "all",
+    "label": "offline",
+    "runId": "ce742f23-f4f0-4098-876f-1031677f7ab1",
+    "observed": {
+      "out": [
+        12,
+        3
+      ],
+      "shape": [
+        2
+      ],
+      "dtype": "int32"
+    },
+    "expected": [
+      12,
+      3
+    ],
+    "sourceSHA256": "a6be6a5d638881e23a7d1c4d1b2cdb5ba185f787195d97f821ebb7b76b67fda0",
+    "launches": 1
+  },
+  {
+    "slug": "mastery-streams",
+    "case": "a-then-b",
+    "label": "offline",
+    "runId": "8235bb9e-2ce5-44a3-b753-9231514f8ce5",
+    "observed": {
+      "out": [
+        5,
+        -1,
+        9,
+        1,
+        11,
+        -5
+      ],
+      "shape": [
+        6
+      ],
+      "dtype": "int32"
+    },
+    "expected": [
+      5,
+      -1,
+      9,
+      1,
+      11,
+      -5
+    ],
+    "sourceSHA256": "7460d09c374ed663ee4c3cee5c82bce77732de479b0ff2a0214cc60391102e0e",
+    "launches": 2
+  },
+  {
+    "slug": "mastery-roofline",
+    "case": "four",
+    "label": "offline",
+    "runId": "ff340696-d0e4-4dc6-ac03-9aa6ad9868bb",
+    "observed": {
+      "out": [
+        -17.0,
+        15.0,
+        31.0,
+        63.0
+      ],
+      "shape": [
+        4
+      ],
+      "dtype": "float32"
+    },
+    "expected": [
+      -17,
+      15,
+      31,
+      63
+    ],
+    "sourceSHA256": "a3b37f048255db8d2e7c48fc2ce5133c0b63306a70f089c7287f871bdf41100a",
+    "launches": 1
+  }
+]

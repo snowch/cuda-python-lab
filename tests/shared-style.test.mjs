@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {modules,lessons} from '../src/course.mjs';
-import {masteryLessons,masteryModule,architectureLessons,architectureModule} from '../dist/mastery-catalog.mjs';
-const allLessons={...lessons,...masteryLessons,...architectureLessons};
+import {masteryLessons,masteryModule,architectureLessons,architectureModule,performanceLessons,performanceModule} from '../dist/mastery-catalog.mjs';
+const allLessons={...lessons,...masteryLessons,...architectureLessons,...performanceLessons};
 import {serveBuild,launchChromium} from './browser-support.mjs';
 const editor=page=>page.getByRole('textbox',{name:'Python program source'});
 test('the bare homepage orients visitors and the start link preserves saved lesson work',async t=>{
@@ -17,8 +17,8 @@ test('the bare homepage orients visitors and the start link preserves saved less
 test('all lesson topic references and shared ending components are present',async t=>{
  const base=await serveBuild(t),browser=await launchChromium(t),page=await browser.newPage({viewport:{width:1440,height:1000}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
- for(const slug of [...modules,masteryModule,architectureModule].flatMap(m=>m.lessons)){
-  await page.goto(base+'#lesson/'+slug);await page.waitForFunction(title=>document.querySelector('h1')?.textContent===title,allLessons[slug].title);await editor(page).waitFor();
+ for(const slug of [...modules,masteryModule,architectureModule,performanceModule].flatMap(m=>m.lessons)){
+  await page.goto(base+'#lesson/'+slug);await page.waitForFunction(title=>document.querySelector('h1')?.textContent===title,allLessons[slug].title);if(allLessons[slug].conceptual)await page.locator("#architecture-model").waitFor();else await editor(page).waitFor();
   const references=page.locator('#lesson-references');await references.locator('summary').click();
   assert.equal(await page.locator('#course-nav > summary').innerText(),'Course lessons');
   assert.ok(await references.locator('.topic-references li').count()>=2,slug);
@@ -28,7 +28,7 @@ test('all lesson topic references and shared ending components are present',asyn
   }
   assert.ok(!(await references.locator('summary').textContent()).includes('Official guides'));
   assert.equal(await page.locator('.lesson-footer .lesson-card').count(),2);
-  assert.ok(await page.getByRole('checkbox',{name:(masteryLessons[slug]||architectureLessons[slug])?'Mark reading complete':'Mark lesson complete'}).isVisible());
+  assert.ok(await page.getByRole('checkbox',{name:(masteryLessons[slug]||architectureLessons[slug]||performanceLessons[slug])?'Mark reading complete':'Mark lesson complete'}).isVisible());
   for(const summary of await page.locator('.resource-row > summary').all())assert.equal(await summary.locator('svg.material-symbol').count(),2);
  }
  for(const width of [390,820,1440])for(const theme of ['light','dark']){

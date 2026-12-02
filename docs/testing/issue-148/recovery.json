@@ -1,0 +1,222 @@
+[
+  {
+    "slug": "mastery-registers",
+    "case": "held-out",
+    "source": "import numpy as np\nfrom numba_cuda_mlir import cuda\n\nTERMS = [[9,-4,2,1],[0,0,3,-2],[-1,-2,4,8],[5,6,-3,-4],[2,-8,7,-1]]\n\n@cuda.jit\ndef combine(values, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        a = values[4*i]\n        b = values[4*i+1]\n        c = values[4*i+2]\n        d = values[4*i+3]\n        out[i] = a + b + c + d\n\nn = len(TERMS)\nassert 1 <= n <= 8\nvalues = cuda.to_device(np.array(TERMS, dtype=np.int32).reshape(-1))\nout = cuda.to_device(np.full(n, -9999, dtype=np.int32))\ncombine[1, 8](values, out, n)\nresult = out.copy_to_host()\nprint(\"out =\", result.tolist())\nprint(\"shape =\", list(result.shape))\nprint(\"dtype =\", str(result.dtype))\n",
+    "backup": {
+      "format": "cuda-python-lab-work-backup-1",
+      "tab": {
+        "drafts": {},
+        "programs": {
+          "mastery-registers": {
+            "3": "import numpy as np\nfrom numba_cuda_mlir import cuda\n\nTERMS = [[9,-4,2,1],[0,0,3,-2],[-1,-2,4,8],[5,6,-3,-4],[2,-8,7,-1]]\n\n@cuda.jit\ndef combine(values, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        a = values[4*i]\n        b = values[4*i+1]\n        c = values[4*i+2]\n        d = values[4*i+3]\n        out[i] = a + b + c + d\n\nn = len(TERMS)\nassert 1 <= n <= 8\nvalues = cuda.to_device(np.array(TERMS, dtype=np.int32).reshape(-1))\nout = cuda.to_device(np.full(n, -9999, dtype=np.int32))\ncombine[1, 8](values, out, n)\nresult = out.copy_to_host()\nprint(\"out =\", result.tolist())\nprint(\"shape =\", list(result.shape))\nprint(\"dtype =\", str(result.dtype))\n"
+          }
+        },
+        "restoredDrafts": {},
+        "restoredPrograms": {},
+        "results": {},
+        "predictions": {},
+        "caseAnswers": {
+          "mastery-registers": {
+            "held-out": "Recovery mastery-registers"
+          }
+        },
+        "preparations": {},
+        "completed": {},
+        "cases": {
+          "mastery-registers": 3
+        }
+      },
+      "durable": {
+        "drafts": {},
+        "programs": {},
+        "restoredDrafts": {},
+        "restoredPrograms": {},
+        "results": {},
+        "predictions": {},
+        "caseAnswers": {},
+        "preparations": {},
+        "completed": {},
+        "cases": {
+          "mastery-registers": 3
+        },
+        "recoveryCopies": [],
+        "workRevision": 1
+      },
+      "recoveryCopies": [],
+      "openLesson": {
+        "slug": "mastery-registers",
+        "caseIndex": 3,
+        "caseId": "held-out",
+        "program": "import numpy as np\nfrom numba_cuda_mlir import cuda\n\nTERMS = [[9,-4,2,1],[0,0,3,-2],[-1,-2,4,8],[5,6,-3,-4],[2,-8,7,-1]]\n\n@cuda.jit\ndef combine(values, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        a = values[4*i]\n        b = values[4*i+1]\n        c = values[4*i+2]\n        d = values[4*i+3]\n        out[i] = a + b + c + d\n\nn = len(TERMS)\nassert 1 <= n <= 8\nvalues = cuda.to_device(np.array(TERMS, dtype=np.int32).reshape(-1))\nout = cuda.to_device(np.full(n, -9999, dtype=np.int32))\ncombine[1, 8](values, out, n)\nresult = out.copy_to_host()\nprint(\"out =\", result.tolist())\nprint(\"shape =\", list(result.shape))\nprint(\"dtype =\", str(result.dtype))\n",
+        "prediction": "Recovery mastery-registers"
+      }
+    },
+    "retainedPrediction": "Recovery mastery-registers"
+  },
+  {
+    "slug": "mastery-primitives",
+    "case": "held-out",
+    "source": "import numpy as np\nfrom numba_cuda_mlir import cuda\n\nVALUES = [-2,6,4,9]\nMASK = 10\n\n@cuda.jit\ndef aggregate(values, out, mask):\n    if cuda.grid(1) == 0:\n        total = 0\n        positive = 0\n        for i in range(4):\n            if (mask & (1 << i)) != 0:\n                if values[i] > 0:\n                    positive += 1\n                total = total + values[i]\n        out[0] = total\n        out[1] = positive\n\nn = len(VALUES)\nassert n == 4 and 1 <= MASK <= 15\nvalues = cuda.to_device(np.array(VALUES, dtype=np.int32))\nout = cuda.to_device(np.full(2, -9999, dtype=np.int32))\naggregate[1, 1](values, out, MASK)\nresult = out.copy_to_host()\nprint(\"out =\", result.tolist())\nprint(\"shape =\", list(result.shape))\nprint(\"dtype =\", str(result.dtype))\n",
+    "backup": {
+      "format": "cuda-python-lab-work-backup-1",
+      "tab": {
+        "drafts": {},
+        "programs": {
+          "mastery-primitives": {
+            "4": "import numpy as np\nfrom numba_cuda_mlir import cuda\n\nVALUES = [-2,6,4,9]\nMASK = 10\n\n@cuda.jit\ndef aggregate(values, out, mask):\n    if cuda.grid(1) == 0:\n        total = 0\n        positive = 0\n        for i in range(4):\n            if (mask & (1 << i)) != 0:\n                if values[i] > 0:\n                    positive += 1\n                total = total + values[i]\n        out[0] = total\n        out[1] = positive\n\nn = len(VALUES)\nassert n == 4 and 1 <= MASK <= 15\nvalues = cuda.to_device(np.array(VALUES, dtype=np.int32))\nout = cuda.to_device(np.full(2, -9999, dtype=np.int32))\naggregate[1, 1](values, out, MASK)\nresult = out.copy_to_host()\nprint(\"out =\", result.tolist())\nprint(\"shape =\", list(result.shape))\nprint(\"dtype =\", str(result.dtype))\n"
+          }
+        },
+        "restoredDrafts": {},
+        "restoredPrograms": {},
+        "results": {},
+        "predictions": {},
+        "caseAnswers": {
+          "mastery-primitives": {
+            "held-out": "Recovery mastery-primitives"
+          }
+        },
+        "preparations": {},
+        "completed": {},
+        "cases": {
+          "mastery-primitives": 4
+        }
+      },
+      "durable": {
+        "drafts": {},
+        "programs": {},
+        "restoredDrafts": {},
+        "restoredPrograms": {},
+        "results": {},
+        "predictions": {},
+        "caseAnswers": {},
+        "preparations": {},
+        "completed": {},
+        "cases": {
+          "mastery-primitives": 4
+        },
+        "recoveryCopies": [],
+        "workRevision": 1
+      },
+      "recoveryCopies": [],
+      "openLesson": {
+        "slug": "mastery-primitives",
+        "caseIndex": 4,
+        "caseId": "held-out",
+        "program": "import numpy as np\nfrom numba_cuda_mlir import cuda\n\nVALUES = [-2,6,4,9]\nMASK = 10\n\n@cuda.jit\ndef aggregate(values, out, mask):\n    if cuda.grid(1) == 0:\n        total = 0\n        positive = 0\n        for i in range(4):\n            if (mask & (1 << i)) != 0:\n                if values[i] > 0:\n                    positive += 1\n                total = total + values[i]\n        out[0] = total\n        out[1] = positive\n\nn = len(VALUES)\nassert n == 4 and 1 <= MASK <= 15\nvalues = cuda.to_device(np.array(VALUES, dtype=np.int32))\nout = cuda.to_device(np.full(2, -9999, dtype=np.int32))\naggregate[1, 1](values, out, MASK)\nresult = out.copy_to_host()\nprint(\"out =\", result.tolist())\nprint(\"shape =\", list(result.shape))\nprint(\"dtype =\", str(result.dtype))\n",
+        "prediction": "Recovery mastery-primitives"
+      }
+    },
+    "retainedPrediction": "Recovery mastery-primitives"
+  },
+  {
+    "slug": "mastery-streams",
+    "case": "held-out",
+    "source": "import numpy as np\nfrom numba_cuda_mlir import cuda\n\nA = [8,-4,0,3,1]\nB = [-7,6,2]\n\n@cuda.jit\ndef transform(values, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        out[i] = values[i] + values[i] + 1\n\nn = len(A)\nassert 1 <= n <= 8 and 1 <= len(B) <= 8\na = cuda.to_device(np.array(A, dtype=np.int32))\nb = cuda.to_device(np.array(B, dtype=np.int32))\noa = cuda.to_device(np.full(n, -9999, dtype=np.int32))\nob = cuda.to_device(np.full(len(B), -9999, dtype=np.int32))\ntransform[1, 8](b, ob, len(B))\ntransform[1, 8](a, oa, n)\nresult = np.concatenate((oa.copy_to_host(), ob.copy_to_host()))\nprint(\"out =\", result.tolist())\nprint(\"shape =\", list(result.shape))\nprint(\"dtype =\", str(result.dtype))\n",
+    "backup": {
+      "format": "cuda-python-lab-work-backup-1",
+      "tab": {
+        "drafts": {},
+        "programs": {
+          "mastery-streams": {
+            "3": "import numpy as np\nfrom numba_cuda_mlir import cuda\n\nA = [8,-4,0,3,1]\nB = [-7,6,2]\n\n@cuda.jit\ndef transform(values, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        out[i] = values[i] + values[i] + 1\n\nn = len(A)\nassert 1 <= n <= 8 and 1 <= len(B) <= 8\na = cuda.to_device(np.array(A, dtype=np.int32))\nb = cuda.to_device(np.array(B, dtype=np.int32))\noa = cuda.to_device(np.full(n, -9999, dtype=np.int32))\nob = cuda.to_device(np.full(len(B), -9999, dtype=np.int32))\ntransform[1, 8](b, ob, len(B))\ntransform[1, 8](a, oa, n)\nresult = np.concatenate((oa.copy_to_host(), ob.copy_to_host()))\nprint(\"out =\", result.tolist())\nprint(\"shape =\", list(result.shape))\nprint(\"dtype =\", str(result.dtype))\n"
+          }
+        },
+        "restoredDrafts": {},
+        "restoredPrograms": {},
+        "results": {},
+        "predictions": {},
+        "caseAnswers": {
+          "mastery-streams": {
+            "held-out": "Recovery mastery-streams"
+          }
+        },
+        "preparations": {},
+        "completed": {},
+        "cases": {
+          "mastery-streams": 3
+        }
+      },
+      "durable": {
+        "drafts": {},
+        "programs": {},
+        "restoredDrafts": {},
+        "restoredPrograms": {},
+        "results": {},
+        "predictions": {},
+        "caseAnswers": {},
+        "preparations": {},
+        "completed": {},
+        "cases": {
+          "mastery-streams": 3
+        },
+        "recoveryCopies": [],
+        "workRevision": 1
+      },
+      "recoveryCopies": [],
+      "openLesson": {
+        "slug": "mastery-streams",
+        "caseIndex": 3,
+        "caseId": "held-out",
+        "program": "import numpy as np\nfrom numba_cuda_mlir import cuda\n\nA = [8,-4,0,3,1]\nB = [-7,6,2]\n\n@cuda.jit\ndef transform(values, out, n):\n    i = cuda.grid(1)\n    if i < n:\n        out[i] = values[i] + values[i] + 1\n\nn = len(A)\nassert 1 <= n <= 8 and 1 <= len(B) <= 8\na = cuda.to_device(np.array(A, dtype=np.int32))\nb = cuda.to_device(np.array(B, dtype=np.int32))\noa = cuda.to_device(np.full(n, -9999, dtype=np.int32))\nob = cuda.to_device(np.full(len(B), -9999, dtype=np.int32))\ntransform[1, 8](b, ob, len(B))\ntransform[1, 8](a, oa, n)\nresult = np.concatenate((oa.copy_to_host(), ob.copy_to_host()))\nprint(\"out =\", result.tolist())\nprint(\"shape =\", list(result.shape))\nprint(\"dtype =\", str(result.dtype))\n",
+        "prediction": "Recovery mastery-streams"
+      }
+    },
+    "retainedPrediction": "Recovery mastery-streams"
+  },
+  {
+    "slug": "mastery-roofline",
+    "case": "held-out",
+    "source": "import numpy as np\nfrom numba_cuda_mlir import cuda\n\nVALUES = [-3,2,5,0,-1]\nSTEPS = 5\n\n@cuda.jit\ndef repeat(values, out, n, steps):\n    i = cuda.grid(1)\n    if i < n:\n        x = values[i]\n        for j in range(steps):\n            x = x + x + 1.0\n        out[i] = x\n\nn = len(VALUES)\nassert 1 <= n <= 8 and 1 <= STEPS <= 8\nvalues = cuda.to_device(np.array(VALUES, dtype=np.float32))\nout = cuda.to_device(np.full(n, -9999, dtype=np.float32))\nrepeat[1, 8](values, out, n, STEPS)\nresult = out.copy_to_host()\nprint(\"out =\", result.tolist())\nprint(\"shape =\", list(result.shape))\nprint(\"dtype =\", str(result.dtype))\n",
+    "backup": {
+      "format": "cuda-python-lab-work-backup-1",
+      "tab": {
+        "drafts": {},
+        "programs": {
+          "mastery-roofline": {
+            "3": "import numpy as np\nfrom numba_cuda_mlir import cuda\n\nVALUES = [-3,2,5,0,-1]\nSTEPS = 5\n\n@cuda.jit\ndef repeat(values, out, n, steps):\n    i = cuda.grid(1)\n    if i < n:\n        x = values[i]\n        for j in range(steps):\n            x = x + x + 1.0\n        out[i] = x\n\nn = len(VALUES)\nassert 1 <= n <= 8 and 1 <= STEPS <= 8\nvalues = cuda.to_device(np.array(VALUES, dtype=np.float32))\nout = cuda.to_device(np.full(n, -9999, dtype=np.float32))\nrepeat[1, 8](values, out, n, STEPS)\nresult = out.copy_to_host()\nprint(\"out =\", result.tolist())\nprint(\"shape =\", list(result.shape))\nprint(\"dtype =\", str(result.dtype))\n"
+          }
+        },
+        "restoredDrafts": {},
+        "restoredPrograms": {},
+        "results": {},
+        "predictions": {},
+        "caseAnswers": {
+          "mastery-roofline": {
+            "held-out": "Recovery mastery-roofline"
+          }
+        },
+        "preparations": {},
+        "completed": {},
+        "cases": {
+          "mastery-roofline": 3
+        }
+      },
+      "durable": {
+        "drafts": {},
+        "programs": {},
+        "restoredDrafts": {},
+        "restoredPrograms": {},
+        "results": {},
+        "predictions": {},
+        "caseAnswers": {},
+        "preparations": {},
+        "completed": {},
+        "cases": {
+          "mastery-roofline": 3
+        },
+        "recoveryCopies": [],
+        "workRevision": 1
+      },
+      "recoveryCopies": [],
+      "openLesson": {
+        "slug": "mastery-roofline",
+        "caseIndex": 3,
+        "caseId": "held-out",
+        "program": "import numpy as np\nfrom numba_cuda_mlir import cuda\n\nVALUES = [-3,2,5,0,-1]\nSTEPS = 5\n\n@cuda.jit\ndef repeat(values, out, n, steps):\n    i = cuda.grid(1)\n    if i < n:\n        x = values[i]\n        for j in range(steps):\n            x = x + x + 1.0\n        out[i] = x\n\nn = len(VALUES)\nassert 1 <= n <= 8 and 1 <= STEPS <= 8\nvalues = cuda.to_device(np.array(VALUES, dtype=np.float32))\nout = cuda.to_device(np.full(n, -9999, dtype=np.float32))\nrepeat[1, 8](values, out, n, STEPS)\nresult = out.copy_to_host()\nprint(\"out =\", result.tolist())\nprint(\"shape =\", list(result.shape))\nprint(\"dtype =\", str(result.dtype))\n",
+        "prediction": "Recovery mastery-roofline"
+      }
+    },
+    "retainedPrediction": "Recovery mastery-roofline"
+  }
+]

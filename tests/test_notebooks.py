@@ -96,9 +96,10 @@ class NotebookTests(unittest.TestCase):
 import {readFile} from 'node:fs/promises';
 import {buildMasteryCatalog} from './src/mastery-catalog-build.mjs';
 import {buildArchitectureCatalog} from './src/mastery-architecture.mjs';
+import {buildPerformanceCatalog} from './src/mastery-performance.mjs';
 import {masteryNotebook} from './src/mastery.mjs';
 const runtime=await readFile('./src/notebook-runtime.py','utf8');
-const lessons={...await buildMasteryCatalog(),...buildArchitectureCatalog()};
+const lessons={...await buildMasteryCatalog(),...buildArchitectureCatalog(),...buildPerformanceCatalog()};
 const rows=[];
 for(const [slug,lesson] of Object.entries(lessons))
   for(const fixture of lesson.cases)
@@ -108,7 +109,7 @@ for(const [slug,lesson] of Object.entries(lessons))
 process.stdout.write(JSON.stringify(rows));
 """
         rows = json.loads(subprocess.check_output(["node", "--input-type=module", "-e", probe], cwd=ROOT))
-        self.assertEqual(len(rows), 53)
+        self.assertEqual(len(rows), 75)
         for row in rows:
             with self.subTest(slug=row["slug"], selected=row["caseId"]):
                 book = row["book"]
@@ -121,7 +122,7 @@ process.stdout.write(JSON.stringify(rows));
                         compile(c["source"], "<mastery-notebook-test>", "exec")
                 if row["challenge"]:
                     self.assertIn("    pass", row["source"])
-        print("53 mastery and architecture starter/guided exports validated with nbformat and exact Python source syntax (no GPU execution).")
+        print("75 mastery, architecture and performance starter/guided exports validated with nbformat and exact Python source syntax (no GPU execution).")
 
     def test_all_task_contracts_against_archived_simulator_observations(self):
         totals = {"pristine":0, "run":0, "reason":0}

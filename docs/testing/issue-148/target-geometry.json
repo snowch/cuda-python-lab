@@ -1,0 +1,1762 @@
+[
+  {
+    "slug": "mastery-registers",
+    "width": 320,
+    "theme": "light",
+    "scroll": 320,
+    "dimensions": [
+      {
+        "label": "Register budget",
+        "width": 128.4375,
+        "height": 44
+      },
+      {
+        "label": "Two live slots",
+        "width": 113.234375,
+        "height": 44
+      },
+      {
+        "label": "Held-out budget",
+        "width": 132.046875,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-primitives",
+    "width": 320,
+    "theme": "light",
+    "scroll": 320,
+    "dimensions": [
+      {
+        "label": "All four",
+        "width": 72.765625,
+        "height": 44
+      },
+      {
+        "label": "Three lanes",
+        "width": 101.1875,
+        "height": 44
+      },
+      {
+        "label": "One predicate changes",
+        "width": 174.1875,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-streams",
+    "width": 320,
+    "theme": "light",
+    "scroll": 320,
+    "dimensions": [
+      {
+        "label": "One stream",
+        "width": 100.375,
+        "height": 44
+      },
+      {
+        "label": "Two streams",
+        "width": 108.296875,
+        "height": 44
+      },
+      {
+        "label": "Event wait",
+        "width": 94.078125,
+        "height": 44
+      },
+      {
+        "label": "Missing wait",
+        "width": 106.109375,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-benchmark",
+    "width": 320,
+    "theme": "light",
+    "scroll": 320,
+    "dimensions": [
+      {
+        "label": "Kernel interval",
+        "width": 121.703125,
+        "height": 44
+      },
+      {
+        "label": "End to end",
+        "width": 94.53125,
+        "height": 44
+      },
+      {
+        "label": "Unfair boundary",
+        "width": 131.078125,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      },
+      {
+        "label": "Export learner work",
+        "width": 155.234375,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-roofline",
+    "width": 320,
+    "theme": "light",
+    "scroll": 320,
+    "dimensions": [
+      {
+        "label": "Increase work",
+        "width": 118.859375,
+        "height": 44
+      },
+      {
+        "label": "Double bandwidth",
+        "width": 145.375,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-registers",
+    "width": 320,
+    "theme": "dark",
+    "scroll": 320,
+    "dimensions": [
+      {
+        "label": "Register budget",
+        "width": 128.4375,
+        "height": 44
+      },
+      {
+        "label": "Two live slots",
+        "width": 113.234375,
+        "height": 44
+      },
+      {
+        "label": "Held-out budget",
+        "width": 132.046875,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-primitives",
+    "width": 320,
+    "theme": "dark",
+    "scroll": 320,
+    "dimensions": [
+      {
+        "label": "All four",
+        "width": 72.765625,
+        "height": 44
+      },
+      {
+        "label": "Three lanes",
+        "width": 101.1875,
+        "height": 44
+      },
+      {
+        "label": "One predicate changes",
+        "width": 174.1875,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-streams",
+    "width": 320,
+    "theme": "dark",
+    "scroll": 320,
+    "dimensions": [
+      {
+        "label": "One stream",
+        "width": 100.375,
+        "height": 44
+      },
+      {
+        "label": "Two streams",
+        "width": 108.296875,
+        "height": 44
+      },
+      {
+        "label": "Event wait",
+        "width": 94.078125,
+        "height": 44
+      },
+      {
+        "label": "Missing wait",
+        "width": 106.109375,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-benchmark",
+    "width": 320,
+    "theme": "dark",
+    "scroll": 320,
+    "dimensions": [
+      {
+        "label": "Kernel interval",
+        "width": 121.703125,
+        "height": 44
+      },
+      {
+        "label": "End to end",
+        "width": 94.53125,
+        "height": 44
+      },
+      {
+        "label": "Unfair boundary",
+        "width": 131.078125,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      },
+      {
+        "label": "Export learner work",
+        "width": 155.234375,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-roofline",
+    "width": 320,
+    "theme": "dark",
+    "scroll": 320,
+    "dimensions": [
+      {
+        "label": "Increase work",
+        "width": 118.859375,
+        "height": 44
+      },
+      {
+        "label": "Double bandwidth",
+        "width": 145.375,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-registers",
+    "width": 390,
+    "theme": "light",
+    "scroll": 390,
+    "dimensions": [
+      {
+        "label": "Register budget",
+        "width": 128.4375,
+        "height": 44
+      },
+      {
+        "label": "Two live slots",
+        "width": 113.234375,
+        "height": 44
+      },
+      {
+        "label": "Held-out budget",
+        "width": 132.046875,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-primitives",
+    "width": 390,
+    "theme": "light",
+    "scroll": 390,
+    "dimensions": [
+      {
+        "label": "All four",
+        "width": 72.765625,
+        "height": 44
+      },
+      {
+        "label": "Three lanes",
+        "width": 101.1875,
+        "height": 44
+      },
+      {
+        "label": "One predicate changes",
+        "width": 174.1875,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-streams",
+    "width": 390,
+    "theme": "light",
+    "scroll": 390,
+    "dimensions": [
+      {
+        "label": "One stream",
+        "width": 100.375,
+        "height": 44
+      },
+      {
+        "label": "Two streams",
+        "width": 108.296875,
+        "height": 44
+      },
+      {
+        "label": "Event wait",
+        "width": 94.078125,
+        "height": 44
+      },
+      {
+        "label": "Missing wait",
+        "width": 106.109375,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-benchmark",
+    "width": 390,
+    "theme": "light",
+    "scroll": 390,
+    "dimensions": [
+      {
+        "label": "Kernel interval",
+        "width": 121.703125,
+        "height": 44
+      },
+      {
+        "label": "End to end",
+        "width": 94.53125,
+        "height": 44
+      },
+      {
+        "label": "Unfair boundary",
+        "width": 131.078125,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      },
+      {
+        "label": "Export learner work",
+        "width": 155.234375,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-roofline",
+    "width": 390,
+    "theme": "light",
+    "scroll": 390,
+    "dimensions": [
+      {
+        "label": "Increase work",
+        "width": 118.859375,
+        "height": 44
+      },
+      {
+        "label": "Double bandwidth",
+        "width": 145.375,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-registers",
+    "width": 390,
+    "theme": "dark",
+    "scroll": 390,
+    "dimensions": [
+      {
+        "label": "Register budget",
+        "width": 128.4375,
+        "height": 44
+      },
+      {
+        "label": "Two live slots",
+        "width": 113.234375,
+        "height": 44
+      },
+      {
+        "label": "Held-out budget",
+        "width": 132.046875,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-primitives",
+    "width": 390,
+    "theme": "dark",
+    "scroll": 390,
+    "dimensions": [
+      {
+        "label": "All four",
+        "width": 72.765625,
+        "height": 44
+      },
+      {
+        "label": "Three lanes",
+        "width": 101.1875,
+        "height": 44
+      },
+      {
+        "label": "One predicate changes",
+        "width": 174.1875,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-streams",
+    "width": 390,
+    "theme": "dark",
+    "scroll": 390,
+    "dimensions": [
+      {
+        "label": "One stream",
+        "width": 100.375,
+        "height": 44
+      },
+      {
+        "label": "Two streams",
+        "width": 108.296875,
+        "height": 44
+      },
+      {
+        "label": "Event wait",
+        "width": 94.078125,
+        "height": 44
+      },
+      {
+        "label": "Missing wait",
+        "width": 106.109375,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-benchmark",
+    "width": 390,
+    "theme": "dark",
+    "scroll": 390,
+    "dimensions": [
+      {
+        "label": "Kernel interval",
+        "width": 121.703125,
+        "height": 44
+      },
+      {
+        "label": "End to end",
+        "width": 94.53125,
+        "height": 44
+      },
+      {
+        "label": "Unfair boundary",
+        "width": 131.078125,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      },
+      {
+        "label": "Export learner work",
+        "width": 155.234375,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-roofline",
+    "width": 390,
+    "theme": "dark",
+    "scroll": 390,
+    "dimensions": [
+      {
+        "label": "Increase work",
+        "width": 118.859375,
+        "height": 44
+      },
+      {
+        "label": "Double bandwidth",
+        "width": 145.375,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-registers",
+    "width": 820,
+    "theme": "light",
+    "scroll": 820,
+    "dimensions": [
+      {
+        "label": "Register budget",
+        "width": 128.4375,
+        "height": 44
+      },
+      {
+        "label": "Two live slots",
+        "width": 113.234375,
+        "height": 44
+      },
+      {
+        "label": "Held-out budget",
+        "width": 132.046875,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-primitives",
+    "width": 820,
+    "theme": "light",
+    "scroll": 820,
+    "dimensions": [
+      {
+        "label": "All four",
+        "width": 72.765625,
+        "height": 44
+      },
+      {
+        "label": "Three lanes",
+        "width": 101.1875,
+        "height": 44
+      },
+      {
+        "label": "One predicate changes",
+        "width": 174.1875,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-streams",
+    "width": 820,
+    "theme": "light",
+    "scroll": 820,
+    "dimensions": [
+      {
+        "label": "One stream",
+        "width": 100.375,
+        "height": 44
+      },
+      {
+        "label": "Two streams",
+        "width": 108.296875,
+        "height": 44
+      },
+      {
+        "label": "Event wait",
+        "width": 94.078125,
+        "height": 44
+      },
+      {
+        "label": "Missing wait",
+        "width": 106.109375,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-benchmark",
+    "width": 820,
+    "theme": "light",
+    "scroll": 820,
+    "dimensions": [
+      {
+        "label": "Kernel interval",
+        "width": 121.703125,
+        "height": 44
+      },
+      {
+        "label": "End to end",
+        "width": 94.53125,
+        "height": 44
+      },
+      {
+        "label": "Unfair boundary",
+        "width": 131.078125,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      },
+      {
+        "label": "Export learner work",
+        "width": 155.234375,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-roofline",
+    "width": 820,
+    "theme": "light",
+    "scroll": 820,
+    "dimensions": [
+      {
+        "label": "Increase work",
+        "width": 118.859375,
+        "height": 44
+      },
+      {
+        "label": "Double bandwidth",
+        "width": 145.375,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-registers",
+    "width": 820,
+    "theme": "dark",
+    "scroll": 820,
+    "dimensions": [
+      {
+        "label": "Register budget",
+        "width": 128.4375,
+        "height": 44
+      },
+      {
+        "label": "Two live slots",
+        "width": 113.234375,
+        "height": 44
+      },
+      {
+        "label": "Held-out budget",
+        "width": 132.046875,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-primitives",
+    "width": 820,
+    "theme": "dark",
+    "scroll": 820,
+    "dimensions": [
+      {
+        "label": "All four",
+        "width": 72.765625,
+        "height": 44
+      },
+      {
+        "label": "Three lanes",
+        "width": 101.1875,
+        "height": 44
+      },
+      {
+        "label": "One predicate changes",
+        "width": 174.1875,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-streams",
+    "width": 820,
+    "theme": "dark",
+    "scroll": 820,
+    "dimensions": [
+      {
+        "label": "One stream",
+        "width": 100.375,
+        "height": 44
+      },
+      {
+        "label": "Two streams",
+        "width": 108.296875,
+        "height": 44
+      },
+      {
+        "label": "Event wait",
+        "width": 94.078125,
+        "height": 44
+      },
+      {
+        "label": "Missing wait",
+        "width": 106.109375,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-benchmark",
+    "width": 820,
+    "theme": "dark",
+    "scroll": 820,
+    "dimensions": [
+      {
+        "label": "Kernel interval",
+        "width": 121.703125,
+        "height": 44
+      },
+      {
+        "label": "End to end",
+        "width": 94.53125,
+        "height": 44
+      },
+      {
+        "label": "Unfair boundary",
+        "width": 131.078125,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      },
+      {
+        "label": "Export learner work",
+        "width": 155.234375,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-roofline",
+    "width": 820,
+    "theme": "dark",
+    "scroll": 820,
+    "dimensions": [
+      {
+        "label": "Increase work",
+        "width": 118.859375,
+        "height": 44
+      },
+      {
+        "label": "Double bandwidth",
+        "width": 145.375,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-registers",
+    "width": 1440,
+    "theme": "light",
+    "scroll": 1440,
+    "dimensions": [
+      {
+        "label": "Register budget",
+        "width": 128.4375,
+        "height": 44
+      },
+      {
+        "label": "Two live slots",
+        "width": 113.234375,
+        "height": 44
+      },
+      {
+        "label": "Held-out budget",
+        "width": 132.046875,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-primitives",
+    "width": 1440,
+    "theme": "light",
+    "scroll": 1440,
+    "dimensions": [
+      {
+        "label": "All four",
+        "width": 72.765625,
+        "height": 44
+      },
+      {
+        "label": "Three lanes",
+        "width": 101.1875,
+        "height": 44
+      },
+      {
+        "label": "One predicate changes",
+        "width": 174.1875,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-streams",
+    "width": 1440,
+    "theme": "light",
+    "scroll": 1440,
+    "dimensions": [
+      {
+        "label": "One stream",
+        "width": 100.375,
+        "height": 44
+      },
+      {
+        "label": "Two streams",
+        "width": 108.296875,
+        "height": 44
+      },
+      {
+        "label": "Event wait",
+        "width": 94.078125,
+        "height": 44
+      },
+      {
+        "label": "Missing wait",
+        "width": 106.109375,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-benchmark",
+    "width": 1440,
+    "theme": "light",
+    "scroll": 1440,
+    "dimensions": [
+      {
+        "label": "Kernel interval",
+        "width": 121.703125,
+        "height": 44
+      },
+      {
+        "label": "End to end",
+        "width": 94.53125,
+        "height": 44
+      },
+      {
+        "label": "Unfair boundary",
+        "width": 131.078125,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      },
+      {
+        "label": "Export learner work",
+        "width": 155.234375,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-roofline",
+    "width": 1440,
+    "theme": "light",
+    "scroll": 1440,
+    "dimensions": [
+      {
+        "label": "Increase work",
+        "width": 118.859375,
+        "height": 44
+      },
+      {
+        "label": "Double bandwidth",
+        "width": 145.375,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-registers",
+    "width": 1440,
+    "theme": "dark",
+    "scroll": 1440,
+    "dimensions": [
+      {
+        "label": "Register budget",
+        "width": 128.4375,
+        "height": 44
+      },
+      {
+        "label": "Two live slots",
+        "width": 113.234375,
+        "height": 44
+      },
+      {
+        "label": "Held-out budget",
+        "width": 132.046875,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-primitives",
+    "width": 1440,
+    "theme": "dark",
+    "scroll": 1440,
+    "dimensions": [
+      {
+        "label": "All four",
+        "width": 72.765625,
+        "height": 44
+      },
+      {
+        "label": "Three lanes",
+        "width": 101.1875,
+        "height": 44
+      },
+      {
+        "label": "One predicate changes",
+        "width": 174.1875,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-streams",
+    "width": 1440,
+    "theme": "dark",
+    "scroll": 1440,
+    "dimensions": [
+      {
+        "label": "One stream",
+        "width": 100.375,
+        "height": 44
+      },
+      {
+        "label": "Two streams",
+        "width": 108.296875,
+        "height": 44
+      },
+      {
+        "label": "Event wait",
+        "width": 94.078125,
+        "height": 44
+      },
+      {
+        "label": "Missing wait",
+        "width": 106.109375,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-benchmark",
+    "width": 1440,
+    "theme": "dark",
+    "scroll": 1440,
+    "dimensions": [
+      {
+        "label": "Kernel interval",
+        "width": 121.703125,
+        "height": 44
+      },
+      {
+        "label": "End to end",
+        "width": 94.53125,
+        "height": 44
+      },
+      {
+        "label": "Unfair boundary",
+        "width": 131.078125,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      },
+      {
+        "label": "Export learner work",
+        "width": 155.234375,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  },
+  {
+    "slug": "mastery-roofline",
+    "width": 1440,
+    "theme": "dark",
+    "scroll": 1440,
+    "dimensions": [
+      {
+        "label": "Increase work",
+        "width": 118.859375,
+        "height": 44
+      },
+      {
+        "label": "Double bandwidth",
+        "width": 145.375,
+        "height": 44
+      },
+      {
+        "label": "Held out",
+        "width": 80.359375,
+        "height": 44
+      },
+      {
+        "label": "Previous",
+        "width": 81.75,
+        "height": 44
+      },
+      {
+        "label": "Next",
+        "width": 55.78125,
+        "height": 44
+      },
+      {
+        "label": "Reset",
+        "width": 62.1875,
+        "height": 44
+      }
+    ],
+    "release": "de5c870d478337e4851083df5209428982bfc3acd6fc6891337fbec60bf2cedc"
+  }
+]

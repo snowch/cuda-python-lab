@@ -1,10 +1,12 @@
 import {visualSelection} from './visual-selection.mjs';
+import {isPerformance,performanceContent,admitPerformance,mountPerformanceModel} from './mastery-performance.mjs';
 import {isArchitecture,architectureContent,admitArchitecture,mountArchitectureModel} from './mastery-architecture.mjs';
 import {isCooperative,admitCooperative,cooperativeArrays,shapeKey,dtypeKey,cooperativeContent,mountCooperativeModel} from './mastery-cooperative.mjs';
 import {isExtension,admitExtension,extensionFeedback,extensionContent,mountExtensionModel,budgetMarkup,mountBudget} from './mastery-extension.mjs';
 
-const practiceContent={...extensionContent,...cooperativeContent,...architectureContent};
-const taskFirst=slug=>isCooperative(slug)||isArchitecture(slug);
+const practiceContent={...extensionContent,...cooperativeContent,...architectureContent,...performanceContent};
+const calculated=slug=>isArchitecture(slug)||isPerformance(slug);
+const taskFirst=slug=>isCooperative(slug)||calculated(slug);
 const hasCustomContent=slug=>isExtension(slug)||taskFirst(slug);
 const rectangular=slug=>slug==='mastery-rectangular';
 const adversarial=slug=>slug==='mastery-adversarial';
@@ -93,6 +95,7 @@ function reference(input,matrix){
 // certificate for arbitrary CUDA programs.
 export function admitMastery(slug,fixture,source){
   const matrix=rectangular(slug),current=parts(source),original=parts(fixture.program);
+  if(isPerformance(slug))return admitPerformance(slug,fixture,source);
   if(isArchitecture(slug))return admitArchitecture(slug,fixture,source);
   if(isCooperative(slug))return admitCooperative(slug,fixture,source,current,original,bodyLines);
   if(isExtension(slug))return admitExtension(slug,fixture,source,current,original,{bodyLines,expressionSafe});
@@ -148,7 +151,7 @@ export function evaluateMastery(slug,fixture,source,result){
   const launchMatch=result.launchReport?.runId===result.runId&&Array.isArray(launches)&&launches.length===admitted.launches.length&&
     launches.every((l,i)=>l.ordinal===i+1&&l.kernel===admitted.launches[i].kernel&&equal(l.grid,admitted.launches[i].grid)&&equal(l.block,admitted.launches[i].block));
   const fields=consoleFields(result.output);
-  if(!fields||!launchMatch||(isArchitecture(slug)&&!equal(Object.keys(fields).sort(),['dtype','out','shape'])))return {passed:false,message:'Missing or mismatched observed launch or Console fields; no assessment.',fields:null};
+  if(!fields||!launchMatch||(calculated(slug)&&!equal(Object.keys(fields).sort(),['dtype','out','shape'])))return {passed:false,message:'Missing or mismatched observed launch or Console fields; no assessment.',fields:null};
   const valueError=compareArray(fields,admitted.oracle,'out',shapeKey(slug,'out'),dtypeKey(slug,'out'));
   const intermediates=isCooperative(slug)?cooperativeArrays(slug).filter(name=>name!=='out').map(name=>({name,error:compareArray(fields,admitted.oracle,name,shapeKey(slug,name),dtypeKey(slug,name))})):[];
   const intermediatePass=intermediates.every(x=>!x.error);
@@ -228,6 +231,7 @@ export function mountMastery({find,slug,fixture,source,runState}){
   const extension=isCooperative(slug)?mountCooperativeModel({slug,find}):isExtension(slug)?mountExtensionModel({slug,find}):null;
   if(slug==='mastery-block-choice')mountBudget(find);
   if(isArchitecture(slug))mountArchitectureModel(slug,find('architecture-model'));
+  if(isPerformance(slug))mountPerformanceModel(slug,find('architecture-model'));
   const openRecipes=()=>{const d=find('mastery-supported');d.open=true;d.querySelector('summary').focus({preventScroll:true});d.scrollIntoView({block:taskFirst(slug)?'start':'center'});};
   find('mastery-review-patterns').onclick=openRecipes;
   if(taskFirst(slug))find('mastery-open-recipes').onclick=openRecipes;
@@ -246,8 +250,8 @@ export function mountMastery({find,slug,fixture,source,runState}){
     if(lastSource!==py||lastFixture!==f){
       if(taskFirst(slug)&&lastFixture!==f)find('mastery-supported').open=false;
       lastSource=py;lastFixture=f;admitted=admitMastery(slug,f,py);
-      find('mastery-identity').textContent=f.label+' · '+(isArchitecture(slug)?'Calculated model is independent of the submitted source.':admitted.error?'Unsupported edit; review the supported patterns.':admitted.known?'Authored source model.':'Current custom source; model unavailable.');
-      find('mastery-model').hidden=!isArchitecture(slug)&&!admitted.known;
+      find('mastery-identity').textContent=f.label+' · '+(calculated(slug)?'Calculated model is independent of the submitted source.':admitted.error?'Unsupported edit; review the supported patterns.':admitted.known?'Authored source model.':'Current custom source; model unavailable.');
+      find('mastery-model').hidden=!calculated(slug)&&!admitted.known;
       find('mastery-challenge').hidden=!f.challenge;
       find('prediction-prompt').textContent=f.challenge?'Predict the result of your own submission before Run.':practiceContent[slug]?.question??(matrix?'Which row/column cells should be written, and which remain untouched?':'Which output values and diagnostic counts do you expect?');
       if(extension&&admitted.known)extension(admitted,f);

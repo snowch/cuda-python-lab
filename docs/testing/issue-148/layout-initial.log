@@ -1,0 +1,27 @@
+✖ Integrated performance models, ten existing practice links, task jumps and responsive controls (7025.865502ms)
+ℹ Browser: 156.0.8078.79
+✔ Downloaded release opens all new chapters from Contents and runs exact offline programs (43434.144122ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 50857.899254
+
+✖ failing tests:
+
+test at tests/performance-layout-offline.test.mjs:25:1
+✖ Integrated performance models, ten existing practice links, task jumps and responsive controls (7025.865502ms)
+  locator.innerText: Error: strict mode violation: locator('#architecture-model').getByRole('status') resolved to 2 elements:
+      1) <span role="status" class="work-announcement"></span> aka getByRole('region', { name: 'Learner work' }).getByRole('status')
+      2) <p role="status">Step 1 of 3</p> aka getByText('Step 1 of')
+  
+  Call log:
+  [2m  - waiting for locator('#architecture-model').getByRole('status')[22m
+  
+      at TestContext.<anonymous> (/workspace/cuda-90/tests/performance-layout-offline.test.mjs:51:105) {
+    log: [ "  - waiting for locator('#architecture-model').getByRole('status')" ]
+  }

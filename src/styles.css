@@ -905,6 +905,13 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
 .mastery-reference { margin-block:1.2rem; }
 .mastery-reference summary { cursor:pointer; color:var(--accent); min-height:44px; padding-block:.55rem; }
 
+/* Keep the conceptual benchmark prediction compact, before the reveal controls.
+   Save/recovery status remains adjacent; full export is below the calculated rows. */
+.benchmark-prediction { padding:.55rem .65rem; margin-bottom:.55rem; }
+.benchmark-prediction textarea { min-height:3rem; margin-top:.25rem; }
+.benchmark-prediction p { margin:.2rem 0; }
+.benchmark-prediction .work-save { margin-block:.2rem 0; }
+#benchmark-export-work { margin-top:.65rem; }
 /* Accepted architecture models share the course controls, not a second UI. */
 #architecture-model { max-width:72ch; min-width:0; }
 .architecture-model-choices,.architecture-model-steps { display:flex; flex-wrap:wrap; gap:.45rem; margin-block:.6rem; }
