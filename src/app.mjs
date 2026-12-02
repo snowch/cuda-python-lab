@@ -31,7 +31,7 @@ import {openLearnerWork, workKey} from "./learner-work.mjs";
 import { registerReadingState, savedReadingState, legacyReadingWork, clearLegacyReadingWork, restoreReadingState } from "./experiment-state.mjs";
 import { lessons as coreLessons, modules as coreModules } from "./course.mjs";
 import { masteryLessons, masteryModule } from "./mastery-catalog.mjs";
-import { masteryMarkup, masteryPractical, masteryConsole, mountMastery, admitMastery, masteryNotebook } from "./mastery.mjs";
+import { masteryMarkup, masteryPractical, masteryReference, masteryConsole, mountMastery, admitMastery, masteryNotebook } from "./mastery.mjs";
 const lessons={...coreLessons,...masteryLessons};
 const modules=[...coreModules,masteryModule];
 import { diagrams } from "./diagrams.mjs";
@@ -421,6 +421,7 @@ function showLesson(slug) {
   const syncDebug = slug === 'sync-debug';
   const fusion = slug === 'fusion';
   const mastery = Boolean(masteryLessons[slug]);
+  const cooperative = slug==='mastery-hierarchical-reduction'||slug==='mastery-stable-compaction';
   const compactExperiment = mastery || reduction || histogram || scan || tiled || matmul || softmax || gather || stencil || precision || syncDebug || fusion;
   const localPrediction = divergence || compactExperiment;
   const mapped = vectorAdd || gridStride;
@@ -443,12 +444,13 @@ function showLesson(slug) {
     <header class="lesson-heading">
       <h1>${escape(lesson.title)}</h1>
       <p class="lead">${escape(lesson.summary)}</p>
+      ${cooperative?'<button type="button" class="trace-link mastery-task-jump" id="mastery-task-jump" aria-controls="guided-title">Jump to current practice task</button>':''}
       <div class="reading lesson-context">
         ${firstValue ? `<p>The CPU runs Python. We call it the <strong>host</strong>. The GPU is the <strong>device</strong>. A function the host launches on the GPU is called a <strong>kernel</strong>. Each thread runs one instance of that function. Here you can follow a single thread from launch to result.</p>
           <p>NumPy creates the arrays. Numba defines and compiles the kernel. The course runs the compiled instructions in GPGPU-Sim, a GPU simulator in your browser.</p>` : `
           ${coalescing || vectorAdd || gridStride ? "" : formatLessonIntro(mastery ? lesson.intro : lesson.intro.slice(0,1), defaultProgram)}
 
-          ${mapped || transfers || coalescing || localPrediction || softmax || gather || stencil || precision || syncDebug ? '' : `<details id="starter-notes"><summary>Read the starter program</summary>
+          ${mastery || mapped || transfers || coalescing || localPrediction || softmax || gather || stencil || precision || syncDebug ? '' : `<details id="starter-notes"><summary>Read the starter program</summary>
             ${formatLessonIntro(lesson.intro.slice(1), defaultProgram)}</details>`}`}
       </div>
     </header>
@@ -456,7 +458,7 @@ function showLesson(slug) {
     ${firstValue?traceMarkup:vectorAdd?mapperMarkup:gridStride?strideMarkup:transfers?transferTrace:coalescing?coalescingMarkup:divergence?divergenceMarkup:reduction?reductionMarkup:histogram?histogramMarkup:scan?scanMarkup:tiled?tiledMarkup:matmul?matmulMarkup:softmax?softmaxMarkup:gather?gatherMarkup:stencil?stencilMarkup:precision?precisionMarkup:syncDebug?syncDebugMarkup:fusion?fusionMarkup:mastery?masteryMarkup(slug):''}
     <div class="lab-layout">
     <section class="reading experiment guided" aria-labelledby="guided-title">
-      <h2 id="guided-title">${firstValue ? "Try it yourself" : "Run the experiment"}</h2>
+      <h2 id="guided-title" ${cooperative?'tabindex="-1"':''}>${firstValue ? "Try it yourself" : "Run the experiment"}</h2>
       ${firstValue ? firstValueExercises : ""}
       <div class="experiment-choices">
         ${vectorAdd ? '<input type="hidden" id="case" value="0">' : `<label class="case-control" for="case" ${lesson.cases.length === 1 ? "hidden" : ""}>Starter case
@@ -464,10 +466,11 @@ function showLesson(slug) {
         </label>`}
         ${firstValue || mapped || transfers || coalescing || localPrediction ? "" : '<label for="guided-task">Guided task<select id="guided-task"></select></label>'}
       </div>
-      ${vectorAdd ? mapperPractical : gridStride ? stridePractical : transfers ? transferPractical : coalescing ? coalescingPractical : divergence ? divergencePractical : reduction ? reductionPractical : histogram ? histogramPractical : scan ? scanPractical : tiled ? tiledPractical : matmul ? matmulPractical : softmax ? softmaxPractical : gather ? gatherPractical : stencil ? stencilPractical : precision ? precisionPractical : syncDebug ? syncDebugPractical : fusion ? fusionPractical : mastery ? masteryPractical(slug) : ""}
+      ${vectorAdd ? mapperPractical : gridStride ? stridePractical : transfers ? transferPractical : coalescing ? coalescingPractical : divergence ? divergencePractical : reduction ? reductionPractical : histogram ? histogramPractical : scan ? scanPractical : tiled ? tiledPractical : matmul ? matmulPractical : softmax ? softmaxPractical : gather ? gatherPractical : stencil ? stencilPractical : precision ? precisionPractical : syncDebug ? syncDebugPractical : fusion ? fusionPractical : mastery && !cooperative ? masteryPractical(slug) : ""}
       ${guidedMarkup(vectorAdd ? '<input type="hidden" id="guided-task" value="explore">' : firstValue ? '<label for="guided-task">Starting point<select id="guided-task"></select></label>' :
         localPrediction ? '<label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' :
         mapped || transfers || coalescing ? '<p id="case-note">Cases share kernel edits and keep separate host code and predictions.</p><label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' : "", compactExperiment)}
+      ${cooperative?masteryPractical(slug):''}
       ${compactExperiment ? '<button class="trace-link" id="continue-to-prediction" type="button" aria-controls="prediction">Continue to prediction and Python source</button>' : ""}
     </section>
     ${localPrediction && !compactExperiment ? '' : predictionMarkup}
@@ -537,6 +540,7 @@ function showLesson(slug) {
         ${vectorAdd ? '<p>Next debugging challenge: <a href="#lesson/sync-debug">inspect a missing shared value and block synchronization</a> after you have learnt how threads cooperate.</p>' : ""}
         ${hardwareLocation(slug)}
       </section>`}
+    ${cooperative?masteryReference(slug):''}
     <section class="lesson-resources" aria-label="Optional lesson resources">
       ${retiredTranscript ? `<details id="walkthrough" class="resource-details resource-row">
         ${resourceSummary("menu_book",retiredTranscript.title,"Read the original walkthrough")}
@@ -577,7 +581,7 @@ function showLesson(slug) {
 
   const readingCase = savedReadingState()?.controls.find(([id]) => id === 'case')?.[1];
   const selectedCase = readingCase ?? state.cases[slug];
-  if(localPrediction || softmax || gather || stencil || precision || syncDebug) find(slug+'-choice').append(input.closest('label'));
+  if(!cooperative&&(localPrediction || softmax || gather || stencil || precision || syncDebug)) find(slug+'-choice').append(input.closest('label'));
   input.value = lesson.cases[selectedCase] ? selectedCase : defaultCaseIndex;
   let caseIndex = Number(input.value);
   let fixture = lesson.cases[caseIndex];
@@ -757,6 +761,9 @@ function showLesson(slug) {
     readingTask:savedReadingState()?.controls.find(([id])=>id==='guided-task')?.[1] ?? (mastery ? undefined : mapped || transfers || coalescing || localPrediction ? 'explore' : undefined),
   });
 
+  if(cooperative)find('mastery-task-jump').onclick=()=>{
+    const heading=find('guided-title');heading.focus({preventScroll:true});heading.scrollIntoView({block:'start'});
+  };
   find('change-task')?.addEventListener('click',()=>find('guided-task').focus());
   // Keep the question and its evidence in view if a soft keyboard shrinks the viewport.
   function alignPrediction() {
