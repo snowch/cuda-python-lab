@@ -20,7 +20,7 @@ export function onlineRows(scores,values,valid,tile=2,wrong=false){
  return rows;
 }
 const base={q:[[1],[1]],k:[[0],[1],[3]],v:[[2,1],[4,-2],[8,5]],pos:[2,-1],scale:1};
-const held={id:"held-out",q:[[2,2,2,2],[-2,-2,-2,-2]],k:[[1,0,0,0],[-1,0,0,0],[2,0,0,0]],v:[[1,2,3],[-2,4,0],[7,0,-1]],pos:[2,1],scale:0.5};
+const held={id:"held-out",q:[[2,2,2,2],[-2,-2,-2,-2],[0,0,0,0]],k:[[1,0,0,0],[-1,0,0,0],[2,0,0,0]],v:[[1,2,3],[-2,4,0],[7,0,-1]],pos:[2,1,-1],scale:0.5};
 export const fixtures=[{id:"worked",...base},{id:"wrong-rescale",...base,counterexample:true},{id:"extreme",q:[[1000],[1]],k:[[-1],[1],[0]],v:[[2,1],[7,-2],[4,0]],pos:[2,-1],scale:1},held];
 export const scenarios=[{label:"Maximum rises",question:"Scores 0,1 then 3. Predict whether the old sum shrinks.",rows:()=>onlineRows([0,1,3],[2,4,8],[1,1,1])},{label:"Missing numerator rescale",question:"Same inputs; omit only numerator rescale. Predict whether the final average is too high.",rows:()=>onlineRows([0,1,3],[2,4,8],[1,1,1],2,true)},{label:"Held out",question:"First tile entirely masked. Only key 2 is valid, value 7. What is the final output?",rows:()=>onlineRows([1000,-1000,2],[1,4,7],[0,0,1])}];
 export function expected(f){
