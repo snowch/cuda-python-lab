@@ -67,7 +67,7 @@ export function mountFusion({find,lesson,fixture,starter,source,runState}){
         const code=get('code');code.replaceChildren();
         lines=renderPythonLines(splitProgram(program).kernel.trimEnd(),code);
         get('threads').replaceChildren(...Array.from({length:config.blocks[0]*config.threads[0]},(_,i)=>{
-          const b=document.createElement('button');b.type='button';b.dataset.index=i;b.textContent=`Thread ${i}`;return b;
+          const b=document.createElement('button');b.type='button';b.dataset.index=i;b.textContent=String(i);b.setAttribute("aria-label",`Thread ${i}`);return b;
         }));
         draw();
       }

@@ -245,7 +245,7 @@ td, th { padding: .3rem .4rem; border-bottom: 1px solid var(--line); white-space
 .compiler-pipeline strong { color:var(--accent); }
 .compiler-pipeline span { color:var(--muted); font-size:.88rem; }
 .compiler-pipeline figcaption { flex-basis:100%; margin-top:12px; color:var(--muted); font-size:.88rem; }
-@media(max-width:500px) { .compiler-pipeline { display:grid; } .compiler-pipeline>span[aria-hidden] { transform:rotate(90deg); justify-self:center; } }
+@media(max-width:900px) { .compiler-pipeline { display:grid; } .compiler-pipeline>span[aria-hidden] { transform:rotate(90deg); justify-self:center; } }
 
 /* Shared course design guide: locally bundled type and a compact reading flow. */
 @font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:100 700;font-display:swap;src:url('./fonts/plex-sans.woff2') format('woff2')}

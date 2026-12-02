@@ -231,6 +231,8 @@ test('Worked models retain one local sequence and keyboard focus or a direct lan
         control=id('fusion-threads').locator('[data-index="13"]');
         await control.tap();description=id('fusion-path');
         assert.match(await description.innerText(),/skips all array reads and writes/);
+        assert.equal(await control.textContent(),'13');
+        assert.equal(await control.getAttribute('aria-label'),'Thread 13');
         assert.match(await id('fusion-total').innerText(),/26 reads and 13 writes/);
       }
       assert.equal(await root.locator('select').count(),0);
