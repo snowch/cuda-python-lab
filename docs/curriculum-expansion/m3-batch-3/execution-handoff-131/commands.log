@@ -1,0 +1,44 @@
+0881f7ac894936529190af65f17b9a942ae51ccd
+ee9afe8e670e775013997c79abc53f84c9c51e91
+/*
+!/docs/testing/
+!/docs/course-audit/
+v24.22.3
+11.19.1
+Python 3.12.14
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+2026-12-02T02:11:41Z + test 0881f7ac894936529190af65f17b9a942ae51ccd = 0881f7ac894936529190af65f17b9a942ae51ccd
+EXIT 0
+2026-12-02T02:11:41Z + python -m py_compile docs/curriculum-expansion/m3-batch-3/block-choice.py docs/curriculum-expansion/m3-batch-3/challenge.py
+EXIT 0
+2026-12-02T02:11:41Z + node --check docs/curriculum-expansion/m3-batch-3/cases.mjs
+EXIT 0
+2026-12-02T02:11:41Z + node --check docs/curriculum-expansion/m3-batch-3/budget.mjs
+EXIT 0
+2026-12-02T02:11:41Z + node --check docs/curriculum-expansion/m3-batch-3/browser.test.mjs
+EXIT 0
+2026-12-02T02:11:41Z + node docs/curriculum-expansion/m3-batch-3/oracle-check.mjs
+4 map reference/negative cases, 9 model cases, 6 domain rejections and cap/zero/tie checks passed
+EXIT 0
+2026-12-02T02:11:41Z + npm run build
+
+> cuda-python-lab@0.1.0 build
+> node scripts/build.mjs
+
+Built 17 lessons in /workspace/cuda131-a/dist/
+EXIT 0
+2026-12-02T02:11:42Z + node --test docs/curriculum-expansion/m3-batch-3/browser.test.mjs
+✔ E131 staged programs: actual WASM, independent correctness and safe counterexamples (13069.750392ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13416.840002
+EXIT 0
+2026-12-02T02:11:55Z + python -m py_compile /tmp/e131-A-20261202-runs/compare-64.py /tmp/e131-A-20261202-runs/held-out-129.py /tmp/e131-A-20261202-runs/omit-final-block.py /tmp/e131-A-20261202-runs/worked-32.py
+EXIT 0
+PACK EXIT 0
