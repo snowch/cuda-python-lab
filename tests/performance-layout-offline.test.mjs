@@ -73,6 +73,7 @@ test('Integrated performance models, ten existing practice links, task jumps and
        await choices.getByRole('button',{name:'Kernel interval',exact:true}).tap();assert.equal(await id('prediction').inputValue(),'');
        await choices.getByRole('button',{name:'Held out',exact:true}).tap();assert.equal(await id('prediction').inputValue(),'Held-out 9/8; compare ranges');
        for(let i=0;i<3;i++)await next.tap();
+       await shot(page,name+'-verdict','#architecture-model table');
      }
      if(slug.endsWith('roofline')){await reveal('Held out',2);assert.equal(await value('Roof (GFLOP/s)'),'240');assert.equal(await value('Ridge (FLOP/byte)'),'3');}
      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);

@@ -440,9 +440,10 @@ function showBenchmark() {
     </nav></article>`;
   const find=id=>main.querySelector('#'+id),root=find('architecture-model');
   mountPerformanceModel(slug,root);
-  const notes=document.createElement('section');notes.className='prediction';
-  notes.innerHTML='<label for="prediction" id="prediction-label">Your prediction</label><textarea id="prediction" rows="3" placeholder="Predict the median, range, ratio or comparison verdict."></textarea><p class="editor-note">Notes stay with this calculated case. Steps reveal the model, not a GPU run.</p><button type="button" id="benchmark-export-work" class="button">Export learner work</button><span id="benchmark-review" hidden></span>';
+  const notes=document.createElement('section');notes.className='prediction benchmark-prediction';
+  notes.innerHTML='<label for="prediction" id="prediction-label">Your prediction</label><textarea id="prediction" rows="2" placeholder="Predict median, range, ratio or verdict."></textarea><p class="editor-note">Saved for this case; the rows below are calculations.</p><span id="benchmark-review" hidden></span>';
   root.insertBefore(notes,root.querySelector('[aria-label="Model steps"]'));
+  const exportButton=document.createElement('button');exportButton.type='button';exportButton.id='benchmark-export-work';exportButton.className='button';exportButton.textContent='Export learner work';root.append(exportButton);
   const prediction=find('prediction'),buttons=[...root.querySelectorAll('[aria-label="Model case"] button')];
   let current=0,initializing=true;
   const answer=(record=state)=>record.caseAnswers?.[slug]?.[lesson.cases[current].id]??'';
