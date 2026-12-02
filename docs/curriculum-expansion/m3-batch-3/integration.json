@@ -33,5 +33,19 @@
     "responsive keyboard/touch/AT and Lesson 1 pattern",
     "independent review"
   ],
-  "productionChanges": false
+  "productionChanges": false,
+  "executionEvidence": {
+    "status": "browser-verified-staged",
+    "testedHead": "0881f7ac894936529190af65f17b9a942ae51ccd",
+    "archiveCommit": "da3200c169b9cd2f012938996635c75398f476bc",
+    "archive": "execution-handoff-131",
+    "release": "5759e00ef996f8cfbf0a24024342c4cb43565c29316f45da5f6e68201f25dbbe",
+    "casesPassed": 4,
+    "valuesVerified": 339,
+    "limitations": [
+      "combined process stdout/stderr",
+      "reference fixtures executed, not independent learner submission",
+      "no integrated UI or physical GPU evidence"
+    ]
+  }
 }

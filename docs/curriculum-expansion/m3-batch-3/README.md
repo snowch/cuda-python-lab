@@ -58,7 +58,7 @@ Teach-back: Why is a block not an SM? Why does a partially filled warp occupy a 
 
 Use [integration.json](integration.json) with the existing editor, local Run, Console, current per-case save/undo/recovery, export and notebook source. Render the compact model separately below the actual run comparison: accessible width, shared bytes and grid inputs with units, plain text cap table and result, no duplicate controls or diagrams. All model outputs are labelled hypothetical. Show the smallest cap and every tie, the finite-grid bound and impossible request explicitly. For narrow screens use a stacked labelled table; no connector geometry required. Do not expose solution source in the default held-out task. Record progress and assessment separately. At integration inspect the actual learner journey against Lesson 1 at 390/820 both themes, full 320/390/820/1440 responsive matrix, keyboard/touch, AT and current save/undo/offline/export. No staged rendered UI exists.
 
-Concept first-use review: grid/block and guard before launch; SM, warp and lane before counts; shared allocation, resident block and budgets before division; resident-warp fraction and toy groups before comparison. AGENTS.md and course design guide consulted. Staged design review is direct, not a claim of external design skill use or rendered visual verification. Existing accepted course uses 32-thread launches (affine/divergence); 64 is a bounded legal CUDA width, actual compiler/runtime support for this program remains to be established by the run, not inferred from source. No physical GPU, measured occupancy, speed, native PTX or learner transfer claim. GPT-6.2 variant/effort unknown.
+Concept first-use review: grid/block and guard before launch; SM, warp and lane before counts; shared allocation, resident block and budgets before division; resident-warp fraction and toy groups before comparison. AGENTS.md and course design guide consulted. Staged design review is direct, not a claim of external design skill use or rendered visual verification. Existing accepted course uses 32-thread launches (affine/divergence); 64 is a bounded legal CUDA width, actual compiler/runtime support for both widths in this program was verified by the attributed run below, not inferred from source. No physical GPU, measured occupancy, speed, native PTX or learner transfer claim. GPT-6.2 variant/effort unknown.
 
 ## Execution pack — existing dependencies only
 
@@ -75,3 +75,51 @@ Clean detached exact draft head, existing dependencies, new absolute external E1
     E131_EVIDENCE="$E131_EVIDENCE" node --test "$P/browser.test.mjs"
 
 The real editor adapter is derived from the accepted batch-2 driver: actual browser WASM, exact exported/persisted source, prior selected-case and unique run IDs, stored/visible status and stdout, actual launch report, shape/dtype/full values, expected safe negative. Four cases, 339 output values. Archive generated sources, generated Python syntax results, raw JSONL, stdout/stderr, release and SHA-256 manifest. Stop at first unexpected failure; preserve row, no fallback or mock. The blank challenge is not a reference case and is not executed by the pack. No new dependency install or workflow. Request one bounded execution-only handoff if the local checkout is unavailable. D independently reviews and merges after exact-head CI; stage merge is not deployment.
+
+## Acceptance evidence — 2 December 2026
+
+A's D-authorized isolated execution-only handoff ran the existing real Chromium
+156 WASM editor on exact draft commit `0881f7ac894936529190af65f17b9a942ae51ccd` (tree
+`ee9afe8e670e775013997c79abc53f84c9c51e91`), built release
+`5759e00ef996f8cfbf0a24024342c4cb43565c29316f45da5f6e68201f25dbbe`.
+Archive: [commands and versions](execution-handoff-131/commands.log),
+[raw run records](execution-handoff-131/browser/runs.jsonl),
+[release manifest](execution-handoff-131/release.json),
+[SHA-256 inventory](execution-handoff-131/SHA256SUMS.txt),
+[executor notes](execution-handoff-131/README.md).
+Original evidence-only commit: `da3200c169b9cd2f012938996635c75398f476bc`.
+All eight pack commands and generated-source syntax checks exited zero; the
+process log combines stdout/stderr (no separate process stderr retained).
+The build contained 17 existing lessons, not this staged chapter.
+
+| Case | Grid × block (x axis) | Values | Result |
+| --- | --- | ---: | --- |
+| worked-32 | 3 × 32 | 70 | Reference match |
+| compare-64 | 2 × 64 | 70 | Reference match |
+| held-out-129 | 5 × 32 | 129 | Reference match |
+| omit-final-block | 2 × 32 | 70 | Six expected unwritten sentinels |
+
+E independently reconciled the four raw rows against the formula
+`3*(i%11-5)-2` (indices 64–69 intentionally remain -9999 only in the negative
+case), all 339 values, shape/int32, actual launch x dimensions and total threads,
+four unique chained run IDs, selected-case identity, stored and displayed
+Console and status, and the three recorded matching source-hash fields against
+the archived source inventory. Reconstructed each archived Python program
+exactly from the tested source with only the three fixture constants replaced.
+This is reconciliation of A's recorded browser execution, not a second browser
+execution by E. A's harness reports editor/export/persisted exact-source checks;
+D independently prechecked the same evidence. See
+[executor handoff](https://github.com/snowch/cuda-python-lab/pull/133#issuecomment-7332602197)
+and [D precheck](https://github.com/snowch/cuda-python-lab/pull/133#issuecomment-7332724917).
+The [tested-head ordinary CI](https://github.com/snowch/cuda-python-lab/actions/runs/46785492899)
+passed. Final evidence-only head has its own CI and review gate.
+
+Acceptance checklist: four genuine WASM outcomes (three reference, one safe
+negative); 339/339 observed values; source/run/case/launch provenance; nine
+hypothetical resource-model cases and six domain rejections; base and generated
+Python syntax; independent blank-kernel challenge and model/assessment mapping.
+No runnable source, harness, model or production file changed in this evidence
+reconciliation. Still staged, not deployed. Actual independent learner
+submission, rendered lesson journey, save/undo/recovery/offline/current export
+on the integrated route, responsive touch/keyboard/AT, native GPU and measured
+occupancy/performance remain separate integration or hardware gates.
