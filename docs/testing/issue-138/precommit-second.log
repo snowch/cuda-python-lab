@@ -1,0 +1,36 @@
+✔ Cooperative admission bounds, intermediate arrays, named diagnostic and exact identity (36.774347ms)
+✖ Contents gives direct touch and keyboard access to all seven active labs, and models retain compact flow (31655.623153ms)
+ℹ Browser: 156.0.8078.79
+✔ Every accepted cooperative case and independent blank, wrong and correct source executes in GPGPU-Sim (75830.659933ms)
+ℹ Browser: 156.0.8078.79
+✖ Saved offline course retains every mastery Contents route, actual cooperative execution and learner work (53834.045ms)
+ℹ Browser: 156.0.8078.79
+✔ Cooperative recovery exports and retries exact independent source (3535.211735ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 5
+ℹ suites 0
+ℹ pass 3
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 165213.652626
+
+✖ failing tests:
+
+test at tests/mastery-cooperative.test.mjs:161:1
+✖ Contents gives direct touch and keyboard access to all seven active labs, and models retain compact flow (31655.623153ms)
+  page.waitForFunction: Timeout 30000ms exceeded.
+      at TestContext.<anonymous> (/workspace/cuda-90/tests/mastery-cooperative.test.mjs:179:17) {
+    name: 'TimeoutError',
+    log: []
+  }
+
+test at tests/mastery-cooperative.test.mjs:268:1
+✖ Saved offline course retains every mastery Contents route, actual cooperative execution and learner work (53834.045ms)
+  page.waitForFunction: Timeout 30000ms exceeded.
+      at choose (/workspace/cuda-90/tests/mastery-cooperative.test.mjs:159:230)
+      at async TestContext.<anonymous> (/workspace/cuda-90/tests/mastery-cooperative.test.mjs:281:82) {
+    name: 'TimeoutError',
+    log: []
+  }

@@ -1,0 +1,42 @@
+mastery-hierarchical-reduction worked worked d15ff3f2-55fb-473e-a769-413ea81b7444 3 integers 2 launches
+mastery-hierarchical-reduction first-partial-only guided-negative a257c5c0-da7f-42ad-b07c-c89185760b3d 3 integers 2 launches
+mastery-hierarchical-reduction held-out-three-blocks blank b06780c8-4bf0-427b-a520-29804559bc41 4 integers 2 launches
+mastery-hierarchical-reduction held-out-three-blocks staged-reference 39734cc3-5f49-4a7d-b2e1-52b6c77692cc 4 integers 2 launches
+mastery-hierarchical-reduction held-out-three-blocks wrong 8644ecad-76bc-4902-b99b-78dcee96ac5e 4 integers 2 launches
+mastery-hierarchical-reduction held-out-three-blocks independent-correct e47e1da8-3a55-459c-aad9-a073e82aae1f 4 integers 2 launches
+mastery-hierarchical-reduction held-out-one blank cedbb5d5-72b7-48cc-829e-49344046108d 2 integers 2 launches
+mastery-hierarchical-reduction held-out-one staged-reference f3d172cb-f84e-4448-b631-45be04d06a67 2 integers 2 launches
+mastery-hierarchical-reduction held-out-one wrong 938ae460-be68-408a-8eed-2193bd55f51b 2 integers 2 launches
+mastery-hierarchical-reduction held-out-one independent-correct 21feff27-2fe1-49d1-8e82-e4b20ec0bf96 2 integers 2 launches
+mastery-stable-compaction worked worked 7a2e80a5-6588-4f3c-a66f-97ea61884a3b 23 integers 3 launches
+mastery-stable-compaction skip-later-blocks guided-negative 2b5c5c5d-288f-4c1b-b83c-32e68e785f4f 23 integers 3 launches
+mastery-stable-compaction held-out-empty-middle-block blank bedaef61-9dcf-4dff-bd95-7e45b7992230 30 integers 3 launches
+mastery-stable-compaction held-out-empty-middle-block staged-reference 0259bfb5-0628-4ae1-9349-e2cbff812a98 30 integers 3 launches
+mastery-stable-compaction held-out-empty-middle-block wrong 1bd07ff5-c139-460e-af07-c455d465f883 30 integers 3 launches
+mastery-stable-compaction held-out-empty-middle-block independent-correct 0961b7d1-194d-4fa3-8db8-6ddbba99043c 30 integers 3 launches
+mastery-stable-compaction held-out-all-discarded blank d7c04228-8b5b-4734-813e-9f0b8f04bf15 17 integers 3 launches
+mastery-stable-compaction held-out-all-discarded staged-reference ea5918bf-3a3b-4a81-9705-8106d7adf115 17 integers 3 launches
+mastery-stable-compaction held-out-all-discarded wrong 46d84f16-5a9d-45ba-9cbc-ccfb5da7db38 17 integers 3 launches
+mastery-stable-compaction held-out-all-discarded independent-correct 13eb8748-d9cd-4415-88a7-91d9875d4c72 17 integers 3 launches
+mastery-hierarchical-reduction worked worked a1729062-cc88-4082-a614-a571a0595082 3 integers 2 launches
+mastery-stable-compaction worked worked 5047c55a-488f-48e9-a805-6b0d08d2bc24 23 integers 3 launches
+{
+  "primary_runs": 20,
+  "offline_runs": 2,
+  "actual_run_ids": 22,
+  "actual_printed_array_values": 290,
+  "actual_launches": 55,
+  "prescribed_cases": 8,
+  "prescribed_values": 105,
+  "prescribed_launches": 20,
+  "distinct_submitted_sources": 20,
+  "direct_export_pairs": 20,
+  "revisited_export_pairs": 2,
+  "geometry_records": 32,
+  "max_editor_to_run_css_px": 10.390625,
+  "max_root_overflow_css_px": 0,
+  "online_navigation_journeys": 56,
+  "offline_navigation_journeys": 28,
+  "static_rejections": 32,
+  "screenshots": 86
+}

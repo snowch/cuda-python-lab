@@ -1,0 +1,78 @@
+✔ Cooperative admission bounds, intermediate arrays, named diagnostic and exact identity (46.194496ms)
+✖ Contents gives direct touch and keyboard access to all seven active labs, and models retain compact flow (1642.434544ms)
+ℹ Browser: 156.0.8078.79
+✖ Every accepted cooperative case and independent blank, wrong and correct source executes in GPGPU-Sim (30651.041639ms)
+ℹ Browser: 156.0.8078.79
+✖ Saved offline course retains every mastery Contents route, actual cooperative execution and learner work (5732.187642ms)
+ℹ Browser: 156.0.8078.79
+✖ Cooperative recovery exports and retries exact independent source (30560.299458ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 5
+ℹ suites 0
+ℹ pass 1
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 69160.912514
+
+✖ failing tests:
+
+test at tests/mastery-cooperative.test.mjs:160:1
+✖ Contents gives direct touch and keyboard access to all seven active labs, and models retain compact flow (1642.434544ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(await id('contents-mastery-title').evaluate(el=>el===document.activeElement))
+  
+      at TestContext.<anonymous> (file:///workspace/cuda-90/tests/mastery-cooperative.test.mjs:178:13)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/mastery-cooperative.test.mjs:202:1
+✖ Every accepted cooperative case and independent blank, wrong and correct source executes in GPGPU-Sim (30651.041639ms)
+  locator.waitFor: Timeout 30000ms exceeded.
+  Call log:
+  [2m  - waiting for getByRole('textbox', { name: 'Python program source' }) to be visible[22m
+  
+      at ready (/workspace/cuda-90/tests/mastery-cooperative.test.mjs:156:76)
+      at TestContext.<anonymous> (/workspace/cuda-90/tests/mastery-cooperative.test.mjs:208:48) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for getByRole('textbox', { name: 'Python program source' }) to be visible" ]
+  }
+
+test at tests/mastery-cooperative.test.mjs:267:1
+✖ Saved offline course retains every mastery Contents route, actual cooperative execution and learner work (5732.187642ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(await page.locator('#contents-mastery-title').evaluate(el=>el===document.activeElement))
+  
+      at choose (file:///workspace/cuda-90/tests/mastery-cooperative.test.mjs:158:226)
+      at async TestContext.<anonymous> (file:///workspace/cuda-90/tests/mastery-cooperative.test.mjs:280:115)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/mastery-cooperative.test.mjs:289:1
+✖ Cooperative recovery exports and retries exact independent source (30560.299458ms)
+  locator.waitFor: Timeout 30000ms exceeded.
+  Call log:
+  [2m  - waiting for getByRole('textbox', { name: 'Python program source' }) to be visible[22m
+  
+      at ready (/workspace/cuda-90/tests/mastery-cooperative.test.mjs:156:76)
+      at TestContext.<anonymous> (/workspace/cuda-90/tests/mastery-cooperative.test.mjs:293:48) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for getByRole('textbox', { name: 'Python program source' }) to be visible" ]
+  }

@@ -1,0 +1,20 @@
+{
+  "primary_runs": 20,
+  "offline_runs": 2,
+  "actual_run_ids": 22,
+  "actual_printed_array_values": 290,
+  "actual_launches": 55,
+  "prescribed_cases": 8,
+  "prescribed_values": 105,
+  "prescribed_launches": 20,
+  "distinct_submitted_sources": 20,
+  "direct_export_pairs": 20,
+  "revisited_export_pairs": 2,
+  "geometry_records": 32,
+  "max_editor_to_run_css_px": 10.390625,
+  "max_root_overflow_css_px": 0,
+  "online_navigation_journeys": 56,
+  "offline_navigation_journeys": 28,
+  "static_rejections": 32,
+  "screenshots": 86
+}

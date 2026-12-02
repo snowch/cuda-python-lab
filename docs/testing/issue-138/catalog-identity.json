@@ -1,0 +1,62 @@
+{
+  "oldCatalogSha256": "4f668bd702d641cd52a940c174713640d050fd0cf3c32e03944a4c0e73c7210a",
+  "currentCatalogSha256": "16b3c48ef87e71a576f8aa4b879df3266a41e30b10bef2dde54a89ef20be7b9a",
+  "records": [
+    {
+      "slug": "mastery-rectangular",
+      "unchangedCases": [
+        "worked",
+        "floor-grid",
+        "held-out-tall",
+        "held-out-thin"
+      ]
+    },
+    {
+      "slug": "mastery-adversarial",
+      "unchangedCases": [
+        "worked",
+        "masked-missing-writes",
+        "sentinel-reveals",
+        "duplicate-visits",
+        "held-out"
+      ]
+    },
+    {
+      "slug": "mastery-volume",
+      "unchangedCases": [
+        "worked",
+        "skip-last-slice",
+        "held-out-noncubic",
+        "held-out-single-depth"
+      ]
+    },
+    {
+      "slug": "mastery-scatter",
+      "unchangedCases": [
+        "worked",
+        "skip-one-contribution",
+        "held-out-mixed",
+        "held-out-distinct"
+      ]
+    },
+    {
+      "slug": "mastery-block-choice",
+      "unchangedCases": [
+        "worked-32",
+        "compare-64",
+        "omit-final-block",
+        "held-out-129"
+      ]
+    }
+  ],
+  "unchangedCaseCount": 21,
+  "active": [
+    "mastery-rectangular",
+    "mastery-adversarial",
+    "mastery-volume",
+    "mastery-scatter",
+    "mastery-block-choice",
+    "mastery-hierarchical-reduction",
+    "mastery-stable-compaction"
+  ]
+}

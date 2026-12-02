@@ -1,0 +1,7 @@
+3a18e0a1e46a513c15823054268ca835722d93cd
+2c526e70eac2b95d3467a7e16f5ecbc4c14a33cb
+v24.22.3
+11.19.1
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+Linux d48cc08ead47 6.18.57 #1 SMP Tue Oct 20 21:56:04 UTC 2026 x86_64 GNU/Linux
+Wed Dec  2 07:18:22 UTC 2026
