@@ -2,7 +2,7 @@ export const title="Why can extra live values limit work?";
 export const prerequisite=["warp-eligibility","vector-add","reduction"];
 export const explanation=`A register holds a value private to a thread. A value is live from its definition until its last use. In the example a and b are both needed by the final add, so both are live together. A compiler can reuse a register after a value dies. A spill moves a value to thread-private local memory and reloads it later; local memory is not the same thing as shared memory or on-chip registers. Virtual PTX registers are names in an intermediate program, not a count of physical registers allocated by the final compiler.
 
-In the small calculated model, assume 64 available register slots, four threads per teaching group, at most four groups, and ignore all other limits and allocation granularity. With four registers per thread, one group needs 16 slots. Predict how many groups fit with eight registers per thread. A real warp has 32 lanes; these groups are deliberately small. This is not an occupancy estimate for a real GPU. The live-value view uses one slot per named temporary and ignores input/output addresses. If three slots are required but only two are available, at least one live value needs another location under these assumptions; the compiler may instead recompute or change the schedule.
+In the small calculated model, assume 64 available register slots, four threads per teaching group, at most four groups, and ignore all other limits and allocation granularity. With four registers per thread, one group needs 16 slots. Predict how many groups fit with eight registers per thread. A real warp has 32 lanes; these groups are deliberately small. This is not an occupancy estimate for a real GPU. The live-value view uses one slot per named temporary and ignores input/output addresses. Every read in this small example is the last read of its named temporary; it is not a general liveness analyser for repeated reads or branches. If three slots are required but only two are available, at least one live value needs another location under these assumptions; the compiler may instead recompute or change the schedule.
 
 Run Chain and Independent. Each thread computes (a+b)+(c+d) or ((a+b)+c)+d using bounded integers; compare full output. Equal mathematical work and equal output do not establish equal instruction schedules, physical registers or throughput. Change the final add to subtract for a safe counterexample. Held out: finish the blank kernel on five different tuples. Optional native investigation: compare compiler-emitted PTX with native Launch Statistics register allocation, local-memory traffic and measured timing; record tool versions and never count PTX names as physical registers.`;
 export function budget(slots,threads,registers,limit){
@@ -12,6 +12,11 @@ export function budget(slots,threads,registers,limit){
 }
 export function liveRows(steps,capacity){
   if(!Number.isInteger(capacity)||capacity<1||capacity>8||steps.length>12)throw RangeError("bounded example");
+  const used=new Set(),defined=new Set();
+  for(const {define,use} of steps){
+    for(const x of use){if(used.has(x))throw Error("Repeated reads are outside this last-use-only model");used.add(x);}
+    if(define){if(defined.has(define))throw Error("Repeated definitions are outside this model");defined.add(define);}
+  }
   const live=new Set();
   return steps.map(({statement,define,use})=>{
     for(const x of use)if(!live.has(x))throw Error("value used before definition");
