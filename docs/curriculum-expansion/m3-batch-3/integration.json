@@ -1,0 +1,37 @@
+{
+  "status": "staged",
+  "issue": 131,
+  "base": "b1534480f098462e03853e9d13cc57c7c124d317",
+  "lessons": [
+    {
+      "slug": "mastery-block-choice",
+      "source": "block-choice.py",
+      "challengeSource": "challenge.py",
+      "prerequisites": [
+        "vector-add",
+        "divergence",
+        "mastery-volume"
+      ],
+      "placement": "after indexing mastery, before cooperative algorithms; reconcile mastery order with D",
+      "caseIds": [
+        "worked-32",
+        "compare-64",
+        "held-out-129",
+        "omit-final-block"
+      ],
+      "model": "budget.mjs",
+      "oracle": "cases.mjs",
+      "feedback": "firstMismatch checks dtype, shape, length and first value; sentinel means omitted write",
+      "modelUI": "Accessible labelled inputs width/shared bytes/grid blocks and plain table of four whole-block caps; zero shared = no constraint; tie names all limiting resources; impossible request blocks model only. Never feed model values to the CUDA launch."
+    }
+  ],
+  "integrationGates": [
+    "D coordinates shared shell",
+    "actual independent learner submission",
+    "source/run/case identity",
+    "save/undo/recovery/offline/current export",
+    "responsive keyboard/touch/AT and Lesson 1 pattern",
+    "independent review"
+  ],
+  "productionChanges": false
+}
