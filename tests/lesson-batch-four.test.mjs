@@ -88,7 +88,7 @@ test('Lessons 15–17 execute safe authored and held-out programs with current-s
       index=Number(await id('case').inputValue());await saved();
       await id('program-options').locator('summary').click();
     }
-    async function restore(){await id('editor-tools').evaluate(e=>e.open=true);await id('restore').click();await saved();}
+    async function restore(){await id('editor-tools').evaluate(e=>e.open=true);if(!await id('restore').isDisabled())await id('restore').click();await saved();}
     async function download(n){
       const [file]=await Promise.all([page.waitForEvent('download'),id(n).click()]);
       return readFile(await file.path(),'utf8');
@@ -200,4 +200,55 @@ test('Compiler download orders read-only preflight, guarded program and same-typ
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
   if(directory){await writeFile(join(directory,'compiler.ipynb'),raw);await page.screenshot({path:join(directory,'compiler.jpg'),type:'jpeg',quality:75});}
   await page.close();
+});
+
+test('Worked models retain one local sequence and keyboard focus or a direct lane path', {timeout:180000},async t=>{
+  const base=await serveBuild(t),browser=await launchChromium(t),records=[];
+  for(const [width,dpr] of [[320,1],[390,1],[720,2],[820,1],[1440,1]])for(const theme of themes){
+    const page=await browser.newPage({viewport:{width,height:900},deviceScaleFactor:dpr,colorScheme:theme,hasTouch:true,reducedMotion:'reduce'});
+    const id=name=>page.locator('#'+name);
+    for(const slug of ['first-value','precision','sync-debug','fusion']){
+      await page.goto(base+'#lesson/'+slug);
+      let root,control,description;
+      if(slug==='first-value'){
+        root=id('walkthrough');await root.waitFor();
+        control=root.locator('[data-next]');description=id('worked-stage');
+      }else if(slug==='precision'){
+        root=id('precision-reveal');await root.waitFor();await root.locator('summary').press('Enter');
+        assert.match(await id('precision-model').innerText(),/11 rounds to 12/);
+        control=root.locator('[data-next]');description=id('precision-chosen');
+      }else if(slug==='sync-debug'){
+        root=id('sync-debug-worked');await root.waitFor();
+        await id('sync-debug-blocks').locator('[data-index="6"]').tap();
+        control=root.locator('[data-next]');description=id('sync-debug-what');
+      }else{
+        root=id('fusion-model');await root.waitFor();await id('case').selectOption('2');
+        control=id('fusion-threads').locator('[data-index="13"]');
+        await control.tap();description=id('fusion-path');
+        assert.match(await description.innerText(),/skips all array reads and writes/);
+        assert.match(await id('fusion-total').innerText(),/26 reads and 13 writes/);
+      }
+      assert.equal(await root.locator('select').count(),0);
+      assert.equal(await root.locator('[data-prev]').count(),slug==='fusion'?0:1);
+      assert.equal(await root.locator('[data-next]').count(),slug==='fusion'?0:1);
+      await control.evaluate(el=>el.scrollIntoView({block:'center'}));await control.focus();
+      const before=await page.evaluate(()=>scrollY);
+      await control.press('Enter');
+      assert.equal(await control.evaluate(el=>document.activeElement===el),true);
+      assert.equal(await page.evaluate(()=>scrollY),before);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+      if(slug==='fusion'){
+        await control.press('ArrowLeft');
+        assert.equal(await id('fusion-threads').locator('[data-index="12"]').evaluate(el=>el===document.activeElement),true);
+        assert.match(await description.innerText(),/out\[12\]/);
+      }
+      records.push({slug,width,dpr,theme,before,description:await description.innerText()});
+      if(directory&&(width===320||width===390||width===720||width===820)){
+        await description.evaluate(el=>el.scrollIntoView({block:'center'}));
+        await page.screenshot({path:join(directory,`${width}-${theme}-${slug}-model.jpg`),type:'jpeg',quality:72});
+      }
+    }
+    await page.close();
+  }
+  await save('models.json',records);
 });
