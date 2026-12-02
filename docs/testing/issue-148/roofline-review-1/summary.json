@@ -1,0 +1,87 @@
+{
+  "reviewedHead": "26147bd3c4e3f78d49158373b67f18c140abafd4",
+  "testedSource": "a8b87101df4764e44a6b5436d3daf1facad40023",
+  "originalRelease": "8b1197cc0c86927d503257eaf0e863d57b00b6cc242a5baa6f023a8cd7205783",
+  "correctedRelease": "f0790ec1692736f09ad88c9cb2061a5a59f4a9ba42140041a570e37579ab208c",
+  "assetCount": 188,
+  "unchangedAssets": 186,
+  "changedAssetPaths": [
+    "index.html",
+    "performance-roofline.mjs"
+  ],
+  "runs": [
+    {
+      "phase": "original-run",
+      "runId": "c57e3f44-ad4e-47c3-a2b4-efad91a62a5c",
+      "case": "wrong-add",
+      "expected": [
+        -17,
+        15,
+        31,
+        63
+      ],
+      "output": {
+        "out": "[-17.0, 15.0, 31.0, 63.0]",
+        "shape": "[4]",
+        "dtype": "float32"
+      },
+      "sourceSHA256": "a3b37f048255db8d2e7c48fc2ce5133c0b63306a70f089c7287f871bdf41100a"
+    },
+    {
+      "phase": "guided-run",
+      "runId": "c440e070-0334-4c47-b42b-0cf4c7f71074",
+      "case": "wrong-add",
+      "expected": [
+        -32,
+        0,
+        16,
+        48
+      ],
+      "output": {
+        "out": "[-32.0, 0.0, 16.0, 48.0]",
+        "shape": "[4]",
+        "dtype": "float32"
+      },
+      "sourceSHA256": "83730ede91c7b0e3c56e6aa247f521ebe14b4379ff544280e699930f561ccd50"
+    },
+    {
+      "phase": "restored-run",
+      "runId": "47b12d45-61a4-43d9-928e-e558995841fe",
+      "case": "wrong-add",
+      "expected": [
+        -17,
+        15,
+        31,
+        63
+      ],
+      "output": {
+        "out": "[-17.0, 15.0, 31.0, 63.0]",
+        "shape": "[4]",
+        "dtype": "float32"
+      },
+      "sourceSHA256": "a3b37f048255db8d2e7c48fc2ce5133c0b63306a70f089c7287f871bdf41100a"
+    },
+    {
+      "phase": "held-out-hint",
+      "runId": "a9cf1450-cb58-4740-bf12-f95745cde64d",
+      "case": "held-out",
+      "expected": [
+        -9999,
+        -9999,
+        -9999,
+        -9999,
+        -9999
+      ],
+      "output": {
+        "out": "[-9999.0, -9999.0, -9999.0, -9999.0, -9999.0]",
+        "shape": "[5]",
+        "dtype": "float32"
+      },
+      "sourceSHA256": "f17e85eb8ca80546b201181676e48aece912b2e2649e00ea66f57c2829160cbc"
+    }
+  ],
+  "outputElements": 17,
+  "responsivePromptRows": 8,
+  "focusedExit": 0,
+  "preflightExit": 1
+}
