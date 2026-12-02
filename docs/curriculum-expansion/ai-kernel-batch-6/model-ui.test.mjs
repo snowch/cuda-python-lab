@@ -24,11 +24,29 @@ test("isolated model component keyboard, touch and responsive layouts",{timeout:
         const next=page.getByRole("button",{name:"Next",exact:true});
         await next.focus();await next.press("Enter");
         assert.match(await page.getByRole("status").textContent(),/^Step 1 of /);
+        if(lab==="mma"){
+          const a=page.getByRole("table",{name:"A",exact:true}),b=page.getByRole("table",{name:"B",exact:true});
+          assert.deepEqual(await a.locator('td[data-selected="true"]').evaluateAll(c=>c.map(x=>x.dataset.coordinate)),["0,0","1,0"]);
+          assert.deepEqual(await b.locator('td[data-selected="true"]').evaluateAll(c=>c.map(x=>x.dataset.coordinate)),["0,0","0,1"]);
+          assert.equal(await page.getByRole("table",{name:"Prior D",exact:true}).locator('td[data-coordinate="0,0"]').getAttribute("data-value"),"5");
+          assert.equal(await page.getByRole("table",{name:"Updated D",exact:true}).locator('td[data-coordinate="0,0"]').getAttribute("data-value"),"7");
+          assert.match(await page.locator('[aria-label="MMA tile coordinates"]').textContent(),/D\[0,0\]: 5 \+ A\[0,0\] \(1\) × B\[0,0\] \(2\) = 7/);
+          assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"worked tile must fit");
+          await page.screenshot({path:resolve(out,"mma-worked-"+width+"-"+theme+".png"),fullPage:true});
+        }
+        if(lab==="kv-cache")assert.match(await page.locator("table[data-model-summary]").textContent(),/Ideal read bytes per Q head, layer, batch item/);
         await next.tap();assert.match(await page.getByRole("status").textContent(),/^Step 2 of /);
         await page.getByRole("button",{name:"Previous",exact:true}).tap();
         assert.match(await page.getByRole("status").textContent(),/^Step 1 of /);
+        let correctAttention;
+        if(lab==="attention"){
+          await next.tap();
+          correctAttention=await page.locator("table[data-model-summary] tbody tr").evaluateAll(items=>Object.fromEntries(items.map(r=>[r.querySelector("th").textContent,r.querySelector("td").textContent])));
+          await page.getByRole("button",{name:"Previous",exact:true}).tap();
+        }
         const group=page.getByRole("group",{name:"Model case"});
         await group.getByRole("button").last().tap();
+        if(lab==="attention"||lab==="kv-cache")assert.match(await page.locator("#model").textContent(),/Separate conceptual (exercise|layout), not the (held-out CUDA program|CUDA fixture)/);
         assert.match(await page.getByRole("status").textContent(),/^Before first step/);
         await next.tap();
         const geometry=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,
@@ -47,7 +65,7 @@ test("isolated model component keyboard, touch and responsive layouts",{timeout:
         for(let step=1;step<=total;step++){
           await next.tap();assert.equal(await page.getByRole("status").textContent(),"Step "+step+" of "+total);
         }
-        const rows=await page.locator("tbody tr").evaluateAll(items=>Object.fromEntries(items.map(r=>[r.querySelector("th").textContent,r.querySelector("td").textContent])));
+        const rows=await page.locator("table[data-model-summary] tbody tr").evaluateAll(items=>Object.fromEntries(items.map(r=>[r.querySelector("th").textContent,r.querySelector("td").textContent])));
         const keyAndExpected={mma:["Updated accumulator","0 4 -2 / 8 9 1 / 16 0 9"],gemm:["A requests","45"],attention:["Output","7"],"kv-cache":["Logical bytes","576"],routing:["Permutation","2, 4, 0, 1, 3, 5, 6"]}[lab];
         assert.equal(rows[keyAndExpected[0]],keyAndExpected[1],JSON.stringify(rows));
         const finalGeometry=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));
@@ -60,8 +78,17 @@ test("isolated model component keyboard, touch and responsive layouts",{timeout:
           await group.getByRole("button",{name:label,exact:true}).tap();
           for(let step=1;step<=steps;step++)await next.tap();
           assert.equal(await page.getByRole("status").textContent(),"Step "+steps+" of "+steps);
-          const values=await page.locator("tbody tr").evaluateAll(items=>Object.fromEntries(items.map(r=>[r.querySelector("th").textContent,r.querySelector("td").textContent])));
+          const values=await page.locator("table[data-model-summary] tbody tr").evaluateAll(items=>Object.fromEntries(items.map(r=>[r.querySelector("th").textContent,r.querySelector("td").textContent])));
           for(const [key,value] of Object.entries(expectedRows))assert.equal(values[key],value);
+          if(lab==="attention"){
+            const den=1+Math.exp(-3)+Math.exp(-2);
+            const good=8+2*Math.exp(-3)+4*Math.exp(-2),bad=8+2*Math.exp(-1)+4;
+            const near=(actual,wanted)=>assert.ok(Math.abs(Number(actual)-wanted)<2e-5,actual+" vs "+wanted);
+            near(correctAttention.Numerator,good);near(correctAttention.Output,good/den);
+            near(values.Numerator,bad);near(values.Output,bad/den);
+            assert.ok(Number(values.Output)>Number(correctAttention.Output)+1);
+            near(values.Sum,den);
+          }
           const g=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,targets:[...document.querySelectorAll("button")].map(b=>Math.round(b.getBoundingClientRect().height))}));
           assert.ok(g.scroll<=g.width&&g.targets.every(h=>h>=44),JSON.stringify(g));
           await page.screenshot({path:resolve(out,lab+"-"+label.toLowerCase().replaceAll(" ","-")+"-"+width+"-"+theme+".png"),fullPage:true});
