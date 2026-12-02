@@ -121,18 +121,9 @@ test("E149 staged programs: actual WASM and independent correctness", {timeout: 
       row.displayStdout=await page.locator("#run-output").textContent();
       assert.equal(row.displayStatus,row.status);
       assert.equal(row.displayStdout,row.stdout);
-      if(fixture.probe && row.status!=="Ran in GPGPU-Sim."){
-        row.classification="Capability probe returned error; investigate raw diagnostic; no support claim";
-        row.passed=false;continue;
-      }
-      assert.equal(row.status,"Ran in GPGPU-Sim.",id+"\n"+row.stdout);
-      row.actual=parse(row.stdout,Object.keys(observed));
+      // Preserve any emitted PTX and actual launch evidence even on an execution failure.
       row.launchReport=result.launchReport??null;
       row.expectedLaunches=expectedLaunches(fixture);
-      assert.ok(row.launchReport,id+" launch metadata unavailable; stop and retain raw result");
-      assert.equal(row.launchReport.runId,row.runId,id+" launch run identity");
-      assert.equal(row.launchReport.version,1,id+" launch report schema");
-      assert.deepEqual(row.launchReport.launches,row.expectedLaunches,id+" actual launch order/dimensions");
       // Capture only PTX associated with the durable current result when available.
       // The panel is also retained as display evidence, not a hardware count.
       if(["mma","gemm","attention","kv-cache"].includes(fixture.lab)){
@@ -145,6 +136,16 @@ test("E149 staged programs: actual WASM and independent correctness", {timeout: 
           row.ptxSHA256=digest(ptx);row.ptxPanelMatches=ptx===shown;
         }
       }
+      if(fixture.probe && row.status!=="Ran in GPGPU-Sim."){
+        row.classification="Capability probe returned error; investigate raw diagnostic; no support claim";
+        row.passed=false;continue;
+      }
+      assert.equal(row.status,"Ran in GPGPU-Sim.",id+"\n"+row.stdout);
+      row.actual=parse(row.stdout,Object.keys(observed));
+      assert.ok(row.launchReport,id+" launch metadata unavailable; stop and retain raw result");
+      assert.equal(row.launchReport.runId,row.runId,id+" launch run identity");
+      assert.equal(row.launchReport.version,1,id+" launch report schema");
+      assert.deepEqual(row.launchReport.launches,row.expectedLaunches,id+" actual launch order/dimensions");
       assert.ok(close(row.actual,observed),id+" full output mismatch: "+JSON.stringify({actual:row.actual,observed}));
       row.matchesOracle=close(row.actual,oracle);
       assert.equal(row.matchesOracle,!fixture.counterexample,id);
