@@ -116,7 +116,7 @@ test("E145 staged programs: actual WASM, independent correctness and five capabi
       row.launchReport=result.launchReport??null;
       // Capture only PTX associated with the durable current result when available.
       // The panel is also retained as display evidence, not a hardware count.
-      if(fixture.lab==="registers"){
+      if(["registers","roofline"].includes(fixture.lab)){
         const ptx=typeof result.ptx==="string"?result.ptx:"";
         const shown=await page.locator("#ptx-output").textContent();
         row.ptxPanelText=shown;
