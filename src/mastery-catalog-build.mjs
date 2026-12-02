@@ -1,6 +1,8 @@
-// Production pilot consumes only the two accepted staged chapters.
+// Production catalog consumes accepted staged chapters without modifying their sources.
 import {readFile} from 'node:fs/promises';
-import {cases, program, expected} from '../docs/curriculum-expansion/m3-batch-1/cases.mjs';
+import * as batch1 from '../docs/curriculum-expansion/m3-batch-1/cases.mjs';
+import * as batch2 from '../docs/curriculum-expansion/m3-batch-2/cases.mjs';
+import * as batch3 from '../docs/curriculum-expansion/m3-batch-3/cases.mjs';
 
 const details={
   rectangular:{
@@ -21,22 +23,35 @@ const details={
     explain:'The diagnostic kernel is a separate launch. Matching its counts does not establish the output kernel’s visits or race freedom. A correct result is evidence for this tested case.',
     sourceTarget:'def double(',
   },
+  volume:{
+    title:'Own a cell in a three-dimensional volume',
+    summary:'Choose a covering three-axis launch, calculate a flat offset and detect an omitted slice.',
+    intro:['A voxel is one cell in a volume, at a depth (z), row (y) and column (x). C-contiguous order stores x fastest, then y, then z. A flat buffer has one dimension even when the logical shape has three. Each earlier slice holds height × width cells; each earlier row holds width cells. For depth z, row y and column x, the flat index is (z × height + y) × width + x. In the worked 3 × 2 × 5 volume, (z=1, y=1, x=2) has flat offset (1 × 2 + 1) × 5 + 2 = 17. cuda.grid(3) gives the global x, y and z coordinates.'],
+    prerequisites:['mastery-rectangular','vector-add','coalescing'],
+    labels:{worked:'Worked · depth 3 × height 2 × width 5','skip-last-slice':'Guided · omit the last slice','held-out-noncubic':'Independent · 2 × 3 × 2 volume','held-out-single-depth':'Independent · 1 × 3 × 1 volume'},
+    explain:'A three-axis guard skips extra threads on any axis. A covering launch alone cannot prove that every in-bounds thread wrote; the sentinel can reveal an omitted slice.',
+    sourceTarget:'def volume(',batch:2,
+  },
+
 };
 function blank(source){
   // Preserve accepted imports, signatures, input and host, replacing every body.
-  return source.replace(/(^def (?:kernel|double|count_visits)\([^\n]+\):\n)[\s\S]*?(?=\n\n(?:@cuda\.jit|def main\(\):))/gm,'$1    pass');
+  return source.replace(/(^def (?:kernel|double|count_visits|volume|scatter|map_values)\([^\n]+\):\n)[\s\S]*?(?=\n\n(?:@cuda\.jit|def main\(\):))/gm,'$1    pass');
 }
 export async function buildMasteryCatalog(){
   const result={};
   for(const [lab,info] of Object.entries(details)){
-    const base=await readFile(new URL('../docs/curriculum-expansion/m3-batch-1/'+lab+'.py',import.meta.url),'utf8');
+    const batch=info.batch??1, api=[null,batch1,batch2,batch3][batch];
+    const base=await readFile(new URL('../docs/curriculum-expansion/m3-batch-'+batch+'/'+lab+'.py',import.meta.url),'utf8');
     const slug='mastery-'+lab;
-    const fixtures=cases.filter(f=>f.lab===lab).map(f=>{
-      const canonical=program(base,{...f,edits:[]});
+    const description=(source,challenge)=>source.replace(/^"""[\s\S]*?"""/,challenge?'"""Independent practice: fill the blank kernel body in the course task."""':'"""Course practice: read the selected task and predict before Run."""');
+    const fixtures=api.cases.filter(f=>batch===3||f.lab===lab).map(f=>{
+      const canonicalCase=batch===1?{...f,edits:[]}:batch===2?{...f,edit:undefined}:{...f,negative:false};
       const challenge=f.id.startsWith('held-out');
-      const guided=f.edits?program(base,f):null;
-      const {oracle,observed}=expected(f);
-      return {id:f.id,label:info.labels[f.id],input:f.input,challenge,program:challenge?blank(canonical):canonical,
+      const canonical=description(api.program(base,canonicalCase),challenge);
+      const guided=(f.edits||f.edit||f.negative)?description(api.program(base,f),false):null;
+      const {oracle,observed}=api.expected(f);
+      return {...f,id:f.id,label:info.labels[f.id],challenge,program:challenge?blank(canonical):canonical,
         guided,oracle,observed};
     });
     result[slug]={title:info.title,summary:info.summary,intro:info.intro,prerequisites:info.prerequisites,

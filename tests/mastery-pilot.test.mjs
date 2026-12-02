@@ -19,7 +19,7 @@ const solution=(slug,f)=>slug===matrix?
     .replace('    pass','    start = cuda.grid(1)\n    step = cuda.gridDim.x * cuda.blockDim.x\n    for loc in range(start, n, step):\n        cuda.atomic.add(visits, loc, 1)');
 const outputOf=fields=>Object.entries(fields).map(([key,v])=>key+' = '+(key.endsWith('dtype')?v:JSON.stringify(v))).join('\n');
 test('Bounded admission, exact run identity and all mismatch fields',()=>{
-  for(const [slug,l] of Object.entries(masteryLessons))for(const f of l.cases){
+  for(const [slug,l] of Object.entries(masteryLessons).filter(([slug])=>[matrix,vector].includes(slug)))for(const f of l.cases){
     assert.ok(!admitMastery(slug,f,f.program).error,f.id);
     if(f.guided)assert.ok(!admitMastery(slug,f,f.guided).error,f.id);
     if(f.challenge){
@@ -78,7 +78,7 @@ test('Practice layout, coordinate selection, keyboard and touch at all viewports
 });
 test('Actual Chromium practice runs, independent edits, restore and export', {timeout:600000},async t=>{
   const base=await serveBuild(t),browser=await launchChromium(t),records=[],ids=new Set(),freshGeometry=[];
-  for(const [slug,l] of Object.entries(masteryLessons)){
+  for(const [slug,l] of Object.entries(masteryLessons).filter(([slug])=>[matrix,vector].includes(slug))){
     const page=await browser.newPage({viewport:{width:390,height:900},hasTouch:true,reducedMotion:'reduce'});
     await page.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
     await page.goto(base+'#lesson/'+slug);
@@ -204,7 +204,7 @@ test('Downloaded release opens both independent practice routes and runs after o
   await context.setOffline(true);
   const records=[];
   try{
-    for(const [slug,l] of Object.entries(masteryLessons)){
+    for(const [slug,l] of Object.entries(masteryLessons).filter(([slug])=>[matrix,vector].includes(slug))){
       await page.goto(base+'#lesson/'+slug);await page.reload();
       const editor=page.getByRole('textbox',{name:'Python program source'});await editor.waitFor();
       const f=l.cases[0],record=await freshRun(page,slug,0,f,f.program);

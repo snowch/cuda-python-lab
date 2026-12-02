@@ -24,6 +24,9 @@ export const edits = {
   masteryFloor: ["blocks = ((cols + 1) // 2, (rows + 1) // 2)", "blocks = (cols // 2, (rows + 1) // 2)"],
   masteryShort: ["blocks = (n + 1) // 2", "blocks = 1"],
   masteryPoison: ["out = cuda.to_device(np.zeros(n, dtype=np.int32))", "out = cuda.to_device(np.full(n, -9999, dtype=np.int32))"],
+  masterySlice: ["z < depth:", "z < depth - 1:"],
+  masterySkip: ["if i < n:", "if i < n and i != 1:"],
+  masteryOmit: ["OMIT_LAST_BLOCK = False", "OMIT_LAST_BLOCK = True"],
   masteryOverlap: ["stride = cuda.gridDim.x * cuda.blockDim.x", "stride = cuda.blockDim.x"],
   bypass: ['if use_temp:', 'if False:'],
 };
@@ -59,6 +62,12 @@ export const guides = {
     phase(2,'sentinel','sentinel-reveals','Reveal the missing owners','Observe the untouched sentinel values.',{instruction:'Change blocks = (n + 1) // 2 to blocks = 1 and initialize out with np.full(n, -9999, dtype=np.int32). Predict which entries retain the sentinel.',after:['masteryShort','masteryPoison'],anchor:'out ='}),
     phase(2,'overlap','duplicate-visits','Count repeated visits','The counter alone repeats atomic increments.',{instruction:'In count_visits, change stride = cuda.gridDim.x * cuda.blockDim.x to stride = cuda.blockDim.x. Predict the counts.',after:['masteryOverlap'],anchor:'stride ='}),
     phase(3,'independent','held-out','Write both kernels','Compare values and the separate diagnostic.',{instruction:'Both kernels are blank. Write your guarded doubling and atomic counting code for seven inputs; keep the supplied host.'}),
+  ],
+  'mastery-volume':[
+    phase(1,'worked','worked','Predict the flat volume','Compare logical shape and flat output.',{instruction:'Select a voxel, predict its flat offset and value, then run.'}),
+    phase(2,'slice','skip-last-slice','Omit the final slice','Find its first sentinel in the flat buffer.',{instruction:'Change z < depth to z < depth - 1. Predict the first untouched offset and run.',after:['masterySlice'],anchor:'z < depth'}),
+    phase(3,'noncubic','held-out-noncubic','Write an independent volume kernel','Check each value and both shapes.',{instruction:'Fill the blank kernel for the noncubic volume. Select covering grid/block triples; keep the supplied shape and input.'}),
+    phase(3,'single','held-out-single-depth','Test a volume of depth one','Explain why extra z threads cannot write.',{instruction:'Write your own guarded flat mapping for the single-depth volume. Predict and run.'}),
   ],
   'first-value': [
     phase(1,'copy','one','Find the device copy','Read the argument to cuda.to_device in main().',{...read,anchor:'cuda.to_device(out_host)'}),
