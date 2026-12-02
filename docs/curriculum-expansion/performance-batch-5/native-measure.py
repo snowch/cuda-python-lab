@@ -7,6 +7,9 @@ import os
 import platform
 import statistics
 import time
+import importlib.metadata
+from pathlib import Path
+import subprocess
 
 import numpy as np
 import numba
@@ -41,6 +44,51 @@ def summary(samples):
             "min_ms": min(samples), "max_ms": max(samples)}
 
 
+def capture_command(*args):
+    try:
+        proc = subprocess.run(args, capture_output=True, text=True, timeout=5, check=False)
+        return {"command": list(args), "exit_code": proc.returncode,
+                "stdout": proc.stdout.strip(), "stderr": proc.stderr.strip()}
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        return {"command": list(args), "unavailable": str(exc)}
+
+
+def package_version(name):
+    try:
+        return importlib.metadata.version(name)
+    except importlib.metadata.PackageNotFoundError:
+        return "not installed"
+
+
+def optional_version(call):
+    try:
+        value = call()
+        return list(value) if isinstance(value, tuple) else value
+    except Exception as exc:
+        return {"unavailable": type(exc).__name__ + ": " + str(exc)}
+
+
+def environment():
+    def driver_version():
+        from numba.cuda.cudadrv.driver import driver
+        return driver.get_version()
+
+    def runtime_version():
+        from numba.cuda.cudadrv.runtime import runtime
+        return runtime.get_version()
+
+    return {"python": platform.python_version(), "numpy": np.__version__,
+            "numba": numba.__version__,
+            "packages": {name: package_version(name) for name in
+                         ("numba-cuda", "cuda-python", "cuda-bindings", "cuda-core")},
+            "cuda_driver_api_version": optional_version(driver_version),
+            "cuda_runtime_version": optional_version(runtime_version),
+            "nvcc": capture_command("nvcc", "--version"),
+            "nvidia_smi": capture_command("nvidia-smi"),
+            "jetson_release": optional_version(
+                lambda: Path("/etc/nv_tegra_release").read_text().strip())}
+
+
 def main():
     if os.getenv("NUMBA_ENABLE_CUDASIM") not in (None, "", "0") or numba.config.ENABLE_CUDASIM:
         raise SystemExit("Native GPU required; simulator timing is not hardware timing.")
@@ -73,7 +121,8 @@ def main():
             end.record()
             end.synchronize()
             samples[k.__name__]["event"].append(float(cuda.event_elapsed_time(start, end)))
-            # End-to-end interval includes new allocations, H2D, kernel and D2H.
+            # Host interval includes allocations, H2D, kernel and D2H;
+            # excludes correctness comparison and deallocation below.
             begin = time.perf_counter()
             d = cuda.to_device(host)
             o = cuda.device_array(n, dtype=np.float32)
@@ -88,12 +137,12 @@ def main():
         np.testing.assert_array_equal(out.copy_to_host(), reference)
     device_info = cuda.get_current_device()
     print(json.dumps({"kind": "native measurement", "platform": platform.platform(),
-          "numba": numba.__version__, "device": str(device_info.name),
+          "environment": environment(), "device": str(device_info.name),
           "compute_capability": list(device_info.compute_capability),
           "n": n, "grid": grid, "block": block, "repetitions": 9,
           "warmup_per_kernel": 3, "correctness": "full independent CPU array comparison",
           "boundaries": {"event": "device kernel interval, preallocated buffers",
-                         "wall": "allocation, H2D, kernel, D2H, synchronization"},
+                         "wall": "allocation, H2D, kernel, D2H, synchronization; excludes deallocation and correctness comparison"},
           "samples": {k: {b: summary(v) for b, v in item.items()} for k, item in samples.items()}}, indent=2))
 
 
