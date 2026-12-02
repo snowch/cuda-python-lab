@@ -1,0 +1,10 @@
+✔ Actual older published client with new worker recovers stalled native save and update; previous active release survives (60147.49816ms)
+ℹ Actual Chromium 159.0.8154.6
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60694.714091

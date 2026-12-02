@@ -12,7 +12,7 @@ let version = navigator.onLine ? 'Checking for updates' : 'Cannot check for upda
 const supported = 'serviceWorker' in navigator && isSecureContext && 'caches' in self;
 let unavailable = !supported;
 let remembered = false, remembering, connected = false;
-let backgroundDownload,backgroundProgress,resumeWork,resumeTimer,downloadCancelled=false,localDownloadId,downloadWork,preparingRestart;
+let backgroundDownload,backgroundProgress,downloadPoll,resumeWork,resumeTimer,downloadCancelled=false,localDownloadId,downloadWork,preparingRestart;
 const progressSize = n => `${(n / 1000000).toFixed(1)} MB`;
 const currentCourseDownloaded = () => Boolean(snapshot.offlineReady && (!snapshot.active || snapshot.active === running));
 function error(message = '',source='operation') {
@@ -28,7 +28,8 @@ function render() {
   const locked=Boolean(downloadWork||preparingRestart)||downloading||Boolean(job?.busy);
   const active=Boolean(preparingRestart)||((Boolean(downloadWork)||downloading)&&!downloadCancelled)||Boolean(job?.busy);
   const stopping=cancelling&&active;
-  const requested=Boolean(job?.wanted&&job.state!=='ready');
+  const paused=job?.state==='paused'&&Boolean(job.error);
+  const requested=Boolean(job?.wanted&&job.state!=='ready'||paused);
   if(job&&!downloading&&!downloadWork&&$('app-status-error').dataset.source!=='download-start')mode=job.mode;
   const progress = $('download-progress');
   const feedback = $(mode === 'update' ? 'update-download-feedback' : 'offline-download-feedback');
@@ -36,9 +37,9 @@ function render() {
   // Repeated status refreshes must preserve focus inside the group.
   if (progress.parentElement !== feedback) feedback.append(progress);
   progress.hidden=cancelling||!(active||requested);
-  if(job&&!downloading&&!preparingRestart)showProgress({bytes:job.bytes,total:job.total,stage:job.stage});
+  if(job&&!downloading&&!preparingRestart)showProgress({bytes:job.bytes,total:job.total,stage:job.stage,verifiedBytes:job.verifiedBytes,receivedBytes:job.receivedBytes,file:job.file});
   const notice=$('download-behaviour');
-  notice.textContent=job?.error?'':requested&&!navigator.onLine?'Waiting for a connection. Completed files are kept.':job?.state==='background'?'Your browser can continue this download in the background.':preparingRestart||job?.state==='verifying'?'All files must pass verification before the download is ready.':'Completed files are kept. Return here to resume if your browser pauses the download.';
+  notice.textContent=job?.state==='recovering'?'Stopping the stalled browser transfer before retry. Verified files are kept.':job?.state==='verifying'?'Verifying received files before the copy can be used.':job?.error?(navigator.onLine?'Verified files are kept. Resume when ready.':'Reconnect, then resume. Verified files are kept.'):requested&&!navigator.onLine?'Waiting for a connection. Completed files are kept.':job?.state==='background'?'Your browser can continue this download in the background.':preparingRestart||job?.state==='verifying'?'All files must pass verification before the download is ready.':'Completed files are kept. Return here to resume if your browser pauses the download.';
   if(job?.error&&!downloading&&!downloadWork&&$('app-status-error').dataset.source!=='download-start')error(job.error,'download');
   else if($('app-status-error').dataset.source==='download')error('');
   if($('app-status-error').dataset.source?.startsWith('download')&&$('app-status-error').parentElement!==feedback)feedback.append($('app-status-error'));
@@ -52,11 +53,11 @@ function render() {
   const otherCourseDownloaded=snapshot.offlineReady&&!downloaded;
   const hasOfflineCopy=Boolean(snapshot.saved||snapshot.pendingSaved);
   const repair=hasOfflineCopy&&!downloaded&&!otherCourseDownloaded&&!available&&(!snapshot.active||snapshot.active===running);
-  const offlineAction=repair?'Repair offline copy':hasOfflineCopy?'Update offline copy':'Save offline copy';
+  const offlineAction=paused?'Resume download in this tab':repair?'Repair offline copy':hasOfflineCopy?'Update offline copy':'Save offline copy';
   const failedCheck=['Cannot check for updates','Couldn’t check for updates'].includes(version);
   const offlineTransfer=transferring&&mode==='offline';
   const verifying=Boolean(preparingRestart)||job?.state==='verifying';
-  let status=stopping?'Stopping download':active?verifying?(mode==='update'?'Checking update':'Checking download'):(mode==='update'?'Downloading update':'Downloading course'):requested?(mode==='update'?'Update download paused':'Download paused'):ready?'Update downloaded and checked':incomplete?'Update download incomplete':version;
+  let status=stopping?'Stopping download':job?.state==='recovering'?'Download stalled — stopping':active?verifying?(mode==='update'?'Checking update':'Checking download'):(mode==='update'?'Downloading update':'Downloading course'):requested?(mode==='update'?'Update download paused':'Download paused'):ready?'Update downloaded and checked':incomplete?'Update download incomplete':version;
   if(!transferring&&!ready&&!available){
     if(downloaded)status=version==='Up to date'?'Up to date. Downloaded and ready to use offline.':'Downloaded and ready to use offline.';
     else if(otherCourseDownloaded&&version==='Up to date')status='Up to date online. The offline copy is a different version.';
@@ -79,8 +80,8 @@ function render() {
   $('app-status-summary').textContent=ready?'Update ready':transferring?status:available||relevantPending?'Update available':version==='Up to date'?'Up to date online':downloaded?'Downloaded':'Check version';
   $('app-status-details').hidden=transferring;
   $('install-help').hidden=transferring;
-  $('download-update').hidden=locked||!supported||failedCheck||(!available&&(downloaded||ready))||Boolean(available&&ready&&snapshot.pending===latest.id);
-  $('download-update').disabled=locked||Boolean(checking)||!(available?latest:runningRelease);
+  $('download-update').hidden=locked||!supported||(paused?!snapshot.downloadRelease:failedCheck||(!available&&(downloaded||ready))||Boolean(available&&ready&&snapshot.pending===latest.id));
+  $('download-update').disabled=locked||Boolean(checking)||!navigator.onLine||!(paused?snapshot.downloadRelease:available?latest:runningRelease);
   $('download-update').textContent=offlineAction;
   $('download-update').classList.toggle('primary',!ready);
   $('restart-update').hidden=!ready;$('later-update').hidden=!ready;
@@ -325,10 +326,30 @@ async function legacyInfo(status){
 
 function showProgress(value) {
   const stage=value.stage||'verified';
-  if(stage==='unknown'){$('asset-progress').removeAttribute('value');$('download-progress-label').textContent='Download in progress';$('progress-text').textContent='Waiting for download status. Completed files are kept.';return;}
+  if(stage==='unknown'){$('asset-progress').removeAttribute('value');$('download-progress-label').textContent='Waiting for download status';$('progress-text').textContent='Verified files are kept.';return;}
   $('asset-progress').max=value.total;$('asset-progress').value=value.bytes;
-  $('download-progress-label').textContent=stage==='downloaded'?'Downloading files':stage==='checking'?'Checking saved files':'Checking files';
-  $('progress-text').textContent=`${progressSize(value.bytes)} of ${progressSize(value.total)} ${stage==='downloaded'?'downloaded':'checked'}`;
+  $('download-progress-label').textContent=stage==='downloaded'?'Receiving files':stage==='waiting'?'Waiting for file data':stage==='verifying'?'Verifying file':stage==='checking'?'Checking saved files':'Verified files';
+  if(['downloaded','verifying'].includes(stage)&&Number.isFinite(value.verifiedBytes)&&Number.isFinite(value.receivedBytes)){
+    $('progress-text').textContent=`${progressSize(value.receivedBytes)} received, ${progressSize(value.verifiedBytes)} verified of ${progressSize(value.total)}`;
+  }else $('progress-text').textContent=`${progressSize(value.bytes)} of ${progressSize(value.total)} ${stage==='downloaded'?'received or saved':stage==='checking'?'checked':'verified'}`;
+}
+// Native events are useful for immediate updates, but not required for recovery.
+// Poll only while a known job is active, and use the lightweight worker RPC.
+async function pollDownload(){
+  if(downloadPoll||!connected||removed||restarting||document.visibilityState!=='visible')return;
+  const id=snapshot.download?.id;
+  if(!id||!snapshot.download?.busy)return;
+  downloadPoll=(async()=>{
+    if(!snapshot.downloadRecovery){await refresh();return;}
+    const info=await rpc('DOWNLOAD_STATUS',{id});
+    if(snapshot.download?.id!==id)return;
+    if(info.download?.id!==id||!info.download.busy){await refresh();return;}
+    // Foreground receiving progress is pushed by the worker; polling must not
+    // move the bar backwards to the last fully verified file.
+    if(info.download.state==='foreground'&&['downloaded','waiting','verifying'].includes(snapshot.download.stage))return;
+    snapshot={...snapshot,...info};render();
+  })().catch(async()=>{await refresh();}).finally(()=>{downloadPoll=null;});
+  return downloadPoll;
 }
 async function watchBackground(id) {
   if(!registration.backgroundFetch)return;
@@ -338,10 +359,10 @@ async function watchBackground(id) {
   if(backgroundDownload)backgroundDownload.removeEventListener('progress',backgroundProgress);
   backgroundDownload=transfer;
   backgroundProgress=()=>{
-    if(snapshot.download?.id!==id)return;
+    if(snapshot.download?.id!==id||!snapshot.download.wanted||snapshot.download.state==='recovering')return;
     if(transfer.result){refresh();return;}
     const job=snapshot.download;
-    snapshot.download={...job,state:'background',busy:true,stage:'downloaded',bytes:Math.min(job.total,job.cachedBytes+transfer.downloaded)};
+    snapshot.download={...job,state:'background',busy:true,stage:'downloaded',bytes:Math.min(job.total,job.cachedBytes+transfer.downloaded),verifiedBytes:job.cachedBytes,receivedBytes:transfer.downloaded};
     render();
   };
   transfer.addEventListener('progress',backgroundProgress);backgroundProgress();
@@ -353,6 +374,7 @@ async function resumeDownloads() {
     await refresh();
     const job=snapshot.download;
     if(!job?.wanted)return;
+    if(snapshot.downloadRecovery){await pollDownload();return;}
     if(registration.backgroundFetch)await watchBackground(job.id);
     if(job.busy){
       if(job.state==='planning'){
@@ -386,11 +408,13 @@ async function performDownload(save, resume) {
   downloading=true;error();render();
   showProgress({bytes:0,total:release.bytes});
   let handled=false,downloadId=resume?.id;
-  const request={release,save:true,requestDownload:true,mode,downloadId};
+  const requestId=snapshot.downloadRecovery?'cuda-python-lab-'+crypto.randomUUID():undefined;
+  localDownloadId=downloadId||requestId;
+  const request={release,save:true,requestDownload:true,mode,downloadId,requestId};
   try {
     if(snapshot.downloadVersion!==1){const job=await legacyStart(release,mode,downloadId);downloadId=job.id;localDownloadId=downloadId;}
     if(downloadCancelled){if(snapshot.downloadVersion!==1)await legacyStop(downloadId);handled=true;return;}
-    if(snapshot.downloadVersion===1&&registration.backgroundFetch){
+    if(snapshot.downloadVersion===1&&registration.backgroundFetch&&!resume?.foreground){
       const plan=await rpc('DOWNLOAD_PLAN',request,showProgress);
       if(plan.ready){localDownloadId=plan.status.download?.id;++refreshGeneration;snapshot=plan.status;unavailable=false;handled=true;return;}
       downloadId=plan.backgroundId;localDownloadId=downloadId;
@@ -398,9 +422,8 @@ async function performDownload(save, resume) {
       let native;
       try {
         native=await registration.backgroundFetch.get(downloadId);
-        if(!native&&!plan.existing)native=await registration.backgroundFetch.fetch(downloadId,plan.requests,{
+        if(!native&&!plan.existing&&!plan.foregroundOnly)native=await registration.backgroundFetch.fetch(downloadId,plan.requests,{
           title:'CUDA Python Lab course update',downloadTotal:plan.downloadTotal,
-          icons:[{src:new URL('assets/icon-192.png',base).href,sizes:'192x192',type:'image/png'}],
         });
       } catch(failure) {
         // Background permission or storage may be unavailable even when the API
@@ -458,12 +481,15 @@ $('download-update').addEventListener('click', () => {
   // Protect an explicitly saved course from automatic browser eviction where
   // supported. Storage permission does not interrupt or replace byte verification.
   try{navigator.storage?.persist?.().catch(()=>{});}catch{/* Saving still works without persistent-storage permission. */}
-  download(!(latest&&latest.id!==running));
+  const job=snapshot.download;
+  if(job?.state==='paused'&&job.error&&snapshot.downloadRelease)
+    download(job.mode==='offline',{release:snapshot.downloadRelease,foreground:true});
+  else download(!(latest&&latest.id!==running));
 });
 $('cancel-download').addEventListener('click', async () => {
   downloadCancelled=true;cancelling=true;clearTimeout(resumeTimer);const id=downloading?localDownloadId:snapshot.download?.id;
   render();
-  try{try{if(snapshot.downloadVersion!==1)await legacyStop(id);}finally{await rpc('CANCEL',{id:downloading?undefined:id});}await refresh();}
+  try{try{if(snapshot.downloadVersion!==1)await legacyStop(id);}finally{if(!snapshot.downloadRecovery||id)await rpc('CANCEL',{id:snapshot.downloadRecovery?id:downloading?undefined:id});}await refresh();}
   catch(failure){error(failure.message);}
   finally{cancelling=false;render();}
 });
@@ -482,7 +508,12 @@ $('confirm-remove').addEventListener('click', async () => {
 });
 navigator.serviceWorker?.addEventListener('message', ({ data }) => {
   if (data?.type === 'STATUS_CHANGED') refresh();
-  if (data?.type === 'DOWNLOAD_PROGRESS'&&snapshot.download?.id===data.id){snapshot.download={...snapshot.download,bytes:data.progress.bytes,stage:data.progress.stage,state:snapshot.download.state==='background'?'verifying':snapshot.download.state};render();}
+  if (data?.type === 'DOWNLOAD_PROGRESS'&&snapshot.download?.id===data.id&&snapshot.download.state!=='ready'&&snapshot.download.state!=='paused'){
+    const p=data.progress,job=snapshot.download;
+    if(p.stage!=='downloaded'||(p.verifiedBytes??0)>=(job.verifiedBytes??0)){
+      snapshot.download={...job,...p,state:job.state==='background'&&p.stage==='verified'?'verifying':job.state};render();
+    }
+  }
   if (data?.type === 'OPEN_APP_STATUS'){if(!dialog.open)dialog.showModal();refresh();}
   if (data?.type === 'OFFLINE_REMOVED') { snapshot = {}; removed = true; render(); }
 });
@@ -494,6 +525,7 @@ document.addEventListener('visibilitychange', () => {
   else { checkingAbort?.abort('hidden'); }
 });
 setInterval(() => { if (document.visibilityState === 'visible' && navigator.onLine) check(); }, 60000);
+setInterval(pollDownload,4000);
 addEventListener('load', remember, { once: true });
 render(); check(); connect();
 // Running metadata is immutable and small; it is not a course download.

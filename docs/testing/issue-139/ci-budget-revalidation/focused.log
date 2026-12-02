@@ -1,0 +1,28 @@
+✔ Actual native stalled headers recover with no page progress events, close/reopen and exact-ID retry (59006.351097ms)
+ℹ Chromium 159.0.8154.6
+✔ Actual progressing native video stays active with page progress listeners suppressed (38932.280996ms)
+ℹ Chromium 159.0.8154.6
+✔ Stale missing native job is recovered on reload; cancel/retry uses exact job IDs (4972.940296ms)
+ℹ Chromium 159.0.8154.6
+✔ A vanished persisted job cannot leave an overlapping native download on retry (3932.921315ms)
+ℹ Chromium 159.0.8154.6
+✔ Slow progressing large foreground video is not aborted and reports received versus verified (37620.623424ms)
+ℹ Chromium 159.0.8154.6
+✔ Foreground headers pauses explicitly, retains verified files and resumes (19026.858952ms)
+ℹ Chromium 159.0.8154.6
+✔ Foreground body pauses explicitly, retains verified files and resumes (18718.858235ms)
+ℹ Chromium 159.0.8154.6
+✔ Foreground disconnect pauses explicitly, retains verified files and resumes (3466.184104ms)
+ℹ Chromium 159.0.8154.6
+✔ Foreground hash pauses explicitly, retains verified files and resumes (4044.404116ms)
+ℹ Chromium 159.0.8154.6
+✔ Actual quota refusal preserves verified files and learner work; freeing space enables retry (3448.338726ms)
+ℹ Chromium 159.0.8154.6
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 194278.848986
