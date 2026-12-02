@@ -148,7 +148,7 @@ class NotebookTests(unittest.TestCase):
                         actual, lines = observed_array(ns, case, sample)
                         verdict, report = check(ns, case, key, body, actual, lines)
                         self.assertEqual(verdict, expected, report)
-        self.assertEqual((len(starts), phases, runnable, edited), (41, 58, 47, 21))
+        self.assertEqual((len(starts), phases, runnable, edited), (42, 59, 48, 21))
         print(f"{len(starts)} distinct starting sources matched archived simulator runs across {phases} phases. "
               f"Checked all {runnable} runnable starts, including {edited} with a different target.")
 

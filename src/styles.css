@@ -867,4 +867,6 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
 .debug-comparison #debug-status { font-weight: 600; overflow-wrap: anywhere; }
 #map-small-tasks li { margin-block: .55rem; }
 
-#fusion-threads button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset:-3px; }
+#fusion-threads { grid-template-columns:repeat(4,minmax(0,1fr)); }
+#fusion-threads button { padding:.35rem; text-align:center; }
+@media (min-width: 820px) { #fusion-threads { grid-template-columns:repeat(8,minmax(0,1fr)); } }
