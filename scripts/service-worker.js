@@ -7,7 +7,7 @@ const STATE = new URL('__app_status_state__', BASE).href;
 const MANIFEST = new URL('__release_manifest__', BASE).href;
 const RESTART_NAVIGATION = new URL('__restart_navigation__', BASE).href;
 const cacheName = id => PREFIX + 'release-' + id;
-let operation = null, pruning = null, operationDownload = null;
+let operation = null, pruning = null, operationDownload = null, operationClient = null, operationRequest = null;
 let operationFinished = Promise.resolve(), finishOperation;
 function beginOperation(purpose='download') {
   operation = new AbortController();
@@ -15,7 +15,7 @@ function beginOperation(purpose='download') {
   operationFinished = new Promise(resolve => { finishOperation = resolve; });
 }
 function endOperation() {
-  operation = null; operationDownload = null; finishOperation?.();
+  operation = null; operationDownload = null; operationClient = null; operationRequest = null; finishOperation?.();
 }
 async function interruptPageRetention() {
   // Optional retention must never reject a learner's explicit course update.
@@ -155,6 +155,57 @@ async function rememberPage(release, paths, signal) {
   latest.visited = release.id;
   await writeState(latest);
 }
+// This is an inactivity deadline, not a total-file deadline. Only actual
+// received bytes renew it. Bound the body by the immutable manifest length.
+const FILE_IDLE_MS = 15000;
+async function receiveFile(release, file, signal, onBytes) {
+  const abort = new AbortController();
+  const combined = AbortSignal.any([signal, abort.signal]);
+  let timer, reader;
+  const renew = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => abort.abort(new DOMException('No file bytes received for 15 seconds.', 'TimeoutError')), FILE_IDLE_MS);
+  };
+  renew();
+  try {
+    const response = await fetch(new URL(`releases/${release.id}/${file.path}`, BASE), {
+      cache: 'no-store', signal: combined, credentials: 'same-origin',
+    });
+    if (!response.ok) throw new Error('A course file is unavailable. Resume when the connection or deployment is ready.');
+    if (!response.body) throw new Error('A course file has no response body. Resume the download.');
+    renew(); // Headers arrived; start the body inactivity window.
+    const data = new Uint8Array(file.bytes);
+    let offset = 0, lastReport = 0;
+    reader = response.body.getReader();
+    while (true) {
+      const {value,done} = await reader.read();
+      combined.throwIfAborted();
+      if (done) break;
+      if (!value?.byteLength) continue;
+      renew();
+      if (offset + value.byteLength > data.length) throw new Error('A downloaded file did not match the release. Retry after deployment finishes.');
+      data.set(value,offset);offset += value.byteLength;
+      // Limit message traffic for fast connections, not the actual heartbeat.
+      if (Date.now()-lastReport >= 200 || offset === data.length) {
+        await onBytes(offset);lastReport=Date.now();
+      }
+    }
+    clearTimeout(timer);
+    signal.throwIfAborted();
+    await onBytes(offset,'verifying');
+    if (offset !== file.bytes || await digest(data) !== file.sha256)
+      throw new Error('A downloaded file did not match the release. Retry after deployment finishes.');
+    signal.throwIfAborted();
+    // Fetch returns decoded bytes. Do not retain transfer/content encoding.
+    const headers = new Headers(response.headers);
+    headers.delete('content-encoding');headers.delete('content-length');
+    headers.set('content-length',String(data.length));
+    return new Response(data,{status:200,headers});
+  } finally {
+    clearTimeout(timer);
+    if (reader) { try { await reader.cancel(); } catch {} reader.releaseLock(); }
+  }
+}
 async function prepare(release, save, port, signal, downloadId, running) {
   validateRelease(release);
   const cache = await caches.open(cacheName(release.id));
@@ -164,21 +215,22 @@ async function prepare(release, save, port, signal, downloadId, running) {
     signal.throwIfAborted();
     const key = new URL(file.path, BASE);
     if (!await verified(await cache.match(key), file)) {
-      const timeout = AbortSignal.timeout(15000);
-      const response = await fetch(new URL(`releases/${release.id}/${file.path}`, BASE), {
-        cache: 'no-store', signal: AbortSignal.any([signal, timeout]), credentials: 'same-origin',
-      });
-      if(!response.ok)throw new Error('Download paused because a file is unavailable. Completed files are kept; it will resume when you return.');
-      if (!await verified(response.clone(), file)) throw new Error('A downloaded file did not match the release. Retry after deployment finishes.');
+      const report=async(receivedBytes,stage='downloaded')=>{
+        const progress={bytes:bytes+receivedBytes,verifiedBytes:bytes,receivedBytes,total:release.bytes,stage,file:file.path};
+        port.postMessage({progress});
+        if(downloadId) await broadcast({type:'DOWNLOAD_PROGRESS',id:downloadId,progress});
+      };
+      await report(0,'waiting');
+      const response = await receiveFile(release,file,signal,report);
       signal.throwIfAborted();
-      await cache.put(key, response);
+      await cache.put(key,response);
     }
     bytes += file.bytes;
-    port.postMessage({ progress: { bytes, total: release.bytes } });
-    if (downloadId) await reportDownload(downloadId, {bytes,total:release.bytes,stage:'verified'});
+    port.postMessage({ progress: { bytes, verifiedBytes:bytes,receivedBytes:0,total:release.bytes,stage:'verified' } });
+    if (downloadId) await reportDownload(downloadId, {bytes,verifiedBytes:bytes,receivedBytes:0,total:release.bytes,stage:'verified'});
   }
   if(downloadId){await changeDownload(downloadId,{state:'verifying'});await broadcast({type:'STATUS_CHANGED'});}
-  await markPrepared(release, save, signal, () => port.postMessage({progress:{bytes:release.bytes,total:release.bytes}}), running);
+  await markPrepared(release, save, signal, value => port.postMessage({progress:{...value,verifiedBytes:value.bytes,receivedBytes:0,stage:'checking'}}), running);
 }
 async function markPrepared(release, save, signal, progress, running) {
   signal.throwIfAborted();
@@ -232,22 +284,99 @@ function changeDownload(id, patch) {
   downloadWrites = work.catch(() => {});
   return work;
 }
+async function nativeDeadline(work, message, ms=5000){
+  let timer;
+  try{return await Promise.race([work,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(message)),ms);})]);}
+  finally{clearTimeout(timer);}
+}
 async function nativeDownload(job) {
   if (!job || !self.registration.backgroundFetch) return null;
-  try { return await self.registration.backgroundFetch.get(job.id); }
-  catch { return null; }
+  try { return await nativeDeadline(self.registration.backgroundFetch.get(job.id),'Browser download status timed out.'); }
+  catch { throw new Error('The browser download status is unavailable. Reopen App status or cancel before retrying.'); }
 }
+const NATIVE_IDLE_MS=20000, NATIVE_POLL_MS=4000;
+const nativeChecks=new Map(), nativeMonitors=new Map(), backgroundImports=new Map();
+const nativePaused='No new download bytes arrived for 20 seconds. Verified files are kept; resume in this tab.';
+const nativeMissing='The browser download is no longer available. Verified files are kept; resume in this tab.';
 async function downloadInfo() {
-  const job = await readDownload();
-  if (!job) return {downloadVersion:1,download:null};
-  const native = await nativeDownload(job);
-  const busy = job.state !== 'ready' && (operationDownload === job.id || Boolean(job.wanted && native) ||
-    Boolean(job.wanted && job.state === 'planning' && Date.now()-job.started < 30000));
-  const state = native && job.wanted ? (native.result ? 'verifying' : 'background')
+  let job = await readDownload();
+  if (!job) return {downloadVersion:1,downloadRecovery:1,download:null};
+  const native = await nativeDownload(job).catch(()=>null);
+  // Re-read after the async API call; a late observation must not replace a newer job.
+  const current=await readDownload();
+  if(current?.id!==job.id)return {downloadVersion:1,downloadRecovery:1,download:current?{...current,busy:true,stage:'unknown'}:null};
+  job=current;
+  const planning=job.wanted&&job.state==='planning'&&Date.now()-job.started<30000;
+  const busy = job.state !== 'ready' && (operationDownload === job.id || Boolean(native&&(job.wanted||job.state==='recovering')) || planning);
+  const state=job.state==='recovering'?'recovering':native && (job.wanted||operationDownload===job.id) ? (native.result?'verifying':'background')
     : job.wanted && !busy && job.state !== 'ready' ? 'paused' : job.state;
-  const bytes = native && !native.result ? Math.min(job.total,job.cachedBytes+native.downloaded) : job.bytes;
-  return {downloadVersion:1,downloadRelease:await manifest(job.release),download:{...job,state,busy,bytes,
-    stage:native&&!native.result?'downloaded':'verified'}};
+  const receivedBytes=native&&!native.result?Math.max(0,Math.min(job.total-job.cachedBytes,native.downloaded)):0;
+  const bytes = native&&!native.result?Math.min(job.total,job.cachedBytes+receivedBytes):job.bytes;
+  return {downloadVersion:1,downloadRecovery:1,downloadRelease:await manifest(job.release),download:{...job,state,busy,bytes,
+    verifiedBytes:native&&!native.result?job.cachedBytes:job.bytes,receivedBytes,stage:native&&!native.result?'downloaded':'verified'}};
+}
+// One shared observation per exact job. The background event and polling path
+// may meet; importing the same terminal registration is idempotently joined.
+function checkNative(id) {
+  if(nativeChecks.has(id))return nativeChecks.get(id);
+  const work=(async()=>{
+    let job=await readDownload();
+    if(job?.id!==id||!['background','planning','recovering','verifying','foreground'].includes(job.state))return false;
+    if(operationDownload===id)return true;
+    let native;
+    try{native=await nativeDownload(job);}catch(failure){
+      await changeDownload(id,current=>({state:'paused',wanted:false,foregroundRetry:true,error:failure.message}));
+      await broadcast({type:'STATUS_CHANGED'});return false;
+    }
+    job=await readDownload();
+    if(job?.id!==id||operationDownload===id)return false;
+    if(!native){
+      if(job.state==='planning'&&job.wanted&&Date.now()-job.started<30000)return true;
+      if(job.wanted||job.state==='recovering'||job.state==='verifying'){
+        await changeDownload(id,current=>({state:'paused',wanted:false,foregroundRetry:true,error:current.error||nativeMissing}));
+        await broadcast({type:'STATUS_CHANGED'});
+      }
+      return false;
+    }
+    if(native.result){
+      await receiveBackground({registration:native},native.result==='success'?'success':native.failureReason==='aborted'?'abort':'fail');
+      return false;
+    }
+    if(job.state==='recovering'){
+      // If the browser never acknowledges abort, stop presenting a busy
+      // spinner; retry still checks ownership and rejects an extant job.
+      if(Date.now()-(job.recoveryAt||Date.now())>=12000){
+        await changeDownload(id,{state:'paused',wanted:false,foregroundRetry:true,error:'The browser did not stop the stalled transfer. Cancel it before retrying.'});
+        await broadcast({type:'STATUS_CHANGED'});return false;
+      }
+      return true;
+    }
+    if(!job.wanted)return false;
+    const now=Date.now(),actual=native.downloaded;
+    if(job.nativeBytes!==actual||!job.nativeSeenAt){
+      await changeDownload(id,current=>current.wanted?{state:'background',nativeBytes:actual,nativeSeenAt:now}:null);
+      return true;
+    }
+    if(now-job.nativeSeenAt<NATIVE_IDLE_MS)return true;
+    const paused=await changeDownload(id,current=>current.wanted&&current.nativeBytes===actual&&current.nativeSeenAt===job.nativeSeenAt?
+      {wanted:false,state:'recovering',foregroundRetry:true,recoveryAt:now,error:nativePaused}:null);
+    if(paused?.state==='recovering'){
+      await broadcast({type:'STATUS_CHANGED'});
+      try { await nativeDeadline(native.abort(),'Browser did not acknowledge stopping.'); } catch { /* Recheck the registration, never start a duplicate. */ }
+    }
+    return true;
+  })().finally(()=>nativeChecks.delete(id));
+  nativeChecks.set(id,work);return work;
+}
+function monitorNative(id){
+  if(nativeMonitors.has(id))return nativeMonitors.get(id);
+  const work=(async()=>{
+    // A live page also polls; the worker monitor supports a pinned older page
+    // and an actual background transfer with no open page. Bound each event.
+    const end=Date.now()+5*60*1000;
+    while(Date.now()<end&&await checkNative(id))await new Promise(resolve=>setTimeout(resolve,NATIVE_POLL_MS));
+  })().finally(()=>nativeMonitors.delete(id));
+  nativeMonitors.set(id,work);return work;
 }
 async function newDownload(release, data) {
   const previous = await readDownload();
@@ -258,29 +387,29 @@ async function newDownload(release, data) {
   }
   if(previous?.wanted && previous.state==='planning' && Date.now()-previous.started<30000)
     throw new Error('Another window is preparing this download. Wait for it to finish.');
-  return writeDownload({id:'cuda-python-lab-'+crypto.randomUUID(),release:release.id,running:data.running,
+  return writeDownload({id:/^cuda-python-lab-[a-f0-9-]{36}$/.test(data.requestId||'')?data.requestId:'cuda-python-lab-'+crypto.randomUUID(),owner:data.clientId,release:release.id,running:data.running,
     mode:data.mode==='offline'?'offline':'update',save:Boolean(data.save),wanted:true,
-    state:'planning',started:Date.now(),bytes:0,cachedBytes:0,total:release.bytes,error:null});
+    state:'planning',started:Date.now(),bytes:0,cachedBytes:0,total:release.bytes,error:null,foregroundRetry:Boolean(previous?.foregroundRetry&&previous.release===release.id)});
 }
 async function reportDownload(id, progress) {
-  const job = await changeDownload(id,{bytes:progress.bytes});
+  const job = await changeDownload(id,{bytes:progress.verifiedBytes??progress.bytes});
   if (job) await broadcast({type:'DOWNLOAD_PROGRESS',id,progress});
 }
 async function failDownload(id, failure) {
-  const message = failure.name==='QuotaExceededError'?'Browser storage is full. Free space and resume the download.':['TimeoutError','TypeError'].includes(failure.name)?'Download paused. Completed files are kept. Reconnect or return to resume.':failure.message || String(failure);
-  const retry = !['AbortError','QuotaExceededError'].includes(failure.name) && !/match the release|could not be verified/.test(message);
-  await changeDownload(id,job=>job.wanted?{state:'paused',wanted:retry,error:failure.name==='AbortError'?null:message}:null);
+  const message = failure.name==='QuotaExceededError'?'Browser storage is full. Free space and resume the download.':failure.name==='TimeoutError'?'No new file bytes arrived for 15 seconds. Verified files are kept; resume the download.':failure.name==='TypeError'?'Connection interrupted. Verified files are kept; reconnect and resume.':failure.message || String(failure);
+  await changeDownload(id,job=>job.wanted?{state:'paused',wanted:false,foregroundRetry:true,error:failure.name==='AbortError'?null:message}:null);
+  return message;
 }
 async function planDownload(data, port) {
   await interruptPageRetention();
   if (operation || restarting) throw new Error('Another window is downloading or restarting. Wait for it to finish.');
-  beginOperation();
+  beginOperation();operationClient=data.clientId;operationRequest=data.requestId;
   let job;
   try {
     await pruning; operation.signal.throwIfAborted();
     validateRelease(data.release);
     const existing = await readDownload(), native = await nativeDownload(existing);
-    if (existing?.wanted && native) return {backgroundId:existing.id,existing:true};
+    if(native&&!(native.result&&existing.nativeImported)){if(existing.wanted)return {backgroundId:existing.id,existing:true};throw new Error('Wait for the browser download to stop before resuming.');}
     if (existing?.wanted && existing.state==='planning' && Date.now()-existing.started<30000 && !data.downloadId)
       throw new Error('Another window is preparing this download. Wait for it to finish.');
     job = await newDownload(data.release,data); operationDownload=job.id;
@@ -301,18 +430,22 @@ async function planDownload(data, port) {
       return {ready:true,status:await status(data.running,data.release)};
     }
     await changeDownload(job.id,{state:'planning',started:Date.now(),cachedBytes:bytes,bytes,error:null});
-    return {backgroundId:job.id,requests,downloadTotal:total,cachedBytes:bytes,total:data.release.bytes};
-  } catch (failure) {if(job)await failDownload(job.id,failure);throw failure;}
+    return {backgroundId:job.id,requests:job.foregroundRetry?[]:requests,foregroundOnly:job.foregroundRetry,downloadTotal:total,cachedBytes:bytes,total:data.release.bytes};
+  } catch (failure) {if(job)throw new Error(await failDownload(job.id,failure));throw failure;}
   finally {endOperation();await broadcast({type:'STATUS_CHANGED'});}
 }
-async function cancelDownload(id) {
+async function cancelDownload(id,clientId) {
   const job=await readDownload();
-  if (id && job?.id!==id) return;
-  try {if(job&&job.state!=='ready')await stopDownloadRequest(job.id);}
+  // A new client knows its request ID even before the worker persists it.
+  // An older pinned client can omit ID only for its own current operation.
+  const ownsOperation=id?(operationRequest===id||operationDownload===id):operationClient===clientId;
+  if(!id&&!ownsOperation&&job?.owner!==clientId)return;
+  if(id&&job?.id!==id&&!ownsOperation)return;
+  const matched=job&&(id?job.id===id:job.owner===clientId||ownsOperation&&operationDownload===job.id);
+  try {if(matched&&job.state!=='ready')await stopDownloadRequest(job.id);}
   finally {
-    operation?.abort();
-    const native=await nativeDownload(job);
-    if(native)await native.abort();
+    if(ownsOperation||matched&&operationDownload===job.id)operation?.abort();
+    if(matched){const native=await nativeDownload(job);if(native)await nativeDeadline(native.abort(),'Browser did not acknowledge stopping. Reopen App status and retry cancel.');}
   }
   await broadcast({type:'STATUS_CHANGED'});
 }
@@ -326,10 +459,16 @@ async function stopDownloadRequest(id) {
     else throw failure;
   }
 }
-async function receiveBackground(event, outcome) {
+function receiveBackground(event,outcome){
+  const id=event.registration.id;
+  if(backgroundImports.has(id))return backgroundImports.get(id);
+  const work=importBackground(event,outcome).finally(()=>backgroundImports.delete(id));
+  backgroundImports.set(id,work);return work;
+}
+async function importBackground(event, outcome) {
   let job=await readDownload();
-  if (!job || job.id!==event.registration.id) return;
-  if (outcome==='abort') await stopDownloadRequest(job.id);
+  if (!job || job.id!==event.registration.id || job.state==='ready'||job.nativeImported) return;
+  if (outcome==='abort'&&job.state!=='recovering') await stopDownloadRequest(job.id);
   // A short page-cache operation may already own CacheStorage. Let it finish
   // before importing the browser's responses, including when no page is open.
   while (operation) await operationFinished;
@@ -337,7 +476,7 @@ async function receiveBackground(event, outcome) {
   try {
     await pruning;
     job=await readDownload();
-    if (!job || job.id!==event.registration.id) return;
+    if (!job || job.id!==event.registration.id||job.state==='ready'||job.nativeImported) return;
     const release=await manifest(job.release);
     if(!release)throw new Error('The download metadata is missing. Choose the download again.');
     await changeDownload(job.id,{state:'verifying'});
@@ -348,7 +487,7 @@ async function receiveBackground(event, outcome) {
       const file=expected.get(record.request.url);
       if(!file){validationFailure=new Error('A downloaded file did not match the release. Retry after deployment finishes.');continue;}
       let response;
-      try {response=await record.responseReady;} catch {if(outcome==='success')validationFailure=new Error('A download response is missing. Retry the download.');continue;}
+      try {response=await nativeDeadline(record.responseReady,'A browser download response could not be read.',15000);} catch {if(outcome==='success')validationFailure=new Error('A download response is missing. Retry the download.');continue;}
       if(!await verified(response.clone(),file)) {
         if(outcome!=='success')continue;
         validationFailure=new Error('A downloaded file did not match the release. Retry after deployment finishes.');continue;
@@ -360,16 +499,15 @@ async function receiveBackground(event, outcome) {
     const current=await readDownload();
     if(outcome==='success'&&current?.id===job.id&&current.wanted) {
       await markPrepared(release,job.save,operation.signal,undefined,job.running);
-      await changeDownload(job.id,{state:'ready',wanted:false,bytes:release.bytes,error:null});
+      await changeDownload(job.id,{state:'ready',wanted:false,bytes:release.bytes,error:null,nativeImported:true});
       await event.updateUI?.({title:job.mode==='update'?'CUDA Python Lab update ready':'CUDA Python Lab available offline'});
     } else {
       const failed=outcome==='fail',reason=event.registration.failureReason;
-      const retry=failed&&!['aborted','quota-exceeded','download-total-exceeded'].includes(reason);
       const error=!failed?null:reason==='quota-exceeded'?'Browser storage is full. Free space and resume the download.':reason==='download-total-exceeded'?'The download size changed. Retry after deployment finishes.':'Download interrupted. Completed files are kept; it will resume when you return.';
-      await changeDownload(job.id,current=>({state:'paused',wanted:Boolean(current.wanted&&retry),error:current.wanted?error:null}));
+      await changeDownload(job.id,current=>({state:'paused',wanted:false,nativeImported:true,foregroundRetry:true,error:current.error||(current.wanted?error:null)}));
     }
   } catch (failure) {
-    await failDownload(job.id,failure);
+    const message=await failDownload(job.id,failure);await changeDownload(job.id,current=>({state:'paused',wanted:false,nativeImported:true,foregroundRetry:true,error:current.error||(failure.name==='AbortError'?null:message)}));
     try{await event.updateUI?.({title:'CUDA Python Lab download needs attention'});}catch{/* The in-app status retains the failure. */}
   }
   finally {endOperation();await broadcast({type:'STATUS_CHANGED'});}
@@ -436,13 +574,19 @@ self.addEventListener('message', event => {
   if (!port || !event.source?.url.startsWith(BASE.href)) return;
   event.waitUntil((async () => {
     try {
-      const data = event.data;
+      const data = {...event.data,clientId:event.source.id};
       let result;
       const progress = value => port.postMessage({ progress: value });
       if (data.type === 'STATUS') {
         if (/^[a-f0-9]{64}$/.test(data.running)) seen.set(event.source.id, data.running);
+        const job=await readDownload();if(job)await checkNative(job.id);
         result = await status(data.running, null, progress);
         await prune(progress);
+      }
+      else if(data.type==='DOWNLOAD_STATUS'){
+        const job=await readDownload();
+        if(job&&(!data.id||data.id===job.id))await checkNative(job.id);
+        result=await downloadInfo();
       }
       else if (data.type === 'REMEMBER_PAGE') {
         if (operation || restarting) throw new Error('A download or restart is already in progress.');
@@ -454,13 +598,13 @@ self.addEventListener('message', event => {
       } else if (data.type === 'BACKGROUND_STARTED') {
         const job=await readDownload();
         if(!job || job.id!==data.id || !job.wanted) throw new Error('This download was cancelled or replaced.');
-        await changeDownload(job.id,{state:'background',error:null});result={};
+        await changeDownload(job.id,{state:'background',error:null,nativeSeenAt:Date.now(),nativeBytes:0});result={};
       } else if (data.type === 'CANCEL') {
-        await cancelDownload(data.id); result = {};
+        await cancelDownload(data.id,data.clientId); result = {};
       } else if (data.type === 'PREPARE') {
         if(!data.recogniseOnly)await interruptPageRetention();
         if (operation || restarting) throw new Error('Another window is downloading or restarting. Wait for it to finish.');
-        beginOperation();
+        beginOperation();operationClient=data.clientId;operationRequest=data.requestId;
         let job;
         try {
           await pruning; operation.signal.throwIfAborted();
@@ -487,7 +631,8 @@ self.addEventListener('message', event => {
             // that contract while protecting another selected/resumable update.
             result=await status(data.running,null,progress);
           }else{
-            if(existing?.wanted && await nativeDownload(existing))throw new Error('The browser is already downloading this course.');
+            const native=await nativeDownload(existing);
+            if(native&&!(native.result&&existing.nativeImported))throw new Error('The browser is already downloading or stopping this course.');
             if(data.requestDownload || data.downloadId){job=await newDownload(data.release,data);operationDownload=job.id;await changeDownload(job.id,{state:'foreground',error:null});}
             state.partial = data.release.id; await writeState(state);
             await prepare(data.release, Boolean(data.save), port, operation.signal, job?.id, data.running);
@@ -497,7 +642,7 @@ self.addEventListener('message', event => {
             // requests still verify storage afresh to detect eviction.
             result = await status(data.running, data.release, () => progress({ bytes: data.release.bytes, total: data.release.bytes }));
           }
-        } catch(failure) {if(job)await failDownload(job.id,failure);throw failure;}
+        } catch(failure) {if(job)throw new Error(await failDownload(job.id,failure));throw failure;}
         finally { endOperation(); await broadcast({ type: 'STATUS_CHANGED' }); }
       } else if (data.type === 'RESTART') {
         if (operation || restarting || (await downloadInfo()).download?.busy) throw new Error('Wait for the current operation to finish.');
@@ -515,6 +660,7 @@ self.addEventListener('message', event => {
         } finally { endOperation(); }
       } else throw new Error('Unsupported App status request');
       port.postMessage({ result });
+      if(data.type==='BACKGROUND_STARTED')await monitorNative(data.id);
     } catch (error) { port.postMessage({ error: error.name === 'AbortError' ? 'Download cancelled. Verified files can be resumed.' : error.message }); }
   })());
 });
@@ -574,6 +720,9 @@ self.addEventListener('fetch', event => {
   let path = url.pathname.slice(BASE.pathname.length) || 'index.html';
   // Metadata is network-only, including requests from legacy cached documents.
   if (path === 'release.json' || path.endsWith('/release.json')) {
+    // A pinned older page checks release metadata periodically, even
+    // though it does not know the lightweight DOWNLOAD_STATUS RPC.
+    event.waitUntil((async()=>{const job=await readDownload();if(job)await checkNative(job.id);})().catch(()=>{}));
     event.respondWith(fetch(new Request(event.request, { cache: 'no-store' }))); return;
   }
   if (path === 'sw.js') return;
