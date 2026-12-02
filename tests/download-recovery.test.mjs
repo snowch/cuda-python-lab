@@ -234,6 +234,25 @@ test('Stale missing native job is recovered on reload; cancel/retry uses exact j
  h.normal();await h.resume();await h.finish();
 });
 
+test('A vanished persisted job cannot leave an overlapping native download on retry',{timeout:100000},async t=>{
+ const h=await setup(t,'orphan-native-record',{native:true});
+ const before=await h.startDownload('missing-headers');
+ if(!before.hasNative){t.skip('Chromium does not expose native Background Fetch');return;}
+ const busy=await h.waitState(s=>s.job?.state==='background'&&s.nativeState);
+ const oldId=busy.job.id;
+ // Controlled storage-loss fixture while the native transaction is real.
+ await h.page.evaluate(async()=>{
+   const meta=(await caches.keys()).find(k=>k.endsWith('status-v1')),cache=await caches.open(meta);
+   await cache.delete(new URL('/cuda-python-lab/__download_request_v1__',location.origin));
+ });
+ await h.reopen();h.normal();
+ await h.id('download-update').filter({hasText:'Save offline copy'}).waitFor({state:'visible'});
+ await h.id('download-update').click();
+ await h.waitState(s=>s.job?.id&&s.job.id!==oldId);
+ assert.equal(await h.page.evaluate(async id=>!!(await (await navigator.serviceWorker.ready).backgroundFetch.get(id))&&!((await (await navigator.serviceWorker.ready).backgroundFetch.get(id))?.result),oldId),false);
+ await h.finish();
+});
+
 test('Actual quota refusal preserves verified files and learner work; freeing space enables retry',{timeout:100000},async t=>{
  const h=await setup(t,'quota');
  const cdp=await h.context.newCDPSession(h.page);

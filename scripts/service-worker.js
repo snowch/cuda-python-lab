@@ -294,6 +294,25 @@ async function nativeDownload(job) {
   try { return await nativeDeadline(self.registration.backgroundFetch.get(job.id),'Browser download status timed out.'); }
   catch { throw new Error('The browser download status is unavailable. Reopen App status or cancel before retrying.'); }
 }
+// A crash/storage failure can lose the job record while the native browser
+// registration remains. Before allocating a new ID, stop only untracked
+// registrations belonging to this course scope. Never overlap a new transfer.
+async function stopUntrackedNative(knownId){
+  const manager=self.registration.backgroundFetch;
+  if(!manager?.getIds)return false;
+  let stopped=false;
+  const ids=await nativeDeadline(manager.getIds(),'Could not check for an earlier browser download.');
+  for(const id of ids){
+    if(id===knownId||!id.startsWith('cuda-python-lab-'))continue;
+    const old=await nativeDeadline(manager.get(id),'Could not read an earlier browser download.');
+    if(!old||old.result)continue;
+    await nativeDeadline(old.abort(),'Could not stop the earlier browser download. Retry cancel before resuming.');
+    const remaining=await nativeDeadline(manager.get(id),'Could not confirm the earlier browser download stopped.');
+    if(remaining&&!remaining.result)throw new Error('An earlier browser download has not stopped. Wait briefly and retry.');
+    stopped=true;
+  }
+  return stopped;
+}
 const NATIVE_IDLE_MS=20000, NATIVE_POLL_MS=4000;
 const nativeChecks=new Map(), nativeMonitors=new Map(), backgroundImports=new Map();
 const nativePaused='No new download bytes arrived for 20 seconds. Verified files are kept; resume in this tab.';
@@ -412,7 +431,9 @@ async function planDownload(data, port) {
     if(native&&!(native.result&&existing.nativeImported)){if(existing.wanted)return {backgroundId:existing.id,existing:true};throw new Error('Wait for the browser download to stop before resuming.');}
     if (existing?.wanted && existing.state==='planning' && Date.now()-existing.started<30000 && !data.downloadId)
       throw new Error('Another window is preparing this download. Wait for it to finish.');
+    const orphan=await stopUntrackedNative(existing?.id);
     job = await newDownload(data.release,data); operationDownload=job.id;
+    if(orphan){await changeDownload(job.id,{foregroundRetry:true});job={...job,foregroundRetry:true};}
     const cache = await caches.open(cacheName(data.release.id));
     await cache.put(MANIFEST,new Response(JSON.stringify(data.release)));
     const state=await readState();state.partial=data.release.id;await writeState(state);
@@ -633,6 +654,7 @@ self.addEventListener('message', event => {
           }else{
             const native=await nativeDownload(existing);
             if(native&&!(native.result&&existing.nativeImported))throw new Error('The browser is already downloading or stopping this course.');
+            await stopUntrackedNative(existing?.id);
             if(data.requestDownload || data.downloadId){job=await newDownload(data.release,data);operationDownload=job.id;await changeDownload(job.id,{state:'foreground',error:null});}
             state.partial = data.release.id; await writeState(state);
             await prepare(data.release, Boolean(data.save), port, operation.signal, job?.id, data.running);
