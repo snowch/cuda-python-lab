@@ -151,7 +151,7 @@ const questions = {
   stencil:{direct:'In 16 values · direct reads, what sum will the program print at out[8]? Add the values at positions 7, 8 and 9.',tail:'In 13 values · partial tile, what sums will the program print at out[8] and out[12]? Use zero for the neighbor outside the array.'},
   precision:{small:'In Smaller integers, what values will the original grouping print at out[0] and out[1]?'},
   'sync-debug':{full:'In Block 1, which lane writes slot[3]? Which thread reads it into out[6]? What does lane 3 read after wraparound?'},
-  fusion:{local:'With eight active threads keeping the intermediate local, how many temporary-array accesses do they perform?',tail:'For thirteen active threads, how many temporary reads and writes does keeping intermediates local avoid?'},
+  fusion:{local:'In 8 values · keep local, predict the output. How many temporary-array accesses do eight active threads perform?',tail:'In 13 values · keep local, predict the last output and the temporary reads and writes avoided by thirteen active threads.'},
 };
 export const caseQuestion = (slug,lesson,fixture) => questions[slug]?.[fixture.id] ?? lesson.predict;
 

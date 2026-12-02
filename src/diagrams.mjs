@@ -71,20 +71,6 @@ export const diagrams = {
       </div>
       <p>After the barrier, Thread 0 adds 8 + 9 + 10 and writes 27 to out[8].</p>
     </figure>`,
-  fusion: `
-    <figure class="concept-diagram">
-      <figcaption>Count the transfers for one element</figcaption>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Memory access counts with and without a temporary">
-        <table>
-          <thead><tr><th scope="col">Design</th><th scope="col">Arrays read</th><th scope="col">Arrays written</th><th scope="col">Bytes</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Store temporary</th><td>x, y, temp</td><td>temp, out</td><td>20</td></tr>
-            <tr><th scope="row">Keep local</th><td>x, y</td><td>out</td><td>12</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>Each array access here uses four bytes. The totals count source operations without modeling traffic through GPU caches.</p>
-    </figure>`,
   transfers: `
     <figure class="concept-diagram">
       <figcaption>Array copies for 33 float32 values per array</figcaption>

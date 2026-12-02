@@ -456,7 +456,7 @@ export const lessons = {
         through: "out[i] = max(value, float32(0))" },
       "The two eight-value cases each launch one kernel. Store temporary writes temp and reads it back; Keep local skips those accesses. The host still allocates and copies temp in both cases. The profiling capstone separately compares two launches with one fused launch.",
     ],
-    predict: "For eight inputs, how many global reads and writes can you remove if each thread skips its write to temp and its read from temp?",
+    predict: "In 8 values · store temporary, predict the output. How many array reads and writes could be avoided by keeping the intermediate local?",
     exercise: [
       "Run 8 values · store temporary. Record the output. Count the input reads, temporary reads, temporary writes, and output writes performed by one active thread.",
       "Run 8 values · keep local. Compare the output and identify the two temporary-array operations that disappear. Multiply the per-thread counts by eight for each case.",

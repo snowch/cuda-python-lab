@@ -15,7 +15,7 @@ export const precisionMarkup=`<section class="value-trace precision-trace" aria-
   <p id="precision-identity" role="status"></p>
   <div id="precision-model">
     <p>Float32 has a fixed number of bits for significant digits. At powers of two, the gap to the next larger value doubles. Around 2<sup>24</sup> (16,777,216), the gap below is 1 and the gap above is 2.</p>
-    <p>At a midpoint, round-to-nearest ties-to-even chooses the representable value whose last stored significand bit is zero. For example, imagine just three significant binary bits: 10 (101 × 2) and 12 (110 × 2) are adjacent, so 11 rounds to 12. Both endpoints are even decimal integers; the stored bits decide. Float32 uses 24 significant bits, including its leading bit.</p>
+    <p>At a midpoint, round-to-nearest ties-to-even chooses the representable value whose last stored significand bit is zero. For example, imagine just three significant binary bits: 10 (101 × 2) and 12 (110 × 2) are adjacent, so 11 rounds to 12. Both endpoints are even decimal integers; the stored bits decide. Normal float32 numbers use 24 significant bits, including the leading bit.</p>
     <p>Select a thread. Predict whether <code>(a + b) + c</code> or <code>(a + c) + b</code> keeps 1 for the selected output. The inputs below are the values stored in the float32 arrays.</p>
     <div id="precision-threads" class="precision-threads" role="group" aria-label="Select a thread">
       <button type="button" data-index="0"></button><button type="button" data-index="1"></button>
