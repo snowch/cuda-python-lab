@@ -55,6 +55,20 @@ test("isolated model component keyboard, touch and responsive layouts",{timeout:
         await page.screenshot({path:resolve(out,lab+"-held-out-"+width+"-"+theme+".png"),fullPage:true});
         await page.getByRole("button",{name:"Reset",exact:true}).tap();
         assert.match(await page.getByRole("status").textContent(),/^Before first step/);
+        const guided=lab==="primitives"?[["One predicate changes",6,{"result":"11"}]]:
+          lab==="streams"?[["Event wait",7,{"Producer ready (ticks)":"5","Consumer starts (ticks)":"5","Dependency satisfied?":"Yes"}],
+                           ["Missing wait",7,{"Producer ready (ticks)":"6","Consumer starts (ticks)":"0","Dependency satisfied?":"No"}]]:[];
+        for(const [label,steps,expectedRows] of guided){
+          await group.getByRole("button",{name:label,exact:true}).tap();
+          for(let step=1;step<=steps;step++)await next.tap();
+          assert.equal(await page.getByRole("status").textContent(),"Step "+steps+" of "+steps);
+          const values=await page.locator("tbody tr").evaluateAll(items=>Object.fromEntries(items.map(r=>[r.querySelector("th").textContent,r.querySelector("td").textContent])));
+          for(const [key,value] of Object.entries(expectedRows))assert.equal(values[key],value);
+          const g=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,targets:[...document.querySelectorAll("button")].map(b=>Math.round(b.getBoundingClientRect().height))}));
+          assert.ok(g.scroll<=g.width&&g.targets.every(h=>h>=44),JSON.stringify(g));
+          await page.screenshot({path:resolve(out,lab+"-"+label.toLowerCase().replaceAll(" ","-")+"-"+width+"-"+theme+".png"),fullPage:true});
+          records.push({lab,case:label,width,theme,geometry:g,rows:values});
+        }
         records.push({lab,case:"held-out",width,theme,finalGeometry,rows});
         records.push({lab,width,theme,geometry,keyboard:true,touchEmulated:true});
       }
