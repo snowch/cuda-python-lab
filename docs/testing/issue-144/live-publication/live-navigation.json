@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "mastery-rectangular",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796230664912#lesson/mastery-rectangular",
+    "release": "ae3375f0dedb1f310d17669af1f8f86c3af3b15d5e972de5409627d691434085",
+    "title": "Own a rectangular output cell"
+  },
+  {
+    "slug": "mastery-adversarial",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796230664912#lesson/mastery-adversarial",
+    "release": "ae3375f0dedb1f310d17669af1f8f86c3af3b15d5e972de5409627d691434085",
+    "title": "Design a test that exposes a missing write"
+  },
+  {
+    "slug": "mastery-volume",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796230664912#lesson/mastery-volume",
+    "release": "ae3375f0dedb1f310d17669af1f8f86c3af3b15d5e972de5409627d691434085",
+    "title": "Own a cell in a three-dimensional volume"
+  },
+  {
+    "slug": "mastery-scatter",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796230664912#lesson/mastery-scatter",
+    "release": "ae3375f0dedb1f310d17669af1f8f86c3af3b15d5e972de5409627d691434085",
+    "title": "Sum contributions into destination bins"
+  },
+  {
+    "slug": "mastery-block-choice",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796230664912#lesson/mastery-block-choice",
+    "release": "ae3375f0dedb1f310d17669af1f8f86c3af3b15d5e972de5409627d691434085",
+    "title": "Choose a block width and reason about resource limits"
+  },
+  {
+    "slug": "mastery-hierarchical-reduction",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796230664912#lesson/mastery-hierarchical-reduction",
+    "release": "ae3375f0dedb1f310d17669af1f8f86c3af3b15d5e972de5409627d691434085",
+    "title": "Combine partial block sums"
+  },
+  {
+    "slug": "mastery-stable-compaction",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796230664912#lesson/mastery-stable-compaction",
+    "release": "ae3375f0dedb1f310d17669af1f8f86c3af3b15d5e972de5409627d691434085",
+    "title": "Compact kept values in their original order"
+  },
+  {
+    "slug": "mastery-warp-eligibility",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796230664912#lesson/mastery-warp-eligibility",
+    "release": "ae3375f0dedb1f310d17669af1f8f86c3af3b15d5e972de5409627d691434085",
+    "title": "What runs while a warp waits?"
+  },
+  {
+    "slug": "mastery-cache-reuse",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796230664912#lesson/mastery-cache-reuse",
+    "release": "ae3375f0dedb1f310d17669af1f8f86c3af3b15d5e972de5409627d691434085",
+    "title": "Why do repeated loads sometimes miss?"
+  },
+  {
+    "slug": "mastery-mixed-precision",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796230664912#lesson/mastery-mixed-precision",
+    "release": "ae3375f0dedb1f310d17669af1f8f86c3af3b15d5e972de5409627d691434085",
+    "title": "What changes when inputs use fewer bits?"
+  }
+]

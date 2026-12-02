@@ -1,0 +1,28 @@
+HTTP/1.1 200 OK
+date: Wed, 02 Dec 2026 16:57:20 GMT
+server: envoy
+
+HTTP/2 200 
+server: envoy
+content-type: application/javascript; charset=utf-8
+last-modified: Wed, 02 Dec 2026 16:40:17 GMT
+access-control-allow-origin: *
+etag: "6b1049f1-d90c"
+expires: Wed, 02 Dec 2026 17:07:20 GMT
+cache-control: max-age=600
+x-proxy-cache: MISS
+x-github-request-id: 1812:1B0091:49CBA:5C1DF:6B104DEF
+x-github-edge-region: iad
+accept-ranges: bytes
+age: 0
+date: Wed, 02 Dec 2026 16:57:20 GMT
+via: 1.1 varnish
+x-served-by: cache-dfw-kdfw8210088-DFW
+x-cache: MISS
+x-cache-hits: 0
+x-timer: S1796230640.301254,VS0,VE58
+vary: Accept-Encoding
+x-fastly-request-id: 2ff6514178c4e78da71c4da19ffcc741ed638dcf
+content-length: 55564
+x-envoy-upstream-service-time: 196
+
