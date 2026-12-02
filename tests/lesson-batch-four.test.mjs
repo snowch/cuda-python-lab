@@ -204,6 +204,36 @@ test('Compiler download orders read-only preflight, guarded program and same-typ
   assert.ok(book.cells.some(c=>c.source.includes('np.float32(11)')));
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
   if(directory){await writeFile(join(directory,'compiler.ipynb'),raw);await page.screenshot({path:join(directory,'compiler.jpg'),type:'jpeg',quality:75});}
+  const layouts=[];
+  for(const width of widths)for(const theme of themes){
+    await page.setViewportSize({width,height:900});await page.emulateMedia({colorScheme:theme,reducedMotion:'reduce'});
+    const geometry=await page.evaluate(()=>{
+      const figure=document.querySelector('.compiler-pipeline');
+      const bounds=el=>{const r=el.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top+scrollY,bottom:r.bottom+scrollY};};
+      return {figure:bounds(figure),stages:[...figure.children].slice(0,7).map(bounds),caption:bounds(figure.querySelector('figcaption')),root:document.documentElement.scrollWidth};
+    });
+    assert.equal(geometry.root,width);
+    for(let i=0;i<geometry.stages.length;i++){
+      const box=geometry.stages[i],frame=geometry.figure;
+      assert.ok(box.left>=frame.left&&box.right<=frame.right&&box.top>=frame.top&&box.bottom<=frame.bottom);
+      if(i%2===1){
+        const source=geometry.stages[i-1],destination=geometry.stages[i+1];
+        if(width<=900){
+          assert.ok(source.bottom<=box.top&&box.bottom<=destination.top);
+          const center=(box.left+box.right)/2;
+          assert.ok(center>=source.left&&center<=source.right&&center>=destination.left&&center<=destination.right);
+        }else{
+          assert.ok(source.right<=box.left&&box.right<=destination.left);
+          const center=(box.top+box.bottom)/2;
+          assert.ok(center>=source.top&&center<=source.bottom&&center>=destination.top&&center<=destination.bottom);
+        }
+      }
+      assert.ok(box.bottom<=geometry.caption.top);
+    }
+    layouts.push({width,theme,...geometry});
+    if(directory){await page.locator('.compiler-pipeline').evaluate(el=>el.scrollIntoView({block:'center'}));await page.screenshot({path:join(directory,`${width}-${theme}-compiler-pipeline.jpg`),type:'jpeg',quality:72});}
+  }
+  await save('compiler-geometry.json',layouts);
   await page.close();
 });
 
