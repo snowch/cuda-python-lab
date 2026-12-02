@@ -24,6 +24,8 @@ test("tile accumulator: literal nonzero starting matrix and independent full res
  assert.deepEqual(expected({...f,lab:"mma"}).oracle.out,[[19,2],[8,-8]]);
  const rows=tileRows(f.a,f.b,f.c);
  assert.equal(rows[0]["Updated accumulator"],"7 2 / 0 -4");
+ assert.equal(rows[0].tile.k,0);assert.deepEqual(rows[0].tile.a.map(r=>r[0]),[1,-1]);assert.deepEqual(rows[0].tile.b[0],[2,1]);
+ assert.equal(rows[0].tile.before[0][0],5);assert.equal(rows[0].tile.after[0][0],7);
  assert.equal(rows.at(-1)["Updated accumulator"],"19 2 / 8 -8");
  assert.deepEqual(chapters.mma.expected(g).oracle.out,[[22,2],[8,-8]]);
  assert.deepEqual(chapters.mma.expected(held).oracle.out,[[0,4,-2],[8,9,1],[16,0,9]]);
@@ -55,6 +57,7 @@ test("cache shape, head grouping, logical payload and full capacity",()=>{
  const f={length:2,capacity:4,qHeads:4,kvHeads:2,width:4,bytes:2,head:3};
  const rows=cacheRows(f);
  assert.equal(rows[0]["KV head"],1);assert.equal(rows[0]["Logical bytes"],128);
+ assert.equal(rows[0]["Ideal read bytes per Q head, layer, batch item"],32);
  assert.equal(rows[1]["Logical bytes"],192);assert.equal(rows[1]["Allocated payload bytes"],256);
  assert.equal(cacheRows({...f,head:1})[0]["KV head"],0);
  assert.equal(cacheRows({...f,kvHeads:4})[0]["Logical bytes"],256);
