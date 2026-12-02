@@ -1,0 +1,1010 @@
+[
+  {
+    "slug": "mastery-rectangular",
+    "fixture": "held-out-tall",
+    "width": 320,
+    "theme": "light",
+    "task": {
+      "top": 2239.171875,
+      "bottom": 2324.671875,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 2661.5,
+      "bottom": 2733.5,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2596.609375,
+      "bottom": 2652.703125,
+      "width": 288,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2897,
+      "bottom": 3315,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 3325.390625,
+      "bottom": 3369.390625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3472.125,
+      "bottom": 3495.125,
+      "width": 288,
+      "height": 23
+    },
+    "output": {
+      "top": 3533.546875,
+      "bottom": 3640.578125,
+      "width": 288,
+      "height": 107.03125
+    },
+    "continuation": {
+      "top": 2434.828125,
+      "bottom": 2505.296875,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "The kernel is blank. Write a guarded operation for the tall matrix; preserve the supplied host.",
+    "disclosure": false,
+    "selectedTask": "tall",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "mastery-rectangular",
+    "fixture": "held-out-tall",
+    "width": 320,
+    "theme": "dark",
+    "task": {
+      "top": 2239.171875,
+      "bottom": 2324.671875,
+      "width": 288,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 2661.5,
+      "bottom": 2733.5,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2596.609375,
+      "bottom": 2652.703125,
+      "width": 288,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2897,
+      "bottom": 3315,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 3325.390625,
+      "bottom": 3369.390625,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3472.125,
+      "bottom": 3495.125,
+      "width": 288,
+      "height": 23
+    },
+    "output": {
+      "top": 3533.546875,
+      "bottom": 3640.578125,
+      "width": 288,
+      "height": 107.03125
+    },
+    "continuation": {
+      "top": 2434.828125,
+      "bottom": 2505.296875,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "The kernel is blank. Write a guarded operation for the tall matrix; preserve the supplied host.",
+    "disclosure": false,
+    "selectedTask": "tall",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "mastery-rectangular",
+    "fixture": "held-out-tall",
+    "width": 390,
+    "theme": "light",
+    "task": {
+      "top": 1862.421875,
+      "bottom": 1919.421875,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2205.5,
+      "bottom": 2277.5,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2140.609375,
+      "bottom": 2196.703125,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2416.71875,
+      "bottom": 2834.71875,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 2845.109375,
+      "bottom": 2889.109375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2991.84375,
+      "bottom": 3014.84375,
+      "width": 358,
+      "height": 23
+    },
+    "output": {
+      "top": 3053.265625,
+      "bottom": 3160.296875,
+      "width": 358,
+      "height": 107.03125
+    },
+    "continuation": {
+      "top": 2005.296875,
+      "bottom": 2049.296875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "The kernel is blank. Write a guarded operation for the tall matrix; preserve the supplied host.",
+    "disclosure": false,
+    "selectedTask": "tall",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "mastery-rectangular",
+    "fixture": "held-out-tall",
+    "width": 390,
+    "theme": "dark",
+    "task": {
+      "top": 1862.421875,
+      "bottom": 1919.421875,
+      "width": 358,
+      "height": 57
+    },
+    "prediction": {
+      "top": 2205.5,
+      "bottom": 2277.5,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2140.609375,
+      "bottom": 2196.703125,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2416.71875,
+      "bottom": 2834.71875,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 2845.109375,
+      "bottom": 2889.109375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2991.84375,
+      "bottom": 3014.84375,
+      "width": 358,
+      "height": 23
+    },
+    "output": {
+      "top": 3053.265625,
+      "bottom": 3160.296875,
+      "width": 358,
+      "height": 107.03125
+    },
+    "continuation": {
+      "top": 2005.296875,
+      "bottom": 2049.296875,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "The kernel is blank. Write a guarded operation for the tall matrix; preserve the supplied host.",
+    "disclosure": false,
+    "selectedTask": "tall",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "mastery-rectangular",
+    "fixture": "held-out-tall",
+    "width": 820,
+    "theme": "light",
+    "task": {
+      "top": 1267.1875,
+      "bottom": 1295.6875,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1525.671875,
+      "bottom": 1597.671875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1488.828125,
+      "bottom": 1516.875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1736.890625,
+      "bottom": 2154.890625,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2165.28125,
+      "bottom": 2209.28125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2242.28125,
+      "bottom": 2265.28125,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": {
+      "top": 2303.703125,
+      "bottom": 2389.671875,
+      "width": 754.40625,
+      "height": 85.96875
+    },
+    "continuation": {
+      "top": 1381.5625,
+      "bottom": 1425.5625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "The kernel is blank. Write a guarded operation for the tall matrix; preserve the supplied host.",
+    "disclosure": false,
+    "selectedTask": "tall",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "mastery-rectangular",
+    "fixture": "held-out-tall",
+    "width": 820,
+    "theme": "dark",
+    "task": {
+      "top": 1267.1875,
+      "bottom": 1295.6875,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1525.671875,
+      "bottom": 1597.671875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1488.828125,
+      "bottom": 1516.875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1736.890625,
+      "bottom": 2154.890625,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2165.28125,
+      "bottom": 2209.28125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2242.28125,
+      "bottom": 2265.28125,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": {
+      "top": 2303.703125,
+      "bottom": 2389.671875,
+      "width": 754.40625,
+      "height": 85.96875
+    },
+    "continuation": {
+      "top": 1381.5625,
+      "bottom": 1425.5625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "The kernel is blank. Write a guarded operation for the tall matrix; preserve the supplied host.",
+    "disclosure": false,
+    "selectedTask": "tall",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "mastery-rectangular",
+    "fixture": "held-out-tall",
+    "width": 1440,
+    "theme": "light",
+    "task": {
+      "top": 1280.28125,
+      "bottom": 1308.78125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1538.765625,
+      "bottom": 1610.765625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1501.921875,
+      "bottom": 1529.96875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1749.984375,
+      "bottom": 2167.984375,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2178.375,
+      "bottom": 2222.375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2255.375,
+      "bottom": 2278.375,
+      "width": 1032,
+      "height": 23
+    },
+    "output": {
+      "top": 2316.796875,
+      "bottom": 2402.765625,
+      "width": 1032,
+      "height": 85.96875
+    },
+    "continuation": {
+      "top": 1394.65625,
+      "bottom": 1438.65625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "The kernel is blank. Write a guarded operation for the tall matrix; preserve the supplied host.",
+    "disclosure": false,
+    "selectedTask": "tall",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "mastery-rectangular",
+    "fixture": "held-out-tall",
+    "width": 1440,
+    "theme": "dark",
+    "task": {
+      "top": 1280.28125,
+      "bottom": 1308.78125,
+      "width": 725.140625,
+      "height": 28.5
+    },
+    "prediction": {
+      "top": 1538.765625,
+      "bottom": 1610.765625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1501.921875,
+      "bottom": 1529.96875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1749.984375,
+      "bottom": 2167.984375,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2178.375,
+      "bottom": 2222.375,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2255.375,
+      "bottom": 2278.375,
+      "width": 1032,
+      "height": 23
+    },
+    "output": {
+      "top": 2316.796875,
+      "bottom": 2402.765625,
+      "width": 1032,
+      "height": 85.96875
+    },
+    "continuation": {
+      "top": 1394.65625,
+      "bottom": 1438.65625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "The kernel is blank. Write a guarded operation for the tall matrix; preserve the supplied host.",
+    "disclosure": false,
+    "selectedTask": "tall",
+    "selectedCase": "2",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "mastery-adversarial",
+    "fixture": "held-out",
+    "width": 320,
+    "theme": "light",
+    "task": {
+      "top": 2323.3125,
+      "bottom": 2437.3125,
+      "width": 288,
+      "height": 114
+    },
+    "prediction": {
+      "top": 2774.140625,
+      "bottom": 2846.140625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2709.25,
+      "bottom": 2765.34375,
+      "width": 288,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3009.640625,
+      "bottom": 3427.640625,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 3438.03125,
+      "bottom": 3482.03125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3584.765625,
+      "bottom": 3607.765625,
+      "width": 288,
+      "height": 23
+    },
+    "output": {
+      "top": 3646.1875,
+      "bottom": 3795.34375,
+      "width": 288,
+      "height": 149.15625
+    },
+    "continuation": {
+      "top": 2547.46875,
+      "bottom": 2617.9375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Both kernels are blank. Write your guarded doubling and atomic counting code for seven inputs; keep the supplied host.",
+    "disclosure": false,
+    "selectedTask": "independent",
+    "selectedCase": "4",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "mastery-adversarial",
+    "fixture": "held-out",
+    "width": 320,
+    "theme": "dark",
+    "task": {
+      "top": 2323.3125,
+      "bottom": 2437.3125,
+      "width": 288,
+      "height": 114
+    },
+    "prediction": {
+      "top": 2774.140625,
+      "bottom": 2846.140625,
+      "width": 288,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2709.25,
+      "bottom": 2765.34375,
+      "width": 288,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 3009.640625,
+      "bottom": 3427.640625,
+      "width": 288,
+      "height": 418
+    },
+    "run": {
+      "top": 3438.03125,
+      "bottom": 3482.03125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3584.765625,
+      "bottom": 3607.765625,
+      "width": 288,
+      "height": 23
+    },
+    "output": {
+      "top": 3646.1875,
+      "bottom": 3795.34375,
+      "width": 288,
+      "height": 149.15625
+    },
+    "continuation": {
+      "top": 2547.46875,
+      "bottom": 2617.9375,
+      "width": 288,
+      "height": 70.46875
+    },
+    "recovery": null,
+    "taskText": "Both kernels are blank. Write your guarded doubling and atomic counting code for seven inputs; keep the supplied host.",
+    "disclosure": false,
+    "selectedTask": "independent",
+    "selectedCase": "4",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 320,
+    "scrollWidth": 320
+  },
+  {
+    "slug": "mastery-adversarial",
+    "fixture": "held-out",
+    "width": 390,
+    "theme": "light",
+    "task": {
+      "top": 2048.140625,
+      "bottom": 2133.640625,
+      "width": 358,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 2419.71875,
+      "bottom": 2491.71875,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2354.828125,
+      "bottom": 2410.921875,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2630.9375,
+      "bottom": 3048.9375,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3059.328125,
+      "bottom": 3103.328125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3206.0625,
+      "bottom": 3229.0625,
+      "width": 358,
+      "height": 23
+    },
+    "output": {
+      "top": 3267.484375,
+      "bottom": 3416.640625,
+      "width": 358,
+      "height": 149.15625
+    },
+    "continuation": {
+      "top": 2219.515625,
+      "bottom": 2263.515625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Both kernels are blank. Write your guarded doubling and atomic counting code for seven inputs; keep the supplied host.",
+    "disclosure": false,
+    "selectedTask": "independent",
+    "selectedCase": "4",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "mastery-adversarial",
+    "fixture": "held-out",
+    "width": 390,
+    "theme": "dark",
+    "task": {
+      "top": 2048.140625,
+      "bottom": 2133.640625,
+      "width": 358,
+      "height": 85.5
+    },
+    "prediction": {
+      "top": 2419.71875,
+      "bottom": 2491.71875,
+      "width": 358,
+      "height": 72
+    },
+    "prompt": {
+      "top": 2354.828125,
+      "bottom": 2410.921875,
+      "width": 358,
+      "height": 56.09375
+    },
+    "source": {
+      "top": 2630.9375,
+      "bottom": 3048.9375,
+      "width": 358,
+      "height": 418
+    },
+    "run": {
+      "top": 3059.328125,
+      "bottom": 3103.328125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 3206.0625,
+      "bottom": 3229.0625,
+      "width": 358,
+      "height": 23
+    },
+    "output": {
+      "top": 3267.484375,
+      "bottom": 3416.640625,
+      "width": 358,
+      "height": 149.15625
+    },
+    "continuation": {
+      "top": 2219.515625,
+      "bottom": 2263.515625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Both kernels are blank. Write your guarded doubling and atomic counting code for seven inputs; keep the supplied host.",
+    "disclosure": false,
+    "selectedTask": "independent",
+    "selectedCase": "4",
+    "editorToRun": 10.390625,
+    "runToConsole": 102.734375,
+    "viewport": 390,
+    "scrollWidth": 390
+  },
+  {
+    "slug": "mastery-adversarial",
+    "fixture": "held-out",
+    "width": 820,
+    "theme": "light",
+    "task": {
+      "top": 1267.53125,
+      "bottom": 1324.53125,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 1554.515625,
+      "bottom": 1626.515625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1517.671875,
+      "bottom": 1545.71875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1765.734375,
+      "bottom": 2183.734375,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2194.125,
+      "bottom": 2238.125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2271.125,
+      "bottom": 2294.125,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": {
+      "top": 2332.546875,
+      "bottom": 2481.703125,
+      "width": 754.40625,
+      "height": 149.15625
+    },
+    "continuation": {
+      "top": 1410.40625,
+      "bottom": 1454.40625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Both kernels are blank. Write your guarded doubling and atomic counting code for seven inputs; keep the supplied host.",
+    "disclosure": false,
+    "selectedTask": "independent",
+    "selectedCase": "4",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "mastery-adversarial",
+    "fixture": "held-out",
+    "width": 820,
+    "theme": "dark",
+    "task": {
+      "top": 1267.53125,
+      "bottom": 1324.53125,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 1554.515625,
+      "bottom": 1626.515625,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1517.671875,
+      "bottom": 1545.71875,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1765.734375,
+      "bottom": 2183.734375,
+      "width": 754.40625,
+      "height": 418
+    },
+    "run": {
+      "top": 2194.125,
+      "bottom": 2238.125,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2271.125,
+      "bottom": 2294.125,
+      "width": 754.40625,
+      "height": 23
+    },
+    "output": {
+      "top": 2332.546875,
+      "bottom": 2481.703125,
+      "width": 754.40625,
+      "height": 149.15625
+    },
+    "continuation": {
+      "top": 1410.40625,
+      "bottom": 1454.40625,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Both kernels are blank. Write your guarded doubling and atomic counting code for seven inputs; keep the supplied host.",
+    "disclosure": false,
+    "selectedTask": "independent",
+    "selectedCase": "4",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 820,
+    "scrollWidth": 820
+  },
+  {
+    "slug": "mastery-adversarial",
+    "fixture": "held-out",
+    "width": 1440,
+    "theme": "light",
+    "task": {
+      "top": 1304.703125,
+      "bottom": 1361.703125,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 1591.6875,
+      "bottom": 1663.6875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1554.84375,
+      "bottom": 1582.890625,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1802.90625,
+      "bottom": 2220.90625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2231.296875,
+      "bottom": 2275.296875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2308.296875,
+      "bottom": 2331.296875,
+      "width": 1032,
+      "height": 23
+    },
+    "output": {
+      "top": 2369.71875,
+      "bottom": 2518.875,
+      "width": 1032,
+      "height": 149.15625
+    },
+    "continuation": {
+      "top": 1447.578125,
+      "bottom": 1491.578125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Both kernels are blank. Write your guarded doubling and atomic counting code for seven inputs; keep the supplied host.",
+    "disclosure": false,
+    "selectedTask": "independent",
+    "selectedCase": "4",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  },
+  {
+    "slug": "mastery-adversarial",
+    "fixture": "held-out",
+    "width": 1440,
+    "theme": "dark",
+    "task": {
+      "top": 1304.703125,
+      "bottom": 1361.703125,
+      "width": 725.140625,
+      "height": 57
+    },
+    "prediction": {
+      "top": 1591.6875,
+      "bottom": 1663.6875,
+      "width": 734.390625,
+      "height": 72
+    },
+    "prompt": {
+      "top": 1554.84375,
+      "bottom": 1582.890625,
+      "width": 734.390625,
+      "height": 28.046875
+    },
+    "source": {
+      "top": 1802.90625,
+      "bottom": 2220.90625,
+      "width": 1032,
+      "height": 418
+    },
+    "run": {
+      "top": 2231.296875,
+      "bottom": 2275.296875,
+      "width": 50.984375,
+      "height": 44
+    },
+    "console": {
+      "top": 2308.296875,
+      "bottom": 2331.296875,
+      "width": 1032,
+      "height": 23
+    },
+    "output": {
+      "top": 2369.71875,
+      "bottom": 2518.875,
+      "width": 1032,
+      "height": 149.15625
+    },
+    "continuation": {
+      "top": 1447.578125,
+      "bottom": 1491.578125,
+      "width": 319.828125,
+      "height": 44
+    },
+    "recovery": null,
+    "taskText": "Both kernels are blank. Write your guarded doubling and atomic counting code for seven inputs; keep the supplied host.",
+    "disclosure": false,
+    "selectedTask": "independent",
+    "selectedCase": "4",
+    "editorToRun": 10.390625,
+    "runToConsole": 33,
+    "viewport": 1440,
+    "scrollWidth": 1440
+  }
+]

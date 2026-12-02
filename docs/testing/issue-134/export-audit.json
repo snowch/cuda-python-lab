@@ -1,0 +1,166 @@
+{
+  "release": "991d0b1e7cc9168274e7a7cc021c5cce8508b2dea51ae1be3992c506e4734845",
+  "commit": "2df95b9444636786bfd375d0787377bd0b562b15",
+  "records": [
+    {
+      "slug": "mastery-rectangular",
+      "fixture": "worked",
+      "originalRunId": "298ee580-585a-429a-8269-594cb006ed71",
+      "sourceSha256": "e6de88b59482aa02b0bb6b0cf670ed4b99dd758e37cfbb5ee087d7ba8eca0195",
+      "persistedSha256": "e6de88b59482aa02b0bb6b0cf670ed4b99dd758e37cfbb5ee087d7ba8eca0195",
+      "pySha256": "e6de88b59482aa02b0bb6b0cf670ed4b99dd758e37cfbb5ee087d7ba8eca0195",
+      "notebookSourceSha256": "e6de88b59482aa02b0bb6b0cf670ed4b99dd758e37cfbb5ee087d7ba8eca0195",
+      "notebookFileSha256": "32091d3d7a3c899dc571ca92402c3f05c0ff4da586c705b7f3ad066e5d6eec0c"
+    },
+    {
+      "slug": "mastery-rectangular",
+      "fixture": "floor-grid",
+      "originalRunId": "24391b06-9d38-4f90-bb2d-bf76102b6d6a",
+      "sourceSha256": "69ee8a9963c5308c38ed51ef4585ae3809ff498566f72626f4137263db1ccc63",
+      "persistedSha256": "69ee8a9963c5308c38ed51ef4585ae3809ff498566f72626f4137263db1ccc63",
+      "pySha256": "69ee8a9963c5308c38ed51ef4585ae3809ff498566f72626f4137263db1ccc63",
+      "notebookSourceSha256": "69ee8a9963c5308c38ed51ef4585ae3809ff498566f72626f4137263db1ccc63",
+      "notebookFileSha256": "610e1f7be4e4f94f5f0dd8143846707cb36e89d221da1c3b28a653eb2e00e419"
+    },
+    {
+      "slug": "mastery-rectangular",
+      "fixture": "held-out-tall",
+      "originalRunId": "dacecd9b-acb7-4667-9acc-f81ed9653972",
+      "sourceSha256": "c56babb59f045934a341a125cb27bdb2ac51a288ddf84dcc3fc7532bf99bed6a",
+      "persistedSha256": "c56babb59f045934a341a125cb27bdb2ac51a288ddf84dcc3fc7532bf99bed6a",
+      "pySha256": "c56babb59f045934a341a125cb27bdb2ac51a288ddf84dcc3fc7532bf99bed6a",
+      "notebookSourceSha256": "c56babb59f045934a341a125cb27bdb2ac51a288ddf84dcc3fc7532bf99bed6a",
+      "notebookFileSha256": "372533b74c6e11cd789fb8028378c16838158bf52ee43ece8aedde4b642f0db5"
+    },
+    {
+      "slug": "mastery-rectangular",
+      "fixture": "held-out-tall",
+      "originalRunId": "6d87401d-2569-4a9f-8cab-e8bb7e9f1bc2",
+      "sourceSha256": "8629e0ce01f8da92362f217c4479b7f8417d9834a4a7adc09509cb019b2c700c",
+      "persistedSha256": "8629e0ce01f8da92362f217c4479b7f8417d9834a4a7adc09509cb019b2c700c",
+      "pySha256": "8629e0ce01f8da92362f217c4479b7f8417d9834a4a7adc09509cb019b2c700c",
+      "notebookSourceSha256": "8629e0ce01f8da92362f217c4479b7f8417d9834a4a7adc09509cb019b2c700c",
+      "notebookFileSha256": "d8046a0a04de6178f98b359279bb726a6db543d61465057f512d24cfa046028b"
+    },
+    {
+      "slug": "mastery-rectangular",
+      "fixture": "held-out-tall",
+      "originalRunId": "3f01abd1-4ab5-4eb2-97b3-a3efb9f7d23a",
+      "sourceSha256": "e0f64cc7e488028955d3d87406473c7cb97996e095dd19c8672d48dda6b15248",
+      "persistedSha256": "e0f64cc7e488028955d3d87406473c7cb97996e095dd19c8672d48dda6b15248",
+      "pySha256": "e0f64cc7e488028955d3d87406473c7cb97996e095dd19c8672d48dda6b15248",
+      "notebookSourceSha256": "e0f64cc7e488028955d3d87406473c7cb97996e095dd19c8672d48dda6b15248",
+      "notebookFileSha256": "ad06d66dd20245708398188914ee0d17ee434867cb66771f697e8b692f0d9e40"
+    },
+    {
+      "slug": "mastery-rectangular",
+      "fixture": "held-out-thin",
+      "originalRunId": "759eefc5-96d1-4358-9dea-a072a2823da4",
+      "sourceSha256": "b7c878df9f404a3cc1f5f3b36335c262cd29eb5c1b4972f45125266a0f62675d",
+      "persistedSha256": "b7c878df9f404a3cc1f5f3b36335c262cd29eb5c1b4972f45125266a0f62675d",
+      "pySha256": "b7c878df9f404a3cc1f5f3b36335c262cd29eb5c1b4972f45125266a0f62675d",
+      "notebookSourceSha256": "b7c878df9f404a3cc1f5f3b36335c262cd29eb5c1b4972f45125266a0f62675d",
+      "notebookFileSha256": "71c527a0b0780cf9ea3d8321f5746fc96c351c8820e86c335b1bd625011eb13b"
+    },
+    {
+      "slug": "mastery-rectangular",
+      "fixture": "held-out-thin",
+      "originalRunId": "466dff9c-fad8-4edf-b634-954009c99e7b",
+      "sourceSha256": "ab716f5f23a1b8a423bbe6253f04baee514f54bf665223dba4cda8a6fa9e7953",
+      "persistedSha256": "ab716f5f23a1b8a423bbe6253f04baee514f54bf665223dba4cda8a6fa9e7953",
+      "pySha256": "ab716f5f23a1b8a423bbe6253f04baee514f54bf665223dba4cda8a6fa9e7953",
+      "notebookSourceSha256": "ab716f5f23a1b8a423bbe6253f04baee514f54bf665223dba4cda8a6fa9e7953",
+      "notebookFileSha256": "7f35e29304aa77f90294cbb946a951feb8a82e5eb3ad1f693da3b14fa93d8251"
+    },
+    {
+      "slug": "mastery-rectangular",
+      "fixture": "held-out-thin",
+      "originalRunId": "1663034f-93b0-49c4-aab1-0d1e68d676bd",
+      "sourceSha256": "42cffefde57a79d513befb08a9df3d0f1f4ef87c81ebfef93de64cf7c44a30a1",
+      "persistedSha256": "42cffefde57a79d513befb08a9df3d0f1f4ef87c81ebfef93de64cf7c44a30a1",
+      "pySha256": "42cffefde57a79d513befb08a9df3d0f1f4ef87c81ebfef93de64cf7c44a30a1",
+      "notebookSourceSha256": "42cffefde57a79d513befb08a9df3d0f1f4ef87c81ebfef93de64cf7c44a30a1",
+      "notebookFileSha256": "4487eee85a98d0bb9eefa7592b0037afd92c65ca6457420eab85a8eb29502afc"
+    },
+    {
+      "slug": "mastery-adversarial",
+      "fixture": "worked",
+      "originalRunId": "0e79e7dc-3944-4c16-8d4c-cc06aae7f465",
+      "sourceSha256": "f061c09712ea29c0eae72bf30ae273edd9c2cfbf3e47cd418dce83eb86fc0101",
+      "persistedSha256": "f061c09712ea29c0eae72bf30ae273edd9c2cfbf3e47cd418dce83eb86fc0101",
+      "pySha256": "f061c09712ea29c0eae72bf30ae273edd9c2cfbf3e47cd418dce83eb86fc0101",
+      "notebookSourceSha256": "f061c09712ea29c0eae72bf30ae273edd9c2cfbf3e47cd418dce83eb86fc0101",
+      "notebookFileSha256": "0c67c365a92974cacd6957a47c77e88b4f1598dce7a621ebf74036ce120b58d5"
+    },
+    {
+      "slug": "mastery-adversarial",
+      "fixture": "masked-missing-writes",
+      "originalRunId": "a7c073e4-1b46-40a9-a9d1-ff7140a0b06e",
+      "sourceSha256": "57b4df1cdcad243856d86e92f4de1f37612a61f116d665586178f50bc6a3391c",
+      "persistedSha256": "57b4df1cdcad243856d86e92f4de1f37612a61f116d665586178f50bc6a3391c",
+      "pySha256": "57b4df1cdcad243856d86e92f4de1f37612a61f116d665586178f50bc6a3391c",
+      "notebookSourceSha256": "57b4df1cdcad243856d86e92f4de1f37612a61f116d665586178f50bc6a3391c",
+      "notebookFileSha256": "aeb8885af6ac00458fe153ec72f81064cdb0eaf40e96cb74fe40589c007c7cfe"
+    },
+    {
+      "slug": "mastery-adversarial",
+      "fixture": "masked-missing-writes",
+      "originalRunId": "8021e15c-5436-4828-a705-da334e83ac77",
+      "sourceSha256": "cba752b66913e5b90c080bbfaf4fd5e7679c8066ef5cc592701fd51bd731fad7",
+      "persistedSha256": "cba752b66913e5b90c080bbfaf4fd5e7679c8066ef5cc592701fd51bd731fad7",
+      "pySha256": "cba752b66913e5b90c080bbfaf4fd5e7679c8066ef5cc592701fd51bd731fad7",
+      "notebookSourceSha256": "cba752b66913e5b90c080bbfaf4fd5e7679c8066ef5cc592701fd51bd731fad7",
+      "notebookFileSha256": "825e39147d8d6be0c8b13b07325e32310cb390474e907fb85cec8a62cca73c4e"
+    },
+    {
+      "slug": "mastery-adversarial",
+      "fixture": "sentinel-reveals",
+      "originalRunId": "ed63c54f-b282-43ac-8c36-ee826f1d9ecd",
+      "sourceSha256": "7cd1ed353ffcad21c02d0cc47ece156f81d49ba6bc84baac109d2ce1444ad361",
+      "persistedSha256": "7cd1ed353ffcad21c02d0cc47ece156f81d49ba6bc84baac109d2ce1444ad361",
+      "pySha256": "7cd1ed353ffcad21c02d0cc47ece156f81d49ba6bc84baac109d2ce1444ad361",
+      "notebookSourceSha256": "7cd1ed353ffcad21c02d0cc47ece156f81d49ba6bc84baac109d2ce1444ad361",
+      "notebookFileSha256": "50d0f4472ceb8ad705b2fa4b3b2a68e9455b94f32e832d98f36e434d3d0c352b"
+    },
+    {
+      "slug": "mastery-adversarial",
+      "fixture": "duplicate-visits",
+      "originalRunId": "49c73df7-0579-4c26-872f-d13f4802c89f",
+      "sourceSha256": "7b7438d44066a330f6231d556910ccfb5b6a7e78db4dcf76b00802e22bfcd16b",
+      "persistedSha256": "7b7438d44066a330f6231d556910ccfb5b6a7e78db4dcf76b00802e22bfcd16b",
+      "pySha256": "7b7438d44066a330f6231d556910ccfb5b6a7e78db4dcf76b00802e22bfcd16b",
+      "notebookSourceSha256": "7b7438d44066a330f6231d556910ccfb5b6a7e78db4dcf76b00802e22bfcd16b",
+      "notebookFileSha256": "f46ab37f8bda774807a6e9f44a2628d4b52ec1b9ff41a9f3f0ffc706c40cbc43"
+    },
+    {
+      "slug": "mastery-adversarial",
+      "fixture": "held-out",
+      "originalRunId": "a9af99fa-6563-4bcc-86eb-3bab280726ab",
+      "sourceSha256": "b28a377404eb4a5f92378e1baf2210f85e96faeff0def800c23a6f1bf2a49905",
+      "persistedSha256": "b28a377404eb4a5f92378e1baf2210f85e96faeff0def800c23a6f1bf2a49905",
+      "pySha256": "b28a377404eb4a5f92378e1baf2210f85e96faeff0def800c23a6f1bf2a49905",
+      "notebookSourceSha256": "b28a377404eb4a5f92378e1baf2210f85e96faeff0def800c23a6f1bf2a49905",
+      "notebookFileSha256": "b063252aa487ba8932f075400f2db30767e3480c09461fb5d2afee8dde20ce62"
+    },
+    {
+      "slug": "mastery-adversarial",
+      "fixture": "held-out",
+      "originalRunId": "985bf767-ec50-4c43-85ff-627a30c58f6f",
+      "sourceSha256": "f981c805c2adf9652e5823474b21969688c62f82017afeabbd67812dc7994aa2",
+      "persistedSha256": "f981c805c2adf9652e5823474b21969688c62f82017afeabbd67812dc7994aa2",
+      "pySha256": "f981c805c2adf9652e5823474b21969688c62f82017afeabbd67812dc7994aa2",
+      "notebookSourceSha256": "f981c805c2adf9652e5823474b21969688c62f82017afeabbd67812dc7994aa2",
+      "notebookFileSha256": "9df93f8903b8d3009e59ce724878710a5d8973963bfabddc0ad26447a08e10ac"
+    },
+    {
+      "slug": "mastery-adversarial",
+      "fixture": "held-out",
+      "originalRunId": "cbd19799-11b9-4717-a86a-e718eff22b45",
+      "sourceSha256": "6313e56348047a60e8911227bdcb04c056ef50fd046b43f6c7d60254a7774627",
+      "persistedSha256": "6313e56348047a60e8911227bdcb04c056ef50fd046b43f6c7d60254a7774627",
+      "pySha256": "6313e56348047a60e8911227bdcb04c056ef50fd046b43f6c7d60254a7774627",
+      "notebookSourceSha256": "6313e56348047a60e8911227bdcb04c056ef50fd046b43f6c7d60254a7774627",
+      "notebookFileSha256": "281b6724a027548dd83f9ca52da408159efc3da7d43809ffed691c3808027d1f"
+    }
+  ]
+}

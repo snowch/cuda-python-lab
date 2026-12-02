@@ -1,0 +1,54 @@
+{
+  "case": "held-out-tall",
+  "source": "\"\"\"Worked program: one thread owns one cell of a rectangular output.\nRead the chapter in README.md before changing the launch or kernel.\n\"\"\"\nfrom numba_cuda_mlir import cuda\nimport numpy as np\n\nINPUT = [[-4,1],[0,2],[5,-3],[8,0],[7,4]]\n\n\n@cuda.jit\ndef kernel(values, out, rows, cols):\n    x, y = cuda.grid(2)\n    if x < cols and y < rows:\n        out[y, x] = values[y, x] + y * 10 + x\n\ndef main():\n    host = np.array(INPUT, dtype=np.int32)\n    rows, cols = host.shape\n    if rows == 0 or cols == 0:\n        raise ValueError(\"Choose a nonempty rectangular matrix.\")\n    threads = (2, 2)\n    blocks = ((cols + 1) // 2, (rows + 1) // 2)\n    values = cuda.to_device(host)\n    out = cuda.to_device(np.full((rows, cols), -9999, dtype=np.int32))\n    kernel[blocks, threads](values, out, rows, cols)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    print(\"shape =\", list(result.shape))\n    print(\"dtype =\", str(result.dtype))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+  "backup": {
+    "format": "cuda-python-lab-work-backup-1",
+    "tab": {
+      "drafts": {},
+      "programs": {
+        "mastery-rectangular": {
+          "2": "\"\"\"Worked program: one thread owns one cell of a rectangular output.\nRead the chapter in README.md before changing the launch or kernel.\n\"\"\"\nfrom numba_cuda_mlir import cuda\nimport numpy as np\n\nINPUT = [[-4,1],[0,2],[5,-3],[8,0],[7,4]]\n\n\n@cuda.jit\ndef kernel(values, out, rows, cols):\n    x, y = cuda.grid(2)\n    if x < cols and y < rows:\n        out[y, x] = values[y, x] + y * 10 + x\n\ndef main():\n    host = np.array(INPUT, dtype=np.int32)\n    rows, cols = host.shape\n    if rows == 0 or cols == 0:\n        raise ValueError(\"Choose a nonempty rectangular matrix.\")\n    threads = (2, 2)\n    blocks = ((cols + 1) // 2, (rows + 1) // 2)\n    values = cuda.to_device(host)\n    out = cuda.to_device(np.full((rows, cols), -9999, dtype=np.int32))\n    kernel[blocks, threads](values, out, rows, cols)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    print(\"shape =\", list(result.shape))\n    print(\"dtype =\", str(result.dtype))\n\n\nif __name__ == \"__main__\":\n    main()\n"
+        }
+      },
+      "restoredDrafts": {},
+      "restoredPrograms": {},
+      "results": {},
+      "predictions": {},
+      "caseAnswers": {
+        "mastery-rectangular": {
+          "held-out-tall": "Recovery retains this prediction"
+        }
+      },
+      "preparations": {},
+      "completed": {},
+      "cases": {
+        "mastery-rectangular": 2
+      }
+    },
+    "durable": {
+      "drafts": {},
+      "programs": {},
+      "restoredDrafts": {},
+      "restoredPrograms": {},
+      "results": {},
+      "predictions": {},
+      "caseAnswers": {},
+      "preparations": {},
+      "completed": {},
+      "cases": {
+        "mastery-rectangular": 2
+      },
+      "recoveryCopies": [],
+      "workRevision": 1
+    },
+    "recoveryCopies": [],
+    "openLesson": {
+      "slug": "mastery-rectangular",
+      "caseIndex": 2,
+      "caseId": "held-out-tall",
+      "program": "\"\"\"Worked program: one thread owns one cell of a rectangular output.\nRead the chapter in README.md before changing the launch or kernel.\n\"\"\"\nfrom numba_cuda_mlir import cuda\nimport numpy as np\n\nINPUT = [[-4,1],[0,2],[5,-3],[8,0],[7,4]]\n\n\n@cuda.jit\ndef kernel(values, out, rows, cols):\n    x, y = cuda.grid(2)\n    if x < cols and y < rows:\n        out[y, x] = values[y, x] + y * 10 + x\n\ndef main():\n    host = np.array(INPUT, dtype=np.int32)\n    rows, cols = host.shape\n    if rows == 0 or cols == 0:\n        raise ValueError(\"Choose a nonempty rectangular matrix.\")\n    threads = (2, 2)\n    blocks = ((cols + 1) // 2, (rows + 1) // 2)\n    values = cuda.to_device(host)\n    out = cuda.to_device(np.full((rows, cols), -9999, dtype=np.int32))\n    kernel[blocks, threads](values, out, rows, cols)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    print(\"shape =\", list(result.shape))\n    print(\"dtype =\", str(result.dtype))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "prediction": "Recovery retains this prediction"
+    }
+  },
+  "restoredPrediction": "Recovery retains this prediction"
+}

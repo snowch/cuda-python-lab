@@ -29,7 +29,11 @@ import { migrateCudaImports } from "./source-migration.mjs";
 import {mountSavedReview} from "./saved-version.mjs";
 import {openLearnerWork, workKey} from "./learner-work.mjs";
 import { registerReadingState, savedReadingState, legacyReadingWork, clearLegacyReadingWork, restoreReadingState } from "./experiment-state.mjs";
-import { lessons, modules } from "./course.mjs";
+import { lessons as coreLessons, modules as coreModules } from "./course.mjs";
+import { masteryLessons, masteryModule } from "./mastery-catalog.mjs";
+import { masteryMarkup, masteryPractical, masteryConsole, mountMastery, admitMastery, masteryNotebook } from "./mastery.mjs";
+const lessons={...coreLessons,...masteryLessons};
+const modules=[...coreModules,masteryModule];
 import { diagrams } from "./diagrams.mjs";
 import { mountProgramEditor } from "./editor.mjs";
 import { joinProgram, programExcerpt, splitProgram, standaloneProgram } from "./host-program.mjs";
@@ -184,7 +188,7 @@ const escape = (value) => String(value).replaceAll("&", "&amp;").replaceAll("<",
   .replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#39;");
 const number = (slug) => String(order.indexOf(slug) + 1).padStart(2, "0");
 const lessonURL = (slug) => `#lesson/${slug}`;
-const lessonLink = (slug) => `<a data-progress-lesson="${slug}" href="${lessonURL(slug)}">${escape(lessons[slug].title)}<span class="lesson-done" role="img" aria-label="Complete" ${state.completed[slug]?'':'hidden'}>${materialSymbol('check')}</span></a>`;
+const lessonLink = (slug) => `<a data-progress-lesson="${slug}" href="${lessonURL(slug)}">${escape(lessons[slug].title)}<span class="lesson-done" role="img" aria-label="${masteryLessons[slug]?'Reading complete':'Complete'}" ${state.completed[slug]?'':'hidden'}>${materialSymbol('check')}</span></a>`;
 const themeControl = document.querySelector("#theme");
 const prefersDark = matchMedia("(prefers-color-scheme: dark)");
 let themeChoice;
@@ -235,7 +239,7 @@ function updateNav(page) {
         <li><a class="lesson-link" href="${lessonURL(slug)}" ${page === slug ? 'aria-current="page"' : ""}>
           <span class="lesson-index">${number(slug)}</span>
           <span>${escape(lessons[slug].title)}</span>
-          ${state.completed[slug] ? '<span class="lesson-done" role="img" aria-label="Complete">'+materialSymbol('check')+'</span>' : ""}
+          ${state.completed[slug] ? '<span class="lesson-done" role="img" aria-label="'+(masteryLessons[slug]?'Reading complete':'Complete')+'">'+materialSymbol('check')+'</span>' : ""}
         </a></li>`).join("")}
       </ul>
     </section>`).join("");
@@ -251,7 +255,7 @@ function showCourse() {
     <section class="reading course-start">
       <h2>Before you start</h2>
       <p>You’ll need to know how to read Python functions, loops, and array indices. The browser simulator needs no GPU or installation. For optional hardware experiments, use an NVIDIA GPU with Jupyter or a hosted GPU runtime such as Google Colab. Diagrams and recordings show how CUDA maps your code to hardware.</p>
-      <p>Start with twelve core labs, then continue with five follow-up labs on memory access, precision, synchronization, and tuning.</p>
+      <p>Start with twelve core labs, then continue with five follow-up labs on memory access, precision, synchronization, and tuning. Part 1 independent practice follows these lessons.</p>
       <p><a href="#gpu">Appendix A</a> covers notebook setup, debugging, and profiling.</p>
       <a class="button primary" href="${lessonURL(order[0])}">Start the first lab</a>
     </section></div>${homeArchitecture('python')}</div>
@@ -264,6 +268,7 @@ function showCourse() {
         </ol>
       </section>`).join("")}
     </div>
+    <p class="credit">Two independent-practice labs are available in this pilot. Hierarchical reduction, stable compaction, 3D indexing and scatter remain staged; the future five-part roadmap is not yet deployed.</p>
     <p class="credit"><a href="#compiler">Optional GPU lab · What happens at the first launch?</a></p>
     <p class="credit">Inspired by the predict, run, and explain activities in <a href="https://snowch.github.io/cuda-cpp-lab/v2/">CUDA C++ Lab</a>.</p>
   </div>`;
@@ -402,7 +407,8 @@ function showLesson(slug) {
   const precision = slug === 'precision';
   const syncDebug = slug === 'sync-debug';
   const fusion = slug === 'fusion';
-  const compactExperiment = reduction || histogram || scan || tiled || matmul || softmax || gather || stencil || precision || syncDebug || fusion;
+  const mastery = Boolean(masteryLessons[slug]);
+  const compactExperiment = mastery || reduction || histogram || scan || tiled || matmul || softmax || gather || stencil || precision || syncDebug || fusion;
   const localPrediction = divergence || compactExperiment;
   const mapped = vectorAdd || gridStride;
   const modeled = firstValue || mapped || transfers || coalescing || localPrediction || softmax || gather || stencil || precision || syncDebug;
@@ -434,7 +440,7 @@ function showLesson(slug) {
       </div>
     </header>
 
-    ${firstValue?traceMarkup:vectorAdd?mapperMarkup:gridStride?strideMarkup:transfers?transferTrace:coalescing?coalescingMarkup:divergence?divergenceMarkup:reduction?reductionMarkup:histogram?histogramMarkup:scan?scanMarkup:tiled?tiledMarkup:matmul?matmulMarkup:softmax?softmaxMarkup:gather?gatherMarkup:stencil?stencilMarkup:precision?precisionMarkup:syncDebug?syncDebugMarkup:fusion?fusionMarkup:''}
+    ${firstValue?traceMarkup:vectorAdd?mapperMarkup:gridStride?strideMarkup:transfers?transferTrace:coalescing?coalescingMarkup:divergence?divergenceMarkup:reduction?reductionMarkup:histogram?histogramMarkup:scan?scanMarkup:tiled?tiledMarkup:matmul?matmulMarkup:softmax?softmaxMarkup:gather?gatherMarkup:stencil?stencilMarkup:precision?precisionMarkup:syncDebug?syncDebugMarkup:fusion?fusionMarkup:mastery?masteryMarkup(slug):''}
     <div class="lab-layout">
     <section class="reading experiment guided" aria-labelledby="guided-title">
       <h2 id="guided-title">${firstValue ? "Try it yourself" : "Run the experiment"}</h2>
@@ -445,7 +451,7 @@ function showLesson(slug) {
         </label>`}
         ${firstValue || mapped || transfers || coalescing || localPrediction ? "" : '<label for="guided-task">Guided task<select id="guided-task"></select></label>'}
       </div>
-      ${vectorAdd ? mapperPractical : gridStride ? stridePractical : transfers ? transferPractical : coalescing ? coalescingPractical : divergence ? divergencePractical : reduction ? reductionPractical : histogram ? histogramPractical : scan ? scanPractical : tiled ? tiledPractical : matmul ? matmulPractical : softmax ? softmaxPractical : gather ? gatherPractical : stencil ? stencilPractical : precision ? precisionPractical : syncDebug ? syncDebugPractical : fusion ? fusionPractical : ""}
+      ${vectorAdd ? mapperPractical : gridStride ? stridePractical : transfers ? transferPractical : coalescing ? coalescingPractical : divergence ? divergencePractical : reduction ? reductionPractical : histogram ? histogramPractical : scan ? scanPractical : tiled ? tiledPractical : matmul ? matmulPractical : softmax ? softmaxPractical : gather ? gatherPractical : stencil ? stencilPractical : precision ? precisionPractical : syncDebug ? syncDebugPractical : fusion ? fusionPractical : mastery ? masteryPractical(slug) : ""}
       ${guidedMarkup(vectorAdd ? '<input type="hidden" id="guided-task" value="explore">' : firstValue ? '<label for="guided-task">Starting point<select id="guided-task"></select></label>' :
         localPrediction ? '<label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' :
         mapped || transfers || coalescing ? '<p id="case-note">Cases share kernel edits and keep separate host code and predictions.</p><label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' : "", compactExperiment)}
@@ -493,7 +499,7 @@ function showLesson(slug) {
         ${firstValue ? '<p id="first-run-empty" class="editor-note">Run your program to see what it prints here.</p>' : ""}
         <p class="editor-note" id="runtime-previous-note" hidden>Previous program output is shown. The current program has not run.</p>
         <pre id="run-output" tabindex="0" aria-label="Program output" hidden></pre>
-        ${vectorAdd ? debugConsole + '<p id="map-observed" role="status" hidden></p>' : gridStride ? '<p id="stride-observed" role="status" hidden></p>' : transfers ? '<p id="transfer-observed" role="status" hidden></p>' : coalescing ? '<p id="coalescing-observed" role="status" hidden></p>' : divergence ? divergenceConsole : reduction ? reductionConsole : histogram ? histogramConsole : scan ? scanConsole : tiled ? tiledConsole : matmul ? matmulConsole : softmax ? softmaxConsole : gather ? gatherConsole : stencil ? stencilConsole : precision ? precisionConsole : syncDebug ? syncDebugConsole : fusion ? fusionConsole : ""}
+        ${vectorAdd ? debugConsole + '<p id="map-observed" role="status" hidden></p>' : gridStride ? '<p id="stride-observed" role="status" hidden></p>' : transfers ? '<p id="transfer-observed" role="status" hidden></p>' : coalescing ? '<p id="coalescing-observed" role="status" hidden></p>' : divergence ? divergenceConsole : reduction ? reductionConsole : histogram ? histogramConsole : scan ? scanConsole : tiled ? tiledConsole : matmul ? matmulConsole : softmax ? softmaxConsole : gather ? gatherConsole : stencil ? stencilConsole : precision ? precisionConsole : syncDebug ? syncDebugConsole : fusion ? fusionConsole : mastery ? masteryConsole(slug) : ""}
         ${vectorAdd ? observedLaunchMarkup : ""}
         ${vectorAdd || transfers ? timelineMarkup(slug) : ""}
         <div id="runtime-recovery" hidden><p class="editor-note" id="runtime-recovery-note">Choose Reload lesson while online to load the current runner files. The page saves your code and prediction first. After the lesson reloads, click Run.</p><button class="button primary" id="reload-runner-files" type="button">Reload lesson</button><details id="runtime-error-details"><summary>File download details</summary><pre id="runtime-error" tabindex="0" role="region" aria-label="Runner file error"></pre></details></div>
@@ -542,7 +548,7 @@ function showLesson(slug) {
       <p><a href="#gpu">Appendix A · GPU setup and tools</a></p>
     </div></details>
     </section>
-    <section class="lesson-completion" aria-label="Lesson completion"><label class="completion-label"><input type="checkbox" id="complete" aria-describedby="completion-note" ${state.completed[slug]?"checked":""}> Mark lesson complete</label><p id="completion-note" role="status"></p></section>
+    <section class="lesson-completion" aria-label="Lesson completion"><label class="completion-label"><input type="checkbox" id="complete" aria-describedby="completion-note" ${state.completed[slug]?"checked":""}> ${mastery ? "Mark reading complete" : "Mark lesson complete"}</label><p id="completion-note" role="status"></p></section>
     <nav class="lesson-footer" aria-label="Lesson sequence">
       <a class="lesson-card" href="${index>0?lessonURL(order[index-1]):'#course'}"><span class="lesson-direction">${index>0?'← Previous lesson':'Course overview'}</span><strong>${index>0?escape(lessons[order[index-1]].title):'Choose a lesson'}</strong></a>
       <a class="lesson-card lesson-next" href="${index<order.length-1?lessonURL(order[index+1]):'#course'}"><span class="lesson-direction">${index<order.length-1?'Next lesson →':'Course overview'}</span><strong>${index<order.length-1?escape(lessons[order[index+1]].title):'Choose a lesson'}</strong></a>
@@ -567,6 +573,7 @@ function showLesson(slug) {
   function caseSource(record = state) {
     const kernel = record.drafts[slug] ?? starters[slug];
     const previous = record.programs[slug]?.[caseIndex];
+    if (mastery) return previous ?? standaloneProgram(kernel, fixture);
     if (previous === undefined) return standaloneProgram(kernel, fixture);
     if (record.drafts[slug] === undefined) return previous;
     const parts = splitProgram(previous);
@@ -595,8 +602,8 @@ function showLesson(slug) {
     const source = editor.source;
     const parts = splitProgram(source);
     const before = splitProgram(shownSource);
-    if (parts && parts.kernel !== before?.kernel) work.change(['drafts',slug],parts.kernel);
-    work.change(['programs',slug,String(caseIndex)],source,{displayed:shownSource,hostChanged:!parts || parts.host !== before?.host});
+    if (!mastery && parts && parts.kernel !== before?.kernel) work.change(['drafts',slug],parts.kernel);
+    work.change(['programs',slug,String(caseIndex)],source,{displayed:shownSource,hostChanged:mastery || !parts || parts.host !== before?.host,exactProgram:mastery});
     shownSource = source;
     updateRestore(message);
     runner.reset();
@@ -608,6 +615,7 @@ function showLesson(slug) {
   const runner = attachRunner(main, {
     onDisplay: () => { viewTrace?.update(); updateFirstValue?.(); timeline?.update(); },
     captureTrace:vectorAdd || transfers,
+    validate: mastery ? source=>admitMastery(slug,fixture,source).error : undefined,
     getSource: () => editor.source,
     getCase: () => fixture.id,
     filename: `${slug}.py`,
@@ -733,7 +741,7 @@ function showLesson(slug) {
     inline:firstValue, undoOnly:vectorAdd,
     choicesLabel:mapped || transfers || coalescing || localPrediction ? 'Other guided tasks' : undefined,
     compactExperiment,
-    readingTask:savedReadingState()?.controls.find(([id])=>id==='guided-task')?.[1] ?? (mapped || transfers || coalescing || localPrediction ? 'explore' : undefined),
+    readingTask:savedReadingState()?.controls.find(([id])=>id==='guided-task')?.[1] ?? (mastery ? undefined : mapped || transfers || coalescing || localPrediction ? 'explore' : undefined),
   });
 
   find('change-task')?.addEventListener('click',()=>find('guided-task').focus());
@@ -822,6 +830,9 @@ function showLesson(slug) {
   } else if (fusion) {
     viewTrace=mountFusion({find,lesson,starter:()=>starter,fixture:()=>fixture,source:()=>editor.source,runState:runner.read});
     view.trace=viewTrace;
+  } else if (mastery) {
+    viewTrace=mountMastery({find,slug,fixture:()=>fixture,source:()=>editor.source,runState:runner.read});
+    view.trace=viewTrace;
   } else if (mapped) {
     const mountMap = gridStride ? mountGridStride : mountThreadMapper;
     viewTrace=mountMap({root:find('trace-title').closest('section'),starter:()=>starter,
@@ -840,12 +851,12 @@ function showLesson(slug) {
   }
   find("download-notebook").addEventListener("click", () => {
     const source = editor.source;
-    const notebook = makeNotebook({slug, lesson, kernel:starters[slug], source, fixture, selectedTask:vectorAdd ? undefined : find("guided-task").value, runtime:notebookRuntime});
+    const notebook = mastery ? masteryNotebook({lesson,source,fixture,runtime:notebookRuntime}) : makeNotebook({slug, lesson, kernel:starters[slug], source, fixture, selectedTask:vectorAdd ? undefined : find("guided-task").value, runtime:notebookRuntime});
     download(`${slug}.ipynb`, JSON.stringify(notebook, null, 2), "application/json");
   });
   find("backup-work").onclick = exportLearnerWork;
   find("download-source").addEventListener("click", () => {
-    download(`${slug}.py`, migrateCudaImports(editor.source), "text/x-python");
+    download(`${slug}.py`, mastery ? editor.source : migrateCudaImports(editor.source), "text/x-python");
   });
   find("complete").addEventListener("change", () => {
     work.change(['completed',slug],find("complete").checked);

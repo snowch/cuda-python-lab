@@ -1,0 +1,13 @@
+{
+  "real_run_count": 21,
+  "fresh_primary_runs": 19,
+  "downloaded_offline_runs": 2,
+  "actual_output_and_visit_values": 213,
+  "distinct_exported_sources": 16,
+  "geometry_records": 32,
+  "editor_to_run_gap_css_px": [
+    10.390625,
+    10.390625
+  ],
+  "screenshots": 56
+}
