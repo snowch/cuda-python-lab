@@ -32,6 +32,15 @@ const details={
     explain:'A three-axis guard skips extra threads on any axis. A covering launch alone cannot prove that every in-bounds thread wrote; the sentinel can reveal an omitted slice.',
     sourceTarget:'def volume(',batch:2,
   },
+  scatter:{
+    title:'Sum contributions into destination bins',
+    summary:'Use atomic addition for repeated destinations and compare each bin, not just the total.',
+    intro:['Gather reads values from selected input addresses. Scatter sends each input contribution to a destination bin, so different input indices may target one bin. A bin is an output position that accumulates values. Atomic addition updates one bin indivisibly: even when multiple threads target it, each signed contribution is included. A destination guard prevents writes outside the allocated bins.'],
+    prerequisites:['gather','histogram','mastery-adversarial'],
+    labels:{worked:'Worked · repeated and unused bins','skip-one-contribution':'Guided · omit contribution 1','held-out-mixed':'Independent · mixed signs and repeated bins','held-out-distinct':'Independent · distinct destinations'},
+    explain:'Conservation compares the sum of input contributions with the sum of the bins. Equal totals alone cannot prove that the contributions reached the correct bins; compare each bin with its independently grouped reference.',
+    sourceTarget:'def scatter(',batch:2,
+  },
 
 };
 function blank(source){

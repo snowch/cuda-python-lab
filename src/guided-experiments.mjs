@@ -69,6 +69,12 @@ export const guides = {
     phase(3,'noncubic','held-out-noncubic','Write an independent volume kernel','Check each value and both shapes.',{instruction:'Fill the blank kernel for the noncubic volume. Select covering grid/block triples; keep the supplied shape and input.'}),
     phase(3,'single','held-out-single-depth','Test a volume of depth one','Explain why extra z threads cannot write.',{instruction:'Write your own guarded flat mapping for the single-depth volume. Predict and run.'}),
   ],
+  'mastery-scatter':[
+    phase(1,'worked','worked','Predict each bin','Compare bin values and total.',{instruction:'Select a bin to identify each contributor. Predict every sum including unused bins; run.'}),
+    phase(2,'skip','skip-one-contribution','Omit a signed input','Check the first incorrect bin and total.',{instruction:'Change if i < n: to if i < n and i != 1:. Predict the affected bin and total.',after:['masterySkip'],anchor:'if i < n'}),
+    phase(3,'mixed','held-out-mixed','Sum mixed signed inputs','Compare each bin, not just the total.',{instruction:'Fill the blank kernel using guarded atomic additions. Predict and run the mixed-sign case.'}),
+    phase(3,'distinct','held-out-distinct','Check distinct destinations','Explain why unused bins remain zero.',{instruction:'Write the guarded atomic addition for the distinct destination case. Predict and run.'}),
+  ],
   'first-value': [
     phase(1,'copy','one','Find the device copy','Read the argument to cuda.to_device in main().',{...read,anchor:'cuda.to_device(out_host)'}),
     phase(2,'run','one','Run the starter','Read the value printed by main() in the Console.'),
