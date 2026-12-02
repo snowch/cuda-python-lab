@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {modules,lessons} from '../src/course.mjs';
+import {masteryLessons,masteryModule} from '../dist/mastery-catalog.mjs';
+const allLessons={...lessons,...masteryLessons};
 import {serveBuild,launchChromium} from './browser-support.mjs';
 const editor=page=>page.getByRole('textbox',{name:'Python program source'});
 test('the bare homepage orients visitors and the start link preserves saved lesson work',async t=>{
@@ -15,8 +17,8 @@ test('the bare homepage orients visitors and the start link preserves saved less
 test('all lesson topic references and shared ending components are present',async t=>{
  const base=await serveBuild(t),browser=await launchChromium(t),page=await browser.newPage({viewport:{width:1440,height:1000}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
- for(const slug of modules.flatMap(m=>m.lessons)){
-  await page.goto(base+'#lesson/'+slug);await page.waitForFunction(title=>document.querySelector('h1')?.textContent===title,lessons[slug].title);await editor(page).waitFor();
+ for(const slug of [...modules,masteryModule].flatMap(m=>m.lessons)){
+  await page.goto(base+'#lesson/'+slug);await page.waitForFunction(title=>document.querySelector('h1')?.textContent===title,allLessons[slug].title);await editor(page).waitFor();
   const references=page.locator('#lesson-references');await references.locator('summary').click();
   assert.equal(await page.locator('#course-nav > summary').innerText(),'Course lessons');
   assert.ok(await references.locator('.topic-references li').count()>=2,slug);
@@ -26,7 +28,7 @@ test('all lesson topic references and shared ending components are present',asyn
   }
   assert.ok(!(await references.locator('summary').textContent()).includes('Official guides'));
   assert.equal(await page.locator('.lesson-footer .lesson-card').count(),2);
-  assert.ok(await page.getByRole('checkbox',{name:'Mark lesson complete'}).isVisible());
+  assert.ok(await page.getByRole('checkbox',{name:masteryLessons[slug]?'Mark reading complete':'Mark lesson complete'}).isVisible());
   for(const summary of await page.locator('.resource-row > summary').all())assert.equal(await summary.locator('svg.material-symbol').count(),2);
  }
  for(const width of [390,820,1440])for(const theme of ['light','dark']){
@@ -57,7 +59,7 @@ test('completion survives stale snapshots and concurrent edits in another tab',a
  await page.locator('#course-nav > summary').press('Enter');
  await page.locator('#lesson-nav').waitFor({state:'visible'});
  assert.equal(await page.locator('#course-nav > summary').innerText(),'Course lessons');
- assert.deepEqual(await page.getByRole('progressbar',{name:'Course progress'}).evaluate(el=>[el.value,el.max]),[1,Object.keys(lessons).length]);
+ assert.deepEqual(await page.getByRole('progressbar',{name:'Course progress'}).evaluate(el=>[el.value,el.max]),[1,Object.keys(allLessons).length]);
  assert.equal(await page.locator('#lesson-nav a[href="#lesson/first-value"]').getByRole('img',{name:'Complete',exact:true}).count(),1);
  await page.locator('#course-nav > summary').press('Enter');
  await other.reload();await editor(other).waitFor();assert.equal(await other.locator('#prediction').inputValue(),'Keep this updated prediction');
