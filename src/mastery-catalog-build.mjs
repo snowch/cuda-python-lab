@@ -50,10 +50,32 @@ const details={
     explain:'Different launch widths can produce the same output. Resource budgets constrain simultaneous resident blocks; actual placement, occupancy, and speed need other evidence. The hypothetical worksheet is not a measurement of this map kernel.',
     sourceTarget:'def map_values(',batch:3,
   },
+  'hierarchical-reduction':{
+    title:'Combine partial block sums',
+    summary:'Reduce four lanes per block, then combine every partial in a separate kernel.',
+    intro:['A partial sum is the sum of one block’s inputs. Four threads load one value each into shared memory (scratch space for that block); an extra lane loads zero. In the worked seven-value input, block 0 sums 3, −2, 5, 1 to 7. Block 1 sums −4, 8, 2 and a padding zero to 6. The final sum is 7 + 6 = 13.',
+      'A reduction combines several values into one. Within a block, cuda.syncthreads() makes every thread wait until the others reach the same barrier. Starting at distance 2, lanes 0 and 1 add their partners; after the barrier, lane 0 adds lane 1 at distance 1. All four lanes reach each barrier, even padded lanes. Lane 0 writes one partial for its block.',
+      'An ordinary block barrier cannot wait for other blocks. The next kernel is launched after the first in the same stream (an ordered queue of GPU work). One thread reads all partials using a loop that includes every block. The second launch consumes completed partials, not another block’s shared memory.'],
+    prerequisites:['reduction','sync-debug','mastery-block-choice'],
+    labels:{worked:'Worked · seven values','first-partial-only':'Guided · combine only the first partial','held-out-three-blocks':'Independent · nine values, three blocks','held-out-one':'Independent · one negative value'},
+    explain:'Predict both partials and the single final value. Padding with zero keeps the sum unchanged while all lanes reach the barriers. The second kernel must consume every partial, including a final partial block.',
+    sourceTarget:'def block_sum(',
+  },
+  'stable-compaction':{
+    title:'Compact kept values in their original order',
+    summary:'Scan keep flags within blocks, add preceding block totals, then scatter to unique ranks.',
+    intro:['Compaction keeps selected values and packs them into consecutive output slots. A flag of 1 keeps its value; 0 discards it. Stable compaction preserves input order, including repeated values. In the worked input [9, −3, 9, 6, 2, 7, −4] with flags [1, 0, 1, 0, 1, 1, 0], the kept values are [9, 9, 2, 7].',
+      'An inclusive scan sums flags up to and including the current index. The local scan first computes these ranks within each block of four, padding absent lanes with zero. For flags [1, 0, 1, 0], the local ranks are [1, 1, 2, 2] and the block total is 2. At distances 1 and 2, read the previous scratch value before all lanes reach a barrier; update after that barrier and wait again before the next distance.',
+      'The next launch adds the totals of all preceding blocks to each local rank. An empty middle block has total zero: later ranks still include earlier kept values. Finally a separate scatter launch writes only kept values at global rank minus one. Each kept input has a different rank, so the writes do not collide. Ordinary block barriers cannot coordinate different blocks; the ordered launches make the preceding results available.'],
+    prerequisites:['scan','mastery-hierarchical-reduction','mastery-scatter'],
+    labels:{worked:'Worked · seven values with repeats','skip-later-blocks':'Guided · omit later-block fixup','held-out-empty-middle-block':'Independent · empty middle block','held-out-all-discarded':'Independent · all flags zero'},
+    explain:'Compare local ranks, block totals, global prefix and the full capacity buffer. Sentinel −9999 marks unused slots; a fixed capacity of N slots is not the number kept. With all flags zero, totals and ranks are zero and no scatter writes occur.',
+    sourceTarget:'def local_scan(',
+  },
 };
 function blank(source){
   // Preserve accepted imports, signatures, input and host, replacing every body.
-  return source.replace(/(^def (?:kernel|double|count_visits|volume|scatter|map_values)\([^\n]+\):\n)[\s\S]*?(?=\n\n(?:@cuda\.jit|def main\(\):))/gm,'$1    pass');
+  return source.replace(/(^def (?:kernel|double|count_visits|volume|scatter|map_values|block_sum|combine|local_scan|fixup)\([^\n]+\):\n)[\s\S]*?(?=\n\n(?:@cuda\.jit|def main\(\):))/gm,'$1    pass');
 }
 export async function buildMasteryCatalog(){
   const result={};

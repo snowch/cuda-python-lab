@@ -892,3 +892,7 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
 #mastery-budget { margin-block:1rem; border-top:1px solid var(--line); }
 #mastery-budget table { table-layout:fixed; }
 #mastery-budget th,#mastery-budget td { white-space:normal; overflow-wrap:anywhere; }
+
+/* Keep cooperative array names and indices readable at phone widths. */
+#mastery-result-table.cooperative-results th:first-child { width: 40%; }
+#mastery-result-table.cooperative-results tbody th { white-space: nowrap; font-size: .82rem; }
