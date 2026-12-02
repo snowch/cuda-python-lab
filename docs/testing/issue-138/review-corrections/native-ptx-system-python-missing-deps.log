@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/workspace/cuda-90/scripts/check_native.py", line 217, in <module>
+    main()
+  File "/workspace/cuda-90/scripts/check_native.py", line 188, in main
+    import numba_cuda_mlir
+ModuleNotFoundError: No module named 'numba_cuda_mlir'

@@ -892,3 +892,15 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
 #mastery-budget { margin-block:1rem; border-top:1px solid var(--line); }
 #mastery-budget table { table-layout:fixed; }
 #mastery-budget th,#mastery-budget td { white-space:normal; overflow-wrap:anywhere; }
+
+/* Keep cooperative array names and indices readable at phone widths. */
+#mastery-result-table.cooperative-results th:first-child { width: 40%; }
+#mastery-result-table.cooperative-results tbody th { white-space: nowrap; font-size: .82rem; }
+
+/* Direct opt-in jumps on the cooperative practice routes; no route or draft change. */
+.mastery-task-jump, #mastery-open-recipes { min-height:44px; text-align:left; font-weight:600; }
+.mastery-task-jump { margin-bottom:.35rem; }
+#mastery-constraints { margin-top:1rem; border-top:1px solid var(--line); padding-top:.65rem; }
+#mastery-constraints h3 { margin:.2rem 0 .4rem; }
+.mastery-reference { margin-block:1.2rem; }
+.mastery-reference summary { cursor:pointer; color:var(--accent); min-height:44px; padding-block:.55rem; }

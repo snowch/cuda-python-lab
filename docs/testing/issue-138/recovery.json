@@ -1,0 +1,112 @@
+[
+  {
+    "slug": "mastery-hierarchical-reduction",
+    "case": "held-out-three-blocks",
+    "source": "\"\"\"Independent practice: fill the blank kernel body in the course task.\"\"\"\nfrom numba_cuda_mlir import cuda\nfrom numba_cuda_mlir.types import int32\nimport numpy as np\n\nINPUT = [0,-2,3,7,4,0,-1,8,9]\n\n\n@cuda.jit\ndef block_sum(values, partials, n):\n    tx = cuda.threadIdx.x\n    idx = cuda.grid(1)\n    shared = cuda.shared.array(4, dtype=int32)\n    shared[tx] = values[idx] if idx < n else 0\n    cuda.syncthreads()\n    step = 2\n    while step > 0:\n        if tx < step:\n            shared[tx] += shared[tx + step]\n        cuda.syncthreads()\n        step //= 2\n    if tx == 0:\n        partials[cuda.blockIdx.x] = shared[0]\n\n@cuda.jit\ndef combine(partials, out, count):\n    out[0] = 0\n    for k in range(count):\n        out[0] += partials[k]\n\ndef main():\n    n = len(INPUT)\n    if n == 0:\n        raise ValueError(\"Choose a nonempty input.\")\n    blocks = (n + 3) // 4\n    values = cuda.to_device(np.array(INPUT, dtype=np.int32))\n    partials = cuda.to_device(np.full(blocks, -9999, dtype=np.int32))\n    out = cuda.to_device(np.full(1, -9999, dtype=np.int32))\n    block_sum[blocks, 4](values, partials, n)\n    combine[1, 1](partials, out, blocks)\n    p = partials.copy_to_host()\n    result = out.copy_to_host()\n    print(\"partials =\", p.tolist())\n    print(\"partials_shape =\", list(p.shape))\n    print(\"partials_dtype =\", str(p.dtype))\n    print(\"out =\", result.tolist())\n    print(\"shape =\", list(result.shape))\n    print(\"dtype =\", str(result.dtype))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+    "backup": {
+      "format": "cuda-python-lab-work-backup-1",
+      "tab": {
+        "drafts": {},
+        "programs": {
+          "mastery-hierarchical-reduction": {
+            "2": "\"\"\"Independent practice: fill the blank kernel body in the course task.\"\"\"\nfrom numba_cuda_mlir import cuda\nfrom numba_cuda_mlir.types import int32\nimport numpy as np\n\nINPUT = [0,-2,3,7,4,0,-1,8,9]\n\n\n@cuda.jit\ndef block_sum(values, partials, n):\n    tx = cuda.threadIdx.x\n    idx = cuda.grid(1)\n    shared = cuda.shared.array(4, dtype=int32)\n    shared[tx] = values[idx] if idx < n else 0\n    cuda.syncthreads()\n    step = 2\n    while step > 0:\n        if tx < step:\n            shared[tx] += shared[tx + step]\n        cuda.syncthreads()\n        step //= 2\n    if tx == 0:\n        partials[cuda.blockIdx.x] = shared[0]\n\n@cuda.jit\ndef combine(partials, out, count):\n    out[0] = 0\n    for k in range(count):\n        out[0] += partials[k]\n\ndef main():\n    n = len(INPUT)\n    if n == 0:\n        raise ValueError(\"Choose a nonempty input.\")\n    blocks = (n + 3) // 4\n    values = cuda.to_device(np.array(INPUT, dtype=np.int32))\n    partials = cuda.to_device(np.full(blocks, -9999, dtype=np.int32))\n    out = cuda.to_device(np.full(1, -9999, dtype=np.int32))\n    block_sum[blocks, 4](values, partials, n)\n    combine[1, 1](partials, out, blocks)\n    p = partials.copy_to_host()\n    result = out.copy_to_host()\n    print(\"partials =\", p.tolist())\n    print(\"partials_shape =\", list(p.shape))\n    print(\"partials_dtype =\", str(p.dtype))\n    print(\"out =\", result.tolist())\n    print(\"shape =\", list(result.shape))\n    print(\"dtype =\", str(result.dtype))\n\n\nif __name__ == \"__main__\":\n    main()\n"
+          }
+        },
+        "restoredDrafts": {},
+        "restoredPrograms": {},
+        "results": {},
+        "predictions": {},
+        "caseAnswers": {
+          "mastery-hierarchical-reduction": {
+            "held-out-three-blocks": "Recovery mastery-hierarchical-reduction"
+          }
+        },
+        "preparations": {},
+        "completed": {},
+        "cases": {
+          "mastery-hierarchical-reduction": 2
+        }
+      },
+      "durable": {
+        "drafts": {},
+        "programs": {},
+        "restoredDrafts": {},
+        "restoredPrograms": {},
+        "results": {},
+        "predictions": {},
+        "caseAnswers": {},
+        "preparations": {},
+        "completed": {},
+        "cases": {
+          "mastery-hierarchical-reduction": 2
+        },
+        "recoveryCopies": [],
+        "workRevision": 1
+      },
+      "recoveryCopies": [],
+      "openLesson": {
+        "slug": "mastery-hierarchical-reduction",
+        "caseIndex": 2,
+        "caseId": "held-out-three-blocks",
+        "program": "\"\"\"Independent practice: fill the blank kernel body in the course task.\"\"\"\nfrom numba_cuda_mlir import cuda\nfrom numba_cuda_mlir.types import int32\nimport numpy as np\n\nINPUT = [0,-2,3,7,4,0,-1,8,9]\n\n\n@cuda.jit\ndef block_sum(values, partials, n):\n    tx = cuda.threadIdx.x\n    idx = cuda.grid(1)\n    shared = cuda.shared.array(4, dtype=int32)\n    shared[tx] = values[idx] if idx < n else 0\n    cuda.syncthreads()\n    step = 2\n    while step > 0:\n        if tx < step:\n            shared[tx] += shared[tx + step]\n        cuda.syncthreads()\n        step //= 2\n    if tx == 0:\n        partials[cuda.blockIdx.x] = shared[0]\n\n@cuda.jit\ndef combine(partials, out, count):\n    out[0] = 0\n    for k in range(count):\n        out[0] += partials[k]\n\ndef main():\n    n = len(INPUT)\n    if n == 0:\n        raise ValueError(\"Choose a nonempty input.\")\n    blocks = (n + 3) // 4\n    values = cuda.to_device(np.array(INPUT, dtype=np.int32))\n    partials = cuda.to_device(np.full(blocks, -9999, dtype=np.int32))\n    out = cuda.to_device(np.full(1, -9999, dtype=np.int32))\n    block_sum[blocks, 4](values, partials, n)\n    combine[1, 1](partials, out, blocks)\n    p = partials.copy_to_host()\n    result = out.copy_to_host()\n    print(\"partials =\", p.tolist())\n    print(\"partials_shape =\", list(p.shape))\n    print(\"partials_dtype =\", str(p.dtype))\n    print(\"out =\", result.tolist())\n    print(\"shape =\", list(result.shape))\n    print(\"dtype =\", str(result.dtype))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+        "prediction": "Recovery mastery-hierarchical-reduction"
+      }
+    },
+    "restoredPrediction": "Recovery mastery-hierarchical-reduction"
+  },
+  {
+    "slug": "mastery-stable-compaction",
+    "case": "held-out-empty-middle-block",
+    "source": "\"\"\"Independent practice: fill the blank kernel body in the course task.\"\"\"\nfrom numba_cuda_mlir import cuda\nfrom numba_cuda_mlir.types import int32\nimport numpy as np\n\nINPUT = [4,-1,5,5,1,9,7,8,2]\nFLAGS = [1,0,1,1,0,0,0,0,1]\n\n\n@cuda.jit\ndef local_scan(flags, local, totals, n):\n    tx = cuda.threadIdx.x\n    idx = cuda.grid(1)\n    shared = cuda.shared.array(4, dtype=int32)\n    shared[tx] = flags[idx] if idx < n else 0\n    cuda.syncthreads()\n    step = 1\n    while step < 4:\n        earlier = shared[tx - step] if tx >= step else 0\n        cuda.syncthreads()\n        if tx >= step:\n            shared[tx] += earlier\n        cuda.syncthreads()\n        step *= 2\n    if idx < n:\n        local[idx] = shared[tx]\n    if tx == 3:\n        totals[cuda.blockIdx.x] = shared[tx]\n\n@cuda.jit\ndef fixup(local, totals, prefix, n):\n    idx = cuda.grid(1)\n    group = cuda.blockIdx.x\n    if idx < n:\n        rank = local[idx]\n        for k in range(group):\n            rank += totals[k]\n        prefix[idx] = rank\n\n@cuda.jit\ndef scatter(values, flags, prefix, out, n):\n    idx = cuda.grid(1)\n    if idx < n and flags[idx] == 1:\n        rank = prefix[idx]\n        if rank > 0 and rank <= n:\n            out[rank - 1] = values[idx]\n\ndef main():\n    n = len(INPUT)\n    if n == 0 or n != len(FLAGS):\n        raise ValueError(\"Choose equal nonempty arrays.\")\n    if any(flag not in (0, 1) for flag in FLAGS):\n        raise ValueError(\"Flags must be 0 or 1.\")\n    blocks = (n + 3) // 4\n    values = cuda.to_device(np.array(INPUT, dtype=np.int32))\n    flags = cuda.to_device(np.array(FLAGS, dtype=np.int32))\n    local = cuda.to_device(np.full(n, -9999, dtype=np.int32))\n    totals = cuda.to_device(np.full(blocks, -9999, dtype=np.int32))\n    prefix = cuda.to_device(np.full(n, -9999, dtype=np.int32))\n    out = cuda.to_device(np.full(n, -9999, dtype=np.int32))\n    local_scan[blocks, 4](flags, local, totals, n)\n    fixup[blocks, 4](local, totals, prefix, n)\n    scatter[blocks, 4](values, flags, prefix, out, n)\n    for name, device in ((\"local\", local), (\"totals\", totals), (\"prefix\", prefix), (\"out\", out)):\n        result = device.copy_to_host()\n        print(name, \"=\", result.tolist())\n        print(name + \"_shape\", \"=\", list(result.shape))\n        print(name + \"_dtype\", \"=\", str(result.dtype))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+    "backup": {
+      "format": "cuda-python-lab-work-backup-1",
+      "tab": {
+        "drafts": {},
+        "programs": {
+          "mastery-stable-compaction": {
+            "2": "\"\"\"Independent practice: fill the blank kernel body in the course task.\"\"\"\nfrom numba_cuda_mlir import cuda\nfrom numba_cuda_mlir.types import int32\nimport numpy as np\n\nINPUT = [4,-1,5,5,1,9,7,8,2]\nFLAGS = [1,0,1,1,0,0,0,0,1]\n\n\n@cuda.jit\ndef local_scan(flags, local, totals, n):\n    tx = cuda.threadIdx.x\n    idx = cuda.grid(1)\n    shared = cuda.shared.array(4, dtype=int32)\n    shared[tx] = flags[idx] if idx < n else 0\n    cuda.syncthreads()\n    step = 1\n    while step < 4:\n        earlier = shared[tx - step] if tx >= step else 0\n        cuda.syncthreads()\n        if tx >= step:\n            shared[tx] += earlier\n        cuda.syncthreads()\n        step *= 2\n    if idx < n:\n        local[idx] = shared[tx]\n    if tx == 3:\n        totals[cuda.blockIdx.x] = shared[tx]\n\n@cuda.jit\ndef fixup(local, totals, prefix, n):\n    idx = cuda.grid(1)\n    group = cuda.blockIdx.x\n    if idx < n:\n        rank = local[idx]\n        for k in range(group):\n            rank += totals[k]\n        prefix[idx] = rank\n\n@cuda.jit\ndef scatter(values, flags, prefix, out, n):\n    idx = cuda.grid(1)\n    if idx < n and flags[idx] == 1:\n        rank = prefix[idx]\n        if rank > 0 and rank <= n:\n            out[rank - 1] = values[idx]\n\ndef main():\n    n = len(INPUT)\n    if n == 0 or n != len(FLAGS):\n        raise ValueError(\"Choose equal nonempty arrays.\")\n    if any(flag not in (0, 1) for flag in FLAGS):\n        raise ValueError(\"Flags must be 0 or 1.\")\n    blocks = (n + 3) // 4\n    values = cuda.to_device(np.array(INPUT, dtype=np.int32))\n    flags = cuda.to_device(np.array(FLAGS, dtype=np.int32))\n    local = cuda.to_device(np.full(n, -9999, dtype=np.int32))\n    totals = cuda.to_device(np.full(blocks, -9999, dtype=np.int32))\n    prefix = cuda.to_device(np.full(n, -9999, dtype=np.int32))\n    out = cuda.to_device(np.full(n, -9999, dtype=np.int32))\n    local_scan[blocks, 4](flags, local, totals, n)\n    fixup[blocks, 4](local, totals, prefix, n)\n    scatter[blocks, 4](values, flags, prefix, out, n)\n    for name, device in ((\"local\", local), (\"totals\", totals), (\"prefix\", prefix), (\"out\", out)):\n        result = device.copy_to_host()\n        print(name, \"=\", result.tolist())\n        print(name + \"_shape\", \"=\", list(result.shape))\n        print(name + \"_dtype\", \"=\", str(result.dtype))\n\n\nif __name__ == \"__main__\":\n    main()\n"
+          }
+        },
+        "restoredDrafts": {},
+        "restoredPrograms": {},
+        "results": {},
+        "predictions": {},
+        "caseAnswers": {
+          "mastery-stable-compaction": {
+            "held-out-empty-middle-block": "Recovery mastery-stable-compaction"
+          }
+        },
+        "preparations": {},
+        "completed": {},
+        "cases": {
+          "mastery-stable-compaction": 2
+        }
+      },
+      "durable": {
+        "drafts": {},
+        "programs": {},
+        "restoredDrafts": {},
+        "restoredPrograms": {},
+        "results": {},
+        "predictions": {},
+        "caseAnswers": {},
+        "preparations": {},
+        "completed": {},
+        "cases": {
+          "mastery-stable-compaction": 2
+        },
+        "recoveryCopies": [],
+        "workRevision": 1
+      },
+      "recoveryCopies": [],
+      "openLesson": {
+        "slug": "mastery-stable-compaction",
+        "caseIndex": 2,
+        "caseId": "held-out-empty-middle-block",
+        "program": "\"\"\"Independent practice: fill the blank kernel body in the course task.\"\"\"\nfrom numba_cuda_mlir import cuda\nfrom numba_cuda_mlir.types import int32\nimport numpy as np\n\nINPUT = [4,-1,5,5,1,9,7,8,2]\nFLAGS = [1,0,1,1,0,0,0,0,1]\n\n\n@cuda.jit\ndef local_scan(flags, local, totals, n):\n    tx = cuda.threadIdx.x\n    idx = cuda.grid(1)\n    shared = cuda.shared.array(4, dtype=int32)\n    shared[tx] = flags[idx] if idx < n else 0\n    cuda.syncthreads()\n    step = 1\n    while step < 4:\n        earlier = shared[tx - step] if tx >= step else 0\n        cuda.syncthreads()\n        if tx >= step:\n            shared[tx] += earlier\n        cuda.syncthreads()\n        step *= 2\n    if idx < n:\n        local[idx] = shared[tx]\n    if tx == 3:\n        totals[cuda.blockIdx.x] = shared[tx]\n\n@cuda.jit\ndef fixup(local, totals, prefix, n):\n    idx = cuda.grid(1)\n    group = cuda.blockIdx.x\n    if idx < n:\n        rank = local[idx]\n        for k in range(group):\n            rank += totals[k]\n        prefix[idx] = rank\n\n@cuda.jit\ndef scatter(values, flags, prefix, out, n):\n    idx = cuda.grid(1)\n    if idx < n and flags[idx] == 1:\n        rank = prefix[idx]\n        if rank > 0 and rank <= n:\n            out[rank - 1] = values[idx]\n\ndef main():\n    n = len(INPUT)\n    if n == 0 or n != len(FLAGS):\n        raise ValueError(\"Choose equal nonempty arrays.\")\n    if any(flag not in (0, 1) for flag in FLAGS):\n        raise ValueError(\"Flags must be 0 or 1.\")\n    blocks = (n + 3) // 4\n    values = cuda.to_device(np.array(INPUT, dtype=np.int32))\n    flags = cuda.to_device(np.array(FLAGS, dtype=np.int32))\n    local = cuda.to_device(np.full(n, -9999, dtype=np.int32))\n    totals = cuda.to_device(np.full(blocks, -9999, dtype=np.int32))\n    prefix = cuda.to_device(np.full(n, -9999, dtype=np.int32))\n    out = cuda.to_device(np.full(n, -9999, dtype=np.int32))\n    local_scan[blocks, 4](flags, local, totals, n)\n    fixup[blocks, 4](local, totals, prefix, n)\n    scatter[blocks, 4](values, flags, prefix, out, n)\n    for name, device in ((\"local\", local), (\"totals\", totals), (\"prefix\", prefix), (\"out\", out)):\n        result = device.copy_to_host()\n        print(name, \"=\", result.tolist())\n        print(name + \"_shape\", \"=\", list(result.shape))\n        print(name + \"_dtype\", \"=\", str(result.dtype))\n\n\nif __name__ == \"__main__\":\n    main()\n",
+        "prediction": "Recovery mastery-stable-compaction"
+      }
+    },
+    "restoredPrediction": "Recovery mastery-stable-compaction"
+  }
+]

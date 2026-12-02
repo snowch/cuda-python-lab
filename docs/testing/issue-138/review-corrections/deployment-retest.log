@@ -1,0 +1,12 @@
+✔ unchanged builds keep compiler and GPU archive bytes stable across build times (3828.104723ms)
+✔ retention verifies prior bytes, keeps a bounded history and rejects corruption (18.974524ms)
+✔ an open lesson runs after deployment; an expired runtime recovers without losing 43 or the prior result (29694.085911ms)
+ℹ Browser: 159.0.8154.6
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 34365.882389

@@ -1,0 +1,3 @@
+Manifest after full npm build and before runner rebuild are byte-identical.
+4f32858d2be8973a07bc668815ebab29284cd582c7b2106f2b8463c084b7266a  /tmp/138-evidence/release.json
+4f32858d2be8973a07bc668815ebab29284cd582c7b2106f2b8463c084b7266a  dist/release.json

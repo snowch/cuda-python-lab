@@ -1,0 +1,338 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "mastery-rectangular",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "mastery-adversarial",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "mastery-volume",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "mastery-scatter",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "mastery-block-choice",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "mastery-hierarchical-reduction",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "mastery-stable-compaction",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "mastery-rectangular",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "mastery-adversarial",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "mastery-volume",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "mastery-scatter",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "mastery-block-choice",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "mastery-hierarchical-reduction",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "mastery-stable-compaction",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "mastery-rectangular",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "mastery-adversarial",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "mastery-volume",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "mastery-scatter",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "mastery-block-choice",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "mastery-hierarchical-reduction",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "mastery-stable-compaction",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "mastery-rectangular",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "mastery-adversarial",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "mastery-volume",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "mastery-scatter",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "mastery-block-choice",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "mastery-hierarchical-reduction",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "mastery-stable-compaction",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "slug": "mastery-rectangular",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "slug": "mastery-adversarial",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "slug": "mastery-volume",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "slug": "mastery-scatter",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "slug": "mastery-block-choice",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "slug": "mastery-hierarchical-reduction",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "slug": "mastery-stable-compaction",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "slug": "mastery-rectangular",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "slug": "mastery-adversarial",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "slug": "mastery-volume",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "slug": "mastery-scatter",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "slug": "mastery-block-choice",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "slug": "mastery-hierarchical-reduction",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "slug": "mastery-stable-compaction",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "mastery-rectangular",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "mastery-adversarial",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "mastery-volume",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "mastery-scatter",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "mastery-block-choice",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "mastery-hierarchical-reduction",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "mastery-stable-compaction",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "mastery-rectangular",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "mastery-adversarial",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "mastery-volume",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "mastery-scatter",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "mastery-block-choice",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "mastery-hierarchical-reduction",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "mastery-stable-compaction",
+    "release": "234b5ff82ff5789189c998fe273efac93ec1ea46be3fefd039a159d2c9234b23"
+  }
+]

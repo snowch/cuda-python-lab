@@ -1,0 +1,226 @@
+[
+  {
+    "slug": "mastery-hierarchical-reduction",
+    "case": "held-out-three-blocks",
+    "sourceSha256": "e3d0e64c6a8629b99f68b506d7b727559795443c97ed66bbc02299ab6cc58126",
+    "error": "Use four shared slots, zero padding, distance 2 then 1 and unconditional block barriers. Lane 0 writes its block partial. Do not guard or remove a barrier.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-hierarchical-reduction",
+    "case": "held-out-three-blocks",
+    "sourceSha256": "f71c0fb855e8b0050475a4b46a5d29687167af5bccd6b30d11597ae8bd19211c",
+    "error": "Use four shared slots, zero padding, distance 2 then 1 and unconditional block barriers. Lane 0 writes its block partial. Do not guard or remove a barrier.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-hierarchical-reduction",
+    "case": "held-out-three-blocks",
+    "sourceSha256": "db5e04b04a39e5d4f92c5c7ef623cd4a6893c6f970fdc321975b5ee269d0dba9",
+    "error": "Use four shared slots, zero padding, distance 2 then 1 and unconditional block barriers. Lane 0 writes its block partial. Do not guard or remove a barrier.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-hierarchical-reduction",
+    "case": "held-out-three-blocks",
+    "sourceSha256": "d1ceb19d27aecc7bdce9eaa02baf4ec25a7079123d62aa54225f78185bac968c",
+    "error": "Use four shared slots, zero padding, distance 2 then 1 and unconditional block barriers. Lane 0 writes its block partial. Do not guard or remove a barrier.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-hierarchical-reduction",
+    "case": "held-out-three-blocks",
+    "sourceSha256": "d50a5a20cb2114111b35abe5e7d1dac3caff591b675a02da6487002ae476a9b8",
+    "error": "Combine with a serial loop over range(count), then write out[0]. Only the named diagnostic may use range(1).",
+    "executed": false
+  },
+  {
+    "slug": "mastery-hierarchical-reduction",
+    "case": "held-out-three-blocks",
+    "sourceSha256": "71cc92b1934a15666c4a2f669de005df7c1aac59972437cddad4007fbf7b4769",
+    "error": "Keep the supplied inputs, imports, allocations, ordered launches and host fixed. Each block has four lanes; the combine kernel has one.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-hierarchical-reduction",
+    "case": "held-out-three-blocks",
+    "sourceSha256": "318082c8c7670c634f81ca238ec3053f48cdc5eda0bc89eab93e4899938151a2",
+    "error": "Use four shared slots, zero padding, distance 2 then 1 and unconditional block barriers. Lane 0 writes its block partial. Do not guard or remove a barrier.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-hierarchical-reduction",
+    "case": "held-out-one",
+    "sourceSha256": "1f5313d3f455535daf7642ed4b170750ffdcbb742a34e77392c0af19dda49fa3",
+    "error": "Use four shared slots, zero padding, distance 2 then 1 and unconditional block barriers. Lane 0 writes its block partial. Do not guard or remove a barrier.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-hierarchical-reduction",
+    "case": "held-out-one",
+    "sourceSha256": "fc637333fc4bd66181077c0e299e1c34b9d663fbfad50b89dedd731dc4228b71",
+    "error": "Use four shared slots, zero padding, distance 2 then 1 and unconditional block barriers. Lane 0 writes its block partial. Do not guard or remove a barrier.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-hierarchical-reduction",
+    "case": "held-out-one",
+    "sourceSha256": "f0e26c81feeeddc9ea8e20053b0faa053000ee2ca8762c09bd9c05d53d52a58f",
+    "error": "Use four shared slots, zero padding, distance 2 then 1 and unconditional block barriers. Lane 0 writes its block partial. Do not guard or remove a barrier.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-hierarchical-reduction",
+    "case": "held-out-one",
+    "sourceSha256": "f048ff204a6be76afa63a5d6e997c1c9f21cd06f4c709190436cc1a83f4c71f8",
+    "error": "Use four shared slots, zero padding, distance 2 then 1 and unconditional block barriers. Lane 0 writes its block partial. Do not guard or remove a barrier.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-hierarchical-reduction",
+    "case": "held-out-one",
+    "sourceSha256": "1b47f12877494703a6d2b7b77882dd16835f161f599479b17ce069406e27cbdd",
+    "error": "Combine with a serial loop over range(count), then write out[0]. Only the named diagnostic may use range(1).",
+    "executed": false
+  },
+  {
+    "slug": "mastery-hierarchical-reduction",
+    "case": "held-out-one",
+    "sourceSha256": "9e84c84dae2ae3ba8933d15c6aaa1552dc527f6f64525ad10adfdbfa6995be6d",
+    "error": "Keep the supplied inputs, imports, allocations, ordered launches and host fixed. Each block has four lanes; the combine kernel has one.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-hierarchical-reduction",
+    "case": "held-out-one",
+    "sourceSha256": "35623b2f2a7e17b3e1fd465b03daceb5bbedc5173232a2ad6722bcd05fb27110",
+    "error": "Use four shared slots, zero padding, distance 2 then 1 and unconditional block barriers. Lane 0 writes its block partial. Do not guard or remove a barrier.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-stable-compaction",
+    "case": "held-out-empty-middle-block",
+    "sourceSha256": "ce8b284fa23a35405fcee1385aad818e78c09202be071e32eaf12b655753ca67",
+    "error": "Use the four-slot inclusive scan with zero padding, distance 1 then 2, and both unconditional barriers per distance. Keep the guarded local write and lane 3 total.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-stable-compaction",
+    "case": "held-out-empty-middle-block",
+    "sourceSha256": "4bb9d1282df7993f6053229b6617eceb3feeab53f370f5d2a60562edfe7614e9",
+    "error": "Use the four-slot inclusive scan with zero padding, distance 1 then 2, and both unconditional barriers per distance. Keep the guarded local write and lane 3 total.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-stable-compaction",
+    "case": "held-out-empty-middle-block",
+    "sourceSha256": "508d7d70bce55d1eb1468b3b2e32d3a07dc673c45571528a0615d0b6802466d6",
+    "error": "Use the four-slot inclusive scan with zero padding, distance 1 then 2, and both unconditional barriers per distance. Keep the guarded local write and lane 3 total.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-stable-compaction",
+    "case": "held-out-empty-middle-block",
+    "sourceSha256": "1bdfd900819317be43213196f5607476e81adc86018bcaf524d5193e60eebecf",
+    "error": "Use the four-slot inclusive scan with zero padding, distance 1 then 2, and both unconditional barriers per distance. Keep the guarded local write and lane 3 total.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-stable-compaction",
+    "case": "held-out-empty-middle-block",
+    "sourceSha256": "2487665cee1a43496ecbac7bc78db9d58d2f60dc4bcb76a2081601e63dc4671b",
+    "error": "Compute the prefix from the matching local rank and all preceding block totals. Only the named diagnostic may omit later blocks.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-stable-compaction",
+    "case": "held-out-empty-middle-block",
+    "sourceSha256": "70c201b22aa33d361fde6dc2d3a177a515944e54d49bb57e067300a12a940627",
+    "error": "Guard i < n and flag == 1 before reading rank; guard 0 < position <= n before writing values[i] to out[position - 1]. Do not change the destination or remove either guard.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-stable-compaction",
+    "case": "held-out-empty-middle-block",
+    "sourceSha256": "b0cffe482099462c1f5d1da415f4516ee885bac831748ff56438a1c37cbd3b51",
+    "error": "Guard i < n and flag == 1 before reading rank; guard 0 < position <= n before writing values[i] to out[position - 1]. Do not change the destination or remove either guard.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-stable-compaction",
+    "case": "held-out-empty-middle-block",
+    "sourceSha256": "762304b360f3f13d91325ebfdf92a4fa09c3abd292d60b2e5d575ffc37caabc2",
+    "error": "Keep the supplied inputs, imports, allocations, ordered launches and host fixed. Each block has four lanes; the combine kernel has one.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-stable-compaction",
+    "case": "held-out-empty-middle-block",
+    "sourceSha256": "aed778788760c0e2b937e0d9be9902a51686db9dafd88365828fbb9a21cf9243",
+    "error": "Compute the prefix from the matching local rank and all preceding block totals. Only the named diagnostic may omit later blocks.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-stable-compaction",
+    "case": "held-out-all-discarded",
+    "sourceSha256": "b59ceb5519402c232fe3086e686ca0b0825c0ce9259355a1a271bb826b78d841",
+    "error": "Use the four-slot inclusive scan with zero padding, distance 1 then 2, and both unconditional barriers per distance. Keep the guarded local write and lane 3 total.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-stable-compaction",
+    "case": "held-out-all-discarded",
+    "sourceSha256": "8eb636386cc5af57c68b6d3b0dc7b2c2eb98532cef75e796867e8be82654e42b",
+    "error": "Use the four-slot inclusive scan with zero padding, distance 1 then 2, and both unconditional barriers per distance. Keep the guarded local write and lane 3 total.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-stable-compaction",
+    "case": "held-out-all-discarded",
+    "sourceSha256": "2de473e135affc235caeb5a4326a2e8a8369b7b7ba9fef3f8822ef3a02c879d9",
+    "error": "Use the four-slot inclusive scan with zero padding, distance 1 then 2, and both unconditional barriers per distance. Keep the guarded local write and lane 3 total.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-stable-compaction",
+    "case": "held-out-all-discarded",
+    "sourceSha256": "ca9d414d570b8e1eeadb3d6616c3d8c8e399d292b56dd0ec4002815b2ae34830",
+    "error": "Use the four-slot inclusive scan with zero padding, distance 1 then 2, and both unconditional barriers per distance. Keep the guarded local write and lane 3 total.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-stable-compaction",
+    "case": "held-out-all-discarded",
+    "sourceSha256": "7f59eb68d39703cec227f67cdac1dc3bb5afa515d9ceaaef3918dae4b363aab1",
+    "error": "Compute the prefix from the matching local rank and all preceding block totals. Only the named diagnostic may omit later blocks.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-stable-compaction",
+    "case": "held-out-all-discarded",
+    "sourceSha256": "92b6d31e4d66ade967844f971d2ddf23c9e491c98bc737219208afc2db334125",
+    "error": "Guard i < n and flag == 1 before reading rank; guard 0 < position <= n before writing values[i] to out[position - 1]. Do not change the destination or remove either guard.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-stable-compaction",
+    "case": "held-out-all-discarded",
+    "sourceSha256": "66b4525d97285945128d81d0e0176b9914501497358e9928eac9931fbb466e44",
+    "error": "Guard i < n and flag == 1 before reading rank; guard 0 < position <= n before writing values[i] to out[position - 1]. Do not change the destination or remove either guard.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-stable-compaction",
+    "case": "held-out-all-discarded",
+    "sourceSha256": "9fc760b61628f3536a6dcb2f2fb4f9382b03faefc7b3148236fc5a52395ecb99",
+    "error": "Keep the supplied inputs, imports, allocations, ordered launches and host fixed. Each block has four lanes; the combine kernel has one.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-stable-compaction",
+    "case": "held-out-all-discarded",
+    "sourceSha256": "a3d599b379ea4db704f0319ecc05b70d52bb5a1037d6ee13b071bb66c178f41d",
+    "error": "Compute the prefix from the matching local rank and all preceding block totals. Only the named diagnostic may omit later blocks.",
+    "executed": false
+  }
+]

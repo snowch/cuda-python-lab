@@ -50,10 +50,30 @@ const details={
     explain:'Different launch widths can produce the same output. Resource budgets constrain simultaneous resident blocks; actual placement, occupancy, and speed need other evidence. The hypothetical worksheet is not a measurement of this map kernel.',
     sourceTarget:'def map_values(',batch:3,
   },
+  'hierarchical-reduction':{
+    title:'Combine partial block sums',
+    summary:'Reduce four lanes per block, then combine every partial in a separate kernel.',
+    intro:['A partial sum is the sum of one block’s inputs. Four threads load one value each into shared memory (scratch space for that block), using zero for a missing value. The worked seven-value input gives partials 7 and 6; the final sum is 13.',
+      'An ordinary block barrier (cuda.syncthreads()) waits for threads in that block, not other blocks. Add partners at distances 2 then 1; all four lanes reach each barrier, including padded lanes. Lane 0 stores the partial. A second kernel in the same stream (ordered GPU work queue) reads the completed partials and sums every one.'],
+    prerequisites:['reduction','sync-debug','mastery-block-choice'],
+    labels:{worked:'Worked · seven values','first-partial-only':'Guided · combine only the first partial','held-out-three-blocks':'Independent · nine values, three blocks','held-out-one':'Independent · one negative value'},
+    explain:'Predict both partials and the single final value. Padding with zero keeps the sum unchanged while all lanes reach the barriers. The second kernel must consume every partial, including a final partial block.',
+    sourceTarget:'def block_sum(',
+  },
+  'stable-compaction':{
+    title:'Compact kept values in their original order',
+    summary:'Scan keep flags within blocks, add preceding block totals, then scatter to unique ranks.',
+    intro:['Compaction packs kept values into consecutive slots: flag 1 keeps a value, flag 0 discards it. Stable compaction keeps the original order, including repeats. In the worked case the result is [9, 9, 2, 7].',
+      'An inclusive scan sums flags up to and including each index. Within a block of four, pad missing lanes with zero; at distances 1 and 2, read scratch before a barrier, update after it and wait again. The next launch adds all preceding block totals (including empty blocks). Then scatter each kept value to its unique global rank minus one. Ordinary block barriers cannot coordinate other blocks; ordered launches make earlier results available.'],
+    prerequisites:['scan','mastery-hierarchical-reduction','mastery-scatter'],
+    labels:{worked:'Worked · seven values with repeats','skip-later-blocks':'Guided · omit later-block fixup','held-out-empty-middle-block':'Independent · empty middle block','held-out-all-discarded':'Independent · all flags zero'},
+    explain:'Compare local ranks, block totals, global prefix and the full capacity buffer. Sentinel −9999 marks unused slots; a fixed capacity of N slots is not the number kept. With all flags zero, totals and ranks are zero and no scatter writes occur.',
+    sourceTarget:'def local_scan(',
+  },
 };
 function blank(source){
   // Preserve accepted imports, signatures, input and host, replacing every body.
-  return source.replace(/(^def (?:kernel|double|count_visits|volume|scatter|map_values)\([^\n]+\):\n)[\s\S]*?(?=\n\n(?:@cuda\.jit|def main\(\):))/gm,'$1    pass');
+  return source.replace(/(^def (?:kernel|double|count_visits|volume|scatter|map_values|block_sum|combine|local_scan|fixup)\([^\n]+\):\n)[\s\S]*?(?=\n\n(?:@cuda\.jit|def main\(\):))/gm,'$1    pass');
 }
 export async function buildMasteryCatalog(){
   const result={};

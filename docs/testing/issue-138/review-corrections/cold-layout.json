@@ -1,0 +1,1210 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "mastery-hierarchical-reduction",
+    "cold": {
+      "heading": {
+        "top": 1727,
+        "bottom": 1759.5,
+        "viewportTop": 1727,
+        "viewportBottom": 1759.5
+      },
+      "jump": {
+        "top": 549.265625,
+        "bottom": 593.265625,
+        "viewportTop": 549.265625,
+        "viewportBottom": 593.265625
+      },
+      "task": {
+        "top": 1900.578125,
+        "bottom": 1986.078125,
+        "viewportTop": 1900.578125,
+        "viewportBottom": 1986.078125
+      },
+      "constraints": {
+        "top": 2309.875,
+        "bottom": 2918.875,
+        "viewportTop": 2309.875,
+        "viewportBottom": 2918.875
+      },
+      "height": 900,
+      "scrollY": 0,
+      "focus": ""
+    },
+    "flow": {
+      "task": {
+        "top": 1900.578125,
+        "bottom": 1986.078125,
+        "width": 288,
+        "height": 85.5
+      },
+      "prediction": {
+        "top": 3145.546875,
+        "bottom": 3217.546875,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3080.65625,
+        "bottom": 3136.75,
+        "width": 288,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 3430.921875,
+        "bottom": 3848.921875,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 3859.3125,
+        "bottom": 3903.3125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 4006.046875,
+        "bottom": 4029.046875,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 2918.875,
+        "bottom": 2989.34375,
+        "width": 288,
+        "height": 70.46875
+      },
+      "recovery": null,
+      "taskText": "Select a block, predict its partial and the total, then run the worked program.",
+      "disclosure": false,
+      "selectedTask": "worked",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    "touch": {
+      "heading": {
+        "top": 1727,
+        "bottom": 1759.5,
+        "viewportTop": 12,
+        "viewportBottom": 44.5
+      },
+      "jump": {
+        "top": 549.265625,
+        "bottom": 593.265625,
+        "viewportTop": -1165.734375,
+        "viewportBottom": -1121.734375
+      },
+      "task": {
+        "top": 1900.578125,
+        "bottom": 1986.078125,
+        "viewportTop": 185.578125,
+        "viewportBottom": 271.078125
+      },
+      "constraints": {
+        "top": 2309.875,
+        "bottom": 2918.875,
+        "viewportTop": 594.875,
+        "viewportBottom": 1203.875
+      },
+      "height": 900,
+      "scrollY": 1715,
+      "focus": "guided-title"
+    },
+    "keyboard": {
+      "heading": {
+        "top": 1379.578125,
+        "bottom": 1412.078125,
+        "viewportTop": 11.578125,
+        "viewportBottom": 44.078125
+      },
+      "jump": {
+        "top": 549.265625,
+        "bottom": 593.265625,
+        "viewportTop": -818.734375,
+        "viewportBottom": -774.734375
+      },
+      "task": {
+        "top": 1553.15625,
+        "bottom": 1638.65625,
+        "viewportTop": 185.15625,
+        "viewportBottom": 270.65625
+      },
+      "constraints": {
+        "top": 2326.15625,
+        "bottom": 2935.15625,
+        "viewportTop": 958.15625,
+        "viewportBottom": 1567.15625
+      },
+      "height": 900,
+      "scrollY": 1368,
+      "focus": "guided-title"
+    },
+    "case": "held-out-three-blocks",
+    "recipeInitiallyClosed": true,
+    "explicitHelpFocused": true,
+    "caseSwitchClosed": true,
+    "sourceAndPredictionPreserved": true
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "mastery-stable-compaction",
+    "cold": {
+      "heading": {
+        "top": 1992.578125,
+        "bottom": 2025.078125,
+        "viewportTop": 1992.578125,
+        "viewportBottom": 2025.078125
+      },
+      "jump": {
+        "top": 614.0625,
+        "bottom": 658.0625,
+        "viewportTop": 614.0625,
+        "viewportBottom": 658.0625
+      },
+      "task": {
+        "top": 2166.15625,
+        "bottom": 2251.65625,
+        "viewportTop": 2166.15625,
+        "viewportBottom": 2251.65625
+      },
+      "constraints": {
+        "top": 2575.453125,
+        "bottom": 3212.5,
+        "viewportTop": 2575.453125,
+        "viewportBottom": 3212.5
+      },
+      "height": 900,
+      "scrollY": 0,
+      "focus": ""
+    },
+    "flow": {
+      "task": {
+        "top": 2166.15625,
+        "bottom": 2251.65625,
+        "width": 288,
+        "height": 85.5
+      },
+      "prediction": {
+        "top": 3467.21875,
+        "bottom": 3539.21875,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3374.28125,
+        "bottom": 3458.421875,
+        "width": 288,
+        "height": 84.140625
+      },
+      "source": {
+        "top": 3752.59375,
+        "bottom": 4170.59375,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 4180.984375,
+        "bottom": 4224.984375,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 4327.71875,
+        "bottom": 4350.71875,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 3212.5,
+        "bottom": 3282.96875,
+        "width": 288,
+        "height": 70.46875
+      },
+      "recovery": null,
+      "taskText": "Select a block and predict its local ranks, preceding total and kept positions; run.",
+      "disclosure": false,
+      "selectedTask": "worked",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    "touch": {
+      "heading": {
+        "top": 1992.578125,
+        "bottom": 2025.078125,
+        "viewportTop": 11.578125,
+        "viewportBottom": 44.078125
+      },
+      "jump": {
+        "top": 614.0625,
+        "bottom": 658.0625,
+        "viewportTop": -1366.9375,
+        "viewportBottom": -1322.9375
+      },
+      "task": {
+        "top": 2166.15625,
+        "bottom": 2251.65625,
+        "viewportTop": 185.15625,
+        "viewportBottom": 270.65625
+      },
+      "constraints": {
+        "top": 2575.453125,
+        "bottom": 3212.5,
+        "viewportTop": 594.453125,
+        "viewportBottom": 1231.5
+      },
+      "height": 900,
+      "scrollY": 1981,
+      "focus": "guided-title"
+    },
+    "keyboard": {
+      "heading": {
+        "top": 1532.96875,
+        "bottom": 1565.46875,
+        "viewportTop": 11.96875,
+        "viewportBottom": 44.46875
+      },
+      "jump": {
+        "top": 614.0625,
+        "bottom": 658.0625,
+        "viewportTop": -906.9375,
+        "viewportBottom": -862.9375
+      },
+      "task": {
+        "top": 1706.546875,
+        "bottom": 1792.046875,
+        "viewportTop": 185.546875,
+        "viewportBottom": 271.046875
+      },
+      "constraints": {
+        "top": 2475.78125,
+        "bottom": 3112.828125,
+        "viewportTop": 954.78125,
+        "viewportBottom": 1591.828125
+      },
+      "height": 900,
+      "scrollY": 1521,
+      "focus": "guided-title"
+    },
+    "case": "held-out-empty-middle-block",
+    "recipeInitiallyClosed": true,
+    "explicitHelpFocused": true,
+    "caseSwitchClosed": true,
+    "sourceAndPredictionPreserved": true
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "mastery-hierarchical-reduction",
+    "cold": {
+      "heading": {
+        "top": 1727,
+        "bottom": 1759.5,
+        "viewportTop": 1727,
+        "viewportBottom": 1759.5
+      },
+      "jump": {
+        "top": 549.265625,
+        "bottom": 593.265625,
+        "viewportTop": 549.265625,
+        "viewportBottom": 593.265625
+      },
+      "task": {
+        "top": 1900.578125,
+        "bottom": 1986.078125,
+        "viewportTop": 1900.578125,
+        "viewportBottom": 1986.078125
+      },
+      "constraints": {
+        "top": 2309.875,
+        "bottom": 2918.875,
+        "viewportTop": 2309.875,
+        "viewportBottom": 2918.875
+      },
+      "height": 900,
+      "scrollY": 0,
+      "focus": ""
+    },
+    "flow": {
+      "task": {
+        "top": 1900.578125,
+        "bottom": 1986.078125,
+        "width": 288,
+        "height": 85.5
+      },
+      "prediction": {
+        "top": 3145.546875,
+        "bottom": 3217.546875,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3080.65625,
+        "bottom": 3136.75,
+        "width": 288,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 3430.921875,
+        "bottom": 3848.921875,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 3859.3125,
+        "bottom": 3903.3125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 4006.046875,
+        "bottom": 4029.046875,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 2918.875,
+        "bottom": 2989.34375,
+        "width": 288,
+        "height": 70.46875
+      },
+      "recovery": null,
+      "taskText": "Select a block, predict its partial and the total, then run the worked program.",
+      "disclosure": false,
+      "selectedTask": "worked",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    "touch": {
+      "heading": {
+        "top": 1727,
+        "bottom": 1759.5,
+        "viewportTop": 12,
+        "viewportBottom": 44.5
+      },
+      "jump": {
+        "top": 549.265625,
+        "bottom": 593.265625,
+        "viewportTop": -1165.734375,
+        "viewportBottom": -1121.734375
+      },
+      "task": {
+        "top": 1900.578125,
+        "bottom": 1986.078125,
+        "viewportTop": 185.578125,
+        "viewportBottom": 271.078125
+      },
+      "constraints": {
+        "top": 2309.875,
+        "bottom": 2918.875,
+        "viewportTop": 594.875,
+        "viewportBottom": 1203.875
+      },
+      "height": 900,
+      "scrollY": 1715,
+      "focus": "guided-title"
+    },
+    "keyboard": {
+      "heading": {
+        "top": 1379.578125,
+        "bottom": 1412.078125,
+        "viewportTop": 11.578125,
+        "viewportBottom": 44.078125
+      },
+      "jump": {
+        "top": 549.265625,
+        "bottom": 593.265625,
+        "viewportTop": -818.734375,
+        "viewportBottom": -774.734375
+      },
+      "task": {
+        "top": 1553.15625,
+        "bottom": 1638.65625,
+        "viewportTop": 185.15625,
+        "viewportBottom": 270.65625
+      },
+      "constraints": {
+        "top": 2326.15625,
+        "bottom": 2935.15625,
+        "viewportTop": 958.15625,
+        "viewportBottom": 1567.15625
+      },
+      "height": 900,
+      "scrollY": 1368,
+      "focus": "guided-title"
+    },
+    "case": "held-out-three-blocks",
+    "recipeInitiallyClosed": true,
+    "explicitHelpFocused": true,
+    "caseSwitchClosed": true,
+    "sourceAndPredictionPreserved": true
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "mastery-stable-compaction",
+    "cold": {
+      "heading": {
+        "top": 1992.578125,
+        "bottom": 2025.078125,
+        "viewportTop": 1992.578125,
+        "viewportBottom": 2025.078125
+      },
+      "jump": {
+        "top": 614.0625,
+        "bottom": 658.0625,
+        "viewportTop": 614.0625,
+        "viewportBottom": 658.0625
+      },
+      "task": {
+        "top": 2166.15625,
+        "bottom": 2251.65625,
+        "viewportTop": 2166.15625,
+        "viewportBottom": 2251.65625
+      },
+      "constraints": {
+        "top": 2575.453125,
+        "bottom": 3212.5,
+        "viewportTop": 2575.453125,
+        "viewportBottom": 3212.5
+      },
+      "height": 900,
+      "scrollY": 0,
+      "focus": ""
+    },
+    "flow": {
+      "task": {
+        "top": 2166.15625,
+        "bottom": 2251.65625,
+        "width": 288,
+        "height": 85.5
+      },
+      "prediction": {
+        "top": 3467.21875,
+        "bottom": 3539.21875,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3374.28125,
+        "bottom": 3458.421875,
+        "width": 288,
+        "height": 84.140625
+      },
+      "source": {
+        "top": 3752.59375,
+        "bottom": 4170.59375,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 4180.984375,
+        "bottom": 4224.984375,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 4327.71875,
+        "bottom": 4350.71875,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 3212.5,
+        "bottom": 3282.96875,
+        "width": 288,
+        "height": 70.46875
+      },
+      "recovery": null,
+      "taskText": "Select a block and predict its local ranks, preceding total and kept positions; run.",
+      "disclosure": false,
+      "selectedTask": "worked",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    "touch": {
+      "heading": {
+        "top": 1992.578125,
+        "bottom": 2025.078125,
+        "viewportTop": 11.578125,
+        "viewportBottom": 44.078125
+      },
+      "jump": {
+        "top": 614.0625,
+        "bottom": 658.0625,
+        "viewportTop": -1366.9375,
+        "viewportBottom": -1322.9375
+      },
+      "task": {
+        "top": 2166.15625,
+        "bottom": 2251.65625,
+        "viewportTop": 185.15625,
+        "viewportBottom": 270.65625
+      },
+      "constraints": {
+        "top": 2575.453125,
+        "bottom": 3212.5,
+        "viewportTop": 594.453125,
+        "viewportBottom": 1231.5
+      },
+      "height": 900,
+      "scrollY": 1981,
+      "focus": "guided-title"
+    },
+    "keyboard": {
+      "heading": {
+        "top": 1532.96875,
+        "bottom": 1565.46875,
+        "viewportTop": 11.96875,
+        "viewportBottom": 44.46875
+      },
+      "jump": {
+        "top": 614.0625,
+        "bottom": 658.0625,
+        "viewportTop": -906.9375,
+        "viewportBottom": -862.9375
+      },
+      "task": {
+        "top": 1706.546875,
+        "bottom": 1792.046875,
+        "viewportTop": 185.546875,
+        "viewportBottom": 271.046875
+      },
+      "constraints": {
+        "top": 2475.78125,
+        "bottom": 3112.828125,
+        "viewportTop": 954.78125,
+        "viewportBottom": 1591.828125
+      },
+      "height": 900,
+      "scrollY": 1521,
+      "focus": "guided-title"
+    },
+    "case": "held-out-empty-middle-block",
+    "recipeInitiallyClosed": true,
+    "explicitHelpFocused": true,
+    "caseSwitchClosed": true,
+    "sourceAndPredictionPreserved": true
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "mastery-hierarchical-reduction",
+    "cold": {
+      "heading": {
+        "top": 1559.0625,
+        "bottom": 1591.5625,
+        "viewportTop": 1559.0625,
+        "viewportBottom": 1591.5625
+      },
+      "jump": {
+        "top": 521.5625,
+        "bottom": 565.5625,
+        "viewportTop": 521.5625,
+        "viewportBottom": 565.5625
+      },
+      "task": {
+        "top": 1732.640625,
+        "bottom": 1789.640625,
+        "viewportTop": 1732.640625,
+        "viewportBottom": 1789.640625
+      },
+      "constraints": {
+        "top": 2085.390625,
+        "bottom": 2610.25,
+        "viewportTop": 2085.390625,
+        "viewportBottom": 2610.25
+      },
+      "height": 900,
+      "scrollY": 0,
+      "focus": ""
+    },
+    "flow": {
+      "task": {
+        "top": 1732.640625,
+        "bottom": 1789.640625,
+        "width": 358,
+        "height": 57
+      },
+      "prediction": {
+        "top": 2782.40625,
+        "bottom": 2854.40625,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 2717.515625,
+        "bottom": 2773.609375,
+        "width": 358,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 3043.5,
+        "bottom": 3461.5,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 3471.890625,
+        "bottom": 3515.890625,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3618.625,
+        "bottom": 3641.625,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 2610.25,
+        "bottom": 2654.25,
+        "width": 319.828125,
+        "height": 44
+      },
+      "recovery": null,
+      "taskText": "Select a block, predict its partial and the total, then run the worked program.",
+      "disclosure": false,
+      "selectedTask": "worked",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    "touch": {
+      "heading": {
+        "top": 1559.0625,
+        "bottom": 1591.5625,
+        "viewportTop": 12.0625,
+        "viewportBottom": 44.5625
+      },
+      "jump": {
+        "top": 521.5625,
+        "bottom": 565.5625,
+        "viewportTop": -1025.4375,
+        "viewportBottom": -981.4375
+      },
+      "task": {
+        "top": 1732.640625,
+        "bottom": 1789.640625,
+        "viewportTop": 185.640625,
+        "viewportBottom": 242.640625
+      },
+      "constraints": {
+        "top": 2085.390625,
+        "bottom": 2610.25,
+        "viewportTop": 538.390625,
+        "viewportBottom": 1063.25
+      },
+      "height": 900,
+      "scrollY": 1547,
+      "focus": "guided-title"
+    },
+    "keyboard": {
+      "heading": {
+        "top": 1267.734375,
+        "bottom": 1300.234375,
+        "viewportTop": 11.734375,
+        "viewportBottom": 44.234375
+      },
+      "jump": {
+        "top": 521.5625,
+        "bottom": 565.5625,
+        "viewportTop": -734.4375,
+        "viewportBottom": -690.4375
+      },
+      "task": {
+        "top": 1441.3125,
+        "bottom": 1498.3125,
+        "viewportTop": 185.3125,
+        "viewportBottom": 242.3125
+      },
+      "constraints": {
+        "top": 2101.671875,
+        "bottom": 2626.53125,
+        "viewportTop": 845.671875,
+        "viewportBottom": 1370.53125
+      },
+      "height": 900,
+      "scrollY": 1256,
+      "focus": "guided-title"
+    },
+    "case": "held-out-three-blocks",
+    "recipeInitiallyClosed": true,
+    "explicitHelpFocused": true,
+    "caseSwitchClosed": true,
+    "sourceAndPredictionPreserved": true
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "mastery-stable-compaction",
+    "cold": {
+      "heading": {
+        "top": 1731.796875,
+        "bottom": 1764.296875,
+        "viewportTop": 1731.796875,
+        "viewportBottom": 1764.296875
+      },
+      "jump": {
+        "top": 521.5625,
+        "bottom": 565.5625,
+        "viewportTop": 521.5625,
+        "viewportBottom": 565.5625
+      },
+      "task": {
+        "top": 1905.375,
+        "bottom": 1962.375,
+        "viewportTop": 1905.375,
+        "viewportBottom": 1962.375
+      },
+      "constraints": {
+        "top": 2258.125,
+        "bottom": 2782.984375,
+        "viewportTop": 2258.125,
+        "viewportBottom": 2782.984375
+      },
+      "height": 900,
+      "scrollY": 0,
+      "focus": ""
+    },
+    "flow": {
+      "task": {
+        "top": 1905.375,
+        "bottom": 1962.375,
+        "width": 358,
+        "height": 57
+      },
+      "prediction": {
+        "top": 2983.1875,
+        "bottom": 3055.1875,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 2918.296875,
+        "bottom": 2974.390625,
+        "width": 358,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 3194.40625,
+        "bottom": 3612.40625,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 3622.796875,
+        "bottom": 3666.796875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3769.53125,
+        "bottom": 3792.53125,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 2782.984375,
+        "bottom": 2826.984375,
+        "width": 319.828125,
+        "height": 44
+      },
+      "recovery": null,
+      "taskText": "Select a block and predict its local ranks, preceding total and kept positions; run.",
+      "disclosure": false,
+      "selectedTask": "worked",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    "touch": {
+      "heading": {
+        "top": 1731.796875,
+        "bottom": 1764.296875,
+        "viewportTop": 11.796875,
+        "viewportBottom": 44.296875
+      },
+      "jump": {
+        "top": 521.5625,
+        "bottom": 565.5625,
+        "viewportTop": -1198.4375,
+        "viewportBottom": -1154.4375
+      },
+      "task": {
+        "top": 1905.375,
+        "bottom": 1962.375,
+        "viewportTop": 185.375,
+        "viewportBottom": 242.375
+      },
+      "constraints": {
+        "top": 2258.125,
+        "bottom": 2782.984375,
+        "viewportTop": 538.125,
+        "viewportBottom": 1062.984375
+      },
+      "height": 900,
+      "scrollY": 1720,
+      "focus": "guided-title"
+    },
+    "keyboard": {
+      "heading": {
+        "top": 1356.328125,
+        "bottom": 1388.828125,
+        "viewportTop": 12.328125,
+        "viewportBottom": 44.828125
+      },
+      "jump": {
+        "top": 521.5625,
+        "bottom": 565.5625,
+        "viewportTop": -822.4375,
+        "viewportBottom": -778.4375
+      },
+      "task": {
+        "top": 1529.90625,
+        "bottom": 1586.90625,
+        "viewportTop": 185.90625,
+        "viewportBottom": 242.90625
+      },
+      "constraints": {
+        "top": 2162.21875,
+        "bottom": 2687.078125,
+        "viewportTop": 818.21875,
+        "viewportBottom": 1343.078125
+      },
+      "height": 900,
+      "scrollY": 1344,
+      "focus": "guided-title"
+    },
+    "case": "held-out-empty-middle-block",
+    "recipeInitiallyClosed": true,
+    "explicitHelpFocused": true,
+    "caseSwitchClosed": true,
+    "sourceAndPredictionPreserved": true
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "mastery-hierarchical-reduction",
+    "cold": {
+      "heading": {
+        "top": 1559.0625,
+        "bottom": 1591.5625,
+        "viewportTop": 1559.0625,
+        "viewportBottom": 1591.5625
+      },
+      "jump": {
+        "top": 521.5625,
+        "bottom": 565.5625,
+        "viewportTop": 521.5625,
+        "viewportBottom": 565.5625
+      },
+      "task": {
+        "top": 1732.640625,
+        "bottom": 1789.640625,
+        "viewportTop": 1732.640625,
+        "viewportBottom": 1789.640625
+      },
+      "constraints": {
+        "top": 2085.390625,
+        "bottom": 2610.25,
+        "viewportTop": 2085.390625,
+        "viewportBottom": 2610.25
+      },
+      "height": 900,
+      "scrollY": 0,
+      "focus": ""
+    },
+    "flow": {
+      "task": {
+        "top": 1732.640625,
+        "bottom": 1789.640625,
+        "width": 358,
+        "height": 57
+      },
+      "prediction": {
+        "top": 2782.40625,
+        "bottom": 2854.40625,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 2717.515625,
+        "bottom": 2773.609375,
+        "width": 358,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 3043.5,
+        "bottom": 3461.5,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 3471.890625,
+        "bottom": 3515.890625,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3618.625,
+        "bottom": 3641.625,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 2610.25,
+        "bottom": 2654.25,
+        "width": 319.828125,
+        "height": 44
+      },
+      "recovery": null,
+      "taskText": "Select a block, predict its partial and the total, then run the worked program.",
+      "disclosure": false,
+      "selectedTask": "worked",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    "touch": {
+      "heading": {
+        "top": 1559.0625,
+        "bottom": 1591.5625,
+        "viewportTop": 12.0625,
+        "viewportBottom": 44.5625
+      },
+      "jump": {
+        "top": 521.5625,
+        "bottom": 565.5625,
+        "viewportTop": -1025.4375,
+        "viewportBottom": -981.4375
+      },
+      "task": {
+        "top": 1732.640625,
+        "bottom": 1789.640625,
+        "viewportTop": 185.640625,
+        "viewportBottom": 242.640625
+      },
+      "constraints": {
+        "top": 2085.390625,
+        "bottom": 2610.25,
+        "viewportTop": 538.390625,
+        "viewportBottom": 1063.25
+      },
+      "height": 900,
+      "scrollY": 1547,
+      "focus": "guided-title"
+    },
+    "keyboard": {
+      "heading": {
+        "top": 1267.734375,
+        "bottom": 1300.234375,
+        "viewportTop": 11.734375,
+        "viewportBottom": 44.234375
+      },
+      "jump": {
+        "top": 521.5625,
+        "bottom": 565.5625,
+        "viewportTop": -734.4375,
+        "viewportBottom": -690.4375
+      },
+      "task": {
+        "top": 1441.3125,
+        "bottom": 1498.3125,
+        "viewportTop": 185.3125,
+        "viewportBottom": 242.3125
+      },
+      "constraints": {
+        "top": 2101.671875,
+        "bottom": 2626.53125,
+        "viewportTop": 845.671875,
+        "viewportBottom": 1370.53125
+      },
+      "height": 900,
+      "scrollY": 1256,
+      "focus": "guided-title"
+    },
+    "case": "held-out-three-blocks",
+    "recipeInitiallyClosed": true,
+    "explicitHelpFocused": true,
+    "caseSwitchClosed": true,
+    "sourceAndPredictionPreserved": true
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "mastery-stable-compaction",
+    "cold": {
+      "heading": {
+        "top": 1731.796875,
+        "bottom": 1764.296875,
+        "viewportTop": 1731.796875,
+        "viewportBottom": 1764.296875
+      },
+      "jump": {
+        "top": 521.5625,
+        "bottom": 565.5625,
+        "viewportTop": 521.5625,
+        "viewportBottom": 565.5625
+      },
+      "task": {
+        "top": 1905.375,
+        "bottom": 1962.375,
+        "viewportTop": 1905.375,
+        "viewportBottom": 1962.375
+      },
+      "constraints": {
+        "top": 2258.125,
+        "bottom": 2782.984375,
+        "viewportTop": 2258.125,
+        "viewportBottom": 2782.984375
+      },
+      "height": 900,
+      "scrollY": 0,
+      "focus": ""
+    },
+    "flow": {
+      "task": {
+        "top": 1905.375,
+        "bottom": 1962.375,
+        "width": 358,
+        "height": 57
+      },
+      "prediction": {
+        "top": 2983.1875,
+        "bottom": 3055.1875,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 2918.296875,
+        "bottom": 2974.390625,
+        "width": 358,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 3194.40625,
+        "bottom": 3612.40625,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 3622.796875,
+        "bottom": 3666.796875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3769.53125,
+        "bottom": 3792.53125,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 2782.984375,
+        "bottom": 2826.984375,
+        "width": 319.828125,
+        "height": 44
+      },
+      "recovery": null,
+      "taskText": "Select a block and predict its local ranks, preceding total and kept positions; run.",
+      "disclosure": false,
+      "selectedTask": "worked",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    "touch": {
+      "heading": {
+        "top": 1731.796875,
+        "bottom": 1764.296875,
+        "viewportTop": 11.796875,
+        "viewportBottom": 44.296875
+      },
+      "jump": {
+        "top": 521.5625,
+        "bottom": 565.5625,
+        "viewportTop": -1198.4375,
+        "viewportBottom": -1154.4375
+      },
+      "task": {
+        "top": 1905.375,
+        "bottom": 1962.375,
+        "viewportTop": 185.375,
+        "viewportBottom": 242.375
+      },
+      "constraints": {
+        "top": 2258.125,
+        "bottom": 2782.984375,
+        "viewportTop": 538.125,
+        "viewportBottom": 1062.984375
+      },
+      "height": 900,
+      "scrollY": 1720,
+      "focus": "guided-title"
+    },
+    "keyboard": {
+      "heading": {
+        "top": 1356.328125,
+        "bottom": 1388.828125,
+        "viewportTop": 12.328125,
+        "viewportBottom": 44.828125
+      },
+      "jump": {
+        "top": 521.5625,
+        "bottom": 565.5625,
+        "viewportTop": -822.4375,
+        "viewportBottom": -778.4375
+      },
+      "task": {
+        "top": 1529.90625,
+        "bottom": 1586.90625,
+        "viewportTop": 185.90625,
+        "viewportBottom": 242.90625
+      },
+      "constraints": {
+        "top": 2162.21875,
+        "bottom": 2687.078125,
+        "viewportTop": 818.21875,
+        "viewportBottom": 1343.078125
+      },
+      "height": 900,
+      "scrollY": 1344,
+      "focus": "guided-title"
+    },
+    "case": "held-out-empty-middle-block",
+    "recipeInitiallyClosed": true,
+    "explicitHelpFocused": true,
+    "caseSwitchClosed": true,
+    "sourceAndPredictionPreserved": true
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "original": {
+    "id": "a5a0d930dd8f6a4c41b3f333b3770b099131e45229c5747246358755f20701d2",
+    "commit": "2113a6af98a9361437a91136aa43f7fdf6b4e42a"
+  },
+  "updated": {
+    "id": "75111d2c015e8836c421c24473c3f7076e9819b9f092fe29e9cf5458bd3b2df8",
+    "commit": "3a18e0a1e46a513c15823054268ca835722d93cd"
+  },
+  "oldLinks": 5,
+  "navigated": [
+    "mastery-rectangular",
+    "mastery-adversarial",
+    "mastery-volume",
+    "mastery-scatter",
+    "mastery-block-choice",
+    "mastery-hierarchical-reduction",
+    "mastery-stable-compaction"
+  ],
+  "oldDraft": "\"\"\"Independent practice: fill the blank kernel body in the course task.\"\"\"\nfrom numba_cuda_mlir import cuda\nimport numpy as np\n\nN = 129\nWIDTH = 32\nOMIT_LAST_BLOCK = False\n\n@cuda.jit\ndef map_values(values, out, n):\n    # TODO: calculate your index, guard it, and write 3 * input - 2.\n    pass\n\ndef main():\n    if N < 1 or N > 160 or WIDTH not in (32, 64):\n        raise ValueError(\"Use length 1..160 and width 32 or 64.\")\n    blocks = (N + WIDTH - 1) // WIDTH\n    if OMIT_LAST_BLOCK:\n        if blocks < 2:\n            raise ValueError(\"Omission requires at least two blocks.\")\n        blocks -= 1\n    values = cuda.to_device(np.array([i % 11 - 5 for i in range(N)], dtype=np.int32))\n    out = cuda.to_device(np.full(N, -9999, dtype=np.int32))\n    map_values[blocks, WIDTH](values, out, N)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    print(\"shape =\", list(result.shape))\n    print(\"dtype =\", str(result.dtype))\n\nif __name__ == \"__main__\":\n    main()\n",
+  "masteryPrediction": "Mastery draft before updating",
+  "corePrediction": "Prediction saved on prior published release",
+  "oldOfflineBefore": true,
+  "updatedOfflineAfter": true,
+  "notebookExact": true
+}

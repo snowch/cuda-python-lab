@@ -1,0 +1,5 @@
+
+> cuda-python-lab@0.1.0 build
+> node scripts/build.mjs
+
+Built 17 core lessons and 5 independent practice labs in /tmp/138-old/dist/

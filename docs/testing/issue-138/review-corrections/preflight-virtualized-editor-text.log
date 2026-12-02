@@ -1,0 +1,61 @@
+✖ Cooperative cold entry has a compact visible task path, state-safe jump and opt-in recipes (1769.871249ms)
+ℹ Browser: 159.0.8154.6
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2338.251299
+
+✖ failing tests:
+
+test at tests/mastery-cooperative-layout.test.mjs:19:1
+✖ Cooperative cold entry has a compact visible task path, state-safe jump and opt-in recipes (1769.871249ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  ... Skipped lines
+  
+    '1\n' +
+      '2\n' +
+      '3\n' +
+      '4\n' +
+      '5\n' +
+  ...
+      '36\n' +
+  -   '37\n' +
+  -   '38\n' +
+  -   '39\n' +
+  -   '40\n' +
+      '⌄\n' +
+      '⌄\n' +
+      '⌄\n' +
+      '⌄\n' +
+  -   '⌄\n' +
+      '"""Independent practice: fill the blank kernel body in the course task."""\n' +
+      'from numba_cuda_mlir import cuda\n' +
+      'from numba_cuda_mlir.types import int32\n' +
+      'import numpy as np\n' +
+      '\n' +
+  ...
+      '\n' +
+  +   '\n'
+  -   '\n' +
+  -   '\n' +
+  -   'if __name__ == "__main__":\n' +
+  -   '    main()\n' +
+  -   '\n' +
+  -   '\n' +
+  -   '# My independent draft'
+  
+      at TestContext.<anonymous> (file:///workspace/cuda-90/tests/mastery-cooperative-layout.test.mjs:68:95)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n⌄\n⌄\n⌄\n⌄\n"""Independent practice: fill the blank kernel body in the course task."""\nfrom numba_cuda_mlir import cuda\nfrom numba_cuda_mlir.types import int32\nimport numpy as np\n\n\nINPUT = [0,-2,3,7,4,0,-1,8,9]\n\n\n\n\n@cuda.jit\ndef block_sum(values, partials, n):\n    pass\n\n\n@cuda.jit\ndef combine(partials, out, count):\n    pass\n\n\ndef main():\n    n = len(INPUT)\n    if n == 0:\n        raise ValueError("Choose a nonempty input.")\n    blocks = (n + 3) // 4\n    values = cuda.to_device(np.array(INPUT, dtype=np.int32))\n    partials = cuda.to_device(np.full(blocks, -9999, dtype=np.int32))\n    out = cuda.to_device(np.full(1, -9999, dtype=np.int32))\n    block_sum[blocks, 4](values, partials, n)\n    combine[1, 1](partials, out, blocks)\n    p = partials.copy_to_host()\n    result = out.copy_to_host()\n    print("partials =", p.tolist())\n    print("partials_shape =", list(p.shape))\n    print("partials_dtype =", str(p.dtype))\n    print("out =", result.tolist())\n    print("shape =", list(result.shape))\n    print("dtype =", str(result.dtype))\n\n\n\n',
+    expected: '1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n26\n27\n28\n29\n30\n31\n32\n33\n34\n35\n36\n37\n38\n39\n40\n⌄\n⌄\n⌄\n⌄\n⌄\n"""Independent practice: fill the blank kernel body in the course task."""\nfrom numba_cuda_mlir import cuda\nfrom numba_cuda_mlir.types import int32\nimport numpy as np\n\n\nINPUT = [0,-2,3,7,4,0,-1,8,9]\n\n\n\n\n@cuda.jit\ndef block_sum(values, partials, n):\n    pass\n\n\n@cuda.jit\ndef combine(partials, out, count):\n    pass\n\n\ndef main():\n    n = len(INPUT)\n    if n == 0:\n        raise ValueError("Choose a nonempty input.")\n    blocks = (n + 3) // 4\n    values = cuda.to_device(np.array(INPUT, dtype=np.int32))\n    partials = cuda.to_device(np.full(blocks, -9999, dtype=np.int32))\n    out = cuda.to_device(np.full(1, -9999, dtype=np.int32))\n    block_sum[blocks, 4](values, partials, n)\n    combine[1, 1](partials, out, blocks)\n    p = partials.copy_to_host()\n    result = out.copy_to_host()\n    print("partials =", p.tolist())\n    print("partials_shape =", list(p.shape))\n    print("partials_dtype =", str(p.dtype))\n    print("out =", result.tolist())\n    print("shape =", list(result.shape))\n    print("dtype =", str(result.dtype))\n\n\n\n\nif __name__ == "__main__":\n    main()\n\n\n# My independent draft',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

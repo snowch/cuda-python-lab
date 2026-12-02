@@ -26,6 +26,8 @@ export const edits = {
   masteryPoison: ["out = cuda.to_device(np.zeros(n, dtype=np.int32))", "out = cuda.to_device(np.full(n, -9999, dtype=np.int32))"],
   masterySlice: ["z < depth:", "z < depth - 1:"],
   masterySkip: ["if i < n:", "if i < n and i != 1:"],
+  masteryCombine: ["for j in range(count):", "for j in range(1):"],
+  masteryFixup: ["if i < n:\n        offset = 0", "if i < n and block == 0:\n        offset = 0"],
   masteryOmit: ["OMIT_LAST_BLOCK = False", "OMIT_LAST_BLOCK = True"],
   masteryOverlap: ["stride = cuda.gridDim.x * cuda.blockDim.x", "stride = cuda.blockDim.x"],
   bypass: ['if use_temp:', 'if False:'],
@@ -80,6 +82,18 @@ export const guides = {
     phase(2,'compare','compare-64','Compare width 64','Check the different launch and same values.',{instruction:'Run the supplied 64-thread case. Predict what changes compared with width 32.'}),
     phase(2,'omit','omit-final-block','Omit a covering block','Find the first unwritten sentinel.',{instruction:'Set OMIT_LAST_BLOCK = True and predict the first missing index. Run; then restore False.',after:['masteryOmit'],anchor:'OMIT_LAST_BLOCK ='}),
     phase(3,'held','held-out-129','Choose a width and write the map','Check the exact independent output and launch.',{instruction:'Choose WIDTH 32 or 64 for N=129, predict the covering grid and fill the blank map kernel.'}),
+  ],
+  'mastery-hierarchical-reduction':[
+    phase(1,'worked','worked','Predict both partials and the total','Check partials and out in Console.',{instruction:'Select a block, predict its partial and the total, then run the worked program.'}),
+    phase(2,'partial','first-partial-only','Combine only the first partial','The partials are unchanged; the total is incomplete.',{instruction:'In combine, change range(count) to range(1). Predict the final value, then run.',after:['masteryCombine'],anchor:'for j in range(count)'}),
+    phase(3,'three','held-out-three-blocks','Write two kernels for three blocks','Check all three partials and the final value.',{instruction:'Fill block_sum and combine for nine values. Predict the partial block and sum before Run.'}),
+    phase(3,'one','held-out-one','Write two kernels for one value','Explain why padding still permits every barrier.',{instruction:'Fill both kernels for the one-value input. Predict the three padding slots and final value.'}),
+  ],
+  'mastery-stable-compaction':[
+    phase(1,'worked','worked','Predict local and global ranks','Check local, totals, prefix and out.',{instruction:'Select a block and predict its local ranks, preceding total and kept positions; run.'}),
+    phase(2,'fixup','skip-later-blocks','Omit later-block fixup','Find the poisoned ranks and missing kept values.',{instruction:'In fixup only, change if i < n: to if i < n and block == 0:. Predict and run.',after:['masteryFixup'],anchor:'offset = 0'}),
+    phase(3,'empty','held-out-empty-middle-block','Write stable compaction for an empty middle block','Check that later ranks include preceding totals.',{instruction:'Fill all three kernels. Predict the zero middle total, later prefix and retained input order.'}),
+    phase(3,'discard','held-out-all-discarded','Write stable compaction when nothing is kept','Check all ranks and the untouched capacity buffer.',{instruction:'Fill all three kernels for all-zero flags. Predict the local ranks, totals, prefix and capacity buffer.'}),
   ],
   'first-value': [
     phase(1,'copy','one','Find the device copy','Read the argument to cuda.to_device in main().',{...read,anchor:'cuda.to_device(out_host)'}),
