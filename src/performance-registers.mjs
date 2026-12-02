@@ -1,9 +1,9 @@
 const direct=['    i = cuda.grid(1)','    if i < n:','        a = values[4*i]','        b = values[4*i+1]','        c = values[4*i+2]','        d = values[4*i+3]','        out[i] = a + b + c + d'].join('\n');
 export default {
  lab:'registers',kernel:'combine',block:8,launches:1,
- summary:'Follow live values and compare two equivalent sums before inspecting virtual PTX registers.',
+ summary:'Follow live values and compare two equivalent sums before inspecting the compiler’s intermediate instructions.',
  intro:[
-  'A register holds a value private to a thread. A value is live from definition until its last use. In a + b, both inputs must be available together. A compiler can reuse an expired value’s register. A spill stores a value in thread-private local memory and reloads it later; that memory is not shared memory or on-chip registers.',
+  'A register holds a value private to a thread. A value is live from definition until its last use. In a + b, both inputs must be available together. A compiler can reuse an expired value’s register. A spill stores a value in thread-private local memory and reloads it later; that memory is not shared memory or on-chip registers. PTX is the compiler’s intermediate instruction representation; its virtual register names are not physical register allocations.',
   'Assume 64 register slots, four threads per teaching group and at most four groups. Four registers per thread need 16 slots per group. A real warp has 32 lanes; the model ignores other limits and allocation granularity. In the two-slot example each named value is read only at its last use. Three live values need another location; a compiler might instead recompute or change the schedule.'
  ],
  heading:'Follow the live values and resource budget',

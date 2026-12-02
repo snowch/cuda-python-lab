@@ -33,6 +33,11 @@ export const edits = {
   architectureWarpMinus: ['out[i] = y + values[3*n+i]', 'out[i] = y - values[3*n+i]'],
   architectureCacheMinus: ['out[i] = a + b', 'out[i] = a - b'],
   architectureMixedMinus: ['out[i] = a[i] + b[i]', 'out[i] = a[i] - b[i]'],
+  perfRegisterMinus:['out[i] = left + right','out[i] = left - right'],
+  perfPredicate:['VALUES = [3,0,7,2]','VALUES = [3,1,7,2]'],
+  perfPrimitiveMinus:['total = total + values[i]','total = total - values[i]'],
+  perfFactor:['out[i] = 2 * values[i] + 1','out[i] = 3 * values[i] + 1'],
+  perfZero:['x = 2.0 * x + 1.0','x = 2.0 * x + 0.0'],
   bypass: ['if use_temp:', 'if False:'],
 };
 
@@ -55,6 +60,31 @@ function phase(step, id, fixture, title, evidence, options = {}) {
 }
 const read = {kind:'reason'};
 export const guides = {
+  'mastery-registers':[
+    phase(1,'chain','chain','Predict chain sums','Compare all three values.',{instruction:'Predict all tuple sums, then Run.'}),
+    phase(1,'pairs','independent','Compare independent pair sums','Same values do not establish instruction scheduling.',{instruction:'Predict the same sums; compare compiled PTX after Run.'}),
+    phase(2,'minus','subtract','Subtract the right pair','Check each differing value.',{instruction:'Change left + right to left - right. Predict and Run.',after:['perfRegisterMinus'],anchor:'out[i] = left + right'}),
+    phase(3,'held','held-out','Write the guarded sum','Check all five distinct tuples.',{instruction:'Fill the blank kernel and predict all five sums.'})
+  ],
+  'mastery-primitives':[
+    phase(1,'all','all','Predict sum and count','This reference is not a ballot.',{instruction:'With mask 15, predict sum and positive count, then Run.'}),
+    phase(1,'partial','partial','Compare three participating lanes','Mask 7 excludes lane 3.',{instruction:'Predict sum and count under mask 7, then Run.'}),
+    phase(2,'predicate','predicate','Change one predicate','Compare with model ballot separately.',{instruction:'Change VALUES from [3,0,7,2] to [3,1,7,2]. Predict sum and count, then Run.',after:['perfPredicate'],anchor:'VALUES ='}),
+    phase(2,'minus','subtract','Subtract selected values','Inspect the wrong sum, then restore addition.',{instruction:'Change total + values[i] to total - values[i]. Predict and Run.',after:['perfPrimitiveMinus'],anchor:'total = total +'}),
+    phase(3,'held','held-out','Write a bounded masked aggregate','Check the sum and count on the unseen mask.',{instruction:'Fill the blank single-thread aggregate. Predict both outputs.'})
+  ],
+  'mastery-streams':[
+    phase(1,'ab','a-then-b','Transform A then B','Compare concatenated results.',{instruction:'Predict all six values, then Run.'}),
+    phase(1,'ba','b-then-a','Compare B then A','Same result, not evidence of overlapping work.',{instruction:'Predict A then B concatenation after reversed launch order.'}),
+    phase(2,'factor','wrong-factor','Change the transform factor','Compare the differing values.',{instruction:'Change 2 * values[i] to 3 * values[i]. Predict and Run.',after:['perfFactor'],anchor:'out[i] = 2 *'}),
+    phase(3,'held','held-out','Write the transform for two arrays','Check all eight values.',{instruction:'Fill the blank guarded transform for both arrays.'})
+  ],
+  'mastery-roofline':[
+    phase(1,'four','four','Predict four updates','Compare the entire array and algorithmic work.',{instruction:'Predict all four outputs using the recurrence, then Run.'}),
+    phase(1,'eight','eight','Compare eight updates','Do not infer throughput from browser elapsed time.',{instruction:'Predict the four outputs after eight updates.'}),
+    phase(2,'zero','wrong-add','Remove the added constant','Compare the differing recurrence.',{instruction:'Change + 1.0 to + 0.0 in the recurrence. Predict and Run.',after:['perfZero'],anchor:'x = 2.0 * x + 1.0'}),
+    phase(3,'held','held-out','Write the guarded recurrence','Compare all five outputs and inspect PTX.',{instruction:'Fill the blank recurrence for five updates. Predict the full array.'})
+  ],
   'mastery-warp-eligibility':[
     phase(1,'chain','chain','Predict the chain sum','Compare every integer output, not timing.',{instruction:'Predict all three sums in Chain, then run.'}),
     phase(1,'tree','tree','Compare the tree sum','Check the same full output; inspect PTX before instruction claims.',{instruction:'Predict the same sums in Tree. Run and compare.'}),
