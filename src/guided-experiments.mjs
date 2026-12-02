@@ -122,7 +122,7 @@ export const guides = {
   precision: [
     phase(1,'round','near','Observe float32 rounding','Compare both outputs with the exact sum of one.'),
     phase(2,'regroup','near','Change the grouping','Identify which thread’s output changes.',{after:['regroup']}),
-    phase(3,'small','small','Check the original grouping','Check the first addition in the source as well as both outputs.'),
+    phase(3,'small','small','Check the original grouping','Check the first addition in the source as well as both outputs.',{instruction:'Choose Smaller integers, restore the starter and predict both outputs before Run.'}),
   ],
   'sync-debug': [
     phase(1,'full','full','Read from a full block','Record out[6] and identify its producer.',{instruction:'Run 8 outputs · two full blocks. Follow the shared read that supplies out[6].'}),

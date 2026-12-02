@@ -420,7 +420,7 @@ export const lessons = {
     exercise: [
       "Run Near the precision limit. Thread 0 starts with 16,777,216 and Thread 1 starts with 8,388,608. Both add 1 and then subtract their starting value. Compare the two outputs.",
       "In the kernel, change a[i] + b[i] to a[i] + c[i] and first + c[i] to first + b[i]. Rerun and explain why only one result changes.",
-      "Run Smaller integers with the starter. Check whether the original grouping preserves 1 for both values.",
+      "Choose Smaller integers, then use Editor tools → Restore starter. Check whether the original grouping preserves 1 for both values.",
     ],
     explain: "The first two elements of a are 16,777,216 and 8,388,608. The exact sum is 1 for both threads. At the larger input, the original grouping rounds away the 1 before cancellation. Canceling a and c first preserves the 1 in this example. Changing an addition order can change its rounded result, and which order is more accurate depends on the inputs.",
     native: "In a new notebook cell, compare np.float64(16777216) + 1 - 16777216 with the first float32 output. The extra precision lets the CPU calculation retain 1.",
