@@ -22,6 +22,7 @@ const labels={
   slotsPerGroup:"Slots per group",residentGroups:"Resident groups",unusedSlots:"Unused slots",
   peakLive:"Peak live values",extraLocations:"Extra locations needed",
   startTick:"Start (ticks)",endTick:"End (ticks)",reuseAAtTick5:"Reuse A at tick 5?",
+  positiveCount:"Positive count",producerReadyTick:"Producer ready (ticks)",consumerStartTick:"Consumer starts (ticks)",dependencySatisfied:"Dependency satisfied?",
   samplesMs:"Samples (ms)",medianMs:"Median (ms)",minMs:"Minimum (ms)",maxMs:"Maximum (ms)",
   flops:"FLOPs",usefulBytes:"Useful bytes",intensityFLOPPerByte:"Intensity (FLOP/byte)",
   bandwidthGBPerS:"Bandwidth (GB/s)",peakGFLOPPerS:"Compute peak (GFLOP/s)",ridgeFLOPPerByte:"Ridge (FLOP/byte)",
