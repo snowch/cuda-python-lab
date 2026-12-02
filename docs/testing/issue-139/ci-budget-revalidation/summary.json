@@ -1,0 +1,153 @@
+{
+  "old_build": "33bc409ab70da01686340482932dd4e8a3e05ad2ddc884d3546b75cd798f49af",
+  "new_build": "cf04cef18f469851c00a07d3b6bb4d69a2aeb18e1ad03cac7f6693adb9046136",
+  "manifest_diff_paths": [
+    "index.html"
+  ],
+  "exact_test_bodies_preserved": true,
+  "fixture_only_import_export_change": true,
+  "scenarios": {
+    "foreground-body": {
+      "browser": "159.0.8154.6",
+      "native": false,
+      "completion_ms": 18180,
+      "verified_bytes": 57706791,
+      "cache_entries": 167,
+      "offline_prediction": "Saved learner work foreground-body",
+      "offline_release": "cf04cef18f469851c00a07d3b6bb4d69a2aeb18e1ad03cac7f6693adb9046136",
+      "first_pause": {
+        "t": 16296,
+        "status": "Download paused",
+        "reason": "No new file bytes arrived for 15 seconds. Verified files are kept; resume the download.",
+        "progress": "1.2 MB of 57.7 MB verified",
+        "action": "Resume download in this tab"
+      }
+    },
+    "foreground-disconnect": {
+      "browser": "159.0.8154.6",
+      "native": false,
+      "completion_ms": 3101,
+      "verified_bytes": 57706791,
+      "cache_entries": 167,
+      "offline_prediction": "Saved learner work foreground-disconnect",
+      "offline_release": "cf04cef18f469851c00a07d3b6bb4d69a2aeb18e1ad03cac7f6693adb9046136",
+      "first_pause": {
+        "t": 1207,
+        "status": "Download paused",
+        "reason": "Connection interrupted. Verified files are kept; reconnect and resume.",
+        "progress": "1.2 MB of 57.7 MB verified",
+        "action": "Resume download in this tab"
+      }
+    },
+    "foreground-hash": {
+      "browser": "159.0.8154.6",
+      "native": false,
+      "completion_ms": 3638,
+      "verified_bytes": 57706791,
+      "cache_entries": 167,
+      "offline_prediction": "Saved learner work foreground-hash",
+      "offline_release": "cf04cef18f469851c00a07d3b6bb4d69a2aeb18e1ad03cac7f6693adb9046136",
+      "first_pause": {
+        "t": 1178,
+        "status": "Download paused",
+        "reason": "A downloaded file did not match the release. Retry after deployment finishes.",
+        "progress": "1.2 MB of 57.7 MB verified",
+        "action": "Resume download in this tab"
+      }
+    },
+    "foreground-headers": {
+      "browser": "159.0.8154.6",
+      "native": false,
+      "completion_ms": 18572,
+      "verified_bytes": 57706791,
+      "cache_entries": 167,
+      "offline_prediction": "Saved learner work foreground-headers",
+      "offline_release": "cf04cef18f469851c00a07d3b6bb4d69a2aeb18e1ad03cac7f6693adb9046136",
+      "first_pause": {
+        "t": 16691,
+        "status": "Download paused",
+        "reason": "No new file bytes arrived for 15 seconds. Verified files are kept; resume the download.",
+        "progress": "1.2 MB of 57.7 MB verified",
+        "action": "Resume download in this tab"
+      }
+    },
+    "native-slow": {
+      "browser": "159.0.8154.6",
+      "native": true,
+      "completion_ms": 38549,
+      "verified_bytes": 57706791,
+      "cache_entries": 167,
+      "offline_prediction": "Saved learner work native-slow",
+      "offline_release": "cf04cef18f469851c00a07d3b6bb4d69a2aeb18e1ad03cac7f6693adb9046136",
+      "first_pause": null
+    },
+    "native-stall-reopen": {
+      "browser": "159.0.8154.6",
+      "native": true,
+      "completion_ms": 58557,
+      "verified_bytes": 57706791,
+      "cache_entries": 167,
+      "offline_prediction": "Saved learner work native-stall-reopen",
+      "offline_release": "cf04cef18f469851c00a07d3b6bb4d69a2aeb18e1ad03cac7f6693adb9046136",
+      "first_pause": {
+        "t": 21947,
+        "status": "Download paused",
+        "reason": "No new download bytes arrived for 20 seconds. Verified files are kept; resume in this tab.",
+        "progress": "1.4 MB of 57.7 MB verified",
+        "action": "Resume download in this tab"
+      }
+    },
+    "orphan-native-record": {
+      "browser": "159.0.8154.6",
+      "native": true,
+      "completion_ms": 3494,
+      "verified_bytes": 57706791,
+      "cache_entries": 167,
+      "offline_prediction": "Saved learner work orphan-native-record",
+      "offline_release": "cf04cef18f469851c00a07d3b6bb4d69a2aeb18e1ad03cac7f6693adb9046136",
+      "first_pause": null
+    },
+    "quota": {
+      "browser": "159.0.8154.6",
+      "native": false,
+      "completion_ms": 3061,
+      "verified_bytes": 57706791,
+      "cache_entries": 167,
+      "offline_prediction": "Saved learner work quota",
+      "offline_release": "cf04cef18f469851c00a07d3b6bb4d69a2aeb18e1ad03cac7f6693adb9046136",
+      "first_pause": {
+        "t": 1182,
+        "status": "Download paused",
+        "reason": "Browser storage is full. Free space and resume the download.",
+        "progress": "1.2 MB of 57.7 MB verified",
+        "action": "Resume download in this tab"
+      }
+    },
+    "slow-foreground": {
+      "browser": "159.0.8154.6",
+      "native": false,
+      "completion_ms": 37197,
+      "verified_bytes": 57706791,
+      "cache_entries": 167,
+      "offline_prediction": "Saved learner work slow-foreground",
+      "offline_release": "cf04cef18f469851c00a07d3b6bb4d69a2aeb18e1ad03cac7f6693adb9046136",
+      "first_pause": null
+    },
+    "stale-native-record": {
+      "browser": "159.0.8154.6",
+      "native": true,
+      "completion_ms": 4576,
+      "verified_bytes": 57706791,
+      "cache_entries": 167,
+      "offline_prediction": "Saved learner work stale-native-record",
+      "offline_release": "cf04cef18f469851c00a07d3b6bb4d69a2aeb18e1ad03cac7f6693adb9046136",
+      "first_pause": {
+        "t": 2191,
+        "status": "Download paused",
+        "reason": "The browser download is no longer available. Verified files are kept; resume in this tab.",
+        "progress": "1.4 MB of 57.7 MB verified",
+        "action": "Resume download in this tab"
+      }
+    }
+  }
+}
