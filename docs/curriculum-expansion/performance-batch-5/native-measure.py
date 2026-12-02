@@ -16,11 +16,9 @@ from numba import cuda
 @cuda.jit
 def chain(values, out):
     i = cuda.grid(1)
-    if i < values.size:
+    if i < out.size:
         j = 4 * i
-        # Use out.size below for actual row bound, not input size.
-        if i < out.size:
-            out[i] = ((values[j] + values[j+1]) + values[j+2]) + values[j+3]
+        out[i] = ((values[j] + values[j+1]) + values[j+2]) + values[j+3]
 
 
 @cuda.jit
