@@ -1,0 +1,14 @@
+✔ the bare homepage orients visitors and the start link preserves saved lesson work (1484.758472ms)
+ℹ Browser: 156.0.8078.79
+✔ all lesson topic references and shared ending components are present (6253.70061ms)
+ℹ Browser: 156.0.8078.79
+✔ completion survives stale snapshots and concurrent edits in another tab (5724.01443ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13981.279527

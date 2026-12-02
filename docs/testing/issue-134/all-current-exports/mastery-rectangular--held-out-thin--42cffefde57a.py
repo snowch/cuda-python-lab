@@ -1,0 +1,33 @@
+"""Worked program: one thread owns one cell of a rectangular output.
+Read the chapter in README.md before changing the launch or kernel.
+"""
+from numba_cuda_mlir import cuda
+import numpy as np
+
+INPUT = [[0,-7,2]]
+
+
+@cuda.jit
+def kernel(values, out, rows, cols):
+    x, y = cuda.grid(2)
+    if x < cols and y < rows:
+        out[y, x] = values[y, x] + y * 10 + x
+
+def main():
+    host = np.array(INPUT, dtype=np.int32)
+    rows, cols = host.shape
+    if rows == 0 or cols == 0:
+        raise ValueError("Choose a nonempty rectangular matrix.")
+    threads = (2, 2)
+    blocks = ((cols + 1) // 2, (rows + 1) // 2)
+    values = cuda.to_device(host)
+    out = cuda.to_device(np.full((rows, cols), -9999, dtype=np.int32))
+    kernel[blocks, threads](values, out, rows, cols)
+    result = out.copy_to_host()
+    print("out =", result.tolist())
+    print("shape =", list(result.shape))
+    print("dtype =", str(result.dtype))
+
+
+if __name__ == "__main__":
+    main()

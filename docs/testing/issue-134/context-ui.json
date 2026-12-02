@@ -1,0 +1,20 @@
+[
+  {
+    "outline": "Part 1 independent practice\n\nAfter the core lessons, write and test your own kernels. Each case keeps its own full program.\n\nOwn a rectangular output cell\n\nChoose a launch, guard both axes, then write an independent kernel for a different rectangle.\n\nDesign a test that exposes a missing write\n\nCompare values, launch coverage and a separate atomic visit-count experiment.",
+    "routes": 19
+  },
+  {
+    "slug": "mastery-rectangular",
+    "challenge": "2",
+    "task": "Independent submission\n\nImplement out[row, col] = values[row, col] + 10 × row + col. Use cuda.grid(2) to choose column and row.\n\nKeep the supplied signatures, host and input. The starter has blank kernel bodies. Use the allowed patterns below. The reproducible case is visible in this client-side exercise; its checks are not hidden or tamper-proof.",
+    "modelHidden": true,
+    "hintHidden": true
+  },
+  {
+    "slug": "mastery-adversarial",
+    "challenge": "4",
+    "task": "Independent submission\n\nImplement a guarded doubling kernel and a separate atomic visit-count kernel. Each valid output has one writer. Count each index once using a grid-stride loop.\n\nKeep the supplied signatures, host and input. The starter has blank kernel bodies. Use the allowed patterns below. The reproducible case is visible in this client-side exercise; its checks are not hidden or tamper-proof.",
+    "modelHidden": true,
+    "hintHidden": true
+  }
+]
