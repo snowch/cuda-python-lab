@@ -1,0 +1,17 @@
+492730b5432fb4c70467798149747da6e1a45c2e
+26fb8ca74a2e9fa972120aec862a71a7e3c11cfc
+v24.22.3
+Python 3.12.14
+11.19.1
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+Wed Dec  2 12:03:50 UTC 2026
+## HEAD (no branch)
+?? node_modules
+ffd37989735d39e8ff3934dc1910664f8c06cabd9d06e396a06b8730571523e3  docs/curriculum-expansion/architecture-batch-4/browser.test.mjs
+1c8c33566cbcd43c98f7b753455c045e7f6aea93f7a868f9b38959597f9cde0f  docs/curriculum-expansion/architecture-batch-4/cache.mjs
+394deb7752e1462df8777f59f4b84c12b590b7cda95c7c45213b093715bb9267  docs/curriculum-expansion/architecture-batch-4/chapters.mjs
+bef9cc6338a184df1ea0d66e81f3e5b0c42f863c2d5f55d3ffba1033595dac11  docs/curriculum-expansion/architecture-batch-4/mixed.mjs
+d7db7f89e34dac385deb48251645a353fa56f91fef3fa91a2b806e28390fb1bb  docs/curriculum-expansion/architecture-batch-4/model-ui.test.mjs
+42b89ce5729dfe2af7c3c4dd88cac93adfb53fcdab2b50d026c48692f77a7e24  docs/curriculum-expansion/architecture-batch-4/model.test.mjs
+98b77379eed8e126865fa0944d349decb458789c0604170925aa1dd84f6956ab  docs/curriculum-expansion/architecture-batch-4/warp.mjs
+640cf15e83dd202e0540a6004dcfafd8d1bdd307da77ad1273a3b88f2047300b  docs/curriculum-expansion/architecture-batch-4/README.md

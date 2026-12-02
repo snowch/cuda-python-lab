@@ -1,0 +1,24 @@
+✖ E141 staged programs: actual WASM, independent correctness and FP16 probe (3.258678ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 347.122869
+
+✖ failing tests:
+
+test at docs/curriculum-expansion/architecture-batch-4/browser.test.mjs:44:1
+✖ E141 staged programs: actual WASM, independent correctness and FP16 probe (3.258678ms)
+  Error: EEXIST: file already exists, mkdir '/tmp/141-execution-a/runs'
+      at async mkdir (node:internal/fs/promises:1571:10)
+      at async TestContext.<anonymous> (file:///workspace/cuda141-a/docs/curriculum-expansion/architecture-batch-4/browser.test.mjs:45:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    errno: -17,
+    code: 'EEXIST',
+    syscall: 'mkdir',
+    path: '/tmp/141-execution-a/runs'
+  }
