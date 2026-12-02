@@ -28,9 +28,42 @@ export function mountModel(root,lab){
  const next=button(controls,"Next",()=>{index=Math.min(rows.length-1,index+1);render();});
  button(controls,"Reset",()=>{index=-1;render();});
  const status=el("p","",root);status.setAttribute("role","status");
- const table=el("table",undefined,root);table.style.width="100%";table.style.tableLayout="fixed";
+ const tileView=el("div",undefined,root);tileView.setAttribute("aria-label","MMA tile coordinates");tileView.hidden=true;
+ const table=el("table",undefined,root);table.dataset.modelSummary="true";table.style.width="100%";table.style.tableLayout="fixed";
  const caption=el("caption","",table),body=el("tbody",undefined,table);
  const format=v=>v===null?"None":typeof v==="boolean"?(v?"Yes":"No"):Array.isArray(v)?v.map(format).join(", "):typeof v==="number"?String(Number(v.toFixed(6))):String(v);
+ function renderTile(tile){
+   tileView.replaceChildren();tileView.hidden=!tile;
+   if(!tile)return;
+   const {a,b,k,before,after}=tile;
+   el("p","k = "+k+". * marks selected operand cells; → marks the accumulator coordinate traced below.",tileView);
+   const grid=el("div",undefined,tileView);
+   Object.assign(grid.style,{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,130px),1fr))",gap:"8px"});
+   function matrixTable(name,values,selected,mark){
+     const t=el("table",undefined,grid);Object.assign(t.style,{width:"100%",tableLayout:"fixed",borderCollapse:"collapse",fontSize:"0.875rem"});
+     el("caption",name,t);const head=el("thead",undefined,t),hr=el("tr",undefined,head);
+     el("th","r/c",hr);
+     values[0].forEach((_,j)=>{const th=el("th",String(j),hr);th.scope="col";});
+     const tb=el("tbody",undefined,t);
+     values.forEach((row,i)=>{
+       const tr=el("tr",undefined,tb),th=el("th",String(i),tr);th.scope="row";
+       row.forEach((v,j)=>{
+         const active=selected(i,j),td=el("td",format(v)+(active?" "+mark:""),tr);
+         td.dataset.coordinate=i+","+j;
+         td.dataset.value=String(v);
+         td.dataset.selected=String(active);
+         Object.assign(td.style,{border:"1px solid currentColor",padding:"3px",textAlign:"center",overflowWrap:"anywhere"});
+         if(active){td.style.fontWeight="bold";td.style.outline="2px solid currentColor";td.style.outlineOffset="-2px";}
+         td.setAttribute("aria-label",name+"["+i+","+j+"] = "+v+(active?", selected":""));
+       });
+     });
+   }
+   matrixTable("A",a,(_i,j)=>j===k,"*");
+   matrixTable("B",b,(i,_j)=>i===k,"*");
+   matrixTable("Prior D",before,(i,j)=>i===0&&j===0,"→");
+   matrixTable("Updated D",after,(i,j)=>i===0&&j===0,"→");
+   el("p","D[0,0]: "+before[0][0]+" + A[0,"+k+"] ("+a[0][k]+") × B["+k+",0] ("+b[k][0]+") = "+after[0][0]+". Every output cell updates using its row and column.",tileView);
+ }
  function render(){
    buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===scenario)));
    prev.setAttribute("aria-disabled",String(index<0));next.setAttribute("aria-disabled",String(index===rows.length-1));
@@ -38,8 +71,10 @@ export function mountModel(root,lab){
    status.textContent=index<0?"Before first step. Make your prediction.":"Step "+(index+1)+" of "+rows.length;
    caption.textContent=c.scenarios[scenario].label;
    body.replaceChildren();
+   renderTile(index<0?null:rows[index].tile);
    if(index<0){const row=el("tr",undefined,body);el("td","No row revealed yet.",row);return;}
    for(const [key,v] of Object.entries(rows[index])){
+     if(key==="tile")continue;
      const row=el("tr",undefined,body),th=el("th",key,row);th.scope="row";th.style.overflowWrap="anywhere";
      const td=el("td",format(v),row);td.style.overflowWrap="anywhere";
    }
