@@ -132,6 +132,11 @@ test('Lessons 15–17 execute safe authored and held-out programs with current-s
       if(probe){
         const probeSource=py+'\nprint("shape =", list(actual.shape))\nprint("dtype =", actual.dtype)\n';
         await edit(probeSource);
+        if(sample){
+          await id("run-status").filter({hasText:"Previous run shown"}).waitFor();
+          assert.equal(await id(slug+"-model").isVisible(),false);
+          await capture(label+"-stale",output.result.runId);
+        }
         const result=await freshRun(page,slug,index,fixture(),probeSource);
         checkLaunch(result);
         assert.equal(result.visibleOutput,output.visibleOutput+'\nshape = ['+expected.length+']\ndtype = '+fixture().buffers.out.dtype);
