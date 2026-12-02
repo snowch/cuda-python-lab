@@ -1,0 +1,23 @@
+# Exact-source acceptance evidence — #141
+
+**Actual browser test source:** 492730b5432fb4c70467798149747da6e1a45c2e. A executed once under D's authorization; [handoff result](https://github.com/snowch/cuda-python-lab/pull/142#issuecomment-7344839524). [Full raw archive, source files, screenshots, release manifest, statuses and checksums](https://github.com/snowch/cuda-python-lab/tree/25bf62c856654d4ace128adb993923ae789367d5/docs/testing/issue-141/execution). Selected raw artifacts copied as identical Git blobs under actual/; the copied SHA256SUMS.txt inventories the **full external archive**, not just the selected files. No repeat GPU execution by E. E directly read all 13 records: 12 pass, nine reference matches and three correctly detected safe counterexamples, all source/submitted/result SHA-256 identities equal; all 13 run IDs unique. Actual Chromium 156.0.8078.79. Syntax and build succeeded, model 5/5, component UI 1/1. Earlier invocation EEXIST happened before runner startup; corrected path, retained error. Ordinary exact-head CI [success](https://github.com/snowch/cuda-python-lab/actions/runs/46868205619) is separate evidence.
+
+| Lab | Starter/variant | Safe counterexample | Held out |
+|---|---|---|---|
+| Warp | chain and tree [10,2,6] | [2,-8,10], reference mismatch | [7,0,6,12,3] |
+| Cache | reuse [1,1,14], distinct [1,8,1] | [5,5,0], reference mismatch | [7,14,-1,5,9] |
+| Mixed | original [0.00048828125,1,3], CPU-rounded [0,0,4] | [2,4096,4100], reference mismatch | [0,0.001953125,0,0,0] |
+
+All complete outputs, shapes, dtypes and stored/displayed identities verified by actual adapter, not physical timing. FP16 probe separately fails at first cuda.to_device on a 1D float16 array; traceback line 59 DeviceArray.__init__. Source inspection of [pinned runner_host.py](https://github.com/snowch/cuda-python-lab/blob/492730b5432fb4c70467798149747da6e1a45c2e/src/runner_host.py) confirms DTYPES is bool/int32/int64/float32/float64; float16 is absent, so the allocation check rejects before compilation/launch of widen. Not evidence of native GPU FP16 arithmetic capability. CPU-pre-rounded then widened FP32 fallback actually ran. Model and fallback appropriately separated. No need to alter the shared runtime.
+
+## Focused label correction
+Source delta 9a50dfee0cb270bfa1cdd485de99199cbd9983f4 changes only three explicit rendered row labels, explanation of observed FP16 limitation, and staged test assertion. Program generation, numerical models, fixtures, probe, browser adapter unchanged. E checked exact source blobs (git hash-object on isolated copies):
+- chapters.mjs 15bdbaa1a1199ab2e48d99c5404f4de09c52c2ab
+- mixed.mjs 076690df09fef40451469b8b82aa95e463cabeeb
+- warp.mjs 55e234eda6118b77689a1e965544a28c833e91d9
+- cache.mjs 9d70d82c533e42dffbbf0a176d33299f2664d3fe
+
+Focused real Chromium 144.0.7559.96, Python Playwright, Python 3.13.5 / Node 22.16.0. First local HTTP navigation blocked by browser administrator policy (net::ERR_BLOCKED_BY_ADMINISTRATOR; no model interaction). Instead used a network-free component harness: page.set_content with same staged test typography, table/control CSS; imported four exact copied modules via Blob module URLs (only three relative import specifiers replaced with generated Blob URLs). Mounted mixed model via exported mountModel. Each of eight viewport/theme combinations exercised both Running total and Small term: direct emulated touch selection, prediction shown, keyboard Enter then three Next taps, exact labels ["Original FP32 total","Rounded-input FP32 total","Hypothetical FP16 total"], exact totals 2/1/0 or 0/0/0, no root overflow, min target >=44px, Reset before next case. 16/16 passed. [Measured records](label-check.csv) include actual screenshot hashes; E personally inspected 320 dark Running total and 320 light Small term, acronyms whole and readable, no clipped controls. Focused local screenshots not uploaded; original full staged UI screenshots in A's raw archive above. The production-integrated lesson page, real touch hardware and physical AT not tested. Existing staged UI regression now also asserts explicit labels. Do not represent this component-only local check as rerunning the shared course build or WASM tests. No additional GPU tests needed for label-only delta, subject to D independent review.
+
+## Remaining gates
+Evidence-only commit after the tested label source. Exact current-head ordinary CI and independent D review/guarded merge; separate production integration and release identity checks. No physical device, learner study, native performance, Tensor Core or deployment claim. GPT-6.2 variant/effort unknown.
