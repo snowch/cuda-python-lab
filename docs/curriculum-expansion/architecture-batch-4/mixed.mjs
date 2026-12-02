@@ -41,8 +41,8 @@ export const scenarios=[
   {label:"Near one",rows:()=>precisionRows(1+2**-11,-1)},
   {label:"Near 2048",rows:()=>precisionRows(2049,-2048)},
   {label:"Odd halfway",rows:()=>precisionRows(2051,-2048)},
-  {label:"Running total",rows:()=>accumulationRows([2049,1,-2048])},
-  {label:"Small term",rows:()=>accumulationRows([2048,2**-24,-2048])}
+  {label:"Running total",question:"Terms: 2049, 1, −2048. Predict the three final totals, then predict each addition before revealing it.",rows:()=>accumulationRows([2049,1,-2048])},
+  {label:"Small term",question:"Terms: 2048, 2⁻²⁴, −2048. Will even FP32 keep the tiny term? Predict before stepping.",rows:()=>accumulationRows([2048,2**-24,-2048])}
 ];
 // Explicit independently calculated binary fractions; not produced by half().
 const a=[1.00048828125,2049,2051],b=[-1,-2048,-2048];
