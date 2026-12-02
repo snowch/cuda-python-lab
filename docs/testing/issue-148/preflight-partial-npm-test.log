@@ -1,0 +1,293 @@
+
+> cuda-python-lab@0.1.0 test
+> npm run build && node --test --test-concurrency=1 --test-timeout=180000 tests/deployment-assets.test.mjs tests/shared-style.test.mjs tests/code-runner.test.mjs tests/offline.test.mjs tests/browser.test.mjs tests/lifecycle.test.mjs tests/learner-work.test.mjs tests/workbench.test.mjs tests/thread-map.test.mjs tests/inspector.test.mjs tests/launch-observation.test.mjs tests/execution-timeline.test.mjs tests/grid-stride.test.mjs tests/first-value-connectors.test.mjs tests/transfer-trace.test.mjs tests/coalescing.test.mjs tests/lesson-interactions.test.mjs tests/divergence.test.mjs tests/reduction.test.mjs tests/histogram.test.mjs tests/scan.test.mjs tests/tiled-transpose.test.mjs tests/matmul.test.mjs tests/softmax.test.mjs tests/gather.test.mjs tests/stencil.test.mjs tests/precision.test.mjs tests/sync-debug.test.mjs tests/lesson-batch-one.test.mjs tests/lesson-batch-two.test.mjs tests/lesson-batch-three.test.mjs tests/lesson-batch-four.test.mjs tests/mastery-pilot.test.mjs tests/mastery-extension.test.mjs tests/mastery-cooperative.test.mjs tests/mastery-cooperative-layout.test.mjs tests/architecture-integration.test.mjs tests/architecture-layout-offline.test.mjs docs/curriculum-expansion/architecture-batch-4/model.test.mjs tests/performance-integration.test.mjs tests/performance-layout-offline.test.mjs docs/curriculum-expansion/performance-batch-5/model.test.mjs tests/download-recovery.test.mjs tests/download-native-progress.test.mjs tests/download-native-recovery.test.mjs
+
+
+> cuda-python-lab@0.1.0 build
+> node scripts/build.mjs
+
+Built 17 core lessons and 7 independent practice labs and 3 architecture chapters and 5 performance chapters in /workspace/cuda-90/dist/
+IEEE reference: {"inputs":[0,0,1,1.00048828125,1.00146484375,2049,2051,-2049,-2051,65504,5.960464477539063e-8,2.9802322387695312e-8,8.940696716308594e-8,0.000061005353927612305,0.00006103515625],"reference":[0,0,1,1,1.001953125,2048,2052,-2048,-2052,65504,5.960464477539063e-8,0,1.1920928955078125e-7,0.00006103515625,0.00006103515625]}
+Accumulation reference: {"terms":[2049,1,-2048],"reference":[[0,0,0],[2049,2048,2048],[2050,2049,2048],[2,1,0]]}
+Accumulation reference: {"terms":[2048,5.960464477539063e-8,-2048],"reference":[[0,0,0],[2048,2048,2048],[2048,2048,2048],[0,0,0]]}
+Accumulation reference: {"terms":[-2049,-1,2048],"reference":[[0,0,0],[-2049,-2048,-2048],[-2050,-2049,-2048],[-2,-1,0]]}
+Accumulation reference: {"terms":[2051,1,-2048],"reference":[[0,0,0],[2051,2052,2052],[2052,2053,2052],[4,5,4]]}
+warp/chain {"oracle":{"out":[10,2,6],"shape":[3],"dtype":"int32"},"observed":{"out":[10,2,6],"shape":[3],"dtype":"int32"}}
+warp/tree {"oracle":{"out":[10,2,6],"shape":[3],"dtype":"int32"},"observed":{"out":[10,2,6],"shape":[3],"dtype":"int32"}}
+warp/subtract {"oracle":{"out":[10,2,6],"shape":[3],"dtype":"int32"},"observed":{"out":[2,-8,10],"shape":[3],"dtype":"int32"}}
+warp/held-out {"oracle":{"out":[7,0,6,12,3],"shape":[5],"dtype":"int32"},"observed":{"out":[7,0,6,12,3],"shape":[5],"dtype":"int32"}}
+cache/reuse {"oracle":{"out":[1,1,14],"shape":[3],"dtype":"int32"},"observed":{"out":[1,1,14],"shape":[3],"dtype":"int32"}}
+cache/distinct {"oracle":{"out":[1,8,1],"shape":[3],"dtype":"int32"},"observed":{"out":[1,8,1],"shape":[3],"dtype":"int32"}}
+cache/subtract {"oracle":{"out":[1,1,14],"shape":[3],"dtype":"int32"},"observed":{"out":[5,5,0],"shape":[3],"dtype":"int32"}}
+cache/held-out {"oracle":{"out":[7,14,-1,5,9],"shape":[5],"dtype":"int32"},"observed":{"out":[7,14,-1,5,9],"shape":[5],"dtype":"int32"}}
+mixed/original {"oracle":{"out":[0.00048828125,1,3],"shape":[3],"dtype":"float32"},"observed":{"out":[0.00048828125,1,3],"shape":[3],"dtype":"float32"}}
+mixed/cpu-rounded {"oracle":{"out":[0,0,4],"shape":[3],"dtype":"float32"},"observed":{"out":[0,0,4],"shape":[3],"dtype":"float32"}}
+mixed/subtract {"oracle":{"out":[0,0,4],"shape":[3],"dtype":"float32"},"observed":{"out":[2,4096,4100],"shape":[3],"dtype":"float32"}}
+mixed/held-out {"oracle":{"out":[0,0.001953125,0,0,0],"shape":[5],"dtype":"float32"},"observed":{"out":[0,0.001953125,0,0,0],"shape":[5],"dtype":"float32"}}
+✔ warp schedules match manually enumerated issue orders and eligibility (2.01504ms)
+✔ cache mapping, LRU and miss classification match hand-calculated traces (0.614744ms)
+✔ binary16 nearest-even model independently compared with Python struct IEEE e (24.337423ms)
+✔ multi-term accumulator steps match hand-calculated and independent IEEE packing oracles (27.929532ms)
+✔ all exact fixture oracles, safe counterexamples and blank program syntax (24.333236ms)
+✔ register resource bounds and last-use arithmetic, independently enumerated (1.799405ms)
+✔ warp participation, independent bit patterns and source legality (0.584639ms)
+✔ resource queue model, exact hand-scheduled intervals and reuse (0.426ms)
+✔ cross-stream event dependency, independently enumerated intervals (0.416376ms)
+✔ fair timing comparison rejects unlike boundaries and invalid samples (0.422836ms)
+✔ roofline units, ridge and ceilings from independent arithmetic (0.262445ms)
+✔ all 16 complete functional fixtures, held-out blank source and independent fixed outputs (1.655419ms)
+✔ Architecture catalog preserves exact staged domains, independent assessment and guarded admission (6.080453ms)
+✔ 12 prescribed architecture cases and independent blank/wrong/distinct correct run in real WASM (49970.692173ms)
+ℹ Browser: 156.0.8078.79
+✔ Architecture exact draft and prediction survive quota failure, export and retry (4565.047089ms)
+ℹ Browser: 156.0.8078.79
+✔ Integrated architecture models, seven existing mastery links, task jumps and responsive controls (29520.390326ms)
+ℹ Browser: 156.0.8078.79
+✔ Downloaded release opens all new chapters from Contents and runs exact offline programs (31444.325455ms)
+ℹ Browser: 156.0.8078.79
+✖ course location shares the outline row across routes, sizes and themes (4981.900314ms)
+ℹ Browser: 156.0.8078.79
+✔ every case exports a CUDA notebook containing its complete program (15804.370889ms)
+ℹ Browser: 156.0.8078.79
+✔ the full first program is keyboard accessible and edits reach both exports (1631.097243ms)
+ℹ Browser: 156.0.8078.79
+✔ notebook and whole-work backup preserve independent and shared programs (2685.023818ms)
+ℹ Browser: 156.0.8078.79
+
+Interrupted while running:
+
+⚠ tests/browser.test.mjs (tests/browser.test.mjs:1:1)
+✖ tests/browser.test.mjs (25445.719519ms)
+✖ tests/coalescing.test.mjs
+✖ tests/code-runner.test.mjs
+✖ tests/deployment-assets.test.mjs
+✖ tests/divergence.test.mjs
+✖ tests/download-native-progress.test.mjs
+✖ tests/download-native-recovery.test.mjs
+✖ tests/download-recovery.test.mjs
+✖ tests/execution-timeline.test.mjs
+✖ tests/first-value-connectors.test.mjs
+✖ tests/gather.test.mjs
+✖ tests/grid-stride.test.mjs
+✖ tests/histogram.test.mjs
+✖ tests/inspector.test.mjs
+✖ tests/launch-observation.test.mjs
+✖ tests/learner-work.test.mjs
+✖ tests/lesson-batch-four.test.mjs
+✖ tests/lesson-batch-one.test.mjs
+✖ tests/lesson-batch-three.test.mjs
+✖ tests/lesson-batch-two.test.mjs
+✖ tests/lesson-interactions.test.mjs
+✖ tests/lifecycle.test.mjs
+✖ tests/mastery-cooperative-layout.test.mjs
+✖ tests/mastery-cooperative.test.mjs
+✖ tests/mastery-extension.test.mjs
+✖ tests/mastery-pilot.test.mjs
+✖ tests/matmul.test.mjs
+✖ tests/offline.test.mjs
+✖ tests/performance-integration.test.mjs
+✖ tests/performance-layout-offline.test.mjs
+✖ tests/precision.test.mjs
+✖ tests/reduction.test.mjs
+✖ tests/scan.test.mjs
+✖ tests/shared-style.test.mjs
+✖ tests/softmax.test.mjs
+✖ tests/stencil.test.mjs
+✖ tests/sync-debug.test.mjs
+✖ tests/thread-map.test.mjs
+✖ tests/tiled-transpose.test.mjs
+✖ tests/transfer-trace.test.mjs
+✖ tests/workbench.test.mjs
+ℹ tests 62
+ℹ suites 0
+ℹ pass 20
+ℹ fail 1
+ℹ cancelled 41
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 141785.316167
+
+✖ failing tests:
+
+test at tests/browser.test.mjs:49:1
+✖ course location shares the outline row across routes, sizes and themes (4981.900314ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  8 !== 7
+  
+      at file:///workspace/cuda-90/tests/browser.test.mjs:69:16
+      at async runBrowser (file:///workspace/cuda-90/tests/browser.test.mjs:18:3)
+      at async TestContext.<anonymous> (file:///workspace/cuda-90/tests/browser.test.mjs:50:3)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 8,
+    expected: 7,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/browser.test.mjs:1:1
+✖ tests/browser.test.mjs (25445.719519ms)
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/coalescing.test.mjs:1:1
+✖ tests/coalescing.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/code-runner.test.mjs:1:1
+✖ tests/code-runner.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/deployment-assets.test.mjs:1:1
+✖ tests/deployment-assets.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/divergence.test.mjs:1:1
+✖ tests/divergence.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/download-native-progress.test.mjs:1:1
+✖ tests/download-native-progress.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/download-native-recovery.test.mjs:1:1
+✖ tests/download-native-recovery.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/download-recovery.test.mjs:1:1
+✖ tests/download-recovery.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/execution-timeline.test.mjs:1:1
+✖ tests/execution-timeline.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/first-value-connectors.test.mjs:1:1
+✖ tests/first-value-connectors.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/gather.test.mjs:1:1
+✖ tests/gather.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/grid-stride.test.mjs:1:1
+✖ tests/grid-stride.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/histogram.test.mjs:1:1
+✖ tests/histogram.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/inspector.test.mjs:1:1
+✖ tests/inspector.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/launch-observation.test.mjs:1:1
+✖ tests/launch-observation.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/learner-work.test.mjs:1:1
+✖ tests/learner-work.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/lesson-batch-four.test.mjs:1:1
+✖ tests/lesson-batch-four.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/lesson-batch-one.test.mjs:1:1
+✖ tests/lesson-batch-one.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/lesson-batch-three.test.mjs:1:1
+✖ tests/lesson-batch-three.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/lesson-batch-two.test.mjs:1:1
+✖ tests/lesson-batch-two.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/lesson-interactions.test.mjs:1:1
+✖ tests/lesson-interactions.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/lifecycle.test.mjs:1:1
+✖ tests/lifecycle.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/mastery-cooperative-layout.test.mjs:1:1
+✖ tests/mastery-cooperative-layout.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/mastery-cooperative.test.mjs:1:1
+✖ tests/mastery-cooperative.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/mastery-extension.test.mjs:1:1
+✖ tests/mastery-extension.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/mastery-pilot.test.mjs:1:1
+✖ tests/mastery-pilot.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/matmul.test.mjs:1:1
+✖ tests/matmul.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/offline.test.mjs:1:1
+✖ tests/offline.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/performance-integration.test.mjs:1:1
+✖ tests/performance-integration.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/performance-layout-offline.test.mjs:1:1
+✖ tests/performance-layout-offline.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/precision.test.mjs:1:1
+✖ tests/precision.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/reduction.test.mjs:1:1
+✖ tests/reduction.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/scan.test.mjs:1:1
+✖ tests/scan.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/shared-style.test.mjs:1:1
+✖ tests/shared-style.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/softmax.test.mjs:1:1
+✖ tests/softmax.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/stencil.test.mjs:1:1
+✖ tests/stencil.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/sync-debug.test.mjs:1:1
+✖ tests/sync-debug.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/thread-map.test.mjs:1:1
+✖ tests/thread-map.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/tiled-transpose.test.mjs:1:1
+✖ tests/tiled-transpose.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/transfer-trace.test.mjs:1:1
+✖ tests/transfer-trace.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'
+
+test at tests/workbench.test.mjs:1:1
+✖ tests/workbench.test.mjs
+  'Promise resolution is still pending but the event loop has already resolved'

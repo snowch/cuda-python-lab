@@ -1,0 +1,26 @@
+{
+  "source": "0f552afbd7088650f28c0f84aa90c8385c75027a",
+  "testCorrectedHead": "aa215fcfc6e2c90a0dcb991c7b547c0a93ef2afe",
+  "online": 29,
+  "offline": 4,
+  "uniqueRuns": 33,
+  "launches": 41,
+  "outputElements": 142,
+  "prescribed": 17,
+  "geometryRows": 40,
+  "maxTaskTop": 2682.28125,
+  "maxEditorToRun": 10.390625,
+  "maxOverflow": 0,
+  "minTargetHeight": 44,
+  "minTargetWidth": 55.78125,
+  "screenshots": 210,
+  "staticRejected": 33,
+  "fullSuite": {
+    "passed": 179,
+    "failed": 1,
+    "correctedRetestPassed": 1,
+    "fullExit": 1
+  },
+  "runner": 0,
+  "upgrade": 0
+}

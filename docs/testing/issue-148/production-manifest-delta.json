@@ -1,0 +1,7 @@
+{
+  "changed": [
+    "index.html"
+  ],
+  "same": 187,
+  "note": "Test-only count correction; only build identification HTML differs."
+}

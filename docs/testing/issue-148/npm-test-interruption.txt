@@ -1,0 +1,1 @@
+Full regression intentionally stopped after inspection identified broken external reference and crowded benchmark panel; no assertion weakened.

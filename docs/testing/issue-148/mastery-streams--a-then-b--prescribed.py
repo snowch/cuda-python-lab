@@ -1,0 +1,24 @@
+import numpy as np
+from numba_cuda_mlir import cuda
+
+A = [2,-1,4]
+B = [0,5,-3]
+
+@cuda.jit
+def transform(values, out, n):
+    i = cuda.grid(1)
+    if i < n:
+        out[i] = 2 * values[i] + 1
+
+n = len(A)
+assert 1 <= n <= 8 and 1 <= len(B) <= 8
+a = cuda.to_device(np.array(A, dtype=np.int32))
+b = cuda.to_device(np.array(B, dtype=np.int32))
+oa = cuda.to_device(np.full(n, -9999, dtype=np.int32))
+ob = cuda.to_device(np.full(len(B), -9999, dtype=np.int32))
+transform[1, 8](a, oa, n)
+transform[1, 8](b, ob, len(B))
+result = np.concatenate((oa.copy_to_host(), ob.copy_to_host()))
+print("out =", result.tolist())
+print("shape =", list(result.shape))
+print("dtype =", str(result.dtype))

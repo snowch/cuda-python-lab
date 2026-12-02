@@ -1,0 +1,49 @@
+{
+  "slug": "mastery-benchmark",
+  "backup": {
+    "format": "cuda-python-lab-work-backup-1",
+    "tab": {
+      "drafts": {},
+      "programs": {},
+      "restoredDrafts": {},
+      "restoredPrograms": {},
+      "results": {},
+      "predictions": {},
+      "caseAnswers": {
+        "mastery-benchmark": {
+          "model-3": "9 ms / 8 ms; outliers do not establish significance"
+        }
+      },
+      "preparations": {},
+      "completed": {},
+      "cases": {
+        "mastery-benchmark": 3
+      }
+    },
+    "durable": {
+      "drafts": {},
+      "programs": {},
+      "restoredDrafts": {},
+      "restoredPrograms": {},
+      "results": {},
+      "predictions": {},
+      "caseAnswers": {},
+      "preparations": {},
+      "completed": {},
+      "cases": {
+        "mastery-benchmark": 3
+      },
+      "recoveryCopies": [],
+      "workRevision": 1
+    },
+    "recoveryCopies": [],
+    "openLesson": {
+      "slug": "mastery-benchmark",
+      "caseIndex": 3,
+      "caseId": "model-3",
+      "program": "",
+      "prediction": "9 ms / 8 ms; outliers do not establish significance"
+    }
+  },
+  "retainedPrediction": "9 ms / 8 ms; outliers do not establish significance"
+}
