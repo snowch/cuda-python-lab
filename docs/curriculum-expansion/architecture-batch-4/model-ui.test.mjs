@@ -38,6 +38,20 @@ test("isolated model component keyboard, touch and responsive layouts",{timeout:
         await page.screenshot({path:resolve(out,lab+"-"+width+"-"+theme+".png"),fullPage:true});
         await page.getByRole("button",{name:"Reset",exact:true}).tap();
         assert.match(await page.getByRole("status").textContent(),/^Before first step/);
+        if(lab==="mixed"){
+          await group.getByRole("button",{name:"Running total",exact:true}).tap();
+          assert.ok(await page.getByText("Terms: 2049, 1, −2048.",{exact:false}).isVisible());
+          assert.match(await page.getByRole("status").textContent(),/^Before first step/);
+          for(let i=1;i<=4;i++){await next.tap();assert.match(await page.getByRole("status").textContent(),new RegExp("^Step "+i+" of 4"));}
+          const totals=await page.locator("tbody tr").evaluateAll(rows=>rows.slice(-3).map(r=>r.querySelector("td").textContent));
+          assert.deepEqual(totals,["2","1","0"]);
+          const accumulatedGeometry=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));
+          assert.ok(accumulatedGeometry.scroll<=accumulatedGeometry.width,JSON.stringify(accumulatedGeometry));
+          await page.screenshot({path:resolve(out,"mixed-running-total-"+width+"-"+theme+".png"),fullPage:true});
+          await page.getByRole("button",{name:"Reset",exact:true}).tap();
+          assert.match(await page.getByRole("status").textContent(),/^Before first step/);
+          records.push({lab:"mixed-running-total",width,theme,geometry:accumulatedGeometry,totals,touchEmulated:true});
+        }
         records.push({lab,width,theme,geometry,keyboard:true,touchEmulated:true});
       }
     }finally{await page.close();}
