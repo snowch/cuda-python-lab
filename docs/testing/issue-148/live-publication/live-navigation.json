@@ -1,0 +1,107 @@
+[
+  {
+    "slug": "mastery-rectangular",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796248825499#lesson/mastery-rectangular",
+    "release": "878659111e7a2edbaf324ef67cebd49169c3e608b18279d63dd595843b993eca",
+    "title": "Own a rectangular output cell",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-adversarial",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796248825499#lesson/mastery-adversarial",
+    "release": "878659111e7a2edbaf324ef67cebd49169c3e608b18279d63dd595843b993eca",
+    "title": "Design a test that exposes a missing write",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-volume",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796248825499#lesson/mastery-volume",
+    "release": "878659111e7a2edbaf324ef67cebd49169c3e608b18279d63dd595843b993eca",
+    "title": "Own a cell in a three-dimensional volume",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-scatter",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796248825499#lesson/mastery-scatter",
+    "release": "878659111e7a2edbaf324ef67cebd49169c3e608b18279d63dd595843b993eca",
+    "title": "Sum contributions into destination bins",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-block-choice",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796248825499#lesson/mastery-block-choice",
+    "release": "878659111e7a2edbaf324ef67cebd49169c3e608b18279d63dd595843b993eca",
+    "title": "Choose a block width and reason about resource limits",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-hierarchical-reduction",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796248825499#lesson/mastery-hierarchical-reduction",
+    "release": "878659111e7a2edbaf324ef67cebd49169c3e608b18279d63dd595843b993eca",
+    "title": "Combine partial block sums",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-stable-compaction",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796248825499#lesson/mastery-stable-compaction",
+    "release": "878659111e7a2edbaf324ef67cebd49169c3e608b18279d63dd595843b993eca",
+    "title": "Compact kept values in their original order",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-warp-eligibility",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796248825499#lesson/mastery-warp-eligibility",
+    "release": "878659111e7a2edbaf324ef67cebd49169c3e608b18279d63dd595843b993eca",
+    "title": "What runs while a warp waits?",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-cache-reuse",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796248825499#lesson/mastery-cache-reuse",
+    "release": "878659111e7a2edbaf324ef67cebd49169c3e608b18279d63dd595843b993eca",
+    "title": "Why do repeated loads sometimes miss?",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-mixed-precision",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796248825499#lesson/mastery-mixed-precision",
+    "release": "878659111e7a2edbaf324ef67cebd49169c3e608b18279d63dd595843b993eca",
+    "title": "What changes when inputs use fewer bits?",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-registers",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796248825499#lesson/mastery-registers",
+    "release": "878659111e7a2edbaf324ef67cebd49169c3e608b18279d63dd595843b993eca",
+    "title": "Why can extra live values limit work?",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-primitives",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796248825499#lesson/mastery-primitives",
+    "release": "878659111e7a2edbaf324ef67cebd49169c3e608b18279d63dd595843b993eca",
+    "title": "How can lanes exchange values?",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-streams",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796248825499#lesson/mastery-streams",
+    "release": "878659111e7a2edbaf324ef67cebd49169c3e608b18279d63dd595843b993eca",
+    "title": "When can transfers and kernels overlap?",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-benchmark",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796248825499#lesson/mastery-benchmark",
+    "release": "878659111e7a2edbaf324ef67cebd49169c3e608b18279d63dd595843b993eca",
+    "title": "How do you measure a fair speedup?",
+    "conceptual": true
+  },
+  {
+    "slug": "mastery-roofline",
+    "url": "https://snowch.github.io/cuda-python-lab/?check=1796248825499#lesson/mastery-roofline",
+    "release": "878659111e7a2edbaf324ef67cebd49169c3e608b18279d63dd595843b993eca",
+    "title": "What limits arithmetic throughput?",
+    "conceptual": false
+  }
+]
