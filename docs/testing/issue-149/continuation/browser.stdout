@@ -1,0 +1,42 @@
+✖ E149 staged programs: actual WASM and independent correctness (9398.696374ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9792.947145
+
+✖ failing tests:
+
+test at docs/curriculum-expansion/ai-kernel-batch-6/browser.test.mjs:57:1
+✖ E149 staged programs: actual WASM and independent correctness (9398.696374ms)
+  AssertionError [ERR_ASSERTION]: attention--worked
+  Traceback (most recent call last):
+    File "<exec>", line 143, in run_program
+    File "first-value.py", line 59, in <module>
+    File "<exec>", line 108, in launch
+    File "http://127.0.0.1:45023/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/gpgpu-device.mjs", line 172, in Object.launch
+    File "http://127.0.0.1:45023/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/gpgpu-device.mjs", line 58, in temporary
+    File "http://127.0.0.1:45023/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/gpgpu-device.mjs", line 172, in ???
+    File "http://127.0.0.1:45023/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/gpgpu-device.mjs", line 58, in temporary
+    File "http://127.0.0.1:45023/releases/1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae/gpgpu-device.mjs", line 173, in ???
+  pyodide.ffi.JsException: Error: GPGPU-Sim could not launch this kernel.
+  
+  + actual - expected
+  
+  + 'Execution stopped with an error.'
+  - 'Ran in GPGPU-Sim.'
+  
+      at TestContext.<anonymous> (file:///workspace/cuda149-revised-a/docs/curriculum-expansion/ai-kernel-batch-6/browser.test.mjs:186:14)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'Execution stopped with an error.',
+    expected: 'Ran in GPGPU-Sim.',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
