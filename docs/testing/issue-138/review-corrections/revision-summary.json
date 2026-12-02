@@ -1,0 +1,93 @@
+{
+  "run_count": 22,
+  "run_labels": {
+    "worked": 2,
+    "guided-negative": 2,
+    "blank": 4,
+    "staged-reference": 4,
+    "wrong": 4,
+    "independent-correct": 4
+  },
+  "launch_count": 55,
+  "online_runs": 20,
+  "offline_runs": 2,
+  "online_output_integer_count": 264,
+  "max_editor_to_run": 10.390625,
+  "geometry_count": 40,
+  "navigation_count": 56,
+  "offline_navigation_count": 28,
+  "cold_task_run": [
+    {
+      "width": 320,
+      "theme": "light",
+      "slug": "mastery-hierarchical-reduction",
+      "task_top": 1900.578125,
+      "run_top": 3859.3125,
+      "touch_task_viewport_top": 185.578125,
+      "keyboard_task_viewport_top": 185.15625
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "slug": "mastery-stable-compaction",
+      "task_top": 2166.15625,
+      "run_top": 4180.984375,
+      "touch_task_viewport_top": 185.15625,
+      "keyboard_task_viewport_top": 185.546875
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "slug": "mastery-hierarchical-reduction",
+      "task_top": 1900.578125,
+      "run_top": 3859.3125,
+      "touch_task_viewport_top": 185.578125,
+      "keyboard_task_viewport_top": 185.15625
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "slug": "mastery-stable-compaction",
+      "task_top": 2166.15625,
+      "run_top": 4180.984375,
+      "touch_task_viewport_top": 185.15625,
+      "keyboard_task_viewport_top": 185.546875
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "slug": "mastery-hierarchical-reduction",
+      "task_top": 1732.640625,
+      "run_top": 3471.890625,
+      "touch_task_viewport_top": 185.640625,
+      "keyboard_task_viewport_top": 185.3125
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "slug": "mastery-stable-compaction",
+      "task_top": 1905.375,
+      "run_top": 3622.796875,
+      "touch_task_viewport_top": 185.375,
+      "keyboard_task_viewport_top": 185.90625
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "slug": "mastery-hierarchical-reduction",
+      "task_top": 1732.640625,
+      "run_top": 3471.890625,
+      "touch_task_viewport_top": 185.640625,
+      "keyboard_task_viewport_top": 185.3125
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "slug": "mastery-stable-compaction",
+      "task_top": 1905.375,
+      "run_top": 3622.796875,
+      "touch_task_viewport_top": 185.375,
+      "keyboard_task_viewport_top": 185.90625
+    }
+  ]
+}
