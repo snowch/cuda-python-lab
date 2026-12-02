@@ -157,3 +157,76 @@ test('Conceptual benchmarking notes remain case scoped and recover after quota r
  assert.equal(await id('run').count(),0);assert.equal(await id('run-output').count(),0);
  await save('benchmark-recovery.json',{slug,backup,retainedPrediction:await id('prediction').inputValue()});
 });
+
+test('Roofline prediction follows the open recurrence through guided add-zero and restore', {timeout:120000},async t=>{
+ const slug='mastery-roofline',lesson=performanceLessons[slug];
+ const index=lesson.cases.findIndex(f=>f.id==='wrong-add'),f=lesson.cases[index];
+ const base=await serveBuild(t),browser=await launchChromium(t),page=await browser.newPage({viewport:{width:320,height:900},hasTouch:true,colorScheme:'dark',reducedMotion:'reduce'}),id=n=>page.locator('#'+n);
+ const rows=[];
+ await page.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
+ await page.goto(base+'#lesson/'+slug);
+ const editor=page.getByRole('textbox',{name:'Python program source'});await editor.waitFor();
+ const saved=()=>id('work-status').filter({hasText:'Learner work saved'}).waitFor();
+ const edit=async source=>{await editor.press('Control+a');await page.keyboard.insertText(source);await saved();};
+ const downloadSource=async()=>{
+  await id('editor-tools').evaluate(e=>e.open=true);
+  const [file]=await Promise.all([page.waitForEvent('download'),id('download-source').click()]);
+  const source=await readFile(await file.path(),'utf8');await id('editor-tools').evaluate(e=>e.open=false);return source;
+ };
+ const capture=async(name,locator)=>{
+  if(evidence){await mkdir(evidence,{recursive:true});await locator.scrollIntoViewIfNeeded();await page.screenshot({path:join(evidence,name+'.jpg'),type:'jpeg',quality:78});}
+ };
+ const assertPrompt=async phase=>{
+  const prompt=id('prediction-prompt');assert.ok(await prompt.isVisible());
+  const text=await prompt.innerText();
+  rows.push({phase,prompt:text,task:await id('task-action').innerText(),prediction:await id('prediction').inputValue(),source:await downloadSource(),release:await page.locator('meta[name="gpu-release"]').getAttribute('content')});
+  await save('roofline-review-journey.json',rows);
+  await capture('roofline-'+phase,prompt);
+  assert.match(text,/using the recurrence currently in the editor/i);
+  assert.doesNotMatch(text,/\(x\s*\+\s*1\)|2\^steps/i);
+  assert.match(text,/complete output array/i);
+ };
+ const run=async(phase,source,values,passed)=>{
+  const r=await freshRun(page,slug,index,f,source,()=>id('run').tap());
+  const verdict=evaluateMastery(slug,f,source,r.result);
+  assert.deepEqual(verdict.fields,{out:values,shape:[4],dtype:'float32'});assert.equal(verdict.passed,passed);
+  assert.equal(await id('mastery-verdict').innerText(),verdict.message);
+  rows.push({phase,...r,assessment:verdict});await save('roofline-review-journey.json',rows);
+  await capture('roofline-'+phase,id('mastery-feedback'));
+  return r.result.runId;
+ };
+ await id('case').selectOption({label:f.label});await saved();
+ assert.equal(await downloadSource(),f.program);
+ await id('continue-to-prediction').tap();assert.equal(await page.locator(':focus').getAttribute('id'),'prediction');
+ await assertPrompt('original-prompt');
+ await id('prediction').fill('With +1.0: [-17,15,31,63]');await saved();
+ const originalId=await run('original-run',f.program,[-17,15,31,63],true);
+ await id('task-line').tap();await edit(f.guided);
+ assert.ok(await id('mastery-result-table').isHidden());assert.ok(await id('mastery-observed').isHidden());
+ assert.equal(await downloadSource(),f.guided);
+ await id('continue-to-prediction').tap();
+ await id('prediction').fill('With +0.0: [-32,0,16,48]');await saved();
+ await assertPrompt('guided-prediction');
+ const guidedId=await run('guided-run',f.guided,[-32,0,16,48],false);assert.notEqual(guidedId,originalId);
+ await id('editor-tools').evaluate(e=>e.open=true);await id('restore').click();await saved();
+ assert.equal(await downloadSource(),f.program);
+ assert.ok(await id('mastery-result-table').isHidden());assert.ok(await id('mastery-observed').isHidden());
+ assert.equal(await id('prediction').inputValue(),'With +0.0: [-32,0,16,48]');
+ await id('continue-to-prediction').tap();await assertPrompt('restored-prompt');
+ await id('prediction').fill('Restored +1.0: [-17,15,31,63]');await saved();
+ const restoredId=await run('restored-run',f.program,[-17,15,31,63],true);assert.notEqual(restoredId,guidedId);assert.notEqual(restoredId,originalId);
+ await page.reload();await editor.waitFor();assert.equal(await id('prediction').inputValue(),'Restored +1.0: [-17,15,31,63]');
+ assert.equal(await downloadSource(),f.program);
+ for(const width of [320,390,820,1440])for(const theme of ['light','dark']){
+  await page.setViewportSize({width,height:900});await page.emulateMedia({colorScheme:theme});
+  await id('continue-to-prediction').tap();await assertPrompt('restored-'+width+'-'+theme);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ }
+ const heldIndex=lesson.cases.findIndex(f=>f.challenge),held=lesson.cases[heldIndex];
+ await id('case').selectOption({label:held.label});await saved();assert.ok(await id('mastery-hint').isHidden());
+ const blank=await freshRun(page,slug,heldIndex,held,held.program);assert.deepEqual(evaluateMastery(slug,held,held.program,blank.result).fields,{out:[-9999,-9999,-9999,-9999,-9999],shape:[5],dtype:'float32'});
+ await id('mastery-hint').locator('summary').click();
+ const hint=id('mastery-hint').locator('p');assert.ok(await hint.isVisible());assert.match(await hint.innerText(),/constant in your current source/i);assert.doesNotMatch(await hint.innerText(),/\(x\s*\+\s*1\)|2\^steps/i);
+ rows.push({phase:'held-out-hint',hint:await hint.innerText(),...blank});await save('roofline-review-journey.json',rows);await capture('roofline-held-out-hint',hint);
+ assert.ok(await id('mastery-recipe-body').isHidden());
+});
