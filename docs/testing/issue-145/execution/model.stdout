@@ -1,0 +1,15 @@
+✔ register resource bounds and last-use arithmetic, independently enumerated (2.376294ms)
+✔ warp participation, independent bit patterns and source legality (1.019148ms)
+✔ resource queue model, exact hand-scheduled intervals and reuse (0.622834ms)
+✔ cross-stream event dependency, independently enumerated intervals (0.453651ms)
+✔ fair timing comparison rejects unlike boundaries and invalid samples (0.60663ms)
+✔ roofline units, ridge and ceilings from independent arithmetic (0.368272ms)
+✔ all 16 complete functional fixtures, held-out blank source and independent fixed outputs (3.72698ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 85.131153

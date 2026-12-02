@@ -1,0 +1,2090 @@
+[
+  {
+    "lab": "registers",
+    "case": "held-out",
+    "width": 320,
+    "theme": "light",
+    "finalGeometry": {
+      "width": 320,
+      "scroll": 320
+    },
+    "rows": {
+      "Register slots": "96",
+      "Threads per group": "8",
+      "Registers per thread": "5",
+      "Slots per group": "40",
+      "Resident groups": "2",
+      "Unused slots": "16"
+    }
+  },
+  {
+    "lab": "registers",
+    "width": 320,
+    "theme": "light",
+    "geometry": {
+      "width": 320,
+      "scroll": 320,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "primitives",
+    "case": "One predicate changes",
+    "width": 320,
+    "theme": "light",
+    "geometry": {
+      "width": 320,
+      "scroll": 320,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "rows": {
+      "operation": "Sum",
+      "result": "11"
+    }
+  },
+  {
+    "lab": "primitives",
+    "case": "held-out",
+    "width": 320,
+    "theme": "light",
+    "finalGeometry": {
+      "width": 320,
+      "scroll": 320
+    },
+    "rows": {
+      "operation": "Sum",
+      "result": "15"
+    }
+  },
+  {
+    "lab": "primitives",
+    "width": 320,
+    "theme": "light",
+    "geometry": {
+      "width": 320,
+      "scroll": 320,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "streams",
+    "case": "Event wait",
+    "width": 320,
+    "theme": "light",
+    "geometry": {
+      "width": 320,
+      "scroll": 320,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "rows": {
+      "operation": "Dependency check",
+      "Producer ready (ticks)": "5",
+      "Consumer starts (ticks)": "5",
+      "Dependency satisfied?": "Yes",
+      "verdict": "Legal: data ready before use",
+      "End (ticks)": "10"
+    }
+  },
+  {
+    "lab": "streams",
+    "case": "Missing wait",
+    "width": 320,
+    "theme": "light",
+    "geometry": {
+      "width": 320,
+      "scroll": 320,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "rows": {
+      "operation": "Dependency check",
+      "Producer ready (ticks)": "6",
+      "Consumer starts (ticks)": "0",
+      "Dependency satisfied?": "No",
+      "verdict": "Invalid: consumer reads before producer completes",
+      "End (ticks)": "6"
+    }
+  },
+  {
+    "lab": "streams",
+    "case": "held-out",
+    "width": 320,
+    "theme": "light",
+    "finalGeometry": {
+      "width": 320,
+      "scroll": 320
+    },
+    "rows": {
+      "operation": "Completion",
+      "End (ticks)": "14",
+      "Reuse A at tick 5?": "No"
+    }
+  },
+  {
+    "lab": "streams",
+    "width": 320,
+    "theme": "light",
+    "geometry": {
+      "width": 320,
+      "scroll": 320,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "benchmark",
+    "case": "held-out",
+    "width": 320,
+    "theme": "light",
+    "finalGeometry": {
+      "width": 320,
+      "scroll": 320
+    },
+    "rows": {
+      "comparison": "Comparable under stated assumptions",
+      "speedup": "1.125",
+      "reason": "Same work, boundary, correct outputs and sample count; uncertainty remains"
+    }
+  },
+  {
+    "lab": "benchmark",
+    "width": 320,
+    "theme": "light",
+    "geometry": {
+      "width": 320,
+      "scroll": 320,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "roofline",
+    "case": "held-out",
+    "width": 320,
+    "theme": "light",
+    "finalGeometry": {
+      "width": 320,
+      "scroll": 320
+    },
+    "rows": {
+      "FLOPs": "24",
+      "Useful bytes": "8",
+      "Intensity (FLOP/byte)": "3",
+      "Bandwidth (GB/s)": "80",
+      "Compute peak (GFLOP/s)": "240",
+      "Ridge (FLOP/byte)": "3",
+      "Bandwidth ceiling (GFLOP/s)": "240",
+      "Roof (GFLOP/s)": "240",
+      "limiting": "Ridge"
+    }
+  },
+  {
+    "lab": "roofline",
+    "width": 320,
+    "theme": "light",
+    "geometry": {
+      "width": 320,
+      "scroll": 320,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "registers",
+    "case": "held-out",
+    "width": 320,
+    "theme": "dark",
+    "finalGeometry": {
+      "width": 320,
+      "scroll": 320
+    },
+    "rows": {
+      "Register slots": "96",
+      "Threads per group": "8",
+      "Registers per thread": "5",
+      "Slots per group": "40",
+      "Resident groups": "2",
+      "Unused slots": "16"
+    }
+  },
+  {
+    "lab": "registers",
+    "width": 320,
+    "theme": "dark",
+    "geometry": {
+      "width": 320,
+      "scroll": 320,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "primitives",
+    "case": "One predicate changes",
+    "width": 320,
+    "theme": "dark",
+    "geometry": {
+      "width": 320,
+      "scroll": 320,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "rows": {
+      "operation": "Sum",
+      "result": "11"
+    }
+  },
+  {
+    "lab": "primitives",
+    "case": "held-out",
+    "width": 320,
+    "theme": "dark",
+    "finalGeometry": {
+      "width": 320,
+      "scroll": 320
+    },
+    "rows": {
+      "operation": "Sum",
+      "result": "15"
+    }
+  },
+  {
+    "lab": "primitives",
+    "width": 320,
+    "theme": "dark",
+    "geometry": {
+      "width": 320,
+      "scroll": 320,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "streams",
+    "case": "Event wait",
+    "width": 320,
+    "theme": "dark",
+    "geometry": {
+      "width": 320,
+      "scroll": 320,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "rows": {
+      "operation": "Dependency check",
+      "Producer ready (ticks)": "5",
+      "Consumer starts (ticks)": "5",
+      "Dependency satisfied?": "Yes",
+      "verdict": "Legal: data ready before use",
+      "End (ticks)": "10"
+    }
+  },
+  {
+    "lab": "streams",
+    "case": "Missing wait",
+    "width": 320,
+    "theme": "dark",
+    "geometry": {
+      "width": 320,
+      "scroll": 320,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "rows": {
+      "operation": "Dependency check",
+      "Producer ready (ticks)": "6",
+      "Consumer starts (ticks)": "0",
+      "Dependency satisfied?": "No",
+      "verdict": "Invalid: consumer reads before producer completes",
+      "End (ticks)": "6"
+    }
+  },
+  {
+    "lab": "streams",
+    "case": "held-out",
+    "width": 320,
+    "theme": "dark",
+    "finalGeometry": {
+      "width": 320,
+      "scroll": 320
+    },
+    "rows": {
+      "operation": "Completion",
+      "End (ticks)": "14",
+      "Reuse A at tick 5?": "No"
+    }
+  },
+  {
+    "lab": "streams",
+    "width": 320,
+    "theme": "dark",
+    "geometry": {
+      "width": 320,
+      "scroll": 320,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "benchmark",
+    "case": "held-out",
+    "width": 320,
+    "theme": "dark",
+    "finalGeometry": {
+      "width": 320,
+      "scroll": 320
+    },
+    "rows": {
+      "comparison": "Comparable under stated assumptions",
+      "speedup": "1.125",
+      "reason": "Same work, boundary, correct outputs and sample count; uncertainty remains"
+    }
+  },
+  {
+    "lab": "benchmark",
+    "width": 320,
+    "theme": "dark",
+    "geometry": {
+      "width": 320,
+      "scroll": 320,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "roofline",
+    "case": "held-out",
+    "width": 320,
+    "theme": "dark",
+    "finalGeometry": {
+      "width": 320,
+      "scroll": 320
+    },
+    "rows": {
+      "FLOPs": "24",
+      "Useful bytes": "8",
+      "Intensity (FLOP/byte)": "3",
+      "Bandwidth (GB/s)": "80",
+      "Compute peak (GFLOP/s)": "240",
+      "Ridge (FLOP/byte)": "3",
+      "Bandwidth ceiling (GFLOP/s)": "240",
+      "Roof (GFLOP/s)": "240",
+      "limiting": "Ridge"
+    }
+  },
+  {
+    "lab": "roofline",
+    "width": 320,
+    "theme": "dark",
+    "geometry": {
+      "width": 320,
+      "scroll": 320,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "registers",
+    "case": "held-out",
+    "width": 390,
+    "theme": "light",
+    "finalGeometry": {
+      "width": 390,
+      "scroll": 390
+    },
+    "rows": {
+      "Register slots": "96",
+      "Threads per group": "8",
+      "Registers per thread": "5",
+      "Slots per group": "40",
+      "Resident groups": "2",
+      "Unused slots": "16"
+    }
+  },
+  {
+    "lab": "registers",
+    "width": 390,
+    "theme": "light",
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "primitives",
+    "case": "One predicate changes",
+    "width": 390,
+    "theme": "light",
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "rows": {
+      "operation": "Sum",
+      "result": "11"
+    }
+  },
+  {
+    "lab": "primitives",
+    "case": "held-out",
+    "width": 390,
+    "theme": "light",
+    "finalGeometry": {
+      "width": 390,
+      "scroll": 390
+    },
+    "rows": {
+      "operation": "Sum",
+      "result": "15"
+    }
+  },
+  {
+    "lab": "primitives",
+    "width": 390,
+    "theme": "light",
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "streams",
+    "case": "Event wait",
+    "width": 390,
+    "theme": "light",
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "rows": {
+      "operation": "Dependency check",
+      "Producer ready (ticks)": "5",
+      "Consumer starts (ticks)": "5",
+      "Dependency satisfied?": "Yes",
+      "verdict": "Legal: data ready before use",
+      "End (ticks)": "10"
+    }
+  },
+  {
+    "lab": "streams",
+    "case": "Missing wait",
+    "width": 390,
+    "theme": "light",
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "rows": {
+      "operation": "Dependency check",
+      "Producer ready (ticks)": "6",
+      "Consumer starts (ticks)": "0",
+      "Dependency satisfied?": "No",
+      "verdict": "Invalid: consumer reads before producer completes",
+      "End (ticks)": "6"
+    }
+  },
+  {
+    "lab": "streams",
+    "case": "held-out",
+    "width": 390,
+    "theme": "light",
+    "finalGeometry": {
+      "width": 390,
+      "scroll": 390
+    },
+    "rows": {
+      "operation": "Completion",
+      "End (ticks)": "14",
+      "Reuse A at tick 5?": "No"
+    }
+  },
+  {
+    "lab": "streams",
+    "width": 390,
+    "theme": "light",
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "benchmark",
+    "case": "held-out",
+    "width": 390,
+    "theme": "light",
+    "finalGeometry": {
+      "width": 390,
+      "scroll": 390
+    },
+    "rows": {
+      "comparison": "Comparable under stated assumptions",
+      "speedup": "1.125",
+      "reason": "Same work, boundary, correct outputs and sample count; uncertainty remains"
+    }
+  },
+  {
+    "lab": "benchmark",
+    "width": 390,
+    "theme": "light",
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "roofline",
+    "case": "held-out",
+    "width": 390,
+    "theme": "light",
+    "finalGeometry": {
+      "width": 390,
+      "scroll": 390
+    },
+    "rows": {
+      "FLOPs": "24",
+      "Useful bytes": "8",
+      "Intensity (FLOP/byte)": "3",
+      "Bandwidth (GB/s)": "80",
+      "Compute peak (GFLOP/s)": "240",
+      "Ridge (FLOP/byte)": "3",
+      "Bandwidth ceiling (GFLOP/s)": "240",
+      "Roof (GFLOP/s)": "240",
+      "limiting": "Ridge"
+    }
+  },
+  {
+    "lab": "roofline",
+    "width": 390,
+    "theme": "light",
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "registers",
+    "case": "held-out",
+    "width": 390,
+    "theme": "dark",
+    "finalGeometry": {
+      "width": 390,
+      "scroll": 390
+    },
+    "rows": {
+      "Register slots": "96",
+      "Threads per group": "8",
+      "Registers per thread": "5",
+      "Slots per group": "40",
+      "Resident groups": "2",
+      "Unused slots": "16"
+    }
+  },
+  {
+    "lab": "registers",
+    "width": 390,
+    "theme": "dark",
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "primitives",
+    "case": "One predicate changes",
+    "width": 390,
+    "theme": "dark",
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "rows": {
+      "operation": "Sum",
+      "result": "11"
+    }
+  },
+  {
+    "lab": "primitives",
+    "case": "held-out",
+    "width": 390,
+    "theme": "dark",
+    "finalGeometry": {
+      "width": 390,
+      "scroll": 390
+    },
+    "rows": {
+      "operation": "Sum",
+      "result": "15"
+    }
+  },
+  {
+    "lab": "primitives",
+    "width": 390,
+    "theme": "dark",
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "streams",
+    "case": "Event wait",
+    "width": 390,
+    "theme": "dark",
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "rows": {
+      "operation": "Dependency check",
+      "Producer ready (ticks)": "5",
+      "Consumer starts (ticks)": "5",
+      "Dependency satisfied?": "Yes",
+      "verdict": "Legal: data ready before use",
+      "End (ticks)": "10"
+    }
+  },
+  {
+    "lab": "streams",
+    "case": "Missing wait",
+    "width": 390,
+    "theme": "dark",
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "rows": {
+      "operation": "Dependency check",
+      "Producer ready (ticks)": "6",
+      "Consumer starts (ticks)": "0",
+      "Dependency satisfied?": "No",
+      "verdict": "Invalid: consumer reads before producer completes",
+      "End (ticks)": "6"
+    }
+  },
+  {
+    "lab": "streams",
+    "case": "held-out",
+    "width": 390,
+    "theme": "dark",
+    "finalGeometry": {
+      "width": 390,
+      "scroll": 390
+    },
+    "rows": {
+      "operation": "Completion",
+      "End (ticks)": "14",
+      "Reuse A at tick 5?": "No"
+    }
+  },
+  {
+    "lab": "streams",
+    "width": 390,
+    "theme": "dark",
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "benchmark",
+    "case": "held-out",
+    "width": 390,
+    "theme": "dark",
+    "finalGeometry": {
+      "width": 390,
+      "scroll": 390
+    },
+    "rows": {
+      "comparison": "Comparable under stated assumptions",
+      "speedup": "1.125",
+      "reason": "Same work, boundary, correct outputs and sample count; uncertainty remains"
+    }
+  },
+  {
+    "lab": "benchmark",
+    "width": 390,
+    "theme": "dark",
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "roofline",
+    "case": "held-out",
+    "width": 390,
+    "theme": "dark",
+    "finalGeometry": {
+      "width": 390,
+      "scroll": 390
+    },
+    "rows": {
+      "FLOPs": "24",
+      "Useful bytes": "8",
+      "Intensity (FLOP/byte)": "3",
+      "Bandwidth (GB/s)": "80",
+      "Compute peak (GFLOP/s)": "240",
+      "Ridge (FLOP/byte)": "3",
+      "Bandwidth ceiling (GFLOP/s)": "240",
+      "Roof (GFLOP/s)": "240",
+      "limiting": "Ridge"
+    }
+  },
+  {
+    "lab": "roofline",
+    "width": 390,
+    "theme": "dark",
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "registers",
+    "case": "held-out",
+    "width": 820,
+    "theme": "light",
+    "finalGeometry": {
+      "width": 820,
+      "scroll": 820
+    },
+    "rows": {
+      "Register slots": "96",
+      "Threads per group": "8",
+      "Registers per thread": "5",
+      "Slots per group": "40",
+      "Resident groups": "2",
+      "Unused slots": "16"
+    }
+  },
+  {
+    "lab": "registers",
+    "width": 820,
+    "theme": "light",
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "primitives",
+    "case": "One predicate changes",
+    "width": 820,
+    "theme": "light",
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "rows": {
+      "operation": "Sum",
+      "result": "11"
+    }
+  },
+  {
+    "lab": "primitives",
+    "case": "held-out",
+    "width": 820,
+    "theme": "light",
+    "finalGeometry": {
+      "width": 820,
+      "scroll": 820
+    },
+    "rows": {
+      "operation": "Sum",
+      "result": "15"
+    }
+  },
+  {
+    "lab": "primitives",
+    "width": 820,
+    "theme": "light",
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "streams",
+    "case": "Event wait",
+    "width": 820,
+    "theme": "light",
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "rows": {
+      "operation": "Dependency check",
+      "Producer ready (ticks)": "5",
+      "Consumer starts (ticks)": "5",
+      "Dependency satisfied?": "Yes",
+      "verdict": "Legal: data ready before use",
+      "End (ticks)": "10"
+    }
+  },
+  {
+    "lab": "streams",
+    "case": "Missing wait",
+    "width": 820,
+    "theme": "light",
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "rows": {
+      "operation": "Dependency check",
+      "Producer ready (ticks)": "6",
+      "Consumer starts (ticks)": "0",
+      "Dependency satisfied?": "No",
+      "verdict": "Invalid: consumer reads before producer completes",
+      "End (ticks)": "6"
+    }
+  },
+  {
+    "lab": "streams",
+    "case": "held-out",
+    "width": 820,
+    "theme": "light",
+    "finalGeometry": {
+      "width": 820,
+      "scroll": 820
+    },
+    "rows": {
+      "operation": "Completion",
+      "End (ticks)": "14",
+      "Reuse A at tick 5?": "No"
+    }
+  },
+  {
+    "lab": "streams",
+    "width": 820,
+    "theme": "light",
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "benchmark",
+    "case": "held-out",
+    "width": 820,
+    "theme": "light",
+    "finalGeometry": {
+      "width": 820,
+      "scroll": 820
+    },
+    "rows": {
+      "comparison": "Comparable under stated assumptions",
+      "speedup": "1.125",
+      "reason": "Same work, boundary, correct outputs and sample count; uncertainty remains"
+    }
+  },
+  {
+    "lab": "benchmark",
+    "width": 820,
+    "theme": "light",
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "roofline",
+    "case": "held-out",
+    "width": 820,
+    "theme": "light",
+    "finalGeometry": {
+      "width": 820,
+      "scroll": 820
+    },
+    "rows": {
+      "FLOPs": "24",
+      "Useful bytes": "8",
+      "Intensity (FLOP/byte)": "3",
+      "Bandwidth (GB/s)": "80",
+      "Compute peak (GFLOP/s)": "240",
+      "Ridge (FLOP/byte)": "3",
+      "Bandwidth ceiling (GFLOP/s)": "240",
+      "Roof (GFLOP/s)": "240",
+      "limiting": "Ridge"
+    }
+  },
+  {
+    "lab": "roofline",
+    "width": 820,
+    "theme": "light",
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "registers",
+    "case": "held-out",
+    "width": 820,
+    "theme": "dark",
+    "finalGeometry": {
+      "width": 820,
+      "scroll": 820
+    },
+    "rows": {
+      "Register slots": "96",
+      "Threads per group": "8",
+      "Registers per thread": "5",
+      "Slots per group": "40",
+      "Resident groups": "2",
+      "Unused slots": "16"
+    }
+  },
+  {
+    "lab": "registers",
+    "width": 820,
+    "theme": "dark",
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "primitives",
+    "case": "One predicate changes",
+    "width": 820,
+    "theme": "dark",
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "rows": {
+      "operation": "Sum",
+      "result": "11"
+    }
+  },
+  {
+    "lab": "primitives",
+    "case": "held-out",
+    "width": 820,
+    "theme": "dark",
+    "finalGeometry": {
+      "width": 820,
+      "scroll": 820
+    },
+    "rows": {
+      "operation": "Sum",
+      "result": "15"
+    }
+  },
+  {
+    "lab": "primitives",
+    "width": 820,
+    "theme": "dark",
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "streams",
+    "case": "Event wait",
+    "width": 820,
+    "theme": "dark",
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "rows": {
+      "operation": "Dependency check",
+      "Producer ready (ticks)": "5",
+      "Consumer starts (ticks)": "5",
+      "Dependency satisfied?": "Yes",
+      "verdict": "Legal: data ready before use",
+      "End (ticks)": "10"
+    }
+  },
+  {
+    "lab": "streams",
+    "case": "Missing wait",
+    "width": 820,
+    "theme": "dark",
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "rows": {
+      "operation": "Dependency check",
+      "Producer ready (ticks)": "6",
+      "Consumer starts (ticks)": "0",
+      "Dependency satisfied?": "No",
+      "verdict": "Invalid: consumer reads before producer completes",
+      "End (ticks)": "6"
+    }
+  },
+  {
+    "lab": "streams",
+    "case": "held-out",
+    "width": 820,
+    "theme": "dark",
+    "finalGeometry": {
+      "width": 820,
+      "scroll": 820
+    },
+    "rows": {
+      "operation": "Completion",
+      "End (ticks)": "14",
+      "Reuse A at tick 5?": "No"
+    }
+  },
+  {
+    "lab": "streams",
+    "width": 820,
+    "theme": "dark",
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "benchmark",
+    "case": "held-out",
+    "width": 820,
+    "theme": "dark",
+    "finalGeometry": {
+      "width": 820,
+      "scroll": 820
+    },
+    "rows": {
+      "comparison": "Comparable under stated assumptions",
+      "speedup": "1.125",
+      "reason": "Same work, boundary, correct outputs and sample count; uncertainty remains"
+    }
+  },
+  {
+    "lab": "benchmark",
+    "width": 820,
+    "theme": "dark",
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "roofline",
+    "case": "held-out",
+    "width": 820,
+    "theme": "dark",
+    "finalGeometry": {
+      "width": 820,
+      "scroll": 820
+    },
+    "rows": {
+      "FLOPs": "24",
+      "Useful bytes": "8",
+      "Intensity (FLOP/byte)": "3",
+      "Bandwidth (GB/s)": "80",
+      "Compute peak (GFLOP/s)": "240",
+      "Ridge (FLOP/byte)": "3",
+      "Bandwidth ceiling (GFLOP/s)": "240",
+      "Roof (GFLOP/s)": "240",
+      "limiting": "Ridge"
+    }
+  },
+  {
+    "lab": "roofline",
+    "width": 820,
+    "theme": "dark",
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "registers",
+    "case": "held-out",
+    "width": 1440,
+    "theme": "light",
+    "finalGeometry": {
+      "width": 1440,
+      "scroll": 1440
+    },
+    "rows": {
+      "Register slots": "96",
+      "Threads per group": "8",
+      "Registers per thread": "5",
+      "Slots per group": "40",
+      "Resident groups": "2",
+      "Unused slots": "16"
+    }
+  },
+  {
+    "lab": "registers",
+    "width": 1440,
+    "theme": "light",
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "primitives",
+    "case": "One predicate changes",
+    "width": 1440,
+    "theme": "light",
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "rows": {
+      "operation": "Sum",
+      "result": "11"
+    }
+  },
+  {
+    "lab": "primitives",
+    "case": "held-out",
+    "width": 1440,
+    "theme": "light",
+    "finalGeometry": {
+      "width": 1440,
+      "scroll": 1440
+    },
+    "rows": {
+      "operation": "Sum",
+      "result": "15"
+    }
+  },
+  {
+    "lab": "primitives",
+    "width": 1440,
+    "theme": "light",
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "streams",
+    "case": "Event wait",
+    "width": 1440,
+    "theme": "light",
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "rows": {
+      "operation": "Dependency check",
+      "Producer ready (ticks)": "5",
+      "Consumer starts (ticks)": "5",
+      "Dependency satisfied?": "Yes",
+      "verdict": "Legal: data ready before use",
+      "End (ticks)": "10"
+    }
+  },
+  {
+    "lab": "streams",
+    "case": "Missing wait",
+    "width": 1440,
+    "theme": "light",
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "rows": {
+      "operation": "Dependency check",
+      "Producer ready (ticks)": "6",
+      "Consumer starts (ticks)": "0",
+      "Dependency satisfied?": "No",
+      "verdict": "Invalid: consumer reads before producer completes",
+      "End (ticks)": "6"
+    }
+  },
+  {
+    "lab": "streams",
+    "case": "held-out",
+    "width": 1440,
+    "theme": "light",
+    "finalGeometry": {
+      "width": 1440,
+      "scroll": 1440
+    },
+    "rows": {
+      "operation": "Completion",
+      "End (ticks)": "14",
+      "Reuse A at tick 5?": "No"
+    }
+  },
+  {
+    "lab": "streams",
+    "width": 1440,
+    "theme": "light",
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "benchmark",
+    "case": "held-out",
+    "width": 1440,
+    "theme": "light",
+    "finalGeometry": {
+      "width": 1440,
+      "scroll": 1440
+    },
+    "rows": {
+      "comparison": "Comparable under stated assumptions",
+      "speedup": "1.125",
+      "reason": "Same work, boundary, correct outputs and sample count; uncertainty remains"
+    }
+  },
+  {
+    "lab": "benchmark",
+    "width": 1440,
+    "theme": "light",
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "roofline",
+    "case": "held-out",
+    "width": 1440,
+    "theme": "light",
+    "finalGeometry": {
+      "width": 1440,
+      "scroll": 1440
+    },
+    "rows": {
+      "FLOPs": "24",
+      "Useful bytes": "8",
+      "Intensity (FLOP/byte)": "3",
+      "Bandwidth (GB/s)": "80",
+      "Compute peak (GFLOP/s)": "240",
+      "Ridge (FLOP/byte)": "3",
+      "Bandwidth ceiling (GFLOP/s)": "240",
+      "Roof (GFLOP/s)": "240",
+      "limiting": "Ridge"
+    }
+  },
+  {
+    "lab": "roofline",
+    "width": 1440,
+    "theme": "light",
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "registers",
+    "case": "held-out",
+    "width": 1440,
+    "theme": "dark",
+    "finalGeometry": {
+      "width": 1440,
+      "scroll": 1440
+    },
+    "rows": {
+      "Register slots": "96",
+      "Threads per group": "8",
+      "Registers per thread": "5",
+      "Slots per group": "40",
+      "Resident groups": "2",
+      "Unused slots": "16"
+    }
+  },
+  {
+    "lab": "registers",
+    "width": 1440,
+    "theme": "dark",
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "primitives",
+    "case": "One predicate changes",
+    "width": 1440,
+    "theme": "dark",
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "rows": {
+      "operation": "Sum",
+      "result": "11"
+    }
+  },
+  {
+    "lab": "primitives",
+    "case": "held-out",
+    "width": 1440,
+    "theme": "dark",
+    "finalGeometry": {
+      "width": 1440,
+      "scroll": 1440
+    },
+    "rows": {
+      "operation": "Sum",
+      "result": "15"
+    }
+  },
+  {
+    "lab": "primitives",
+    "width": 1440,
+    "theme": "dark",
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "streams",
+    "case": "Event wait",
+    "width": 1440,
+    "theme": "dark",
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "rows": {
+      "operation": "Dependency check",
+      "Producer ready (ticks)": "5",
+      "Consumer starts (ticks)": "5",
+      "Dependency satisfied?": "Yes",
+      "verdict": "Legal: data ready before use",
+      "End (ticks)": "10"
+    }
+  },
+  {
+    "lab": "streams",
+    "case": "Missing wait",
+    "width": 1440,
+    "theme": "dark",
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "rows": {
+      "operation": "Dependency check",
+      "Producer ready (ticks)": "6",
+      "Consumer starts (ticks)": "0",
+      "Dependency satisfied?": "No",
+      "verdict": "Invalid: consumer reads before producer completes",
+      "End (ticks)": "6"
+    }
+  },
+  {
+    "lab": "streams",
+    "case": "held-out",
+    "width": 1440,
+    "theme": "dark",
+    "finalGeometry": {
+      "width": 1440,
+      "scroll": 1440
+    },
+    "rows": {
+      "operation": "Completion",
+      "End (ticks)": "14",
+      "Reuse A at tick 5?": "No"
+    }
+  },
+  {
+    "lab": "streams",
+    "width": 1440,
+    "theme": "dark",
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "benchmark",
+    "case": "held-out",
+    "width": 1440,
+    "theme": "dark",
+    "finalGeometry": {
+      "width": 1440,
+      "scroll": 1440
+    },
+    "rows": {
+      "comparison": "Comparable under stated assumptions",
+      "speedup": "1.125",
+      "reason": "Same work, boundary, correct outputs and sample count; uncertainty remains"
+    }
+  },
+  {
+    "lab": "benchmark",
+    "width": 1440,
+    "theme": "dark",
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  },
+  {
+    "lab": "roofline",
+    "case": "held-out",
+    "width": 1440,
+    "theme": "dark",
+    "finalGeometry": {
+      "width": 1440,
+      "scroll": 1440
+    },
+    "rows": {
+      "FLOPs": "24",
+      "Useful bytes": "8",
+      "Intensity (FLOP/byte)": "3",
+      "Bandwidth (GB/s)": "80",
+      "Compute peak (GFLOP/s)": "240",
+      "Ridge (FLOP/byte)": "3",
+      "Bandwidth ceiling (GFLOP/s)": "240",
+      "Roof (GFLOP/s)": "240",
+      "limiting": "Ridge"
+    }
+  },
+  {
+    "lab": "roofline",
+    "width": 1440,
+    "theme": "dark",
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440,
+      "targets": [
+        44,
+        44,
+        44,
+        44,
+        44,
+        44
+      ]
+    },
+    "keyboard": true,
+    "touchEmulated": true
+  }
+]

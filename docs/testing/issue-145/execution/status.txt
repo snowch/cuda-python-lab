@@ -1,0 +1,15 @@
+syntax-benchmark.mjs 0
+syntax-browser.test.mjs 0
+syntax-chapters.mjs 0
+syntax-model-ui.test.mjs 0
+syntax-model.test.mjs 0
+syntax-primitives.mjs 0
+syntax-registers.mjs 0
+syntax-roofline.mjs 0
+syntax-streams.mjs 0
+syntax-native 0
+model 0
+build 0
+browser 0
+model-ui 0
+guided 0
