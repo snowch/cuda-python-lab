@@ -4,7 +4,7 @@ import { spawnSync } from "node:child_process";
 import { chapters,cases,expected,program,blankProgram } from "./chapters.mjs";
 import { schedule } from "./warp.mjs";
 import { cacheTrace } from "./cache.mjs";
-import { half,precisionRows,probe } from "./mixed.mjs";
+import { half,precisionRows,accumulationRows,probe } from "./mixed.mjs";
 
 test("warp schedules match manually enumerated issue orders and eligibility",()=>{
   const labels=rows=>rows.map(r=>r.issued===null?"idle":r.instruction+r.issued);
@@ -52,6 +52,46 @@ test("binary16 nearest-even model independently compared with Python struct IEEE
   assert.equal(precisionRows(2051,-2048).at(-1).sum,4);
   assert.throws(()=>half(Infinity));assert.throws(()=>half(65505));
   console.log("IEEE reference:",JSON.stringify({inputs:xs,reference}));
+});
+test("multi-term accumulator steps match hand-calculated and independent IEEE packing oracles",()=>{
+  const samples=[
+    {terms:[2049,1,-2048],totals:[[0,0,0],[2049,2048,2048],[2050,2049,2048],[2,1,0]]},
+    {terms:[2048,2**-24,-2048],totals:[[0,0,0],[2048,2048,2048],[2048,2048,2048],[0,0,0]]},
+    {terms:[-2049,-1,2048],totals:[[0,0,0],[-2049,-2048,-2048],[-2050,-2049,-2048],[-2,-1,0]]},
+    {terms:[2051,1,-2048],totals:[[0,0,0],[2051,2052,2052],[2052,2053,2052],[4,5,4]]}
+  ];
+  // Independent format conversion via Python struct, not the JavaScript half() model.
+  const script=[
+    "import json,sys,struct",
+    "def rnd(fmt,x): return struct.unpack(fmt,struct.pack(fmt,x))[0]",
+    "def rows(terms):",
+    "    a=b=c=0.0",
+    "    result=[[a,b,c]]",
+    "    for x in terms:",
+    "        x=rnd('f',x)",
+    "        h=rnd('e',x)",
+    "        a=rnd('f',a+x)",
+    "        b=rnd('f',b+h)",
+    "        c=rnd('e',c+h)",
+    "        result.append([a,b,c])",
+    "    return result",
+    "print(json.dumps([rows(t) for t in json.load(sys.stdin)]))"
+  ].join("\n");
+  const py=spawnSync("python3",["-c",script],{input:JSON.stringify(samples.map(s=>s.terms)),encoding:"utf8"});
+  assert.equal(py.status,0,py.stderr);
+  const reference=JSON.parse(py.stdout);
+  for(const [i,s] of samples.entries()){
+    const rows=accumulationRows(s.terms);
+    const observed=rows.map(r=>[r.originalFP32Total,r.roundedFP32Total,r.hypotheticalFP16Total]);
+    assert.deepEqual(observed,s.totals);
+    assert.deepEqual(observed,reference[i]);
+    assert.equal(rows[0].term,null);
+    assert.deepEqual(rows.slice(1).map(r=>r.term),s.terms);
+    console.log("Accumulation reference:",JSON.stringify({terms:s.terms,reference:reference[i]}));
+  }
+  assert.throws(()=>accumulationRows([1,2]));
+  assert.throws(()=>accumulationRows([1,2,Infinity]));
+  assert.throws(()=>accumulationRows([1,2,4097]));
 });
 test("all exact fixture oracles, safe counterexamples and blank program syntax",()=>{
   const independent={
