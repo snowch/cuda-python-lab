@@ -1,0 +1,32 @@
+mastery-block-choice--compare-64--worked.ipynb 3705ebb712d7bc49054d03b6691ecc529edf29410b4cf624ee7c16279dde221a validated exact Python source and notebook schema
+mastery-block-choice--held-out-129--blank.ipynb 16bd43c06a1429c7f53b006f96562021a323d4dd3a1f3adb9f45336575be820f validated exact Python source and notebook schema
+mastery-block-choice--held-out-129--independent-correct.ipynb 923f70ba9edbf6a19cc879d23b42f09c15b8b281cb4b30442cba0929d01c94d4 validated exact Python source and notebook schema
+mastery-block-choice--held-out-129--revisited.ipynb 923f70ba9edbf6a19cc879d23b42f09c15b8b281cb4b30442cba0929d01c94d4 validated exact Python source and notebook schema
+mastery-block-choice--held-out-129--staged-reference.ipynb 559fd3085c8156d08f019b1bd9c114f81cd789eabb75d377fa5a41ce2a34cc58 validated exact Python source and notebook schema
+mastery-block-choice--held-out-129--wrong.ipynb 1c8e749f694ea929a1dfc648012a4d3297ba8f544a225cead40caac2c61a9d48 validated exact Python source and notebook schema
+mastery-block-choice--omit-final-block--guided-negative.ipynb 90a9d85cd4828427a9177a73e88fb625e44dbf6ad2f8e7c707e79cd1e0e42dcc validated exact Python source and notebook schema
+mastery-block-choice--worked-32--worked.ipynb 4c292642b87c253e02093bba9f710c2efaafac959e20fde90862bf28b9a6127a validated exact Python source and notebook schema
+mastery-scatter--held-out-distinct--blank.ipynb 9565ac65be780fe8e134688904656641c319ef9e0bb803f7ce495dc1d1ed775b validated exact Python source and notebook schema
+mastery-scatter--held-out-distinct--independent-correct.ipynb 2fd37605ed6fe0d85d4dcce58abee5fb904642aaa5e7b56770970b05a6d5c6cc validated exact Python source and notebook schema
+mastery-scatter--held-out-distinct--staged-reference.ipynb 83d195ea7b5590fa61b5fec9064e06f3124028577ac3f6ee619874d12e24b370 validated exact Python source and notebook schema
+mastery-scatter--held-out-distinct--wrong.ipynb 397eca137b6ddac730f9e005d01b3e867632b619304f8b1d33fb589ddfb0f8a0 validated exact Python source and notebook schema
+mastery-scatter--held-out-mixed--blank.ipynb be5cab6c5228b45d45a24e7d77f549b47244fd56879719f559a5c7a39a38803d validated exact Python source and notebook schema
+mastery-scatter--held-out-mixed--independent-correct.ipynb 2c4af9943f0f18d9e6c5708b76b644226f19b61930af840c91ee066840917b8f validated exact Python source and notebook schema
+mastery-scatter--held-out-mixed--revisited.ipynb 2c4af9943f0f18d9e6c5708b76b644226f19b61930af840c91ee066840917b8f validated exact Python source and notebook schema
+mastery-scatter--held-out-mixed--staged-reference.ipynb b7fa16d9764c7a7b160db4e232d00289facd77f0657c4eba6ae9cf1329858b35 validated exact Python source and notebook schema
+mastery-scatter--held-out-mixed--wrong.ipynb c7a9a81e371fd310c049d6815431e03daf02be11fd502e04f229d9af7b80439d validated exact Python source and notebook schema
+mastery-scatter--skip-one-contribution--guided-negative.ipynb 7bdcbf2af2ded9842cc5fcbe780b39beac21885b0494fe6e54283b09d2d7beb2 validated exact Python source and notebook schema
+mastery-scatter--worked--worked.ipynb 30b284bc1e938bdb852b7f7392910e2081fc1a5f2a933d5b4d8b225ebbf884c5 validated exact Python source and notebook schema
+mastery-volume--held-out-noncubic--blank.ipynb 9c412379237f84e09664f5973f697cb99aaea85812686d712b79aa1f83db3c25 validated exact Python source and notebook schema
+mastery-volume--held-out-noncubic--independent-correct.ipynb e2a896d902ad8c8893565ab6cfbb1cf05465134412f90ed0a24b3ccba4cfb6ca validated exact Python source and notebook schema
+mastery-volume--held-out-noncubic--revisited.ipynb e2a896d902ad8c8893565ab6cfbb1cf05465134412f90ed0a24b3ccba4cfb6ca validated exact Python source and notebook schema
+mastery-volume--held-out-noncubic--staged-reference.ipynb 618eeb3731468d21b4c39f99af25d7cd6d3e8903f2683a9d1223dcbb58254c41 validated exact Python source and notebook schema
+mastery-volume--held-out-noncubic--wrong.ipynb 849f0050079589378f92301144f2415466912a18df00a26d96b52e87ea33a1e5 validated exact Python source and notebook schema
+mastery-volume--held-out-single-depth--blank.ipynb 8bc47ac7b7cb96d6a3bc68d9594c171867394767258b3e761461fe6f3a57d4b3 validated exact Python source and notebook schema
+mastery-volume--held-out-single-depth--independent-correct.ipynb 859cc8d9b207d8bf9f62eb69d9b34ba7bede1b12bf52a67377b9c5ce47423f01 validated exact Python source and notebook schema
+mastery-volume--held-out-single-depth--staged-reference.ipynb 571e90480864d9a48200505fef0ea2e374ce5ef1a28963872eeac7260e1061c9 validated exact Python source and notebook schema
+mastery-volume--held-out-single-depth--wrong.ipynb 085cd72c9d5774b16fa1d6a92b0769a3451ebb56c71c0d92650588c1ee207024 validated exact Python source and notebook schema
+mastery-volume--skip-last-slice--guided-negative.ipynb 58fa6e814224c4cd0e23d93224938e5928c139f867ba672663cc696b97ded41e validated exact Python source and notebook schema
+mastery-volume--worked--worked.ipynb d32f69aabb0c41d16b52ce81b87304574f5f590627e733efa87b0b7a89cd8b6b validated exact Python source and notebook schema
+30 real current-editor download pairs, including 27 in-run and 3 revisit exports, validated without native execution
+exit 0

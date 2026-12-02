@@ -1,0 +1,7 @@
+2026-12-02T04:29:20Z
+4fb2d84338a22cc73f369b31ea8e6955ff445468
+Browser budget module byte-identical to accepted staged model
+8 independent expected outcomes and 3 invalid-domain cases passed
+batch2 exit 0
+4 map reference/negative cases, 9 model cases, 6 domain rejections and cap/zero/tie checks passed
+batch3 exit 0
