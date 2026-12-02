@@ -3,7 +3,7 @@ export const title="Keep a stable attention numerator across tiles";
 export const prerequisite=["softmax","mma","gemm","mixed-precision"];
 export const explanation=`A query Q row scores each key K row by dot product times 1/sqrt(head width); the weighted average of value V rows is the output. Q and K share width d, while V can have a different width w. A causal query at position p may use keys at positions <= p. Masked keys contribute nothing. A query with no valid keys returns a zero vector and marker 0; other rows have marker 1. The marker is a teaching field, not part of standard attention output.
 
-Stable softmax subtracts a common maximum before exponentiation. When a new tile has a larger maximum, the old sum and weighted numerator use the old scale. Multiply BOTH by exp(old max - new max) before adding new contributions. Divide numerator by sum only after all tiles. An empty tile leaves state unchanged; the first nonempty tile starts from zero, avoiding minus infinity minus minus infinity. Worked model: two tiles of scaled scores [0,1] and [3], values [2,4] and [8]. Predict whether the old sum shrinks when the maximum increases. Rows show prior/new maximum, factor, denominator and numerator. The scalar browser reference uses one key per update and one thread per query/output component; it is not a tiled GPU implementation or FlashAttention. Compare with independent materialized CPU softmax, full output and marker. Guided: remove the old numerator rescaling (keep denominator correct) in the supplied recurrence and compare; the small finite wrong variant is safe but wrong. The held-out calculated model is a separate single-component masked-tile exercise, not the held-out three-query Q/K/V program. Held out: implement the recurrence for a new query/key width, a partial final tile and an all-masked row. Explain why a high score is harmless after shifting and why equal totals alone do not verify attention. No fused kernel, traffic, physical performance or actual Tensor Core claim.`;
+Stable softmax subtracts a common maximum before exponentiation. When a new tile has a larger maximum, the old sum and weighted numerator use the old scale. Multiply BOTH by exp(old max - new max) before adding new contributions. Divide numerator by sum only after all tiles. An empty tile leaves state unchanged; the first nonempty tile starts from zero, avoiding minus infinity minus minus infinity. Worked model: two tiles of scaled scores [0,1] and [3], values [2,4] and [8]. Predict whether the old sum shrinks when the maximum increases. Rows show prior/new maximum, factor, denominator and numerator. The supplied scalar browser code explicitly converts each shifted exponent argument to float32 (32-bit floating point) so the existing browser compiler can use its approximate single-precision exponential path instead of requiring NVIDIA libdevice. This is a browser compatibility choice; compare full results with the independent CPU reference at 2e-5 absolute and relative tolerance, not bitwise equality. The scalar browser reference uses one key per update and one thread per query/output component; it is not a tiled GPU implementation or FlashAttention. Compare with independent materialized CPU softmax, full output and marker. Guided: remove the old numerator rescaling (keep denominator correct) in the supplied recurrence and compare; the small finite wrong variant is safe but wrong. The held-out calculated model is a separate single-component masked-tile exercise, not the held-out three-query Q/K/V program. Held out: implement the recurrence for a new query/key width, a partial final tile and an all-masked row. Explain why a high score is harmless after shifting and why equal totals alone do not verify attention. No fused kernel, traffic, physical performance or actual Tensor Core claim.`;
 export function onlineRows(scores,values,valid,tile=2,wrong=false){
  if(!Number.isInteger(tile)||tile<1||tile>4||scores.length<1||scores.length>8||scores.length!==values.length||scores.length!==valid.length||scores.some(x=>!Number.isFinite(x)||Math.abs(x)>1e6)||values.some(x=>!Number.isFinite(x)||Math.abs(x)>1024))throw RangeError("bounded scores");
  let max=null,den=0,num=0,rows=[];
@@ -33,7 +33,9 @@ export function expected(f){
   return fp(rows.at(-1).Output);
  }).concat(ref[i].valid));return pair(oracle,result(wrong,oracle.shape));
 }
-export function program(f){expected(f);const m=f.q.length,n=f.k.length,d=f.q[0].length,w=f.v[0].length;return header+`Q = ${JSON.stringify(f.q)}
+export function program(f){expected(f);const m=f.q.length,n=f.k.length,d=f.q[0].length,w=f.v[0].length;return header+`from numba_cuda_mlir.types import float32
+
+Q = ${JSON.stringify(f.q)}
 K = ${JSON.stringify(f.k)}
 V = ${JSON.stringify(f.v)}
 POS = ${JSON.stringify(f.pos)}
@@ -64,8 +66,8 @@ def online(q,k,v,pos,out,m,n,d,w,scale):
                     newmax = maximum
                 factor = 0.0
                 if denom > 0.0:
-                    factor = math.exp(maximum-newmax)
-                weight = math.exp(score-newmax)
+                    factor = math.exp(float32(maximum-newmax))
+                weight = math.exp(float32(score-newmax))
                 denom = denom*factor+weight
                 if col < w:
                     numer = numer*${f.counterexample?"1.0":"factor"}+weight*v[j,col]
