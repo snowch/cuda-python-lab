@@ -39,6 +39,7 @@ export function mountModel(root,lab){
   const caption=element("caption","Current model step",table);
   const body=element("tbody",undefined,table);
   const value=v=>v===null?"None":Array.isArray(v)?v.length?v.map(value).join(", "):"None":String(v);
+  const rowLabels={originalFP32Total:"Original FP32 total",roundedFP32Total:"Rounded-input FP32 total",hypotheticalFP16Total:"Hypothetical FP16 total"};
   function render(){
     choiceButtons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===scenario)));
     prev.setAttribute("aria-disabled",String(index<0));next.setAttribute("aria-disabled",String(index===rows.length-1));
@@ -49,7 +50,7 @@ export function mountModel(root,lab){
     body.replaceChildren();
     if(index<0){const tr=element("tr",undefined,body);element("td","No row revealed yet.",tr);return;}
     for(const [key,v] of Object.entries(rows[index])){
-      const tr=element("tr",undefined,body),th=element("th",key.replace(/([A-Z])/g," $1"),tr);th.scope="row";th.style.overflowWrap="anywhere";
+      const tr=element("tr",undefined,body),th=element("th",rowLabels[key]??key.replace(/([A-Z])/g," $1"),tr);th.scope="row";th.style.overflowWrap="anywhere";
       const td=element("td",value(v),tr);td.style.overflowWrap="anywhere";
     }
   }

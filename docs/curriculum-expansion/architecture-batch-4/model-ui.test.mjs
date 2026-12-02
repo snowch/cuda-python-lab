@@ -43,6 +43,8 @@ test("isolated model component keyboard, touch and responsive layouts",{timeout:
           assert.ok(await page.getByText("Terms: 2049, 1, −2048.",{exact:false}).isVisible());
           assert.match(await page.getByRole("status").textContent(),/^Before first step/);
           for(let i=1;i<=4;i++){await next.tap();assert.match(await page.getByRole("status").textContent(),new RegExp("^Step "+i+" of 4"));}
+          const labels=await page.locator("tbody tr").evaluateAll(rows=>rows.slice(-3).map(r=>r.querySelector("th").textContent));
+          assert.deepEqual(labels,["Original FP32 total","Rounded-input FP32 total","Hypothetical FP16 total"]);
           const totals=await page.locator("tbody tr").evaluateAll(rows=>rows.slice(-3).map(r=>r.querySelector("td").textContent));
           assert.deepEqual(totals,["2","1","0"]);
           const accumulatedGeometry=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));
