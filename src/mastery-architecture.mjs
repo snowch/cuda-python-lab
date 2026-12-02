@@ -3,7 +3,8 @@
 import {chapters,program,blankProgram,mountModel} from './architecture-model.mjs';
 
 import warp from './architecture-warp.mjs';
-export const architectureContent={'mastery-warp-eligibility':warp};
+import cache from './architecture-cache.mjs';
+export const architectureContent={'mastery-warp-eligibility':warp,'mastery-cache-reuse':cache};
 export const isArchitecture=slug=>Object.hasOwn(architectureContent,slug);
 const invalid=error=>({error});
 const split=source=>{
