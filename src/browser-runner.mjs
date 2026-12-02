@@ -6,19 +6,19 @@ const newRunId=()=>globalThis.crypto?.randomUUID?.()??`${Date.now()}-${++runSequ
 const manager = window.cudaPythonCodeRunner;
 
 // Lesson views own their saved results, while the reading window owns the worker.
-export function attachRunner(root, { getSource, getCase, filename, getResult=()=>null, saveResult=()=>{}, onDisplay=()=>{}, captureTrace=false }) {
+export function attachRunner(root, { getSource, getCase, filename, getResult=()=>null, saveResult=()=>{}, onDisplay=()=>{}, captureTrace=false, validate=()=>null }) {
   const run=root.querySelector('#run'), stop=root.querySelector('#stop');
   const output=root.querySelector('#run-output'), status=root.querySelector('#run-status');
   const ptx=root.querySelector('#ptx-output'), ptxPanel=root.querySelector('#ptx-panel');
   const recovery=root.querySelector('#runtime-recovery'),reload=root.querySelector('#reload-runner-files');
-  const client={};let busy=false,result=getResult(),loadFailure,cancelled,attempt;
+  const client={};let busy=false,result=getResult(),loadFailure,cancelled,attempt,validationFailure;
   function display() {
     const saved=getResult();result=loadFailure??saved;
     const previous=loadFailure?saved:result;
     output.textContent=previous?.output??'';output.hidden=!output.textContent;
     ptx.textContent=previous?.ptx??'';ptxPanel.hidden=!ptx.textContent;
-    status.classList.toggle('error',Boolean(result?.error));
-    status.textContent=loadFailure?loadFailure.status:result ? result.source===getSource() && (!result.caseId || result.caseId===getCase()) ? result.status : 'Previous run shown. Run the edited program to update the result.' : '';
+    status.classList.toggle('error',Boolean(result?.error||validationFailure));
+    status.textContent=validationFailure?'Program not run. '+validationFailure:loadFailure?loadFailure.status:result ? result.source===getSource() && (!result.caseId || result.caseId===getCase()) ? result.status : 'Previous run shown. Run the edited program to update the result.' : '';
     recovery.hidden=!loadFailure;run.classList.toggle('primary',!loadFailure);
     root.querySelector('#runtime-error').textContent=loadFailure?.output??'';
     root.querySelector('#runtime-previous-note').hidden=!loadFailure||!saved?.output;
@@ -34,7 +34,10 @@ export function attachRunner(root, { getSource, getCase, filename, getResult=()=
   }
   function start() {
     if(busy)return;
-    const source=getSource(), caseId=getCase(),runId=newRunId();cancelled=null;attempt=null;loadFailure=null;recovery.hidden=true;run.classList.add('primary');setBusy(true);status.classList.remove('error');status.textContent='Starting…';onDisplay();
+    const source=getSource(), caseId=getCase();
+    validationFailure=validate(source);
+    if(validationFailure){display();return;}
+    const runId=newRunId();cancelled=null;attempt=null;loadFailure=null;recovery.hidden=true;run.classList.add('primary');setBusy(true);status.classList.remove('error');status.textContent='Starting…';onDisplay();
     const recorder=captureTrace?windowTrace(runId,caseId):null;
     manager.execute(client,'',{source,filename,runId,...(recorder?{traceOriginUs:recorder.originUs}:{})},reply=>{
       if(reply.traceEvent||reply.traceOverflow){recorder?.receive(reply);return;}
@@ -47,10 +50,10 @@ export function attachRunner(root, { getSource, getCase, filename, getResult=()=
       if(reply.runtimeLoad)loadFailure=result;else saveResult(result);display();
     });
   }
-  function reset() { manager.detach(client);display(); }
+  function reset() { validationFailure=null;manager.detach(client);display(); }
   run.addEventListener('click',start);
   stop.addEventListener('click',()=>manager.detach(client));
   reload.addEventListener('click',()=>manager.reloadLesson());
   display();
-  return {start,reset,read:()=>({busy,failure:Boolean(loadFailure),cancelled:cancelled?.source===getSource()&&cancelled?.caseId===getCase(),result,attempt}),dispose:()=>manager.detach(client)};
+  return {start,reset,read:()=>({busy,failure:Boolean(loadFailure||validationFailure),validationFailure,cancelled:cancelled?.source===getSource()&&cancelled?.caseId===getCase(),result,attempt}),dispose:()=>manager.detach(client)};
 }

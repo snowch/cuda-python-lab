@@ -60,6 +60,7 @@ export function splitProgram(source) {
 }
 
 export function standaloneProgram(kernel, fixture) {
+  if (typeof fixture.program === "string") return fixture.program;
   return joinProgram(kernel, hostProgram(fixture));
 }
 
