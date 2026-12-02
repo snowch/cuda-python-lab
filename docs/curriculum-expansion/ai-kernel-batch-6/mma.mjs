@@ -3,7 +3,7 @@ export const title="How does a matrix tile accumulate?";
 export const prerequisite=["matmul","mixed-precision","primitives"];
 export const explanation=`MMA means matrix multiply-accumulate: D = A × B + C. If A has M rows and K columns and B has K rows and N columns, C and D both have M rows and N columns. Each D[i,j] starts with C[i,j] and receives A[i,k] × B[k,j] for every k. A tile is a small rectangular piece of a matrix. The model accumulates an entire 2 × 2 tile one k at a time; each step highlights the selected A column and B row, the prior accumulator and the corresponding updated cells. A real cooperative matrix instruction may distribute operand fragments across a group of lanes; all required participants must obey its API contract. This abstract tile does not specify lane or fragment layout. Input storage and accumulator precision can differ; float32 arrays do not establish intermediate instruction precision.
 
-Predict the upper-left accumulator after the first k update in Worked. Step the tile, then run the full supplied scalar CUDA kernel: one thread per output, ordinary multiply and add, nonzero C. Compare the complete output with the tile result. Guided: change only C[0][0] from 5 to 8 in the host input and predict the resulting change. Run and compare. The negative uses zero instead of C; it is valid execution but wrong for this objective. Held out: write the body for the new non-square operands with the unchanged host. Explain how K contributes to each cell, why participation matters for a real cooperative instruction, and why this reference does not demonstrate Tensor Core execution. Inspect actual PTX if available, not a timing or Tensor Core claim.`;
+Predict the upper-left accumulator after the first k update in Worked. Step the tile, then run the full supplied scalar CUDA kernel: one thread per output, ordinary multiply and add, nonzero C. The host copies C into the output buffer first; each thread reads its own starting cell and overwrites that same cell with D. C on the host remains unchanged. An untouched cell retains its original C value, not a sentinel. Compare the complete output with the tile result. Guided: change only C[0][0] from 5 to 8 in the host input and predict the resulting change. Run and compare. The negative uses zero instead of C; it is valid execution but wrong for this objective. Held out: write the body for the new non-square operands with the unchanged host. Explain how K contributes to each cell, why participation matters for a real cooperative instruction, and why this reference does not demonstrate Tensor Core execution. Inspect actual PTX if available, not a timing or Tensor Core claim.`;
 export function tileRows(a,b,c){
  const m=a.length,k=a[0].length,n=b[0].length;
  checkMatrix(a,m,k);checkMatrix(b,k,n);checkMatrix(c,m,n);
@@ -25,13 +25,13 @@ K = ${k}
 N = ${n}
 
 @cuda.jit
-def mma_scalar(a, b, c, out, m, kdim, n):
+def mma_scalar(a, b, out, m, kdim, n):
     # LEARNER_BODY_BEGIN
     i = cuda.grid(1)
     if i < m * n:
         row = i // n
         col = i % n
-        acc = ${f.counterexample?"0.0":"c[row, col]"}
+        acc = ${f.counterexample?"0.0":"out[row, col]"}
         for k in range(kdim):
             acc += a[row, k] * b[k, col]
         out[row, col] = acc
@@ -40,7 +40,6 @@ def mma_scalar(a, b, c, out, m, kdim, n):
 assert 1 <= M <= 8 and 1 <= K <= 8 and 1 <= N <= 8
 a = cuda.to_device(np.array(A, dtype=np.float32))
 b = cuda.to_device(np.array(B, dtype=np.float32))
-c = cuda.to_device(np.array(C, dtype=np.float32))
-out = cuda.to_device(np.full((M, N), -9999, dtype=np.float32))
-mma_scalar[(M*N+7)//8, 8](a, b, c, out, M, K, N)
+out = cuda.to_device(np.array(C, dtype=np.float32))
+mma_scalar[(M*N+7)//8, 8](a, b, out, M, K, N)
 `+printResult();}
