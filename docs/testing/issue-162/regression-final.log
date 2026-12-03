@@ -1,0 +1,16 @@
+✔ Numba compiles the edited kernel and the browser runs the program in GPGPU-Sim (51693.164306ms)
+ℹ Browser: 159.0.8154.6
+✔ the bare homepage orients visitors and the start link preserves saved lesson work (1510.167648ms)
+ℹ Browser: 159.0.8154.6
+✔ all lesson topic references and shared ending components are present (8853.920971ms)
+ℹ Browser: 159.0.8154.6
+✔ completion survives stale snapshots and concurrent edits in another tab (5531.132287ms)
+ℹ Browser: 159.0.8154.6
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 68294.333149

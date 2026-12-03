@@ -1,0 +1,359 @@
+{
+  "acceptedMain": "f0f4e1f3908374e118ba67fd9888526c90cdfb95",
+  "acceptedStagingHead": "aaa95844b759a4f3917e338f2968ea0b68a56268",
+  "localTestCommit": "574fb16e17cb96823052d5623e30004bb027024c",
+  "remoteEquivalentCommit": "d4909ef616330d71400faec403223ab830becac2",
+  "sourceTree": "8e303a4d75ecd4487edd017338b396c2db92f92e",
+  "runtime": [
+    {
+      "path": "browser-runner.mjs",
+      "sha256": "bad474a06e655a963a7a0a72361e043c9ffdc910c573cd4c3d214aa9553b3b75"
+    },
+    {
+      "path": "compile_kernel.py",
+      "sha256": "b9d5904d85528c42b85c016fbd0775c203f5e0175f6221d51a2f2e816d9017ec"
+    },
+    {
+      "path": "gpgpu-device.mjs",
+      "sha256": "c612bba544b0207c901e43b161496be3ea154139b23e609cf7fc799a07c3b2e3"
+    },
+    {
+      "path": "run-worker.mjs",
+      "sha256": "9013c38c03a414921c6992aeb223d212c61b04a63d349055a3fd3b0ba79bd7ba"
+    },
+    {
+      "path": "runner_host.py",
+      "sha256": "38e52edc5cf0d19cd606845933b58ac5e105e1c0c3fca8b230bf4fe8ee01e0bd"
+    },
+    {
+      "path": "runtime/gpgpu-sim-LICENSE.txt",
+      "sha256": "de84a84c23dbb764a4b62beed58100c0c7012356df05809ea7de9bc4fc097c36"
+    },
+    {
+      "path": "runtime/gpgpu-sim.mjs",
+      "sha256": "a10b4269f9806f9f1d624ef542f76d3c7f89dea0117f83b5cf2ba4f893088e39"
+    },
+    {
+      "path": "runtime/gpgpu-sim.wasm",
+      "sha256": "59fa21ccd1a1f3b4e82e51a7436c925aad72e1b8f415eabee81fbac231708919"
+    },
+    {
+      "path": "runtime/llvmlite.zip",
+      "sha256": "4e953b4562bd82546c855be3d9b3291305737d3ee3100d345811f9834c98eaf9"
+    },
+    {
+      "path": "runtime/numba-0.68.1-cp312-cp312-pyodide_2024_0_wasm32.whl",
+      "sha256": "918de23b33f1afffefe3ac47fd01eb91579709e6bec92c343a3f182710ecd893"
+    },
+    {
+      "path": "runtime/numpy-2.0.2-cp312-cp312-pyodide_2024_0_wasm32.whl",
+      "sha256": "ebb61241d962b98b21597d7ce43b67668a6d5bab3acec4fbe958657320d7cd08"
+    },
+    {
+      "path": "runtime/nvptx.mjs",
+      "sha256": "683e8cd4b4d72cf3a6e35d181f488a19d0c51e258d0f23392a1d1fb526bbd64a"
+    },
+    {
+      "path": "runtime/nvptx.wasm",
+      "sha256": "b0f8b20f9c9500cade2afd7925235323232f12ed821de8e0c328407c2e4f2f00"
+    },
+    {
+      "path": "runtime/pyodide-LICENSE.txt",
+      "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+    },
+    {
+      "path": "runtime/pyodide-lock.json",
+      "sha256": "9c45b916001a750f4102fc287494f3eab215909c7535c626a20db80fd6333e2c"
+    },
+    {
+      "path": "runtime/pyodide.asm.js",
+      "sha256": "6b4c90de5b7172873f04f21884d0e9d2274e305fe32116558fe3e4fbe3618d51"
+    },
+    {
+      "path": "runtime/pyodide.asm.wasm",
+      "sha256": "a50dd1843f805a0b7c45b61037ee0d7b26dfe85efe0e18ef95a34ad24e401f5f"
+    },
+    {
+      "path": "runtime/pyodide.mjs",
+      "sha256": "ff89fd2731cfbec695ec5daf1055478462059816b3d441395d7cd923234b6cfa"
+    },
+    {
+      "path": "runtime/python_stdlib.zip",
+      "sha256": "16611534726e5d8ac2bd8f926410b2dcb8d6f49aa24913463533b457a2115c16"
+    },
+    {
+      "path": "wasm-compiler.mjs",
+      "sha256": "7a47fdfaa759d3c52d8863ddfbb030ab284fba848c526e47d49f1acdbccbbcc2"
+    },
+    {
+      "path": "wasm-numba.py",
+      "sha256": "de06b59d2fb78774383f124076cc77a97f7be3d83e437618f928df9c2a6801b6"
+    }
+  ],
+  "stagedModules": [
+    {
+      "path": "docs/curriculum-expansion/ai-inference-batch-8/capstone.mjs",
+      "acceptedBlob": "68e6a76f06f11ed1c3de34b2a0bec1d7b8ea7ccb",
+      "currentBlob": "68e6a76f06f11ed1c3de34b2a0bec1d7b8ea7ccb",
+      "sha256": "364ba37f164ac23bb33e22b746b34a0ce4f3afb32bfbe79464250bdec20101a6",
+      "unchanged": true,
+      "finalBlob": "68e6a76f06f11ed1c3de34b2a0bec1d7b8ea7ccb",
+      "finalSHA256": "364ba37f164ac23bb33e22b746b34a0ce4f3afb32bfbe79464250bdec20101a6"
+    },
+    {
+      "path": "docs/curriculum-expansion/ai-inference-batch-8/moe.mjs",
+      "acceptedBlob": "d4c24df953411974b78a23e87c908d90cf441a1e",
+      "currentBlob": "288293727e50f968448582ce4649ca3583476590",
+      "sha256": "acf4c48926e9c1f6f05b6f81794059d8aa494de5952b80cd03d0a97a76d811aa",
+      "unchanged": false,
+      "finalBlob": "cd4067e0096d7a414c5f8f0134b69c113e8e659c",
+      "finalSHA256": "f4ff82c5a0a7a9e13738307b5fff6d9320578e1a6ac504c9648c0ad0edcfb923"
+    },
+    {
+      "path": "docs/curriculum-expansion/ai-inference-batch-8/inference.mjs",
+      "acceptedBlob": "2719b886f59088fe331d27b2f62888dc4cdab20d",
+      "currentBlob": "2719b886f59088fe331d27b2f62888dc4cdab20d",
+      "sha256": "2bc6984b105d56266f7af54c99773df5ca13590cb1570fd4371880726d142e0a",
+      "unchanged": true,
+      "finalBlob": "2719b886f59088fe331d27b2f62888dc4cdab20d",
+      "finalSHA256": "2bc6984b105d56266f7af54c99773df5ca13590cb1570fd4371880726d142e0a"
+    },
+    {
+      "path": "docs/curriculum-expansion/ai-inference-batch-8/quantisation.mjs",
+      "acceptedBlob": "8ace3234be332f3f5f680ed5e28c997be5530279",
+      "currentBlob": "59387364b7e3b386eb3d6cbcc16707aa5b88d666",
+      "sha256": "cae7ce93568417d9c81391b84ecaf328c21b7f5ac4e25e319ef7cb76097a9e54",
+      "unchanged": false,
+      "finalBlob": "59387364b7e3b386eb3d6cbcc16707aa5b88d666",
+      "finalSHA256": "cae7ce93568417d9c81391b84ecaf328c21b7f5ac4e25e319ef7cb76097a9e54"
+    },
+    {
+      "path": "docs/curriculum-expansion/ai-inference-batch-8/chapters.mjs",
+      "acceptedBlob": "15ab383fc7eaa5600e830d85b12cee5dfe3579dd",
+      "currentBlob": "4077b49e30c7ccea6b30ffd90cca0ed912475101",
+      "sha256": "74f978a3f8e0463e5a9fd06e56ef6900d26148eb6d15c4ba157f89e9169a20b7",
+      "unchanged": false,
+      "finalBlob": "4077b49e30c7ccea6b30ffd90cca0ed912475101",
+      "finalSHA256": "74f978a3f8e0463e5a9fd06e56ef6900d26148eb6d15c4ba157f89e9169a20b7"
+    }
+  ],
+  "fixtureComparison": [
+    {
+      "lab": "quantisation",
+      "case": "worked",
+      "sourceSHA256": "890183264dae18920039a81b43807f6c0159c95054eca2c29eff06e595105462",
+      "stagedRunId": "387e33fc-54e2-421e-89d7-ee58139b706b",
+      "productionRunId": "5a797490-9ee0-4a16-8dda-40204a571737",
+      "stdout": "out = [-31.75, -0.5, 0.5, 1.0, 31.75]\nshape = [5]\ndtype = float32",
+      "launches": [
+        {
+          "ordinal": 1,
+          "kernel": "reconstruct",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            8,
+            1,
+            1
+          ],
+          "totalThreads": 8
+        }
+      ],
+      "ptxSHA256": "afce3d1e232bec1ca0865121ec81a60d4711627e53653180ea82f8eb224cc9d5"
+    },
+    {
+      "lab": "quantisation",
+      "case": "safe-negative",
+      "sourceSHA256": "fa184652076c4090f93917dfd943c78cde3d31aff3bd5bc3da3ac2e56b4fb8d5",
+      "stagedRunId": "5f42941b-a957-49df-8fdb-83cd31e33f54",
+      "productionRunId": "86db3f9d-faf1-40ba-9145-cd944b2dab3a",
+      "stdout": "out = [-3.0, 0.0, 3.0]\nshape = [3]\ndtype = float32",
+      "launches": [
+        {
+          "ordinal": 1,
+          "kernel": "reconstruct",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            8,
+            1,
+            1
+          ],
+          "totalThreads": 8
+        }
+      ],
+      "ptxSHA256": "bfa40b4301cd7991c2a38a1f112cb6b045881c253114bce7b3b440bd8ba7599f"
+    },
+    {
+      "lab": "quantisation",
+      "case": "held-out",
+      "sourceSHA256": "e8d946237efcff2f6a7db234a7a85bba5c7def0812a5904c22195c4ff266abb9",
+      "stagedRunId": "9a70e946-c1e9-47ab-977d-f9ba4de999b0",
+      "productionRunId": "4a280568-4553-48d2-859e-3a35a10f05c5",
+      "stdout": "out = [-0.5, 0.5, 31.75, 0.0]\nshape = [4]\ndtype = float32",
+      "launches": [
+        {
+          "ordinal": 1,
+          "kernel": "reconstruct",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            8,
+            1,
+            1
+          ],
+          "totalThreads": 8
+        }
+      ],
+      "ptxSHA256": "96f38291992ea39cbc545d3b1471da5b793a2b40df7a9dcc63a809fd91c03e3b"
+    },
+    {
+      "lab": "quantisation",
+      "case": "blank",
+      "sourceSHA256": "9b1a36268cb4093ce3a923c0c626f629912dd2fb66f12bef4a38df2bd966cc12",
+      "stagedRunId": "723c6d48-48ca-4b5b-b5dc-637f71d89371",
+      "productionRunId": "d5473005-aca4-449b-8dfb-df53ed43e8dc",
+      "stdout": "out = [-9999.0, -9999.0, -9999.0, -9999.0]\nshape = [4]\ndtype = float32",
+      "launches": [
+        {
+          "ordinal": 1,
+          "kernel": "reconstruct",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            8,
+            1,
+            1
+          ],
+          "totalThreads": 8
+        }
+      ],
+      "ptxSHA256": "63185c8709a1667573bbec337e445fa61a9f00af4364ce86e50bc0090b0d0bb4"
+    },
+    {
+      "lab": "moe",
+      "case": "worked",
+      "sourceSHA256": "ff293c80c123afec6fbe79c02337859d39dd4aafd56302b8d9e622aba1f5ac4c",
+      "stagedRunId": "b5ec6ca4-4b99-46aa-aaf7-0d717994c358",
+      "productionRunId": "3bb03746-cb7a-47e0-8c29-5eded1daa0f0",
+      "stdout": "out = [3.0, 2.0, 3.0]\nshape = [3]\ndtype = float32",
+      "launches": [
+        {
+          "ordinal": 1,
+          "kernel": "combine",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            8,
+            1,
+            1
+          ],
+          "totalThreads": 8
+        }
+      ],
+      "ptxSHA256": "4c6f01ab9af75c75d7c34d6cca7ca3b788d76ed894ddc17923f60c30c0c07ae8"
+    },
+    {
+      "lab": "moe",
+      "case": "safe-negative",
+      "sourceSHA256": "b946c715f199dd01359bad28086506c2a212a2758b7c4085494116bb1a39594a",
+      "stagedRunId": "24d8f0b6-7581-4a64-ac1b-49146e1ab1b1",
+      "productionRunId": "3e0ea912-1328-4c5e-af25-6f40c8a5bac5",
+      "stdout": "out = [2.0, 6.0, 12.0]\nshape = [3]\ndtype = float32",
+      "launches": [
+        {
+          "ordinal": 1,
+          "kernel": "combine",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            8,
+            1,
+            1
+          ],
+          "totalThreads": 8
+        }
+      ],
+      "ptxSHA256": "ebb5f5d5ffaa77fb0a4232628a6374cf83e2f599e83ee47dafe431e43c6880c7"
+    },
+    {
+      "lab": "moe",
+      "case": "held-out",
+      "sourceSHA256": "9d5b79d2075fb8688a15ecdefee69bf9e59b93b7db118899f30bade2af2dcf46",
+      "stagedRunId": "6dc9eda2-1c5d-40f0-8b9c-7a3cdf289f57",
+      "productionRunId": "f2232c14-0ff7-454e-86f2-cf92f8d6ceb0",
+      "stdout": "out = [0.0, 0.0, 1.0, 2.0]\nshape = [4]\ndtype = float32",
+      "launches": [
+        {
+          "ordinal": 1,
+          "kernel": "combine",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            8,
+            1,
+            1
+          ],
+          "totalThreads": 8
+        }
+      ],
+      "ptxSHA256": "80c6f62923a8da717f392b8a474d2e1d52d91b3d6a74cf348783b4938ca1dbc4"
+    },
+    {
+      "lab": "moe",
+      "case": "blank",
+      "sourceSHA256": "528a249f0792f5eb0cec0f70701ca7d96a1dffb0ea6827a8c2a6ecdd93271b8b",
+      "stagedRunId": "11c66ead-ebab-4441-9c0c-2aa636956665",
+      "productionRunId": "05c2687a-5718-4d8f-bf76-e2b9cbc2f10d",
+      "stdout": "out = [-9999.0, -9999.0, -9999.0, -9999.0]\nshape = [4]\ndtype = float32",
+      "launches": [
+        {
+          "ordinal": 1,
+          "kernel": "combine",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            8,
+            1,
+            1
+          ],
+          "totalThreads": 8
+        }
+      ],
+      "ptxSHA256": "4842047963f2d0aca9e707bb796fe7a2eac77d5014314cb27fafea7916f60be2"
+    }
+  ],
+  "finalSourceCommit": "58c2f8818850a35a947c6dd7c819d6c1da406e77",
+  "finalRemoteSourceCommit": "fac14a059ae853a70639038346e20b385df3ea61",
+  "finalSourceTree": "10603393135e39226906b811e77629374ff23219",
+  "finalBuildDifferenceFromFullLayout": [
+    "index.html",
+    "inference-stage/moe.mjs"
+  ],
+  "baseTree": "49579108bcd792f5f320a9fddfb206ff520dff1e",
+  "baselineIntegrationTestSource": "23880f0943611675a6067407e31a7f795b1d55f7"
+}
