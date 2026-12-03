@@ -120,6 +120,7 @@ test('AI notes survive reload, gated routes remain non-executable offline, suppo
 });
 test('AI draft and calculated notes stay independent across tabs and recover after refused save',async t=>{
  const base=await serveBuild(t),browser=await launchChromium(t),context=await browser.newContext();
+ await context.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
  const a=await context.newPage(),b=await context.newPage(),get=(page,n)=>page.locator('#'+n);
  const saved=page=>get(page,'work-status').filter({hasText:'Learner work saved'}).waitFor();
  await a.goto(base+'#lesson/mastery-mma');await ready(a,'mastery-mma');
@@ -133,7 +134,7 @@ test('AI draft and calculated notes stay independent across tabs and recover aft
  await get(a,'work-status').filter({hasText:'could not be saved'}).waitFor();
  const [file]=await Promise.all([a.waitForEvent('download'),get(a,'export-work').click()]);const backup=JSON.parse(await readFile(await file.path(),'utf8'));assert.equal(backup.tab.programs['mastery-mma'][3],py);
  await a.evaluate(()=>window.restoreWrites());await get(a,'retry-save').click();await saved(a);
- await a.reload();await ready(a,'mastery-mma');assert.equal(await get(a,'prediction').inputValue(),'Recovered independent MMA prediction');
+ await a.reload();await a.getByRole('heading',{name:aiLessons['mastery-mma'].title,exact:true}).waitFor();await editor.waitFor();assert.ok(await get(a,'architecture-model').isHidden());assert.equal(await get(a,'prediction').inputValue(),'Recovered independent MMA prediction');
  await get(a,'editor-tools').evaluate(e=>e.open=true);const [raw]=await Promise.all([a.waitForEvent('download'),get(a,'download-source').click()]);assert.equal(await readFile(await raw.path(),'utf8'),py);
  await b.reload();await ready(b,'mastery-kv-cache');assert.equal(await get(b,'prediction').inputValue(),'Independent conceptual note');await gate(b);
  await save('two-tab-recovery.json',{retainedDraft:py,retainedMMA:await get(a,'prediction').inputValue(),retainedKV:await get(b,'prediction').inputValue()});
