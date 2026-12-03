@@ -153,7 +153,7 @@ for (const [slug, source] of Object.entries(starters)) {
 
 await writeFile(new URL("gpu/requirements.txt", dist), archive["requirements.txt"]);
 await writeFile(new URL("gpu/cuda-python-investigations.zip", dist), zipSync(archive,archiveOptions));
-console.log(`Built ${slugs.length} core lessons and ${Object.keys(masteryLessons).length} independent practice labs and ${Object.keys(architectureLessons).length} architecture chapters and ${Object.keys(performanceLessons).length} performance chapters in ${fileURLToPath(dist)}`);
+console.log(`Built ${slugs.length} core lessons and ${Object.keys(masteryLessons).length} independent practice labs and ${Object.keys(architectureLessons).length} architecture chapters and ${Object.keys(performanceLessons).length} performance chapters and ${Object.keys(aiLessons).length} AI chapters in ${fileURLToPath(dist)}`);
 
 let identity = {commit:null,date:null};
 let version = '<span class="build-info">Development build</span>';
