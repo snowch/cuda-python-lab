@@ -1,3 +1,4 @@
+import {buildAdvancedCatalog} from '../src/mastery-advanced.mjs';
 import { cp, mkdir, readFile, writeFile, rm } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
@@ -26,7 +27,7 @@ for (const directory of ["", "gpu/", "runtime/"]) {
   await mkdir(new URL(directory, dist), { recursive: true });
 }
 await Promise.all(
-  ["index.html", "app.mjs", "mastery.mjs", "mastery-extension.mjs", "mastery-cooperative.mjs", "mastery-architecture.mjs", "mastery-performance.mjs", "mastery-ai.mjs", "ai-mma.mjs", "ai-gemm.mjs", "ai-attention.mjs", "ai-kv-cache.mjs", "ai-routing.mjs", "performance-registers.mjs", "performance-primitives.mjs", "performance-streams.mjs", "performance-benchmark.mjs", "performance-roofline.mjs", "architecture-warp.mjs", "architecture-cache.mjs", "architecture-mixed.mjs", "styles.css", "runtime-recovery.mjs", "runtime-recovery.css", "home-architecture.mjs", "home-architecture.css", "course.mjs", "diagrams.mjs", "host-program.mjs", "notebook.mjs", "walkthroughs.mjs",
+  ["index.html", "app.mjs", "mastery.mjs", "mastery-extension.mjs", "mastery-cooperative.mjs", "mastery-architecture.mjs", "mastery-performance.mjs", "mastery-ai.mjs", "mastery-advanced.mjs", "advanced-instructions.mjs", "advanced-atomic.mjs", "advanced-lifetimes.mjs", "advanced-graphs.mjs", "ai-mma.mjs", "ai-gemm.mjs", "ai-attention.mjs", "ai-kv-cache.mjs", "ai-routing.mjs", "performance-registers.mjs", "performance-primitives.mjs", "performance-streams.mjs", "performance-benchmark.mjs", "performance-roofline.mjs", "architecture-warp.mjs", "architecture-cache.mjs", "architecture-mixed.mjs", "styles.css", "runtime-recovery.mjs", "runtime-recovery.css", "home-architecture.mjs", "home-architecture.css", "course.mjs", "diagrams.mjs", "host-program.mjs", "notebook.mjs", "walkthroughs.mjs",
     "code-runner.mjs", "code-runner-host.mjs", "code-runner-settings.mjs", "code-runner.css", "app-status.css", "offline.mjs", "header-controls.mjs", "header-controls.LICENSE.txt", "release-contract.mjs", "release-metadata.mjs", "media-range.mjs", "experiment-state.mjs", "learner-work.mjs", "saved-version.mjs", "guided-experiments.mjs", "guided-panel.mjs", "thread-map-model.mjs", "thread-mapper.mjs", "cuda-inspector.mjs", "launch-observation.mjs", "execution-trace.mjs", "execution-timeline.mjs", "execution-timeline.css", "grid-stride-model.mjs", "grid-stride-map.mjs", "divergence-model.mjs", "divergence.mjs", "reduction-model.mjs", "reduction-trace.mjs", "histogram-model.mjs", "histogram.mjs", "scan-model.mjs", "scan-trace.mjs", "tiled-transpose-model.mjs", "tiled-transpose.mjs", "matmul-model.mjs", "matmul-trace.mjs", "softmax-model.mjs", "softmax-trace.mjs", "gather-model.mjs", "gather-trace.mjs", "fusion-trace.mjs", "stencil-model.mjs", "stencil-trace.mjs", "precision-model.mjs", "precision-trace.mjs", "sync-debug-model.mjs", "sync-debug-trace.mjs", "coalescing-model.mjs", "coalescing.mjs", "transfer-model.mjs", "transfer-trace.mjs", "first-value-model.mjs", "first-value-trace.mjs", "first-value.css", "step-controller.mjs", "visual-selection.mjs", "source-migration.mjs", "compiler-lab.mjs", "material-symbols.mjs", "material-symbols.css", "lesson-resources.mjs", "media-durations.mjs", "browser-runner.mjs", "run-worker.mjs", "wasm-compiler.mjs", "wasm-numba.py", "gpgpu-device.mjs", "runner_host.py"]
     .map((name) => cp(new URL(name, src), new URL(name, dist))),
 );
@@ -132,6 +133,11 @@ for(const name of ["chapters","common","mma","gemm","attention","kv-cache","rout
 }
 await writeFile(new URL("ai-model.mjs",dist),'export * from "./ai-stage/chapters.mjs";\n');
 await cp(new URL("../docs/curriculum-expansion/ai-kernel-batch-6/native-gemm.py",import.meta.url),new URL("gpu/native-gemm.py",dist));
+await mkdir(new URL('advanced-stage/',dist),{recursive:true});
+for(const name of ['chapters','instructions','atomic-ordering','lifetimes','graphs'])await cp(new URL('../docs/curriculum-expansion/advanced-performance-batch-7/'+name+'.mjs',import.meta.url),new URL('advanced-stage/'+name+'.mjs',dist));
+await writeFile(new URL('advanced-model.mjs',dist),'export * from "./advanced-stage/chapters.mjs";\n');
+const advancedLessons=buildAdvancedCatalog();
+const advancedModule={title:'Part 1 — Advanced performance engineering',description:'Four chapters: instruction dependencies, atomic publication, lifetimes and graph replay. Two scalar functional labs; atomic and graph models are calculated-only.',lessons:Object.keys(advancedLessons)};
 const aiLessons=buildAICatalog();
 const aiModule={title:"Part 1 — AI kernel foundations",description:"Three executable functional labs and two calculated-only interactive chapters. Attention and KV browser CUDA execution is unavailable; optional GPU reference is unverified.",lessons:Object.keys(aiLessons)};
 const masteryLessons=await buildMasteryCatalog();
@@ -140,8 +146,8 @@ const architectureLessons=buildArchitectureCatalog();
 const architectureModule={title:"Part 1 — Architecture foundations",description:"Three active browser-first chapters: latency hiding, cache reuse and mixed precision. Calculated models and functional experiments are distinct from hardware performance.",lessons:Object.keys(architectureLessons)};
 const performanceLessons=buildPerformanceCatalog();
 const performanceModule={title:"Part 1 — Performance foundations",description:"Five chapters: registers, warp primitives, streams, fair measurement and roofline. Calculations and functional evidence precede optional hardware measurement.",lessons:Object.keys(performanceLessons)};
-await writeFile(new URL("mastery-catalog.mjs",dist),'export const masteryLessons='+JSON.stringify(masteryLessons)+';\nexport const masteryModule='+JSON.stringify(masteryModule)+';\nexport const architectureLessons='+JSON.stringify(architectureLessons)+';\nexport const architectureModule='+JSON.stringify(architectureModule)+';\nexport const performanceLessons='+JSON.stringify(performanceLessons)+';\nexport const performanceModule='+JSON.stringify(performanceModule)+';\nexport const aiLessons='+JSON.stringify(aiLessons)+';\nexport const aiModule='+JSON.stringify(aiModule)+';\n');
-await writeFile(new URL("starters.json", dist), JSON.stringify({...starters,...Object.fromEntries(Object.entries({...masteryLessons,...architectureLessons,...performanceLessons,...aiLessons}).filter(([,lesson])=>!lesson.conceptual).map(([slug,lesson])=>[slug,lesson.cases[0].program]))}));
+await writeFile(new URL("mastery-catalog.mjs",dist),'export const masteryLessons='+JSON.stringify(masteryLessons)+';\nexport const masteryModule='+JSON.stringify(masteryModule)+';\nexport const architectureLessons='+JSON.stringify(architectureLessons)+';\nexport const architectureModule='+JSON.stringify(architectureModule)+';\nexport const performanceLessons='+JSON.stringify(performanceLessons)+';\nexport const performanceModule='+JSON.stringify(performanceModule)+';\nexport const aiLessons='+JSON.stringify(aiLessons)+';\nexport const aiModule='+JSON.stringify(aiModule)+';\nexport const advancedLessons='+JSON.stringify(advancedLessons)+';\nexport const advancedModule='+JSON.stringify(advancedModule)+';\n');
+await writeFile(new URL("starters.json", dist), JSON.stringify({...starters,...Object.fromEntries(Object.entries({...masteryLessons,...architectureLessons,...performanceLessons,...aiLessons,...advancedLessons}).filter(([,lesson])=>!lesson.conceptual).map(([slug,lesson])=>[slug,lesson.cases[0].program]))}));
 
 const gpuFiles = ["requirements.txt", "profile_workloads.py", "debug_workloads.py", "INVESTIGATIONS.md"];
 const archive = Object.fromEntries(await Promise.all(gpuFiles.map(async (name) => [
@@ -153,7 +159,7 @@ for (const [slug, source] of Object.entries(starters)) {
 
 await writeFile(new URL("gpu/requirements.txt", dist), archive["requirements.txt"]);
 await writeFile(new URL("gpu/cuda-python-investigations.zip", dist), zipSync(archive,archiveOptions));
-console.log(`Built ${slugs.length} core lessons and ${Object.keys(masteryLessons).length} independent practice labs and ${Object.keys(architectureLessons).length} architecture chapters and ${Object.keys(performanceLessons).length} performance chapters and ${Object.keys(aiLessons).length} AI chapters in ${fileURLToPath(dist)}`);
+console.log(`Built ${slugs.length} core lessons and ${Object.keys(masteryLessons).length} independent practice labs and ${Object.keys(architectureLessons).length} architecture chapters and ${Object.keys(performanceLessons).length} performance chapters and ${Object.keys(aiLessons).length} AI chapters and ${Object.keys(advancedLessons).length} advanced chapters in ${fileURLToPath(dist)}`);
 
 let identity = {commit:null,date:null};
 let version = '<span class="build-info">Development build</span>';
