@@ -7,7 +7,7 @@ import {chapters} from "./chapters.mjs";
 const out=process.env.E160_UI;
 if(!out)throw Error("Set E160_UI to a new external directory");
 const files=["chapters.mjs","quantisation.mjs","inference.mjs","moe.mjs","capstone.mjs"];
-const answers={quantisation:["-2,2,127,0,8"],inference:["48,16,112,yes"],moe:["1,4,3,0,0"],capstone:["coarse,0.125,capacity","none,64"]};
+const answers={quantisation:["-2,2,127,0,8"],inference:["48,16,112,yes"],moe:["1,4,3,0,0"],capstone:["coarse,0.125,capacity","fine,64,0","none,64"]};
 async function measure(page){const g=await page.evaluate(()=>({width:innerWidth,root:document.documentElement.scrollWidth,targets:[...document.querySelectorAll("#model button,#model input,#model a")].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility==="visible").map(e=>({name:e.textContent.trim()||e.tagName,width:e.getBoundingClientRect().width,height:e.getBoundingClientRect().height})),overflow:[...document.querySelectorAll("#model *")].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().right>innerWidth+.5).map(e=>e.tagName)}));assert.ok(g.root<=g.width,JSON.stringify(g));assert.deepEqual(g.overflow,[]);assert.ok(g.targets.length>=5);assert.ok(g.targets.every(x=>x.width>=44&&x.height>=44),JSON.stringify(g));return g;}
 test("E160: 32 staged responsive journeys, prediction gates and reference snapshots",{timeout:300000},async t=>{
  await mkdir(out,{recursive:false});const log=resolve(out,"journeys.jsonl");await writeFile(log,"",{flag:"wx"});const url=await serveBuild(t),browser=await launchChromium(t),screens=[];
