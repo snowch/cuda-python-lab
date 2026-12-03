@@ -1,12 +1,12 @@
 {
-  "method": "Fetched exact listed blobs; removed ESM import/export declarations and supplied imported namespaces in connector V8 Function. Actual model/oracle execution, not Node ESM, browser, CUDA or native. Initial wrapper omitted outlier from multi-declarator export; corrected wrapper and reran. Earlier 75 checks passed before adding second candidate; final records below.",
+  "method": "Fetched exact listed blobs; removed ESM import/export declarations and supplied imported namespaces in connector V8 Function. Actual model/oracle execution, not Node ESM, browser, CUDA or native. Initial wrapper omitted outlier from multi-declarator export; corrected wrapper and reran. Earlier 75 and 92 checks passed before adding additional scenarios; final records below.",
   "blobs": {
     "quantisation.mjs": "b990f81f4c675032b97ef0a73c04be7aa4af4e41",
-    "inference.mjs": "1e3abe2988b192a03efb96f13ce2af07c0ded97d",
+    "inference.mjs": "2719b886f59088fe331d27b2f62888dc4cdab20d",
     "moe.mjs": "931e9985041e77ae6d7270622722ef99909b794c",
-    "capstone.mjs": "4952a6a668b00a39d087d9c9829675cb74aa0c87",
+    "capstone.mjs": "68e6a76f06f11ed1c3de34b2a0bec1d7b8ea7ccb",
     "chapters.mjs": "ffed615d506d31a74a3c4073d9c03a2a678a7fb9",
-    "oracle-checks.mjs": "59b281cbe0a3ce2664c2a4c56c39eee1c8b59e6d"
+    "oracle-checks.mjs": "4748b03a4cf30cf939135a58a1e64b0c9426a01c"
   },
   "records": [
     {
@@ -1010,6 +1010,104 @@
       "pass": true
     },
     {
+      "name": "capstone multiple valid choices",
+      "actual": [
+        [
+          2.25,
+          -2.5
+        ],
+        [
+          [
+            [
+              2.25,
+              -2.5
+            ],
+            0,
+            72,
+            true
+          ],
+          [
+            [
+              2.25,
+              -2.5
+            ],
+            0,
+            64,
+            true
+          ],
+          [
+            [
+              2,
+              -2.5
+            ],
+            0.25,
+            64,
+            true
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          2.25,
+          -2.5
+        ],
+        [
+          [
+            [
+              2.25,
+              -2.5
+            ],
+            0,
+            72,
+            true
+          ],
+          [
+            [
+              2.25,
+              -2.5
+            ],
+            0,
+            64,
+            true
+          ],
+          [
+            [
+              2,
+              -2.5
+            ],
+            0.25,
+            64,
+            true
+          ]
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "multiple-choice rubric fp32,72,0",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "multiple-choice rubric fine,64,0",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "multiple-choice rubric coarse,64,0.25",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "rubric rejects false evidence",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
       "name": "quantisation Worked: signed ties and clipping nonempty trace",
       "actual": true,
       "expected": true,
@@ -1136,6 +1234,18 @@
       "pass": true
     },
     {
+      "name": "capstone Independent: multiple valid choices nonempty trace",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "capstone rejects wrong",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
       "name": "capstone Independent: infeasible nonempty trace",
       "actual": true,
       "expected": true,
@@ -1173,6 +1283,12 @@
     },
     {
       "name": "capstone accepts independent 1",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "capstone accepts independent 2",
       "actual": true,
       "expected": true,
       "pass": true
