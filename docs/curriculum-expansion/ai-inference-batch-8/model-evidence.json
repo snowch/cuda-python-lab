@@ -1,12 +1,12 @@
 {
-  "method": "Fetched exact listed blobs; removed ESM import/export declarations and supplied imported namespaces in connector V8 Function. Actual model/oracle execution, not Node ESM, browser, CUDA or native. Initial wrapper omitted outlier from multi-declarator export; corrected wrapper and reran.",
+  "method": "Fetched exact listed blobs; removed ESM import/export declarations and supplied imported namespaces in connector V8 Function. Actual model/oracle execution, not Node ESM, browser, CUDA or native. Initial wrapper omitted outlier from multi-declarator export; corrected wrapper and reran. Earlier 75 checks passed before adding second candidate; final records below.",
   "blobs": {
-    "quantisation.mjs": "54113268fc55c6c12dbd698874f6fa394d701d7f",
-    "inference.mjs": "aff52cdaac4b231a57b5165123701057efc5cc0a",
-    "moe.mjs": "ecf00f8c27f338cc5f09f79261772d1364ff9b11",
-    "capstone.mjs": "7f3fe9df3c473d1b78955a4ed5570458964743a2",
-    "chapters.mjs": "6ce69c0e12a6049381840454bd36573111cb2921",
-    "oracle-checks.mjs": "3c5da7edeafbce794eb322531e4695262e1d7fdb"
+    "quantisation.mjs": "b990f81f4c675032b97ef0a73c04be7aa4af4e41",
+    "inference.mjs": "1e3abe2988b192a03efb96f13ce2af07c0ded97d",
+    "moe.mjs": "931e9985041e77ae6d7270622722ef99909b794c",
+    "capstone.mjs": "4952a6a668b00a39d087d9c9829675cb74aa0c87",
+    "chapters.mjs": "ffed615d506d31a74a3c4073d9c03a2a678a7fb9",
+    "oracle-checks.mjs": "59b281cbe0a3ce2664c2a4c56c39eee1c8b59e6d"
   },
   "records": [
     {
@@ -1058,6 +1058,12 @@
       "pass": true
     },
     {
+      "name": "inference Batch two nonempty trace",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
       "name": "inference One token nonempty trace",
       "actual": true,
       "expected": true,
@@ -1172,7 +1178,7 @@
       "pass": true
     },
     {
-      "name": "fixture worked oracle",
+      "name": "fixture quantisation/worked oracle",
       "actual": [
         -31.75,
         -0.5,
@@ -1190,7 +1196,7 @@
       "pass": true
     },
     {
-      "name": "fixture worked negative classification",
+      "name": "fixture quantisation/worked negative classification",
       "actual": true,
       "expected": true,
       "pass": true
@@ -1208,7 +1214,7 @@
       "pass": true
     },
     {
-      "name": "fixture safe-negative oracle",
+      "name": "fixture quantisation/safe-negative oracle",
       "actual": [
         -1.5,
         0,
@@ -1222,7 +1228,7 @@
       "pass": true
     },
     {
-      "name": "fixture safe-negative negative classification",
+      "name": "fixture quantisation/safe-negative negative classification",
       "actual": false,
       "expected": false,
       "pass": true
@@ -1240,7 +1246,7 @@
       "pass": true
     },
     {
-      "name": "fixture held-out oracle",
+      "name": "fixture quantisation/held-out oracle",
       "actual": [
         -0.5,
         0.5,
@@ -1256,7 +1262,7 @@
       "pass": true
     },
     {
-      "name": "fixture held-out negative classification",
+      "name": "fixture quantisation/held-out negative classification",
       "actual": true,
       "expected": true,
       "pass": true
@@ -1274,7 +1280,7 @@
       "pass": true
     },
     {
-      "name": "fixture blank oracle",
+      "name": "fixture quantisation/blank oracle",
       "actual": [
         -0.5,
         0.5,
@@ -1290,7 +1296,139 @@
       "pass": true
     },
     {
-      "name": "fixture blank negative classification",
+      "name": "fixture quantisation/blank negative classification",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "fixture admission blank",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "modified host rejected blank",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "fixture moe/worked oracle",
+      "actual": [
+        3,
+        2,
+        3
+      ],
+      "expected": [
+        3,
+        2,
+        3
+      ],
+      "pass": true
+    },
+    {
+      "name": "fixture moe/worked negative classification",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "fixture admission worked",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "modified host rejected worked",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "fixture moe/safe-negative oracle",
+      "actual": [
+        1,
+        1.5,
+        6
+      ],
+      "expected": [
+        1,
+        1.5,
+        6
+      ],
+      "pass": true
+    },
+    {
+      "name": "fixture moe/safe-negative negative classification",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "fixture admission safe-negative",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "modified host rejected safe-negative",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "fixture moe/held-out oracle",
+      "actual": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "expected": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "name": "fixture moe/held-out negative classification",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "fixture admission held-out",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "modified host rejected held-out",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "fixture moe/blank oracle",
+      "actual": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "expected": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "name": "fixture moe/blank negative classification",
       "actual": false,
       "expected": false,
       "pass": true
