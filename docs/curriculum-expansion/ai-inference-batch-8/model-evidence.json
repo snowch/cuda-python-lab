@@ -1,12 +1,21 @@
 {
-  "method": "Fetched exact listed blobs; removed ESM import/export declarations and supplied imported namespaces in connector V8 Function. Actual model/oracle execution, not Node ESM, browser, CUDA or native. Initial wrapper omitted outlier from multi-declarator export; corrected wrapper and reran. Earlier 75 and 92 checks passed before adding additional scenarios; final records below.",
+  "method": "Fetched exact listed source blobs from correction commit; removed ESM declarations and supplied namespaces in connector V8 Function. 125 actual model/oracle checks; not Node ESM, browser, WASM, PTX or native execution. First wrapper attempt before commit omitted outlier from multi-declarator export and failed; corrected wrapper then reran successfully. UI and browser test blob IDs identify pending tests, not executed tests.",
+  "sourceCommit": "5fec940c308baa2c010221a5cd40247e21efd88f",
+  "previousEvidence": {
+    "commit": "da4499888e69dc1f3d317e1237e9c10d01e04ab2",
+    "blob": "a87ba0156f36187fccc3e85a06b09dd42fbf1741"
+  },
   "blobs": {
-    "quantisation.mjs": "b990f81f4c675032b97ef0a73c04be7aa4af4e41",
+    "quantisation.mjs": "8ace3234be332f3f5f680ed5e28c997be5530279",
     "inference.mjs": "2719b886f59088fe331d27b2f62888dc4cdab20d",
-    "moe.mjs": "931e9985041e77ae6d7270622722ef99909b794c",
+    "moe.mjs": "d4c24df953411974b78a23e87c908d90cf441a1e",
     "capstone.mjs": "68e6a76f06f11ed1c3de34b2a0bec1d7b8ea7ccb",
-    "chapters.mjs": "ffed615d506d31a74a3c4073d9c03a2a678a7fb9",
-    "oracle-checks.mjs": "4748b03a4cf30cf939135a58a1e64b0c9426a01c"
+    "chapters.mjs": "15ab383fc7eaa5600e830d85b12cee5dfe3579dd",
+    "oracle-checks.mjs": "f61fba39478f43f03c8540ec0cf1a7df1996ffb9"
+  },
+  "pendingTestBlobs": {
+    "model-ui.test.mjs": "3f886aa746459001b6a3ca1b606a51ba543ba512",
+    "browser.test.mjs": "2d7bb38b9590b37b057bb75255ef0a24528f021c"
   },
   "records": [
     {
@@ -1144,6 +1153,24 @@
       "pass": true
     },
     {
+      "name": "quantisation Scalar: omit scale nonempty trace",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "quantisation Independent: scalar reconstruction nonempty trace",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "quantisation rejects wrong",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
       "name": "inference Prefill four nonempty trace",
       "actual": true,
       "expected": true,
@@ -1210,6 +1237,30 @@
       "pass": true
     },
     {
+      "name": "moe Scalar: weighted combine nonempty trace",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "moe Scalar: omit weights nonempty trace",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "moe Independent: scalar combine nonempty trace",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "moe rejects wrong",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
       "name": "capstone Worked decision nonempty trace",
       "actual": true,
       "expected": true,
@@ -1264,6 +1315,12 @@
       "pass": true
     },
     {
+      "name": "quantisation accepts independent 1",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
       "name": "inference accepts independent 0",
       "actual": true,
       "expected": true,
@@ -1271,6 +1328,12 @@
     },
     {
       "name": "moe accepts independent 0",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "moe accepts independent 1",
       "actual": true,
       "expected": true,
       "pass": true
@@ -1559,6 +1622,128 @@
       "name": "modified host rejected blank",
       "actual": true,
       "expected": true,
+      "pass": true
+    },
+    {
+      "name": "scalar MoE worked running totals",
+      "actual": [
+        "1, 0, 0",
+        "1, 0, 3",
+        "3, 0, 3",
+        "3, 2, 3"
+      ],
+      "expected": [
+        "1, 0, 0",
+        "1, 0, 3",
+        "3, 0, 3",
+        "3, 2, 3"
+      ],
+      "pass": true
+    },
+    {
+      "name": "scalar MoE worked reference",
+      "actual": "3, 2, 3",
+      "expected": "3, 2, 3",
+      "pass": true
+    },
+    {
+      "name": "scalar MoE negative weighted reference",
+      "actual": "1, 1.5, 6",
+      "expected": "1, 1.5, 6",
+      "pass": true
+    },
+    {
+      "name": "scalar MoE negative omitted weights",
+      "actual": "2, 6, 12",
+      "expected": "2, 6, 12",
+      "pass": true
+    },
+    {
+      "name": "scalar MoE held-out weighted",
+      "actual": "0, 0, 1, 2",
+      "expected": "0, 0, 1, 2",
+      "pass": true
+    },
+    {
+      "name": "scalar quantisation negative reference",
+      "actual": "-1.5, 0, 1.5",
+      "expected": "-1.5, 0, 1.5",
+      "pass": true
+    },
+    {
+      "name": "scalar quantisation omitted scale",
+      "actual": "-3, 0, 3",
+      "expected": "-3, 0, 3",
+      "pass": true
+    },
+    {
+      "name": "scalar quantisation held-out reference",
+      "actual": "-0.5, 0.5, 31.75, 0",
+      "expected": "-0.5, 0.5, 31.75, 0",
+      "pass": true
+    },
+    {
+      "name": "quantisation exact scalar scenario IDs",
+      "actual": [
+        "worked",
+        "safe-negative",
+        "held-out"
+      ],
+      "expected": [
+        "worked",
+        "safe-negative",
+        "held-out"
+      ],
+      "pass": true
+    },
+    {
+      "name": "quantisation worked calculated final output matches source reference",
+      "actual": "-31.75, -0.5, 0.5, 1, 31.75",
+      "expected": "-31.75, -0.5, 0.5, 1, 31.75",
+      "pass": true
+    },
+    {
+      "name": "quantisation safe-negative calculated final output matches source reference",
+      "actual": "-1.5, 0, 1.5",
+      "expected": "-1.5, 0, 1.5",
+      "pass": true
+    },
+    {
+      "name": "quantisation held-out calculated final output matches source reference",
+      "actual": "-0.5, 0.5, 31.75, 0",
+      "expected": "-0.5, 0.5, 31.75, 0",
+      "pass": true
+    },
+    {
+      "name": "moe exact scalar scenario IDs",
+      "actual": [
+        "worked",
+        "safe-negative",
+        "held-out"
+      ],
+      "expected": [
+        "worked",
+        "safe-negative",
+        "held-out"
+      ],
+      "pass": true
+    },
+    {
+      "name": "moe worked calculated final output matches source reference",
+      "actual": "3, 2, 3",
+      "expected": "3, 2, 3",
+      "pass": true
+    },
+    {
+      "name": "moe safe-negative calculated final output matches source reference",
+      "actual": "1, 1.5, 6",
+      "expected": "1, 1.5, 6",
+      "pass": true
+    },
+    {
+      "name": "moe held-out calculated final output matches source reference",
+      "actual": "0, 0, 1, 2",
+      "expected": "0, 0, 1, 2",
       "pass": true
     }
   ]
