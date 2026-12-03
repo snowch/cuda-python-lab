@@ -1,11 +1,12 @@
+import {aiContent,isAI,isAICalculated,aiArrays,aiMatrix,admitAI,compareAI,mountAIModel} from './mastery-ai.mjs';
 import {visualSelection} from './visual-selection.mjs';
 import {isPerformance,performanceContent,admitPerformance,mountPerformanceModel} from './mastery-performance.mjs';
 import {isArchitecture,architectureContent,admitArchitecture,mountArchitectureModel} from './mastery-architecture.mjs';
 import {isCooperative,admitCooperative,cooperativeArrays,shapeKey,dtypeKey,cooperativeContent,mountCooperativeModel} from './mastery-cooperative.mjs';
 import {isExtension,admitExtension,extensionFeedback,extensionContent,mountExtensionModel,budgetMarkup,mountBudget} from './mastery-extension.mjs';
 
-const practiceContent={...extensionContent,...cooperativeContent,...architectureContent,...performanceContent};
-const calculated=slug=>isArchitecture(slug)||isPerformance(slug);
+const practiceContent={...extensionContent,...cooperativeContent,...architectureContent,...performanceContent,...aiContent};
+const calculated=slug=>isArchitecture(slug)||isPerformance(slug)||isAI(slug);
 const taskFirst=slug=>isCooperative(slug)||calculated(slug);
 const hasCustomContent=slug=>isExtension(slug)||taskFirst(slug);
 const rectangular=slug=>slug==='mastery-rectangular';
@@ -94,6 +95,7 @@ function reference(input,matrix){
 // value writes plus atomic visit patterns. This is not a Python sandbox or a
 // certificate for arbitrary CUDA programs.
 export function admitMastery(slug,fixture,source){
+  if(isAI(slug))return admitAI(slug,fixture,source);
   const matrix=rectangular(slug),current=parts(source),original=parts(fixture.program);
   if(isPerformance(slug))return admitPerformance(slug,fixture,source);
   if(isArchitecture(slug))return admitArchitecture(slug,fixture,source);
@@ -122,7 +124,7 @@ export function admitMastery(slug,fixture,source){
 function consoleFields(output){
   const fields={};
   for(const line of output.trim().split('\n')){
-    const match=line.match(/^(out|shape|dtype|visits|visits_shape|visits_dtype|logical_shape|(?:partials|local|totals|prefix|out)(?:_shape|_dtype)?) = (.*)$/);
+    const match=line.match(/^(out|shape|dtype|visits|visits_shape|visits_dtype|logical_shape|(?:partials|local|totals|prefix|out|counts|starts)(?:_shape|_dtype)?) = (.*)$/);
     if(!match||Object.hasOwn(fields,match[1]))return null;
     try{fields[match[1]]=match[1].endsWith('dtype')?match[2]:JSON.parse(match[2]);}
     catch{return null;}
@@ -151,8 +153,9 @@ export function evaluateMastery(slug,fixture,source,result){
   const launchMatch=result.launchReport?.runId===result.runId&&Array.isArray(launches)&&launches.length===admitted.launches.length&&
     launches.every((l,i)=>l.ordinal===i+1&&l.kernel===admitted.launches[i].kernel&&equal(l.grid,admitted.launches[i].grid)&&equal(l.block,admitted.launches[i].block));
   const fields=consoleFields(result.output);
-  if(!fields||!launchMatch||(calculated(slug)&&!equal(Object.keys(fields).sort(),['dtype','out','shape'])))return {passed:false,message:'Missing or mismatched observed launch or Console fields; no assessment.',fields:null};
-  const valueError=compareArray(fields,admitted.oracle,'out',shapeKey(slug,'out'),dtypeKey(slug,'out'));
+  const aiReportOK=!isAI(slug)||(result.launchReport?.version===1&&Array.isArray(launches)&&launches.every(l=>Array.isArray(l.grid)&&Array.isArray(l.block)&&l.totalThreads===l.grid.reduce((a,b)=>a*b,1)*l.block.reduce((a,b)=>a*b,1)));
+  if(!fields||!launchMatch||!aiReportOK||(calculated(slug)&&!isAI(slug)&&!equal(Object.keys(fields).sort(),['dtype','out','shape'])))return {passed:false,message:'Missing or mismatched observed launch or Console fields; no assessment.',fields:null};
+  const valueError=isAI(slug)?compareAI(fields,admitted.oracle,slug):compareArray(fields,admitted.oracle,'out',shapeKey(slug,'out'),dtypeKey(slug,'out'));
   const intermediates=isCooperative(slug)?cooperativeArrays(slug).filter(name=>name!=='out').map(name=>({name,error:compareArray(fields,admitted.oracle,name,shapeKey(slug,name),dtypeKey(slug,name))})):[];
   const intermediatePass=intermediates.every(x=>!x.error);
   const matchedIntermediates=intermediates.filter(x=>!x.error).map(x=>x.name);
@@ -232,6 +235,7 @@ export function mountMastery({find,slug,fixture,source,runState}){
   if(slug==='mastery-block-choice')mountBudget(find);
   if(isArchitecture(slug))mountArchitectureModel(slug,find('architecture-model'));
   if(isPerformance(slug))mountPerformanceModel(slug,find('architecture-model'));
+  const syncAI=isAI(slug)?mountAIModel(slug,find('architecture-model')):null;
   const openRecipes=()=>{const d=find('mastery-supported');d.open=true;d.querySelector('summary').focus({preventScroll:true});d.scrollIntoView({block:taskFirst(slug)?'start':'center'});};
   find('mastery-review-patterns').onclick=openRecipes;
   if(taskFirst(slug))find('mastery-open-recipes').onclick=openRecipes;
@@ -249,9 +253,11 @@ export function mountMastery({find,slug,fixture,source,runState}){
     const f=fixture(),py=source();
     if(lastSource!==py||lastFixture!==f){
       if(taskFirst(slug)&&lastFixture!==f)find('mastery-supported').open=false;
+      const changedCase=lastFixture!==f; const oldModelCase=admitted?.modelCase;
       lastSource=py;lastFixture=f;admitted=admitMastery(slug,f,py);
+      if(syncAI&&(changedCase||oldModelCase!==admitted.modelCase))syncAI({...f,id:admitted.modelCase??f.id});
       find('mastery-identity').textContent=f.label+' · '+(calculated(slug)?'Calculated model is independent of the submitted source.':admitted.error?'Unsupported edit; review the supported patterns.':admitted.known?'Authored source model.':'Current custom source; model unavailable.');
-      find('mastery-model').hidden=!calculated(slug)&&!admitted.known;
+      find('mastery-model').hidden=isAI(slug)?f.challenge:!calculated(slug)&&!admitted.known;
       find('mastery-challenge').hidden=!f.challenge;
       find('prediction-prompt').textContent=f.challenge?'Predict the result of your own submission before Run.':practiceContent[slug]?.question??(matrix?'Which row/column cells should be written, and which remain untouched?':'Which output values and diagnostic counts do you expect?');
       if(extension&&admitted.known)extension(admitted,f);
@@ -296,7 +302,9 @@ export function mountMastery({find,slug,fixture,source,runState}){
         }
         rows.append(row);
       };
-      if(matrix)oracle.out.forEach((row,r)=>row.forEach((v,c)=>add(`${r}, ${c}`,v,fields.out?.[r]?.[c])));
+      if(aiMatrix(slug))oracle.out.forEach((row,r)=>row.forEach((v,c)=>add(`${r}, ${c}`,v,fields.out?.[r]?.[c])));
+      else if(isAI(slug))for(const name of aiArrays(slug))oracle[name].forEach((v,i)=>add(name+'['+i+']',v,fields[name]?.[i]));
+      else if(matrix)oracle.out.forEach((row,r)=>row.forEach((v,c)=>add(`${r}, ${c}`,v,fields.out?.[r]?.[c])));
       else if(isCooperative(slug))for(const name of cooperativeArrays(slug))oracle[name].forEach((value,i)=>add(name+'['+i+']',value,fields[name]?.[i]));
       else oracle.out.forEach((v,i)=>add(practiceContent[slug]?.label(i,f)??i,v,fields.out?.[i],oracle.visits?.[i],fields.visits?.[i]));
     }

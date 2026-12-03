@@ -7,7 +7,7 @@ export default {
  challenge:'Fill the blank kernel for the new rectangular operands. One thread owns one D cell; add all K products to its initial C value.',
  domain:'Keep the supplied arrays, dimensions, signature and eight-thread launch. Only the named C[0,0] edit may change input.',
  constraints:'Guard i < m * n, compute row and col, start from out[row, col], loop over kdim, then store the result. The zero-start variant is a safe wrong result.',
- patterns:['i = cuda.grid(1); guard i < m * n; row = i // n; col = i % n. Start acc = out[row, col]. For k in range(kdim), add a[row, k] * b[k, col], then write out[row, col] = acc.','For the worked case only, change C[0][0] from 5 to 8. To demonstrate the wrong-C case, change acc to 0.0, leaving the rest unchanged.'],
+ patterns:['You may use the consistent local name total instead of acc.','i = cuda.grid(1); guard i < m * n; row = i // n; col = i % n. Start acc = out[row, col]. For k in range(kdim), add a[row, k] * b[k, col], then write out[row, col] = acc.','For the worked case only, change C[0][0] from 5 to 8. To demonstrate the wrong-C case, change acc to 0.0, leaving the rest unchanged.'],
  hint:'Each cell begins with C, not zero. Explain why this scalar reference does not establish a cooperative matrix instruction or Tensor Core execution.',
  explain:'Compare each output coordinate and the actual launch. Float32 storage does not establish all intermediate precision or a Tensor Core instruction.',
  native:'Optional GPU notebook uses the scalar reference, not a verified native Tensor Core path.'
