@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';import test from 'node:test';import {mkdir,writeFile,readFile} from 'node:fs/promises';import {join} from 'node:path';import {launchChromium,serveBuild} from '/dev/shm/cuda-e155-ui-recheck/tests/browser-support.mjs';
+import {chapters} from '/dev/shm/cuda-e155-ui-recheck/docs/curriculum-expansion/advanced-performance-batch-7/chapters.mjs';
+const root='/dev/shm/cuda-e155-ui-recheck/docs/curriculum-expansion/advanced-performance-batch-7',out='/tmp/155-ui-recheck-a/paired';
+const prior='/tmp/155-execution-a/lesson1/comparison.json';
+test('Paired actual staged focus/scroll comparison with unchanged pinned Lesson 1 references', {timeout:120000},async t=>{
+ await mkdir(out);const url=await serveBuild(t),browser=await launchChromium(t),refs=JSON.parse(await readFile(prior,'utf8')),rows=[];
+ const files=['chapters.mjs','instructions.mjs','atomic-ordering.mjs','lifetimes.mjs','graphs.mjs'];
+ for(const width of [390,820])for(const theme of ['light','dark'])for(const [lab,c] of Object.entries(chapters)){
+  const page=await browser.newPage({viewport:{width,height:850},hasTouch:true,colorScheme:theme,serviceWorkers:'block'});
+  try{
+   await page.route(url+'stage/**',async route=>{const file=new URL(route.request().url()).pathname.split('/').at(-1);if(file==='model.html')return route.fulfill({contentType:'text/html',body:`<!doctype html><html lang="en"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Staged model verification only</title><style>body{font:16px/1.5 system-ui;margin:12px;color:${theme==='dark'?'#e4efeb':'#193237'};background:${theme==='dark'?'#142326':'#f7faf9'}}main{max-width:720px;margin:auto}button,input{font:inherit}button{padding:6px 10px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:6px}button[aria-pressed=true]{font-weight:bold;text-decoration:underline}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #478baf}a{color:inherit}pre{border:1px solid currentColor}summary{display:list-item;min-width:44px;box-sizing:border-box;padding-block:8px}table{text-align:left}</style><main id="model"></main></html>`});if(files.includes(file))return route.fulfill({contentType:'text/javascript',body:await readFile(join(root,file),'utf8')});return route.abort();});
+   await page.goto(url+'stage/model.html');await page.evaluate(async({lab,url})=>{const {mountModel}=await import(url+'stage/chapters.mjs');mountModel(document.querySelector('#model'),lab);},{lab,url});const next=page.getByRole('button',{name:'Next',exact:true}),status=page.getByRole('status');await next.focus();
+   const state=()=>page.evaluate(()=>({active:document.activeElement?.textContent?.trim(),scrollY,root:document.documentElement.scrollWidth,width:innerWidth,status:document.querySelector('[role=status]')?.textContent}));
+   const before=await state();await next.press('Enter');const keyboard=await state();assert.equal(keyboard.active,'Next');assert.match(keyboard.status,/^Step 1 of/);let touch=null;if(c.scenarios[0].rows().length>1){await next.tap();touch=await state();assert.match(touch.status,/^Step 2 of/);}
+   assert.ok([before,keyboard,touch].filter(Boolean).every(s=>s.root<=width));const screen=`${lab}-${width}-${theme}.jpg`;await page.screenshot({path:join(out,screen),type:'jpeg',quality:80});rows.push({lab,width,theme,before,keyboard,touch,reference:refs.find(r=>r.width===width&&r.theme===theme),screenshot:screen});await writeFile(join(out,'comparison.json'),JSON.stringify(rows,null,2));
+  }finally{await page.close();}
+ }
+});

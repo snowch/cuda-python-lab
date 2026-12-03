@@ -1,0 +1,3 @@
+M	docs/curriculum-expansion/advanced-performance-batch-7/README.md
+M	docs/curriculum-expansion/advanced-performance-batch-7/chapters.mjs
+M	docs/curriculum-expansion/advanced-performance-batch-7/model-ui.test.mjs
