@@ -13,7 +13,7 @@ export function zeroOnlyScale(a){if(!a.length||a.some(x=>x!==0))throw RangeError
 export const worked=[[-40,-.5,.375,1,40]], outlier=[[.125,.375,-.375],[32,-32,1]];
 function rows(a,s){const v=quantise(a,s);return [...v.rows.flatMap((ch,i)=>ch.map(r=>({Channel:i,...r}))),{"Quantised bytes":v.bytes,"FP32 bytes":v.fp32Bytes,"Maximum absolute error":v.maxError}];}
 export const scenarios=[
- {label:"Worked: signed ties and clipping",scalarFixture:"worked",question:"Scale 0.25; x = −40, −0.5, 0.375, 1, 40. The complete scalar source supplies q. Predict the five reconstructed real values and identify which inputs were clipped; then reveal each row.",rows:()=>rows(worked,[.25])},
+ {label:"Worked: signed ties and clipping",scalarFixture:"worked",question:"Scale 0.25; x = −40, −0.5, 0.375, 1, 40. The complete scalar source supplies q = [−127,−2,2,4,127]. Predict the five reconstructed real values and identify which inputs were clipped; then reveal each row.",rows:()=>rows(worked,[.25])},
  {label:"Compare: larger scale",question:"Same values, scale 0.5. Predict which clipping disappears and which small values lose precision.",rows:()=>rows(worked,[.5])},
  {label:"Compare: per-channel",question:"Rows [0.125, 0.375, −0.375] and [32, −32, 1]. Compare shared scale 0.5 with row scales 0.125 and 0.5. Include metadata.",rows:()=>[{"Shared scale 0.5: maximum absolute error":quantise(outlier,[.5]).maxError,"Shared scale bytes":quantise(outlier,[.5]).bytes},...rows(outlier,[.125,.5])]},
  {label:"Zero-only",question:"All inputs [0,0] are zero. Choose nonzero scale 1; predict reconstruction.",rows:()=>rows([[0,0]],[zeroOnlyScale([0,0])])},
