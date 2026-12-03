@@ -3,6 +3,39 @@ import { test } from "node:test";
 import { readFile,mkdir,writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { launchChromium,serveBuild } from "../../../tests/browser-support.mjs";
+// Include disabled but visible controls; exclude only genuinely non-rendered targets.
+async function measureTargets(page){
+  const geometry=await page.evaluate(()=>{
+    const targets=[],hidden=[];
+    for(const el of document.querySelectorAll("#model button, #model input, #model summary, #model a[href]")){
+      const name=el.tagName+":"+(el.getAttribute("aria-label")||el.textContent.trim()||el.type||"");
+      const closed=[...document.querySelectorAll("details:not([open])")].some(d=>d.contains(el)&&!d.querySelector(":scope > summary")?.contains(el));
+      const style=getComputedStyle(el);
+      if(el.closest("[hidden]")||closed||style.visibility==="hidden"||style.visibility==="collapse"||el.getClientRects().length===0){hidden.push(name);continue;}
+      const rect=el.getBoundingClientRect();
+      targets.push({name,width:rect.width,height:rect.height});
+    }
+    return {width:innerWidth,scroll:document.documentElement.scrollWidth,targets,hidden};
+  });
+  assert.ok(geometry.scroll<=geometry.width,JSON.stringify(geometry));
+  assert.ok(geometry.targets.length>=6,JSON.stringify(geometry));
+  assert.ok(geometry.targets.every(t=>t.height>=44&&t.width>=44),JSON.stringify(geometry));
+  return geometry;
+}
+async function assertHiddenChallenge(page){
+  const state=await page.evaluate(()=>{
+    const input=document.querySelector("#model input");
+    const check=[...document.querySelectorAll("#model button")].find(b=>b.textContent==="Check answer");
+    const controls=[input,check];
+    return controls.map(el=>{
+      el.focus();
+      return {hidden:!!el.closest("[hidden]"),inert:!!el.closest("[inert]"),disabled:el.disabled,focused:document.activeElement===el,rects:el.getClientRects().length};
+    });
+  });
+  assert.deepEqual(state,Array.from({length:2},()=>({hidden:true,inert:true,disabled:true,focused:false,rects:0})));
+  assert.equal(await page.getByRole("button",{name:"Check answer",exact:true}).count(),0);
+  assert.equal(await page.getByRole("textbox").count(),0);
+}
 const out=process.env.E149_UI;
 if(!out)throw Error("Set E149_UI to a new external directory");
 test("isolated model component keyboard, touch and responsive layouts",{timeout:300000},async t=>{
@@ -24,6 +57,8 @@ test("isolated model component keyboard, touch and responsive layouts",{timeout:
         const next=page.getByRole("button",{name:"Next",exact:true});
         await next.focus();await next.press("Enter");
         assert.match(await page.getByRole("status").textContent(),/^Step 1 of /);
+        await assertHiddenChallenge(page);
+        const workedGeometry=await measureTargets(page);
         if(lab==="mma"){
           const a=page.getByRole("table",{name:"A",exact:true}),b=page.getByRole("table",{name:"B",exact:true});
           assert.deepEqual(await a.locator('td[data-selected="true"]').evaluateAll(c=>c.map(x=>x.dataset.coordinate)),["0,0","1,0"]);
@@ -65,8 +100,15 @@ test("isolated model component keyboard, touch and responsive layouts",{timeout:
           await disclosure.tap();
           await page.getByText("Held-out learner source",{exact:true}).tap();
           assert.match(await page.locator("pre").last().textContent(),/    pass\n/);
+          const referenceGeometry=await measureTargets(page);
+          assert.ok(referenceGeometry.targets.filter(t=>t.name.startsWith("SUMMARY:")).length===3,JSON.stringify(referenceGeometry));
+          records.push({lab,case:"reference-open",width,theme,geometry:referenceGeometry});
           await disclosure.tap();
           const input=page.getByRole("textbox",{name:lab==="attention"?/Predicted final output/:/KV head, logical bytes/});
+          assert.equal(await input.isEnabled(),true);
+          assert.equal(await page.getByRole("button",{name:"Check answer"}).isEnabled(),true);
+          const challengeGeometry=await measureTargets(page);
+          assert.ok(challengeGeometry.targets.some(t=>t.name.startsWith("INPUT:"))&&challengeGeometry.targets.some(t=>t.name==="BUTTON:Check answer"),JSON.stringify(challengeGeometry));
           await input.fill(lab==="attention"?"8":"1, 120, append");
           await page.getByRole("button",{name:"Check answer"}).tap();
           assert.equal(await next.isDisabled(),true);
@@ -77,10 +119,8 @@ test("isolated model component keyboard, touch and responsive layouts",{timeout:
           assert.equal(await next.isDisabled(),false);
         }
         await next.tap();
-        const geometry=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,
-          targets:[...document.querySelectorAll("button")].map(b=>Math.round(b.getBoundingClientRect().height))}));
-        assert.ok(geometry.scroll<=geometry.width,JSON.stringify(geometry));
-        assert.ok(geometry.targets.every(h=>h>=44),JSON.stringify(geometry));
+        if(lab!=="attention"&&lab!=="kv-cache")await assertHiddenChallenge(page);
+        const geometry=await measureTargets(page);
         await page.screenshot({path:resolve(out,lab+"-"+width+"-"+theme+".png"),fullPage:true});
         await page.getByRole("button",{name:"Reset",exact:true}).tap();
         assert.match(await page.getByRole("status").textContent(),/^Before first step/);
@@ -103,8 +143,7 @@ test("isolated model component keyboard, touch and responsive layouts",{timeout:
         const rows=await page.locator("table[data-model-summary] tbody tr").evaluateAll(items=>Object.fromEntries(items.map(r=>[r.querySelector("th").textContent,r.querySelector("td").textContent])));
         const keyAndExpected={mma:["Updated accumulator","0 4 -2 / 8 9 1 / 16 0 9"],gemm:["A requests","45"],attention:["Output",String(Number(((2+8*Math.exp(-2))/(1+Math.exp(-2))).toFixed(6)))],"kv-cache":["Logical bytes","120"],routing:["Permutation","2, 4, 0, 1, 3, 5, 6"]}[lab];
         assert.equal(rows[keyAndExpected[0]],keyAndExpected[1],JSON.stringify(rows));
-        const finalGeometry=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));
-        assert.ok(finalGeometry.scroll<=finalGeometry.width,JSON.stringify(finalGeometry));
+        const finalGeometry=await measureTargets(page);
         await page.screenshot({path:resolve(out,lab+"-held-out-"+width+"-"+theme+".png"),fullPage:true});
         await page.getByRole("button",{name:"Reset",exact:true}).tap();
         assert.match(await page.getByRole("status").textContent(),/^Before first step/);
@@ -124,13 +163,13 @@ test("isolated model component keyboard, touch and responsive layouts",{timeout:
             assert.ok(Number(values.Output)>Number(correctAttention.Output)+1);
             near(values.Sum,den);
           }
-          const g=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,targets:[...document.querySelectorAll("button")].map(b=>Math.round(b.getBoundingClientRect().height))}));
-          assert.ok(g.scroll<=g.width&&g.targets.every(h=>h>=44),JSON.stringify(g));
+          await assertHiddenChallenge(page);
+          const g=await measureTargets(page);
           await page.screenshot({path:resolve(out,lab+"-"+label.toLowerCase().replaceAll(" ","-")+"-"+width+"-"+theme+".png"),fullPage:true});
           records.push({lab,case:label,width,theme,geometry:g,rows:values});
         }
         records.push({lab,case:"held-out",width,theme,finalGeometry,rows});
-        records.push({lab,width,theme,geometry,keyboard:true,touchEmulated:true});
+        records.push({lab,width,theme,workedGeometry,geometry,keyboard:true,touchEmulated:true});
       }
     }finally{await page.close();}
   }
