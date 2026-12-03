@@ -1,5 +1,5 @@
 export const title="Follow instruction dependencies and issue limits";
-export const prerequisite=["mastery-warp-scheduling","mastery-registers"];
+export const prerequisite=["mastery-warp-eligibility","mastery-registers"];
 export const intro="An instruction can issue when its operands are ready and an issue slot of its resource type is free. Latency is the time until its result is ready; throughput is completed work per interval. Resident warps may supply other ready instructions, but occupancy alone does not remove a dependency. This single hypothetical scheduler is not an NVIDIA cycle model.";
 export const domain="At most 12 instructions, integer latency 1–8 ticks, named resources with 1–4 slots per tick, and a total issue limit of 1–4. A result issued at t is available at t + latency, including at that exact tick. Ready ties use listed order. Resources are pipelined: an issue slot is occupied only for the issue tick. Finish tick is the exclusive endpoint, not one more issue tick.";
 export function schedule(nodes,slots={ALU:1},limit=1){
@@ -13,7 +13,7 @@ export function schedule(nodes,slots={ALU:1},limit=1){
   }
   const pending=nodes.filter(n=>!finish.has(n.id));
   const ready=pending.filter(n=>n.deps.every(d=>finish.has(d)&&finish.get(d)<=t));
-  const issued=[],counts={};
+  const issued=[],counts=Object.create(null);
   for(const n of ready){if(issued.length>=limit||(counts[n.resource]??0)>=slots[n.resource])continue;issued.push(n.id);counts[n.resource]=(counts[n.resource]??0)+1;finish.set(n.id,t+n.latency);}
   if(!issued.length&&pending.length&&!([...finish.values()].some(end=>end>t)))throw RangeError("cyclic dependency");
   rows.push({Tick:t,Ready:ready.map(n=>n.id).join(", ")||"None",Issued:issued.join(", ")||"None",Waiting:pending.filter(n=>!issued.includes(n.id)).map(n=>n.id+(ready.includes(n)?" (issue limit)":" (operand)")).join(", ")||"None",Completed:nodes.filter(n=>finish.has(n.id)&&finish.get(n.id)<=t).map(n=>n.id).join(", ")||"None"});
@@ -28,7 +28,7 @@ const workedRows=nodes=>schedule(nodes).map(row=>({...row,"Arithmetic":nodes===s
 export const scenarios=[
  {label:"Serial chain",question:"Four additions: each depends on the previous one. One ALU issue slot, latency 3. Predict the finish tick, then reveal the trace.",rows:()=>workedRows(serial)},
  {label:"Independent operands",question:"Same five integers and four additions, but A and B are independent. Predict which can issue at tick 1. Why is the result unchanged?",rows:()=>workedRows(balanced)},
- {label:"Held out",question:"Two issue slots total, ALU 1 and MEM 1. Listed priority A,B,C,D,E. A and B: ALU latency 2, no dependencies; C: MEM latency 3, no dependencies; D: ALU latency 1, waits for A,C; E: ALU latency 2, waits for B. At tick 3 which ready instruction issues first, and what is the exclusive finish tick? Enter letter, tick.",check:s=>/^d\s*,\s*6$/i.test(s.trim()),hint:"Compute completion ticks first; at tick 3 both D and E have ready operands, but only one ALU slot.",rows:()=>schedule(held,{ALU:1,MEM:1},2),teachBack:"Explain why a second total slot cannot issue E alongside D."}
+ {label:"Held out",question:"Two issue slots total, ALU 1 and MEM 1. Listed priority A,B,C,D,E. A and B: ALU latency 2, no dependencies; C: MEM latency 3, no dependencies; D: ALU latency 1, waits for A,C; E: ALU latency 2, waits for B. At tick 3 which ready instruction issues first, and what is the exclusive finish tick? Enter letter, tick.",choices:["A","B","C","D","E"],answerLabel:"Exclusive finish tick",check:s=>/^d\s*,\s*6$/i.test(s.trim()),hint:"Compute completion ticks first; at tick 3 both D and E have ready operands, but only one ALU slot.",rows:()=>schedule(held,{ALU:1,MEM:1},2),teachBack:"Explain why a second total slot cannot issue E alongside D."}
 ];
 export const fixtures=[{id:"worked",values:[1,2,3,4,5]},{id:"safe-negative",values:[1,2,3,4,5],wrong:true},{id:"held-out",values:[5,-1,3,2,4]}];
 export function expected(f){
