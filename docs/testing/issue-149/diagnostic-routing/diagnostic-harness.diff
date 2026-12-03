@@ -1,0 +1,50 @@
+--- docs/curriculum-expansion/ai-kernel-batch-6/browser.test.mjs	2026-12-03 00:04:26.697270397 +0000
++++ docs/curriculum-expansion/ai-kernel-batch-6/diagnostic-local.test.mjs	2026-12-03 00:57:40.895280514 +0000
+@@ -74,7 +74,8 @@
+   const editor=page.getByRole("textbox",{name:"Python program source"});
+   await editor.waitFor();
+   const seenRunIds = new Set();
+-  let pending = selectedCases;
++  let pending = selectedCases.filter(f=>f.lab==="attention"&&f.id==="worked");
++  assert.equal(pending.length,1);
+   // Optional exact-source continuation after the archived 8/20 success prefix.
+   // Never manufacture new runs for reused evidence or skip on a changed source.
+   if (process.env.E149_PRIOR_RUNS) {
+@@ -118,9 +119,11 @@
+     pending=selectedCases.slice(8);
+   }
+   for (const fixture of pending) {
+-    const source = program(fixture);
+-    const {oracle, observed}=expected(fixture);
+-    const id=fixture.lab+"--"+fixture.id;
++    const source = await readFile(process.env.E149_DIAG_SOURCE,"utf8");
++    assert.equal(digest(source),"45c82809f76ab012a9c5118429a7858a5c0c0c5a2cd1e41d302ef41f9b5f78b1");
++    const oracle={out:[[2,3,0.1353352832366127,531,4,1],[-1,0,0.1353352832366127,531,0,1]],shape:[2,6],dtype:"float32"};
++    const observed=oracle;
++    const id="attention--diagnostic";
+     await writeFile(resolve(outdir,id+".py"),source,{flag:"wx"});
+     const row={id,fixture,sourceSHA256:digest(source),browser:browser.version(),oracle,expectedObserved:observed};
+     try {
+@@ -199,10 +202,20 @@
+       assert.equal(row.launchReport.runId,row.runId,id+" launch run identity");
+       assert.equal(row.launchReport.version,1,id+" launch report schema");
+       assert.deepEqual(row.launchReport.launches,row.expectedLaunches,id+" actual launch order/dimensions");
+-      assert.ok(close(row.actual,observed),id+" full output mismatch: "+JSON.stringify({actual:row.actual,observed}));
++      assert.deepEqual(row.actual.shape,observed.shape);
++      assert.equal(row.actual.dtype,observed.dtype);
++      assert.equal(row.actual.out.length,2);
++      for(let i=0;i<2;i++){
++        assert.equal(row.actual.out[i].length,6);
++        for(let j=0;j<6;j++){
++          const a=row.actual.out[i][j],b=observed.out[i][j];
++          if(j===2||j===5)assert.ok(Number.isFinite(a)&&Math.abs(a-b)<=2e-5+2e-5*Math.abs(b),id+" exp mismatch "+JSON.stringify({actual:row.actual,observed}));
++          else assert.equal(a,b,id+" exact diagnostic field "+i+","+j);
++        }
++      }
+       row.matchesOracle=close(row.actual,oracle);
+       assert.equal(row.matchesOracle,!fixture.counterexample,id);
+-      row.classification=fixture.probe?"Capability probe passed for this exact source":fixture.counterexample?"safe counterexample":"reference match";
++      row.classification="Diagnostic only: all fields match; not recurrence validation";
+       row.passed=true;
+     } catch(error) {
+       row.passed=false;

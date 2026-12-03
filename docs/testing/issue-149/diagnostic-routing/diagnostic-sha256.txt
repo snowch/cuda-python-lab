@@ -1,0 +1,1 @@
+45c82809f76ab012a9c5118429a7858a5c0c0c5a2cd1e41d302ef41f9b5f78b1  /tmp/149-diagnostic-routing-a/diagnostic.py

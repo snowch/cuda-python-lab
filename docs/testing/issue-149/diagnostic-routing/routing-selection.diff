@@ -1,0 +1,12 @@
+--- docs/curriculum-expansion/ai-kernel-batch-6/browser.test.mjs	2026-12-03 00:04:26.697270397 +0000
++++ docs/curriculum-expansion/ai-kernel-batch-6/routing-local.test.mjs	2026-12-03 00:57:40.895882886 +0000
+@@ -74,7 +74,8 @@
+   const editor=page.getByRole("textbox",{name:"Python program source"});
+   await editor.waitFor();
+   const seenRunIds = new Set();
+-  let pending = selectedCases;
++  let pending = selectedCases.filter(f=>f.lab==="routing");
++  assert.deepEqual(pending.map(f=>f.id),["worked","guided","wrong-order","held-out"]);
+   // Optional exact-source continuation after the archived 8/20 success prefix.
+   // Never manufacture new runs for reused evidence or skip on a changed source.
+   if (process.env.E149_PRIOR_RUNS) {

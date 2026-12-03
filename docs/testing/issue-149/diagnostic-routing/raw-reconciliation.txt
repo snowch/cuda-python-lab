@@ -1,0 +1,44 @@
+attention--diagnostic 45c82809f76ab012a9c5118429a7858a5c0c0c5a2cd1e41d302ef41f9b5f78b1 63015b0a-f3e4-433a-a9be-3c044c38144b False
+out = [[2.0, 0.0, 0.1353352814912796, 531.0, inf, 1.0], [-1.0, 0.0, 0.1353352814912796, 531.0, nan, 1.0]]
+shape = [2, 6]
+dtype = float32
+routing--worked 58faf5040751dbd4a93c7d89bf1466b64a70333313234620eab83bc6d8414c6f 176b4cf5-7262-49c6-ad89-1cfa6d68a50f True
+out = [1, 3, 0, 2, 4]
+shape = [5]
+dtype = int32
+counts = [2, 0, 3, 0]
+counts_shape = [4]
+counts_dtype = int32
+starts = [0, 2, 2, 5]
+starts_shape = [4]
+starts_dtype = int32
+routing--guided c4bf468da90b70a651e2ccf670e502a36ddf6f27be720301b0066dff1a0757bb 5820b2bb-8308-42d1-8e1a-cd6bae649ea7 True
+out = [1, 3, 4, 0, 2]
+shape = [5]
+dtype = int32
+counts = [2, 1, 2, 0]
+counts_shape = [4]
+counts_dtype = int32
+starts = [0, 2, 3, 5]
+starts_shape = [4]
+starts_dtype = int32
+routing--wrong-order 08367b70f3d52d9741727ecb8d88e8db21b81bfeb5a99afda1d0c06432de0a87 9be28e3a-6e39-4c21-983b-3949ed4a8b28 True
+out = [0, 1, 2, 3, 4]
+shape = [5]
+dtype = int32
+counts = [2, 0, 3, 0]
+counts_shape = [4]
+counts_dtype = int32
+starts = [0, 2, 2, 5]
+starts_shape = [4]
+starts_dtype = int32
+routing--held-out 5f39c980b8ea992f363d1b1225347fd139cf3357c58bccbb0389f5bcaa68bae8 85c36a36-e875-4e5e-b613-c039bc9ed3bb True
+out = [2, 4, 0, 1, 3, 5, 6]
+shape = [7]
+dtype = int32
+counts = [1, 0, 1, 5]
+counts_shape = [4]
+counts_dtype = int32
+starts = [0, 1, 1, 2]
+starts_shape = [4]
+starts_dtype = int32

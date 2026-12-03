@@ -1,0 +1,2 @@
+diagnostic 1
+routing 0
