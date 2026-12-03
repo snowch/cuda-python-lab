@@ -1,12 +1,12 @@
 # CUDA Python Lab
 
-Learn GPU programming through seventeen hands-on labs for Python developers. Edit the complete CUDA Python program, including the kernel and the host `main()`, then run it with GPGPU-Sim in the browser or with a notebook on an NVIDIA GPU. The course follows the predict, run, and explain format of [CUDA C++ Lab](https://snowch.github.io/cuda-cpp-lab/v2/).
+Learn GPU programming through seventeen core labs and twenty follow-on mastery, architecture, performance and AI kernel foundations chapters. In supported executable labs, edit the complete CUDA Python program and run it with GPGPU-Sim in the browser or study an optional NVIDIA GPU notebook. Clearly labelled calculated-only chapters separate numerical models from actual execution. The course follows the predict, run, and explain format of [CUDA C++ Lab](https://snowch.github.io/cuda-cpp-lab/v2/).
 
 ## Take the course
 
 1. Pick a lesson and, where available, a case. The editor shows the complete prepared program. Enter an optional prediction.
-2. Choose **Run** to execute it in the browser simulator. Inspect the named values in Console, make the suggested edit and run again. No GPU or installation is needed for this path.
-3. For an optional NVIDIA GPU experiment, choose **Download notebook**. Open it in Jupyter or Google Colab. Run **Set up this notebook**, then choose your exported program or a numbered task. Every lesson case is in the file. Each program cell runs and checks its own source and input.
+2. In a supported executable lab, choose **Run** to execute it in the browser simulator. Inspect the named values in Console, make the suggested edit and run again. No GPU or installation is needed for this path.
+3. For an optional NVIDIA GPU experiment, choose **Download notebook**. Open it in Jupyter or Google Colab. Run **Set up this notebook**, then choose your exported program or a numbered task. The exported notebook preserves the selected program; native compatibility requires a separate hardware check.
 
 
 Choose **Export .py** in **Editor tools** to run the complete program directly with Python. Use Python 3.12, an NVIDIA GPU with compute capability 7.0 or later and a CUDA 12-compatible driver, and the dependencies in [requirements.txt](src/gpu/requirements.txt).
@@ -18,12 +18,18 @@ Choose **Export .py** in **Editor tools** to run the complete program directly w
 | Parallel patterns | Block reduction, atomic histogram, block scan |
 | Reusing data and computing probabilities | Tiled transpose, tiled matrix multiplication, stable softmax |
 | Design, debug, and tune kernels | Gather, shared-memory stencil, float32 rounding, synchronization debugging, fusion |
+| Mastery labs | Rectangular and adversarial output, volume, scatter, block choice, hierarchical reduction, stable compaction |
+| Architecture foundations | Warp eligibility, cache reuse, mixed precision |
+| Performance foundations | Registers, warp primitives, streams, benchmarking (calculated), roofline |
+| AI kernel foundations | MMA scalar reference, GEMM reuse, attention (calculated only), KV cache (calculated only), stable token routing |
+
+The attention and KV models use independently checked calculations and challenges. Their browser CUDA attempts returned incorrect results, so these routes have no Run or Console. Optional complete GPU reference source is unverified on native hardware. Simulator investigation is deferred under [#152](https://github.com/snowch/cuda-python-lab/issues/152).
 
 The first lesson has a self-paced host/device trace and text walkthrough. In vector addition, select a thread or element, edit the launch and use a sentinel to identify a missing write. Diagrams and the remaining captioned walkthroughs show how the programs use threads, blocks, warps, and GPU memory. Appendix A includes an occupancy worksheet and [GPU investigations](src/gpu/INVESTIGATIONS.md) with Compute Sanitizer, profiling, and a fusion capstone.
 
 ## Run in the browser
 
-Open a lesson and choose **Run**. Python and NumPy execute the edited `main()`. The browser compatibility compiler uses a bundled Numba frontend to lower the CUDA kernel to LLVM IR, LLVM generates PTX, and GPGPU-Sim runs it. The entire run takes place in the browser. The Console shows what `main()` prints, and **Inspect compiled PTX** shows the generated instructions.
+Open a supported executable lesson and choose **Run**. Python and NumPy execute the edited `main()`. The browser compatibility compiler uses a bundled Numba frontend to lower the CUDA kernel to LLVM IR, LLVM generates PTX, and GPGPU-Sim runs it. The entire run takes place in the browser. The Console shows what `main()` prints, and **Inspect compiled PTX** shows the generated instructions.
 
 The first run loads the WebAssembly toolchain. The browser runner supports the kernels, numeric arrays, and small launches used in the course. Use the GPU notebook for kernel-side `print()`, hardware timing, and NVIDIA library functions. Browser softmax uses the GPU's approximate single-precision exponential.
 
