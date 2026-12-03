@@ -36,4 +36,42 @@ export const scenarios=[
  {label:"Held out",question:"X (2048 bytes) alloc 0, produce 1, copy via alias 4 on another stream, freeX 5 depends only on produce. Y (4096 bytes) alloc 3, use 5, free 6. All allocation/use dependencies exist. Which operation must freeX also wait for, and what is the peak logical bytes after repair? Enter operation, bytes.",check:s=>/^copy\s*,\s*6144$/i.test(s.trim()),hint:"Follow the alias to its final consumer. X remains live through tick 4 while Y is already live.",inspect:()=>inspect(heldEvents,heldBuffers),rows:()=>[...analyze(heldEvents,heldBuffers).rows,...analyze(repair,heldBuffers).rows],teachBack:"Explain why total requested bytes and allocator reserved bytes are different."}
 ];
 export const reference="CUDA C++ Programming Guide 12.8.1, Stream Ordered Memory Allocator: https://docs.nvidia.com/cuda/archive/12.8.1/cuda-c-programming-guide/index.html#stream-ordered-memory-allocator";
-export const capability="calculated-only; native cudaMallocAsync/cudaFreeAsync require supported runtime and dependency ordering, no native run";
+export const capability="model plus pending sequential buffer reuse functional fixture; native cudaMallocAsync/cudaFreeAsync require supported runtime and dependency ordering, no native run";
+
+export const fixtures=[
+ {id:"worked",a:[1,2,3,4],b:[-1,0,5,6]},
+ {id:"safe-negative",a:[1,2,3,4],b:[-1,0,5,6],wrong:true},
+ {id:"held-out",a:[3,-5,0,11],b:[9,2,-4,7]}
+];
+export function expected(f){
+ if([f.a,f.b].some(v=>!Array.isArray(v)||v.length!==4||v.some(x=>!Number.isInteger(x)||Math.abs(x)>100)))throw RangeError("four bounded integers per input");
+ const result=op=>({out:[f.a.map(op),f.b.map(op)],shape:[2,4],dtype:"int32"});
+ const oracle=result(x=>2*x);
+ return {oracle,observed:f.wrong?result(x=>x+1):oracle};
+}
+// Two snapshots from one buffer, sequential copies on the default stream.
+// This exercises reuse after a completed consumer, NOT cudaMallocAsync or
+// cross-stream ordering. No unsafe premature reuse variant is executed.
+export function program(f,blank=false){expected(f);return `import numpy as np
+from numba_cuda_mlir import cuda
+
+@cuda.jit
+def transform(values, out):
+    # LEARNER_BODY_BEGIN
+${blank?"    pass":`    i = cuda.grid(1)
+    if i < 4:
+        out[i] = ${f.wrong?"values[i] + 1":"2 * values[i]"}`}
+    # LEARNER_BODY_END
+
+a = cuda.to_device(np.array(${JSON.stringify(f.a)}, dtype=np.int32))
+b = cuda.to_device(np.array(${JSON.stringify(f.b)}, dtype=np.int32))
+out = cuda.to_device(np.full(4, -9999, dtype=np.int32))
+transform[1, 4](a, out)
+first = out.copy_to_host()
+transform[1, 4](b, out)
+second = out.copy_to_host()
+result = np.stack((first, second))
+print("out =", result.tolist())
+print("shape =", list(result.shape))
+print("dtype =", str(result.dtype))
+`;}
