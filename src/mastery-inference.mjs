@@ -42,7 +42,7 @@ export function mountInferenceModel(slug,root){
   // question supplies the necessary values; the editable program is below.
   root.append(code);
  }
- root.append(assumptions);
+ if(code)root.insertBefore(assumptions,code);else root.append(assumptions);
  heading.textContent='Calculated model — not a GPU trace';
  provenance.textContent=s.kernel?'The model is calculated. The exact scalar program in the workbench below produces separate actual output and emitted PTX.':'Calculated / CPU reference only; no Run or hardware measurement.';
  for(const b of root.querySelectorAll('button'))b.classList.add('button');

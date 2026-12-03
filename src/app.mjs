@@ -464,7 +464,7 @@ function showCalculatedLesson(slug) {
   let current=0,initializing=true;
   const answer=(record=state)=>record.caseAnswers?.[slug]?.[lesson.cases[current].id]??'';
   function choose(i,save=true){
-    current=i;prediction.value=answer();find('prediction-label').textContent='Your prediction · '+scenarios[i].label;
+    current=i;prediction.value=answer();find('prediction-label').textContent=(inferenceLessons[slug]?'Your saved explanation · ':'Your prediction · ')+scenarios[i].label;
     if(save)work.change(['cases',slug],i);
     latestReview.reset();updateSaveStatus();
   }
