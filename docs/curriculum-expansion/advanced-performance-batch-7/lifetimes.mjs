@@ -1,6 +1,6 @@
 export const title="Reuse buffers only after their last consumer";
 export const prerequisite=["mastery-streams","transfers"];
-export const intro="A buffer is live from allocation until release. An alias is another name for the same allocation, not a second allocation. A consumer may still use an alias after its producer finishes. A dependency edge means the earlier operation must finish before the later one begins.";
+export const intro="A buffer is live from allocation until release. One KiB is 1024 bytes. An alias is another name for the same allocation, not a second allocation. A consumer may still use an alias after its producer finishes. A dependency edge means the earlier operation must finish before the later one begins.";
 export const domain="Illustrative completion-event DAG with integer ticks 0–32, at most 12 events and 4 buffers. The supplied edges include same-stream order and explicit cross-stream waits; the model does not infer unlisted edges. Every use must be ordered after allocate and before free; numeric tick order alone is not a dependency. Lifetimes are half-open [allocate, free), equal-tick frees before allocations; peak live logical bytes is not reserved pool or copy traffic. An invalid DAG has no safe peak claim.";
 export function analyze(events,buffers){
  const ids=new Map(events.map(e=>[e.id,e]));
