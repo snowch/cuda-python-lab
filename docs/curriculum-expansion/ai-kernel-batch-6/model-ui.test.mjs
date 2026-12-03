@@ -34,11 +34,18 @@ test("isolated model component keyboard, touch and responsive layouts",{timeout:
           assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"worked tile must fit");
           await page.screenshot({path:resolve(out,"mma-worked-"+width+"-"+theme+".png"),fullPage:true});
         }
-        if(lab==="kv-cache")assert.match(await page.locator("table[data-model-summary]").textContent(),/Ideal read bytes per Q head, layer, batch item/);
+        if(lab==="kv-cache")assert.match(await page.locator("table[data-model-summary]").textContent(),/KV head per query/);
         await next.tap();assert.match(await page.getByRole("status").textContent(),/^Step 2 of /);
         await page.getByRole("button",{name:"Previous",exact:true}).tap();
         assert.match(await page.getByRole("status").textContent(),/^Step 1 of /);
         let correctAttention;
+        if(lab==="kv-cache"){
+          await next.tap();
+          const rows=await page.locator("table[data-model-summary] tbody tr").evaluateAll(items=>Object.fromEntries(items.map(r=>[r.querySelector("th").textContent,r.querySelector("td").textContent])));
+          assert.equal(rows["Calculated output (Q-head order)"],"0.238406, 1, 5.761594, 4.238406");
+          assert.equal(rows["Calculated output (Q-head order)"],rows["Independent causal recomputation"]);
+          await page.getByRole("button",{name:"Previous",exact:true}).tap();
+        }
         if(lab==="attention"){
           await next.tap();
           correctAttention=await page.locator("table[data-model-summary] tbody tr").evaluateAll(items=>Object.fromEntries(items.map(r=>[r.querySelector("th").textContent,r.querySelector("td").textContent])));
@@ -48,18 +55,24 @@ test("isolated model component keyboard, touch and responsive layouts",{timeout:
         await group.getByRole("button").last().tap();
         if(lab==="attention"||lab==="kv-cache")assert.match(await page.locator("#model").textContent(),/Separate conceptual (exercise|layout), not the (held-out CUDA program|CUDA fixture)/);
         assert.match(await page.getByRole("status").textContent(),/^Before first step/);
-        if(lab==="attention"){
+        if(lab==="attention"||lab==="kv-cache"){
           assert.match(await page.locator("#model").textContent(),/browser CUDA execution is unavailable/);
           assert.equal(await page.getByRole("button",{name:"Run",exact:true}).count(),0);
           assert.equal(await page.locator("#run-output, #run-status, textarea").count(),0);
           assert.equal(await page.getByText("Optional unverified GPU reference source",{exact:true}).count(),1);
           assert.equal(await next.isDisabled(),true);
-          const input=page.getByRole("textbox",{name:/Predicted final output/});
-          await input.fill("8");
+          const disclosure=page.getByText("Optional unverified GPU reference source",{exact:true});
+          await disclosure.tap();
+          await page.getByText("Held-out learner source",{exact:true}).tap();
+          assert.match(await page.locator("pre").last().textContent(),/    pass\n/);
+          await disclosure.tap();
+          const input=page.getByRole("textbox",{name:lab==="attention"?/Predicted final output/:/KV head, logical bytes/});
+          await input.fill(lab==="attention"?"8":"1, 120, append");
           await page.getByRole("button",{name:"Check answer"}).tap();
           assert.equal(await next.isDisabled(),true);
           assert.match(await page.locator("table[data-model-summary]").textContent(),/No row revealed yet/);
-          await input.fill(((2+8*Math.exp(-2))/(1+Math.exp(-2))).toFixed(3));
+          if(lab==="kv-cache")assert.match(await page.locator("#model").textContent(),/At capacity, reject the append/);
+          await input.fill(lab==="attention"?((2+8*Math.exp(-2))/(1+Math.exp(-2))).toFixed(3):"1, 120, reject");
           await page.getByRole("button",{name:"Check answer"}).tap();
           assert.equal(await next.isDisabled(),false);
         }
@@ -73,9 +86,11 @@ test("isolated model component keyboard, touch and responsive layouts",{timeout:
         assert.match(await page.getByRole("status").textContent(),/^Before first step/);
         // Held-out scenario: advance all steps and check the final semantic value.
         await group.getByRole("button").last().tap();
-        if(lab==="attention"){
+        if(lab==="attention"||lab==="kv-cache"){
           assert.equal(await next.isDisabled(),true);
-          await page.getByRole("textbox",{name:/Predicted final output/}).fill(((2+8*Math.exp(-2))/(1+Math.exp(-2))).toFixed(3));
+          const input=page.getByRole("textbox",{name:lab==="attention"?/Predicted final output/:/KV head, logical bytes/});
+          assert.equal(await input.inputValue(),"");
+          await input.fill(lab==="attention"?((2+8*Math.exp(-2))/(1+Math.exp(-2))).toFixed(3):"1, 120, reject");
           await page.getByRole("button",{name:"Check answer"}).tap();
         }
         const total=await page.evaluate(async ({lab,url})=>{
@@ -86,14 +101,14 @@ test("isolated model component keyboard, touch and responsive layouts",{timeout:
           await next.tap();assert.equal(await page.getByRole("status").textContent(),"Step "+step+" of "+total);
         }
         const rows=await page.locator("table[data-model-summary] tbody tr").evaluateAll(items=>Object.fromEntries(items.map(r=>[r.querySelector("th").textContent,r.querySelector("td").textContent])));
-        const keyAndExpected={mma:["Updated accumulator","0 4 -2 / 8 9 1 / 16 0 9"],gemm:["A requests","45"],attention:["Output",String(Number(((2+8*Math.exp(-2))/(1+Math.exp(-2))).toFixed(6)))],"kv-cache":["Logical bytes","576"],routing:["Permutation","2, 4, 0, 1, 3, 5, 6"]}[lab];
+        const keyAndExpected={mma:["Updated accumulator","0 4 -2 / 8 9 1 / 16 0 9"],gemm:["A requests","45"],attention:["Output",String(Number(((2+8*Math.exp(-2))/(1+Math.exp(-2))).toFixed(6)))],"kv-cache":["Logical bytes","120"],routing:["Permutation","2, 4, 0, 1, 3, 5, 6"]}[lab];
         assert.equal(rows[keyAndExpected[0]],keyAndExpected[1],JSON.stringify(rows));
         const finalGeometry=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));
         assert.ok(finalGeometry.scroll<=finalGeometry.width,JSON.stringify(finalGeometry));
         await page.screenshot({path:resolve(out,lab+"-held-out-"+width+"-"+theme+".png"),fullPage:true});
         await page.getByRole("button",{name:"Reset",exact:true}).tap();
         assert.match(await page.getByRole("status").textContent(),/^Before first step/);
-        const guided=lab==="mma"?[["Change C",3,{"Updated accumulator":"22 2 / 8 -8"}]]:lab==="gemm"?[["Even columns",2,{"A requests":"12","B requests":"24"}]]:lab==="attention"?[["Missing numerator rescale",2,{"New max":"3"}]]:lab==="kv-cache"?[["Select head 1",2,{"KV head":"0"}],["Four byte storage",2,{"Logical bytes":"384"}]]:lab==="routing"?[["Change last token",7,{"Permutation":"1, 3, 4, 0, 2"}]]:[];
+        const guided=lab==="mma"?[["Change C",3,{"Updated accumulator":"22 2 / 8 -8"}]]:lab==="gemm"?[["Even columns",2,{"A requests":"12","B requests":"24"}]]:lab==="attention"?[["Missing numerator rescale",2,{"New max":"3"}]]:lab==="kv-cache"?[["Append token",2,{"Calculated output (Q-head order)":"0.298126, 2, 5.85563, 6.891776"}],["Wrong head",2,{"Calculated output (Q-head order)":"0.238406, 5, 1.761594, 4.238406"}],["Select head 1",2,{"KV head":"0","Ideal read bytes per Q head, layer, batch item":"48"}],["Four byte storage",2,{"Logical bytes":"384"}]]:lab==="routing"?[["Change last token",7,{"Permutation":"1, 3, 4, 0, 2"}]]:[];
         for(const [label,steps,expectedRows] of guided){
           await group.getByRole("button",{name:label,exact:true}).tap();
           for(let step=1;step<=steps;step++)await next.tap();

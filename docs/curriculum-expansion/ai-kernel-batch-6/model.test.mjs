@@ -4,7 +4,7 @@ import {chapters,cases,browserCases,capability,expected,program,blankProgram,clo
 import {tileRows} from "./mma.mjs";
 import {counts} from "./gemm.mjs";
 import {onlineRows} from "./attention.mjs";
-import {cacheRows} from "./kv-cache.mjs";
+import {cacheRows,calculatedDecode,decodeRows,checkHeldOut} from "./kv-cache.mjs";
 import {routing,routingRows} from "./routing.mjs";
 
 test("every staged case has bounded full source, reference and discriminating safe negatives",()=>{
@@ -173,7 +173,7 @@ test("packed attention and cached decode preserve exact fixture coordinates and 
 
 test("attention calculated-only capability, independent challenge and full calculated outputs",()=>{
  assert.equal(capability.attention,"calculated-only");
- assert.equal(capability["kv-cache"],"pending-review");
+ assert.equal(capability["kv-cache"],"calculated-only");
  assert.equal(browserCases.length,12);
  assert.ok(browserCases.every(f=>["mma","gemm","routing"].includes(f.lab)));
  const challenge=chapters.attention.scenarios.at(-1);
@@ -189,4 +189,28 @@ test("attention calculated-only capability, independent challenge and full calcu
   });
   assert.ok(close(actual,chapters.attention.expected(f).observed.out),f.id+" complete calculated output");
  }
+});
+
+test("KV calculated-only exact cases, append, wrong head and independent unseen challenge",()=>{
+ const c=chapters["kv-cache"], [worked,append,wrong,held]=c.fixtures;
+ assert.deepEqual(browserCases.map(f=>f.lab+"--"+f.id),cases.filter(f=>["mma","gemm","routing"].includes(f.lab)).map(f=>f.lab+"--"+f.id));
+ for(const f of c.fixtures){
+  const actual=calculatedDecode(f);
+  assert.ok(close(actual.out,c.expected(f).observed.out),f.id);
+  assert.equal(close(actual.out,c.expected(f).oracle.out),!f.counterexample,f.id);
+  assert.deepEqual(decodeRows(f)[1]["Independent causal recomputation"],c.expected(f).oracle.out);
+  assert.deepEqual(decodeRows(f)[1]["Calculated output (Q-head order)"],actual.out);
+ }
+ assert.deepEqual(calculatedDecode(worked).groups,[0,0,1,1]);
+ assert.deepEqual(calculatedDecode(wrong).groups,[0,1,0,1]);
+ assert.deepEqual(calculatedDecode(held).groups,[0,0,1,1,2,2]);
+ assert.equal(calculatedDecode(worked).out[1][0],1);
+ assert.equal(calculatedDecode(append).out[1][0],2);
+ assert.equal(calculatedDecode(wrong).out[1][0],5);
+ for(const bad of [{...worked,length:4},{...worked,qHeads:3},{...worked,d:0},{...worked,scale:NaN}])assert.throws(()=>calculatedDecode(bad),RangeError);
+ const challenge=c.scenarios.at(-1);
+ assert.equal(checkHeldOut("1, 120, reject"),true);
+ for(const bad of ["","1, 120, append","0, 120, reject","1, 240, reject","1, 120, reject, 0"])assert.equal(checkHeldOut(bad),false);
+ const rows=challenge.rows();
+ assert.equal(rows[1]["KV head"],1);assert.equal(rows[1]["Logical bytes"],120);assert.equal(rows[1]["Unused payload bytes"],0);assert.equal(rows[1].Action,"Capacity full; reject append");
 });

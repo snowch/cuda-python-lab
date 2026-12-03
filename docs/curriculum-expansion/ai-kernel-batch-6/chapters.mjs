@@ -10,7 +10,7 @@ export const cases=Object.entries(chapters).flatMap(([lab,c])=>c.fixtures.map(f=
 // Explicit integration contract: pending is not accepted or executable.
 export const capability=Object.freeze({
  mma:"browser-functional",gemm:"browser-functional",attention:"calculated-only",
- "kv-cache":"pending-review",routing:"browser-functional"
+ "kv-cache":"calculated-only",routing:"browser-functional"
 });
 export const browserCases=cases.filter(f=>capability[f.lab]==="browser-functional");
 export const probes=[]; // no repeat of known unsupported features, no new MMA intrinsic claim
@@ -25,7 +25,7 @@ export function mountModel(root,lab){
  el("h3","Calculated model",root);
  el("p","Stated teaching assumptions, not a GPU trace. Predict before revealing.",root);
  if(capability[lab]==="calculated-only"){
-   el("p","Calculated attention only: browser CUDA execution is unavailable because verified attempts returned incorrect results. Optional GPU reference source is unverified on native hardware.",root);
+   el("p","Calculated model only: browser CUDA execution is unavailable because verified attempts returned incorrect results. Optional GPU reference source is unverified on native hardware.",root);
  }
  const choices=el("div",undefined,root);choices.setAttribute("role","group");choices.setAttribute("aria-label","Model case");
  const question=el("p","",root);
@@ -37,13 +37,13 @@ export function mountModel(root,lab){
  const next=button(controls,"Next",()=>{if(c.scenarios[scenario].check&&!checked)return;index=Math.min(rows.length-1,index+1);render();});
  button(controls,"Reset",()=>{index=-1;clearAnswer();render();});
  const challenge=el("div",undefined,root);challenge.hidden=true;
- const label=el("label","Predicted final output (3 decimal places) ",challenge);
+ const label=el("label","",challenge),labelText=el("span","Predicted final output (3 decimal places) ",label);
  const answer=el("input",undefined,label);answer.type="text";answer.inputMode="decimal";
  Object.assign(answer.style,{minHeight:"44px",maxWidth:"100%",boxSizing:"border-box",width:"12ch",font:"inherit"});
  const check=button(challenge,"Check answer",()=>{
    checked=Boolean(c.scenarios[scenario].check?.(answer.value));
    if(!checked)index=-1;
-   feedback.textContent=checked?"Correct. Next reveals the calculated steps.":"Not yet. Ignore masked keys, shift by the largest valid score and divide the weighted numerator by the sum.";
+   feedback.textContent=checked?"Correct. Next reveals the calculated steps.":(c.scenarios[scenario].wrongFeedback??"Not yet. Ignore masked keys, shift by the largest valid score and divide the weighted numerator by the sum.");
    render();
  });
  const feedback=el("p","",challenge);feedback.setAttribute("aria-live","polite");
@@ -99,6 +99,9 @@ export function mountModel(root,lab){
    buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===scenario)));
    prev.setAttribute("aria-disabled",String(index<0));challenge.hidden=!c.scenarios[scenario].check;next.disabled=Boolean(c.scenarios[scenario].check&&!checked);next.setAttribute("aria-disabled",String(next.disabled||index===rows.length-1));
    question.textContent=c.scenarios[scenario].question;
+   labelText.textContent=c.scenarios[scenario].answerLabel??"Predicted final output (3 decimal places) ";
+   answer.inputMode=c.scenarios[scenario].inputMode??"decimal";
+   answer.style.width=c.scenarios[scenario].check&&lab==="kv-cache"?"24ch":"12ch";
    status.textContent=index<0?"Before first step. Make your prediction.":"Step "+(index+1)+" of "+rows.length;
    caption.textContent=c.scenarios[scenario].label;
    body.replaceChildren();
