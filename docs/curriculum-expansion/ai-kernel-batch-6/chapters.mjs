@@ -55,10 +55,11 @@ export function mountModel(root,lab){
  const caption=el("caption","",table),body=el("tbody",undefined,table);
  if(capability[lab]==="calculated-only"){
    const reference=el("details",undefined,root);
-   el("summary","Optional unverified GPU reference source",reference);
+   const summary=(label,parent)=>{const item=el("summary",label,parent);Object.assign(item.style,{minHeight:"44px",minWidth:"44px",boxSizing:"border-box",paddingBlock:"8px",cursor:"pointer"});return item;};
+   summary("Optional unverified GPU reference source",reference);
    el("p","For study outside the browser. No native correctness or execution claim. The held-out learner body is blank.",reference);
    for(const [name,source] of [["Worked reference",program({...c.fixtures[0],lab})],["Held-out learner source",blankProgram({...c.fixtures.at(-1),lab})]]){
-     const d=el("details",undefined,reference);el("summary",name,d);
+     const d=el("details",undefined,reference);summary(name,d);
      const pre=el("pre",source,d);Object.assign(pre.style,{maxWidth:"100%",overflowX:"auto",whiteSpace:"pre"});
    }
  }
@@ -97,7 +98,7 @@ export function mountModel(root,lab){
  }
  function render(){
    buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===scenario)));
-   prev.setAttribute("aria-disabled",String(index<0));challenge.hidden=!c.scenarios[scenario].check;next.disabled=Boolean(c.scenarios[scenario].check&&!checked);next.setAttribute("aria-disabled",String(next.disabled||index===rows.length-1));
+   prev.setAttribute("aria-disabled",String(index<0));challenge.hidden=!c.scenarios[scenario].check;challenge.inert=challenge.hidden;answer.disabled=challenge.hidden;check.disabled=challenge.hidden;next.disabled=Boolean(c.scenarios[scenario].check&&!checked);next.setAttribute("aria-disabled",String(next.disabled||index===rows.length-1));
    question.textContent=c.scenarios[scenario].question;
    labelText.textContent=c.scenarios[scenario].answerLabel??"Predicted final output (3 decimal places) ";
    answer.inputMode=c.scenarios[scenario].inputMode??"decimal";
