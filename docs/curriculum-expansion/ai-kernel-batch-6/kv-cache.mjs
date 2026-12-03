@@ -56,7 +56,8 @@ export function checkHeldOut(answer){
  // Independent arithmetic: two arrays × one batch × one layer × five
  // positions × two KV heads × three elements × two bytes = 120.
  if(typeof answer!=="string")return false;
- return /^\\s*1\\s*,\\s*120\\s*,\\s*reject\\s*$/i.test(answer);
+ const fields=answer.split(",").map(x=>x.trim().toLowerCase());
+ return fields.length===3&&fields[0]==="1"&&fields[1]==="120"&&fields[2]==="reject";
 }
 export const scenarios=[
  {label:"Worked decode",question:"Exact worked inputs: four Q heads, two KV heads, width 1, length 2 of capacity 3. Q=[-1,0,1,-1]; head-0 K=[-2,0], V=[0,2]; head-1 K=[-1,1], V=[4,6]. Predict the group for each query. With Q=0 all scores are equal; what is head 1's average?",rows:()=>decodeRows(worked)},
