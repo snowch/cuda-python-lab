@@ -1,0 +1,516 @@
+{
+  "testedProductionSource": "ae24ba803c4788a7d577b3637ccbf204f77f33f2",
+  "testedProductionTree": "5433cdd07e2221d7980c3935d303772d29512002",
+  "equivalentRemoteSource": "72e6ade4c9267d85380f20ce852359040306687b",
+  "acceptedMain": "c2fc38f052ef2b8ae0386d2d5ff1d43d78c3bf04",
+  "acceptedStageHead": "0d0eb15cb1a93f2a7372e718e25a815ed5f7a0b8",
+  "runtime": [
+    {
+      "path": "browser-runner.mjs",
+      "production": "bad474a06e655a963a7a0a72361e043c9ffdc910c573cd4c3d214aa9553b3b75",
+      "previousPublished": "bad474a06e655a963a7a0a72361e043c9ffdc910c573cd4c3d214aa9553b3b75",
+      "acceptedStagedBuild": "bad474a06e655a963a7a0a72361e043c9ffdc910c573cd4c3d214aa9553b3b75"
+    },
+    {
+      "path": "compile_kernel.py",
+      "production": "b9d5904d85528c42b85c016fbd0775c203f5e0175f6221d51a2f2e816d9017ec",
+      "previousPublished": "b9d5904d85528c42b85c016fbd0775c203f5e0175f6221d51a2f2e816d9017ec",
+      "acceptedStagedBuild": "b9d5904d85528c42b85c016fbd0775c203f5e0175f6221d51a2f2e816d9017ec"
+    },
+    {
+      "path": "gpgpu-device.mjs",
+      "production": "c612bba544b0207c901e43b161496be3ea154139b23e609cf7fc799a07c3b2e3",
+      "previousPublished": "c612bba544b0207c901e43b161496be3ea154139b23e609cf7fc799a07c3b2e3",
+      "acceptedStagedBuild": "c612bba544b0207c901e43b161496be3ea154139b23e609cf7fc799a07c3b2e3"
+    },
+    {
+      "path": "run-worker.mjs",
+      "production": "9013c38c03a414921c6992aeb223d212c61b04a63d349055a3fd3b0ba79bd7ba",
+      "previousPublished": "9013c38c03a414921c6992aeb223d212c61b04a63d349055a3fd3b0ba79bd7ba",
+      "acceptedStagedBuild": "9013c38c03a414921c6992aeb223d212c61b04a63d349055a3fd3b0ba79bd7ba"
+    },
+    {
+      "path": "runner_host.py",
+      "production": "38e52edc5cf0d19cd606845933b58ac5e105e1c0c3fca8b230bf4fe8ee01e0bd",
+      "previousPublished": "38e52edc5cf0d19cd606845933b58ac5e105e1c0c3fca8b230bf4fe8ee01e0bd",
+      "acceptedStagedBuild": "38e52edc5cf0d19cd606845933b58ac5e105e1c0c3fca8b230bf4fe8ee01e0bd"
+    },
+    {
+      "path": "runtime/gpgpu-sim-LICENSE.txt",
+      "production": "de84a84c23dbb764a4b62beed58100c0c7012356df05809ea7de9bc4fc097c36",
+      "previousPublished": "de84a84c23dbb764a4b62beed58100c0c7012356df05809ea7de9bc4fc097c36",
+      "acceptedStagedBuild": "de84a84c23dbb764a4b62beed58100c0c7012356df05809ea7de9bc4fc097c36"
+    },
+    {
+      "path": "runtime/gpgpu-sim.mjs",
+      "production": "a10b4269f9806f9f1d624ef542f76d3c7f89dea0117f83b5cf2ba4f893088e39",
+      "previousPublished": "a10b4269f9806f9f1d624ef542f76d3c7f89dea0117f83b5cf2ba4f893088e39",
+      "acceptedStagedBuild": "a10b4269f9806f9f1d624ef542f76d3c7f89dea0117f83b5cf2ba4f893088e39"
+    },
+    {
+      "path": "runtime/gpgpu-sim.wasm",
+      "production": "59fa21ccd1a1f3b4e82e51a7436c925aad72e1b8f415eabee81fbac231708919",
+      "previousPublished": "59fa21ccd1a1f3b4e82e51a7436c925aad72e1b8f415eabee81fbac231708919",
+      "acceptedStagedBuild": "59fa21ccd1a1f3b4e82e51a7436c925aad72e1b8f415eabee81fbac231708919"
+    },
+    {
+      "path": "runtime/llvmlite.zip",
+      "production": "4e953b4562bd82546c855be3d9b3291305737d3ee3100d345811f9834c98eaf9",
+      "previousPublished": "4e953b4562bd82546c855be3d9b3291305737d3ee3100d345811f9834c98eaf9",
+      "acceptedStagedBuild": "4e953b4562bd82546c855be3d9b3291305737d3ee3100d345811f9834c98eaf9"
+    },
+    {
+      "path": "runtime/numba-0.68.1-cp312-cp312-pyodide_2024_0_wasm32.whl",
+      "production": "918de23b33f1afffefe3ac47fd01eb91579709e6bec92c343a3f182710ecd893",
+      "previousPublished": "918de23b33f1afffefe3ac47fd01eb91579709e6bec92c343a3f182710ecd893",
+      "acceptedStagedBuild": "918de23b33f1afffefe3ac47fd01eb91579709e6bec92c343a3f182710ecd893"
+    },
+    {
+      "path": "runtime/numpy-2.0.2-cp312-cp312-pyodide_2024_0_wasm32.whl",
+      "production": "ebb61241d962b98b21597d7ce43b67668a6d5bab3acec4fbe958657320d7cd08",
+      "previousPublished": "ebb61241d962b98b21597d7ce43b67668a6d5bab3acec4fbe958657320d7cd08",
+      "acceptedStagedBuild": "ebb61241d962b98b21597d7ce43b67668a6d5bab3acec4fbe958657320d7cd08"
+    },
+    {
+      "path": "runtime/nvptx.mjs",
+      "production": "683e8cd4b4d72cf3a6e35d181f488a19d0c51e258d0f23392a1d1fb526bbd64a",
+      "previousPublished": "683e8cd4b4d72cf3a6e35d181f488a19d0c51e258d0f23392a1d1fb526bbd64a",
+      "acceptedStagedBuild": "683e8cd4b4d72cf3a6e35d181f488a19d0c51e258d0f23392a1d1fb526bbd64a"
+    },
+    {
+      "path": "runtime/nvptx.wasm",
+      "production": "b0f8b20f9c9500cade2afd7925235323232f12ed821de8e0c328407c2e4f2f00",
+      "previousPublished": "b0f8b20f9c9500cade2afd7925235323232f12ed821de8e0c328407c2e4f2f00",
+      "acceptedStagedBuild": "b0f8b20f9c9500cade2afd7925235323232f12ed821de8e0c328407c2e4f2f00"
+    },
+    {
+      "path": "runtime/pyodide-LICENSE.txt",
+      "production": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+      "previousPublished": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+      "acceptedStagedBuild": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+    },
+    {
+      "path": "runtime/pyodide-lock.json",
+      "production": "9c45b916001a750f4102fc287494f3eab215909c7535c626a20db80fd6333e2c",
+      "previousPublished": "9c45b916001a750f4102fc287494f3eab215909c7535c626a20db80fd6333e2c",
+      "acceptedStagedBuild": "9c45b916001a750f4102fc287494f3eab215909c7535c626a20db80fd6333e2c"
+    },
+    {
+      "path": "runtime/pyodide.asm.js",
+      "production": "6b4c90de5b7172873f04f21884d0e9d2274e305fe32116558fe3e4fbe3618d51",
+      "previousPublished": "6b4c90de5b7172873f04f21884d0e9d2274e305fe32116558fe3e4fbe3618d51",
+      "acceptedStagedBuild": "6b4c90de5b7172873f04f21884d0e9d2274e305fe32116558fe3e4fbe3618d51"
+    },
+    {
+      "path": "runtime/pyodide.asm.wasm",
+      "production": "a50dd1843f805a0b7c45b61037ee0d7b26dfe85efe0e18ef95a34ad24e401f5f",
+      "previousPublished": "a50dd1843f805a0b7c45b61037ee0d7b26dfe85efe0e18ef95a34ad24e401f5f",
+      "acceptedStagedBuild": "a50dd1843f805a0b7c45b61037ee0d7b26dfe85efe0e18ef95a34ad24e401f5f"
+    },
+    {
+      "path": "runtime/pyodide.mjs",
+      "production": "ff89fd2731cfbec695ec5daf1055478462059816b3d441395d7cd923234b6cfa",
+      "previousPublished": "ff89fd2731cfbec695ec5daf1055478462059816b3d441395d7cd923234b6cfa",
+      "acceptedStagedBuild": "ff89fd2731cfbec695ec5daf1055478462059816b3d441395d7cd923234b6cfa"
+    },
+    {
+      "path": "runtime/python_stdlib.zip",
+      "production": "16611534726e5d8ac2bd8f926410b2dcb8d6f49aa24913463533b457a2115c16",
+      "previousPublished": "16611534726e5d8ac2bd8f926410b2dcb8d6f49aa24913463533b457a2115c16",
+      "acceptedStagedBuild": "16611534726e5d8ac2bd8f926410b2dcb8d6f49aa24913463533b457a2115c16"
+    },
+    {
+      "path": "wasm-compiler.mjs",
+      "production": "7a47fdfaa759d3c52d8863ddfbb030ab284fba848c526e47d49f1acdbccbbcc2",
+      "previousPublished": "7a47fdfaa759d3c52d8863ddfbb030ab284fba848c526e47d49f1acdbccbbcc2",
+      "acceptedStagedBuild": "7a47fdfaa759d3c52d8863ddfbb030ab284fba848c526e47d49f1acdbccbbcc2"
+    },
+    {
+      "path": "wasm-numba.py",
+      "production": "de06b59d2fb78774383f124076cc77a97f7be3d83e437618f928df9c2a6801b6",
+      "previousPublished": "de06b59d2fb78774383f124076cc77a97f7be3d83e437618f928df9c2a6801b6",
+      "acceptedStagedBuild": "de06b59d2fb78774383f124076cc77a97f7be3d83e437618f928df9c2a6801b6"
+    }
+  ],
+  "stagedModules": [
+    {
+      "path": "docs/curriculum-expansion/advanced-performance-batch-7/atomic-ordering.mjs",
+      "sha256": "464f7024693dc49213e3bf4150d3ed7b6175145a006704b84ebcbb09c2dc49e2",
+      "gitBlob": "1b4adc0a8abe1909d9855edd198f8d8dde4489b1"
+    },
+    {
+      "path": "docs/curriculum-expansion/advanced-performance-batch-7/chapters.mjs",
+      "sha256": "1528c48f4c4c24e014b3ba547688be540af7f590d9e591a5885d33f36562dbe3",
+      "gitBlob": "755355b8aea68211dfab36d3e1c738692878ff97"
+    },
+    {
+      "path": "docs/curriculum-expansion/advanced-performance-batch-7/graphs.mjs",
+      "sha256": "2e9fbf7dd3442dec68a32478737405219be522419fcd72a6338cd883bf0ca7ff",
+      "gitBlob": "3d8c5d6888d3ee1416c023d04f6b5708e222e2fd"
+    },
+    {
+      "path": "docs/curriculum-expansion/advanced-performance-batch-7/instructions.mjs",
+      "sha256": "7bb722c2ff2c5f7ee86a31eb924dcb67d3a45bc26f48c81dcd3dbafec0035b3f",
+      "gitBlob": "f01119a5d4174fd4e33a527e0f7115f9d01f006c"
+    },
+    {
+      "path": "docs/curriculum-expansion/advanced-performance-batch-7/lifetimes.mjs",
+      "sha256": "125e09b32ae68f49de83f768e46f01d591f10cf5e0eaa59bcc6fe104db11e9e2",
+      "gitBlob": "f8fa844033774832a6bc144b4f552dcc146d8bec"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "layout/1440-dark-mastery-atomic-ordering-held.jpg",
+      "sha256": "df56bc3f0fd3fae31aab6fef89afc5cb5d97b2a691f1a7df1866829adb2bce8e"
+    },
+    {
+      "path": "layout/1440-dark-mastery-atomic-ordering-worked.jpg",
+      "sha256": "ff31876c9c0ed6629b56480719996d03f30303cebd2d9db5d1bcee792b138e6a"
+    },
+    {
+      "path": "layout/1440-dark-mastery-buffer-lifetimes-held.jpg",
+      "sha256": "29d7322ea5d8887381bd11d2867d14cd445d386c092629bb64bb6b9d85b1a16d"
+    },
+    {
+      "path": "layout/1440-dark-mastery-buffer-lifetimes-worked.jpg",
+      "sha256": "84dae37d5062d0781034c87be31dfe4e5644c94055a01d7393a221a4ff73d576"
+    },
+    {
+      "path": "layout/1440-dark-mastery-graph-replay-held.jpg",
+      "sha256": "099cbbd881961cc260fa5c14f03f0c835d87ad86ebad875940896b568946b59a"
+    },
+    {
+      "path": "layout/1440-dark-mastery-graph-replay-worked.jpg",
+      "sha256": "c3dd0ca6f303c48eb580917e5d8441f789650b452e37952eb92a4b4d0c14ae47"
+    },
+    {
+      "path": "layout/1440-dark-mastery-instruction-dependencies-held.jpg",
+      "sha256": "7a440eb1ddc16161e61c9d432176c22b74c7537bc886c33f36024087ea5a32f4"
+    },
+    {
+      "path": "layout/1440-dark-mastery-instruction-dependencies-worked.jpg",
+      "sha256": "944896a360b7820b0b5b25ddd4923f9a8c9b4009dda041510b4a83ec5b56c8c4"
+    },
+    {
+      "path": "layout/1440-light-mastery-atomic-ordering-held.jpg",
+      "sha256": "f7c8a1e34323364fdabf898d53f7cef872edf3648c96a9f0dd2c8be4966fa4a3"
+    },
+    {
+      "path": "layout/1440-light-mastery-atomic-ordering-worked.jpg",
+      "sha256": "d1c948d9d179a82d66705bb93ebc02d44fbaa5d9a887b30c362b99ba8491136d"
+    },
+    {
+      "path": "layout/1440-light-mastery-buffer-lifetimes-held.jpg",
+      "sha256": "4dcdd89cc1671b57a5f00e2d0d5ecf799ee633fa8ef2be1588b97b320f3e4b45"
+    },
+    {
+      "path": "layout/1440-light-mastery-buffer-lifetimes-worked.jpg",
+      "sha256": "0a09be573aaec56b2acb602fc913c570d0c469424825eeb2618e94aa794dc71a"
+    },
+    {
+      "path": "layout/1440-light-mastery-graph-replay-held.jpg",
+      "sha256": "686363ddb7720ebac15f481a6c2b54c6f761a611999c38866e0961e5429e7a53"
+    },
+    {
+      "path": "layout/1440-light-mastery-graph-replay-worked.jpg",
+      "sha256": "8301817480e7238dc5f33bd62c80392932012a63f8c69ee3a67aee75c24fd253"
+    },
+    {
+      "path": "layout/1440-light-mastery-instruction-dependencies-held.jpg",
+      "sha256": "4978635c568a20c1b3b4ee53450194b06208c606fe22a8025bb3b5ce6061e6bd"
+    },
+    {
+      "path": "layout/1440-light-mastery-instruction-dependencies-worked.jpg",
+      "sha256": "44b07fb57a1de45116a21e9177c09d9af44ba0c069e1a10551cfa2146c1b8408"
+    },
+    {
+      "path": "layout/320-dark-mastery-atomic-ordering-held.jpg",
+      "sha256": "1e524f091804d0e71a4c732df5a43a17c22fe4d57e6a3ef8e7398c65e61f800f"
+    },
+    {
+      "path": "layout/320-dark-mastery-atomic-ordering-worked.jpg",
+      "sha256": "ab5fa13f7a2bf90ed642e4b69fface4bb1ed3352b7058a58871ededf52f8efc9"
+    },
+    {
+      "path": "layout/320-dark-mastery-buffer-lifetimes-held.jpg",
+      "sha256": "7d490f60dbafcaf53c8401eb198e9e16c82e20d044c6a889cbd8e816440e73c1"
+    },
+    {
+      "path": "layout/320-dark-mastery-buffer-lifetimes-worked.jpg",
+      "sha256": "c0b7385bd9dc3b882b39ba70e127db8910eae512a9d532c37a44d8c188bf0c42"
+    },
+    {
+      "path": "layout/320-dark-mastery-graph-replay-held.jpg",
+      "sha256": "7f0dc1256edfd25f09187b55a2d79a1ad69a7a4efca93e8c6fab91979e465293"
+    },
+    {
+      "path": "layout/320-dark-mastery-graph-replay-worked.jpg",
+      "sha256": "167e3a4ce9790cf1aaa44f2dfd1a7f2bebedd01f7a53934eada9a7bbb664df2b"
+    },
+    {
+      "path": "layout/320-dark-mastery-instruction-dependencies-held.jpg",
+      "sha256": "2668c9d85b3540dc1b131a6a8585d3991c5f74597e6a5335b214759b207a0b1a"
+    },
+    {
+      "path": "layout/320-dark-mastery-instruction-dependencies-worked.jpg",
+      "sha256": "b346299ca93cb12763b9cea0b2fe52af6e8e67b456fd5796dd9df30b02b28e1b"
+    },
+    {
+      "path": "layout/320-light-mastery-atomic-ordering-held.jpg",
+      "sha256": "8dd154ce1c38af9a3761c530b6f24d1a26f3443038cacd43289be57b614cc8c5"
+    },
+    {
+      "path": "layout/320-light-mastery-atomic-ordering-worked.jpg",
+      "sha256": "597efa99af3dad58d79a51a385f2edd637193d317dc63fe89fec9484f98a933c"
+    },
+    {
+      "path": "layout/320-light-mastery-buffer-lifetimes-held.jpg",
+      "sha256": "2b703a812fc273a1abf8ebb88c0d4954fecc7dac88398f9fc38b5bff5c208e2b"
+    },
+    {
+      "path": "layout/320-light-mastery-buffer-lifetimes-worked.jpg",
+      "sha256": "d5c588b3c8a65541bbc07d9ad864ff7f45b7eb961912e0cf34b23df4884b60bc"
+    },
+    {
+      "path": "layout/320-light-mastery-graph-replay-held.jpg",
+      "sha256": "7da93d2bfb17558940eb4e23359be3ec80f5003d05cec8b9d26876269e9d6b92"
+    },
+    {
+      "path": "layout/320-light-mastery-graph-replay-worked.jpg",
+      "sha256": "d8e6f719dae6000a97852d24667e972ad49031a01e16fc66625a4743c23046fa"
+    },
+    {
+      "path": "layout/320-light-mastery-instruction-dependencies-held.jpg",
+      "sha256": "802bd800375d93532ddbdda71cea3ed0c38cda16fdb29af418558c67ba4190a6"
+    },
+    {
+      "path": "layout/320-light-mastery-instruction-dependencies-worked.jpg",
+      "sha256": "cb94a51017c4f968e4df5f91080abde404e71004fa7e248ce4f6187af805bfef"
+    },
+    {
+      "path": "layout/390-dark-lesson1.jpg",
+      "sha256": "7cd77d9d6e0c81717cbe532135b423ed3d6d56114fa6babf5916c43a6ab60ff1"
+    },
+    {
+      "path": "layout/390-dark-mastery-atomic-ordering-held.jpg",
+      "sha256": "1091445676210aabbeba026e0e8d41be887c6451c757dcfb67ade6d25c5a3d76"
+    },
+    {
+      "path": "layout/390-dark-mastery-atomic-ordering-worked.jpg",
+      "sha256": "c459c5d81b1758cf52a6169d6dd72dc1ad18093fa9a267a385deb8e95772f89a"
+    },
+    {
+      "path": "layout/390-dark-mastery-buffer-lifetimes-held.jpg",
+      "sha256": "323bc9a095b7d9dc590ef61c20bfc92570bde15fe2af7b72c2ae2d65e6123a53"
+    },
+    {
+      "path": "layout/390-dark-mastery-buffer-lifetimes-worked.jpg",
+      "sha256": "e6d747f747d65ab7697fc26362ba7801f24d25f1bcb7c1c42e56fe4d0d1de19b"
+    },
+    {
+      "path": "layout/390-dark-mastery-graph-replay-held.jpg",
+      "sha256": "7fc39d6a5a88f7de2bbbb9e02908204194f8818a1ad3c5a30facb21cb28f3acf"
+    },
+    {
+      "path": "layout/390-dark-mastery-graph-replay-worked.jpg",
+      "sha256": "aa1442761a63e143d7f23f8a9f84795add5a9df20374cf00706ef6bf0e8cabb3"
+    },
+    {
+      "path": "layout/390-dark-mastery-instruction-dependencies-held.jpg",
+      "sha256": "e07fc940ac076384c669afdd0446287bc006ff6714762373ebe0d12c7da1d7b2"
+    },
+    {
+      "path": "layout/390-dark-mastery-instruction-dependencies-worked.jpg",
+      "sha256": "b9bf2e073a5fa966d57bba19e904bd62cc8a2e0223ad015c0ab5501ecf0cfcd8"
+    },
+    {
+      "path": "layout/390-light-lesson1.jpg",
+      "sha256": "1f8a26934c7d6298bd3dd6e5896f25eda7c9ec3c5c656ce422ad6b1ef48d175b"
+    },
+    {
+      "path": "layout/390-light-mastery-atomic-ordering-held.jpg",
+      "sha256": "bcf173646797dc9e8abe719daf3284f3b597d7dcdfed901ef9929bae0a429eca"
+    },
+    {
+      "path": "layout/390-light-mastery-atomic-ordering-worked.jpg",
+      "sha256": "6bcf6193d1dedd400462692a8daa9b109cdffa8563c4eaced8a8efbe8876b660"
+    },
+    {
+      "path": "layout/390-light-mastery-buffer-lifetimes-held.jpg",
+      "sha256": "6fb1fce822073b3ea2336dd96ef676bf55198ec65d8b63842da53579f1450ddd"
+    },
+    {
+      "path": "layout/390-light-mastery-buffer-lifetimes-worked.jpg",
+      "sha256": "242341b560105f7ea98d66c4c24110ca396a7c706174ef1781b0f93ee1eed482"
+    },
+    {
+      "path": "layout/390-light-mastery-graph-replay-held.jpg",
+      "sha256": "805b32c6799d042872b9a4b08927d89944aa9a206597eb051186a3c478261b30"
+    },
+    {
+      "path": "layout/390-light-mastery-graph-replay-worked.jpg",
+      "sha256": "a9c1e214e58d7dd06a8b83bbef8704bfb66d4e1da5a4189ba1d7b8d73f407f1f"
+    },
+    {
+      "path": "layout/390-light-mastery-instruction-dependencies-held.jpg",
+      "sha256": "9dc003481829f5c9a4afce56034c5eac6b6dfb7ff843e77d1f01828a4c99ddfc"
+    },
+    {
+      "path": "layout/390-light-mastery-instruction-dependencies-worked.jpg",
+      "sha256": "581ce0580aeb8fff730030d56c45ba996118daefc937e80b869e0f86ff7c4ff8"
+    },
+    {
+      "path": "layout/820-dark-lesson1.jpg",
+      "sha256": "f044422c64173b540e7cc6b13567b83890c9d7958349121d873ecfdec0b02ece"
+    },
+    {
+      "path": "layout/820-dark-mastery-atomic-ordering-held.jpg",
+      "sha256": "c420f5671be9fb11f328b6dc90369fccf2bbbd1a5854bd14fe6b26d9cf96884a"
+    },
+    {
+      "path": "layout/820-dark-mastery-atomic-ordering-worked.jpg",
+      "sha256": "b6ff06e6272fc3d004901f466f045f8a8a643fe9c65e9c7617c3f592a44c3b6a"
+    },
+    {
+      "path": "layout/820-dark-mastery-buffer-lifetimes-held.jpg",
+      "sha256": "6f5ca52102e0319a9698f7443c343fb16293bc09d698bb9d1f7d8d8bcab37aa0"
+    },
+    {
+      "path": "layout/820-dark-mastery-buffer-lifetimes-worked.jpg",
+      "sha256": "0cc1de48b8db7d4cda4763c69cd14b196f734cfc9ed0029298c1e8e5d7355de6"
+    },
+    {
+      "path": "layout/820-dark-mastery-graph-replay-held.jpg",
+      "sha256": "fce343b43961fdbe855161a5ecef8781e1a76151ba4f17e2b1cb042332b9018f"
+    },
+    {
+      "path": "layout/820-dark-mastery-graph-replay-worked.jpg",
+      "sha256": "5af11f22990a1bbb31a81a865785cf1cbe25db78da1ad55a1c02cd412aa22fd9"
+    },
+    {
+      "path": "layout/820-dark-mastery-instruction-dependencies-held.jpg",
+      "sha256": "bd3d4185742cdee0719b94c05b30bce2cbc862788056be62440fc16c1d42eebd"
+    },
+    {
+      "path": "layout/820-dark-mastery-instruction-dependencies-worked.jpg",
+      "sha256": "797e2c2a2235788a8373b80843de8a23f45d46a5429c58c92abcbb6d627e1054"
+    },
+    {
+      "path": "layout/820-light-lesson1.jpg",
+      "sha256": "68378072ae51347105a34ee77e50efe258ccde5f31b16f9da5084896139bdb49"
+    },
+    {
+      "path": "layout/820-light-mastery-atomic-ordering-held.jpg",
+      "sha256": "a9f41c4b0ad4de9ad6706ae05b5338abdd29b32b169bec88fa24dad609a58ad9"
+    },
+    {
+      "path": "layout/820-light-mastery-atomic-ordering-worked.jpg",
+      "sha256": "00e81b52b87ef8f93ee3b9208aa3bb6212c1b7b50ab9cab5ffbd8081afc564d2"
+    },
+    {
+      "path": "layout/820-light-mastery-buffer-lifetimes-held.jpg",
+      "sha256": "1d99fc2205b7282d42608af3c10f8efe4c912c70de8536dbbe780b2852823806"
+    },
+    {
+      "path": "layout/820-light-mastery-buffer-lifetimes-worked.jpg",
+      "sha256": "d630cb4589e136b3f3187457b03e99e805545b1129ea41696089a3439df7aa83"
+    },
+    {
+      "path": "layout/820-light-mastery-graph-replay-held.jpg",
+      "sha256": "e957d85c90386063e7b2532e8cec800c33af6ceb0cc1895b159879738d1009f7"
+    },
+    {
+      "path": "layout/820-light-mastery-graph-replay-worked.jpg",
+      "sha256": "9a0b1142ceae878c07c0cc523877c51cfb39a19005cc2b1235c1d1a402286db6"
+    },
+    {
+      "path": "layout/820-light-mastery-instruction-dependencies-held.jpg",
+      "sha256": "f8e2cd2279457dad3bd3c04863fd67aef9f8e141b91c69726e24026382dc534e"
+    },
+    {
+      "path": "layout/820-light-mastery-instruction-dependencies-worked.jpg",
+      "sha256": "e929664aabe519477d03cc03c05c0b27e10030948aa252fc950839c20d59beca"
+    },
+    {
+      "path": "functional/mastery-buffer-lifetimes-blank.jpg",
+      "sha256": "101e789d0d4a8389e25108c190f6f6b55705b2093364cba3b5beb853cf9b988c"
+    },
+    {
+      "path": "functional/mastery-buffer-lifetimes-held-out.jpg",
+      "sha256": "8188ac6c8d1a23d4418ea6982dcb3d13849cf0729b1d22774f3ea4139f375cb6"
+    },
+    {
+      "path": "functional/mastery-buffer-lifetimes-negative.jpg",
+      "sha256": "9016ea35c9a22795dfbdae530c3ccfd6a28a04c2a5084a14f91c3175f9661548"
+    },
+    {
+      "path": "functional/mastery-buffer-lifetimes-worked.jpg",
+      "sha256": "f092b6cc24e92bf08b566035275cfa59cbc8c80bc21fe7c9b549105861113bda"
+    },
+    {
+      "path": "functional/mastery-instruction-dependencies-blank.jpg",
+      "sha256": "296efee864cf1a0c4820000ed9f7dc440d3a2ee6c7272f17ec54a38d0e186c1f"
+    },
+    {
+      "path": "functional/mastery-instruction-dependencies-held-out.jpg",
+      "sha256": "7d9143dde6edf19223736d7c88111a410acaed3d0845b549ee211d52bb577377"
+    },
+    {
+      "path": "functional/mastery-instruction-dependencies-negative.jpg",
+      "sha256": "c79432f33e7f269642f187d63e38b416121f139eeec7f5b601fbeca049d3329d"
+    },
+    {
+      "path": "functional/mastery-instruction-dependencies-worked.jpg",
+      "sha256": "5492cae8b3762ecca00c74c11d782e3ebf10b6d313a36f1571de43de37a43768"
+    },
+    {
+      "path": "zoom/zoom-dark-mastery-atomic-ordering.jpg",
+      "sha256": "0fbc7566e91a34e11a54f9d3e5fab4fdbe9f21923d9b3bde9ca83cb272a13d39"
+    },
+    {
+      "path": "zoom/zoom-dark-mastery-buffer-lifetimes.jpg",
+      "sha256": "3975d30dc31075ae40f51b059c050f9569f33d4e08f8d1bfd824e1cd9d411cd8"
+    },
+    {
+      "path": "zoom/zoom-dark-mastery-graph-replay.jpg",
+      "sha256": "a74b25ab5c15c3094f51633b8f2f08df4ecb52f7cafdbde347a7400b1e3b0bfb"
+    },
+    {
+      "path": "zoom/zoom-dark-mastery-instruction-dependencies.jpg",
+      "sha256": "03fe51427d31e8434844362d1bba466e33afdff698895868ea00ec54eb91a9a2"
+    },
+    {
+      "path": "zoom/zoom-light-mastery-atomic-ordering.jpg",
+      "sha256": "344454b95fc4138df34bf22240baaa8275de80249db5913332558a1e3a137860"
+    },
+    {
+      "path": "zoom/zoom-light-mastery-buffer-lifetimes.jpg",
+      "sha256": "509aef4b5f9e0df9458b36f5209da6513d5bbcc86b2e32a30673825a649781f6"
+    },
+    {
+      "path": "zoom/zoom-light-mastery-graph-replay.jpg",
+      "sha256": "ca82b30c116ccca2e6170f3609f9d17400b2fde7304d753ce90cdb775933833e"
+    },
+    {
+      "path": "zoom/zoom-light-mastery-instruction-dependencies.jpg",
+      "sha256": "ee67f313def9034df9b54c3fc55daecbf9b72754dd0998a3bf1d6d50226083a6"
+    },
+    {
+      "path": "upgrade/upgrade-applied-mastery-contents.jpg",
+      "sha256": "80e56900174b1e4dc00483d1d63c2fea009ad00e49a0dd2361ee5da8608599bb"
+    },
+    {
+      "path": "upgrade/upgrade-available.jpg",
+      "sha256": "f17b1cef456db5ec33d32d748f7b6bc84cdc1cb609ea9cca60ca87654fa83da7"
+    },
+    {
+      "path": "upgrade/upgrade-old-contents.jpg",
+      "sha256": "5efc7b3648d8c98f23adf908c9d7b9a26f14a0f29b10be4fecf4794fe9148442"
+    },
+    {
+      "path": "upgrade/upgrade-ready.jpg",
+      "sha256": "0afdc0d06701a139823d8589b4a8c821882baf164331c32ad8fa4ca60f3184b6"
+    }
+  ]
+}

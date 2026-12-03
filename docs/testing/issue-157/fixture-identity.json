@@ -1,0 +1,566 @@
+[
+  {
+    "slug": "mastery-instruction-dependencies",
+    "fixture": "worked",
+    "label": "worked",
+    "sha256": "afeb4bbae2e9e6538f18effd2e129bacf8b35f469459e6fda01ae40110a5ba83",
+    "runId": "aad77598-0b9f-47b9-8607-6e8f45090e4f",
+    "output": "out = [15, 15]\nshape = [2]\ndtype = int32",
+    "launchReport": {
+      "version": 1,
+      "launches": [
+        {
+          "ordinal": 1,
+          "kernel": "sums",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            1,
+            1,
+            1
+          ],
+          "totalThreads": 1
+        }
+      ],
+      "runId": "aad77598-0b9f-47b9-8607-6e8f45090e4f"
+    },
+    "ptxSha256": "5b75b525090274c60e571eb5b0fffe588f58951f75bff1fd9f49ed1a0aab9470",
+    "oracle": {
+      "oracle": {
+        "out": [
+          15,
+          15
+        ],
+        "shape": [
+          2
+        ],
+        "dtype": "int32"
+      },
+      "observed": {
+        "out": [
+          15,
+          15
+        ],
+        "shape": [
+          2
+        ],
+        "dtype": "int32"
+      }
+    }
+  },
+  {
+    "slug": "mastery-instruction-dependencies",
+    "fixture": "safe-negative",
+    "label": "negative",
+    "sha256": "db7df44c453215d07b9ce4053edce4ca989d82964b960ca26f549f45c91867c8",
+    "runId": "3a176182-fa91-4c80-b99d-55fd3f50dcb7",
+    "output": "out = [15, 10]\nshape = [2]\ndtype = int32",
+    "launchReport": {
+      "version": 1,
+      "launches": [
+        {
+          "ordinal": 1,
+          "kernel": "sums",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            1,
+            1,
+            1
+          ],
+          "totalThreads": 1
+        }
+      ],
+      "runId": "3a176182-fa91-4c80-b99d-55fd3f50dcb7"
+    },
+    "ptxSha256": "4f1d7c5b4e5b6f6c02c6cf96fd68287eb843370c202c595e2502ac364fb9d27d",
+    "oracle": {
+      "oracle": {
+        "out": [
+          15,
+          15
+        ],
+        "shape": [
+          2
+        ],
+        "dtype": "int32"
+      },
+      "observed": {
+        "out": [
+          15,
+          10
+        ],
+        "shape": [
+          2
+        ],
+        "dtype": "int32"
+      }
+    }
+  },
+  {
+    "slug": "mastery-instruction-dependencies",
+    "fixture": "held-out",
+    "label": "blank",
+    "sha256": "a6e57a97ca1795b87f96027efea90b06873e8f10ffb89884442d7154514a45a1",
+    "runId": "869ef5df-d2e9-4a06-8b01-33efed73761f",
+    "output": "out = [-9999, -9999]\nshape = [2]\ndtype = int32",
+    "launchReport": {
+      "version": 1,
+      "launches": [
+        {
+          "ordinal": 1,
+          "kernel": "sums",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            1,
+            1,
+            1
+          ],
+          "totalThreads": 1
+        }
+      ],
+      "runId": "869ef5df-d2e9-4a06-8b01-33efed73761f"
+    },
+    "ptxSha256": "4b7be13f2c284d310ce447acc4df1bafe8c77082a966590be8c07ab77411b94e",
+    "oracle": {
+      "oracle": {
+        "out": [
+          13,
+          13
+        ],
+        "shape": [
+          2
+        ],
+        "dtype": "int32"
+      },
+      "observed": {
+        "out": [
+          13,
+          13
+        ],
+        "shape": [
+          2
+        ],
+        "dtype": "int32"
+      }
+    }
+  },
+  {
+    "slug": "mastery-instruction-dependencies",
+    "fixture": "held-out",
+    "label": "held-out",
+    "sha256": "3e18527f2ad2b1fd182551401e176329098f36a4c116da6399e558ea45d088e3",
+    "runId": "a611fd8f-d351-4331-8447-81364e9ebd41",
+    "output": "out = [13, 13]\nshape = [2]\ndtype = int32",
+    "launchReport": {
+      "version": 1,
+      "launches": [
+        {
+          "ordinal": 1,
+          "kernel": "sums",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            1,
+            1,
+            1
+          ],
+          "totalThreads": 1
+        }
+      ],
+      "runId": "a611fd8f-d351-4331-8447-81364e9ebd41"
+    },
+    "ptxSha256": "c3d501f9a441ba21e70edebd97f00b18021c663dbfc284b6891b459edc2ade7b",
+    "oracle": {
+      "oracle": {
+        "out": [
+          13,
+          13
+        ],
+        "shape": [
+          2
+        ],
+        "dtype": "int32"
+      },
+      "observed": {
+        "out": [
+          13,
+          13
+        ],
+        "shape": [
+          2
+        ],
+        "dtype": "int32"
+      }
+    }
+  },
+  {
+    "slug": "mastery-buffer-lifetimes",
+    "fixture": "worked",
+    "label": "worked",
+    "sha256": "cafc7cd41e8376713f6a09127736296986cb87a01c8989ffe18a52bbe3a1a84c",
+    "runId": "a88fc0ed-8884-4b88-815a-a7c5085e33b3",
+    "output": "out = [[2, 4, 6, 8], [-2, 0, 10, 12]]\nshape = [2, 4]\ndtype = int32",
+    "launchReport": {
+      "version": 1,
+      "launches": [
+        {
+          "ordinal": 1,
+          "kernel": "transform",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            4,
+            1,
+            1
+          ],
+          "totalThreads": 4
+        },
+        {
+          "ordinal": 2,
+          "kernel": "transform",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            4,
+            1,
+            1
+          ],
+          "totalThreads": 4
+        }
+      ],
+      "runId": "a88fc0ed-8884-4b88-815a-a7c5085e33b3"
+    },
+    "ptxSha256": "63e170a3208c160eaa1410ae52edaf19197eeaf105730f2cce5322c9e9f06e7e",
+    "oracle": {
+      "oracle": {
+        "out": [
+          [
+            2,
+            4,
+            6,
+            8
+          ],
+          [
+            -2,
+            0,
+            10,
+            12
+          ]
+        ],
+        "shape": [
+          2,
+          4
+        ],
+        "dtype": "int32"
+      },
+      "observed": {
+        "out": [
+          [
+            2,
+            4,
+            6,
+            8
+          ],
+          [
+            -2,
+            0,
+            10,
+            12
+          ]
+        ],
+        "shape": [
+          2,
+          4
+        ],
+        "dtype": "int32"
+      }
+    }
+  },
+  {
+    "slug": "mastery-buffer-lifetimes",
+    "fixture": "safe-negative",
+    "label": "negative",
+    "sha256": "fee8103dd0b00d362d32b9f28e07bcb4b496777c23c24a53844ceb257a88e091",
+    "runId": "f0655040-9d8d-4745-b3f5-6aa478187c74",
+    "output": "out = [[2, 3, 4, 5], [0, 1, 6, 7]]\nshape = [2, 4]\ndtype = int32",
+    "launchReport": {
+      "version": 1,
+      "launches": [
+        {
+          "ordinal": 1,
+          "kernel": "transform",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            4,
+            1,
+            1
+          ],
+          "totalThreads": 4
+        },
+        {
+          "ordinal": 2,
+          "kernel": "transform",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            4,
+            1,
+            1
+          ],
+          "totalThreads": 4
+        }
+      ],
+      "runId": "f0655040-9d8d-4745-b3f5-6aa478187c74"
+    },
+    "ptxSha256": "3af2872f20a03a71dccc7f32dc67eeaaed1f6a2e091c8b1b52b677c109fb36e3",
+    "oracle": {
+      "oracle": {
+        "out": [
+          [
+            2,
+            4,
+            6,
+            8
+          ],
+          [
+            -2,
+            0,
+            10,
+            12
+          ]
+        ],
+        "shape": [
+          2,
+          4
+        ],
+        "dtype": "int32"
+      },
+      "observed": {
+        "out": [
+          [
+            2,
+            3,
+            4,
+            5
+          ],
+          [
+            0,
+            1,
+            6,
+            7
+          ]
+        ],
+        "shape": [
+          2,
+          4
+        ],
+        "dtype": "int32"
+      }
+    }
+  },
+  {
+    "slug": "mastery-buffer-lifetimes",
+    "fixture": "held-out",
+    "label": "blank",
+    "sha256": "c26d2882b3ca7816bae09ad2dfe7f3c32c40077e02a5da8220749381f700e443",
+    "runId": "9abdadf2-94d5-4303-ae0e-af7e9dae64ed",
+    "output": "out = [[-9999, -9999, -9999, -9999], [-9999, -9999, -9999, -9999]]\nshape = [2, 4]\ndtype = int32",
+    "launchReport": {
+      "version": 1,
+      "launches": [
+        {
+          "ordinal": 1,
+          "kernel": "transform",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            4,
+            1,
+            1
+          ],
+          "totalThreads": 4
+        },
+        {
+          "ordinal": 2,
+          "kernel": "transform",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            4,
+            1,
+            1
+          ],
+          "totalThreads": 4
+        }
+      ],
+      "runId": "9abdadf2-94d5-4303-ae0e-af7e9dae64ed"
+    },
+    "ptxSha256": "5932762cebc2e8aab3f5705affd7cd5d82fc9a97634689893ddd70b6171c0f21",
+    "oracle": {
+      "oracle": {
+        "out": [
+          [
+            6,
+            -10,
+            0,
+            22
+          ],
+          [
+            18,
+            4,
+            -8,
+            14
+          ]
+        ],
+        "shape": [
+          2,
+          4
+        ],
+        "dtype": "int32"
+      },
+      "observed": {
+        "out": [
+          [
+            6,
+            -10,
+            0,
+            22
+          ],
+          [
+            18,
+            4,
+            -8,
+            14
+          ]
+        ],
+        "shape": [
+          2,
+          4
+        ],
+        "dtype": "int32"
+      }
+    }
+  },
+  {
+    "slug": "mastery-buffer-lifetimes",
+    "fixture": "held-out",
+    "label": "held-out",
+    "sha256": "8d78ae5df5a39455276110eb37f0cc27b314bf1e857fd5ce4ee3916872a0c513",
+    "runId": "1379d919-6d65-4e50-ae1a-bea6352a2c47",
+    "output": "out = [[6, -10, 0, 22], [18, 4, -8, 14]]\nshape = [2, 4]\ndtype = int32",
+    "launchReport": {
+      "version": 1,
+      "launches": [
+        {
+          "ordinal": 1,
+          "kernel": "transform",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            4,
+            1,
+            1
+          ],
+          "totalThreads": 4
+        },
+        {
+          "ordinal": 2,
+          "kernel": "transform",
+          "grid": [
+            1,
+            1,
+            1
+          ],
+          "block": [
+            4,
+            1,
+            1
+          ],
+          "totalThreads": 4
+        }
+      ],
+      "runId": "1379d919-6d65-4e50-ae1a-bea6352a2c47"
+    },
+    "ptxSha256": "42f579fa6c1ab46714410985215128638591a6cd25924f7f17f41ab5ea62059f",
+    "oracle": {
+      "oracle": {
+        "out": [
+          [
+            6,
+            -10,
+            0,
+            22
+          ],
+          [
+            18,
+            4,
+            -8,
+            14
+          ]
+        ],
+        "shape": [
+          2,
+          4
+        ],
+        "dtype": "int32"
+      },
+      "observed": {
+        "out": [
+          [
+            6,
+            -10,
+            0,
+            22
+          ],
+          [
+            18,
+            4,
+            -8,
+            14
+          ]
+        ],
+        "shape": [
+          2,
+          4
+        ],
+        "dtype": "int32"
+      }
+    }
+  }
+]
