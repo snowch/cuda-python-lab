@@ -1,0 +1,23 @@
+✖ Lesson 1 comparison, larger calculated KV and expanded reference; no execution (1423.579032ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1915.597478
+
+✖ failing tests:
+
+test at ../../tmp/149-final-ui-recheck-a/lesson1-visual-evidence.mjs:9:1
+✖ Lesson 1 comparison, larger calculated KV and expanded reference; no execution (1423.579032ms)
+  page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at http://127.0.0.1:42179/stage/model.html
+  Call log:
+  [2m  - navigating to "http://127.0.0.1:42179/stage/model.html", waiting until "load"[22m
+  
+      at TestContext.<anonymous> (/tmp/149-final-ui-recheck-a/lesson1-visual-evidence.mjs:30:18) {
+    name: 'Error',
+    log: [ '  - navigating to "http://127.0.0.1:42179/stage/model.html", waiting until "load"' ]
+  }

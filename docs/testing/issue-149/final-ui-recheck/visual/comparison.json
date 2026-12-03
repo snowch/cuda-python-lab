@@ -1,0 +1,262 @@
+[
+  {
+    "kind": "Lesson 1 actual production walkthrough",
+    "width": 390,
+    "theme": "light",
+    "themeObserved": "light",
+    "stage": "Prepare the program",
+    "count": "2 / 11",
+    "scroll": 390
+  },
+  {
+    "kind": "calculated KV larger",
+    "width": 390,
+    "theme": "light",
+    "rows": {
+      "KV head per query": "0, 0, 1, 1, 2, 2",
+      "Calculated output (Q-head order)": "1.692127, 0.692127, -0.307873, -1.307873, 2, 1, 0, -1, 5.569899, 4.569899, 3.569899, 2.569899, 6.430101, 5.430101, 4.430101, 3.430101, 10, 9, 8, 7, 10.307873, 9.307873, 8.307873, 7.307873",
+      "Independent causal recomputation": "1.692127, 0.692127, -0.307873, -1.307873, 2, 1, 0, -1, 5.569899, 4.569899, 3.569899, 2.569899, 6.430101, 5.430101, 4.430101, 3.430101, 10, 9, 8, 7, 10.307873, 9.307873, 8.307873, 7.307873",
+      "Output shape": "6, 4",
+      "Comparison": "Compare every component with the independent reference."
+    },
+    "geometry": {
+      "width": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "kind": "unverified external reference disclosure",
+    "lab": "attention",
+    "width": 390,
+    "theme": "light",
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "pre": [
+        {
+          "clientWidth": 366,
+          "scrollWidth": 636
+        },
+        {
+          "clientWidth": 366,
+          "scrollWidth": 636
+        }
+      ]
+    }
+  },
+  {
+    "kind": "unverified external reference disclosure",
+    "lab": "kv-cache",
+    "width": 390,
+    "theme": "light",
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "pre": [
+        {
+          "clientWidth": 366,
+          "scrollWidth": 819
+        },
+        {
+          "clientWidth": 366,
+          "scrollWidth": 1397
+        }
+      ]
+    }
+  },
+  {
+    "kind": "Lesson 1 actual production walkthrough",
+    "width": 390,
+    "theme": "dark",
+    "themeObserved": "dark",
+    "stage": "Prepare the program",
+    "count": "2 / 11",
+    "scroll": 390
+  },
+  {
+    "kind": "calculated KV larger",
+    "width": 390,
+    "theme": "dark",
+    "rows": {
+      "KV head per query": "0, 0, 1, 1, 2, 2",
+      "Calculated output (Q-head order)": "1.692127, 0.692127, -0.307873, -1.307873, 2, 1, 0, -1, 5.569899, 4.569899, 3.569899, 2.569899, 6.430101, 5.430101, 4.430101, 3.430101, 10, 9, 8, 7, 10.307873, 9.307873, 8.307873, 7.307873",
+      "Independent causal recomputation": "1.692127, 0.692127, -0.307873, -1.307873, 2, 1, 0, -1, 5.569899, 4.569899, 3.569899, 2.569899, 6.430101, 5.430101, 4.430101, 3.430101, 10, 9, 8, 7, 10.307873, 9.307873, 8.307873, 7.307873",
+      "Output shape": "6, 4",
+      "Comparison": "Compare every component with the independent reference."
+    },
+    "geometry": {
+      "width": 390,
+      "scroll": 390
+    }
+  },
+  {
+    "kind": "unverified external reference disclosure",
+    "lab": "attention",
+    "width": 390,
+    "theme": "dark",
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "pre": [
+        {
+          "clientWidth": 366,
+          "scrollWidth": 636
+        },
+        {
+          "clientWidth": 366,
+          "scrollWidth": 636
+        }
+      ]
+    }
+  },
+  {
+    "kind": "unverified external reference disclosure",
+    "lab": "kv-cache",
+    "width": 390,
+    "theme": "dark",
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "pre": [
+        {
+          "clientWidth": 366,
+          "scrollWidth": 819
+        },
+        {
+          "clientWidth": 366,
+          "scrollWidth": 1397
+        }
+      ]
+    }
+  },
+  {
+    "kind": "Lesson 1 actual production walkthrough",
+    "width": 820,
+    "theme": "light",
+    "themeObserved": "light",
+    "stage": "Prepare the program",
+    "count": "2 / 11",
+    "scroll": 820
+  },
+  {
+    "kind": "calculated KV larger",
+    "width": 820,
+    "theme": "light",
+    "rows": {
+      "KV head per query": "0, 0, 1, 1, 2, 2",
+      "Calculated output (Q-head order)": "1.692127, 0.692127, -0.307873, -1.307873, 2, 1, 0, -1, 5.569899, 4.569899, 3.569899, 2.569899, 6.430101, 5.430101, 4.430101, 3.430101, 10, 9, 8, 7, 10.307873, 9.307873, 8.307873, 7.307873",
+      "Independent causal recomputation": "1.692127, 0.692127, -0.307873, -1.307873, 2, 1, 0, -1, 5.569899, 4.569899, 3.569899, 2.569899, 6.430101, 5.430101, 4.430101, 3.430101, 10, 9, 8, 7, 10.307873, 9.307873, 8.307873, 7.307873",
+      "Output shape": "6, 4",
+      "Comparison": "Compare every component with the independent reference."
+    },
+    "geometry": {
+      "width": 820,
+      "scroll": 820
+    }
+  },
+  {
+    "kind": "unverified external reference disclosure",
+    "lab": "attention",
+    "width": 820,
+    "theme": "light",
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "pre": [
+        {
+          "clientWidth": 720,
+          "scrollWidth": 720
+        },
+        {
+          "clientWidth": 720,
+          "scrollWidth": 720
+        }
+      ]
+    }
+  },
+  {
+    "kind": "unverified external reference disclosure",
+    "lab": "kv-cache",
+    "width": 820,
+    "theme": "light",
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "pre": [
+        {
+          "clientWidth": 720,
+          "scrollWidth": 819
+        },
+        {
+          "clientWidth": 720,
+          "scrollWidth": 1397
+        }
+      ]
+    }
+  },
+  {
+    "kind": "Lesson 1 actual production walkthrough",
+    "width": 820,
+    "theme": "dark",
+    "themeObserved": "dark",
+    "stage": "Prepare the program",
+    "count": "2 / 11",
+    "scroll": 820
+  },
+  {
+    "kind": "calculated KV larger",
+    "width": 820,
+    "theme": "dark",
+    "rows": {
+      "KV head per query": "0, 0, 1, 1, 2, 2",
+      "Calculated output (Q-head order)": "1.692127, 0.692127, -0.307873, -1.307873, 2, 1, 0, -1, 5.569899, 4.569899, 3.569899, 2.569899, 6.430101, 5.430101, 4.430101, 3.430101, 10, 9, 8, 7, 10.307873, 9.307873, 8.307873, 7.307873",
+      "Independent causal recomputation": "1.692127, 0.692127, -0.307873, -1.307873, 2, 1, 0, -1, 5.569899, 4.569899, 3.569899, 2.569899, 6.430101, 5.430101, 4.430101, 3.430101, 10, 9, 8, 7, 10.307873, 9.307873, 8.307873, 7.307873",
+      "Output shape": "6, 4",
+      "Comparison": "Compare every component with the independent reference."
+    },
+    "geometry": {
+      "width": 820,
+      "scroll": 820
+    }
+  },
+  {
+    "kind": "unverified external reference disclosure",
+    "lab": "attention",
+    "width": 820,
+    "theme": "dark",
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "pre": [
+        {
+          "clientWidth": 720,
+          "scrollWidth": 720
+        },
+        {
+          "clientWidth": 720,
+          "scrollWidth": 720
+        }
+      ]
+    }
+  },
+  {
+    "kind": "unverified external reference disclosure",
+    "lab": "kv-cache",
+    "width": 820,
+    "theme": "dark",
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "pre": [
+        {
+          "clientWidth": 720,
+          "scrollWidth": 819
+        },
+        {
+          "clientWidth": 720,
+          "scrollWidth": 1397
+        }
+      ]
+    }
+  }
+]

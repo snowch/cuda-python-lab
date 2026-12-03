@@ -1,0 +1,2 @@
+M	docs/curriculum-expansion/ai-kernel-batch-6/chapters.mjs
+M	docs/curriculum-expansion/ai-kernel-batch-6/model-ui.test.mjs

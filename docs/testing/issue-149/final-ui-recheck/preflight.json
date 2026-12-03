@@ -1,0 +1,655 @@
+{
+  "main": "31c00244e85a715d68ef8cd527f70e70bf49cece",
+  "stage": "650ce21263b77f841c8d46a533c4b22d235791a2",
+  "scope": "read-only source/catalog identity and local admission prototype; not final acceptance, simulator or UI evidence",
+  "activeRoutes": 32,
+  "routeRows": [
+    {
+      "lab": "mma",
+      "slug": "mastery-mma",
+      "title": "How does a matrix tile accumulate?",
+      "capability": "browser-functional",
+      "prerequisites": [
+        {
+          "source": "matmul",
+          "route": "matmul"
+        },
+        {
+          "source": "mixed-precision",
+          "route": "mastery-mixed-precision"
+        },
+        {
+          "source": "primitives",
+          "route": "mastery-primitives"
+        }
+      ],
+      "cases": [
+        {
+          "id": "mma--worked",
+          "sha": "6d969931d173d42600d71a8f95abeb682e36d4a384a4c2083d0c493a934b903c",
+          "sourceLength": 838,
+          "markers": 1,
+          "archivedRunId": "f4270208-6d5c-4336-a383-b0ec637dcf7a",
+          "actualLaunches": [
+            {
+              "ordinal": 1,
+              "kernel": "mma_scalar",
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                8,
+                1,
+                1
+              ],
+              "totalThreads": 8
+            }
+          ],
+          "kind": "reference match",
+          "prototypeAdmitted": true
+        },
+        {
+          "id": "mma--guided",
+          "sha": "03adb94a730ab0944bc9ff2859b46fb357cded36cf2dc1a9f774ba2cfa37d353",
+          "sourceLength": 838,
+          "markers": 1,
+          "archivedRunId": "c9b25c31-f283-4a08-bdae-9de030003684",
+          "actualLaunches": [
+            {
+              "ordinal": 1,
+              "kernel": "mma_scalar",
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                8,
+                1,
+                1
+              ],
+              "totalThreads": 8
+            }
+          ],
+          "kind": "reference match",
+          "prototypeAdmitted": true
+        },
+        {
+          "id": "mma--wrong-c",
+          "sha": "cc82e70bbac642877380dff2954470425dc9b26fbe352956beffc519c0515650",
+          "sourceLength": 828,
+          "markers": 1,
+          "archivedRunId": "90cce66a-ca15-4fd2-9c26-c99ea1b82650",
+          "actualLaunches": [
+            {
+              "ordinal": 1,
+              "kernel": "mma_scalar",
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                8,
+                1,
+                1
+              ],
+              "totalThreads": 8
+            }
+          ],
+          "kind": "safe counterexample",
+          "prototypeAdmitted": true
+        },
+        {
+          "id": "mma--held-out",
+          "sha": "d74c5d90010b21dbfe2f243709f885d6f2302c99519f03b3206133e128a189e1",
+          "sourceLength": 850,
+          "markers": 1,
+          "archivedRunId": "96c85972-ff00-45d8-b2b3-05e3150ed3a2",
+          "actualLaunches": [
+            {
+              "ordinal": 1,
+              "kernel": "mma_scalar",
+              "grid": [
+                2,
+                1,
+                1
+              ],
+              "block": [
+                8,
+                1,
+                1
+              ],
+              "totalThreads": 16
+            }
+          ],
+          "kind": "reference match",
+          "prototypeAdmitted": true
+        }
+      ]
+    },
+    {
+      "lab": "gemm",
+      "slug": "mastery-gemm",
+      "title": "Reuse one operand across two GEMM outputs",
+      "capability": "browser-functional",
+      "prerequisites": [
+        {
+          "source": "matmul",
+          "route": "matmul"
+        },
+        {
+          "source": "mma",
+          "route": "mastery-mma"
+        },
+        {
+          "source": "cache-reuse",
+          "route": "mastery-cache-reuse"
+        },
+        {
+          "source": "roofline",
+          "route": "mastery-roofline"
+        },
+        {
+          "source": "benchmark",
+          "route": "mastery-benchmark"
+        }
+      ],
+      "cases": [
+        {
+          "id": "gemm--naive",
+          "sha": "afee08c4ed9bae47e08d0b9317725a3efc79e6e58875e7b4bbf72fab7b4f080c",
+          "sourceLength": 792,
+          "markers": 1,
+          "archivedRunId": "7a321bb3-31f5-4be5-9bfc-02c5453834a6",
+          "actualLaunches": [
+            {
+              "ordinal": 1,
+              "kernel": "gemm",
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                8,
+                1,
+                1
+              ],
+              "totalThreads": 8
+            }
+          ],
+          "kind": "reference match",
+          "prototypeAdmitted": true
+        },
+        {
+          "id": "gemm--paired",
+          "sha": "e0fe64dac3339a27173735238082253c88b556a71c806b0ffca27c91fc8219a5",
+          "sourceLength": 1003,
+          "markers": 1,
+          "archivedRunId": "8658d540-0868-4d36-b9d2-7f88f6fd201c",
+          "actualLaunches": [
+            {
+              "ordinal": 1,
+              "kernel": "gemm",
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                8,
+                1,
+                1
+              ],
+              "totalThreads": 8
+            }
+          ],
+          "kind": "reference match",
+          "prototypeAdmitted": true
+        },
+        {
+          "id": "gemm--wrong-store",
+          "sha": "2484178fec0255aba7125375917bc1e4a8457f25d0891fed6c871b3be8bf4642",
+          "sourceLength": 946,
+          "markers": 1,
+          "archivedRunId": "6af238d1-448f-4097-adca-5f658b429daa",
+          "actualLaunches": [
+            {
+              "ordinal": 1,
+              "kernel": "gemm",
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                8,
+                1,
+                1
+              ],
+              "totalThreads": 8
+            }
+          ],
+          "kind": "safe counterexample",
+          "prototypeAdmitted": true
+        },
+        {
+          "id": "gemm--held-out",
+          "sha": "8ed64e30dbca8bb52c96ad9b027319467e2e9ab776f5f94f3c16127f2deb2593",
+          "sourceLength": 1069,
+          "markers": 1,
+          "archivedRunId": "4c72fa28-c37d-4dff-824f-203fbc2534f0",
+          "actualLaunches": [
+            {
+              "ordinal": 1,
+              "kernel": "gemm",
+              "grid": [
+                2,
+                1,
+                1
+              ],
+              "block": [
+                8,
+                1,
+                1
+              ],
+              "totalThreads": 16
+            }
+          ],
+          "kind": "reference match",
+          "prototypeAdmitted": true
+        }
+      ]
+    },
+    {
+      "lab": "attention",
+      "slug": "mastery-attention",
+      "title": "Keep a stable attention numerator across tiles",
+      "capability": "calculated-only",
+      "prerequisites": [
+        {
+          "source": "softmax",
+          "route": "softmax"
+        },
+        {
+          "source": "mma",
+          "route": "mastery-mma"
+        },
+        {
+          "source": "gemm",
+          "route": "mastery-gemm"
+        },
+        {
+          "source": "mixed-precision",
+          "route": "mastery-mixed-precision"
+        }
+      ],
+      "cases": [
+        {
+          "id": "attention--worked",
+          "sha": "14e49314f40d84c78580726e90b2e5032a7b766c12d76e8f7c6124a2753f9250",
+          "sourceLength": 1863,
+          "markers": 1,
+          "archivedRunId": null,
+          "actualLaunches": null,
+          "kind": "not browser-validated on this head",
+          "prototypeAdmitted": false
+        },
+        {
+          "id": "attention--wrong-rescale",
+          "sha": "ae3602fdfd1bb550e5d43a70cd5fb250bd04ffb8802146a04860d96f88fc138f",
+          "sourceLength": 1860,
+          "markers": 1,
+          "archivedRunId": null,
+          "actualLaunches": null,
+          "kind": "not browser-validated on this head",
+          "prototypeAdmitted": false
+        },
+        {
+          "id": "attention--extreme",
+          "sha": "4a327466e591523f0736baa4aceec2617350198fc046c56966d0642154b5a460",
+          "sourceLength": 1867,
+          "markers": 1,
+          "archivedRunId": null,
+          "actualLaunches": null,
+          "kind": "not browser-validated on this head",
+          "prototypeAdmitted": false
+        },
+        {
+          "id": "attention--held-out",
+          "sha": "e6a1df6b20abd4dd1b964faadb691001fb2a93551671afd676bcc056d01e8813",
+          "sourceLength": 1917,
+          "markers": 1,
+          "archivedRunId": null,
+          "actualLaunches": null,
+          "kind": "not browser-validated on this head",
+          "prototypeAdmitted": false
+        }
+      ]
+    },
+    {
+      "lab": "kv-cache",
+      "slug": "mastery-kv-cache",
+      "title": "Reuse cached keys and values during decode",
+      "capability": "calculated-only",
+      "prerequisites": [
+        {
+          "source": "attention",
+          "route": "mastery-attention"
+        },
+        {
+          "source": "cache-reuse",
+          "route": "mastery-cache-reuse"
+        },
+        {
+          "source": "mixed-precision",
+          "route": "mastery-mixed-precision"
+        }
+      ],
+      "cases": [
+        {
+          "id": "kv-cache--worked",
+          "sha": "b4433f2c5a5b15e92a17f73423b5cb6cfd8303d771a0790e6ede509a57a50c60",
+          "sourceLength": 1722,
+          "markers": 1,
+          "archivedRunId": null,
+          "actualLaunches": null,
+          "kind": "not browser-validated on this head",
+          "prototypeAdmitted": false
+        },
+        {
+          "id": "kv-cache--append",
+          "sha": "4817f3f5ef012834bf869014782ebafc5754f04da985b105dab9336960d1d45b",
+          "sourceLength": 1723,
+          "markers": 1,
+          "archivedRunId": null,
+          "actualLaunches": null,
+          "kind": "not browser-validated on this head",
+          "prototypeAdmitted": false
+        },
+        {
+          "id": "kv-cache--wrong-head",
+          "sha": "7e473ffa4c26c7a2acc6bf5db5feb0b6c4353bde275415df2566a3ac07008d7b",
+          "sourceLength": 1716,
+          "markers": 1,
+          "archivedRunId": null,
+          "actualLaunches": null,
+          "kind": "not browser-validated on this head",
+          "prototypeAdmitted": false
+        },
+        {
+          "id": "kv-cache--held-out",
+          "sha": "c89ad02b066e3610a90e19e94f056e6152a04334ceee3655d0e8d998b688606e",
+          "sourceLength": 1984,
+          "markers": 1,
+          "archivedRunId": null,
+          "actualLaunches": null,
+          "kind": "not browser-validated on this head",
+          "prototypeAdmitted": false
+        }
+      ]
+    },
+    {
+      "lab": "routing",
+      "slug": "mastery-routing",
+      "title": "Route tokens without losing their original order",
+      "capability": "browser-functional",
+      "prerequisites": [
+        {
+          "source": "mastery-stable-compaction",
+          "route": "mastery-stable-compaction"
+        },
+        {
+          "source": "scan",
+          "route": "scan"
+        },
+        {
+          "source": "gemm",
+          "route": "mastery-gemm"
+        }
+      ],
+      "cases": [
+        {
+          "id": "routing--worked",
+          "sha": "58faf5040751dbd4a93c7d89bf1466b64a70333313234620eab83bc6d8414c6f",
+          "sourceLength": 1679,
+          "markers": 1,
+          "archivedRunId": "176b4cf5-7262-49c6-ad89-1cfa6d68a50f",
+          "actualLaunches": [
+            {
+              "ordinal": 1,
+              "kernel": "count_experts",
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                8,
+                1,
+                1
+              ],
+              "totalThreads": 8
+            },
+            {
+              "ordinal": 2,
+              "kernel": "prefix",
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                8,
+                1,
+                1
+              ],
+              "totalThreads": 8
+            },
+            {
+              "ordinal": 3,
+              "kernel": "scatter",
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                8,
+                1,
+                1
+              ],
+              "totalThreads": 8
+            }
+          ],
+          "kind": "reference match",
+          "prototypeAdmitted": true
+        },
+        {
+          "id": "routing--guided",
+          "sha": "c4bf468da90b70a651e2ccf670e502a36ddf6f27be720301b0066dff1a0757bb",
+          "sourceLength": 1679,
+          "markers": 1,
+          "archivedRunId": "5820b2bb-8308-42d1-8e1a-cd6bae649ea7",
+          "actualLaunches": [
+            {
+              "ordinal": 1,
+              "kernel": "count_experts",
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                8,
+                1,
+                1
+              ],
+              "totalThreads": 8
+            },
+            {
+              "ordinal": 2,
+              "kernel": "prefix",
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                8,
+                1,
+                1
+              ],
+              "totalThreads": 8
+            },
+            {
+              "ordinal": 3,
+              "kernel": "scatter",
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                8,
+                1,
+                1
+              ],
+              "totalThreads": 8
+            }
+          ],
+          "kind": "reference match",
+          "prototypeAdmitted": true
+        },
+        {
+          "id": "routing--wrong-order",
+          "sha": "08367b70f3d52d9741727ecb8d88e8db21b81bfeb5a99afda1d0c06432de0a87",
+          "sourceLength": 1661,
+          "markers": 1,
+          "archivedRunId": "9be28e3a-6e39-4c21-983b-3949ed4a8b28",
+          "actualLaunches": [
+            {
+              "ordinal": 1,
+              "kernel": "count_experts",
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                8,
+                1,
+                1
+              ],
+              "totalThreads": 8
+            },
+            {
+              "ordinal": 2,
+              "kernel": "prefix",
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                8,
+                1,
+                1
+              ],
+              "totalThreads": 8
+            },
+            {
+              "ordinal": 3,
+              "kernel": "scatter",
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                8,
+                1,
+                1
+              ],
+              "totalThreads": 8
+            }
+          ],
+          "kind": "safe counterexample",
+          "prototypeAdmitted": true
+        },
+        {
+          "id": "routing--held-out",
+          "sha": "5f39c980b8ea992f363d1b1225347fd139cf3357c58bccbb0389f5bcaa68bae8",
+          "sourceLength": 1683,
+          "markers": 1,
+          "archivedRunId": "85c36a36-e875-4e5e-b613-c039bc9ed3bb",
+          "actualLaunches": [
+            {
+              "ordinal": 1,
+              "kernel": "count_experts",
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                8,
+                1,
+                1
+              ],
+              "totalThreads": 8
+            },
+            {
+              "ordinal": 2,
+              "kernel": "prefix",
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                8,
+                1,
+                1
+              ],
+              "totalThreads": 8
+            },
+            {
+              "ordinal": 3,
+              "kernel": "scatter",
+              "grid": [
+                1,
+                1,
+                1
+              ],
+              "block": [
+                8,
+                1,
+                1
+              ],
+              "totalThreads": 8
+            }
+          ],
+          "kind": "reference match",
+          "prototypeAdmitted": true
+        }
+      ]
+    }
+  ],
+  "historicalValidated": 12,
+  "proposedReleaseOrder": [
+    "mastery-mma",
+    "mastery-gemm",
+    "mastery-attention",
+    "mastery-kv-cache",
+    "mastery-routing"
+  ],
+  "standaloneSupportedFallback": [
+    "mastery-mma",
+    "mastery-gemm",
+    "mastery-routing"
+  ]
+}
