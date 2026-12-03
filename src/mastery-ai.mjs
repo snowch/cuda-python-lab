@@ -100,7 +100,8 @@ function labelKV(root,slug){
      row.forEach((v,j)=>{const c=doc.createElement('span');c.textContent='C'+j+': '+String(Number(v.toFixed(6)));c.dataset.component=String(j);c.title=String(v);components.append(c);});
      r.append(components);inner.append(r);
    });
-   td.replaceChildren(inner);tr.classList.add('ai-matrix-row');
+   const heading=doc.createElement('strong');heading.className='ai-matrix-heading';heading.textContent=name;
+   td.colSpan=2;td.replaceChildren(heading,inner);tr.cells[0].remove();tr.classList.add('ai-matrix-row');
   }
  };
  const observer=new MutationObserver(render);observer.observe(body,{childList:true});

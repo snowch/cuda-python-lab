@@ -118,3 +118,23 @@ test('AI notes survive reload, gated routes remain non-executable offline, suppo
  }finally{await context.setOffline(false);}
  assert.equal(records.length,3);
 });
+test('AI draft and calculated notes stay independent across tabs and recover after refused save',async t=>{
+ const base=await serveBuild(t),browser=await launchChromium(t),context=await browser.newContext();
+ const a=await context.newPage(),b=await context.newPage(),get=(page,n)=>page.locator('#'+n);
+ const saved=page=>get(page,'work-status').filter({hasText:'Learner work saved'}).waitFor();
+ await a.goto(base+'#lesson/mastery-mma');await ready(a,'mastery-mma');
+ await b.goto(base+'#lesson/mastery-kv-cache');await ready(b,'mastery-kv-cache');
+ await get(b,'architecture-model').getByRole('button',{name:'Held out',exact:true}).click();
+ await get(b,'prediction').fill('Independent conceptual note');await saved(b);
+ const f=aiLessons['mastery-mma'].cases.at(-1);await get(a,'case').selectOption({label:f.label});await saved(a);
+ const py=f.program.replace('    pass','    # My own draft\n    pass');
+ await a.evaluate(()=>{const original=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(key==='cuda-python-lab-v1')throw new DOMException('Test quota refusal','QuotaExceededError');return original.call(this,key,value);};window.restoreWrites=()=>Storage.prototype.setItem=original;});
+ const editor=a.getByRole('textbox',{name:'Python program source'});await editor.press('Control+a');await a.keyboard.insertText(py);await get(a,'prediction').fill('Recovered independent MMA prediction');
+ await get(a,'work-status').filter({hasText:'could not be saved'}).waitFor();
+ const [file]=await Promise.all([a.waitForEvent('download'),get(a,'export-work').click()]);const backup=JSON.parse(await readFile(await file.path(),'utf8'));assert.equal(backup.tab.programs['mastery-mma'][3],py);
+ await a.evaluate(()=>window.restoreWrites());await get(a,'retry-save').click();await saved(a);
+ await a.reload();await ready(a,'mastery-mma');assert.equal(await get(a,'prediction').inputValue(),'Recovered independent MMA prediction');
+ await get(a,'editor-tools').evaluate(e=>e.open=true);const [raw]=await Promise.all([a.waitForEvent('download'),get(a,'download-source').click()]);assert.equal(await readFile(await raw.path(),'utf8'),py);
+ await b.reload();await ready(b,'mastery-kv-cache');assert.equal(await get(b,'prediction').inputValue(),'Independent conceptual note');await gate(b);
+ await save('two-tab-recovery.json',{retainedDraft:py,retainedMMA:await get(a,'prediction').inputValue(),retainedKV:await get(b,'prediction').inputValue()});
+});

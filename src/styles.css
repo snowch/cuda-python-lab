@@ -924,9 +924,9 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
 
 /* Nested calculated comparison: preserve every component and label its query
    head, KV group and component. Row-wise layout wraps inside narrow screens. */
-.ai-matrix-row { display:block; width:100%; border-block-start:1px solid var(--border); }
-.ai-matrix-row > th,.ai-matrix-row > td { display:block; width:100%; box-sizing:border-box; }
+.ai-matrix-row > td { width:100%; box-sizing:border-box; border-block-start:1px solid var(--line); white-space:normal; }
+.ai-matrix-heading { display:block; font-family:inherit; margin-bottom:.4rem; }
 .ai-head-table { display:grid; gap:.4rem; }
-.ai-head-row { padding:.25rem 0; border-block-end:1px solid var(--border); }
+.ai-head-row { padding:.25rem 0; border-block-end:1px solid var(--line); }
 .ai-components { display:flex; flex-wrap:wrap; gap:.25rem .65rem; font-variant-numeric:tabular-nums; }
 .ai-components span { overflow-wrap:anywhere; max-width:100%; }
