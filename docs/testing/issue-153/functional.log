@@ -1,0 +1,22 @@
+✖ AI catalog, capability gates, bounded source and assessment (25.519052ms)
+✔ Integrated real executable AI journeys, exact source, full output and launch assessment (61965.373051ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 62334.720793
+
+✖ failing tests:
+
+test at tests/ai-integration.test.mjs:28:1
+✖ AI catalog, capability gates, bounded source and assessment (25.519052ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'indexOf')
+      at parts (file:///workspace/cuda-90/src/mastery.mjs:20:22)
+      at admitMastery (file:///workspace/cuda-90/src/mastery.mjs:98:65)
+      at TestContext.<anonymous> (file:///workspace/cuda-90/tests/ai-integration.test.mjs:33:129)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)

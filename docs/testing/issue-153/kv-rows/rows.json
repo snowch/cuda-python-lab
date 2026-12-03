@@ -1,0 +1,194 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "groups": [
+      {
+        "kind": "calc",
+        "values": [
+          10,
+          9,
+          8,
+          7
+        ]
+      },
+      {
+        "kind": "ref",
+        "values": [
+          10,
+          9,
+          8,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "groups": [
+      {
+        "kind": "calc",
+        "values": [
+          10,
+          9,
+          8,
+          7
+        ]
+      },
+      {
+        "kind": "ref",
+        "values": [
+          10,
+          9,
+          8,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "groups": [
+      {
+        "kind": "calc",
+        "values": [
+          10,
+          9,
+          8,
+          7
+        ]
+      },
+      {
+        "kind": "ref",
+        "values": [
+          10,
+          9,
+          8,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "groups": [
+      {
+        "kind": "calc",
+        "values": [
+          10,
+          9,
+          8,
+          7
+        ]
+      },
+      {
+        "kind": "ref",
+        "values": [
+          10,
+          9,
+          8,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "groups": [
+      {
+        "kind": "calc",
+        "values": [
+          10,
+          9,
+          8,
+          7
+        ]
+      },
+      {
+        "kind": "ref",
+        "values": [
+          10,
+          9,
+          8,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "groups": [
+      {
+        "kind": "calc",
+        "values": [
+          10,
+          9,
+          8,
+          7
+        ]
+      },
+      {
+        "kind": "ref",
+        "values": [
+          10,
+          9,
+          8,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "groups": [
+      {
+        "kind": "calc",
+        "values": [
+          10,
+          9,
+          8,
+          7
+        ]
+      },
+      {
+        "kind": "ref",
+        "values": [
+          10,
+          9,
+          8,
+          7
+        ]
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "groups": [
+      {
+        "kind": "calc",
+        "values": [
+          10,
+          9,
+          8,
+          7
+        ]
+      },
+      {
+        "kind": "ref",
+        "values": [
+          10,
+          9,
+          8,
+          7
+        ]
+      }
+    ]
+  }
+]

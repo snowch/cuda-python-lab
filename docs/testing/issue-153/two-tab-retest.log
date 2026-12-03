@@ -1,0 +1,25 @@
+✖ AI draft and calculated notes stay independent across tabs and recover after refused save (35323.224722ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 35946.427611
+
+✖ failing tests:
+
+test at tests/ai-layout-offline.test.mjs:121:1
+✖ AI draft and calculated notes stay independent across tabs and recover after refused save (35323.224722ms)
+  locator.waitFor: Timeout 30000ms exceeded.
+  Call log:
+  [2m  - waiting for locator('#architecture-model') to be visible[22m
+  [2m    63 × locator resolved to hidden <div id="architecture-model">…</div>[22m
+  
+      at ready (/workspace/cuda-90/tests/ai-layout-offline.test.mjs:20:44)
+      at async TestContext.<anonymous> (/workspace/cuda-90/tests/ai-layout-offline.test.mjs:137:19) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for locator('#architecture-model') to be visible", '    63 × locator resolved to hidden <div id="architecture-model">…</div>' ]
+  }

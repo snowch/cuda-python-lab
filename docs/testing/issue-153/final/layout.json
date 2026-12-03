@@ -1,0 +1,3554 @@
+[
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "mastery-mma",
+    "flow": {
+      "task": {
+        "top": 3192.03125,
+        "bottom": 3249.03125,
+        "width": 288,
+        "height": 57
+      },
+      "prediction": {
+        "top": 4296.3125,
+        "bottom": 4368.3125,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 4203.375,
+        "bottom": 4287.515625,
+        "width": 288,
+        "height": 84.140625
+      },
+      "source": {
+        "top": 4531.8125,
+        "bottom": 4949.8125,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 4960.203125,
+        "bottom": 5004.203125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5106.9375,
+        "bottom": 5129.9375,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 4041.59375,
+        "bottom": 4112.0625,
+        "width": 288,
+        "height": 70.46875
+      },
+      "recovery": null,
+      "taskText": "Predict every D cell from C and the K products, then Run.",
+      "disclosure": false,
+      "selectedTask": "worked",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    "geometry": {
+      "width": 320,
+      "scroll": 320,
+      "targets": [
+        {
+          "name": "Worked tile",
+          "w": 100.09375,
+          "h": 44
+        },
+        {
+          "name": "Change C",
+          "w": 86.359375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "mastery-gemm",
+    "flow": {
+      "task": {
+        "top": 3289.328125,
+        "bottom": 3317.828125,
+        "width": 288,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 4477.296875,
+        "bottom": 4549.296875,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 4356.3125,
+        "bottom": 4468.5,
+        "width": 288,
+        "height": 112.1875
+      },
+      "source": {
+        "top": 4712.796875,
+        "bottom": 5130.796875,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 5141.1875,
+        "bottom": 5185.1875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5287.921875,
+        "bottom": 5310.921875,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 4194.53125,
+        "bottom": 4265,
+        "width": 288,
+        "height": 70.46875
+      },
+      "recovery": null,
+      "taskText": "Predict all six output values; Run.",
+      "disclosure": false,
+      "selectedTask": "naive",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    "geometry": {
+      "width": 320,
+      "scroll": 320,
+      "targets": [
+        {
+          "name": "Odd columns",
+          "w": 110.5,
+          "h": 44
+        },
+        {
+          "name": "Even columns",
+          "w": 115.484375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "mastery-attention",
+    "flow": null,
+    "geometry": {
+      "width": 320,
+      "scroll": 320,
+      "targets": [
+        {
+          "name": "Maximum rises",
+          "w": 123.984375,
+          "h": 44
+        },
+        {
+          "name": "Missing numerator rescale",
+          "w": 197.171875,
+          "h": 44
+        },
+        {
+          "name": "Held out",
+          "w": 80.359375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        },
+        {
+          "name": "INPUT",
+          "w": 122.390625,
+          "h": 44
+        },
+        {
+          "name": "Check answer",
+          "w": 116.6875,
+          "h": 44
+        },
+        {
+          "name": "Optional unverified GPU reference source",
+          "w": 288,
+          "h": 72.09375
+        },
+        {
+          "name": "SUMMARY",
+          "w": 288,
+          "h": 44.046875
+        },
+        {
+          "name": "SUMMARY",
+          "w": 288,
+          "h": 44.046875
+        },
+        {
+          "name": "Export learner work",
+          "w": 155.234375,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "mastery-kv-cache",
+    "flow": null,
+    "geometry": {
+      "width": 320,
+      "scroll": 320,
+      "targets": [
+        {
+          "name": "Worked decode",
+          "w": 126.46875,
+          "h": 44
+        },
+        {
+          "name": "Append token",
+          "w": 116.21875,
+          "h": 44
+        },
+        {
+          "name": "Wrong head",
+          "w": 103.5,
+          "h": 44
+        },
+        {
+          "name": "Larger decode",
+          "w": 117.640625,
+          "h": 44
+        },
+        {
+          "name": "GQA append",
+          "w": 106.84375,
+          "h": 44
+        },
+        {
+          "name": "MHA head 3",
+          "w": 103.578125,
+          "h": 44
+        },
+        {
+          "name": "Select head 1",
+          "w": 113.53125,
+          "h": 44
+        },
+        {
+          "name": "Four byte storage",
+          "w": 138.671875,
+          "h": 44
+        },
+        {
+          "name": "Held out",
+          "w": 80.359375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        },
+        {
+          "name": "INPUT",
+          "w": 244.796875,
+          "h": 44
+        },
+        {
+          "name": "Check answer",
+          "w": 116.6875,
+          "h": 44
+        },
+        {
+          "name": "Optional unverified GPU reference source",
+          "w": 288,
+          "h": 72.09375
+        },
+        {
+          "name": "SUMMARY",
+          "w": 288,
+          "h": 44.046875
+        },
+        {
+          "name": "SUMMARY",
+          "w": 288,
+          "h": 44.046875
+        },
+        {
+          "name": "Export learner work",
+          "w": 155.234375,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 320,
+    "theme": "light",
+    "slug": "mastery-routing",
+    "flow": {
+      "task": {
+        "top": 3284.875,
+        "bottom": 3313.375,
+        "width": 288,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 4416.75,
+        "bottom": 4488.75,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 4323.8125,
+        "bottom": 4407.953125,
+        "width": 288,
+        "height": 84.140625
+      },
+      "source": {
+        "top": 4652.25,
+        "bottom": 5070.25,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 5080.640625,
+        "bottom": 5124.640625,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5227.375,
+        "bottom": 5250.375,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 4162.03125,
+        "bottom": 4232.5,
+        "width": 288,
+        "height": 70.46875
+      },
+      "recovery": null,
+      "taskText": "Predict all three arrays; Run.",
+      "disclosure": false,
+      "selectedTask": "worked",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    "geometry": {
+      "width": 320,
+      "scroll": 320,
+      "targets": [
+        {
+          "name": "Worked",
+          "w": 75.546875,
+          "h": 44
+        },
+        {
+          "name": "Change last token",
+          "w": 141.734375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "mastery-mma",
+    "flow": {
+      "task": {
+        "top": 3192.03125,
+        "bottom": 3249.03125,
+        "width": 288,
+        "height": 57
+      },
+      "prediction": {
+        "top": 4296.3125,
+        "bottom": 4368.3125,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 4203.375,
+        "bottom": 4287.515625,
+        "width": 288,
+        "height": 84.140625
+      },
+      "source": {
+        "top": 4531.8125,
+        "bottom": 4949.8125,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 4960.203125,
+        "bottom": 5004.203125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5106.9375,
+        "bottom": 5129.9375,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 4041.59375,
+        "bottom": 4112.0625,
+        "width": 288,
+        "height": 70.46875
+      },
+      "recovery": null,
+      "taskText": "Predict every D cell from C and the K products, then Run.",
+      "disclosure": false,
+      "selectedTask": "worked",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    "geometry": {
+      "width": 320,
+      "scroll": 320,
+      "targets": [
+        {
+          "name": "Worked tile",
+          "w": 100.09375,
+          "h": 44
+        },
+        {
+          "name": "Change C",
+          "w": 86.359375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "mastery-gemm",
+    "flow": {
+      "task": {
+        "top": 3289.328125,
+        "bottom": 3317.828125,
+        "width": 288,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 4477.296875,
+        "bottom": 4549.296875,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 4356.3125,
+        "bottom": 4468.5,
+        "width": 288,
+        "height": 112.1875
+      },
+      "source": {
+        "top": 4712.796875,
+        "bottom": 5130.796875,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 5141.1875,
+        "bottom": 5185.1875,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5287.921875,
+        "bottom": 5310.921875,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 4194.53125,
+        "bottom": 4265,
+        "width": 288,
+        "height": 70.46875
+      },
+      "recovery": null,
+      "taskText": "Predict all six output values; Run.",
+      "disclosure": false,
+      "selectedTask": "naive",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    "geometry": {
+      "width": 320,
+      "scroll": 320,
+      "targets": [
+        {
+          "name": "Odd columns",
+          "w": 110.5,
+          "h": 44
+        },
+        {
+          "name": "Even columns",
+          "w": 115.484375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "mastery-attention",
+    "flow": null,
+    "geometry": {
+      "width": 320,
+      "scroll": 320,
+      "targets": [
+        {
+          "name": "Maximum rises",
+          "w": 123.984375,
+          "h": 44
+        },
+        {
+          "name": "Missing numerator rescale",
+          "w": 197.171875,
+          "h": 44
+        },
+        {
+          "name": "Held out",
+          "w": 80.359375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        },
+        {
+          "name": "INPUT",
+          "w": 122.390625,
+          "h": 44
+        },
+        {
+          "name": "Check answer",
+          "w": 116.6875,
+          "h": 44
+        },
+        {
+          "name": "Optional unverified GPU reference source",
+          "w": 288,
+          "h": 72.09375
+        },
+        {
+          "name": "SUMMARY",
+          "w": 288,
+          "h": 44.046875
+        },
+        {
+          "name": "SUMMARY",
+          "w": 288,
+          "h": 44.046875
+        },
+        {
+          "name": "Export learner work",
+          "w": 155.234375,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "mastery-kv-cache",
+    "flow": null,
+    "geometry": {
+      "width": 320,
+      "scroll": 320,
+      "targets": [
+        {
+          "name": "Worked decode",
+          "w": 126.46875,
+          "h": 44
+        },
+        {
+          "name": "Append token",
+          "w": 116.21875,
+          "h": 44
+        },
+        {
+          "name": "Wrong head",
+          "w": 103.5,
+          "h": 44
+        },
+        {
+          "name": "Larger decode",
+          "w": 117.640625,
+          "h": 44
+        },
+        {
+          "name": "GQA append",
+          "w": 106.84375,
+          "h": 44
+        },
+        {
+          "name": "MHA head 3",
+          "w": 103.578125,
+          "h": 44
+        },
+        {
+          "name": "Select head 1",
+          "w": 113.53125,
+          "h": 44
+        },
+        {
+          "name": "Four byte storage",
+          "w": 138.671875,
+          "h": 44
+        },
+        {
+          "name": "Held out",
+          "w": 80.359375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        },
+        {
+          "name": "INPUT",
+          "w": 244.796875,
+          "h": 44
+        },
+        {
+          "name": "Check answer",
+          "w": 116.6875,
+          "h": 44
+        },
+        {
+          "name": "Optional unverified GPU reference source",
+          "w": 288,
+          "h": 72.09375
+        },
+        {
+          "name": "SUMMARY",
+          "w": 288,
+          "h": 44.046875
+        },
+        {
+          "name": "SUMMARY",
+          "w": 288,
+          "h": 44.046875
+        },
+        {
+          "name": "Export learner work",
+          "w": 155.234375,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 320,
+    "theme": "dark",
+    "slug": "mastery-routing",
+    "flow": {
+      "task": {
+        "top": 3284.875,
+        "bottom": 3313.375,
+        "width": 288,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 4416.75,
+        "bottom": 4488.75,
+        "width": 288,
+        "height": 72
+      },
+      "prompt": {
+        "top": 4323.8125,
+        "bottom": 4407.953125,
+        "width": 288,
+        "height": 84.140625
+      },
+      "source": {
+        "top": 4652.25,
+        "bottom": 5070.25,
+        "width": 288,
+        "height": 418
+      },
+      "run": {
+        "top": 5080.640625,
+        "bottom": 5124.640625,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 5227.375,
+        "bottom": 5250.375,
+        "width": 288,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 4162.03125,
+        "bottom": 4232.5,
+        "width": 288,
+        "height": 70.46875
+      },
+      "recovery": null,
+      "taskText": "Predict all three arrays; Run.",
+      "disclosure": false,
+      "selectedTask": "worked",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 102.734375,
+      "viewport": 320,
+      "scrollWidth": 320
+    },
+    "geometry": {
+      "width": 320,
+      "scroll": 320,
+      "targets": [
+        {
+          "name": "Worked",
+          "w": 75.546875,
+          "h": 44
+        },
+        {
+          "name": "Change last token",
+          "w": 141.734375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "mastery-mma",
+    "flow": {
+      "task": {
+        "top": 2642.046875,
+        "bottom": 2699.046875,
+        "width": 358,
+        "height": 57
+      },
+      "prediction": {
+        "top": 3607.671875,
+        "bottom": 3679.671875,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3514.734375,
+        "bottom": 3598.875,
+        "width": 358,
+        "height": 84.140625
+      },
+      "source": {
+        "top": 3818.890625,
+        "bottom": 4236.890625,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 4247.28125,
+        "bottom": 4291.28125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 4394.015625,
+        "bottom": 4417.015625,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 3407.46875,
+        "bottom": 3451.46875,
+        "width": 319.828125,
+        "height": 44
+      },
+      "recovery": null,
+      "taskText": "Predict every D cell from C and the K products, then Run.",
+      "disclosure": false,
+      "selectedTask": "worked",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "targets": [
+        {
+          "name": "Worked tile",
+          "w": 100.09375,
+          "h": 44
+        },
+        {
+          "name": "Change C",
+          "w": 86.359375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "mastery-gemm",
+    "flow": {
+      "task": {
+        "top": 2715.578125,
+        "bottom": 2744.078125,
+        "width": 358,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 3764.890625,
+        "bottom": 3836.890625,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3643.90625,
+        "bottom": 3756.09375,
+        "width": 358,
+        "height": 112.1875
+      },
+      "source": {
+        "top": 3976.109375,
+        "bottom": 4394.109375,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 4404.5,
+        "bottom": 4448.5,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 4551.234375,
+        "bottom": 4574.234375,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 3508.59375,
+        "bottom": 3552.59375,
+        "width": 319.828125,
+        "height": 44
+      },
+      "recovery": null,
+      "taskText": "Predict all six output values; Run.",
+      "disclosure": false,
+      "selectedTask": "naive",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "targets": [
+        {
+          "name": "Odd columns",
+          "w": 110.5,
+          "h": 44
+        },
+        {
+          "name": "Even columns",
+          "w": 115.484375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "mastery-attention",
+    "flow": null,
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "targets": [
+        {
+          "name": "Maximum rises",
+          "w": 123.984375,
+          "h": 44
+        },
+        {
+          "name": "Missing numerator rescale",
+          "w": 197.171875,
+          "h": 44
+        },
+        {
+          "name": "Held out",
+          "w": 80.359375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        },
+        {
+          "name": "INPUT",
+          "w": 122.390625,
+          "h": 44
+        },
+        {
+          "name": "Check answer",
+          "w": 116.6875,
+          "h": 44
+        },
+        {
+          "name": "Optional unverified GPU reference source",
+          "w": 358,
+          "h": 44.046875
+        },
+        {
+          "name": "SUMMARY",
+          "w": 358,
+          "h": 44.046875
+        },
+        {
+          "name": "SUMMARY",
+          "w": 358,
+          "h": 44.046875
+        },
+        {
+          "name": "Export learner work",
+          "w": 155.234375,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "mastery-kv-cache",
+    "flow": null,
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "targets": [
+        {
+          "name": "Worked decode",
+          "w": 126.46875,
+          "h": 44
+        },
+        {
+          "name": "Append token",
+          "w": 116.21875,
+          "h": 44
+        },
+        {
+          "name": "Wrong head",
+          "w": 103.5,
+          "h": 44
+        },
+        {
+          "name": "Larger decode",
+          "w": 117.640625,
+          "h": 44
+        },
+        {
+          "name": "GQA append",
+          "w": 106.84375,
+          "h": 44
+        },
+        {
+          "name": "MHA head 3",
+          "w": 103.578125,
+          "h": 44
+        },
+        {
+          "name": "Select head 1",
+          "w": 113.53125,
+          "h": 44
+        },
+        {
+          "name": "Four byte storage",
+          "w": 138.671875,
+          "h": 44
+        },
+        {
+          "name": "Held out",
+          "w": 80.359375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        },
+        {
+          "name": "INPUT",
+          "w": 244.796875,
+          "h": 44
+        },
+        {
+          "name": "Check answer",
+          "w": 116.6875,
+          "h": 44
+        },
+        {
+          "name": "Optional unverified GPU reference source",
+          "w": 358,
+          "h": 44.046875
+        },
+        {
+          "name": "SUMMARY",
+          "w": 358,
+          "h": 44.046875
+        },
+        {
+          "name": "SUMMARY",
+          "w": 358,
+          "h": 44.046875
+        },
+        {
+          "name": "Export learner work",
+          "w": 155.234375,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 390,
+    "theme": "light",
+    "slug": "mastery-routing",
+    "flow": {
+      "task": {
+        "top": 2799.71875,
+        "bottom": 2828.21875,
+        "width": 358,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 3764.890625,
+        "bottom": 3836.890625,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3671.953125,
+        "bottom": 3756.09375,
+        "width": 358,
+        "height": 84.140625
+      },
+      "source": {
+        "top": 3976.109375,
+        "bottom": 4394.109375,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 4404.5,
+        "bottom": 4448.5,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 4551.234375,
+        "bottom": 4574.234375,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 3564.6875,
+        "bottom": 3608.6875,
+        "width": 319.828125,
+        "height": 44
+      },
+      "recovery": null,
+      "taskText": "Predict all three arrays; Run.",
+      "disclosure": false,
+      "selectedTask": "worked",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "targets": [
+        {
+          "name": "Worked",
+          "w": 75.546875,
+          "h": 44
+        },
+        {
+          "name": "Change last token",
+          "w": 141.734375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "mastery-mma",
+    "flow": {
+      "task": {
+        "top": 2642.046875,
+        "bottom": 2699.046875,
+        "width": 358,
+        "height": 57
+      },
+      "prediction": {
+        "top": 3607.671875,
+        "bottom": 3679.671875,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3514.734375,
+        "bottom": 3598.875,
+        "width": 358,
+        "height": 84.140625
+      },
+      "source": {
+        "top": 3818.890625,
+        "bottom": 4236.890625,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 4247.28125,
+        "bottom": 4291.28125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 4394.015625,
+        "bottom": 4417.015625,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 3407.46875,
+        "bottom": 3451.46875,
+        "width": 319.828125,
+        "height": 44
+      },
+      "recovery": null,
+      "taskText": "Predict every D cell from C and the K products, then Run.",
+      "disclosure": false,
+      "selectedTask": "worked",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "targets": [
+        {
+          "name": "Worked tile",
+          "w": 100.09375,
+          "h": 44
+        },
+        {
+          "name": "Change C",
+          "w": 86.359375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "mastery-gemm",
+    "flow": {
+      "task": {
+        "top": 2715.578125,
+        "bottom": 2744.078125,
+        "width": 358,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 3764.890625,
+        "bottom": 3836.890625,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3643.90625,
+        "bottom": 3756.09375,
+        "width": 358,
+        "height": 112.1875
+      },
+      "source": {
+        "top": 3976.109375,
+        "bottom": 4394.109375,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 4404.5,
+        "bottom": 4448.5,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 4551.234375,
+        "bottom": 4574.234375,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 3508.59375,
+        "bottom": 3552.59375,
+        "width": 319.828125,
+        "height": 44
+      },
+      "recovery": null,
+      "taskText": "Predict all six output values; Run.",
+      "disclosure": false,
+      "selectedTask": "naive",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "targets": [
+        {
+          "name": "Odd columns",
+          "w": 110.5,
+          "h": 44
+        },
+        {
+          "name": "Even columns",
+          "w": 115.484375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "mastery-attention",
+    "flow": null,
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "targets": [
+        {
+          "name": "Maximum rises",
+          "w": 123.984375,
+          "h": 44
+        },
+        {
+          "name": "Missing numerator rescale",
+          "w": 197.171875,
+          "h": 44
+        },
+        {
+          "name": "Held out",
+          "w": 80.359375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        },
+        {
+          "name": "INPUT",
+          "w": 122.390625,
+          "h": 44
+        },
+        {
+          "name": "Check answer",
+          "w": 116.6875,
+          "h": 44
+        },
+        {
+          "name": "Optional unverified GPU reference source",
+          "w": 358,
+          "h": 44.046875
+        },
+        {
+          "name": "SUMMARY",
+          "w": 358,
+          "h": 44.046875
+        },
+        {
+          "name": "SUMMARY",
+          "w": 358,
+          "h": 44.046875
+        },
+        {
+          "name": "Export learner work",
+          "w": 155.234375,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "mastery-kv-cache",
+    "flow": null,
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "targets": [
+        {
+          "name": "Worked decode",
+          "w": 126.46875,
+          "h": 44
+        },
+        {
+          "name": "Append token",
+          "w": 116.21875,
+          "h": 44
+        },
+        {
+          "name": "Wrong head",
+          "w": 103.5,
+          "h": 44
+        },
+        {
+          "name": "Larger decode",
+          "w": 117.640625,
+          "h": 44
+        },
+        {
+          "name": "GQA append",
+          "w": 106.84375,
+          "h": 44
+        },
+        {
+          "name": "MHA head 3",
+          "w": 103.578125,
+          "h": 44
+        },
+        {
+          "name": "Select head 1",
+          "w": 113.53125,
+          "h": 44
+        },
+        {
+          "name": "Four byte storage",
+          "w": 138.671875,
+          "h": 44
+        },
+        {
+          "name": "Held out",
+          "w": 80.359375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        },
+        {
+          "name": "INPUT",
+          "w": 244.796875,
+          "h": 44
+        },
+        {
+          "name": "Check answer",
+          "w": 116.6875,
+          "h": 44
+        },
+        {
+          "name": "Optional unverified GPU reference source",
+          "w": 358,
+          "h": 44.046875
+        },
+        {
+          "name": "SUMMARY",
+          "w": 358,
+          "h": 44.046875
+        },
+        {
+          "name": "SUMMARY",
+          "w": 358,
+          "h": 44.046875
+        },
+        {
+          "name": "Export learner work",
+          "w": 155.234375,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "slug": "mastery-routing",
+    "flow": {
+      "task": {
+        "top": 2799.71875,
+        "bottom": 2828.21875,
+        "width": 358,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 3764.890625,
+        "bottom": 3836.890625,
+        "width": 358,
+        "height": 72
+      },
+      "prompt": {
+        "top": 3671.953125,
+        "bottom": 3756.09375,
+        "width": 358,
+        "height": 84.140625
+      },
+      "source": {
+        "top": 3976.109375,
+        "bottom": 4394.109375,
+        "width": 358,
+        "height": 418
+      },
+      "run": {
+        "top": 4404.5,
+        "bottom": 4448.5,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 4551.234375,
+        "bottom": 4574.234375,
+        "width": 358,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 3564.6875,
+        "bottom": 3608.6875,
+        "width": 319.828125,
+        "height": 44
+      },
+      "recovery": null,
+      "taskText": "Predict all three arrays; Run.",
+      "disclosure": false,
+      "selectedTask": "worked",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 102.734375,
+      "viewport": 390,
+      "scrollWidth": 390
+    },
+    "geometry": {
+      "width": 390,
+      "scroll": 390,
+      "targets": [
+        {
+          "name": "Worked",
+          "w": 75.546875,
+          "h": 44
+        },
+        {
+          "name": "Change last token",
+          "w": 141.734375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "slug": "mastery-mma",
+    "flow": {
+      "task": {
+        "top": 1704.96875,
+        "bottom": 1733.46875,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 2367.25,
+        "bottom": 2439.25,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 2330.40625,
+        "bottom": 2358.453125,
+        "width": 734.390625,
+        "height": 28.046875
+      },
+      "source": {
+        "top": 2578.46875,
+        "bottom": 2996.46875,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3006.859375,
+        "bottom": 3050.859375,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3083.859375,
+        "bottom": 3106.859375,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 2223.140625,
+        "bottom": 2267.140625,
+        "width": 319.828125,
+        "height": 44
+      },
+      "recovery": null,
+      "taskText": "Predict every D cell from C and the K products, then Run.",
+      "disclosure": false,
+      "selectedTask": "worked",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "targets": [
+        {
+          "name": "Worked tile",
+          "w": 100.09375,
+          "h": 44
+        },
+        {
+          "name": "Change C",
+          "w": 86.359375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "slug": "mastery-gemm",
+    "flow": {
+      "task": {
+        "top": 1732.671875,
+        "bottom": 1761.171875,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 2451.046875,
+        "bottom": 2523.046875,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 2386.15625,
+        "bottom": 2442.25,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2662.265625,
+        "bottom": 3080.265625,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3090.65625,
+        "bottom": 3134.65625,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3167.65625,
+        "bottom": 3190.65625,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 2278.890625,
+        "bottom": 2322.890625,
+        "width": 319.828125,
+        "height": 44
+      },
+      "recovery": null,
+      "taskText": "Predict all six output values; Run.",
+      "disclosure": false,
+      "selectedTask": "naive",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "targets": [
+        {
+          "name": "Odd columns",
+          "w": 110.5,
+          "h": 44
+        },
+        {
+          "name": "Even columns",
+          "w": 115.484375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "slug": "mastery-attention",
+    "flow": null,
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "targets": [
+        {
+          "name": "Maximum rises",
+          "w": 123.984375,
+          "h": 44
+        },
+        {
+          "name": "Missing numerator rescale",
+          "w": 197.171875,
+          "h": 44
+        },
+        {
+          "name": "Held out",
+          "w": 80.359375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        },
+        {
+          "name": "INPUT",
+          "w": 122.390625,
+          "h": 44
+        },
+        {
+          "name": "Check answer",
+          "w": 116.6875,
+          "h": 44
+        },
+        {
+          "name": "Optional unverified GPU reference source",
+          "w": 734.390625,
+          "h": 44.046875
+        },
+        {
+          "name": "SUMMARY",
+          "w": 734.390625,
+          "h": 44.046875
+        },
+        {
+          "name": "SUMMARY",
+          "w": 734.390625,
+          "h": 44.046875
+        },
+        {
+          "name": "Export learner work",
+          "w": 155.234375,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "slug": "mastery-kv-cache",
+    "flow": null,
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "targets": [
+        {
+          "name": "Worked decode",
+          "w": 126.46875,
+          "h": 44
+        },
+        {
+          "name": "Append token",
+          "w": 116.21875,
+          "h": 44
+        },
+        {
+          "name": "Wrong head",
+          "w": 103.5,
+          "h": 44
+        },
+        {
+          "name": "Larger decode",
+          "w": 117.640625,
+          "h": 44
+        },
+        {
+          "name": "GQA append",
+          "w": 106.84375,
+          "h": 44
+        },
+        {
+          "name": "MHA head 3",
+          "w": 103.578125,
+          "h": 44
+        },
+        {
+          "name": "Select head 1",
+          "w": 113.53125,
+          "h": 44
+        },
+        {
+          "name": "Four byte storage",
+          "w": 138.671875,
+          "h": 44
+        },
+        {
+          "name": "Held out",
+          "w": 80.359375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        },
+        {
+          "name": "INPUT",
+          "w": 244.796875,
+          "h": 44
+        },
+        {
+          "name": "Check answer",
+          "w": 116.6875,
+          "h": 44
+        },
+        {
+          "name": "Optional unverified GPU reference source",
+          "w": 734.390625,
+          "h": 44.046875
+        },
+        {
+          "name": "SUMMARY",
+          "w": 734.390625,
+          "h": 44.046875
+        },
+        {
+          "name": "SUMMARY",
+          "w": 734.390625,
+          "h": 44.046875
+        },
+        {
+          "name": "Export learner work",
+          "w": 155.234375,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "slug": "mastery-routing",
+    "flow": {
+      "task": {
+        "top": 1774.046875,
+        "bottom": 1802.546875,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 2464.375,
+        "bottom": 2536.375,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 2399.484375,
+        "bottom": 2455.578125,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2675.59375,
+        "bottom": 3093.59375,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3103.984375,
+        "bottom": 3147.984375,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3180.984375,
+        "bottom": 3203.984375,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 2292.21875,
+        "bottom": 2336.21875,
+        "width": 319.828125,
+        "height": 44
+      },
+      "recovery": null,
+      "taskText": "Predict all three arrays; Run.",
+      "disclosure": false,
+      "selectedTask": "worked",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "targets": [
+        {
+          "name": "Worked",
+          "w": 75.546875,
+          "h": 44
+        },
+        {
+          "name": "Change last token",
+          "w": 141.734375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "slug": "mastery-mma",
+    "flow": {
+      "task": {
+        "top": 1704.96875,
+        "bottom": 1733.46875,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 2367.25,
+        "bottom": 2439.25,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 2330.40625,
+        "bottom": 2358.453125,
+        "width": 734.390625,
+        "height": 28.046875
+      },
+      "source": {
+        "top": 2578.46875,
+        "bottom": 2996.46875,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3006.859375,
+        "bottom": 3050.859375,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3083.859375,
+        "bottom": 3106.859375,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 2223.140625,
+        "bottom": 2267.140625,
+        "width": 319.828125,
+        "height": 44
+      },
+      "recovery": null,
+      "taskText": "Predict every D cell from C and the K products, then Run.",
+      "disclosure": false,
+      "selectedTask": "worked",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "targets": [
+        {
+          "name": "Worked tile",
+          "w": 100.09375,
+          "h": 44
+        },
+        {
+          "name": "Change C",
+          "w": 86.359375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "slug": "mastery-gemm",
+    "flow": {
+      "task": {
+        "top": 1732.671875,
+        "bottom": 1761.171875,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 2451.046875,
+        "bottom": 2523.046875,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 2386.15625,
+        "bottom": 2442.25,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2662.265625,
+        "bottom": 3080.265625,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3090.65625,
+        "bottom": 3134.65625,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3167.65625,
+        "bottom": 3190.65625,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 2278.890625,
+        "bottom": 2322.890625,
+        "width": 319.828125,
+        "height": 44
+      },
+      "recovery": null,
+      "taskText": "Predict all six output values; Run.",
+      "disclosure": false,
+      "selectedTask": "naive",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "targets": [
+        {
+          "name": "Odd columns",
+          "w": 110.5,
+          "h": 44
+        },
+        {
+          "name": "Even columns",
+          "w": 115.484375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "slug": "mastery-attention",
+    "flow": null,
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "targets": [
+        {
+          "name": "Maximum rises",
+          "w": 123.984375,
+          "h": 44
+        },
+        {
+          "name": "Missing numerator rescale",
+          "w": 197.171875,
+          "h": 44
+        },
+        {
+          "name": "Held out",
+          "w": 80.359375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        },
+        {
+          "name": "INPUT",
+          "w": 122.390625,
+          "h": 44
+        },
+        {
+          "name": "Check answer",
+          "w": 116.6875,
+          "h": 44
+        },
+        {
+          "name": "Optional unverified GPU reference source",
+          "w": 734.390625,
+          "h": 44.046875
+        },
+        {
+          "name": "SUMMARY",
+          "w": 734.390625,
+          "h": 44.046875
+        },
+        {
+          "name": "SUMMARY",
+          "w": 734.390625,
+          "h": 44.046875
+        },
+        {
+          "name": "Export learner work",
+          "w": 155.234375,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "slug": "mastery-kv-cache",
+    "flow": null,
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "targets": [
+        {
+          "name": "Worked decode",
+          "w": 126.46875,
+          "h": 44
+        },
+        {
+          "name": "Append token",
+          "w": 116.21875,
+          "h": 44
+        },
+        {
+          "name": "Wrong head",
+          "w": 103.5,
+          "h": 44
+        },
+        {
+          "name": "Larger decode",
+          "w": 117.640625,
+          "h": 44
+        },
+        {
+          "name": "GQA append",
+          "w": 106.84375,
+          "h": 44
+        },
+        {
+          "name": "MHA head 3",
+          "w": 103.578125,
+          "h": 44
+        },
+        {
+          "name": "Select head 1",
+          "w": 113.53125,
+          "h": 44
+        },
+        {
+          "name": "Four byte storage",
+          "w": 138.671875,
+          "h": 44
+        },
+        {
+          "name": "Held out",
+          "w": 80.359375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        },
+        {
+          "name": "INPUT",
+          "w": 244.796875,
+          "h": 44
+        },
+        {
+          "name": "Check answer",
+          "w": 116.6875,
+          "h": 44
+        },
+        {
+          "name": "Optional unverified GPU reference source",
+          "w": 734.390625,
+          "h": 44.046875
+        },
+        {
+          "name": "SUMMARY",
+          "w": 734.390625,
+          "h": 44.046875
+        },
+        {
+          "name": "SUMMARY",
+          "w": 734.390625,
+          "h": 44.046875
+        },
+        {
+          "name": "Export learner work",
+          "w": 155.234375,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "slug": "mastery-routing",
+    "flow": {
+      "task": {
+        "top": 1774.046875,
+        "bottom": 1802.546875,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 2464.375,
+        "bottom": 2536.375,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 2399.484375,
+        "bottom": 2455.578125,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2675.59375,
+        "bottom": 3093.59375,
+        "width": 754.40625,
+        "height": 418
+      },
+      "run": {
+        "top": 3103.984375,
+        "bottom": 3147.984375,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3180.984375,
+        "bottom": 3203.984375,
+        "width": 754.40625,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 2292.21875,
+        "bottom": 2336.21875,
+        "width": 319.828125,
+        "height": 44
+      },
+      "recovery": null,
+      "taskText": "Predict all three arrays; Run.",
+      "disclosure": false,
+      "selectedTask": "worked",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 33,
+      "viewport": 820,
+      "scrollWidth": 820
+    },
+    "geometry": {
+      "width": 820,
+      "scroll": 820,
+      "targets": [
+        {
+          "name": "Worked",
+          "w": 75.546875,
+          "h": 44
+        },
+        {
+          "name": "Change last token",
+          "w": 141.734375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "mastery-mma",
+    "flow": {
+      "task": {
+        "top": 1770.1875,
+        "bottom": 1798.6875,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 2432.46875,
+        "bottom": 2504.46875,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 2395.625,
+        "bottom": 2423.671875,
+        "width": 734.390625,
+        "height": 28.046875
+      },
+      "source": {
+        "top": 2643.6875,
+        "bottom": 3061.6875,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3072.078125,
+        "bottom": 3116.078125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3149.078125,
+        "bottom": 3172.078125,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 2288.359375,
+        "bottom": 2332.359375,
+        "width": 319.828125,
+        "height": 44
+      },
+      "recovery": null,
+      "taskText": "Predict every D cell from C and the K products, then Run.",
+      "disclosure": false,
+      "selectedTask": "worked",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    },
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440,
+      "targets": [
+        {
+          "name": "Worked tile",
+          "w": 100.09375,
+          "h": 44
+        },
+        {
+          "name": "Change C",
+          "w": 86.359375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "mastery-gemm",
+    "flow": {
+      "task": {
+        "top": 1862.328125,
+        "bottom": 1890.828125,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 2580.703125,
+        "bottom": 2652.703125,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 2515.8125,
+        "bottom": 2571.90625,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2791.921875,
+        "bottom": 3209.921875,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3220.3125,
+        "bottom": 3264.3125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3297.3125,
+        "bottom": 3320.3125,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 2408.546875,
+        "bottom": 2452.546875,
+        "width": 319.828125,
+        "height": 44
+      },
+      "recovery": null,
+      "taskText": "Predict all six output values; Run.",
+      "disclosure": false,
+      "selectedTask": "naive",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    },
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440,
+      "targets": [
+        {
+          "name": "Odd columns",
+          "w": 110.5,
+          "h": 44
+        },
+        {
+          "name": "Even columns",
+          "w": 115.484375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "mastery-attention",
+    "flow": null,
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440,
+      "targets": [
+        {
+          "name": "Maximum rises",
+          "w": 123.984375,
+          "h": 44
+        },
+        {
+          "name": "Missing numerator rescale",
+          "w": 197.171875,
+          "h": 44
+        },
+        {
+          "name": "Held out",
+          "w": 80.359375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        },
+        {
+          "name": "INPUT",
+          "w": 122.390625,
+          "h": 44
+        },
+        {
+          "name": "Check answer",
+          "w": 116.6875,
+          "h": 44
+        },
+        {
+          "name": "Optional unverified GPU reference source",
+          "w": 734.390625,
+          "h": 44.046875
+        },
+        {
+          "name": "SUMMARY",
+          "w": 734.390625,
+          "h": 44.046875
+        },
+        {
+          "name": "SUMMARY",
+          "w": 734.390625,
+          "h": 44.046875
+        },
+        {
+          "name": "Export learner work",
+          "w": 155.234375,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "mastery-kv-cache",
+    "flow": null,
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440,
+      "targets": [
+        {
+          "name": "Worked decode",
+          "w": 126.46875,
+          "h": 44
+        },
+        {
+          "name": "Append token",
+          "w": 116.21875,
+          "h": 44
+        },
+        {
+          "name": "Wrong head",
+          "w": 103.5,
+          "h": 44
+        },
+        {
+          "name": "Larger decode",
+          "w": 117.640625,
+          "h": 44
+        },
+        {
+          "name": "GQA append",
+          "w": 106.84375,
+          "h": 44
+        },
+        {
+          "name": "MHA head 3",
+          "w": 103.578125,
+          "h": 44
+        },
+        {
+          "name": "Select head 1",
+          "w": 113.53125,
+          "h": 44
+        },
+        {
+          "name": "Four byte storage",
+          "w": 138.671875,
+          "h": 44
+        },
+        {
+          "name": "Held out",
+          "w": 80.359375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        },
+        {
+          "name": "INPUT",
+          "w": 244.796875,
+          "h": 44
+        },
+        {
+          "name": "Check answer",
+          "w": 116.6875,
+          "h": 44
+        },
+        {
+          "name": "Optional unverified GPU reference source",
+          "w": 734.390625,
+          "h": 44.046875
+        },
+        {
+          "name": "SUMMARY",
+          "w": 734.390625,
+          "h": 44.046875
+        },
+        {
+          "name": "SUMMARY",
+          "w": 734.390625,
+          "h": 44.046875
+        },
+        {
+          "name": "Export learner work",
+          "w": 155.234375,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 1440,
+    "theme": "light",
+    "slug": "mastery-routing",
+    "flow": {
+      "task": {
+        "top": 1858.703125,
+        "bottom": 1887.203125,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 2549.03125,
+        "bottom": 2621.03125,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 2484.140625,
+        "bottom": 2540.234375,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2760.25,
+        "bottom": 3178.25,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3188.640625,
+        "bottom": 3232.640625,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3265.640625,
+        "bottom": 3288.640625,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 2376.875,
+        "bottom": 2420.875,
+        "width": 319.828125,
+        "height": 44
+      },
+      "recovery": null,
+      "taskText": "Predict all three arrays; Run.",
+      "disclosure": false,
+      "selectedTask": "worked",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    },
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440,
+      "targets": [
+        {
+          "name": "Worked",
+          "w": 75.546875,
+          "h": 44
+        },
+        {
+          "name": "Change last token",
+          "w": 141.734375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "mastery-mma",
+    "flow": {
+      "task": {
+        "top": 1770.1875,
+        "bottom": 1798.6875,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 2432.46875,
+        "bottom": 2504.46875,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 2395.625,
+        "bottom": 2423.671875,
+        "width": 734.390625,
+        "height": 28.046875
+      },
+      "source": {
+        "top": 2643.6875,
+        "bottom": 3061.6875,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3072.078125,
+        "bottom": 3116.078125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3149.078125,
+        "bottom": 3172.078125,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 2288.359375,
+        "bottom": 2332.359375,
+        "width": 319.828125,
+        "height": 44
+      },
+      "recovery": null,
+      "taskText": "Predict every D cell from C and the K products, then Run.",
+      "disclosure": false,
+      "selectedTask": "worked",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    },
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440,
+      "targets": [
+        {
+          "name": "Worked tile",
+          "w": 100.09375,
+          "h": 44
+        },
+        {
+          "name": "Change C",
+          "w": 86.359375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "mastery-gemm",
+    "flow": {
+      "task": {
+        "top": 1862.328125,
+        "bottom": 1890.828125,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 2580.703125,
+        "bottom": 2652.703125,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 2515.8125,
+        "bottom": 2571.90625,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2791.921875,
+        "bottom": 3209.921875,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3220.3125,
+        "bottom": 3264.3125,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3297.3125,
+        "bottom": 3320.3125,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 2408.546875,
+        "bottom": 2452.546875,
+        "width": 319.828125,
+        "height": 44
+      },
+      "recovery": null,
+      "taskText": "Predict all six output values; Run.",
+      "disclosure": false,
+      "selectedTask": "naive",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    },
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440,
+      "targets": [
+        {
+          "name": "Odd columns",
+          "w": 110.5,
+          "h": 44
+        },
+        {
+          "name": "Even columns",
+          "w": 115.484375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "mastery-attention",
+    "flow": null,
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440,
+      "targets": [
+        {
+          "name": "Maximum rises",
+          "w": 123.984375,
+          "h": 44
+        },
+        {
+          "name": "Missing numerator rescale",
+          "w": 197.171875,
+          "h": 44
+        },
+        {
+          "name": "Held out",
+          "w": 80.359375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        },
+        {
+          "name": "INPUT",
+          "w": 122.390625,
+          "h": 44
+        },
+        {
+          "name": "Check answer",
+          "w": 116.6875,
+          "h": 44
+        },
+        {
+          "name": "Optional unverified GPU reference source",
+          "w": 734.390625,
+          "h": 44.046875
+        },
+        {
+          "name": "SUMMARY",
+          "w": 734.390625,
+          "h": 44.046875
+        },
+        {
+          "name": "SUMMARY",
+          "w": 734.390625,
+          "h": 44.046875
+        },
+        {
+          "name": "Export learner work",
+          "w": 155.234375,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "mastery-kv-cache",
+    "flow": null,
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440,
+      "targets": [
+        {
+          "name": "Worked decode",
+          "w": 126.46875,
+          "h": 44
+        },
+        {
+          "name": "Append token",
+          "w": 116.21875,
+          "h": 44
+        },
+        {
+          "name": "Wrong head",
+          "w": 103.5,
+          "h": 44
+        },
+        {
+          "name": "Larger decode",
+          "w": 117.640625,
+          "h": 44
+        },
+        {
+          "name": "GQA append",
+          "w": 106.84375,
+          "h": 44
+        },
+        {
+          "name": "MHA head 3",
+          "w": 103.578125,
+          "h": 44
+        },
+        {
+          "name": "Select head 1",
+          "w": 113.53125,
+          "h": 44
+        },
+        {
+          "name": "Four byte storage",
+          "w": 138.671875,
+          "h": 44
+        },
+        {
+          "name": "Held out",
+          "w": 80.359375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        },
+        {
+          "name": "INPUT",
+          "w": 244.796875,
+          "h": 44
+        },
+        {
+          "name": "Check answer",
+          "w": 116.6875,
+          "h": 44
+        },
+        {
+          "name": "Optional unverified GPU reference source",
+          "w": 734.390625,
+          "h": 44.046875
+        },
+        {
+          "name": "SUMMARY",
+          "w": 734.390625,
+          "h": 44.046875
+        },
+        {
+          "name": "SUMMARY",
+          "w": 734.390625,
+          "h": 44.046875
+        },
+        {
+          "name": "Export learner work",
+          "w": 155.234375,
+          "h": 44
+        }
+      ]
+    }
+  },
+  {
+    "width": 1440,
+    "theme": "dark",
+    "slug": "mastery-routing",
+    "flow": {
+      "task": {
+        "top": 1858.703125,
+        "bottom": 1887.203125,
+        "width": 725.140625,
+        "height": 28.5
+      },
+      "prediction": {
+        "top": 2549.03125,
+        "bottom": 2621.03125,
+        "width": 734.390625,
+        "height": 72
+      },
+      "prompt": {
+        "top": 2484.140625,
+        "bottom": 2540.234375,
+        "width": 734.390625,
+        "height": 56.09375
+      },
+      "source": {
+        "top": 2760.25,
+        "bottom": 3178.25,
+        "width": 1032,
+        "height": 418
+      },
+      "run": {
+        "top": 3188.640625,
+        "bottom": 3232.640625,
+        "width": 50.984375,
+        "height": 44
+      },
+      "console": {
+        "top": 3265.640625,
+        "bottom": 3288.640625,
+        "width": 1032,
+        "height": 23
+      },
+      "output": null,
+      "continuation": {
+        "top": 2376.875,
+        "bottom": 2420.875,
+        "width": 319.828125,
+        "height": 44
+      },
+      "recovery": null,
+      "taskText": "Predict all three arrays; Run.",
+      "disclosure": false,
+      "selectedTask": "worked",
+      "selectedCase": "0",
+      "editorToRun": 10.390625,
+      "runToConsole": 33,
+      "viewport": 1440,
+      "scrollWidth": 1440
+    },
+    "geometry": {
+      "width": 1440,
+      "scroll": 1440,
+      "targets": [
+        {
+          "name": "Worked",
+          "w": 75.546875,
+          "h": 44
+        },
+        {
+          "name": "Change last token",
+          "w": 141.734375,
+          "h": 44
+        },
+        {
+          "name": "Previous",
+          "w": 81.75,
+          "h": 44
+        },
+        {
+          "name": "Next",
+          "w": 55.78125,
+          "h": 44
+        },
+        {
+          "name": "Reset",
+          "w": 62.1875,
+          "h": 44
+        }
+      ]
+    }
+  }
+]

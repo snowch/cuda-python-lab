@@ -1,0 +1,86 @@
+[
+  {
+    "slug": "mastery-mma",
+    "case": "held-out",
+    "sha": "1ba6d867a1f7db70296123da49a68784372500d168a8642f4a27908c4599c9a0",
+    "reason": "Keep imports, fixed arrays, auxiliary kernels, signature and host. Use the exact bounded guarded body or named guided edit in the practice recipes.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-mma",
+    "case": "held-out",
+    "sha": "1fbd88195565f0d6e44e6613e73bb82868647b4896f8069dcd086d068a517f57",
+    "reason": "Keep imports, fixed arrays, auxiliary kernels, signature and host. Use the exact bounded guarded body or named guided edit in the practice recipes.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-mma",
+    "case": "held-out",
+    "sha": "0617203be2e0f4982527a4fa857edb3bed0bde4f9e7b13434473ceb13c39b3d8",
+    "reason": "Keep imports, fixed arrays, auxiliary kernels, signature and host. Use the exact bounded guarded body or named guided edit in the practice recipes.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-mma",
+    "case": "held-out",
+    "sha": "0af0ee3ae37ea72e6cc9a07b092ef86afb7f570f008bcd3b33fef1c4f2aff1e3",
+    "reason": "Keep imports, fixed arrays, auxiliary kernels, signature and host. Use the exact bounded guarded body or named guided edit in the practice recipes.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-gemm",
+    "case": "held-out",
+    "sha": "6f34f44e59d2372ffd316e21c110c8830a13921f356c716bdb81c30e6a95fbb5",
+    "reason": "Keep imports, fixed arrays, auxiliary kernels, signature and host. Use the exact bounded guarded body or named guided edit in the practice recipes.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-gemm",
+    "case": "held-out",
+    "sha": "2bf8ff7c526199111d4a754c9a612db7448c4586986f2a83bd1170026ae74e0f",
+    "reason": "Keep imports, fixed arrays, auxiliary kernels, signature and host. Use the exact bounded guarded body or named guided edit in the practice recipes.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-gemm",
+    "case": "held-out",
+    "sha": "d5ac4cefabb6c03eee1468656e491af9a82fbd9f0d695abe4fc99bae91590fe7",
+    "reason": "Keep imports, fixed arrays, auxiliary kernels, signature and host. Use the exact bounded guarded body or named guided edit in the practice recipes.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-gemm",
+    "case": "held-out",
+    "sha": "6fe8a8581325b92748ad8e23c091615e2bca48c64e8bd4d02c6d88f2070123f8",
+    "reason": "Keep imports, fixed arrays, auxiliary kernels, signature and host. Use the exact bounded guarded body or named guided edit in the practice recipes.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-routing",
+    "case": "held-out",
+    "sha": "080d5cef2d55290e830083a8f65d48b0be09622888c7b8e1f65357512fa9c80a",
+    "reason": "Keep imports, fixed arrays, auxiliary kernels, signature and host. Use the exact bounded guarded body or named guided edit in the practice recipes.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-routing",
+    "case": "held-out",
+    "sha": "b6da0312c429ce767cfba4fcfd9ff5c93d6fe063da1640c4ad6851510c422f9e",
+    "reason": "Keep imports, fixed arrays, auxiliary kernels, signature and host. Use the exact bounded guarded body or named guided edit in the practice recipes.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-routing",
+    "case": "held-out",
+    "sha": "6908c1740c3717d8c2a9b7cbc4f1e7229df10808bcbc7d04822646ea8674dcd5",
+    "reason": "Keep imports, fixed arrays, auxiliary kernels, signature and host. Use the exact bounded guarded body or named guided edit in the practice recipes.",
+    "executed": false
+  },
+  {
+    "slug": "mastery-routing",
+    "case": "held-out",
+    "sha": "a6bfb5c20a780b7f275bb7eea56b382aeab5b062757800061b073a78b164c700",
+    "reason": "Keep imports, fixed arrays, auxiliary kernels, signature and host. Use the exact bounded guarded body or named guided edit in the practice recipes.",
+    "executed": false
+  }
+]

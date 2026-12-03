@@ -1,0 +1,19 @@
+✔ every staged case has bounded full source, reference and discriminating safe negatives (5.302879ms)
+✔ tile accumulator: literal nonzero starting matrix and independent full results (0.877178ms)
+✔ MMA uses three device matrices and an owned in-place accumulator (0.274004ms)
+✔ GEMM source-level counts and partial pair store (0.568681ms)
+✔ online attention: two tiles, increasing max, empty and extreme rows (0.271902ms)
+✔ cache shape, head grouping, logical payload and full capacity (0.369599ms)
+✔ stable permutation including empty experts, skew and rank (0.311121ms)
+✔ attention and cached decode explicitly lower shifted exponential arguments to float32 (0.546958ms)
+✔ packed attention and cached decode preserve exact fixture coordinates and compact argument footprints (2.026228ms)
+✔ attention calculated-only capability, independent challenge and full calculated outputs (0.814323ms)
+✔ KV calculated-only exact cases, append, wrong head and independent unseen challenge (1.700695ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 78.963613

@@ -1,0 +1,112 @@
+[
+  {
+    "slug": "mastery-mma",
+    "theme": "light",
+    "geometry": {
+      "zoom": "2",
+      "width": 820,
+      "scroll": 820,
+      "rawInnerWidth": 820
+    },
+    "mode": "emulated CSS zoom, not device or native browser zoom"
+  },
+  {
+    "slug": "mastery-gemm",
+    "theme": "light",
+    "geometry": {
+      "zoom": "2",
+      "width": 820,
+      "scroll": 820,
+      "rawInnerWidth": 820
+    },
+    "mode": "emulated CSS zoom, not device or native browser zoom"
+  },
+  {
+    "slug": "mastery-attention",
+    "theme": "light",
+    "geometry": {
+      "zoom": "2",
+      "width": 820,
+      "scroll": 820,
+      "rawInnerWidth": 820
+    },
+    "mode": "emulated CSS zoom, not device or native browser zoom"
+  },
+  {
+    "slug": "mastery-kv-cache",
+    "theme": "light",
+    "geometry": {
+      "zoom": "2",
+      "width": 820,
+      "scroll": 820,
+      "rawInnerWidth": 820
+    },
+    "mode": "emulated CSS zoom, not device or native browser zoom"
+  },
+  {
+    "slug": "mastery-routing",
+    "theme": "light",
+    "geometry": {
+      "zoom": "2",
+      "width": 820,
+      "scroll": 820,
+      "rawInnerWidth": 820
+    },
+    "mode": "emulated CSS zoom, not device or native browser zoom"
+  },
+  {
+    "slug": "mastery-mma",
+    "theme": "dark",
+    "geometry": {
+      "zoom": "2",
+      "width": 820,
+      "scroll": 820,
+      "rawInnerWidth": 820
+    },
+    "mode": "emulated CSS zoom, not device or native browser zoom"
+  },
+  {
+    "slug": "mastery-gemm",
+    "theme": "dark",
+    "geometry": {
+      "zoom": "2",
+      "width": 820,
+      "scroll": 820,
+      "rawInnerWidth": 820
+    },
+    "mode": "emulated CSS zoom, not device or native browser zoom"
+  },
+  {
+    "slug": "mastery-attention",
+    "theme": "dark",
+    "geometry": {
+      "zoom": "2",
+      "width": 820,
+      "scroll": 820,
+      "rawInnerWidth": 820
+    },
+    "mode": "emulated CSS zoom, not device or native browser zoom"
+  },
+  {
+    "slug": "mastery-kv-cache",
+    "theme": "dark",
+    "geometry": {
+      "zoom": "2",
+      "width": 820,
+      "scroll": 820,
+      "rawInnerWidth": 820
+    },
+    "mode": "emulated CSS zoom, not device or native browser zoom"
+  },
+  {
+    "slug": "mastery-routing",
+    "theme": "dark",
+    "geometry": {
+      "zoom": "2",
+      "width": 820,
+      "scroll": 820,
+      "rawInnerWidth": 820
+    },
+    "mode": "emulated CSS zoom, not device or native browser zoom"
+  }
+]
