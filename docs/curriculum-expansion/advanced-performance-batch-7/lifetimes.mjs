@@ -1,0 +1,38 @@
+export const title="Reuse buffers only after their last consumer";
+export const prerequisite=["mastery-streams","host-device-transfer"];
+export const intro="A buffer is live from allocation until release. An alias is another name for the same allocation, not a second allocation. A consumer may still use an alias after its producer finishes. A dependency edge means the earlier operation must finish before the later one begins.";
+export const domain="Illustrative completion-event DAG with integer ticks 0–32, at most 12 events and 4 buffers. Edges include same-stream order and explicit cross-stream waits. Every use must be ordered after allocate and before free; numeric tick order alone is not a dependency. Lifetimes are half-open [allocate, free), equal-tick frees before allocations; peak live logical bytes is not reserved pool or copy traffic. An invalid DAG has no safe peak claim.";
+export function analyze(events,buffers){
+ const ids=new Map(events.map(e=>[e.id,e]));
+ if(!events.length||events.length>12||ids.size!==events.length||buffers.length<1||buffers.length>4||events.some(e=>!Number.isInteger(e.tick)||e.tick<0||e.tick>32||!Array.isArray(e.after)||e.after.some(d=>!ids.has(d)||d===e.id)))throw RangeError("invalid event domain");
+ const memo=new Map();
+ function ancestors(id,stack=[]){if(stack.includes(id))throw RangeError("cycle");if(memo.has(id))return memo.get(id);const set=new Set();for(const d of ids.get(id).after){if(ids.get(d).tick>ids.get(id).tick)throw RangeError("time contradicts edge");set.add(d);for(const a of ancestors(d,[...stack,id]))set.add(a);}memo.set(id,set);return set;}
+ events.forEach(e=>ancestors(e.id));
+ const errors=[],names=new Set();
+ for(const b of buffers){
+  if(names.has(b.name)||!Number.isInteger(b.bytes)||b.bytes<1||b.bytes>65536||!ids.has(b.alloc)||!ids.has(b.free)||!Array.isArray(b.uses)||!b.uses.length||b.uses.some(u=>!ids.has(u.event)||typeof u.alias!=="string"))throw RangeError("invalid buffer");
+  names.add(b.name);
+  if(ids.get(b.alloc).tick>=ids.get(b.free).tick||!ancestors(b.free).has(b.alloc))errors.push(b.name+": allocation not ordered before release");
+  for(const u of b.uses){if(!ancestors(u.event).has(b.alloc))errors.push(b.name+": "+u.alias+" use "+u.event+" not ordered after allocation");if(!ancestors(b.free).has(u.event))errors.push(b.name+": "+u.alias+" use "+u.event+" not ordered before free");}
+ }
+ if(errors.length)return {valid:false,errors,peak:null,rows:[{Status:"Unsafe lifetime",Reason:errors.join("; ")}]};
+ const ticks=[...new Set(buffers.flatMap(b=>[ids.get(b.alloc).tick,ids.get(b.free).tick]))].sort((a,b)=>a-b);
+ let peak=0;
+ const rows=ticks.map(t=>{const live=buffers.filter(b=>ids.get(b.alloc).tick<=t&&t<ids.get(b.free).tick),bytes=live.reduce((s,b)=>s+b.bytes,0);peak=Math.max(peak,bytes);return {Tick:t,"Live allocations":live.map(b=>b.name).join(", ")||"None","Live bytes":bytes,"Peak so far":peak};});
+ return {valid:true,errors:[],peak,rows:[...rows,{"Peak live logical bytes":peak,"Total requested bytes":buffers.reduce((s,b)=>s+b.bytes,0),"Reserved pool bytes":"Unknown","Copy bytes":"Not modelled"}]};
+}
+const event=(id,tick,after=[])=>({id,tick,after});
+export const buffers=[{name:"A",bytes:4096,alloc:"a",free:"f",uses:[{event:"u",alias:"A.view"}]},{name:"B",bytes:4096,alloc:"b",free:"g",uses:[{event:"v",alias:"B"}]}];
+export const disjoint=[event("a",0),event("u",2,["a"]),event("f",3,["u"]),event("b",3,["f"]),event("v",4,["b"]),event("g",5,["v"])];
+export const overlap=[event("a",0),event("u",2,["a"]),event("f",3,["u"]),event("b",1),event("v",4,["b"]),event("g",5,["v"])];
+export const heldBuffers=[{name:"X",bytes:2048,alloc:"x",free:"freeX",uses:[{event:"produce",alias:"X"},{event:"copy",alias:"X.view"}]},{name:"Y",bytes:4096,alloc:"y",free:"freeY",uses:[{event:"consumeY",alias:"Y"}]}];
+export const heldEvents=[event("x",0),event("produce",1,["x"]),event("copy",4,["produce"]),event("freeX",5,["produce"]),event("y",3),event("consumeY",5,["y"]),event("freeY",6,["consumeY"])];
+export const repair=heldEvents.map(e=>e.id==="freeX"?{...e,after:["produce","copy"]}:e);
+export const scenarios=[
+ {label:"Disjoint 4 KiB buffers",question:"A alloc 0, alias use 2, free 3; B alloc 3 after A free, use 4, free 5. Predict peak logical bytes. Both buffers request 4096 bytes.",rows:()=>analyze(disjoint,buffers).rows},
+ {label:"Overlap",question:"Move B allocation to tick 1 on another stream. Its use/free remain 4/5. Predict the peak. Could both simultaneously live buffers use one physical range?",rows:()=>analyze(overlap,buffers).rows},
+ {label:"Missing last-consumer wait",question:"A free has a later tick than its alias use but no dependency on that use. Is it safe? The model rejects it rather than executing undefined behavior.",rows:()=>analyze(disjoint.map(e=>e.id==="f"?{...e,after:["a"]}:e),buffers).rows},
+ {label:"Held out",question:"X (2048 bytes) alloc 0, produce 1, copy via alias 4 on another stream, freeX 5 depends only on produce. Y (4096 bytes) alloc 3, use 5, free 6. All allocation/use dependencies exist. Which operation must freeX also wait for, and what is the peak logical bytes after repair? Enter operation, bytes.",check:s=>/^copy\s*,\s*6144$/i.test(s.trim()),hint:"Follow the alias to its final consumer. X remains live through tick 4 while Y is already live.",rows:()=>[...analyze(heldEvents,heldBuffers).rows,...analyze(repair,heldBuffers).rows],teachBack:"Explain why total requested bytes and allocator reserved bytes are different."}
+];
+export const reference="CUDA C++ Programming Guide 12.8.1, Stream Ordered Memory Allocator: https://docs.nvidia.com/cuda/archive/12.8.1/cuda-c-programming-guide/index.html#stream-ordered-memory-allocator";
+export const capability="calculated-only; native cudaMallocAsync/cudaFreeAsync require supported runtime and dependency ordering, no native run";
