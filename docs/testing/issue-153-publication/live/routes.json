@@ -1,0 +1,594 @@
+[
+  {
+    "mode": "online",
+    "slug": "first-value",
+    "title": "Write your first GPU value",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "vector-add",
+    "title": "One thread, one element",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "grid-stride",
+    "title": "Let each thread do more work",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "transfers",
+    "title": "Count bytes moved between host and GPU",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "coalescing",
+    "title": "See how threads group memory accesses",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "divergence",
+    "title": "When threads take different branches",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "reduction",
+    "title": "Add values across a block",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "histogram",
+    "title": "Count inputs by category",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "scan",
+    "title": "Find positions with running totals",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "tiled-transpose",
+    "title": "Transpose through a shared tile",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "matmul",
+    "title": "Reuse inputs in matrix multiplication",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "softmax",
+    "title": "Build a stable softmax",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "gather",
+    "title": "Read values through an index array",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "stencil",
+    "title": "Share neighboring values across threads",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "precision",
+    "title": "See how rounding changes a sum",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "sync-debug",
+    "title": "Keep edge threads at the barrier",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "fusion",
+    "title": "Avoid temporary-array reads and writes",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "mastery-rectangular",
+    "title": "Own a rectangular output cell",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "mastery-adversarial",
+    "title": "Design a test that exposes a missing write",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "mastery-volume",
+    "title": "Own a cell in a three-dimensional volume",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "mastery-scatter",
+    "title": "Sum contributions into destination bins",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "mastery-block-choice",
+    "title": "Choose a block width and reason about resource limits",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "mastery-hierarchical-reduction",
+    "title": "Combine partial block sums",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "mastery-stable-compaction",
+    "title": "Compact kept values in their original order",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "mastery-warp-eligibility",
+    "title": "What runs while a warp waits?",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "mastery-cache-reuse",
+    "title": "Why do repeated loads sometimes miss?",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "mastery-mixed-precision",
+    "title": "What changes when inputs use fewer bits?",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "mastery-registers",
+    "title": "Why can extra live values limit work?",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "mastery-primitives",
+    "title": "How can lanes exchange values?",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "mastery-streams",
+    "title": "When can transfers and kernels overlap?",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "mastery-benchmark",
+    "title": "How do you measure a fair speedup?",
+    "conceptual": true,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "mastery-roofline",
+    "title": "What limits arithmetic throughput?",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "mastery-mma",
+    "title": "How does a matrix tile accumulate?",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "mastery-gemm",
+    "title": "Reuse one operand across two GEMM outputs",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "mastery-attention",
+    "title": "Keep a stable attention numerator across tiles",
+    "conceptual": true,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "mastery-kv-cache",
+    "title": "Reuse cached keys and values during decode",
+    "conceptual": true,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "online",
+    "slug": "mastery-routing",
+    "title": "Route tokens without losing their original order",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "first-value",
+    "title": "Write your first GPU value",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "vector-add",
+    "title": "One thread, one element",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "grid-stride",
+    "title": "Let each thread do more work",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "transfers",
+    "title": "Count bytes moved between host and GPU",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "coalescing",
+    "title": "See how threads group memory accesses",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "divergence",
+    "title": "When threads take different branches",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "reduction",
+    "title": "Add values across a block",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "histogram",
+    "title": "Count inputs by category",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "scan",
+    "title": "Find positions with running totals",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "tiled-transpose",
+    "title": "Transpose through a shared tile",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "matmul",
+    "title": "Reuse inputs in matrix multiplication",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "softmax",
+    "title": "Build a stable softmax",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "gather",
+    "title": "Read values through an index array",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "stencil",
+    "title": "Share neighboring values across threads",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "precision",
+    "title": "See how rounding changes a sum",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "sync-debug",
+    "title": "Keep edge threads at the barrier",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "fusion",
+    "title": "Avoid temporary-array reads and writes",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "mastery-rectangular",
+    "title": "Own a rectangular output cell",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "mastery-adversarial",
+    "title": "Design a test that exposes a missing write",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "mastery-volume",
+    "title": "Own a cell in a three-dimensional volume",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "mastery-scatter",
+    "title": "Sum contributions into destination bins",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "mastery-block-choice",
+    "title": "Choose a block width and reason about resource limits",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "mastery-hierarchical-reduction",
+    "title": "Combine partial block sums",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "mastery-stable-compaction",
+    "title": "Compact kept values in their original order",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "mastery-warp-eligibility",
+    "title": "What runs while a warp waits?",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "mastery-cache-reuse",
+    "title": "Why do repeated loads sometimes miss?",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "mastery-mixed-precision",
+    "title": "What changes when inputs use fewer bits?",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "mastery-registers",
+    "title": "Why can extra live values limit work?",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "mastery-primitives",
+    "title": "How can lanes exchange values?",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "mastery-streams",
+    "title": "When can transfers and kernels overlap?",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "mastery-benchmark",
+    "title": "How do you measure a fair speedup?",
+    "conceptual": true,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "mastery-roofline",
+    "title": "What limits arithmetic throughput?",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "mastery-mma",
+    "title": "How does a matrix tile accumulate?",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "mastery-gemm",
+    "title": "Reuse one operand across two GEMM outputs",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "mastery-attention",
+    "title": "Keep a stable attention numerator across tiles",
+    "conceptual": true,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "mastery-kv-cache",
+    "title": "Reuse cached keys and values during decode",
+    "conceptual": true,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  },
+  {
+    "mode": "offline",
+    "slug": "mastery-routing",
+    "title": "Route tokens without losing their original order",
+    "conceptual": false,
+    "release": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "httpStatus": null
+  }
+]
