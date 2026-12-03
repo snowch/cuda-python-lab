@@ -1,0 +1,45 @@
+2026-12-03T14:13:34.4434807Z   ---
+2026-12-03T14:13:34.4435058Z   duration_ms: 18742.037461
+2026-12-03T14:13:34.4435349Z   type: 'test'
+2026-12-03T14:13:34.4435572Z   ...
+2026-12-03T14:13:34.4435789Z # Browser: 159.0.8154.6
+2026-12-03T14:14:36.2974873Z # Subtest: 32 production responsive model journeys with all cases, gates, keyboard and touch
+2026-12-03T14:14:36.2975868Z ok 27 - 32 production responsive model journeys with all cases, gates, keyboard and touch
+2026-12-03T14:14:36.2976418Z   ---
+2026-12-03T14:14:36.2976674Z   duration_ms: 61531.152534
+2026-12-03T14:14:36.2976925Z   type: 'test'
+2026-12-03T14:14:36.2977181Z   ...
+2026-12-03T14:14:36.2977695Z # Browser: 159.0.8154.6
+2026-12-03T14:14:40.5689989Z # Subtest: 41 routes and advanced notes offline, two real supported runs
+2026-12-03T14:14:40.5691992Z not ok 28 - 41 routes and advanced notes offline, two real supported runs
+2026-12-03T14:14:40.5692495Z   ---
+2026-12-03T14:14:40.5692860Z   duration_ms: 4271.211066
+2026-12-03T14:14:40.5693252Z   type: 'test'
+2026-12-03T14:14:40.5693907Z   location: '/home/runner/work/cuda-python-lab/cuda-python-lab/tests/advanced-layout-offline.test.mjs:6:1'
+2026-12-03T14:14:40.5694591Z   failureType: 'testCodeFailure'
+2026-12-03T14:14:40.5694991Z   error: |-
+2026-12-03T14:14:40.5695385Z     The expression evaluated to a falsy value:
+2026-12-03T14:14:40.5695788Z     
+2026-12-03T14:14:40.5696204Z       assert.ok(await id('complete').isChecked())
+2026-12-03T14:14:40.5696584Z     
+2026-12-03T14:14:40.5696848Z   code: 'ERR_ASSERTION'
+2026-12-03T14:14:40.5697205Z   name: 'AssertionError'
+2026-12-03T14:14:40.5698647Z   expected: true
+2026-12-03T14:14:40.5698983Z   actual: false
+2026-12-03T14:14:40.5699277Z   operator: '=='
+2026-12-03T14:14:40.5699617Z   stack: |-
+2026-12-03T14:14:40.5700434Z     TestContext.<anonymous> (file:///home/runner/work/cuda-python-lab/cuda-python-lab/tests/advanced-layout-offline.test.mjs:6:1483)
+2026-12-03T14:14:40.5701576Z     async Test.run (node:internal/test_runner/test:1054:7)
+2026-12-03T14:14:40.5702220Z     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+2026-12-03T14:14:40.5702711Z   ...
+2026-12-03T14:14:40.5703027Z # Browser: 159.0.8154.6
+2026-12-03T14:14:40.9277938Z # Subtest: AI catalog, capability gates, bounded source and assessment
+2026-12-03T14:14:40.9279159Z ok 29 - AI catalog, capability gates, bounded source and assessment
+2026-12-03T14:14:40.9279656Z   ---
+2026-12-03T14:14:40.9280071Z   duration_ms: 24.330684
+2026-12-03T14:14:40.9280497Z   type: 'test'
+2026-12-03T14:14:40.9280848Z   ...
+2026-12-03T14:36:20.2714004Z # tests 202
+2026-12-03T14:36:20.2714412Z # pass 201
+2026-12-03T14:36:20.2714610Z # fail 1
+2026-12-03T14:36:20.2715472Z # duration_ms 1385138.970311
