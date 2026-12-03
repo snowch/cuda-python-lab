@@ -1,0 +1,2 @@
+import {test} from "node:test";import assert from "node:assert/strict";import * as Q from "./quantisation.mjs";import * as I from "./inference.mjs";import * as M from "./moe.mjs";import * as C from "./capstone.mjs";import * as A from "./chapters.mjs";import {runChecks} from "./oracle-checks.mjs";
+test("Independent bounded reference checks",()=>{const r=runChecks(Q,I,M,C,A);assert.ok(r.length>40);assert.ok(r.every(x=>x.pass));console.log(JSON.stringify(r));});
