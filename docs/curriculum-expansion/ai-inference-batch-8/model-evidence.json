@@ -1,0 +1,1311 @@
+{
+  "method": "Fetched exact listed blobs; removed ESM import/export declarations and supplied imported namespaces in connector V8 Function. Actual model/oracle execution, not Node ESM, browser, CUDA or native. Initial wrapper omitted outlier from multi-declarator export; corrected wrapper and reran.",
+  "blobs": {
+    "quantisation.mjs": "54113268fc55c6c12dbd698874f6fa394d701d7f",
+    "inference.mjs": "aff52cdaac4b231a57b5165123701057efc5cc0a",
+    "moe.mjs": "ecf00f8c27f338cc5f09f79261772d1364ff9b11",
+    "capstone.mjs": "7f3fe9df3c473d1b78955a4ed5570458964743a2",
+    "chapters.mjs": "6ce69c0e12a6049381840454bd36573111cb2921",
+    "oracle-checks.mjs": "3c5da7edeafbce794eb322531e4695262e1d7fdb"
+  },
+  "records": [
+    {
+      "name": "signed clipping and ties",
+      "actual": [
+        -127,
+        -2,
+        2,
+        4,
+        127
+      ],
+      "expected": [
+        -127,
+        -2,
+        2,
+        4,
+        127
+      ],
+      "pass": true
+    },
+    {
+      "name": "signed reconstruction",
+      "actual": [
+        -31.75,
+        -0.5,
+        0.5,
+        1,
+        31.75
+      ],
+      "expected": [
+        -31.75,
+        -0.5,
+        0.5,
+        1,
+        31.75
+      ],
+      "pass": true
+    },
+    {
+      "name": "signed errors",
+      "actual": [
+        8.25,
+        0,
+        0.125,
+        0,
+        -8.25
+      ],
+      "expected": [
+        8.25,
+        0,
+        0.125,
+        0,
+        -8.25
+      ],
+      "pass": true
+    },
+    {
+      "name": "quant bytes",
+      "actual": 9,
+      "expected": 9,
+      "pass": true
+    },
+    {
+      "name": "nearest grid 0.0625",
+      "actual": [
+        -127,
+        -10,
+        -6,
+        -2,
+        0,
+        2,
+        6,
+        127
+      ],
+      "expected": [
+        -127,
+        -10,
+        -6,
+        -2,
+        0,
+        2,
+        6,
+        127
+      ],
+      "pass": true
+    },
+    {
+      "name": "nearest grid 0.125",
+      "actual": [
+        -127,
+        -5,
+        -3,
+        -1,
+        0,
+        1,
+        3,
+        127
+      ],
+      "expected": [
+        -127,
+        -5,
+        -3,
+        -1,
+        0,
+        1,
+        3,
+        127
+      ],
+      "pass": true
+    },
+    {
+      "name": "nearest grid 0.25",
+      "actual": [
+        -127,
+        -2,
+        -2,
+        0,
+        0,
+        0,
+        2,
+        127
+      ],
+      "expected": [
+        -127,
+        -2,
+        -2,
+        0,
+        0,
+        0,
+        2,
+        127
+      ],
+      "pass": true
+    },
+    {
+      "name": "nearest grid 0.5",
+      "actual": [
+        -127,
+        -1,
+        -1,
+        0,
+        0,
+        0,
+        1,
+        127
+      ],
+      "expected": [
+        -127,
+        -1,
+        -1,
+        0,
+        0,
+        0,
+        1,
+        127
+      ],
+      "pass": true
+    },
+    {
+      "name": "nearest grid 1",
+      "actual": [
+        -64,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        64
+      ],
+      "expected": [
+        -64,
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        64
+      ],
+      "pass": true
+    },
+    {
+      "name": "nearest grid 2",
+      "actual": [
+        -32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        32
+      ],
+      "expected": [
+        -32,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        32
+      ],
+      "pass": true
+    },
+    {
+      "name": "per channel storage",
+      "actual": 14,
+      "expected": 14,
+      "pass": true
+    },
+    {
+      "name": "zero only",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "name": "zero scale",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "inference {\"B\":1,\"T\":4,\"Hq\":4,\"Hkv\":2,\"D\":2,\"e\":2,\"P\":32,\"w\":2,\"budget\":128,\"mode\":\"prefill\"}",
+      "actual": [
+        40,
+        64,
+        64,
+        128,
+        true,
+        576,
+        448
+      ],
+      "expected": [
+        40,
+        64,
+        64,
+        128,
+        true,
+        576,
+        448
+      ],
+      "pass": true
+    },
+    {
+      "name": "inference {\"B\":1,\"T\":5,\"Hq\":4,\"Hkv\":2,\"D\":2,\"e\":2,\"P\":32,\"w\":2,\"budget\":128,\"mode\":\"decode\"}",
+      "actual": [
+        20,
+        80,
+        16,
+        144,
+        false,
+        224,
+        240
+      ],
+      "expected": [
+        20,
+        80,
+        16,
+        144,
+        false,
+        224,
+        240
+      ],
+      "pass": true
+    },
+    {
+      "name": "inference {\"B\":1,\"T\":1,\"Hq\":4,\"Hkv\":2,\"D\":2,\"e\":2,\"P\":32,\"w\":2,\"budget\":128,\"mode\":\"prefill\"}",
+      "actual": [
+        4,
+        16,
+        16,
+        80,
+        true,
+        96,
+        112
+      ],
+      "expected": [
+        4,
+        16,
+        16,
+        80,
+        true,
+        96,
+        112
+      ],
+      "pass": true
+    },
+    {
+      "name": "inference {\"B\":1,\"T\":1,\"Hq\":4,\"Hkv\":2,\"D\":2,\"e\":2,\"P\":32,\"w\":2,\"budget\":128,\"mode\":\"decode\"}",
+      "actual": [
+        4,
+        16,
+        16,
+        80,
+        true,
+        96,
+        112
+      ],
+      "expected": [
+        4,
+        16,
+        16,
+        80,
+        true,
+        96,
+        112
+      ],
+      "pass": true
+    },
+    {
+      "name": "inference {\"B\":2,\"T\":3,\"Hq\":4,\"Hkv\":1,\"D\":2,\"e\":2,\"P\":32,\"w\":2,\"budget\":112,\"mode\":\"decode\"}",
+      "actual": [
+        24,
+        48,
+        16,
+        112,
+        true,
+        320,
+        272
+      ],
+      "expected": [
+        24,
+        48,
+        16,
+        112,
+        true,
+        320,
+        272
+      ],
+      "pass": true
+    },
+    {
+      "name": "inference {\"B\":2,\"T\":3,\"Hq\":4,\"Hkv\":1,\"D\":2,\"e\":2,\"P\":32,\"w\":2,\"budget\":111,\"mode\":\"decode\"}",
+      "actual": [
+        24,
+        48,
+        16,
+        112,
+        false,
+        320,
+        272
+      ],
+      "expected": [
+        24,
+        48,
+        16,
+        112,
+        false,
+        320,
+        272
+      ],
+      "pass": true
+    },
+    {
+      "name": "invalid head grouping",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "MoE {\"x\":[2,4,6],\"scores\":[[3,1,1],[3,1,1],[1,3,1]],\"m\":[1,2,-1],\"k\":1,\"C\":2}",
+      "actual": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2000000000000,
+          4000000000000,
+          12000000000000
+        ],
+        3,
+        0
+      ],
+      "expected": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          2000000000000,
+          4000000000000,
+          12000000000000
+        ],
+        3,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "MoE {\"x\":[2,4,6],\"scores\":[[3,1,1],[3,1,1],[1,3,1]],\"m\":[1,2,-1],\"k\":2,\"C\":2}",
+      "actual": [
+        [
+          3,
+          3,
+          0
+        ],
+        [
+          2,
+          2,
+          0
+        ],
+        [
+          2500000000000,
+          5000000000000,
+          0
+        ],
+        4,
+        2
+      ],
+      "expected": [
+        [
+          3,
+          3,
+          0
+        ],
+        [
+          2,
+          2,
+          0
+        ],
+        [
+          2500000000000,
+          5000000000000,
+          0
+        ],
+        4,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "name": "MoE {\"x\":[2,4,6],\"scores\":[[3,1,1],[3,1,1],[1,3,1]],\"m\":[1,2,-1],\"k\":2,\"C\":0}",
+      "actual": [
+        [
+          3,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        0,
+        6
+      ],
+      "expected": [
+        [
+          3,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        0,
+        6
+      ],
+      "pass": true
+    },
+    {
+      "name": "MoE {\"x\":[2,4,6],\"scores\":[[2,2,1],[3,1,1],[1,3,1]],\"m\":[1,2,-1],\"k\":2,\"C\":1}",
+      "actual": [
+        [
+          3,
+          3,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          3000000000000,
+          0,
+          0
+        ],
+        2,
+        4
+      ],
+      "expected": [
+        [
+          3,
+          3,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          3000000000000,
+          0,
+          0
+        ],
+        2,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "name": "tie / empty / overflow held",
+      "actual": [
+        3,
+        0,
+        0
+      ],
+      "expected": [
+        3,
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "capstone {\"weights\":[0.125,0.375,16.5,-1],\"inputs\":[[1,2,1,0],[0,1,-1,2]],\"budget\":64,\"error\":0.125}",
+      "actual": [
+        [
+          17.375,
+          -18.125
+        ],
+        [
+          [
+            [
+              17.375,
+              -18.125
+            ],
+            0,
+            72,
+            false
+          ],
+          [
+            [
+              16.75,
+              -17.5
+            ],
+            0.625,
+            64,
+            false
+          ],
+          [
+            [
+              17.5,
+              -18
+            ],
+            0.125,
+            64,
+            true
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          17.375,
+          -18.125
+        ],
+        [
+          [
+            [
+              17.375,
+              -18.125
+            ],
+            0,
+            72,
+            false
+          ],
+          [
+            [
+              16.75,
+              -17.5
+            ],
+            0.625,
+            64,
+            false
+          ],
+          [
+            [
+              17.5,
+              -18
+            ],
+            0.125,
+            64,
+            true
+          ]
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "capstone {\"weights\":[0.125,0.375,16.5,-1],\"inputs\":[[1,2,1,0],[0,1,-1,2]],\"budget\":59,\"error\":0.125}",
+      "actual": [
+        [
+          17.375,
+          -18.125
+        ],
+        [
+          [
+            [
+              17.375,
+              -18.125
+            ],
+            0,
+            72,
+            false
+          ],
+          [
+            [
+              16.75,
+              -17.5
+            ],
+            0.625,
+            64,
+            false
+          ],
+          [
+            [
+              17.5,
+              -18
+            ],
+            0.125,
+            64,
+            false
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          17.375,
+          -18.125
+        ],
+        [
+          [
+            [
+              17.375,
+              -18.125
+            ],
+            0,
+            72,
+            false
+          ],
+          [
+            [
+              16.75,
+              -17.5
+            ],
+            0.625,
+            64,
+            false
+          ],
+          [
+            [
+              17.5,
+              -18
+            ],
+            0.125,
+            64,
+            false
+          ]
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "capstone {\"weights\":[0.125,0.375,16.5,-1],\"inputs\":[[1,2,1,0],[0,1,-1,2]],\"budget\":64,\"error\":0.124}",
+      "actual": [
+        [
+          17.375,
+          -18.125
+        ],
+        [
+          [
+            [
+              17.375,
+              -18.125
+            ],
+            0,
+            72,
+            false
+          ],
+          [
+            [
+              16.75,
+              -17.5
+            ],
+            0.625,
+            64,
+            false
+          ],
+          [
+            [
+              17.5,
+              -18
+            ],
+            0.125,
+            64,
+            false
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          17.375,
+          -18.125
+        ],
+        [
+          [
+            [
+              17.375,
+              -18.125
+            ],
+            0,
+            72,
+            false
+          ],
+          [
+            [
+              16.75,
+              -17.5
+            ],
+            0.625,
+            64,
+            false
+          ],
+          [
+            [
+              17.5,
+              -18
+            ],
+            0.125,
+            64,
+            false
+          ]
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "capstone {\"weights\":[0.125,0.375,16.5,-1],\"inputs\":[[1,2,1,0],[0,1,-1,2]],\"budget\":72,\"error\":0}",
+      "actual": [
+        [
+          17.375,
+          -18.125
+        ],
+        [
+          [
+            [
+              17.375,
+              -18.125
+            ],
+            0,
+            72,
+            true
+          ],
+          [
+            [
+              16.75,
+              -17.5
+            ],
+            0.625,
+            64,
+            false
+          ],
+          [
+            [
+              17.5,
+              -18
+            ],
+            0.125,
+            64,
+            false
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          17.375,
+          -18.125
+        ],
+        [
+          [
+            [
+              17.375,
+              -18.125
+            ],
+            0,
+            72,
+            true
+          ],
+          [
+            [
+              16.75,
+              -17.5
+            ],
+            0.625,
+            64,
+            false
+          ],
+          [
+            [
+              17.5,
+              -18
+            ],
+            0.125,
+            64,
+            false
+          ]
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "capstone {\"weights\":[0.125,0.375,2,-1],\"inputs\":[[1,2,1,0],[0,1,-1,2]],\"budget\":64,\"error\":0.0625}",
+      "actual": [
+        [
+          2.875,
+          -3.625
+        ],
+        [
+          [
+            [
+              2.875,
+              -3.625
+            ],
+            0,
+            72,
+            false
+          ],
+          [
+            [
+              2.875,
+              -3.625
+            ],
+            0,
+            64,
+            true
+          ],
+          [
+            [
+              3,
+              -3.5
+            ],
+            0.125,
+            64,
+            false
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          2.875,
+          -3.625
+        ],
+        [
+          [
+            [
+              2.875,
+              -3.625
+            ],
+            0,
+            72,
+            false
+          ],
+          [
+            [
+              2.875,
+              -3.625
+            ],
+            0,
+            64,
+            true
+          ],
+          [
+            [
+              3,
+              -3.5
+            ],
+            0.125,
+            64,
+            false
+          ]
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "capstone {\"weights\":[0.125,0.375,2,-1],\"inputs\":[[1,2,1,0],[0,1,-1,2]],\"budget\":64,\"error\":0.125}",
+      "actual": [
+        [
+          2.875,
+          -3.625
+        ],
+        [
+          [
+            [
+              2.875,
+              -3.625
+            ],
+            0,
+            72,
+            false
+          ],
+          [
+            [
+              2.875,
+              -3.625
+            ],
+            0,
+            64,
+            true
+          ],
+          [
+            [
+              3,
+              -3.5
+            ],
+            0.125,
+            64,
+            true
+          ]
+        ]
+      ],
+      "expected": [
+        [
+          2.875,
+          -3.625
+        ],
+        [
+          [
+            [
+              2.875,
+              -3.625
+            ],
+            0,
+            72,
+            false
+          ],
+          [
+            [
+              2.875,
+              -3.625
+            ],
+            0,
+            64,
+            true
+          ],
+          [
+            [
+              3,
+              -3.5
+            ],
+            0.125,
+            64,
+            true
+          ]
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "capstone held exact decision",
+      "actual": [
+        false,
+        false,
+        true
+      ],
+      "expected": [
+        false,
+        false,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "name": "quantisation Worked: signed ties and clipping nonempty trace",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "quantisation Compare: larger scale nonempty trace",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "quantisation Compare: per-channel nonempty trace",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "quantisation Zero-only nonempty trace",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "quantisation Independent nonempty trace",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "quantisation rejects wrong",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "inference Prefill four nonempty trace",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "inference Decode fifth nonempty trace",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "inference One token nonempty trace",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "inference Independent nonempty trace",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "inference rejects wrong",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "moe Top-1 nonempty trace",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "moe Top-2 nonempty trace",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "moe No capacity nonempty trace",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "moe Independent nonempty trace",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "moe rejects wrong",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "capstone Worked decision nonempty trace",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "capstone Relax error nonempty trace",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "capstone Independent nonempty trace",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "capstone rejects wrong",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "capstone Independent: infeasible nonempty trace",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "capstone rejects wrong",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "quantisation accepts independent 0",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "inference accepts independent 0",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "moe accepts independent 0",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "capstone accepts independent 0",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "capstone accepts independent 1",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "fixture worked oracle",
+      "actual": [
+        -31.75,
+        -0.5,
+        0.5,
+        1,
+        31.75
+      ],
+      "expected": [
+        -31.75,
+        -0.5,
+        0.5,
+        1,
+        31.75
+      ],
+      "pass": true
+    },
+    {
+      "name": "fixture worked negative classification",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "fixture admission worked",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "modified host rejected worked",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "fixture safe-negative oracle",
+      "actual": [
+        -1.5,
+        0,
+        1.5
+      ],
+      "expected": [
+        -1.5,
+        0,
+        1.5
+      ],
+      "pass": true
+    },
+    {
+      "name": "fixture safe-negative negative classification",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "fixture admission safe-negative",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "modified host rejected safe-negative",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "fixture held-out oracle",
+      "actual": [
+        -0.5,
+        0.5,
+        31.75,
+        0
+      ],
+      "expected": [
+        -0.5,
+        0.5,
+        31.75,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "fixture held-out negative classification",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "fixture admission held-out",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "modified host rejected held-out",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "fixture blank oracle",
+      "actual": [
+        -0.5,
+        0.5,
+        31.75,
+        0
+      ],
+      "expected": [
+        -0.5,
+        0.5,
+        31.75,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "fixture blank negative classification",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "fixture admission blank",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "modified host rejected blank",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    }
+  ]
+}
