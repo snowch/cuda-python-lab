@@ -1,0 +1,48 @@
+{
+  "previousHead": "3043d59acfa1bcb027f57709e6d99a410318c668",
+  "rawEvidenceCommit": "a90079584082177b04ce2e63740273c8a816525e",
+  "rawSHA256": "05f77cea1612a3ca590800f64a8ae80b370ce1e52715d352bb178ef5cce054c1",
+  "classification": "Earlier actual executions verified byte-identical; not fresh runs",
+  "reused": [
+    {
+      "id": "mma--worked",
+      "sourceSHA256": "6d969931d173d42600d71a8f95abeb682e36d4a384a4c2083d0c493a934b903c",
+      "runId": "f4270208-6d5c-4336-a383-b0ec637dcf7a"
+    },
+    {
+      "id": "mma--guided",
+      "sourceSHA256": "03adb94a730ab0944bc9ff2859b46fb357cded36cf2dc1a9f774ba2cfa37d353",
+      "runId": "c9b25c31-f283-4a08-bdae-9de030003684"
+    },
+    {
+      "id": "mma--wrong-c",
+      "sourceSHA256": "cc82e70bbac642877380dff2954470425dc9b26fbe352956beffc519c0515650",
+      "runId": "90cce66a-ca15-4fd2-9c26-c99ea1b82650"
+    },
+    {
+      "id": "mma--held-out",
+      "sourceSHA256": "d74c5d90010b21dbfe2f243709f885d6f2302c99519f03b3206133e128a189e1",
+      "runId": "96c85972-ff00-45d8-b2b3-05e3150ed3a2"
+    },
+    {
+      "id": "gemm--naive",
+      "sourceSHA256": "afee08c4ed9bae47e08d0b9317725a3efc79e6e58875e7b4bbf72fab7b4f080c",
+      "runId": "7a321bb3-31f5-4be5-9bfc-02c5453834a6"
+    },
+    {
+      "id": "gemm--paired",
+      "sourceSHA256": "e0fe64dac3339a27173735238082253c88b556a71c806b0ffca27c91fc8219a5",
+      "runId": "8658d540-0868-4d36-b9d2-7f88f6fd201c"
+    },
+    {
+      "id": "gemm--wrong-store",
+      "sourceSHA256": "2484178fec0255aba7125375917bc1e4a8457f25d0891fed6c871b3be8bf4642",
+      "runId": "6af238d1-448f-4097-adca-5f658b429daa"
+    },
+    {
+      "id": "gemm--held-out",
+      "sourceSHA256": "8ed64e30dbca8bb52c96ad9b027319467e2e9ab776f5f94f3c16127f2deb2593",
+      "runId": "4c72fa28-c37d-4dff-824f-203fbc2534f0"
+    }
+  ]
+}

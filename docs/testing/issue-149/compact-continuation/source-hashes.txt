@@ -1,0 +1,12 @@
+015bbdaf43986de6b7f5e1868c75853fec46d84023d1275502ed4cefe4d252c6  docs/curriculum-expansion/ai-kernel-batch-6/attention.mjs
+3d9f16ca56ab7fa0975e7416fe912d401f703988eb67339fb278d2614cc5ddb7  docs/curriculum-expansion/ai-kernel-batch-6/browser.test.mjs
+8d3edf52231aec2f43be4526fb49892af11a7471734376b9e4ebd0d48239c8ad  docs/curriculum-expansion/ai-kernel-batch-6/chapters.mjs
+a09e14f5a06a5f81069c48dda80e9485d21dbb669760453fa8a563b783c01662  docs/curriculum-expansion/ai-kernel-batch-6/common.mjs
+8e11bc8f81f731006720e27cc6853ccc76add5da0e89a60083b7b3d75d9db9a9  docs/curriculum-expansion/ai-kernel-batch-6/gemm.mjs
+110f35cc9f7138644b1070d6d0d424b471a5013ae566e1d1b5cee8ab5a1719e7  docs/curriculum-expansion/ai-kernel-batch-6/kv-cache.mjs
+fe527921d5441531b601edfafc34420ace519f31c049d8db4a5a8901ba4dc97a  docs/curriculum-expansion/ai-kernel-batch-6/mma.mjs
+a3e1ccf537f506ccee94635807ab3fb79f13fbd794ab7251a6e381cf2c31fd3c  docs/curriculum-expansion/ai-kernel-batch-6/model-ui.test.mjs
+14e856dbd0e6a82d309cfa53103c1c7f3f35f37e83dcabaa02274405975098df  docs/curriculum-expansion/ai-kernel-batch-6/model.test.mjs
+eb92384048787bdae5259d59e8f8458b57ca851bbb0815f950e5b0eef305bf99  docs/curriculum-expansion/ai-kernel-batch-6/routing.mjs
+d48e2e02713f4e6f58272f8473c167839e0774e1b9b95c54823770c5667b4557  docs/curriculum-expansion/ai-kernel-batch-6/native-gemm.py
+05e84e258fef05171623958929ce03c043970e60bd9448214938b4d002859030  docs/curriculum-expansion/ai-kernel-batch-6/README.md

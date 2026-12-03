@@ -1,0 +1,5 @@
+M	docs/curriculum-expansion/ai-kernel-batch-6/README.md
+M	docs/curriculum-expansion/ai-kernel-batch-6/attention.mjs
+M	docs/curriculum-expansion/ai-kernel-batch-6/browser.test.mjs
+M	docs/curriculum-expansion/ai-kernel-batch-6/kv-cache.mjs
+M	docs/curriculum-expansion/ai-kernel-batch-6/model.test.mjs
