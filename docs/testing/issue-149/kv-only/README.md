@@ -1,0 +1,13 @@
+# #149 KV-only bounded execution evidence (A)
+
+Exact D-reviewed draft head 227ef2a901552a63580f2fed38810c3b139ec9c8, pinned base 88ebaab922a25855b9d1aced87ceb20f3ebd17f8. [D finding 2 authorization](https://github.com/snowch/cuda-python-lab/pull/151#issuecomment-7364131434), [E exact selection procedure](https://github.com/snowch/cuda-python-lab/pull/151#issuecomment-7364103034). [Ordinary exact-head CI](https://github.com/snowch/cuda-python-lab/actions/runs/46992383815) passed, not staged acceptance. Detached isolated checkout and existing dependencies only. Actual build passed; all 175 asset manifest entries and runtime versions identical to prior pinned release (1b2386671690cff981caed6a919583c1e50ff3516db557435a36c3884054aeae). Version: Chromium 156.0.8078.79, Node 24.22.3, Python 3.12.14. No old model/functional rerun. Temporary selection-only harness copied exactly per E command (diff retained), syntax checked, only selected worked/append/wrong-head/held-out; original source, tolerance, output/launch checks unchanged, no prior-run env. Removed temporary harness after execution.
+
+**First fresh attempt failed:** kv-cache--worked, actual run fa25ac9a-299b-41c5-810f-2e1070b31446, matching submitted/result/source SHA256 b4433f2c5a5b15e92a17f73423b5cb6cfd8303d771a0790e6ede509a57a50c60. Actual status Ran in GPGPU-Sim; version-1 actual decode launch matches run, ordinal 1, grid [1,1,1], block [8,1,1], 8 threads. Current stored/visible PTX matched, 14,824 bytes, SHA256 0fdbe19695797ff5a8afae30d5d53f36517e9325e8b826471e53d0049c57c292, actual 24 entry parameters and emitted ex2.approx.f32. Actual raw Console:
+```
+out = [[nan], [nan], [nan], [nan]]
+shape = [4, 1]
+dtype = float32
+```
+Expected [[0.23840583860874176],[1],[5.761594295501709],[4.238405704498291]], shape [4,1], float32. Parser rejects Python nan (not JSON) at line 198, after preserving current source, PTX and launch; this is actual nonfinite incorrect numerical output, not a harness-only failure. No root cause established. Raw source, PTX, JSONL, exact diff/selection, versions, logs/status and reconciliation retained.
+
+Stopped at first unexpected failure, exit 1. Other three KV fixtures unattempted. Overall 12 earlier successful functional validations (9 references, 3 intentional safe negatives), 2 failed fixture IDs (attention worked and KV worked), 6 unattempted (3 attention, 3 KV). Separate attention diagnostic had failed and is not a fixture. No attention/routing/MMA/GEMM reruns, KV retry, staged UI, native run, shared/E source/production edits or self-merge. D must explicitly decide KV scope, E owns staged implementation/reconciliation; no automatic waiver or claim of native support. Actual GPT-6.2 variant/effort unknown.
