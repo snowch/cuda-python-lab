@@ -26,6 +26,8 @@ export function mountModel(root,lab){
  function button(parent,label,action){const b=el("button",label,parent);b.type="button";Object.assign(b.style,{minWidth:"44px",minHeight:"44px",maxWidth:"100%",whiteSpace:"normal",overflowWrap:"anywhere",font:"inherit"});b.addEventListener("click",action);return b;}
  const group=(parent,label)=>{const g=el("div",undefined,parent);g.setAttribute("role","group");g.setAttribute("aria-label",label);Object.assign(g.style,{display:"flex",flexWrap:"wrap",gap:"6px",marginBlock:"8px"});return g;};
  root.replaceChildren();
+ // Wrap long technical labels and prose; preserve local scrolling for code.
+ Object.assign(root.style,{minWidth:"0",overflowWrap:"anywhere"});
  el("h2",c.title,root);
  const prereq=el("p","Prerequisites: ",root);
  for(const [i,slug] of c.prerequisite.entries()){
@@ -105,7 +107,15 @@ export function mountModel(root,lab){
    const pre=el("pre",src,inner);Object.assign(pre.style,{maxWidth:"100%",overflowX:"auto",whiteSpace:"pre"});pre.tabIndex=0;pre.setAttribute("aria-label",name);
   }
  }
- if(c.reference)el("p",c.reference,root);
+ if(c.reference){
+  const separator=c.reference.indexOf(": https://");
+  const reference=el("p","Reference (internet required): ",root);
+  if(separator>=0){
+   const link=el("a",c.reference.slice(0,separator),reference);
+   link.href=c.reference.slice(separator+2);
+   Object.assign(link.style,{display:"block",boxSizing:"border-box",minHeight:"44px",minWidth:"44px",maxWidth:"100%",overflowWrap:"anywhere",paddingBlock:"8px"});
+  }else reference.append(c.reference);
+ }
  if(c.capability)el("p",c.capability,root);
  reset();
  return ()=>root.replaceChildren();

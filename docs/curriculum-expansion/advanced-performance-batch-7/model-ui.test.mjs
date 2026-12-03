@@ -13,7 +13,8 @@ const finalValues={instructions:["Finish tick","6"],atomic:["Result","F=0, P ski
 async function measure(page){
  const result=await page.evaluate(()=>{
   const targets=[...document.querySelectorAll("#model button,#model input,#model a[href],#model summary")].filter(e=>e.getClientRects().length&&!e.closest("[hidden]")&&getComputedStyle(e).visibility==="visible").map(e=>({name:e.getAttribute("aria-label")||e.textContent.trim()||e.tagName,width:e.getBoundingClientRect().width,height:e.getBoundingClientRect().height}));
-  return {width:innerWidth,root:document.documentElement.scrollWidth,targets};
+  const overflowing=[...document.querySelectorAll("#model, #model *")].filter(e=>e.getClientRects().length&&!e.closest("[hidden]")&&e.getBoundingClientRect().right>innerWidth+0.5).map(e=>({tag:e.tagName,text:e.textContent.trim().slice(0,100),right:e.getBoundingClientRect().right,scrollWidth:e.scrollWidth,clientWidth:e.clientWidth}));
+  return {width:innerWidth,root:document.documentElement.scrollWidth,targets,overflowing};
  });
  assert.ok(result.root<=result.width,JSON.stringify(result));
  assert.ok(result.targets.length>=5);
@@ -42,6 +43,13 @@ test("staged responsive model and held-out gates", {timeout:300000}, async t=>{
     const group=page.getByRole("group",{name:"Model case"}),status=page.getByRole("status"),table=page.locator("table[data-model-summary]");
     assert.equal(await page.getByRole("button",{name:"Run",exact:true}).count(),0);
     assert.equal(await page.getByRole("textbox").count(),0);
+    if(c.reference){
+     const separator=c.reference.indexOf(": https://");
+     assert.ok(separator>=0);
+     const link=page.getByRole("link",{name:c.reference.slice(0,separator),exact:true});
+     assert.equal(await link.getAttribute("href"),c.reference.slice(separator+2));
+     assert.equal(await link.textContent(),c.reference.slice(0,separator));
+    }
     const startGeometry=await measure(page);
     await next.focus();await next.press("Enter");
     assert.match(await status.textContent(),/^Step 1 of /);
@@ -71,12 +79,16 @@ test("staged responsive model and held-out gates", {timeout:300000}, async t=>{
       assert.deepEqual(hidden,{disabled:true,hidden:true,inert:true,focused:false});
      }
      const geometry=await measure(page),count=s.rows().length;
-     for(let step=1;step<=count;step++){await next.tap();assert.equal(await status.textContent(),"Step "+step+" of "+count);}
+     const stepGeometry=[];
+     for(let step=1;step<=count;step++){
+      await next.tap();assert.equal(await status.textContent(),"Step "+step+" of "+count);
+      stepGeometry.push(await measure(page));
+     }
      const observed=await table.locator("tbody tr").evaluateAll(items=>Object.fromEntries(items.map(r=>[r.querySelector("th").textContent,r.querySelector("td").textContent])));
      if(s.check){const [key,value]=finalValues[lab];assert.equal(observed[key],value);}
      const endGeometry=await measure(page),filename=lab+"-"+idx+"-"+width+"-"+theme+".png";
      await page.screenshot({path:resolve(out,filename),fullPage:true});screens.push(filename);
-     scenarios.push({case:s.label,geometry,endGeometry,observed,steps:count,screenshot:filename});
+     scenarios.push({case:s.label,geometry,stepGeometry,endGeometry,observed,steps:count,screenshot:filename});
      await reset.tap();assert.match(await status.textContent(),/^Before first step/);
      if(s.check){assert.equal(await next.isDisabled(),true);assert.equal(await page.getByRole("textbox").inputValue(),"");}
     }
