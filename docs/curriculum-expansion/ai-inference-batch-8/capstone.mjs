@@ -1,0 +1,22 @@
+import {quantise} from "./quantisation.mjs";
+export const title="Choose an inference configuration under two constraints";
+export const prerequisite=["mastery-quantisation","mastery-inference-accounting","mastery-moe-execution","mastery-benchmark","mastery-buffer-lifetimes"];
+export const intro="A configuration is acceptable only when both its maximum absolute output error and storage fit the stated limits. This tiny one-output dot product represents one projection, not a full LLM. Use the original dyadic weights and inputs as the high-precision reference. Compare all configurations, including an infeasible budget.";
+export const domain="Weights and inputs are bounded dyadic values (exact binary fractions, products/sums exact here). Input and output FP32; accumulation counted as FP32 for all configurations. One dot product per input, 2N useful FLOPs by convention. Storage: resident weights incl. scale, input batch, output batch, fixed 16-byte workspace; logical selected bytes per batch = same except workspace; weights read once, no cache/physical traffic claim. Quantised storage is hypothetical, no actual int8 backend. Max error across all supplied inputs; equality meets either bound.";
+export const reference=["NVIDIA CUDA Best Practices Guide 12.8.1 (timing and verification)","https://docs.nvidia.com/cuda/archive/12.8.1/cuda-c-best-practices-guide/index.html"];
+export const configurations=[{name:"FP32",scale:null},{name:"Int8 fine",scale:.125},{name:"Int8 coarse",scale:.5}];
+export function evaluate(f){const {weights,inputs,budget,error}=f,N=weights.length,B=inputs.length;
+ if(N<1||N>8||B<1||B>4||!Number.isInteger(budget)||budget<0||budget>1024||!Number.isFinite(error)||error<0||error>64||[weights,...inputs].some(a=>a.length!==N||a.some(x=>!Number.isFinite(x)||Math.abs(x)>64||!Number.isInteger(x*16))))throw RangeError("bounded capstone");
+ const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),reference=inputs.map(a=>dot(a,weights));
+ const results=configurations.map(c=>{const q=c.scale===null?null:quantise([weights],[c.scale]),w=q?q.rows[0].map(r=>r.reconstructed):weights,outputs=inputs.map(a=>dot(a,w)),maxError=Math.max(...outputs.map((x,i)=>Math.abs(x-reference[i]))),weightBytes=q?q.bytes:4*N,bytes=weightBytes+4*B*N+4*B,storage=bytes+16;
+ return {name:c.name,outputs,maxError,weightBytes,bytes,storage,flops:2*N*B,accuracyFits:maxError<=error,capacityFits:storage<=budget,feasible:maxError<=error&&storage<=budget};});
+ return {reference,results};}
+const base={weights:[.125,.375,2,-1],inputs:[[1,2,1,0],[0,1,-1,2]],budget:64,error:.25};
+export const held={weights:[.125,.375,16,-1],inputs:[[1,2,1,0],[0,1,-1,2]],budget:64,error:.25};
+function rows(f){const v=evaluate(f);return [{"High precision reference":v.reference.join(", "),"Storage limit bytes":f.budget,"Maximum allowed error":f.error},...v.results.map(r=>({...r,outputs:r.outputs.join(", ")}))];}
+export const scenarios=[
+ {label:"Worked decision",question:"Weights [.125,.375,2,−1], inputs [1,2,1,0] and [0,1,−1,2]. Compare FP32, int8 scales .125 and .5; budget 64 bytes, max error .25. Predict before reveal.",rows:()=>rows(base)},
+ {label:"Relax error",question:"Same workload, allow max error .5. Which extra configuration becomes feasible?",rows:()=>rows({...base,error:.5})},
+ {label:"Independent",question:"Unseen weights [.125,.375,16,−1], same two inputs, budget 64, max error .25. Enter feasible choice (fine/coarse/both/none), then its maximum absolute error, then why FP32 fails (capacity/error/both). If none enter the smaller quantised error.",check:s=>/^\s*coarse\s*,\s*0\.25\s*,\s*capacity\s*$/i.test(s),hint:"Compute each full dot for each input; the fine scale saturates at 15.875, and the coarse scale rounds small weights. Check the complete storage, not weight bytes alone.",rows:()=>rows(held),teachBack:"State a falsifiable counterexample, and a measurement plan: device/config, identical input/reference, warmup, synchronize, repeated raw distributions, baseline, units and exact timing boundary."},
+ {label:"Independent: infeasible",question:"Same unseen workload, budget 59 bytes, max error .25. Enter feasible choice (fine/coarse/both/none) and minimum resident bytes among candidates.",check:s=>/^\s*none\s*,\s*64\s*$/i.test(s),hint:"All configurations must include 32 input bytes, 8 output bytes and 16 workspace bytes.",rows:()=>rows({...held,budget:59}),teachBack:"Explain why a negative result is valid; propose a new configuration and a falsifiable test."}
+];
