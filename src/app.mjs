@@ -30,13 +30,13 @@ import {mountSavedReview} from "./saved-version.mjs";
 import {openLearnerWork, workKey} from "./learner-work.mjs";
 import { registerReadingState, savedReadingState, legacyReadingWork, clearLegacyReadingWork, restoreReadingState } from "./experiment-state.mjs";
 import { lessons as coreLessons, modules as coreModules } from "./course.mjs";
-import { masteryLessons, masteryModule, architectureLessons, architectureModule, performanceLessons, performanceModule, aiLessons, aiModule } from "./mastery-catalog.mjs";
-const practiceLessons={...masteryLessons,...architectureLessons,...performanceLessons,...aiLessons};
+import { masteryLessons, masteryModule, architectureLessons, architectureModule, performanceLessons, performanceModule, aiLessons, aiModule, advancedLessons, advancedModule } from "./mastery-catalog.mjs";
+const practiceLessons={...masteryLessons,...architectureLessons,...performanceLessons,...aiLessons,...advancedLessons};
 import {benchmarkRoute,benchmarkScenarios,mountPerformanceModel,performanceContent} from "./mastery-performance.mjs";
 import {isAICalculated,aiContent,aiScenarios,mountAIModel} from "./mastery-ai.mjs";
 import { masteryMarkup, masteryPractical, masteryReference, masteryConsole, mountMastery, admitMastery, masteryNotebook } from "./mastery.mjs";
 const lessons={...coreLessons,...practiceLessons};
-const modules=[...coreModules,masteryModule,architectureModule,performanceModule,aiModule];
+const modules=[...coreModules,masteryModule,architectureModule,performanceModule,aiModule,advancedModule];
 import { diagrams } from "./diagrams.mjs";
 import { mountProgramEditor } from "./editor.mjs";
 import { joinProgram, programExcerpt, splitProgram, standaloneProgram } from "./host-program.mjs";
@@ -56,7 +56,7 @@ syncCourseNav();
 courseNav.addEventListener("toggle", syncCourseNav);
 courseContents.addEventListener('click',event=>{
   const link=event.target.closest('a');
-  if(['mastery-contents-jump','architecture-contents-jump','performance-contents-jump','ai-contents-jump'].includes(link?.id)){
+  if(['mastery-contents-jump','architecture-contents-jump','performance-contents-jump','ai-contents-jump','advanced-contents-jump'].includes(link?.id)){
     event.preventDefault();
     const heading=document.querySelector('#contents-'+link.id.replace('-contents-jump','')+'-title');
     heading.focus({preventScroll:true});
@@ -230,6 +230,7 @@ const sectionID=module=>"section-"+modules.indexOf(module);
 const masterySectionURL=()=> "#course/"+sectionID(masteryModule);
 const architectureSectionURL=()=> "#course/"+sectionID(architectureModule);
 const performanceSectionURL=()=> "#course/"+sectionID(performanceModule);
+const advancedSectionURL=()=> "#course/"+sectionID(advancedModule);
 const aiSectionURL=()=> "#course/"+sectionID(aiModule);
 function updateNav(page) {
   const module = modules.find((part) => part.lessons.includes(page));
@@ -253,14 +254,17 @@ function updateNav(page) {
   document.querySelector("#performance-contents-jump").textContent=`Performance foundations — ${performanceModule.lessons.length} active`;
   document.querySelector("#ai-contents-jump").href=aiSectionURL();
   document.querySelector("#ai-contents-jump").textContent=`AI kernel foundations — ${aiModule.lessons.length} active`;
+  document.querySelector('#advanced-contents-jump').href=advancedSectionURL();
+  document.querySelector('#advanced-contents-jump').textContent=`Advanced performance engineering — ${advancedModule.lessons.length} active`;
+  const focusedAdvanced=document.activeElement?.id==='contents-advanced-title';
   const focusedAI=document.activeElement?.id==="contents-ai-title";
   const focusedPerformance=document.activeElement?.id==="contents-performance-title";
   const focusedMastery=document.activeElement?.id==="contents-mastery-title";
   const focusedArchitecture=document.activeElement?.id==="contents-architecture-title";
   const focusedHref=document.activeElement?.closest("#lesson-nav a")?.getAttribute("href");
   document.querySelector("#lesson-nav").innerHTML = modules.map((module) => `
-    <section class="nav-group" ${module===masteryModule?'id="contents-mastery" aria-labelledby="contents-mastery-title"':module===architectureModule?'id="contents-architecture" aria-labelledby="contents-architecture-title"':module===performanceModule?'id="contents-performance" aria-labelledby="contents-performance-title"':module===aiModule?'id="contents-ai" aria-labelledby="contents-ai-title"':''}>
-      <h2 ${module===masteryModule?'id="contents-mastery-title" tabindex="-1"':module===architectureModule?'id="contents-architecture-title" tabindex="-1"':module===performanceModule?'id="contents-performance-title" tabindex="-1"':module===aiModule?'id="contents-ai-title" tabindex="-1"':''}>${escape(module.title)}</h2>
+    <section class="nav-group" ${module===masteryModule?'id="contents-mastery" aria-labelledby="contents-mastery-title"':module===architectureModule?'id="contents-architecture" aria-labelledby="contents-architecture-title"':module===performanceModule?'id="contents-performance" aria-labelledby="contents-performance-title"':module===aiModule?'id="contents-ai" aria-labelledby="contents-ai-title"':module===advancedModule?'id="contents-advanced" aria-labelledby="contents-advanced-title"':''}>
+      <h2 ${module===masteryModule?'id="contents-mastery-title" tabindex="-1"':module===architectureModule?'id="contents-architecture-title" tabindex="-1"':module===performanceModule?'id="contents-performance-title" tabindex="-1"':module===aiModule?'id="contents-ai-title" tabindex="-1"':module===advancedModule?'id="contents-advanced-title" tabindex="-1"':''}>${escape(module.title)}</h2>
       <ul>${module.lessons.map((slug) => `
         <li><a class="lesson-link" href="${lessonURL(slug)}" ${page === slug ? 'aria-current="page"' : ""}>
           <span class="lesson-index">${number(slug)}</span>
@@ -270,6 +274,7 @@ function updateNav(page) {
       </ul>
     </section>`).join("");
   if(focusedMastery)document.querySelector('#contents-mastery-title')?.focus({preventScroll:true});
+  if(focusedAdvanced)document.querySelector('#contents-advanced-title')?.focus({preventScroll:true});
   if(focusedAI)document.querySelector('#contents-ai-title')?.focus({preventScroll:true});
   if(focusedPerformance)document.querySelector('#contents-performance-title')?.focus({preventScroll:true});
   if(focusedArchitecture)document.querySelector('#contents-architecture-title')?.focus({preventScroll:true});
@@ -282,7 +287,7 @@ function showCourse() {
     <div class="course-home-opening"><div class="course-home-copy">
     <h1>CUDA Python Lab</h1>
     <p class="lead">Learn GPU programming with CUDA Python. Run supported complete programs with GPGPU-Sim in the browser; explore clearly labelled calculations where browser execution is unavailable.</p>
-    <p><a id="mastery-outline-jump" class="button" href="${masterySectionURL()}">Jump to mastery labs (${masteryModule.lessons.length} active)</a> <a id="architecture-outline-jump" class="button" href="${architectureSectionURL()}">Jump to architecture foundations (${architectureModule.lessons.length} active)</a> <a id="performance-outline-jump" class="button" href="${performanceSectionURL()}">Jump to performance foundations (${performanceModule.lessons.length} active)</a> <a id="ai-outline-jump" class="button" href="${aiSectionURL()}">Jump to AI kernel foundations (${aiModule.lessons.length} active)</a></p>
+    <p><a id="mastery-outline-jump" class="button" href="${masterySectionURL()}">Jump to mastery labs (${masteryModule.lessons.length} active)</a> <a id="architecture-outline-jump" class="button" href="${architectureSectionURL()}">Jump to architecture foundations (${architectureModule.lessons.length} active)</a> <a id="performance-outline-jump" class="button" href="${performanceSectionURL()}">Jump to performance foundations (${performanceModule.lessons.length} active)</a> <a id="ai-outline-jump" class="button" href="${aiSectionURL()}">Jump to AI kernel foundations (${aiModule.lessons.length} active)</a> <a id="advanced-outline-jump" class="button" href="${advancedSectionURL()}">Jump to advanced performance (${advancedModule.lessons.length} active)</a></p>
     <section class="reading course-start">
       <h2>Before you start</h2>
       <p>You’ll need to know how to read Python functions, loops, and array indices. The browser simulator needs no GPU or installation. For optional hardware experiments, use an NVIDIA GPU with Jupyter or a hosted GPU runtime such as Google Colab. Diagrams and recordings show how CUDA maps your code to hardware.</p>
@@ -442,7 +447,7 @@ function showCalculatedLesson(slug) {
     <section class="lesson-completion" aria-label="Lesson completion"><label class="completion-label"><input type="checkbox" id="complete" aria-describedby="completion-note" ${state.completed[slug]?'checked':''}> Mark reading complete</label><p id="completion-note" role="status"></p></section>
     <nav class="lesson-footer" aria-label="Lesson sequence">
       <a class="lesson-card" href="${lessonURL(order[index-1])}"><span class="lesson-direction">← Previous lesson</span><strong>${escape(lessons[order[index-1]].title)}</strong></a>
-      <a class="lesson-card lesson-next" href="${lessonURL(order[index+1])}"><span class="lesson-direction">Next lesson →</span><strong>${escape(lessons[order[index+1]].title)}</strong></a>
+      ${order[index+1]?`<a class="lesson-card lesson-next" href="${lessonURL(order[index+1])}"><span class="lesson-direction">Next lesson →</span><strong>${escape(lessons[order[index+1]].title)}</strong></a>`:'<a class="lesson-card lesson-next" href="#course">Course outline</a>'}
     </nav></article>`;
   const find=id=>main.querySelector('#'+id),root=find('architecture-model');
   if(ai)mountAIModel(slug,root);else mountPerformanceModel(slug,root);
@@ -492,7 +497,7 @@ function showLesson(slug) {
   const syncDebug = slug === 'sync-debug';
   const fusion = slug === 'fusion';
   const mastery = Boolean(practiceLessons[slug]);
-  const cooperative = slug==='mastery-hierarchical-reduction'||slug==='mastery-stable-compaction'||Boolean(architectureLessons[slug]||performanceLessons[slug]||aiLessons[slug]);
+  const cooperative = slug==='mastery-hierarchical-reduction'||slug==='mastery-stable-compaction'||Boolean(architectureLessons[slug]||performanceLessons[slug]||aiLessons[slug]||advancedLessons[slug]);
   const compactExperiment = mastery || reduction || histogram || scan || tiled || matmul || softmax || gather || stencil || precision || syncDebug || fusion;
   const localPrediction = divergence || compactExperiment;
   const mapped = vectorAdd || gridStride;

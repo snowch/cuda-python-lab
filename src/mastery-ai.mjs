@@ -1,3 +1,4 @@
+import {advancedContent,isAdvanced,isAdvancedCalculated,advancedScenarios,admitAdvanced,compareAdvanced,mountAdvancedModel} from './mastery-advanced.mjs';
 import {chapters,cases,capability,program,blankProgram,expected,mountModel,close} from './ai-model.mjs';
 import mma from './ai-mma.mjs';
 import gemm from './ai-gemm.mjs';
@@ -7,15 +8,16 @@ import routing from './ai-routing.mjs';
 const specs=[mma,gemm,attention,kv,routing];
 const route=lab=>'mastery-'+lab;
 const resolvePrereq=p=>['matmul','softmax','scan'].includes(p)?p:p.startsWith('mastery-')?p:route(p);
-export const aiContent=Object.fromEntries(specs.map(s=>{
+const baseAIContent=Object.fromEntries(specs.map(s=>{
  const c=chapters[s.lab];
  return [route(s.lab),{...s,prereqs:c.prerequisite.map(p=>[resolvePrereq(p),p.replace(/^mastery-/,'').replaceAll('-',' ')]),model:'<p>The steps below are calculations. Compare the named worked or guided scenario with the corresponding program; changing dimensions in the model does not change the editor.</p><div id="architecture-model"></div>'}];
 }));
+export const aiContent={...baseAIContent,...advancedContent};
 export const isAI=slug=>Object.hasOwn(aiContent,slug);
-export const isAICalculated=slug=>isAI(slug)&&capability[aiContent[slug].lab]==='calculated-only';
+export const isAICalculated=slug=>isAdvanced(slug)?isAdvancedCalculated(slug):isAI(slug)&&capability[aiContent[slug].lab]==='calculated-only';
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 export const aiArrays=slug=>slug==='mastery-routing'?['out','counts','starts']:['out'];
-export const aiMatrix=slug=>slug==='mastery-mma'||slug==='mastery-gemm';
+export const aiMatrix=slug=>slug==='mastery-mma'||slug==='mastery-gemm'||slug==='mastery-buffer-lifetimes';
 const canonical=f=>program({...f,counterexample:false});
 const one=(kernel,blocks)=>({kernel,grid:[blocks,1,1],block:[8,1,1]});
 export function aiLaunches(f){
@@ -39,6 +41,7 @@ export function distinctAI(f){
 }
 function bodyMatches(a,b){return a[0]===b[0]&&a[2]===b[2]&&lines(a[1])===lines(b[1]);}
 export function admitAI(slug,fixture,source){
+ if(isAdvanced(slug))return admitAdvanced(slug,fixture,source);
  const spec=aiContent[slug],current=split(source);
  if(!spec||isAICalculated(slug)||!current||fixture.lab!==spec.lab)return {error:'This route has no supported browser execution or the prescribed source markers are missing.'};
  const fixed=cases.find(f=>f.lab===spec.lab&&f.id===fixture.id);
@@ -54,6 +57,7 @@ export function admitAI(slug,fixture,source){
  return {error:'Keep imports, fixed arrays, auxiliary kernels, signature and host. Use the exact bounded guarded body or named guided edit in the practice recipes.'};
 }
 export function compareAI(fields,oracle,slug){
+ if(isAdvanced(slug))return compareAdvanced(fields,oracle);
  if(!same(Object.keys(fields).sort(),Object.keys(oracle).sort()))return 'Missing or unexpected Console fields.';
  for(const name of aiArrays(slug)){
   const shape=name==='out'?'shape':name+'_shape',dtype=name==='out'?'dtype':name+'_dtype';
@@ -63,7 +67,7 @@ export function compareAI(fields,oracle,slug){
  return '';
 }
 export function buildAICatalog(){
- return Object.fromEntries(Object.entries(aiContent).map(([slug,s])=>{
+ return Object.fromEntries(Object.entries(baseAIContent).map(([slug,s])=>{
  const c=chapters[s.lab],conceptual=isAICalculated(slug);
  const fixtures=cases.filter(f=>f.lab===s.lab);
  const labels=s.labels||{};
@@ -73,7 +77,7 @@ export function buildAICatalog(){
     guided:f.counterexample?program(f):other?program(other):null,oracle:expected(f).oracle,observed:expected(f).observed};})}];
  }));
 }
-export function aiScenarios(slug){return chapters[aiContent[slug].lab].scenarios;}
+export function aiScenarios(slug){return isAdvanced(slug)?advancedScenarios(slug):chapters[aiContent[slug].lab].scenarios;}
 function decorate(root){
  for(const b of root.querySelectorAll('button'))b.classList.add('button');
  root.querySelector('[aria-label="Model case"]').classList.add('architecture-model-choices');
@@ -108,6 +112,7 @@ function labelKV(root,slug){
  render();
 }
 export function mountAIModel(slug,root){
+ if(isAdvanced(slug))return mountAdvancedModel(slug,root);
  const s=aiContent[slug];mountModel(root,s.lab);decorate(root);
  if(slug==='mastery-kv-cache')labelKV(root,slug);
  const buttons=[...root.querySelectorAll('[aria-label="Model case"] button')];

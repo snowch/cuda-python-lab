@@ -37,6 +37,8 @@ export const edits = {
   perfPredicate:['VALUES = [3,0,7,2]','VALUES = [3,1,7,2]'],
   perfPrimitiveMinus:['total = total + values[i]','total = total - values[i]'],
   perfFactor:['out[i] = 2 * values[i] + 1','out[i] = 3 * values[i] + 1'],
+  advancedSumOmit:['out[1] = r + values[4]','out[1] = r'],
+  advancedReuseAdd:['out[i] = 2 * values[i]','out[i] = values[i] + 1'],
   aiMmaC:['C = [[5,1],[2,-3]]','C = [[8,1],[2,-3]]'],
   aiMmaZero:['acc = out[row, col]','acc = 0.0'],
   aiGemmOmit:['        if col+1 < n:\n            out[row,col+1] = right\n',''],
@@ -65,6 +67,14 @@ function phase(step, id, fixture, title, evidence, options = {}) {
 }
 const read = {kind:'reason'};
 export const guides = {
+ 'mastery-instruction-dependencies':[
+ phase(1,'worked','worked','Compare equal-work sums','Compare both output values.',{instruction:'Predict both sums, then Run.'}),
+ phase(2,'negative','safe-negative','Omit one operand','Compare both output values.',{instruction:'Change out[1] = r + values[4] to out[1] = r. Predict and Run.',after:['advancedSumOmit'],anchor:'out[1] ='}),
+ phase(3,'held','held-out','Independent sums','Compare both output values.',{instruction:'Fill both guarded sum forms in the blank kernel.'})],
+ 'mastery-buffer-lifetimes':[
+ phase(1,'worked','worked','Reuse the output after a copy','Compare both snapshots.',{instruction:'Predict both snapshots, then Run.'}),
+ phase(2,'negative','safe-negative','Change the transform','Compare every snapshot value.',{instruction:'Change out[i] = 2 * values[i] to out[i] = values[i] + 1. Predict and Run.',after:['advancedReuseAdd'],anchor:'out[i] ='}),
+ phase(3,'held','held-out','Independent transform','Compare both snapshots.',{instruction:'Fill the blank guarded doubling kernel.'})],
   'mastery-mma':[
     phase(1,'worked','worked','Accumulate from C','Compare every D cell.',{instruction:'Predict every D cell from C and the K products, then Run.'}),
     phase(2,'change','worked','Change one C cell','Only D[0,0] changes.',{instruction:'Change C[0][0] from 5 to 8. Predict and Run.',after:['aiMmaC'],anchor:'C ='}),
