@@ -1,0 +1,1000 @@
+{
+  "classification": "Actual connector V8 execution of fetched model and oracle source bodies, only top-level export tokens removed. Not Node test runner or Chromium/WASM. First harness syntax probe failed on import.meta in a non-module evaluator; subsequent parse probe substitutes import.meta.url and removes import/export declarations. No harness execution.",
+  "testedCommit": "2b526748735d34bf06ef58435bad55e656b0e537",
+  "base": "6752190135fdb2f0986ad223361f7161dd88de8e",
+  "gitBlobSHA1": {
+    "instructions.mjs": "f01119a5d4174fd4e33a527e0f7115f9d01f006c",
+    "atomic-ordering.mjs": "1b4adc0a8abe1909d9855edd198f8d8dde4489b1",
+    "lifetimes.mjs": "f8fa844033774832a6bc144b4f552dcc146d8bec",
+    "graphs.mjs": "3d8c5d6888d3ee1416c023d04f6b5708e222e2fd",
+    "oracle-checks.mjs": "68c518343f6c0d0e550d166d21b1b2db6507573c",
+    "chapters.mjs": "8f09d725ffe885b4dd38a0df619fcbf8fd77aa8b",
+    "browser.test.mjs": "98685c3a00ac910adc64925c021698e41f14d9f1",
+    "model-ui.test.mjs": "8403b530eef484aa398070e1429704e3db7764ab",
+    "model.test.mjs": "690596a080bb3be054ec8fdd23d3f77375288546"
+  },
+  "records": [
+    {
+      "name": "serial exclusive endpoint and all issued cycles",
+      "status": "pass"
+    },
+    {
+      "name": "equal-work balanced dependency chain",
+      "status": "pass"
+    },
+    {
+      "name": "held DAG resource contention and readiness",
+      "status": "pass"
+    },
+    {
+      "name": "scheduler rejects cycles and invalid resource, accepts exact-bound finish",
+      "status": "pass"
+    },
+    {
+      "name": "atomic litmus: both matching scopes and memory orders",
+      "status": "pass"
+    },
+    {
+      "name": "mismatched scope never classified as defined outcome",
+      "status": "pass"
+    },
+    {
+      "name": "disjoint and overlapping bytes including equal-tick free",
+      "status": "pass"
+    },
+    {
+      "name": "cross-stream alias repair and missing allocation wait",
+      "status": "pass"
+    },
+    {
+      "name": "lifetime cycles and time contradictions rejected",
+      "status": "pass"
+    },
+    {
+      "name": "graph costs, setup and equal-cost threshold",
+      "status": "pass"
+    },
+    {
+      "name": "graph held-out fork/join and invalid dependency",
+      "status": "pass"
+    },
+    {
+      "name": "independent scalar full results and safe negative",
+      "status": "pass"
+    },
+    {
+      "name": "blank changes only kernel body; input domains bounded",
+      "status": "pass"
+    },
+    {
+      "name": "all scenario traces are nonempty; held-out wrong answer remains gated",
+      "status": "pass"
+    }
+  ],
+  "syntax": [
+    {
+      "name": "chapters.mjs",
+      "status": "parsed after ESM-only constructs substituted"
+    },
+    {
+      "name": "browser.test.mjs",
+      "status": "parsed after ESM-only constructs substituted"
+    },
+    {
+      "name": "model-ui.test.mjs",
+      "status": "parsed after ESM-only constructs substituted"
+    },
+    {
+      "name": "model.test.mjs",
+      "status": "parsed after ESM-only constructs substituted"
+    }
+  ],
+  "scenarios": {
+    "instructions": [
+      {
+        "label": "Serial chain",
+        "rows": [
+          {
+            "Tick": 0,
+            "Ready": "A",
+            "Issued": "A",
+            "Waiting": "B (operand), C (operand), D (operand)",
+            "Completed": "None",
+            "Arithmetic": "A=1+2; B=A+3; C=B+4; D=C+5",
+            "CPU sum": 15
+          },
+          {
+            "Tick": 1,
+            "Ready": "None",
+            "Issued": "None",
+            "Waiting": "B (operand), C (operand), D (operand)",
+            "Completed": "None",
+            "Arithmetic": "A=1+2; B=A+3; C=B+4; D=C+5",
+            "CPU sum": 15
+          },
+          {
+            "Tick": 2,
+            "Ready": "None",
+            "Issued": "None",
+            "Waiting": "B (operand), C (operand), D (operand)",
+            "Completed": "None",
+            "Arithmetic": "A=1+2; B=A+3; C=B+4; D=C+5",
+            "CPU sum": 15
+          },
+          {
+            "Tick": 3,
+            "Ready": "B",
+            "Issued": "B",
+            "Waiting": "C (operand), D (operand)",
+            "Completed": "A",
+            "Arithmetic": "A=1+2; B=A+3; C=B+4; D=C+5",
+            "CPU sum": 15
+          },
+          {
+            "Tick": 4,
+            "Ready": "None",
+            "Issued": "None",
+            "Waiting": "C (operand), D (operand)",
+            "Completed": "A",
+            "Arithmetic": "A=1+2; B=A+3; C=B+4; D=C+5",
+            "CPU sum": 15
+          },
+          {
+            "Tick": 5,
+            "Ready": "None",
+            "Issued": "None",
+            "Waiting": "C (operand), D (operand)",
+            "Completed": "A",
+            "Arithmetic": "A=1+2; B=A+3; C=B+4; D=C+5",
+            "CPU sum": 15
+          },
+          {
+            "Tick": 6,
+            "Ready": "C",
+            "Issued": "C",
+            "Waiting": "D (operand)",
+            "Completed": "A, B",
+            "Arithmetic": "A=1+2; B=A+3; C=B+4; D=C+5",
+            "CPU sum": 15
+          },
+          {
+            "Tick": 7,
+            "Ready": "None",
+            "Issued": "None",
+            "Waiting": "D (operand)",
+            "Completed": "A, B",
+            "Arithmetic": "A=1+2; B=A+3; C=B+4; D=C+5",
+            "CPU sum": 15
+          },
+          {
+            "Tick": 8,
+            "Ready": "None",
+            "Issued": "None",
+            "Waiting": "D (operand)",
+            "Completed": "A, B",
+            "Arithmetic": "A=1+2; B=A+3; C=B+4; D=C+5",
+            "CPU sum": 15
+          },
+          {
+            "Tick": 9,
+            "Ready": "D",
+            "Issued": "D",
+            "Waiting": "None",
+            "Completed": "A, B, C",
+            "Arithmetic": "A=1+2; B=A+3; C=B+4; D=C+5",
+            "CPU sum": 15
+          },
+          {
+            "Tick": 10,
+            "Ready": "None",
+            "Issued": "None",
+            "Waiting": "None",
+            "Completed": "A, B, C",
+            "Arithmetic": "A=1+2; B=A+3; C=B+4; D=C+5",
+            "CPU sum": 15
+          },
+          {
+            "Tick": 11,
+            "Ready": "None",
+            "Issued": "None",
+            "Waiting": "None",
+            "Completed": "A, B, C",
+            "Arithmetic": "A=1+2; B=A+3; C=B+4; D=C+5",
+            "CPU sum": 15
+          },
+          {
+            "Tick": 12,
+            "Ready": "None",
+            "Issued": "None",
+            "Waiting": "None",
+            "Completed": "A, B, C, D",
+            "Finish tick": 12,
+            "Arithmetic": "A=1+2; B=A+3; C=B+4; D=C+5",
+            "CPU sum": 15
+          }
+        ]
+      },
+      {
+        "label": "Independent operands",
+        "rows": [
+          {
+            "Tick": 0,
+            "Ready": "A, B",
+            "Issued": "A",
+            "Waiting": "B (issue limit), C (operand), D (operand)",
+            "Completed": "None",
+            "Arithmetic": "A=1+2; B=3+4; C=A+B; D=C+5",
+            "CPU sum": 15
+          },
+          {
+            "Tick": 1,
+            "Ready": "B",
+            "Issued": "B",
+            "Waiting": "C (operand), D (operand)",
+            "Completed": "None",
+            "Arithmetic": "A=1+2; B=3+4; C=A+B; D=C+5",
+            "CPU sum": 15
+          },
+          {
+            "Tick": 2,
+            "Ready": "None",
+            "Issued": "None",
+            "Waiting": "C (operand), D (operand)",
+            "Completed": "None",
+            "Arithmetic": "A=1+2; B=3+4; C=A+B; D=C+5",
+            "CPU sum": 15
+          },
+          {
+            "Tick": 3,
+            "Ready": "None",
+            "Issued": "None",
+            "Waiting": "C (operand), D (operand)",
+            "Completed": "A",
+            "Arithmetic": "A=1+2; B=3+4; C=A+B; D=C+5",
+            "CPU sum": 15
+          },
+          {
+            "Tick": 4,
+            "Ready": "C",
+            "Issued": "C",
+            "Waiting": "D (operand)",
+            "Completed": "A, B",
+            "Arithmetic": "A=1+2; B=3+4; C=A+B; D=C+5",
+            "CPU sum": 15
+          },
+          {
+            "Tick": 5,
+            "Ready": "None",
+            "Issued": "None",
+            "Waiting": "D (operand)",
+            "Completed": "A, B",
+            "Arithmetic": "A=1+2; B=3+4; C=A+B; D=C+5",
+            "CPU sum": 15
+          },
+          {
+            "Tick": 6,
+            "Ready": "None",
+            "Issued": "None",
+            "Waiting": "D (operand)",
+            "Completed": "A, B",
+            "Arithmetic": "A=1+2; B=3+4; C=A+B; D=C+5",
+            "CPU sum": 15
+          },
+          {
+            "Tick": 7,
+            "Ready": "D",
+            "Issued": "D",
+            "Waiting": "None",
+            "Completed": "A, B, C",
+            "Arithmetic": "A=1+2; B=3+4; C=A+B; D=C+5",
+            "CPU sum": 15
+          },
+          {
+            "Tick": 8,
+            "Ready": "None",
+            "Issued": "None",
+            "Waiting": "None",
+            "Completed": "A, B, C",
+            "Arithmetic": "A=1+2; B=3+4; C=A+B; D=C+5",
+            "CPU sum": 15
+          },
+          {
+            "Tick": 9,
+            "Ready": "None",
+            "Issued": "None",
+            "Waiting": "None",
+            "Completed": "A, B, C",
+            "Arithmetic": "A=1+2; B=3+4; C=A+B; D=C+5",
+            "CPU sum": 15
+          },
+          {
+            "Tick": 10,
+            "Ready": "None",
+            "Issued": "None",
+            "Waiting": "None",
+            "Completed": "A, B, C, D",
+            "Finish tick": 10,
+            "Arithmetic": "A=1+2; B=3+4; C=A+B; D=C+5",
+            "CPU sum": 15
+          }
+        ]
+      },
+      {
+        "label": "Held out",
+        "rows": [
+          {
+            "Tick": 0,
+            "Ready": "A, B, C",
+            "Issued": "A, C",
+            "Waiting": "B (issue limit), D (operand), E (operand)",
+            "Completed": "None"
+          },
+          {
+            "Tick": 1,
+            "Ready": "B",
+            "Issued": "B",
+            "Waiting": "D (operand), E (operand)",
+            "Completed": "None"
+          },
+          {
+            "Tick": 2,
+            "Ready": "None",
+            "Issued": "None",
+            "Waiting": "D (operand), E (operand)",
+            "Completed": "A"
+          },
+          {
+            "Tick": 3,
+            "Ready": "D, E",
+            "Issued": "D",
+            "Waiting": "E (issue limit)",
+            "Completed": "A, B, C"
+          },
+          {
+            "Tick": 4,
+            "Ready": "E",
+            "Issued": "E",
+            "Waiting": "None",
+            "Completed": "A, B, C, D"
+          },
+          {
+            "Tick": 5,
+            "Ready": "None",
+            "Issued": "None",
+            "Waiting": "None",
+            "Completed": "A, B, C, D"
+          },
+          {
+            "Tick": 6,
+            "Ready": "None",
+            "Issued": "None",
+            "Waiting": "None",
+            "Completed": "A, B, C, D, E",
+            "Finish tick": 6
+          }
+        ]
+      }
+    ],
+    "atomic": [
+      {
+        "label": "Release and acquire",
+        "rows": [
+          {
+            "Step": "Program order",
+            "Writer": "P.store(42, relaxed), then F.store(1, release)",
+            "Reader": "F.load(acquire), if 1 then P.load(relaxed)"
+          },
+          {
+            "Step": "F reads 0",
+            "Result": "P not read",
+            "Reason": "No publication observed"
+          },
+          {
+            "Step": "F reads 1",
+            "Synchronizes-with": "F store to F load",
+            "Happens-before P store to P load": "Yes"
+          },
+          {
+            "Step": "Allowed abstract outcomes",
+            "Result": "F=0, P skipped; F=1, P=42",
+            "Reason": "P store happens before P load; no other write"
+          }
+        ]
+      },
+      {
+        "label": "Relaxed flag",
+        "rows": [
+          {
+            "Step": "Program order",
+            "Writer": "P.store(42, relaxed), then F.store(1, relaxed)",
+            "Reader": "F.load(relaxed), if 1 then P.load(relaxed)"
+          },
+          {
+            "Step": "F reads 0",
+            "Result": "P not read",
+            "Reason": "No publication observed"
+          },
+          {
+            "Step": "F reads 1",
+            "Synchronizes-with": "None",
+            "Happens-before P store to P load": "Not established"
+          },
+          {
+            "Step": "Allowed abstract outcomes",
+            "Result": "F=0, P skipped; F=1, P=0 or 42",
+            "Reason": "Atomic payload makes the stale read defined; no cross-location publication guarantee"
+          }
+        ]
+      },
+      {
+        "label": "Block scope mismatch",
+        "rows": [
+          {
+            "Step": "Scope check",
+            "Result": "Invalid: conflicting accesses are not atomic with respect to both threads. No defined outcome."
+          }
+        ]
+      },
+      {
+        "label": "Held out",
+        "rows": [
+          {
+            "Step": "Program order",
+            "Writer": "P.store(42, relaxed), then F.store(1, release)",
+            "Reader": "F.load(acquire), if 1 then P.load(relaxed)"
+          },
+          {
+            "Step": "F reads 0",
+            "Result": "P not read",
+            "Reason": "No publication observed"
+          },
+          {
+            "Step": "F reads 1",
+            "Synchronizes-with": "F store to F load",
+            "Happens-before P store to P load": "Yes"
+          },
+          {
+            "Step": "Allowed abstract outcomes",
+            "Result": "F=0, P skipped; F=1, P=42",
+            "Reason": "P store happens before P load; no other write"
+          },
+          {
+            "Step": "Program order",
+            "Writer": "P.store(42, relaxed), then F.store(1, relaxed)",
+            "Reader": "F.load(relaxed), if 1 then P.load(relaxed)"
+          },
+          {
+            "Step": "F reads 0",
+            "Result": "P not read",
+            "Reason": "No publication observed"
+          },
+          {
+            "Step": "F reads 1",
+            "Synchronizes-with": "None",
+            "Happens-before P store to P load": "Not established"
+          },
+          {
+            "Step": "Allowed abstract outcomes",
+            "Result": "F=0, P skipped; F=1, P=0 or 42",
+            "Reason": "Atomic payload makes the stale read defined; no cross-location publication guarantee"
+          }
+        ]
+      }
+    ],
+    "lifetimes": [
+      {
+        "label": "Disjoint 4 KiB buffers",
+        "rows": [
+          {
+            "Tick": 0,
+            "Live allocations": "A",
+            "Live bytes": 4096,
+            "Peak so far": 4096
+          },
+          {
+            "Tick": 3,
+            "Live allocations": "B",
+            "Live bytes": 4096,
+            "Peak so far": 4096
+          },
+          {
+            "Tick": 5,
+            "Live allocations": "None",
+            "Live bytes": 0,
+            "Peak so far": 4096
+          },
+          {
+            "Peak live logical bytes": 4096,
+            "Total requested bytes": 8192,
+            "Reserved pool bytes": "Unknown",
+            "Copy bytes": "Not modelled"
+          }
+        ]
+      },
+      {
+        "label": "Overlap",
+        "rows": [
+          {
+            "Tick": 0,
+            "Live allocations": "A",
+            "Live bytes": 4096,
+            "Peak so far": 4096
+          },
+          {
+            "Tick": 1,
+            "Live allocations": "A, B",
+            "Live bytes": 8192,
+            "Peak so far": 8192
+          },
+          {
+            "Tick": 3,
+            "Live allocations": "B",
+            "Live bytes": 4096,
+            "Peak so far": 8192
+          },
+          {
+            "Tick": 5,
+            "Live allocations": "None",
+            "Live bytes": 0,
+            "Peak so far": 8192
+          },
+          {
+            "Peak live logical bytes": 8192,
+            "Total requested bytes": 8192,
+            "Reserved pool bytes": "Unknown",
+            "Copy bytes": "Not modelled"
+          }
+        ]
+      },
+      {
+        "label": "Missing last-consumer wait",
+        "rows": [
+          {
+            "Status": "Unsafe lifetime",
+            "Reason": "A: A.view use u not ordered before free"
+          }
+        ]
+      },
+      {
+        "label": "Held out",
+        "rows": [
+          {
+            "Status": "Unsafe lifetime",
+            "Reason": "X: X.view use copy not ordered before free"
+          },
+          {
+            "Tick": 0,
+            "Live allocations": "X",
+            "Live bytes": 2048,
+            "Peak so far": 2048
+          },
+          {
+            "Tick": 3,
+            "Live allocations": "X, Y",
+            "Live bytes": 6144,
+            "Peak so far": 6144
+          },
+          {
+            "Tick": 5,
+            "Live allocations": "Y",
+            "Live bytes": 4096,
+            "Peak so far": 6144
+          },
+          {
+            "Tick": 6,
+            "Live allocations": "None",
+            "Live bytes": 0,
+            "Peak so far": 6144
+          },
+          {
+            "Peak live logical bytes": 6144,
+            "Total requested bytes": 6144,
+            "Reserved pool bytes": "Unknown",
+            "Copy bytes": "Not modelled"
+          }
+        ]
+      }
+    ],
+    "graphs": [
+      {
+        "label": "Four repeats",
+        "rows": [
+          {
+            "One repetition order": "Copy in → Kernel → Copy out",
+            "Device operations (both)": 12,
+            "Setup cost units": 12
+          },
+          {
+            "Individual submissions": 12,
+            "Graph replay submissions (setup excluded)": 4,
+            "Individual cost units": 24,
+            "Graph cost units": 20
+          },
+          {
+            "First strict win repetition": 4,
+            "Decision at selected repeats": "Graph",
+            "Arithmetic and copies": "Unchanged"
+          }
+        ]
+      },
+      {
+        "label": "Three repeats",
+        "rows": [
+          {
+            "One repetition order": "Copy in → Kernel → Copy out",
+            "Device operations (both)": 9,
+            "Setup cost units": 12
+          },
+          {
+            "Individual submissions": 9,
+            "Graph replay submissions (setup excluded)": 3,
+            "Individual cost units": 18,
+            "Graph cost units": 18
+          },
+          {
+            "First strict win repetition": 4,
+            "Decision at selected repeats": "Tie",
+            "Arithmetic and copies": "Unchanged"
+          }
+        ]
+      },
+      {
+        "label": "Higher setup",
+        "rows": [
+          {
+            "One repetition order": "Copy in → Kernel → Copy out",
+            "Device operations (both)": 12,
+            "Setup cost units": 20
+          },
+          {
+            "Individual submissions": 12,
+            "Graph replay submissions (setup excluded)": 4,
+            "Individual cost units": 24,
+            "Graph cost units": 28
+          },
+          {
+            "First strict win repetition": 6,
+            "Decision at selected repeats": "Individual",
+            "Arithmetic and copies": "Unchanged"
+          }
+        ]
+      },
+      {
+        "label": "No break-even",
+        "rows": [
+          {
+            "One repetition order": "Copy in → Kernel → Copy out",
+            "Device operations (both)": 300,
+            "Setup cost units": 12
+          },
+          {
+            "Individual submissions": 300,
+            "Graph replay submissions (setup excluded)": 100,
+            "Individual cost units": 600,
+            "Graph cost units": 612
+          },
+          {
+            "First strict win repetition": "Never",
+            "Decision at selected repeats": "Individual",
+            "Arithmetic and copies": "Unchanged"
+          }
+        ]
+      },
+      {
+        "label": "Invalid dependency",
+        "rows": [
+          {
+            "Status": "Rejected",
+            "Reason": "cyclic graph"
+          }
+        ]
+      },
+      {
+        "label": "Held out",
+        "rows": [
+          {
+            "One repetition order": "H → A → B → C",
+            "Device operations (both)": 12,
+            "Setup cost units": 30
+          },
+          {
+            "Individual submissions": 12,
+            "Graph replay submissions (setup excluded)": 3,
+            "Individual cost units": 36,
+            "Graph cost units": 42
+          },
+          {
+            "First strict win repetition": 4,
+            "Decision at selected repeats": "Individual",
+            "Arithmetic and copies": "Unchanged"
+          }
+        ]
+      }
+    ]
+  },
+  "scalarFixtureExpectations": {
+    "instructions": [
+      {
+        "fixture": {
+          "id": "worked",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "oracle": {
+          "out": [
+            15,
+            15
+          ],
+          "shape": [
+            2
+          ],
+          "dtype": "int32"
+        },
+        "observed": {
+          "out": [
+            15,
+            15
+          ],
+          "shape": [
+            2
+          ],
+          "dtype": "int32"
+        }
+      },
+      {
+        "fixture": {
+          "id": "safe-negative",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "wrong": true
+        },
+        "oracle": {
+          "out": [
+            15,
+            15
+          ],
+          "shape": [
+            2
+          ],
+          "dtype": "int32"
+        },
+        "observed": {
+          "out": [
+            15,
+            10
+          ],
+          "shape": [
+            2
+          ],
+          "dtype": "int32"
+        }
+      },
+      {
+        "fixture": {
+          "id": "held-out",
+          "values": [
+            5,
+            -1,
+            3,
+            2,
+            4
+          ]
+        },
+        "oracle": {
+          "out": [
+            13,
+            13
+          ],
+          "shape": [
+            2
+          ],
+          "dtype": "int32"
+        },
+        "observed": {
+          "out": [
+            13,
+            13
+          ],
+          "shape": [
+            2
+          ],
+          "dtype": "int32"
+        }
+      }
+    ],
+    "lifetimes": [
+      {
+        "fixture": {
+          "id": "worked",
+          "a": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "b": [
+            -1,
+            0,
+            5,
+            6
+          ]
+        },
+        "oracle": {
+          "out": [
+            [
+              2,
+              4,
+              6,
+              8
+            ],
+            [
+              -2,
+              0,
+              10,
+              12
+            ]
+          ],
+          "shape": [
+            2,
+            4
+          ],
+          "dtype": "int32"
+        },
+        "observed": {
+          "out": [
+            [
+              2,
+              4,
+              6,
+              8
+            ],
+            [
+              -2,
+              0,
+              10,
+              12
+            ]
+          ],
+          "shape": [
+            2,
+            4
+          ],
+          "dtype": "int32"
+        }
+      },
+      {
+        "fixture": {
+          "id": "safe-negative",
+          "a": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "b": [
+            -1,
+            0,
+            5,
+            6
+          ],
+          "wrong": true
+        },
+        "oracle": {
+          "out": [
+            [
+              2,
+              4,
+              6,
+              8
+            ],
+            [
+              -2,
+              0,
+              10,
+              12
+            ]
+          ],
+          "shape": [
+            2,
+            4
+          ],
+          "dtype": "int32"
+        },
+        "observed": {
+          "out": [
+            [
+              2,
+              3,
+              4,
+              5
+            ],
+            [
+              0,
+              1,
+              6,
+              7
+            ]
+          ],
+          "shape": [
+            2,
+            4
+          ],
+          "dtype": "int32"
+        }
+      },
+      {
+        "fixture": {
+          "id": "held-out",
+          "a": [
+            3,
+            -5,
+            0,
+            11
+          ],
+          "b": [
+            9,
+            2,
+            -4,
+            7
+          ]
+        },
+        "oracle": {
+          "out": [
+            [
+              6,
+              -10,
+              0,
+              22
+            ],
+            [
+              18,
+              4,
+              -8,
+              14
+            ]
+          ],
+          "shape": [
+            2,
+            4
+          ],
+          "dtype": "int32"
+        },
+        "observed": {
+          "out": [
+            [
+              6,
+              -10,
+              0,
+              22
+            ],
+            [
+              18,
+              4,
+              -8,
+              14
+            ]
+          ],
+          "shape": [
+            2,
+            4
+          ],
+          "dtype": "int32"
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "No checkout, node module execution, build, Chromium, actual simulator, native GPU, screenshot or integration claim.",
+    "Model check results are calculated values, not GPU results."
+  ]
+}
