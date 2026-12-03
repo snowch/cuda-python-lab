@@ -85,7 +85,7 @@ function labelKV(root,slug){
  const table=root.querySelector('table[data-model-summary]'),body=table.tBodies[0];
  const render=()=>{
   const i=[...root.querySelectorAll('[aria-label="Model case"] button')].findIndex(b=>b.getAttribute('aria-pressed')==='true');
-  const step=Number(root.querySelector('[role="status"]').textContent.match(/^Step (\d+)/)?.[1]);
+  const step=Number(root.querySelector(':scope > p[role="status"]').textContent.match(/^Step (\d+)/)?.[1]);
   if(i<0||!step)return;
   const data=aiScenarios(slug)[i].rows()[step-1],groups=data['KV head per query'];
   for(const tr of body.rows){
