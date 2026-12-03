@@ -1,0 +1,270 @@
+{
+  "stage": "650ce21263b77f841c8d46a533c4b22d235791a2",
+  "acceptedHistoricalEvidence": "https://github.com/snowch/cuda-python-lab/tree/aa517dc3495e231c3264492be39ef39aee676072/docs/testing/issue-149/final-ui-recheck",
+  "records": [
+    {
+      "slug": "mastery-mma",
+      "id": "worked",
+      "historicalSHA": "6d969931d173d42600d71a8f95abeb682e36d4a384a4c2083d0c493a934b903c",
+      "historicalRun": "f4270208-6d5c-4336-a383-b0ec637dcf7a",
+      "kind": "reference match",
+      "exactStageSourceAcceptedInProduction": true,
+      "learnerStarterSHA": "6d969931d173d42600d71a8f95abeb682e36d4a384a4c2083d0c493a934b903c",
+      "heldOutBlank": false,
+      "currentRuns": [
+        {
+          "runId": "2b93d85e-6bd4-4213-8f3a-fc4d0959d121",
+          "sourceSHA": "6d969931d173d42600d71a8f95abeb682e36d4a384a4c2083d0c493a934b903c",
+          "sameExactSource": true,
+          "label": "prescribed"
+        },
+        {
+          "runId": "7b86a0af-6e9e-4183-960a-8e4b8766752f",
+          "sourceSHA": "03adb94a730ab0944bc9ff2859b46fb357cded36cf2dc1a9f774ba2cfa37d353",
+          "sameExactSource": false,
+          "label": "named-guided-edit"
+        }
+      ]
+    },
+    {
+      "slug": "mastery-mma",
+      "id": "guided",
+      "historicalSHA": "03adb94a730ab0944bc9ff2859b46fb357cded36cf2dc1a9f774ba2cfa37d353",
+      "historicalRun": "c9b25c31-f283-4a08-bdae-9de030003684",
+      "kind": "reference match",
+      "exactStageSourceAcceptedInProduction": true,
+      "learnerStarterSHA": "03adb94a730ab0944bc9ff2859b46fb357cded36cf2dc1a9f774ba2cfa37d353",
+      "heldOutBlank": false,
+      "currentRuns": [
+        {
+          "runId": "09336b91-4de2-4b16-b358-867eb6ec015f",
+          "sourceSHA": "03adb94a730ab0944bc9ff2859b46fb357cded36cf2dc1a9f774ba2cfa37d353",
+          "sameExactSource": true,
+          "label": "prescribed"
+        }
+      ]
+    },
+    {
+      "slug": "mastery-mma",
+      "id": "wrong-c",
+      "historicalSHA": "cc82e70bbac642877380dff2954470425dc9b26fbe352956beffc519c0515650",
+      "historicalRun": "90cce66a-ca15-4fd2-9c26-c99ea1b82650",
+      "kind": "safe counterexample",
+      "exactStageSourceAcceptedInProduction": true,
+      "learnerStarterSHA": "6d969931d173d42600d71a8f95abeb682e36d4a384a4c2083d0c493a934b903c",
+      "heldOutBlank": false,
+      "currentRuns": [
+        {
+          "runId": "623a9906-5fff-4be1-a930-b3f5bf6165e3",
+          "sourceSHA": "cc82e70bbac642877380dff2954470425dc9b26fbe352956beffc519c0515650",
+          "sameExactSource": true,
+          "label": "prescribed-negative"
+        }
+      ]
+    },
+    {
+      "slug": "mastery-mma",
+      "id": "held-out",
+      "historicalSHA": "d74c5d90010b21dbfe2f243709f885d6f2302c99519f03b3206133e128a189e1",
+      "historicalRun": "96c85972-ff00-45d8-b2b3-05e3150ed3a2",
+      "kind": "reference match",
+      "exactStageSourceAcceptedInProduction": true,
+      "learnerStarterSHA": "d843755907c5935b70bf8145ec5ac89bb4d53cf36e61d85a04fdb5232a383499",
+      "heldOutBlank": true,
+      "currentRuns": [
+        {
+          "runId": "7c5b6c9f-549e-408a-bd1d-06ef023f4b27",
+          "sourceSHA": "d843755907c5935b70bf8145ec5ac89bb4d53cf36e61d85a04fdb5232a383499",
+          "sameExactSource": false,
+          "label": "blank"
+        },
+        {
+          "runId": "c45a5104-8714-448c-aee8-afcb6df9ae2a",
+          "sourceSHA": "ebf8f20ca3f231f809a5eb4e296a92465c7299bf9dfeef593de825d543a1e5ef",
+          "sameExactSource": false,
+          "label": "wrong"
+        },
+        {
+          "runId": "413e0969-b236-4c32-b52a-a8a9312cc715",
+          "sourceSHA": "d56e9ce5f30ab6203326b23b97bac0fd2d0fdf16ca28efff2b05548b73806551",
+          "sameExactSource": false,
+          "label": "distinct-correct"
+        }
+      ]
+    },
+    {
+      "slug": "mastery-gemm",
+      "id": "naive",
+      "historicalSHA": "afee08c4ed9bae47e08d0b9317725a3efc79e6e58875e7b4bbf72fab7b4f080c",
+      "historicalRun": "7a321bb3-31f5-4be5-9bfc-02c5453834a6",
+      "kind": "reference match",
+      "exactStageSourceAcceptedInProduction": true,
+      "learnerStarterSHA": "afee08c4ed9bae47e08d0b9317725a3efc79e6e58875e7b4bbf72fab7b4f080c",
+      "heldOutBlank": false,
+      "currentRuns": [
+        {
+          "runId": "7542a19d-3cba-4ab9-bc60-93323b9eeb5b",
+          "sourceSHA": "afee08c4ed9bae47e08d0b9317725a3efc79e6e58875e7b4bbf72fab7b4f080c",
+          "sameExactSource": true,
+          "label": "prescribed"
+        }
+      ]
+    },
+    {
+      "slug": "mastery-gemm",
+      "id": "paired",
+      "historicalSHA": "e0fe64dac3339a27173735238082253c88b556a71c806b0ffca27c91fc8219a5",
+      "historicalRun": "8658d540-0868-4d36-b9d2-7f88f6fd201c",
+      "kind": "reference match",
+      "exactStageSourceAcceptedInProduction": true,
+      "learnerStarterSHA": "e0fe64dac3339a27173735238082253c88b556a71c806b0ffca27c91fc8219a5",
+      "heldOutBlank": false,
+      "currentRuns": [
+        {
+          "runId": "a08c9bcc-608a-4fb6-940c-d6fbcca29e59",
+          "sourceSHA": "e0fe64dac3339a27173735238082253c88b556a71c806b0ffca27c91fc8219a5",
+          "sameExactSource": true,
+          "label": "prescribed"
+        }
+      ]
+    },
+    {
+      "slug": "mastery-gemm",
+      "id": "wrong-store",
+      "historicalSHA": "2484178fec0255aba7125375917bc1e4a8457f25d0891fed6c871b3be8bf4642",
+      "historicalRun": "6af238d1-448f-4097-adca-5f658b429daa",
+      "kind": "safe counterexample",
+      "exactStageSourceAcceptedInProduction": true,
+      "learnerStarterSHA": "e0fe64dac3339a27173735238082253c88b556a71c806b0ffca27c91fc8219a5",
+      "heldOutBlank": false,
+      "currentRuns": [
+        {
+          "runId": "00cc8804-8bc7-4059-ad2c-08762184847b",
+          "sourceSHA": "2484178fec0255aba7125375917bc1e4a8457f25d0891fed6c871b3be8bf4642",
+          "sameExactSource": true,
+          "label": "prescribed-negative"
+        }
+      ]
+    },
+    {
+      "slug": "mastery-gemm",
+      "id": "held-out",
+      "historicalSHA": "8ed64e30dbca8bb52c96ad9b027319467e2e9ab776f5f94f3c16127f2deb2593",
+      "historicalRun": "4c72fa28-c37d-4dff-824f-203fbc2534f0",
+      "kind": "reference match",
+      "exactStageSourceAcceptedInProduction": true,
+      "learnerStarterSHA": "ab87a779e5543861be9e0f7e7d2921751f8492563c21da3ae65e1d7f60253ecf",
+      "heldOutBlank": true,
+      "currentRuns": [
+        {
+          "runId": "c40a4787-4ff5-4a43-8707-0a1be1d538ae",
+          "sourceSHA": "ab87a779e5543861be9e0f7e7d2921751f8492563c21da3ae65e1d7f60253ecf",
+          "sameExactSource": false,
+          "label": "blank"
+        },
+        {
+          "runId": "bfdbc897-33a1-4451-9746-73953e563859",
+          "sourceSHA": "cd92ae746b66be149e146dcfe11652399caa489ac128043517af2f15ea400beb",
+          "sameExactSource": false,
+          "label": "wrong"
+        },
+        {
+          "runId": "52ae5b40-d301-46b7-ada9-f6935831d7b2",
+          "sourceSHA": "8021398180bd1fcb235a0614e3312292aa6f62c303ab389c708205f0ffb06dcc",
+          "sameExactSource": false,
+          "label": "distinct-correct"
+        }
+      ]
+    },
+    {
+      "slug": "mastery-routing",
+      "id": "worked",
+      "historicalSHA": "58faf5040751dbd4a93c7d89bf1466b64a70333313234620eab83bc6d8414c6f",
+      "historicalRun": "176b4cf5-7262-49c6-ad89-1cfa6d68a50f",
+      "kind": "reference match",
+      "exactStageSourceAcceptedInProduction": true,
+      "learnerStarterSHA": "58faf5040751dbd4a93c7d89bf1466b64a70333313234620eab83bc6d8414c6f",
+      "heldOutBlank": false,
+      "currentRuns": [
+        {
+          "runId": "46643320-0165-4045-bfac-0f8934a57f08",
+          "sourceSHA": "58faf5040751dbd4a93c7d89bf1466b64a70333313234620eab83bc6d8414c6f",
+          "sameExactSource": true,
+          "label": "prescribed"
+        },
+        {
+          "runId": "0edea96d-df64-4d40-8151-b7c018f8ffe0",
+          "sourceSHA": "c4bf468da90b70a651e2ccf670e502a36ddf6f27be720301b0066dff1a0757bb",
+          "sameExactSource": false,
+          "label": "named-guided-edit"
+        }
+      ]
+    },
+    {
+      "slug": "mastery-routing",
+      "id": "guided",
+      "historicalSHA": "c4bf468da90b70a651e2ccf670e502a36ddf6f27be720301b0066dff1a0757bb",
+      "historicalRun": "5820b2bb-8308-42d1-8e1a-cd6bae649ea7",
+      "kind": "reference match",
+      "exactStageSourceAcceptedInProduction": true,
+      "learnerStarterSHA": "c4bf468da90b70a651e2ccf670e502a36ddf6f27be720301b0066dff1a0757bb",
+      "heldOutBlank": false,
+      "currentRuns": [
+        {
+          "runId": "d7429cba-3d09-4fb1-99ff-f79b3f20e211",
+          "sourceSHA": "c4bf468da90b70a651e2ccf670e502a36ddf6f27be720301b0066dff1a0757bb",
+          "sameExactSource": true,
+          "label": "prescribed"
+        }
+      ]
+    },
+    {
+      "slug": "mastery-routing",
+      "id": "wrong-order",
+      "historicalSHA": "08367b70f3d52d9741727ecb8d88e8db21b81bfeb5a99afda1d0c06432de0a87",
+      "historicalRun": "9be28e3a-6e39-4c21-983b-3949ed4a8b28",
+      "kind": "safe counterexample",
+      "exactStageSourceAcceptedInProduction": true,
+      "learnerStarterSHA": "58faf5040751dbd4a93c7d89bf1466b64a70333313234620eab83bc6d8414c6f",
+      "heldOutBlank": false,
+      "currentRuns": [
+        {
+          "runId": "061e90b2-fd45-448e-8fb3-c7bb70cd4ad5",
+          "sourceSHA": "08367b70f3d52d9741727ecb8d88e8db21b81bfeb5a99afda1d0c06432de0a87",
+          "sameExactSource": true,
+          "label": "prescribed-negative"
+        }
+      ]
+    },
+    {
+      "slug": "mastery-routing",
+      "id": "held-out",
+      "historicalSHA": "5f39c980b8ea992f363d1b1225347fd139cf3357c58bccbb0389f5bcaa68bae8",
+      "historicalRun": "85c36a36-e875-4e5e-b613-c039bc9ed3bb",
+      "kind": "reference match",
+      "exactStageSourceAcceptedInProduction": true,
+      "learnerStarterSHA": "06e9ed150f64260520721726b53a0cbd81a1d8a998741ee88361e174bde19b75",
+      "heldOutBlank": true,
+      "currentRuns": [
+        {
+          "runId": "451d64af-7d83-4122-8427-79d032d0f5fc",
+          "sourceSHA": "06e9ed150f64260520721726b53a0cbd81a1d8a998741ee88361e174bde19b75",
+          "sameExactSource": false,
+          "label": "blank"
+        },
+        {
+          "runId": "5829ce55-20a7-4693-b1bf-bf95ab7d9a81",
+          "sourceSHA": "d8bd6ac38f6292757c267ff8814abbd0c676678999358ec9336f9a37d7894733",
+          "sameExactSource": false,
+          "label": "wrong"
+        },
+        {
+          "runId": "eaa8f028-55a3-4d1f-a1ac-281f05a6b98b",
+          "sourceSHA": "8592efee30350f3499f01782b82cf3154af92efb6e1a504f65d1e471a81b5964",
+          "sameExactSource": false,
+          "label": "distinct-correct"
+        }
+      ]
+    }
+  ]
+}

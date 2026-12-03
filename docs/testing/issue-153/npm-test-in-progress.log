@@ -1,0 +1,144 @@
+
+> cuda-python-lab@0.1.0 test
+> npm run build && node --test --test-concurrency=1 --test-timeout=180000 tests/deployment-assets.test.mjs tests/shared-style.test.mjs tests/code-runner.test.mjs tests/offline.test.mjs tests/browser.test.mjs tests/lifecycle.test.mjs tests/learner-work.test.mjs tests/workbench.test.mjs tests/thread-map.test.mjs tests/inspector.test.mjs tests/launch-observation.test.mjs tests/execution-timeline.test.mjs tests/grid-stride.test.mjs tests/first-value-connectors.test.mjs tests/transfer-trace.test.mjs tests/coalescing.test.mjs tests/lesson-interactions.test.mjs tests/divergence.test.mjs tests/reduction.test.mjs tests/histogram.test.mjs tests/scan.test.mjs tests/tiled-transpose.test.mjs tests/matmul.test.mjs tests/softmax.test.mjs tests/gather.test.mjs tests/stencil.test.mjs tests/precision.test.mjs tests/sync-debug.test.mjs tests/lesson-batch-one.test.mjs tests/lesson-batch-two.test.mjs tests/lesson-batch-three.test.mjs tests/lesson-batch-four.test.mjs tests/mastery-pilot.test.mjs tests/mastery-extension.test.mjs tests/mastery-cooperative.test.mjs tests/mastery-cooperative-layout.test.mjs tests/architecture-integration.test.mjs tests/architecture-layout-offline.test.mjs docs/curriculum-expansion/architecture-batch-4/model.test.mjs tests/performance-integration.test.mjs tests/performance-layout-offline.test.mjs docs/curriculum-expansion/performance-batch-5/model.test.mjs tests/ai-integration.test.mjs tests/ai-layout-offline.test.mjs tests/download-recovery.test.mjs tests/download-native-progress.test.mjs tests/download-native-recovery.test.mjs
+
+
+> cuda-python-lab@0.1.0 build
+> node scripts/build.mjs
+
+Built 17 core lessons and 7 independent practice labs and 3 architecture chapters and 5 performance chapters in /workspace/cuda-90/dist/
+IEEE reference: {"inputs":[0,0,1,1.00048828125,1.00146484375,2049,2051,-2049,-2051,65504,5.960464477539063e-8,2.9802322387695312e-8,8.940696716308594e-8,0.000061005353927612305,0.00006103515625],"reference":[0,0,1,1,1.001953125,2048,2052,-2048,-2052,65504,5.960464477539063e-8,0,1.1920928955078125e-7,0.00006103515625,0.00006103515625]}
+Accumulation reference: {"terms":[2049,1,-2048],"reference":[[0,0,0],[2049,2048,2048],[2050,2049,2048],[2,1,0]]}
+Accumulation reference: {"terms":[2048,5.960464477539063e-8,-2048],"reference":[[0,0,0],[2048,2048,2048],[2048,2048,2048],[0,0,0]]}
+Accumulation reference: {"terms":[-2049,-1,2048],"reference":[[0,0,0],[-2049,-2048,-2048],[-2050,-2049,-2048],[-2,-1,0]]}
+Accumulation reference: {"terms":[2051,1,-2048],"reference":[[0,0,0],[2051,2052,2052],[2052,2053,2052],[4,5,4]]}
+warp/chain {"oracle":{"out":[10,2,6],"shape":[3],"dtype":"int32"},"observed":{"out":[10,2,6],"shape":[3],"dtype":"int32"}}
+warp/tree {"oracle":{"out":[10,2,6],"shape":[3],"dtype":"int32"},"observed":{"out":[10,2,6],"shape":[3],"dtype":"int32"}}
+warp/subtract {"oracle":{"out":[10,2,6],"shape":[3],"dtype":"int32"},"observed":{"out":[2,-8,10],"shape":[3],"dtype":"int32"}}
+warp/held-out {"oracle":{"out":[7,0,6,12,3],"shape":[5],"dtype":"int32"},"observed":{"out":[7,0,6,12,3],"shape":[5],"dtype":"int32"}}
+cache/reuse {"oracle":{"out":[1,1,14],"shape":[3],"dtype":"int32"},"observed":{"out":[1,1,14],"shape":[3],"dtype":"int32"}}
+cache/distinct {"oracle":{"out":[1,8,1],"shape":[3],"dtype":"int32"},"observed":{"out":[1,8,1],"shape":[3],"dtype":"int32"}}
+cache/subtract {"oracle":{"out":[1,1,14],"shape":[3],"dtype":"int32"},"observed":{"out":[5,5,0],"shape":[3],"dtype":"int32"}}
+cache/held-out {"oracle":{"out":[7,14,-1,5,9],"shape":[5],"dtype":"int32"},"observed":{"out":[7,14,-1,5,9],"shape":[5],"dtype":"int32"}}
+mixed/original {"oracle":{"out":[0.00048828125,1,3],"shape":[3],"dtype":"float32"},"observed":{"out":[0.00048828125,1,3],"shape":[3],"dtype":"float32"}}
+mixed/cpu-rounded {"oracle":{"out":[0,0,4],"shape":[3],"dtype":"float32"},"observed":{"out":[0,0,4],"shape":[3],"dtype":"float32"}}
+mixed/subtract {"oracle":{"out":[0,0,4],"shape":[3],"dtype":"float32"},"observed":{"out":[2,4096,4100],"shape":[3],"dtype":"float32"}}
+mixed/held-out {"oracle":{"out":[0,0.001953125,0,0,0],"shape":[5],"dtype":"float32"},"observed":{"out":[0,0.001953125,0,0,0],"shape":[5],"dtype":"float32"}}
+✔ warp schedules match manually enumerated issue orders and eligibility (5.053662ms)
+✔ cache mapping, LRU and miss classification match hand-calculated traces (1.873137ms)
+✔ binary16 nearest-even model independently compared with Python struct IEEE e (55.351718ms)
+✔ multi-term accumulator steps match hand-calculated and independent IEEE packing oracles (33.988716ms)
+✔ all exact fixture oracles, safe counterexamples and blank program syntax (25.575206ms)
+✔ register resource bounds and last-use arithmetic, independently enumerated (1.930262ms)
+✔ warp participation, independent bit patterns and source legality (0.619448ms)
+✔ resource queue model, exact hand-scheduled intervals and reuse (0.445515ms)
+✔ cross-stream event dependency, independently enumerated intervals (0.324151ms)
+✔ fair timing comparison rejects unlike boundaries and invalid samples (0.448038ms)
+✔ roofline units, ridge and ceilings from independent arithmetic (0.23104ms)
+✔ all 16 complete functional fixtures, held-out blank source and independent fixed outputs (1.872405ms)
+✔ AI catalog, capability gates, bounded source and assessment (25.995582ms)
+✔ Integrated real executable AI journeys, exact source, full output and launch assessment (54537.160249ms)
+ℹ Browser: 156.0.8078.79
+✔ AI five-chapter actual integrated responsive journeys, model checks and gated affordances (42622.918673ms)
+ℹ Browser: 156.0.8078.79
+✔ AI notes survive reload, gated routes remain non-executable offline, supported actual offline runs (20911.736428ms)
+ℹ Browser: 156.0.8078.79
+✖ AI draft and calculated notes stay independent across tabs and recover after refused save (34778.945659ms)
+ℹ Browser: 156.0.8078.79
+✔ Architecture catalog preserves exact staged domains, independent assessment and guarded admission (6.599681ms)
+✔ 12 prescribed architecture cases and independent blank/wrong/distinct correct run in real WASM (50604.008417ms)
+ℹ Browser: 156.0.8078.79
+✔ Architecture exact draft and prediction survive quota failure, export and retry (4400.363805ms)
+ℹ Browser: 156.0.8078.79
+✔ Integrated architecture models, seven existing mastery links, task jumps and responsive controls (29899.086043ms)
+ℹ Browser: 156.0.8078.79
+✔ Downloaded release opens all new chapters from Contents and runs exact offline programs (27642.419228ms)
+ℹ Browser: 156.0.8078.79
+✖ course location shares the outline row across routes, sizes and themes (5502.100235ms)
+ℹ Browser: 156.0.8078.79
+✔ every case exports a CUDA notebook containing its complete program (17175.562843ms)
+ℹ Browser: 156.0.8078.79
+✔ the full first program is keyboard accessible and edits reach both exports (1779.823499ms)
+ℹ Browser: 156.0.8078.79
+✔ notebook and whole-work backup preserve independent and shared programs (2354.216491ms)
+ℹ Browser: 156.0.8078.79
+✔ case changes preserve the shared kernel and the host draft for each case (2346.8776ms)
+ℹ Browser: 156.0.8078.79
+✔ kernel-only drafts reopen with main and can still be restored (1831.681071ms)
+ℹ Browser: 156.0.8078.79
+✔ architecture walkthroughs play with captions and expose transcripts by keyboard (9497.743321ms)
+ℹ Browser: 156.0.8078.79
+✔ the GPU appendix gives notebook setup, investigations and the occupancy worksheet (1176.727104ms)
+ℹ Browser: 156.0.8078.79
+✔ optional compiler lab exports an MLIR notebook and names the quantities to compare (1477.941541ms)
+ℹ Browser: 156.0.8078.79
+✔ row-major offsets and aligned versus shifted sectors (1.657491ms)
+✔ transpose warp groups with actual block width, pitches and edge guard (0.614735ms)
+✔ complete printed values and original slice match independent CPU oracle (0.739104ms)
+✔ actual output probes and notebook questions distinguish starter, slice, custom and analytical reasoning (20.08308ms)
+✔ accessible model controls, case independence, prediction and real simulator interpretation (14435.551805ms)
+ℹ Browser: 156.0.8078.79
+✔ reuses one worker across clients, while messages/results belong to each current run (6.610927ms)
+✔ idle release counts from completion and never interrupts a running job (0.693149ms)
+✔ explicit stop cancels the owner, ignores late replies and allows a fresh worker (0.391042ms)
+✔ timeout and crashes release memory and next run can start again (0.588461ms)
+✔ a second client cannot replace the busy job, and detaching another client cannot cancel it (0.238701ms)
+✔ manual startup prepares without running code, and compile errors keep the toolchain ready (0.25725ms)
+✔ Compile during manual startup waits, then runs automatically on the same worker (0.337471ms)
+✔ stopping or detaching a queued compile cancels startup without running that code (0.327346ms)
+✔ startup errors reach the queued compile without leaving an editor waiting (0.360165ms)
+✔ default idle policy is thirty minutes and settings keep the last completion as the deadline origin (0.418323ms)
+✔ shortening an expired idle policy releases memory; changing it during a run does not interrupt code (0.182957ms)
+✔ telemetry updates allocation without completing a job; elapsed time includes queued startup and survives memory release (0.350791ms)
+✔ Python program errors keep the toolchain and do not count as completed runs (0.296189ms)
+✔ only infrastructure download failures emit runtime recovery (0.359354ms)
+✔ a worker import failure during startup opens infrastructure recovery (1.503857ms)
+✖ unchanged builds keep compiler and GPU archive bytes stable across build times (3668.44839ms)
+✔ retention verifies prior bytes, keeps a bounded history and rejects corruption (32.989702ms)
+✖ an open lesson runs after deployment; an expired runtime recovers without losing 43 or the prior result (463.175962ms)
+✔ equal signed multisets, all lane memberships, full warps, masks and output values (4.142249ms)
+✔ direct lane selection, source identity, preparation and exact run evidence at tablet width (15735.168881ms)
+ℹ Browser: 156.0.8078.79
+✔ Actual native stalled headers recover with no page progress events, close/reopen and exact-ID retry (59124.682853ms)
+ℹ Chromium 156.0.8078.79
+✔ Actual progressing native video stays active with page progress listeners suppressed (40858.869117ms)
+ℹ Chromium 156.0.8078.79
+✔ Stale missing native job is recovered on reload; cancel/retry uses exact job IDs (7995.509377ms)
+ℹ Chromium 156.0.8078.79
+✔ A vanished persisted job cannot leave an overlapping native download on retry (8204.795213ms)
+ℹ Chromium 156.0.8078.79
+✔ Slow progressing large foreground video is not aborted and reports received versus verified (39627.612305ms)
+ℹ Chromium 156.0.8078.79
+✔ Foreground headers pauses explicitly, retains verified files and resumes (20459.997983ms)
+ℹ Chromium 156.0.8078.79
+✔ Foreground body pauses explicitly, retains verified files and resumes (19879.181746ms)
+ℹ Chromium 156.0.8078.79
+✔ Foreground disconnect pauses explicitly, retains verified files and resumes (4772.796142ms)
+ℹ Chromium 156.0.8078.79
+✔ Foreground hash pauses explicitly, retains verified files and resumes (5521.304778ms)
+ℹ Chromium 156.0.8078.79
+✔ Actual quota refusal preserves verified files and learner work; freeing space enables retry (4534.147271ms)
+ℹ Chromium 156.0.8078.79
+✔ bounded, ordered traces have actual measured intervals, identities and terminal status (6.0948ms)
+✔ real Lesson 2 timeline: cold/warm, launch edit, requests, cache reuse, failures, cancellation and local JSON (26128.562754ms)
+ℹ Browser: 156.0.8078.79
+✔ first-value connectors clear one another, arrowheads, labels and unrelated objects at every stage (7552.159486ms)
+ℹ Browser: 156.0.8078.79
+ℹ 320 light [{"between":["code","data"],"gap":77.26122381202629}]
+ℹ 320 dark [{"between":["code","data"],"gap":77.26122381202629}]
+ℹ 390 light [{"between":["code","data"],"gap":83.8999411071645}]
+ℹ 390 dark [{"between":["code","data"],"gap":83.8999411071645}]
+ℹ 820 light [{"between":["code","data"],"gap":134.64938307367538}]
+ℹ Prior wide route [{"between":["code","data"],"gap":-1.9076037906137184}]
+ℹ 820 dark [{"between":["code","data"],"gap":134.64938307367538}]
+ℹ 1440 light [{"between":["code","data"],"gap":134.64938307367538}]
+ℹ 1440 dark [{"between":["code","data"],"gap":134.64938307367538}]
+✔ gather models the dependent address, output ownership and per-array sector sets (2.471323ms)
+✔ gather prompts distinguish both starters, the exact direct edit and custom Python (3.696868ms)
+✔ gather compares dependencies on a phone and preserves both saved notes across source changes (3010.349127ms)
+ℹ Browser: 156.0.8078.79
+✔ notebook headings and predictions describe all exact grid-stride programs (15.846666ms)
+✔ grid and block-width stride agree with independent modular arithmetic for every thread and element (2.745986ms)
+✔ a simulator array comparison cannot hide a repeated visit or certify another cell (0.455499ms)
+✔ the visit map, preview, shared kernel, prediction and undo agree with the open editor (3068.92021ms)
+ℹ Browser: 156.0.8078.79

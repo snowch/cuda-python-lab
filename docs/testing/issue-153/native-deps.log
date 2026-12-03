@@ -1,0 +1,43 @@
+Collecting numba-cuda-mlir==0.6.0 (from numba-cuda-mlir[cu12]==0.6.0->-r src/gpu/requirements.txt (line 1))
+  Downloading numba_cuda_mlir-0.6.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (4.9 kB)
+Collecting numpy<2.5,>=1.26 (from -r src/gpu/requirements.txt (line 2))
+  Downloading numpy-2.4.6-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting cuda-bindings<14.0.0,>=12.9.1 (from numba-cuda-mlir==0.6.0->numba-cuda-mlir[cu12]==0.6.0->-r src/gpu/requirements.txt (line 1))
+  Downloading cuda_bindings-13.5.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (2.5 kB)
+Collecting cuda-core<2.0.0,>=0.5.1 (from numba-cuda-mlir==0.6.0->numba-cuda-mlir[cu12]==0.6.0->-r src/gpu/requirements.txt (line 1))
+  Downloading cuda_core-1.3.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Collecting cuda-bindings<14.0.0,>=12.9.1 (from numba-cuda-mlir==0.6.0->numba-cuda-mlir[cu12]==0.6.0->-r src/gpu/requirements.txt (line 1))
+  Downloading cuda_bindings-12.9.11-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (2.5 kB)
+Collecting cuda-toolkit==12.* (from cuda-toolkit[cudart,nvcc,nvrtc]==12.*; extra == "cu12"->numba-cuda-mlir[cu12]==0.6.0->-r src/gpu/requirements.txt (line 1))
+  Downloading cuda_toolkit-12.9.2.0-py2.py3-none-any.whl.metadata (14 kB)
+Collecting nvidia-nvjitlink-cu12<13.0.0,>=12.3.0 (from numba-cuda-mlir[cu12]==0.6.0->-r src/gpu/requirements.txt (line 1))
+  Downloading nvidia_nvjitlink_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.7 kB)
+Collecting cuda-pathfinder~=1.1 (from cuda-bindings<14.0.0,>=12.9.1->numba-cuda-mlir==0.6.0->numba-cuda-mlir[cu12]==0.6.0->-r src/gpu/requirements.txt (line 1))
+  Downloading cuda_pathfinder-1.9.1-py3-none-any.whl.metadata (1.9 kB)
+Collecting nvidia-cuda-runtime-cu12==12.9.79.* (from cuda-toolkit[cudart,nvcc,nvrtc]==12.*; extra == "cu12"->numba-cuda-mlir[cu12]==0.6.0->-r src/gpu/requirements.txt (line 1))
+  Downloading nvidia_cuda_runtime_cu12-12.9.79-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cuda-nvcc-cu12==12.9.86.* (from cuda-toolkit[cudart,nvcc,nvrtc]==12.*; extra == "cu12"->numba-cuda-mlir[cu12]==0.6.0->-r src/gpu/requirements.txt (line 1))
+  Downloading nvidia_cuda_nvcc_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.7 kB)
+Collecting nvidia-cuda-nvrtc-cu12==12.9.86.* (from cuda-toolkit[cudart,nvcc,nvrtc]==12.*; extra == "cu12"->numba-cuda-mlir[cu12]==0.6.0->-r src/gpu/requirements.txt (line 1))
+  Downloading nvidia_cuda_nvrtc_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.7 kB)
+Downloading numba_cuda_mlir-0.6.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (71.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 71.2/71.2 MB 22.3 MB/s  0:00:03
+Downloading numpy-2.4.6-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.6/16.6 MB 38.4 MB/s  0:00:00
+Downloading cuda_bindings-12.9.11-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (6.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.1/6.1 MB 22.5 MB/s  0:00:00
+Downloading cuda_core-1.3.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (7.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.2/7.2 MB 24.5 MB/s  0:00:00
+Downloading cuda_pathfinder-1.9.1-py3-none-any.whl (63 kB)
+Downloading cuda_toolkit-12.9.2.0-py2.py3-none-any.whl (2.4 kB)
+Downloading nvidia_cuda_nvcc_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (40.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.5/40.5 MB 37.7 MB/s  0:00:01
+Downloading nvidia_cuda_nvrtc_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (89.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 89.6/89.6 MB 39.7 MB/s  0:00:02
+Downloading nvidia_cuda_runtime_cu12-12.9.79-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.5/3.5 MB 28.0 MB/s  0:00:00
+Downloading nvidia_nvjitlink_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (39.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 39.7/39.7 MB 33.8 MB/s  0:00:01
+Installing collected packages: cuda-toolkit, nvidia-nvjitlink-cu12, nvidia-cuda-runtime-cu12, nvidia-cuda-nvrtc-cu12, nvidia-cuda-nvcc-cu12, numpy, cuda-pathfinder, cuda-core, cuda-bindings, numba-cuda-mlir
+
+Successfully installed cuda-bindings-12.9.11 cuda-core-1.3.1 cuda-pathfinder-1.9.1 cuda-toolkit-12.9.2.0 numba-cuda-mlir-0.6.0 numpy-2.4.6 nvidia-cuda-nvcc-cu12-12.9.86 nvidia-cuda-nvrtc-cu12-12.9.86 nvidia-cuda-runtime-cu12-12.9.79 nvidia-nvjitlink-cu12-12.9.86

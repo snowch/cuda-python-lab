@@ -1,0 +1,46 @@
+Traceback (most recent call last):
+  File "/workspace/cuda-90/scripts/check_native.py", line 217, in <module>
+    main()
+  File "/workspace/cuda-90/scripts/check_native.py", line 188, in main
+    import numba_cuda_mlir
+  File "/dev/shm/cuda153-native/numba_cuda_mlir/__init__.py", line 43, in <module>
+    from numba_cuda_mlir.numba_cuda.np.numpy_support import carray, farray  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/cuda153-native/numba_cuda_mlir/numba_cuda/__init__.py", line 32, in <module>
+    from .device_init import *
+  File "/dev/shm/cuda153-native/numba_cuda_mlir/numba_cuda/device_init.py", line 6, in <module>
+    from numba_cuda_mlir.numba_cuda import cg
+  File "/dev/shm/cuda153-native/numba_cuda_mlir/numba_cuda/cg.py", line 5, in <module>
+    from numba_cuda_mlir.numba_cuda.extending import overload, overload_method
+  File "/dev/shm/cuda153-native/numba_cuda_mlir/numba_cuda/extending.py", line 17, in <module>
+    from numba_cuda_mlir.numba_cuda.typing.typeof import typeof_impl  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/cuda153-native/numba_cuda_mlir/numba_cuda/typing/__init__.py", line 10, in <module>
+    from .context import BaseContext, Context
+  File "/dev/shm/cuda153-native/numba_cuda_mlir/numba_cuda/typing/context.py", line 15, in <module>
+    from numba_cuda_mlir.numba_cuda.typing.typeof import typeof, Purpose
+  File "/dev/shm/cuda153-native/numba_cuda_mlir/numba_cuda/typing/typeof.py", line 17, in <module>
+    from numba_cuda_mlir.numba_cuda.np import numpy_support
+  File "/dev/shm/cuda153-native/numba_cuda_mlir/numba_cuda/np/numpy_support.py", line 20, in <module>
+    from numba_cuda_mlir.numba_cuda.cgutils import is_nonelike  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/cuda153-native/numba_cuda_mlir/numba_cuda/cgutils.py", line 13, in <module>
+    from numba_cuda_mlir.numba_cuda import config, utils, debuginfo
+  File "/dev/shm/cuda153-native/numba_cuda_mlir/numba_cuda/debuginfo.py", line 41, in <module>
+    (DEBUG_POLY_SUPPORTED, DEBUG_POLY_USE_TYPED_CONST) = _check_polymorphic_debug_info_support()
+                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/cuda153-native/numba_cuda_mlir/numba_cuda/debuginfo.py", line 24, in _check_polymorphic_debug_info_support
+    _, ctk_version_number = runtime.getLocalRuntimeVersion()
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "cuda/bindings/runtime.pyx", line 37204, in cuda.bindings.runtime.getLocalRuntimeVersion
+  File "cuda/bindings/cyruntime.pyx", line 1277, in cuda.bindings.cyruntime.getLocalRuntimeVersion
+  File "cuda/bindings/_internal/runtime.pyx", line 53, in cuda.bindings._internal.runtime._getLocalRuntimeVersion
+  File "/dev/shm/cuda153-native/cuda/pathfinder/_dynamic_libs/load_nvidia_dynamic_lib.py", line 330, in load_nvidia_dynamic_lib
+    return _load_lib_no_cache(libname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/cuda153-native/cuda/pathfinder/_dynamic_libs/load_nvidia_dynamic_lib.py", line 199, in _load_lib_no_cache
+    ctx.raise_not_found()
+  File "/dev/shm/cuda153-native/cuda/pathfinder/_dynamic_libs/search_steps.py", line 69, in raise_not_found
+    raise DynamicLibNotFoundError(f'Failure finding "{self.lib_searched_for}": {err}\n{att}')
+cuda.pathfinder._dynamic_libs.load_dl_common.DynamicLibNotFoundError: Failure finding "libcudart.so.13 or libcudart.so.12": No such file: libcudart.so.13 or libcudart.so.12, No such file: libcudart.so.13 or libcudart.so.12
+

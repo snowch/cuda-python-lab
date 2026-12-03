@@ -37,6 +37,11 @@ export const edits = {
   perfPredicate:['VALUES = [3,0,7,2]','VALUES = [3,1,7,2]'],
   perfPrimitiveMinus:['total = total + values[i]','total = total - values[i]'],
   perfFactor:['out[i] = 2 * values[i] + 1','out[i] = 3 * values[i] + 1'],
+  aiMmaC:['C = [[5,1],[2,-3]]','C = [[8,1],[2,-3]]'],
+  aiMmaZero:['acc = out[row, col]','acc = 0.0'],
+  aiGemmOmit:['        if col+1 < n:\n            out[row,col+1] = right\n',''],
+  aiRoutingLast:['ASSIGNMENTS = [2,0,2,0,2]','ASSIGNMENTS = [2,0,2,0,1]'],
+  aiRoutingOrder:['slot = starts[expert]+rank','slot = i'],
   perfZero:['x = 2.0 * x + 1.0','x = 2.0 * x + 0.0'],
   bypass: ['if use_temp:', 'if False:'],
 };
@@ -60,6 +65,26 @@ function phase(step, id, fixture, title, evidence, options = {}) {
 }
 const read = {kind:'reason'};
 export const guides = {
+  'mastery-mma':[
+    phase(1,'worked','worked','Accumulate from C','Compare every D cell.',{instruction:'Predict every D cell from C and the K products, then Run.'}),
+    phase(2,'change','worked','Change one C cell','Only D[0,0] changes.',{instruction:'Change C[0][0] from 5 to 8. Predict and Run.',after:['aiMmaC'],anchor:'C ='}),
+    phase(2,'guided','guided','Compare changed C','Compare with the worked input.',{instruction:'Predict D using the changed C, then Run.'}),
+    phase(2,'negative','wrong-c','Ignore C','The output differs from D=A×B+C.',{instruction:'Change acc = out[row, col] to acc = 0.0. Predict and Run.',after:['aiMmaZero'],anchor:'acc ='}),
+    phase(3,'held','held-out','Implement independent accumulation','Compare every rectangular output.',{instruction:'Fill the blank kernel; predict each cell before Run.'})
+  ],
+  'mastery-gemm':[
+    phase(1,'naive','naive','One cell per thread','Check each value.',{instruction:'Predict all six output values; Run.'}),
+    phase(2,'paired','paired','Reuse A across adjacent columns','Compare the same work and full output.',{instruction:'Predict the paired result including the last odd column; Run.'}),
+    phase(2,'negative','wrong-store','Omit the second store','Observe which sentinels remain.',{instruction:'Remove only the final guarded right output store; Run and examine the sentinel.',after:['aiGemmOmit'],anchor:'out[row,col+1] = right'}),
+    phase(3,'held','held-out','Implement independent pair mapping','Compare all 15 values.',{instruction:'Fill the blank guarded paired kernel.'})
+  ],
+  'mastery-routing':[
+    phase(1,'worked','worked','Count, prefix, scatter','Compare permutation, counts and starts.',{instruction:'Predict all three arrays; Run.'}),
+    phase(2,'change','worked','Change the last token','Compare each expert count, start and output slot.',{instruction:'Change final ASSIGNMENTS entry from 2 to 1. Predict and Run.',after:['aiRoutingLast'],anchor:'ASSIGNMENTS ='}),
+    phase(2,'guided','guided','Compare changed assignment','Check all three arrays.',{instruction:'Predict the changed inputs and Run.'}),
+    phase(2,'negative','wrong-order','Write original order','Compare stable permutation with identity order.',{instruction:'Change slot = starts[expert]+rank to slot = i. Predict and Run.',after:['aiRoutingOrder'],anchor:'slot ='}),
+    phase(3,'held','held-out','Implement independent stable scatter','Compare all three arrays and the three launches.',{instruction:'Fill the blank scatter body; preserve count and prefix.'})
+  ],
   'mastery-registers':[
     phase(1,'chain','chain','Predict chain sums','Compare all three values.',{instruction:'Predict all tuple sums, then Run.'}),
     phase(1,'pairs','independent','Compare independent pair sums','Same values do not establish instruction scheduling.',{instruction:'Predict the same sums; compare compiled PTX after Run.'}),
