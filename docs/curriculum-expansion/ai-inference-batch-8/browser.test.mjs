@@ -13,8 +13,8 @@ const outdir = process.env.E160_EVIDENCE;
 if (!outdir) throw Error("Set E160_EVIDENCE to a new external directory");
 const records = resolve(outdir,"runs.jsonl");
 const selectedCases=browserCases;
-assert.equal(selectedCases.length,4);
-assert.ok(selectedCases.every(f=>f.lab==="quantisation"));
+assert.equal(selectedCases.length,8);
+assert.ok(selectedCases.every(f=>["quantisation","moe"].includes(f.lab)));
 // Keep this predicate self-contained: Playwright evaluates it in the page.
 // A repeated output is not proof of a fresh run (especially the masked case).
 function currentResult({source, previousId, caseId}) {
@@ -32,6 +32,7 @@ function readResult() {
 export function expectedLaunches(f) {
  const one=(kernel,block,ordinal)=>({ordinal,kernel,grid:[1,1,1],block:[block,1,1],totalThreads:block});
  if(f.lab==="quantisation")return [one("reconstruct",8,1)];
+ if(f.lab==="moe")return [one("combine",8,1)];
  throw Error("Unknown fixture");
 }
 const caseId = "one"; // pinned course's actual editor fixture; not the staged exercise ID
