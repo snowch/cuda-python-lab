@@ -15,8 +15,9 @@ concurrency:
 
 jobs:
   build:
-    # Full browser regression and real runner now exceed the previous 15-minute limit.
-    timeout-minutes: 30
+    # Main run 47149370418 passed 202 tests but ran out of time before runner/build/deploy.
+    # Keep all required checks and allow headroom for hosted-runner variation.
+    timeout-minutes: 45
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
