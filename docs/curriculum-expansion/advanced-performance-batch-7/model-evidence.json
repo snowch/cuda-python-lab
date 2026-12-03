@@ -1,14 +1,14 @@
 {
-  "classification": "actual connector V8 execution of fetched model and oracle source bodies, only top-level export tokens removed; not Node test runner or Chromium/WASM. Harness syntax probe initially failed on import.meta in non-module evaluator; subsequent parse probe substitutes import.meta.url and removes import/export declarations. No harness execution.",
-  "testedCommit": "d8929999327fbbe71c9abf115a36e77e3a4ac4d0",
+  "classification": "Actual connector V8 execution of fetched model and oracle source bodies, only top-level export tokens removed. Not Node test runner or Chromium/WASM. First harness syntax probe failed on import.meta in a non-module evaluator; subsequent parse probe substitutes import.meta.url and removes import/export declarations. No harness execution.",
+  "testedCommit": "2b526748735d34bf06ef58435bad55e656b0e537",
   "base": "6752190135fdb2f0986ad223361f7161dd88de8e",
   "gitBlobSHA1": {
-    "instructions.mjs": "9655c1bb3985c4876590918314c98b0ff9a99141",
-    "atomic-ordering.mjs": "e1095da36652b5d4b64ebaacb47015d11ed6b4e0",
-    "lifetimes.mjs": "8fb543a03860af0c34f063e756c6bf73a76fff02",
+    "instructions.mjs": "f01119a5d4174fd4e33a527e0f7115f9d01f006c",
+    "atomic-ordering.mjs": "1b4adc0a8abe1909d9855edd198f8d8dde4489b1",
+    "lifetimes.mjs": "f8fa844033774832a6bc144b4f552dcc146d8bec",
     "graphs.mjs": "3d8c5d6888d3ee1416c023d04f6b5708e222e2fd",
     "oracle-checks.mjs": "68c518343f6c0d0e550d166d21b1b2db6507573c",
-    "chapters.mjs": "189f668b1af12efd2027fa12268dd890fe2a6c21",
+    "chapters.mjs": "8f09d725ffe885b4dd38a0df619fcbf8fd77aa8b",
     "browser.test.mjs": "98685c3a00ac910adc64925c021698e41f14d9f1",
     "model-ui.test.mjs": "8403b530eef484aa398070e1429704e3db7764ab",
     "model.test.mjs": "690596a080bb3be054ec8fdd23d3f77375288546"
