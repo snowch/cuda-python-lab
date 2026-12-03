@@ -1,0 +1,43 @@
+{
+  "original": {
+    "id": "26e41dc8c518b911a2c06894c45e63730e1d8247faeda6f9d94b6fbdddd5b4b8",
+    "commit": "6752190135fdb2f0986ad223361f7161dd88de8e"
+  },
+  "updated": {
+    "id": "0763b10814e79d4ddce06404f6926309f3448c156954fb3c5b84816d600ef144",
+    "commit": "5e253ae902b97980261f11c3966c3f8e7b207497"
+  },
+  "oldLinks": 20,
+  "navigated": [
+    "mastery-rectangular",
+    "mastery-adversarial",
+    "mastery-volume",
+    "mastery-scatter",
+    "mastery-block-choice",
+    "mastery-hierarchical-reduction",
+    "mastery-stable-compaction",
+    "mastery-warp-eligibility",
+    "mastery-cache-reuse",
+    "mastery-mixed-precision",
+    "mastery-registers",
+    "mastery-primitives",
+    "mastery-streams",
+    "mastery-benchmark",
+    "mastery-roofline",
+    "mastery-mma",
+    "mastery-gemm",
+    "mastery-attention",
+    "mastery-kv-cache",
+    "mastery-routing",
+    "mastery-instruction-dependencies",
+    "mastery-atomic-ordering",
+    "mastery-buffer-lifetimes",
+    "mastery-graph-replay"
+  ],
+  "oldDraft": "\"\"\"Independent practice: fill the blank kernel body in the course task.\"\"\"\nfrom numba_cuda_mlir import cuda\nimport numpy as np\n\nN = 129\nWIDTH = 32\nOMIT_LAST_BLOCK = False\n\n@cuda.jit\ndef map_values(values, out, n):\n    # TODO: calculate your index, guard it, and write 3 * input - 2.\n    pass\n\ndef main():\n    if N < 1 or N > 160 or WIDTH not in (32, 64):\n        raise ValueError(\"Use length 1..160 and width 32 or 64.\")\n    blocks = (N + WIDTH - 1) // WIDTH\n    if OMIT_LAST_BLOCK:\n        if blocks < 2:\n            raise ValueError(\"Omission requires at least two blocks.\")\n        blocks -= 1\n    values = cuda.to_device(np.array([i % 11 - 5 for i in range(N)], dtype=np.int32))\n    out = cuda.to_device(np.full(N, -9999, dtype=np.int32))\n    map_values[blocks, WIDTH](values, out, N)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    print(\"shape =\", list(result.shape))\n    print(\"dtype =\", str(result.dtype))\n\nif __name__ == \"__main__\":\n    main()\n",
+  "masteryPrediction": "Mastery draft before updating",
+  "corePrediction": "Prediction saved on prior published release",
+  "oldOfflineBefore": true,
+  "updatedOfflineAfter": true,
+  "notebookExact": true
+}
