@@ -99,8 +99,8 @@ export function mountModel(root,lab){
  }
  if(c.fixtures){
   const details=el("details",undefined,root),summary=el("summary","Staged scalar source (execution pending)",details);Object.assign(summary.style,{minHeight:"44px",cursor:"pointer"});
-  el("p",lab==="instructions"?"Both outputs sum the same five signed integers. Complete the held-out kernel using both four-addition forms. Compare both output elements, not their sum. The compiler may transform the arithmetic; PTX is not issued SASS.":"First copy the transformed values to the host, then overwrite the same device output and copy again. Compare both snapshots. This sequential example is not proof of async allocator ordering.",details);
-  for(const [name,src] of [["Worked complete program",c.program(c.fixtures[0])],["Held-out program (blank kernel)",c.program(c.fixtures.at(-1),true)]]){
+  el("p",lab==="instructions"?"Both outputs sum the same five signed integers. Complete the held-out kernel using both four-addition forms. Compare both output elements, not their sum. The compiler may transform the arithmetic; PTX is not issued SASS.":"Separate four-int (16-byte) functional case: first copy the transformed values to the host, then overwrite the same device output and copy again. Compare both snapshots. This sequential example is not proof of async allocator ordering.",details);
+  for(const [name,src] of [["Worked complete program",c.program(c.fixtures[0])],["Guided safe negative (predict changed values)",c.program(c.fixtures[1])],["Held-out program (blank kernel)",c.program(c.fixtures.at(-1),true)]]){
    const inner=el("details",undefined,details),label=el("summary",name,inner);label.style.minHeight="44px";
    const pre=el("pre",src,inner);Object.assign(pre.style,{maxWidth:"100%",overflowX:"auto",whiteSpace:"pre"});pre.tabIndex=0;pre.setAttribute("aria-label",name);
   }
