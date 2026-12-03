@@ -1,0 +1,10 @@
+✔ E155 staged scalar programs: actual WASM and independent correctness (19023.954087ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 19520.068292

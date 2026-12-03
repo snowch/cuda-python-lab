@@ -1,0 +1,23 @@
+{"name":"serial exclusive endpoint and all issued cycles","status":"pass"}
+{"name":"equal-work balanced dependency chain","status":"pass"}
+{"name":"held DAG resource contention and readiness","status":"pass"}
+{"name":"scheduler rejects cycles and invalid resource, accepts exact-bound finish","status":"pass"}
+{"name":"atomic litmus: both matching scopes and memory orders","status":"pass"}
+{"name":"mismatched scope never classified as defined outcome","status":"pass"}
+{"name":"disjoint and overlapping bytes including equal-tick free","status":"pass"}
+{"name":"cross-stream alias repair and missing allocation wait","status":"pass"}
+{"name":"lifetime cycles and time contradictions rejected","status":"pass"}
+{"name":"graph costs, setup and equal-cost threshold","status":"pass"}
+{"name":"graph held-out fork/join and invalid dependency","status":"pass"}
+{"name":"independent scalar full results and safe negative","status":"pass"}
+{"name":"blank changes only kernel body; input domains bounded","status":"pass"}
+{"name":"all scenario traces are nonempty; held-out wrong answer remains gated","status":"pass"}
+✔ independent advanced performance fixtures (10.902009ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102.156873

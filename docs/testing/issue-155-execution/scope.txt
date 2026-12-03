@@ -1,0 +1,11 @@
+A	docs/curriculum-expansion/advanced-performance-batch-7/README.md
+A	docs/curriculum-expansion/advanced-performance-batch-7/atomic-ordering.mjs
+A	docs/curriculum-expansion/advanced-performance-batch-7/browser.test.mjs
+A	docs/curriculum-expansion/advanced-performance-batch-7/chapters.mjs
+A	docs/curriculum-expansion/advanced-performance-batch-7/graphs.mjs
+A	docs/curriculum-expansion/advanced-performance-batch-7/instructions.mjs
+A	docs/curriculum-expansion/advanced-performance-batch-7/lifetimes.mjs
+A	docs/curriculum-expansion/advanced-performance-batch-7/model-evidence.json
+A	docs/curriculum-expansion/advanced-performance-batch-7/model-ui.test.mjs
+A	docs/curriculum-expansion/advanced-performance-batch-7/model.test.mjs
+A	docs/curriculum-expansion/advanced-performance-batch-7/oracle-checks.mjs

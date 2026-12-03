@@ -1,0 +1,27 @@
+✖ staged responsive model and held-out gates (3802.272065ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4391.163036
+
+✖ failing tests:
+
+test at docs/curriculum-expansion/advanced-performance-batch-7/model-ui.test.mjs:23:1
+✖ staged responsive model and held-out gates (3802.272065ms)
+  AssertionError [ERR_ASSERTION]: {"width":320,"root":389,"targets":[{"name":"histogram","width":77.203125,"height":44},{"name":"warp eligibility","width":109.578125,"height":44},{"name":"Release and acquire","width":172.640625,"height":44},{"name":"Relaxed flag","width":113.703125,"height":44},{"name":"Block scope mismatch","width":188.6875,"height":44},{"name":"Held out","width":86.359375,"height":44},{"name":"Previous","width":86.171875,"height":44},{"name":"Next","width":57.109375,"height":44},{"name":"Reset","width":63.453125,"height":44}]}
+      at measure (file:///dev/shm/cuda-e155-exec/docs/curriculum-expansion/advanced-performance-batch-7/model-ui.test.mjs:18:9)
+      at async TestContext.<anonymous> (file:///dev/shm/cuda-e155-exec/docs/curriculum-expansion/advanced-performance-batch-7/model-ui.test.mjs:45:25)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

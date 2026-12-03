@@ -1,0 +1,126 @@
+[
+  {
+    "width": 390,
+    "theme": "light",
+    "before": {
+      "active": "Next walkthrough step",
+      "scrollY": 1069,
+      "root": 390,
+      "width": 390,
+      "theme": "light",
+      "stage": "Before execution",
+      "count": "1 / 11"
+    },
+    "keyboard": {
+      "active": "Next walkthrough step",
+      "scrollY": 1069,
+      "root": 390,
+      "width": 390,
+      "theme": "light",
+      "stage": "Prepare the program",
+      "count": "2 / 11"
+    },
+    "touch": {
+      "active": "Next walkthrough step",
+      "scrollY": 1069,
+      "root": 390,
+      "width": 390,
+      "theme": "light",
+      "stage": "Start the host program",
+      "count": "3 / 11"
+    }
+  },
+  {
+    "width": 390,
+    "theme": "dark",
+    "before": {
+      "active": "Next walkthrough step",
+      "scrollY": 1069,
+      "root": 390,
+      "width": 390,
+      "theme": "dark",
+      "stage": "Before execution",
+      "count": "1 / 11"
+    },
+    "keyboard": {
+      "active": "Next walkthrough step",
+      "scrollY": 1069,
+      "root": 390,
+      "width": 390,
+      "theme": "dark",
+      "stage": "Prepare the program",
+      "count": "2 / 11"
+    },
+    "touch": {
+      "active": "Next walkthrough step",
+      "scrollY": 1069,
+      "root": 390,
+      "width": 390,
+      "theme": "dark",
+      "stage": "Start the host program",
+      "count": "3 / 11"
+    }
+  },
+  {
+    "width": 820,
+    "theme": "light",
+    "before": {
+      "active": "Next walkthrough step",
+      "scrollY": 728,
+      "root": 820,
+      "width": 820,
+      "theme": "light",
+      "stage": "Before execution",
+      "count": "1 / 11"
+    },
+    "keyboard": {
+      "active": "Next walkthrough step",
+      "scrollY": 728,
+      "root": 820,
+      "width": 820,
+      "theme": "light",
+      "stage": "Prepare the program",
+      "count": "2 / 11"
+    },
+    "touch": {
+      "active": "Next walkthrough step",
+      "scrollY": 728,
+      "root": 820,
+      "width": 820,
+      "theme": "light",
+      "stage": "Start the host program",
+      "count": "3 / 11"
+    }
+  },
+  {
+    "width": 820,
+    "theme": "dark",
+    "before": {
+      "active": "Next walkthrough step",
+      "scrollY": 728,
+      "root": 820,
+      "width": 820,
+      "theme": "dark",
+      "stage": "Before execution",
+      "count": "1 / 11"
+    },
+    "keyboard": {
+      "active": "Next walkthrough step",
+      "scrollY": 728,
+      "root": 820,
+      "width": 820,
+      "theme": "dark",
+      "stage": "Prepare the program",
+      "count": "2 / 11"
+    },
+    "touch": {
+      "active": "Next walkthrough step",
+      "scrollY": 728,
+      "root": 820,
+      "width": 820,
+      "theme": "dark",
+      "stage": "Start the host program",
+      "count": "3 / 11"
+    }
+  }
+]
