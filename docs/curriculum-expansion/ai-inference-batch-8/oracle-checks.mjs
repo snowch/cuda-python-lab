@@ -28,8 +28,18 @@ export function runChecks(Q,I,M,C,A){
  check("capstone held exact decision",C.evaluate(C.held).results.map(x=>x.feasible),[false,false,true]);
  const multi={...C.held,weights:[.25,.5,1,-1],budget:72,error:.25},m=C.evaluate(multi);check("capstone multiple valid choices",[m.reference,m.results.map(x=>[x.outputs,x.maxError,x.storage,x.feasible])],capOracle(multi));const gate=C.scenarios.find(s=>s.label==="Independent: multiple valid choices");for(const a of ["fp32,72,0","fine,64,0","coarse,64,0.25"])check("multiple-choice rubric "+a,gate.check(a),true);check("rubric rejects false evidence",gate.check("coarse,64,0"),false);
  for(const [lab,c] of Object.entries(A.chapters)){for(const s of c.scenarios){check(lab+" "+s.label+" nonempty trace",s.rows().length>0,true);if(s.check)check(lab+" rejects wrong",s.check("wrong"),false);}}
- const answers={quantisation:["-2,2,127,0,8"],inference:["48,16,112,yes"],moe:["1,4,3,0,0"],capstone:["coarse,0.125,capacity","fine,64,0","none,64"]};
+ const answers={quantisation:["-2,2,127,0,8","-0.5,0.5,31.75,0"],inference:["48,16,112,yes"],moe:["1,4,3,0,0","0,0,1,2"],capstone:["coarse,0.125,capacity","fine,64,0","none,64"]};
  for(const [lab,c] of Object.entries(A.chapters))c.scenarios.filter(s=>s.check).forEach((s,i)=>check(lab+" accepts independent "+i,s.check(answers[lab][i]),true));
  for(const f of A.browserCases){const src=A.executionSource(f),e=A.executionExpected(f);const ref=f.lab==="quantisation"?f.q.map(x=>x*f.scale):(()=>{const a=Array(f.n).fill(0);for(let j=0;j<f.ids.length;j++)a[f.ids[j]]+=f.values[j]*f.weights[j];return a;})();check("fixture "+f.lab+"/"+f.id+" oracle",e.oracle.out,ref);check("fixture "+f.lab+"/"+f.id+" negative classification",same(e.oracle,e.observed),!(f.wrong||f.blank));const fixed=f.blank?{...f,id:"held-out"}:f;check("fixture admission "+f.id,!!A.admit(fixed,src).oracle,true);check("modified host rejected "+f.id,!!A.admit(fixed,src+"# altered").error,true);}
+ const mw=M.scalarRows(M.fixtures[0]),mn=M.scalarRows(M.fixtures[1]),mh=M.scalarRows(M.fixtures[2]);
+ check("scalar MoE worked running totals",mw.slice(0,-1).map(r=>r["Running totals (ID order)"]),["1, 0, 0","1, 0, 3","3, 0, 3","3, 2, 3"]);
+ check("scalar MoE worked reference",mw.at(-1)["Reference output"],"3, 2, 3");
+ check("scalar MoE negative weighted reference",mn.at(-1)["Reference output"],"1, 1.5, 6");
+ check("scalar MoE negative omitted weights",mn.at(-1)["Without weights output"],"2, 6, 12");
+ check("scalar MoE held-out weighted",mh.at(-1)["Reference output"],"0, 0, 1, 2");
+ check("scalar quantisation negative reference",Q.scalarRows(Q.fixtures[1]).at(-1)["Reference output"],"-1.5, 0, 1.5");
+ check("scalar quantisation omitted scale",Q.scalarRows(Q.fixtures[1]).at(-1)["Without scale output"],"-3, 0, 3");
+ check("scalar quantisation held-out reference",Q.scalarRows(Q.fixtures[2]).at(-1)["Reference output"],"-0.5, 0.5, 31.75, 0");
+ for(const lab of ["quantisation","moe"]){const sc=A.chapters[lab].scenarios.filter(s=>s.scalarFixture);check(lab+" exact scalar scenario IDs",sc.map(s=>s.scalarFixture),["worked","safe-negative","held-out"]);for(const s of sc){const f=A.cases.find(f=>f.lab===lab&&f.id===s.scalarFixture),reference=A.executionExpected(f).oracle.out.join(", ");check(lab+" "+f.id+" calculated final output matches source reference",lab==="quantisation"&&f.id==="worked"?s.rows().slice(0,-1).map(r=>r.reconstructed).join(", "):s.rows().at(-1)["Reference output"],reference);}}
  return records;
 }

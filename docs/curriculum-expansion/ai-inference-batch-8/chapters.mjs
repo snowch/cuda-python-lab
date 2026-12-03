@@ -25,7 +25,9 @@ export function mountModel(root,lab){
  el("h3","Assumptions and units",root);el("p",c.domain,root);
  const choices=group(root,"Model case"),buttons=c.scenarios.map((s,i)=>button(choices,s.label,()=>{selected=i;reset();}));
  const question=el("p","",root);
- const label=el("label",undefined,root),labelText=el("span","Prediction (optional)",label);
+ let codePanel,code,codeNote;
+ if(capability[lab]==="functional-pending"){codePanel=el("section",undefined,root);el("h3","Complete scalar Python example (execution pending)",codePanel);codeNote=el("p","",codePanel);code=el("pre","",codePanel);code.dataset.scalarSource="";Object.assign(code.style,{whiteSpace:"pre-wrap",overflowWrap:"anywhere",fontSize:"0.875em"});}
+ const label=el("label",undefined,root),labelText=el("span","Prediction (required before reveal)",label);
  const answer=el("input",undefined,label);answer.type="text";answer.autocomplete="off";target(answer);Object.assign(answer.style,{display:"block",width:"min(100%,32ch)",marginBlock:"6px"});
  const submit=button(root,"Check answer",()=>{checked=c.scenarios[selected].check(answer.value);step=-1;feedback.textContent=checked?"Correct. Reveal the steps and explain why.":c.scenarios[selected].hint;render();});
  const feedback=el("p","",root);feedback.setAttribute("aria-live","polite");
@@ -34,12 +36,12 @@ export function mountModel(root,lab){
  const result=el("dl",undefined,root);result.dataset.modelSummary="";Object.assign(result.style,{border:"1px solid currentColor",padding:"8px",minHeight:"90px"});
  const teach=el("p","",root);
  const a=el("a",c.reference[0],root);a.href=c.reference[1];target(a);Object.assign(a.style,{display:"inline-flex",alignItems:"center"});
- if(capability[lab]==="functional-pending"){el("h3","Complete scalar Python example (execution pending)",root);el("p",lab==="quantisation"?"Input q is already quantised and held in int32; output is FP32.":"Packed rows are already accepted; combine by original token ID, not packed order. No routing or distribution is executed.",root);el("p","Full reference and blank variant are separate integration assets. This is not a runnable editor here.",root);const code=el("pre",executionSource(cases.find(f=>f.lab===lab)),root);Object.assign(code.style,{whiteSpace:"pre-wrap",overflowWrap:"anywhere",fontSize:"0.875em"});}
- answer.addEventListener("input",()=>{if(c.scenarios[selected].check&&checked){checked=false;step=-1;feedback.textContent="Answer changed; check again.";render();}});
+ answer.addEventListener("input",()=>{if(c.scenarios[selected].check&&checked){checked=false;step=-1;feedback.textContent="Answer changed; check again.";}else if(!answer.value.trim()){step=-1;feedback.textContent="";}render();});
  function reset(){step=-1;checked=false;answer.value="";feedback.textContent="";rows=c.scenarios[selected].rows();render();}
  function render(){const s=c.scenarios[selected],held=!!s.check;buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===selected)));
- question.textContent=s.question;labelText.textContent=held?"Independent answer":"Prediction (optional)";submit.hidden=!held;submit.disabled=!held;
- prev.disabled=step<0;next.disabled=(held&&!checked)||step>=rows.length-1;
+ question.textContent=s.question;labelText.textContent=held?"Independent answer":"Prediction (required before reveal)";submit.hidden=!held;submit.disabled=!held;
+ if(codePanel){codePanel.hidden=!s.scalarFixture;if(s.scalarFixture){const fixed=cases.find(f=>f.lab===lab&&f.id===s.scalarFixture);code.textContent=executionSource({...fixed,blank:held});codeNote.textContent=(lab==="quantisation"?"Input q is already quantised and held in int32; output is FP32. ":"Packed rows are already accepted; combine by original token ID, not packed order. No routing or distribution is executed. ")+(held?"Blank challenge; reference is a separate integration asset. ":fixed.wrong?"Safe counterexample: only the named arithmetic operation is omitted. ":"Worked reference with the same inputs as the calculated model. ")+"This is not a runnable editor here.";}}
+ prev.disabled=step<0;next.disabled=(held?!checked:!answer.value.trim())||step>=rows.length-1;
  status.textContent=step<0?"Before first step":("Step "+(step+1)+" of "+rows.length);
  result.replaceChildren();if(step<0)el("dt","No row revealed yet",result);else for(const [key,value] of Object.entries(rows[step])){const dt=el("dt",key,result);dt.style.fontWeight="bold";const dd=el("dd",String(value),result);dd.style.margin="0 0 4px";}
  teach.textContent=step===rows.length-1?(s.teachBack||"Explain the result in your own words before changing cases."):"";
