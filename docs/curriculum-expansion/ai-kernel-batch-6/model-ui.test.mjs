@@ -48,6 +48,21 @@ test("isolated model component keyboard, touch and responsive layouts",{timeout:
         await group.getByRole("button").last().tap();
         if(lab==="attention"||lab==="kv-cache")assert.match(await page.locator("#model").textContent(),/Separate conceptual (exercise|layout), not the (held-out CUDA program|CUDA fixture)/);
         assert.match(await page.getByRole("status").textContent(),/^Before first step/);
+        if(lab==="attention"){
+          assert.match(await page.locator("#model").textContent(),/browser CUDA execution is unavailable/);
+          assert.equal(await page.getByRole("button",{name:"Run",exact:true}).count(),0);
+          assert.equal(await page.locator("#run-output, #run-status, textarea").count(),0);
+          assert.equal(await page.getByText("Optional unverified GPU reference source",{exact:true}).count(),1);
+          assert.equal(await next.isDisabled(),true);
+          const input=page.getByRole("textbox",{name:/Predicted final output/});
+          await input.fill("8");
+          await page.getByRole("button",{name:"Check answer"}).tap();
+          assert.equal(await next.isDisabled(),true);
+          assert.match(await page.locator("table[data-model-summary]").textContent(),/No row revealed yet/);
+          await input.fill(((2+8*Math.exp(-2))/(1+Math.exp(-2))).toFixed(3));
+          await page.getByRole("button",{name:"Check answer"}).tap();
+          assert.equal(await next.isDisabled(),false);
+        }
         await next.tap();
         const geometry=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,
           targets:[...document.querySelectorAll("button")].map(b=>Math.round(b.getBoundingClientRect().height))}));
@@ -58,6 +73,11 @@ test("isolated model component keyboard, touch and responsive layouts",{timeout:
         assert.match(await page.getByRole("status").textContent(),/^Before first step/);
         // Held-out scenario: advance all steps and check the final semantic value.
         await group.getByRole("button").last().tap();
+        if(lab==="attention"){
+          assert.equal(await next.isDisabled(),true);
+          await page.getByRole("textbox",{name:/Predicted final output/}).fill(((2+8*Math.exp(-2))/(1+Math.exp(-2))).toFixed(3));
+          await page.getByRole("button",{name:"Check answer"}).tap();
+        }
         const total=await page.evaluate(async ({lab,url})=>{
           const {chapters}=await import(url+"stage/chapters.mjs");
           return chapters[lab].scenarios.at(-1).rows().length;
@@ -66,7 +86,7 @@ test("isolated model component keyboard, touch and responsive layouts",{timeout:
           await next.tap();assert.equal(await page.getByRole("status").textContent(),"Step "+step+" of "+total);
         }
         const rows=await page.locator("table[data-model-summary] tbody tr").evaluateAll(items=>Object.fromEntries(items.map(r=>[r.querySelector("th").textContent,r.querySelector("td").textContent])));
-        const keyAndExpected={mma:["Updated accumulator","0 4 -2 / 8 9 1 / 16 0 9"],gemm:["A requests","45"],attention:["Output","7"],"kv-cache":["Logical bytes","576"],routing:["Permutation","2, 4, 0, 1, 3, 5, 6"]}[lab];
+        const keyAndExpected={mma:["Updated accumulator","0 4 -2 / 8 9 1 / 16 0 9"],gemm:["A requests","45"],attention:["Output",String(Number(((2+8*Math.exp(-2))/(1+Math.exp(-2))).toFixed(6)))],"kv-cache":["Logical bytes","576"],routing:["Permutation","2, 4, 0, 1, 3, 5, 6"]}[lab];
         assert.equal(rows[keyAndExpected[0]],keyAndExpected[1],JSON.stringify(rows));
         const finalGeometry=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));
         assert.ok(finalGeometry.scroll<=finalGeometry.width,JSON.stringify(finalGeometry));

@@ -1,6 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
-import {chapters,cases,expected,program,blankProgram,close} from "./chapters.mjs";
+import {chapters,cases,browserCases,capability,expected,program,blankProgram,close} from "./chapters.mjs";
 import {tileRows} from "./mma.mjs";
 import {counts} from "./gemm.mjs";
 import {onlineRows} from "./attention.mjs";
@@ -168,5 +168,25 @@ test("packed attention and cached decode preserve exact fixture coordinates and 
    });
    assert.ok(close(unpacked,expected(f).observed.out),f.id+" unpacked cached decode");
   }
+ }
+});
+
+test("attention calculated-only capability, independent challenge and full calculated outputs",()=>{
+ assert.equal(capability.attention,"calculated-only");
+ assert.equal(capability["kv-cache"],"pending-review");
+ assert.equal(browserCases.length,12);
+ assert.ok(browserCases.every(f=>["mma","gemm","routing"].includes(f.lab)));
+ const challenge=chapters.attention.scenarios.at(-1);
+ const answer=(2+8*Math.exp(-2))/(1+Math.exp(-2));
+ assert.equal(challenge.check(answer.toFixed(3)),true);
+ for(const wrong of [""," ","Infinity","NaN","8","7","2"])assert.equal(challenge.check(wrong),false);
+ assert.ok(close(challenge.rows().at(-1).Output,answer));
+ for(const f of chapters.attention.fixtures){
+  const actual=f.q.map((q,i)=>{
+   const scores=f.k.map(k=>f.scale*q.reduce((sum,x,z)=>sum+x*k[z],0)),valid=scores.map((_,j)=>j<=f.pos[i]);
+   const values=f.v[0].map((_,col)=>onlineRows(scores,f.v.map(v=>v[col]),valid,f.counterexample?1:2,Boolean(f.counterexample)).at(-1).Output);
+   return [...values,Number(valid.some(Boolean))];
+  });
+  assert.ok(close(actual,chapters.attention.expected(f).observed.out),f.id+" complete calculated output");
  }
 });
