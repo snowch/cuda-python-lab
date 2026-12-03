@@ -10,10 +10,11 @@ export function account(f){const {B,T,Hq,Hkv,D,e,P,w,budget,mode}=f;
 }
 export const base={B:1,T:4,Hq:4,Hkv:2,D:2,e:2,P:32,w:2,budget:128,mode:"prefill"};
 const held={B:2,T:3,Hq:4,Hkv:1,D:2,e:2,P:32,w:2,budget:112,mode:"decode"};
-function rows(f){const x=account(f);return [{"Mode":f.mode,"New tokens":x.newTokens,"Causal pairs":x.pairs},{"Weight bytes":x.weights,"KV before bytes":x.kvBefore,"KV write bytes":x.write,"KV after bytes":x.kv},{"FLOPs":x.flops,"Logical KV read bytes":x.read,"Selected logical bytes":x.bytes,"FLOP/byte":x.intensity},{"Capacity bytes":x.capacity,"Fits budget":x.fits,"Hypothetical ceiling GFLOP/s":x.roofline}];}
+function rows(f){const x=account(f);return [{"Sequence dependency":f.mode==="prefill"?"Process prompt positions 1…"+f.T+" together; first generated token conditions next decode.":"Prior "+(f.T-1)+" positions cached; process new position "+f.T+"; next step waits for its generated token."},{"Mode":f.mode,"New tokens":x.newTokens,"Causal pairs":x.pairs},{"Weight bytes":x.weights,"KV before bytes":x.kvBefore,"KV write bytes":x.write,"KV after bytes":x.kv},{"FLOPs":x.flops,"Logical KV read bytes":x.read,"Selected logical bytes":x.bytes,"FLOP/byte":x.intensity},{"Capacity bytes":x.capacity,"Fits budget":x.fits,"Hypothetical ceiling GFLOP/s":x.roofline}];}
 export const scenarios=[
  {label:"Prefill four",question:"B=1, T=4, Hq=4, Hkv=2, D=2, e=2, P=32, w=2, budget 128 bytes. Predict causal pairs and KV after. Then decode depends on the first generated token.",rows:()=>rows(base)},
  {label:"Decode fifth",question:"Same model, T=5 including the new token. One new token rather than all five; predict KV before and after. Does it fit 128 bytes?",rows:()=>rows({...base,T:5,mode:"decode"})},
- {label:"One token",question:"T=1: compare prefill and decode with an empty cache. Why are counts identical?",rows:()=>rows({...base,T:1})},
+ {label:"Batch two",question:"Same fifth-position decode, B=2. Weights read once per step: predict the selected bytes, new tokens and capacity change.",rows:()=>rows({...base,T:5,B:2,mode:"decode"})},
+ {label:"One token",question:"T=1: compare prefill and decode with an empty cache. Why are counts identical?",rows:()=>[...rows({...base,T:1}),...rows({...base,T:1,mode:"decode"})]},
  {label:"Independent",question:"Decode, B=2, T=3 including new token, Hq=4, Hkv=1, D=2, e=2, P=32, w=2; budget 112 bytes. Enter KV after bytes, KV write bytes, capacity bytes, fits (yes/no).",check:s=>/^\s*48\s*,\s*16\s*,\s*112\s*,\s*yes\s*$/i.test(s),hint:"KV counts KV heads, not query heads; include weights in capacity and equality fits.",rows:()=>rows(held),teachBack:"Explain why logical reads and hypothetical roofline do not measure latency."}
 ];
