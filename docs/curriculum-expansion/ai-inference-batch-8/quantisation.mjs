@@ -1,5 +1,5 @@
 export const title="Quantise storage, then reconstruct";
-export const prerequisite=["mastery-mixed","mastery-gemm"];
+export const prerequisite=["mastery-mixed-precision","mastery-gemm"];
 export const intro="Quantisation stores a real value x as an integer q. Scale s gives the spacing between reconstructed values; zero point z is the integer representing real zero. Here signed symmetric int8 uses z=0 and reserves −128: q is limited to −127…127. Round halfway values to the even integer, then clip to the allowed range. Reconstruct as s × (q−z). A wider compute or accumulator format does not restore discarded information.";
 export const domain="Inputs are bounded dyadic numbers (multiples of 1/16, |x|≤64); scales 1/16, 1/8, 1/4, 1/2, 1, 2. Signed error is reconstruction minus input. Storage counts one byte per integer and four bytes per FP32 scale; z=0 is implicit. A channel is a row here; per-channel uses one scale per row. Zero-only automatic scale is 1; never divide by zero. No speed, native int8 tensor operation or arbitrary FP rounding claim.";
 export const reference=["ONNX QuantizeLinear v21 (ties-to-even, saturation; this model chooses narrower symmetric range)","https://onnx.ai/onnx/operators/onnx__QuantizeLinear.html#quantizelinear-21"];
