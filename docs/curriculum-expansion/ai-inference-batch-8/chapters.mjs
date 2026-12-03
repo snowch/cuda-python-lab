@@ -4,12 +4,12 @@ import * as moe from "./moe.mjs";
 import * as capstone from "./capstone.mjs";
 export const chapters={quantisation,inference,moe,capstone};
 export const routes={quantisation:"mastery-quantisation",inference:"mastery-inference-accounting",moe:"mastery-moe-execution",capstone:"mastery-inference-capstone"};
-export const capability={quantisation:"functional-pending",inference:"calculated-only",moe:"calculated-only",capstone:"calculated-only"};
-export const cases=quantisation.fixtures.map(f=>({...f,lab:"quantisation"}));
+export const capability={quantisation:"functional-pending",inference:"calculated-only",moe:"functional-pending",capstone:"calculated-only"};
+export const cases=["quantisation","moe"].flatMap(lab=>chapters[lab].fixtures.map(f=>({...f,lab})));
 export const browserCases=cases.flatMap(f=>f.id==="held-out"?[f,{...f,id:"blank",blank:true}]:[f]);
-export const executionSource=quantisation.program;
-export const executionExpected=quantisation.expected;
-export function admit(f,source){const fixed=cases.find(x=>x.id===f.id&&x.lab===f.lab);if(!fixed)return {error:"Unknown fixture"};for(const flags of [{wrong:false},{wrong:true},{wrong:false,blank:true}]){const v={...fixed,...flags};if(executionSource(v)===source)return {oracle:executionExpected(v).oracle,blank:!!v.blank,launches:[{kernel:"reconstruct",grid:[1,1,1],block:[8,1,1]}]};}return {error:"Keep exact host, arrays, scale, launch and guarded body; only the named bounded variants are supported."};}
+export const executionSource=f=>chapters[f.lab].program(f);
+export const executionExpected=f=>chapters[f.lab].expected(f);
+export function admit(f,source){const fixed=cases.find(x=>x.id===f.id&&x.lab===f.lab);if(!fixed)return {error:"Unknown fixture"};for(const flags of [{wrong:false},{wrong:true},{wrong:false,blank:true}]){const v={...fixed,...flags};if(executionSource(v)===source)return {oracle:executionExpected(v).oracle,blank:!!v.blank,launches:[{kernel:f.lab==="quantisation"?"reconstruct":"combine",grid:[1,1,1],block:[8,1,1]}]};}return {error:"Keep exact host, arrays, scale, launch and guarded body; only the named bounded variants are supported."};}
 export function mountModel(root,lab){
  const c=chapters[lab];if(!c)throw Error("Unknown chapter");
  const doc=root.ownerDocument;
@@ -20,8 +20,9 @@ export function mountModel(root,lab){
  root.replaceChildren();Object.assign(root.style,{minWidth:"0",overflowWrap:"anywhere"});
  el("h2",c.title,root);const prereqs=el("p","Prerequisites: ",root);
  c.prerequisite.forEach((p,i)=>{if(i)prereqs.append(" · ");const a=el("a",p.replace(/^mastery-/,"").replaceAll("-"," "),prereqs);a.href="#lesson/"+p;target(a);Object.assign(a.style,{display:"inline-flex",alignItems:"center"});});
- el("p",c.intro,root);el("h3","Calculated model — not a GPU trace",root);el("p",capability[lab]==="functional-pending"?"Scalar source staged separately; actual WASM acceptance pending. No int8 device storage or execution is claimed here.":"Calculated / CPU reference only; no Run or hardware measurement.",root);
+ el("p",c.intro,root);el("h3","Calculated model — not a GPU trace",root);el("p",capability[lab]==="functional-pending"?"Scalar source staged separately; actual WASM acceptance pending. No GPU execution is claimed here.":"Calculated / CPU reference only; no Run or hardware measurement.",root);
  let selected=0,step=-1,checked=false,rows=[];
+ el("h3","Assumptions and units",root);el("p",c.domain,root);
  const choices=group(root,"Model case"),buttons=c.scenarios.map((s,i)=>button(choices,s.label,()=>{selected=i;reset();}));
  const question=el("p","",root);
  const label=el("label",undefined,root),labelText=el("span","Prediction (optional)",label);
@@ -31,9 +32,9 @@ export function mountModel(root,lab){
  const controls=group(root,"Model steps"),prev=button(controls,"Previous",()=>{step--;render();}),next=button(controls,"Next",()=>{step++;render();}),restart=button(controls,"Reset",reset);
  const status=el("p","",root);status.setAttribute("role","status");
  const result=el("dl",undefined,root);result.dataset.modelSummary="";Object.assign(result.style,{border:"1px solid currentColor",padding:"8px",minHeight:"90px"});
- const teach=el("p","",root);el("h3","Assumptions and units",root);el("p",c.domain,root);
+ const teach=el("p","",root);
  const a=el("a",c.reference[0],root);a.href=c.reference[1];target(a);Object.assign(a.style,{display:"inline-flex",alignItems:"center"});
- if(lab==="quantisation"){el("h3","Complete scalar Python example (execution pending)",root);el("p","Input q is already quantised and held in int32; output is FP32. The full reference and blank variant are separate integration assets. This source is not a runnable editor here.",root);const code=el("pre",executionSource(cases[0]),root);Object.assign(code.style,{whiteSpace:"pre-wrap",overflowWrap:"anywhere",fontSize:"0.875em"});}
+ if(capability[lab]==="functional-pending"){el("h3","Complete scalar Python example (execution pending)",root);el("p",lab==="quantisation"?"Input q is already quantised and held in int32; output is FP32.":"Packed rows are already accepted; combine by original token ID, not packed order. No routing or distribution is executed.",root);el("p","Full reference and blank variant are separate integration assets. This is not a runnable editor here.",root);const code=el("pre",executionSource(cases.find(f=>f.lab===lab)),root);Object.assign(code.style,{whiteSpace:"pre-wrap",overflowWrap:"anywhere",fontSize:"0.875em"});}
  answer.addEventListener("input",()=>{if(c.scenarios[selected].check&&checked){checked=false;step=-1;feedback.textContent="Answer changed; check again.";render();}});
  function reset(){step=-1;checked=false;answer.value="";feedback.textContent="";rows=c.scenarios[selected].rows();render();}
  function render(){const s=c.scenarios[selected],held=!!s.check;buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===selected)));
