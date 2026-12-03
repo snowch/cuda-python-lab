@@ -33,7 +33,7 @@ test('32 production inference model journeys with prediction gating, exact sourc
    assert.equal(await id('lesson-nav').locator('.lesson-link').count(),45);
    await id('contents-inference').locator('a[href="#lesson/'+slug+'"]').tap();await ready(page,slug);
    const model=id('architecture-model'),next=model.getByRole('button',{name:'Next',exact:true}),reset=model.getByRole('button',{name:'Reset',exact:true}),status=model.locator(':scope > p[role="status"]'),summary=model.locator('[data-model-summary]'),input=model.locator('input[type="text"]'),scalar=model.locator('[data-scalar-source]'),lab=keys[i],l=inferenceLessons[slug],scenarios=[];let held=0;
-   assert.match(await model.innerText(),/Calculated model — not a GPU trace/);assert.doesNotMatch(await model.innerText(),/execution pending|acceptance pending/);
+   assert.match(await model.innerText(),/Calculated model — not a GPU trace/);assert.doesNotMatch(await model.innerText(),/execution pending|acceptance pending|pending WASM acceptance/);
    for(const [j,s] of chapters[lab].scenarios.entries()){
     await model.getByRole('group',{name:'Model case'}).getByRole('button',{name:s.label,exact:true}).tap();
     assert.equal(await summary.textContent(),'No row revealed yet');assert.ok(await next.isDisabled());
