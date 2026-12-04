@@ -1,0 +1,24 @@
+# Independent publication evidence — #172 and #174
+
+Source/test identity: accepted main `fadf317157dd091f7e27c2c2304c0cc028387d8d`, exact deployment run [47409323249](https://github.com/snowch/cuda-python-lab/actions/runs/47409323249), public Pages project `https://snowch.github.io/cuda-python-lab/`. Actual public Chromium 156 execution on 2026-12-04; figures are simulator outputs, not hardware measurements. Separate preserved evidence-only branch, no production changes. This index was assembled by the orchestrator from Agent C's raw files after C hit a usage limit; Agent B/D independently reviewed the actual evidence. It is not a new test execution.
+
+## Release identity and results
+
+| Scope | Commit | Release ID | Files/bytes | Result |
+|---|---|---|---|---|
+| Prior retained | `9c3c566d47cd187d25f0a7cc9936da4d8661ffc0` | `73a90fbe9e24f78d60de0d48fad2310deaa8c8e27af9c12406613b7b48c8ef29` | 249 / 58,231,384 | immutable SHA256 and lengths passed |
+| PR173 retained | `608ee5a7ae87226a2635d59684f8c49f8976f966` | `44ff02fe0e269fa7fbcb5eadafb7cdcb8e007eb88ef74154b8aea2c8ccb7452f` | 250 / 58,231,448 | immutable SHA256 and lengths passed; root rollover recorded |
+| PR175 current | `fadf317157dd091f7e27c2c2304c0cc028387d8d` | `59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab` | 250 / 58,233,524 | immutable and public root SHA256 and lengths passed |
+
+- `*-assets.log`, corresponding exits and manifests: all three asset checks succeeded. The `current172-rollover` attempt crossed a deployment and therefore failed the *old* root comparison, not the immutable old release. Final current verification and old immutable verification passed separately.
+- `public-browser.mjs`, events, results, log, exit: exact current public 53/53 online and 53/53 offline hard reloads; actual verified download, saved progress/prediction and Continue route, genuine first-value [42.0] then offline edited [73.0], exported notebook, zero page errors/out-of-project requests. First attempt failed a modal transition assertion; corrected harness waited for modal state, rerun exit 0. Raw failed attempt retained.
+- `screens/`: original screenshots at 320, 390, 820, 1440 CSS px in light/dark, outlined content and drawer, first lesson, 200% browser zoom, model samples, runner transitions, plus contact sheets. B and D actually inspected captures, not merely counts. 48px header targets, >=44px drawer targets, no root overflow in recorded matrix.
+- `warm-replay.mjs`, `warm-replay.log`, `warm-replay.exit`, `warm/`: controlled offline update using SHA-verified retained prior and current actual public release bytes; all 53 routes offline after update; draft, selected case, notes, progress preserved; `warm/prior-notebook.ipynb` and `warm/updated-notebook.ipynb` bytes identical SHA256 `92e7af2d12ea28de55a8666eb7cf0140d0a163124bc2d85d3a1a56a6a78f23c9`; replay exit 0.
+- `supplemental.mjs`, events, results, log, exit: all 26 part/topic breadcrumb destinations, five part boundaries, all-complete state and runner badge/error/release/cancel state. Dark worked code colors separately measured and actual images inspected (no invisible text). Exit 0.
+- `SHA256SUMS`: hash of each archived raw file (excluding this generated hash list). No downloaded release assets included; public immutable release files were verified against the archived manifests.
+
+## Reproduction scope
+
+Original commands ran on Linux with checkout `/workspace/cuda-python-lab` at exact source above, `npm ci`, Chromium `/usr/bin/chromium`, Node 24.22.3 and Playwright from lockfile. The scripts preserve original absolute checkout paths. Copy this archive to `/workspace/publication-evidence` and install dependencies in the checkout. `python download.py <release-id>` fetches immutable assets with full length and SHA checks; `--root` additionally compares current project root, only valid while that release is current. The public-browser and supplemental scripts deliberately require the exact current release; reruns after later publication should use a newly pinned harness. Move old generated log/event outputs aside before rerun to avoid appended evidence.
+
+The warm replay used an isolated local `/cuda-python-lab/` server with `replay/prior` and `replay/current` containing symlinks to each respective downloaded immutable release's files, shared `releases` symlink to `../../releases`, and `sw.js` pointing to `../../sw-current.js` (same worker verified against generated source for tested commits). `CUDA172_PUBLISHED_DIST=/workspace/publication-evidence/replay/prior CUDA172_EVIDENCE=/workspace/publication-evidence/warm PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node --test warm-replay.mjs`. All reported evidence is retained from actual completed executions; no native device, physical mobile, human assistive technology or learner-effectiveness claim.

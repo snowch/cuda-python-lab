@@ -1,0 +1,63 @@
+✔ Actual retained 53-route prior release upgrades to exact combined published navigation and header without deleting learner work (24205.317215ms)
+ℹ Browser: 156.0.8078.79
+ℹ Verified offline mastery-rectangular
+ℹ Verified offline mastery-adversarial
+ℹ Verified offline mastery-volume
+ℹ Verified offline mastery-scatter
+ℹ Verified offline mastery-block-choice
+ℹ Verified offline mastery-hierarchical-reduction
+ℹ Verified offline mastery-stable-compaction
+ℹ Verified offline mastery-warp-eligibility
+ℹ Verified offline mastery-cache-reuse
+ℹ Verified offline mastery-mixed-precision
+ℹ Verified offline mastery-registers
+ℹ Verified offline mastery-primitives
+ℹ Verified offline mastery-streams
+ℹ Verified offline mastery-benchmark
+ℹ Verified offline mastery-roofline
+ℹ Verified offline mastery-mma
+ℹ Verified offline mastery-gemm
+ℹ Verified offline mastery-attention
+ℹ Verified offline mastery-kv-cache
+ℹ Verified offline mastery-routing
+ℹ Verified offline mastery-instruction-dependencies
+ℹ Verified offline mastery-atomic-ordering
+ℹ Verified offline mastery-buffer-lifetimes
+ℹ Verified offline mastery-graph-replay
+ℹ Verified offline mastery-quantisation
+ℹ Verified offline mastery-inference-accounting
+ℹ Verified offline mastery-moe-execution
+ℹ Verified offline mastery-inference-capstone
+ℹ Verified offline jetson-memory
+ℹ Verified offline jetson-power
+ℹ Verified offline jetson-edge-inference
+ℹ Verified offline jetson-capstone
+ℹ Verified offline distributed-partition
+ℹ Verified offline distributed-topology
+ℹ Verified offline distributed-collectives
+ℹ Verified offline distributed-scaling
+ℹ Verified offline first-value
+ℹ Verified offline vector-add
+ℹ Verified offline grid-stride
+ℹ Verified offline transfers
+ℹ Verified offline coalescing
+ℹ Verified offline divergence
+ℹ Verified offline reduction
+ℹ Verified offline histogram
+ℹ Verified offline scan
+ℹ Verified offline tiled-transpose
+ℹ Verified offline matmul
+ℹ Verified offline softmax
+ℹ Verified offline gather
+ℹ Verified offline stencil
+ℹ Verified offline precision
+ℹ Verified offline sync-debug
+ℹ Verified offline fusion
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24755.325305

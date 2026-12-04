@@ -1,0 +1,374 @@
+{
+  "id": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab",
+  "events": [
+    {
+      "type": "breadcrumb",
+      "slug": "first-value",
+      "href": "#course/part-programming",
+      "heading": "part-programming-title",
+      "height": 44
+    },
+    {
+      "type": "breadcrumb",
+      "slug": "first-value",
+      "href": "#course/section-0",
+      "heading": "foundations-title",
+      "height": 44
+    },
+    {
+      "type": "breadcrumb",
+      "slug": "transfers",
+      "href": "#course/part-programming",
+      "heading": "part-programming-title",
+      "height": 44
+    },
+    {
+      "type": "breadcrumb",
+      "slug": "transfers",
+      "href": "#course/section-1",
+      "heading": "memory-execution-title",
+      "height": 44
+    },
+    {
+      "type": "breadcrumb",
+      "slug": "reduction",
+      "href": "#course/part-programming",
+      "heading": "part-programming-title",
+      "height": 44
+    },
+    {
+      "type": "breadcrumb",
+      "slug": "reduction",
+      "href": "#course/section-2",
+      "heading": "parallel-patterns-title",
+      "height": 44
+    },
+    {
+      "type": "breadcrumb",
+      "slug": "tiled-transpose",
+      "href": "#course/part-programming",
+      "heading": "part-programming-title",
+      "height": 44
+    },
+    {
+      "type": "breadcrumb",
+      "slug": "tiled-transpose",
+      "href": "#course/section-3",
+      "heading": "reuse-probabilities-title",
+      "height": 44
+    },
+    {
+      "type": "breadcrumb",
+      "slug": "gather",
+      "href": "#course/part-programming",
+      "heading": "part-programming-title",
+      "height": 44
+    },
+    {
+      "type": "breadcrumb",
+      "slug": "gather",
+      "href": "#course/section-4",
+      "heading": "design-debug-tune-title",
+      "height": 44
+    },
+    {
+      "type": "breadcrumb",
+      "slug": "mastery-rectangular",
+      "href": "#course/part-programming",
+      "heading": "part-programming-title",
+      "height": 44
+    },
+    {
+      "type": "breadcrumb",
+      "slug": "mastery-rectangular",
+      "href": "#course/section-5",
+      "heading": "mastery-title",
+      "height": 44
+    },
+    {
+      "type": "breadcrumb",
+      "slug": "mastery-warp-eligibility",
+      "href": "#course/part-architecture-performance",
+      "heading": "part-architecture-performance-title",
+      "height": 44
+    },
+    {
+      "type": "breadcrumb",
+      "slug": "mastery-warp-eligibility",
+      "href": "#course/section-6",
+      "heading": "architecture-title",
+      "height": 44
+    },
+    {
+      "type": "breadcrumb",
+      "slug": "mastery-registers",
+      "href": "#course/part-architecture-performance",
+      "heading": "part-architecture-performance-title",
+      "height": 44
+    },
+    {
+      "type": "breadcrumb",
+      "slug": "mastery-registers",
+      "href": "#course/section-7",
+      "heading": "performance-title",
+      "height": 44
+    },
+    {
+      "type": "breadcrumb",
+      "slug": "mastery-mma",
+      "href": "#course/part-advanced-ai",
+      "heading": "part-advanced-ai-title",
+      "height": 44
+    },
+    {
+      "type": "breadcrumb",
+      "slug": "mastery-mma",
+      "href": "#course/section-8",
+      "heading": "ai-title",
+      "height": 44
+    },
+    {
+      "type": "breadcrumb",
+      "slug": "mastery-instruction-dependencies",
+      "href": "#course/part-advanced-ai",
+      "heading": "part-advanced-ai-title",
+      "height": 44
+    },
+    {
+      "type": "breadcrumb",
+      "slug": "mastery-instruction-dependencies",
+      "href": "#course/section-9",
+      "heading": "advanced-title",
+      "height": 44
+    },
+    {
+      "type": "breadcrumb",
+      "slug": "mastery-quantisation",
+      "href": "#course/part-advanced-ai",
+      "heading": "part-advanced-ai-title",
+      "height": 44
+    },
+    {
+      "type": "breadcrumb",
+      "slug": "mastery-quantisation",
+      "href": "#course/section-10",
+      "heading": "inference-title",
+      "height": 44
+    },
+    {
+      "type": "breadcrumb",
+      "slug": "jetson-memory",
+      "href": "#course/part-embedded",
+      "heading": "part-embedded-title",
+      "height": 44
+    },
+    {
+      "type": "breadcrumb",
+      "slug": "jetson-memory",
+      "href": "#course/section-11",
+      "heading": "jetson-title",
+      "height": 44
+    },
+    {
+      "type": "breadcrumb",
+      "slug": "distributed-partition",
+      "href": "#course/part-distributed",
+      "heading": "part-distributed-title",
+      "height": 44
+    },
+    {
+      "type": "breadcrumb",
+      "slug": "distributed-partition",
+      "href": "#course/section-12",
+      "heading": "distributed-title",
+      "height": 44
+    },
+    {
+      "type": "boundary",
+      "index": 23,
+      "slug": "mastery-stable-compaction",
+      "next": "mastery-warp-eligibility",
+      "backForward": true
+    },
+    {
+      "type": "boundary",
+      "index": 31,
+      "slug": "mastery-roofline",
+      "next": "mastery-mma",
+      "backForward": true
+    },
+    {
+      "type": "boundary",
+      "index": 44,
+      "slug": "mastery-inference-capstone",
+      "next": "jetson-memory",
+      "backForward": true
+    },
+    {
+      "type": "boundary",
+      "index": 48,
+      "slug": "jetson-capstone",
+      "next": "distributed-partition",
+      "backForward": true
+    },
+    {
+      "type": "boundary",
+      "index": 52,
+      "slug": "distributed-scaling",
+      "next": "course",
+      "backForward": true
+    },
+    {
+      "type": "resume-gap",
+      "next": "vector-add"
+    },
+    {
+      "type": "all-complete",
+      "allComplete": true,
+      "reviewFocus": true
+    },
+    {
+      "type": "dark-worked",
+      "width": 820,
+      "source": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(out):\n    out[0] = 42\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    out_host = np.zeros(1, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[1, 1](out)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()",
+      "codeColor": "rgb(239, 250, 243)",
+      "bg": "rgb(18, 40, 36)",
+      "colors": [
+        "rgb(222, 193, 244)",
+        "rgb(239, 250, 243)",
+        "rgb(242, 201, 139)",
+        "rgb(171, 221, 231)",
+        "rgb(192, 227, 170)",
+        "rgb(165, 189, 180)",
+        "rgb(243, 210, 155)"
+      ],
+      "contrast": [
+        [
+          "rgb(222, 193, 244)",
+          9.625840616560353
+        ],
+        [
+          "rgb(239, 250, 243)",
+          14.496520118033644
+        ],
+        [
+          "rgb(242, 201, 139)",
+          9.967380046729476
+        ],
+        [
+          "rgb(171, 221, 231)",
+          10.50265826320036
+        ],
+        [
+          "rgb(192, 227, 170)",
+          10.931763062740929
+        ],
+        [
+          "rgb(165, 189, 180)",
+          7.778751184941989
+        ],
+        [
+          "rgb(243, 210, 155)",
+          10.70551766739887
+        ]
+      ]
+    },
+    {
+      "type": "dark-worked",
+      "width": 1440,
+      "source": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(out):\n    out[0] = 42\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    out_host = np.zeros(1, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[1, 1](out)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()",
+      "codeColor": "rgb(239, 250, 243)",
+      "bg": "rgb(18, 40, 36)",
+      "colors": [
+        "rgb(222, 193, 244)",
+        "rgb(239, 250, 243)",
+        "rgb(242, 201, 139)",
+        "rgb(171, 221, 231)",
+        "rgb(192, 227, 170)",
+        "rgb(165, 189, 180)",
+        "rgb(243, 210, 155)"
+      ],
+      "contrast": [
+        [
+          "rgb(222, 193, 244)",
+          9.625840616560353
+        ],
+        [
+          "rgb(239, 250, 243)",
+          14.496520118033644
+        ],
+        [
+          "rgb(242, 201, 139)",
+          9.967380046729476
+        ],
+        [
+          "rgb(171, 221, 231)",
+          10.50265826320036
+        ],
+        [
+          "rgb(192, 227, 170)",
+          10.931763062740929
+        ],
+        [
+          "rgb(165, 189, 180)",
+          7.778751184941989
+        ],
+        [
+          "rgb(243, 210, 155)",
+          10.70551766739887
+        ]
+      ]
+    },
+    {
+      "type": "runner-badge",
+      "name": "neutral",
+      "label": "Code runner: not initialised"
+    },
+    {
+      "type": "runner-badge",
+      "name": "busy",
+      "label": "Code runner: initialising"
+    },
+    {
+      "type": "runner-badge",
+      "name": "ready",
+      "label": "Code runner: ready"
+    },
+    {
+      "type": "runner-badge",
+      "name": "ready",
+      "label": "Code runner: ready"
+    },
+    {
+      "type": "program-error",
+      "status": "Execution stopped with an error.",
+      "output": "Traceback (most recent call last):\n  File \"<exec>\", line 143, in run_program\n  File \"first-value.py\", line 1, in <module>\nValueError: learner result\n",
+      "runnerBadge": "ready"
+    },
+    {
+      "type": "runner-badge",
+      "name": "neutral",
+      "label": "Code runner: not initialised"
+    },
+    {
+      "type": "runner-badge",
+      "name": "busy",
+      "label": "Code runner: initialising"
+    },
+    {
+      "type": "runner-badge",
+      "name": "neutral",
+      "label": "Code runner: not initialised"
+    },
+    {
+      "type": "cancelled",
+      "badge": "neutral",
+      "localOutput": "Traceback (most recent call last):\n  File \"<exec>\", line 143, in run_program\n  File \"first-value.py\", line 1, in <module>\nValueError: learner result\n"
+    },
+    {
+      "type": "PASS",
+      "breadcrumbs": 26,
+      "boundaries": 5
+    }
+  ]
+}

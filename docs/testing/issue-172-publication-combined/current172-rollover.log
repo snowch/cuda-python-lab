@@ -1,0 +1,47 @@
+advanced-atomic.mjs 573 398dfe6affc143c24ee5f95db6c37098e9e7384a121f8755534fc953edf3e286
+advanced-graphs.mjs 589 035d087504908b7fb88c4fca08fcb0441c11c6b16f9a49a172f15766bab68c47
+advanced-instructions.mjs 1438 2845cdbd095ed8066b1e0174644040015ccd5a1bc267df8f720f9041edfa013f
+advanced-lifetimes.mjs 1287 077b471e0f84e92e0b39c3069eb68d910978a0d83b9ab9a406542a7845227d43
+advanced-model.mjs 47 95c056218af7dee923a3db8e4bf04df58b3038dfe2b47bd6e699b2122f51d074
+advanced-stage/atomic-ordering.mjs 3895 464f7024693dc49213e3bf4150d3ed7b6175145a006704b84ebcbb09c2dc49e2
+advanced-stage/chapters.mjs 9064 1528c48f4c4c24e014b3ba547688be540af7f590d9e591a5885d33f36562dbe3
+advanced-stage/graphs.mjs 4770 2e9fbf7dd3442dec68a32478737405219be522419fcd72a6338cd883bf0ca7ff
+advanced-stage/instructions.mjs 5722 7bb722c2ff2c5f7ee86a31eb924dcb67d3a45bc26f48c81dcd3dbafec0035b3f
+advanced-stage/lifetimes.mjs 8035 125e09b32ae68f49de83f768e46f01d591f10cf5e0eaa59bcc6fe104db11e9e2
+ai-attention.mjs 445 f4716f1b76484fcd3e79dde0a73e79b282d7ed06c9a50e7c3b30bc194ea3513a
+ai-gemm.mjs 2137 9fe0e7cea957daf76999a868bd3d348a72f27a4d329e1cbb63a866a765d14bd0
+ai-kv-cache.mjs 460 9bd5456b8bae582b9684266b50a9495f247ee6af2e1ec6d61d583bf47e839198
+ai-mma.mjs 1768 a284d1728828b170bab16df0d8e51ff679953d92b84d3d00e76e1c944637ce6d
+ai-model.mjs 41 1fc0fd82b4b9b477abd6f0ff3ba5db4afc8de75697f7a8ecd8cb93e25defef73
+ai-routing.mjs 1922 faa998ac670e216bba3d409f2d2b6e3d32cf0e1519f5304e50ef5895b05b2da8
+ai-stage/attention.mjs 8235 d92cebf48cd905e636aec45f60bc575626efbe1c30b067f5067b92a6b04433db
+ai-stage/chapters.mjs 8416 99e899e3491566017b9322da021cbf510bba295d5e857e667e9a63f4bcd941bf
+ai-stage/common.mjs 2685 a09e14f5a06a5f81069c48dda80e9485d21dbb669760453fa8a563b783c01662
+ai-stage/gemm.mjs 4276 8e11bc8f81f731006720e27cc6853ccc76add5da0e89a60083b7b3d75d9db9a9
+ai-stage/kv-cache.mjs 12130 2dbf810adf8fab03ddd23239bd45da4e8f373cf770e62ffaedcc4bd17f58ab35
+ai-stage/mma.mjs 4180 fe527921d5441531b601edfafc34420ace519f31c049d8db4a5a8901ba4dc97a
+ai-stage/routing.mjs 5555 eb92384048787bdae5259d59e8f8458b57ca851bbb0815f950e5b0eef305bf99
+Traceback (most recent call last):
+  File "/workspace/publication-evidence/download.py", line 24, in <module>
+    for k,r in enumerate(pool.map(verify,data['files'])):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/publication-evidence/download.py", line 21, in verify
+    verify_bytes(b)
+  File "/workspace/publication-evidence/download.py", line 16, in verify_bytes
+    assert len(b)==f['bytes'],(f['path'],len(b),f['bytes'])
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: ('app-status.css', 6324, 6342)

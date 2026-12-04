@@ -1,0 +1,1551 @@
+{
+  "id": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab",
+  "expectedCommit": "fadf317157dd091f7e27c2c2304c0cc028387d8d",
+  "events": [
+    {
+      "time": "2026-12-04T20:08:07.913Z",
+      "type": "browser",
+      "version": "156.0.8078.79",
+      "id": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab",
+      "expectedCommit": "fadf317157dd091f7e27c2c2304c0cc028387d8d"
+    },
+    {
+      "time": "2026-12-04T20:08:10.466Z",
+      "type": "layout",
+      "width": 320,
+      "theme": "light",
+      "innerWidth": 320,
+      "dpr": 1,
+      "documentWidth": 320,
+      "headerWidth": 320,
+      "headerScrollWidth": 320,
+      "controls": [
+        {
+          "id": "code-runner-open",
+          "x": 16,
+          "y": 60,
+          "width": 150.0625,
+          "height": 48,
+          "label": "Code runner",
+          "badge": "neutral",
+          "name": "Code runner: not initialised",
+          "badgeSize": {
+            "x": 42,
+            "y": 84,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "app-status-open",
+          "x": 174.859375,
+          "y": 60,
+          "width": 106.921875,
+          "height": 48,
+          "label": "Offline",
+          "badge": "neutral",
+          "name": "App status and offline access",
+          "badgeSize": {
+            "x": 200.859375,
+            "y": 84,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "theme",
+          "x": 16,
+          "y": 116,
+          "width": 108.890625,
+          "height": 48,
+          "label": "Theme",
+          "name": "Switch to dark theme",
+          "badgeSize": null
+        }
+      ],
+      "minDrawerTarget": 44
+    },
+    {
+      "time": "2026-12-04T20:08:12.768Z",
+      "type": "layout",
+      "width": 320,
+      "theme": "dark",
+      "innerWidth": 320,
+      "dpr": 1,
+      "documentWidth": 320,
+      "headerWidth": 320,
+      "headerScrollWidth": 320,
+      "controls": [
+        {
+          "id": "code-runner-open",
+          "x": 16,
+          "y": 60,
+          "width": 150.0625,
+          "height": 48,
+          "label": "Code runner",
+          "badge": "neutral",
+          "name": "Code runner: not initialised",
+          "badgeSize": {
+            "x": 42,
+            "y": 84,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "app-status-open",
+          "x": 174.859375,
+          "y": 60,
+          "width": 106.921875,
+          "height": 48,
+          "label": "Offline",
+          "badge": "neutral",
+          "name": "App status and offline access",
+          "badgeSize": {
+            "x": 200.859375,
+            "y": 84,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "theme",
+          "x": 16,
+          "y": 116,
+          "width": 108.890625,
+          "height": 48,
+          "label": "Theme",
+          "name": "Switch to light theme",
+          "badgeSize": null
+        }
+      ],
+      "minDrawerTarget": 44
+    },
+    {
+      "time": "2026-12-04T20:08:15.012Z",
+      "type": "layout",
+      "width": 390,
+      "theme": "light",
+      "innerWidth": 390,
+      "dpr": 1,
+      "documentWidth": 390,
+      "headerWidth": 390,
+      "headerScrollWidth": 390,
+      "controls": [
+        {
+          "id": "code-runner-open",
+          "x": 16,
+          "y": 60,
+          "width": 150.0625,
+          "height": 48,
+          "label": "Code runner",
+          "badge": "neutral",
+          "name": "Code runner: not initialised",
+          "badgeSize": {
+            "x": 42,
+            "y": 84,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "app-status-open",
+          "x": 174.859375,
+          "y": 60,
+          "width": 106.921875,
+          "height": 48,
+          "label": "Offline",
+          "badge": "neutral",
+          "name": "App status and offline access",
+          "badgeSize": {
+            "x": 200.859375,
+            "y": 84,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "theme",
+          "x": 16,
+          "y": 116,
+          "width": 108.890625,
+          "height": 48,
+          "label": "Theme",
+          "name": "Switch to dark theme",
+          "badgeSize": null
+        }
+      ],
+      "minDrawerTarget": 44
+    },
+    {
+      "time": "2026-12-04T20:08:15.413Z",
+      "type": "advanced-render",
+      "slug": "mastery-inference-accounting",
+      "theme": "light",
+      "modelText": "Calculated model — not a GPU trace\n\nCalculated / CPU reference only; no Run or hardware measurement.\n\nPrefill four\nDecode fifth\nBatch two\nOne token\nIndependent\n\nB=1, T=4, Hq=4, Hkv=2, D=2, e=2, P=32, w=2, budget 128 bytes. Predict causal pairs and KV after. Then decode depends on the first generated token.\n\nPrediction (required before reveal)\n\nYour saved explanation · Prefill four\n\nSaved for this case; model rows are calculations.\n\nNo edits to save yet.\n\nPrevious\nNext\nReset\n\nBefore first step\n\nNo row revealed yet\n\nDistServe, OSDI 2024 (prefill/decode and separate latency objectives)\nModel assumptions and vocabulary\n\nPrefill processes a prompt together; decode produces one new token per sequence per step, dependent on the previous token. Batch B is the number of equal-length sequences. Grouped-query attention shares KV heads among query heads. This model counts causal query–key pairs (only current and earlier positions), not a timing trace.\n\nOne layer, head dimension D, Hq query heads and Hkv dividing Hq. KV element e bytes; P scalar weight parameters of w bytes. Each query–key pair costs 4D FLOPs (dot and weighted value, multiply-add counted twice); simplified dense projection costs 2P per token. Ignore softmax, other layers, activation/workspace capacity, logits, allocator overhead. Count logical K/V reads once per query head per pair (no reuse), KV writes once per new token, weights read once per whole batch step (ideal reuse). These are selected logical payloads, not physical traffic. Capacity is weights + stored KV only. Hypothetical ceilings 400 GFLOP/s and 100 GB/s; no tokens/sec or latency prediction.\n\nExport learner work",
+      "controls": [
+        "Prefill four",
+        "Decode fifth",
+        "Batch two",
+        "One token",
+        "Independent",
+        "Check answer",
+        "Review updated version",
+        "Load reviewed version",
+        "Retry save",
+        "Export learner work",
+        "Remove this recovery copy",
+        "Previous",
+        "Next",
+        "Reset",
+        "Export learner work"
+      ],
+      "runCount": 0,
+      "editorCount": 0
+    },
+    {
+      "time": "2026-12-04T20:08:15.561Z",
+      "type": "advanced-render",
+      "slug": "mastery-moe-execution",
+      "theme": "light",
+      "modelText": "Calculated model — not a GPU trace\n\nThe model is calculated. The exact scalar program in the workbench below produces separate actual output and emitted PTX.\n\nTop-1\nTop-2\nNo capacity\nIndependent\nScalar: weighted combine\nScalar: omit weights\nIndependent: scalar combine\n\nSeparate from top-k routing: accepted packed IDs [0,2,0,1], expert outputs [2,6,4,8], weights [0.5,0.5,0.5,0.25]. Predict three original-token totals. Each row contributes value × weight; add by ID.\n\nPrediction (required before reveal)\n\nPrevious\nNext\nReset\n\nBefore first step\n\nNo row revealed yet\n\nSwitch Transformers (JMLR 2022, expert capacity and routing)\nModel assumptions and vocabulary\n\nAn expert is a separate function. A router chooses k experts per token; top-2 makes two assignments per token, not two tokens. Rank by descending positive integer score, ties by smaller expert ID. The selected weights are score divided by their selected sum. Dispatch in original token order then rank order; each expert accepts up to C assignments. Drop excess contributions without renormalising, reroute or padding. Combine accepted outputs by original token and their original weights.\n\n1–8 tokens, 2–4 experts, k=1 or 2, capacity C=0…8 per expert. Scores 1…8; scalar x and expert multiplier m integers −8…8. Expert(x)=m×x, exact weighted result in rational form (floating display tolerance 1e−12). Requested load and accepted load are separate; max accepted load is a workload count, not parallel latency. No actual network traffic or native distributed dispatch; the separate scalar combine computes weighted sums from already accepted rows.\n\nComplete scalar source (reference)\n\nPacked rows are already accepted; combine by original token ID, not packed order. No routing or distribution is executed. Worked reference with the same inputs as the calculated model. This is not a runnable editor here.\n\nimport numpy as np\nfrom numba_cuda_mlir import cuda\n\n@cuda.jit\ndef combine(ids, values, weights, out, n, count):\n    i = cuda.grid(1)\n    if i < n:\n        total = 0.0\n        for j in range(count):\n            if ids[j] == i:\n                total += values[j] * weights[j]\n        out[i] = total\n\nids = np.array([0,2,0,1], dtype=np.int32)\nvalues = np.array([2,6,4,8], dtype=np.float32)\nweights = np.array([0.5,0.5,0.5,0.25], dtype=np.float32)\nout = np.array([-9999,-9999,-9999], dtype=np.float32)\ndids = cuda.to_device(ids)\ndvalues = cuda.to_device(values)\ndweights = cuda.to_device(weights)\ndout = cuda.to_device(out)\ncombine[1, 8](dids, dvalues, dweights, dout, 3, 4)\nout = dout.copy_to_host()\nprint('out =', out.tolist())\nprint('shape =', list(out.shape))\nprint('dtype =', out.dtype)\n",
+      "controls": [
+        "Top-1",
+        "Top-2",
+        "No capacity",
+        "Independent",
+        "Scalar: weighted combine",
+        "Scalar: omit weights",
+        "Independent: scalar combine",
+        "Check answer",
+        "Previous",
+        "Next",
+        "Reset"
+      ],
+      "runCount": 1,
+      "editorCount": 1
+    },
+    {
+      "time": "2026-12-04T20:08:15.707Z",
+      "type": "advanced-render",
+      "slug": "mastery-atomic-ordering",
+      "theme": "light",
+      "modelText": "Calculated model — not a GPU trace\n\nCalculated/reference-only; no Run or hardware measurement.\n\nRelease and acquire\nRelaxed flag\nBlock scope mismatch\nHeld out\n\nTwo blocks, device scope. P=0 and F=0 initially. Predict whether F=1 with P=0 is permitted. Reveal the edges.\n\nYour prediction · Release and acquire\n\nSaved for this case; model rows are calculations.\n\nNo edits to save yet.\n\nPrevious\nNext\nReset\n\nBefore first step. Make your prediction.\n\nRelease and acquire\nNo row revealed yet.\n\nReference (internet required):\nCUDA Programming Guide 13.2.0 §5.7, CUDA C++ Memory Model (thread scope, atomicity, message passing)\n\nModel assumptions and vocabulary\n\nAtomicity protects an operation on one location within its scope; it does not automatically publish another location. A relaxed atomic operation does not establish cross-location publication by itself. Program order is the order in one thread. A release flag store synchronizes with an acquire flag load that reads that store when both scopes include both threads. Happens-before combines program order and synchronizes-with; it is the ordering guarantee used here.\n\nCUDA C++ memory model; two distinct atomic int locations P and F, initialized to zero before the two threads. Writer stores P=42 relaxed then F=1. Reader loads F once, and only if it sees 1 loads P relaxed once. One writer, no resets, same GPU and memory synchronization domain. No spin, no racy non-atomic payload. Scope mismatch across blocks is invalid, not another allowed result. F=0 means reader skips P.\n\nExport learner work",
+      "controls": [
+        "Release and acquire",
+        "Relaxed flag",
+        "Block scope mismatch",
+        "Held out",
+        "Check answer",
+        "Review updated version",
+        "Load reviewed version",
+        "Retry save",
+        "Export learner work",
+        "Remove this recovery copy",
+        "Previous",
+        "Next",
+        "Reset",
+        "Export learner work"
+      ],
+      "runCount": 0,
+      "editorCount": 0
+    },
+    {
+      "time": "2026-12-04T20:08:17.593Z",
+      "type": "layout",
+      "width": 390,
+      "theme": "dark",
+      "innerWidth": 390,
+      "dpr": 1,
+      "documentWidth": 390,
+      "headerWidth": 390,
+      "headerScrollWidth": 390,
+      "controls": [
+        {
+          "id": "code-runner-open",
+          "x": 16,
+          "y": 60,
+          "width": 150.0625,
+          "height": 48,
+          "label": "Code runner",
+          "badge": "neutral",
+          "name": "Code runner: not initialised",
+          "badgeSize": {
+            "x": 42,
+            "y": 84,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "app-status-open",
+          "x": 174.859375,
+          "y": 60,
+          "width": 106.921875,
+          "height": 48,
+          "label": "Offline",
+          "badge": "neutral",
+          "name": "App status and offline access",
+          "badgeSize": {
+            "x": 200.859375,
+            "y": 84,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "theme",
+          "x": 16,
+          "y": 116,
+          "width": 108.890625,
+          "height": 48,
+          "label": "Theme",
+          "name": "Switch to light theme",
+          "badgeSize": null
+        }
+      ],
+      "minDrawerTarget": 44
+    },
+    {
+      "time": "2026-12-04T20:08:17.912Z",
+      "type": "advanced-render",
+      "slug": "mastery-inference-accounting",
+      "theme": "dark",
+      "modelText": "Calculated model — not a GPU trace\n\nCalculated / CPU reference only; no Run or hardware measurement.\n\nPrefill four\nDecode fifth\nBatch two\nOne token\nIndependent\n\nB=1, T=4, Hq=4, Hkv=2, D=2, e=2, P=32, w=2, budget 128 bytes. Predict causal pairs and KV after. Then decode depends on the first generated token.\n\nPrediction (required before reveal)\n\nYour saved explanation · Prefill four\n\nSaved for this case; model rows are calculations.\n\nNo edits to save yet.\n\nPrevious\nNext\nReset\n\nBefore first step\n\nNo row revealed yet\n\nDistServe, OSDI 2024 (prefill/decode and separate latency objectives)\nModel assumptions and vocabulary\n\nPrefill processes a prompt together; decode produces one new token per sequence per step, dependent on the previous token. Batch B is the number of equal-length sequences. Grouped-query attention shares KV heads among query heads. This model counts causal query–key pairs (only current and earlier positions), not a timing trace.\n\nOne layer, head dimension D, Hq query heads and Hkv dividing Hq. KV element e bytes; P scalar weight parameters of w bytes. Each query–key pair costs 4D FLOPs (dot and weighted value, multiply-add counted twice); simplified dense projection costs 2P per token. Ignore softmax, other layers, activation/workspace capacity, logits, allocator overhead. Count logical K/V reads once per query head per pair (no reuse), KV writes once per new token, weights read once per whole batch step (ideal reuse). These are selected logical payloads, not physical traffic. Capacity is weights + stored KV only. Hypothetical ceilings 400 GFLOP/s and 100 GB/s; no tokens/sec or latency prediction.\n\nExport learner work",
+      "controls": [
+        "Prefill four",
+        "Decode fifth",
+        "Batch two",
+        "One token",
+        "Independent",
+        "Check answer",
+        "Review updated version",
+        "Load reviewed version",
+        "Retry save",
+        "Export learner work",
+        "Remove this recovery copy",
+        "Previous",
+        "Next",
+        "Reset",
+        "Export learner work"
+      ],
+      "runCount": 0,
+      "editorCount": 0
+    },
+    {
+      "time": "2026-12-04T20:08:18.042Z",
+      "type": "advanced-render",
+      "slug": "mastery-moe-execution",
+      "theme": "dark",
+      "modelText": "Calculated model — not a GPU trace\n\nThe model is calculated. The exact scalar program in the workbench below produces separate actual output and emitted PTX.\n\nTop-1\nTop-2\nNo capacity\nIndependent\nScalar: weighted combine\nScalar: omit weights\nIndependent: scalar combine\n\nSeparate from top-k routing: accepted packed IDs [0,2,0,1], expert outputs [2,6,4,8], weights [0.5,0.5,0.5,0.25]. Predict three original-token totals. Each row contributes value × weight; add by ID.\n\nPrediction (required before reveal)\n\nPrevious\nNext\nReset\n\nBefore first step\n\nNo row revealed yet\n\nSwitch Transformers (JMLR 2022, expert capacity and routing)\nModel assumptions and vocabulary\n\nAn expert is a separate function. A router chooses k experts per token; top-2 makes two assignments per token, not two tokens. Rank by descending positive integer score, ties by smaller expert ID. The selected weights are score divided by their selected sum. Dispatch in original token order then rank order; each expert accepts up to C assignments. Drop excess contributions without renormalising, reroute or padding. Combine accepted outputs by original token and their original weights.\n\n1–8 tokens, 2–4 experts, k=1 or 2, capacity C=0…8 per expert. Scores 1…8; scalar x and expert multiplier m integers −8…8. Expert(x)=m×x, exact weighted result in rational form (floating display tolerance 1e−12). Requested load and accepted load are separate; max accepted load is a workload count, not parallel latency. No actual network traffic or native distributed dispatch; the separate scalar combine computes weighted sums from already accepted rows.\n\nComplete scalar source (reference)\n\nPacked rows are already accepted; combine by original token ID, not packed order. No routing or distribution is executed. Worked reference with the same inputs as the calculated model. This is not a runnable editor here.\n\nimport numpy as np\nfrom numba_cuda_mlir import cuda\n\n@cuda.jit\ndef combine(ids, values, weights, out, n, count):\n    i = cuda.grid(1)\n    if i < n:\n        total = 0.0\n        for j in range(count):\n            if ids[j] == i:\n                total += values[j] * weights[j]\n        out[i] = total\n\nids = np.array([0,2,0,1], dtype=np.int32)\nvalues = np.array([2,6,4,8], dtype=np.float32)\nweights = np.array([0.5,0.5,0.5,0.25], dtype=np.float32)\nout = np.array([-9999,-9999,-9999], dtype=np.float32)\ndids = cuda.to_device(ids)\ndvalues = cuda.to_device(values)\ndweights = cuda.to_device(weights)\ndout = cuda.to_device(out)\ncombine[1, 8](dids, dvalues, dweights, dout, 3, 4)\nout = dout.copy_to_host()\nprint('out =', out.tolist())\nprint('shape =', list(out.shape))\nprint('dtype =', out.dtype)\n",
+      "controls": [
+        "Top-1",
+        "Top-2",
+        "No capacity",
+        "Independent",
+        "Scalar: weighted combine",
+        "Scalar: omit weights",
+        "Independent: scalar combine",
+        "Check answer",
+        "Previous",
+        "Next",
+        "Reset"
+      ],
+      "runCount": 1,
+      "editorCount": 1
+    },
+    {
+      "time": "2026-12-04T20:08:18.157Z",
+      "type": "advanced-render",
+      "slug": "mastery-atomic-ordering",
+      "theme": "dark",
+      "modelText": "Calculated model — not a GPU trace\n\nCalculated/reference-only; no Run or hardware measurement.\n\nRelease and acquire\nRelaxed flag\nBlock scope mismatch\nHeld out\n\nTwo blocks, device scope. P=0 and F=0 initially. Predict whether F=1 with P=0 is permitted. Reveal the edges.\n\nYour prediction · Release and acquire\n\nSaved for this case; model rows are calculations.\n\nNo edits to save yet.\n\nPrevious\nNext\nReset\n\nBefore first step. Make your prediction.\n\nRelease and acquire\nNo row revealed yet.\n\nReference (internet required):\nCUDA Programming Guide 13.2.0 §5.7, CUDA C++ Memory Model (thread scope, atomicity, message passing)\n\nModel assumptions and vocabulary\n\nAtomicity protects an operation on one location within its scope; it does not automatically publish another location. A relaxed atomic operation does not establish cross-location publication by itself. Program order is the order in one thread. A release flag store synchronizes with an acquire flag load that reads that store when both scopes include both threads. Happens-before combines program order and synchronizes-with; it is the ordering guarantee used here.\n\nCUDA C++ memory model; two distinct atomic int locations P and F, initialized to zero before the two threads. Writer stores P=42 relaxed then F=1. Reader loads F once, and only if it sees 1 loads P relaxed once. One writer, no resets, same GPU and memory synchronization domain. No spin, no racy non-atomic payload. Scope mismatch across blocks is invalid, not another allowed result. F=0 means reader skips P.\n\nExport learner work",
+      "controls": [
+        "Release and acquire",
+        "Relaxed flag",
+        "Block scope mismatch",
+        "Held out",
+        "Check answer",
+        "Review updated version",
+        "Load reviewed version",
+        "Retry save",
+        "Export learner work",
+        "Remove this recovery copy",
+        "Previous",
+        "Next",
+        "Reset",
+        "Export learner work"
+      ],
+      "runCount": 0,
+      "editorCount": 0
+    },
+    {
+      "time": "2026-12-04T20:08:19.949Z",
+      "type": "layout",
+      "width": 820,
+      "theme": "light",
+      "innerWidth": 820,
+      "dpr": 1,
+      "documentWidth": 820,
+      "headerWidth": 820,
+      "headerScrollWidth": 820,
+      "controls": [
+        {
+          "id": "code-runner-open",
+          "x": 388.546875,
+          "y": 12.5,
+          "width": 150.0625,
+          "height": 48,
+          "label": "Code runner",
+          "badge": "neutral",
+          "name": "Code runner: not initialised",
+          "badgeSize": {
+            "x": 414.546875,
+            "y": 36.5,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "app-status-open",
+          "x": 555,
+          "y": 12.5,
+          "width": 106.921875,
+          "height": 48,
+          "label": "Offline",
+          "badge": "neutral",
+          "name": "App status and offline access",
+          "badgeSize": {
+            "x": 581,
+            "y": 36.5,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "theme",
+          "x": 678.3125,
+          "y": 12.5,
+          "width": 108.890625,
+          "height": 48,
+          "label": "Theme",
+          "name": "Switch to dark theme",
+          "badgeSize": null
+        }
+      ],
+      "minDrawerTarget": 44
+    },
+    {
+      "time": "2026-12-04T20:08:22.134Z",
+      "type": "layout",
+      "width": 820,
+      "theme": "dark",
+      "innerWidth": 820,
+      "dpr": 1,
+      "documentWidth": 820,
+      "headerWidth": 820,
+      "headerScrollWidth": 820,
+      "controls": [
+        {
+          "id": "code-runner-open",
+          "x": 388.546875,
+          "y": 12.5,
+          "width": 150.0625,
+          "height": 48,
+          "label": "Code runner",
+          "badge": "neutral",
+          "name": "Code runner: not initialised",
+          "badgeSize": {
+            "x": 414.546875,
+            "y": 36.5,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "app-status-open",
+          "x": 555,
+          "y": 12.5,
+          "width": 106.921875,
+          "height": 48,
+          "label": "Offline",
+          "badge": "neutral",
+          "name": "App status and offline access",
+          "badgeSize": {
+            "x": 581,
+            "y": 36.5,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "theme",
+          "x": 678.3125,
+          "y": 12.5,
+          "width": 108.890625,
+          "height": 48,
+          "label": "Theme",
+          "name": "Switch to light theme",
+          "badgeSize": null
+        }
+      ],
+      "minDrawerTarget": 44
+    },
+    {
+      "time": "2026-12-04T20:08:24.311Z",
+      "type": "layout",
+      "width": 1440,
+      "theme": "light",
+      "innerWidth": 1440,
+      "dpr": 1,
+      "documentWidth": 1440,
+      "headerWidth": 1440,
+      "headerScrollWidth": 1440,
+      "controls": [
+        {
+          "id": "code-runner-open",
+          "x": 990.125,
+          "y": 12.5,
+          "width": 150.0625,
+          "height": 48,
+          "label": "Code runner",
+          "badge": "neutral",
+          "name": "Code runner: not initialised",
+          "badgeSize": {
+            "x": 1016.125,
+            "y": 36.5,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "app-status-open",
+          "x": 1164.1875,
+          "y": 12.5,
+          "width": 106.921875,
+          "height": 48,
+          "label": "Offline",
+          "badge": "neutral",
+          "name": "App status and offline access",
+          "badgeSize": {
+            "x": 1190.1875,
+            "y": 36.5,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "theme",
+          "x": 1295.109375,
+          "y": 12.5,
+          "width": 108.890625,
+          "height": 48,
+          "label": "Theme",
+          "name": "Switch to dark theme",
+          "badgeSize": null
+        }
+      ],
+      "minDrawerTarget": 44
+    },
+    {
+      "time": "2026-12-04T20:08:26.551Z",
+      "type": "layout",
+      "width": 1440,
+      "theme": "dark",
+      "innerWidth": 1440,
+      "dpr": 1,
+      "documentWidth": 1440,
+      "headerWidth": 1440,
+      "headerScrollWidth": 1440,
+      "controls": [
+        {
+          "id": "code-runner-open",
+          "x": 990.125,
+          "y": 12.5,
+          "width": 150.0625,
+          "height": 48,
+          "label": "Code runner",
+          "badge": "neutral",
+          "name": "Code runner: not initialised",
+          "badgeSize": {
+            "x": 1016.125,
+            "y": 36.5,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "app-status-open",
+          "x": 1164.1875,
+          "y": 12.5,
+          "width": 106.921875,
+          "height": 48,
+          "label": "Offline",
+          "badge": "neutral",
+          "name": "App status and offline access",
+          "badgeSize": {
+            "x": 1190.1875,
+            "y": 36.5,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "theme",
+          "x": 1295.109375,
+          "y": 12.5,
+          "width": 108.890625,
+          "height": 48,
+          "label": "Theme",
+          "name": "Switch to light theme",
+          "badgeSize": null
+        }
+      ],
+      "minDrawerTarget": 44
+    },
+    {
+      "time": "2026-12-04T20:08:28.566Z",
+      "type": "online-route",
+      "slug": "first-value",
+      "title": "Write your first GPU value",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:28.635Z",
+      "type": "online-route",
+      "slug": "vector-add",
+      "title": "One thread, one element",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:28.688Z",
+      "type": "online-route",
+      "slug": "grid-stride",
+      "title": "Let each thread do more work",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:28.751Z",
+      "type": "online-route",
+      "slug": "transfers",
+      "title": "Count bytes moved between host and GPU",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:28.814Z",
+      "type": "online-route",
+      "slug": "coalescing",
+      "title": "See how threads group memory accesses",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:28.869Z",
+      "type": "online-route",
+      "slug": "divergence",
+      "title": "When threads take different branches",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:28.920Z",
+      "type": "online-route",
+      "slug": "reduction",
+      "title": "Add values across a block",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:28.976Z",
+      "type": "online-route",
+      "slug": "histogram",
+      "title": "Count inputs by category",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:29.040Z",
+      "type": "online-route",
+      "slug": "scan",
+      "title": "Find positions with running totals",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:29.097Z",
+      "type": "online-route",
+      "slug": "tiled-transpose",
+      "title": "Transpose through a shared tile",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:29.165Z",
+      "type": "online-route",
+      "slug": "matmul",
+      "title": "Reuse inputs in matrix multiplication",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:29.233Z",
+      "type": "online-route",
+      "slug": "softmax",
+      "title": "Build a stable softmax",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:29.291Z",
+      "type": "online-route",
+      "slug": "gather",
+      "title": "Read values through an index array",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:29.371Z",
+      "type": "online-route",
+      "slug": "stencil",
+      "title": "Share neighboring values across threads",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:29.435Z",
+      "type": "online-route",
+      "slug": "precision",
+      "title": "See how rounding changes a sum",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:29.504Z",
+      "type": "online-route",
+      "slug": "sync-debug",
+      "title": "Keep edge threads at the barrier",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:29.554Z",
+      "type": "online-route",
+      "slug": "fusion",
+      "title": "Avoid temporary-array reads and writes",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:29.594Z",
+      "type": "online-route",
+      "slug": "mastery-rectangular",
+      "title": "Own a rectangular output cell",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:29.633Z",
+      "type": "online-route",
+      "slug": "mastery-adversarial",
+      "title": "Design a test that exposes a missing write",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:29.676Z",
+      "type": "online-route",
+      "slug": "mastery-volume",
+      "title": "Own a cell in a three-dimensional volume",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:29.721Z",
+      "type": "online-route",
+      "slug": "mastery-scatter",
+      "title": "Sum contributions into destination bins",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:29.761Z",
+      "type": "online-route",
+      "slug": "mastery-block-choice",
+      "title": "Choose a block width and reason about resource limits",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:29.796Z",
+      "type": "online-route",
+      "slug": "mastery-hierarchical-reduction",
+      "title": "Combine partial block sums",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:29.836Z",
+      "type": "online-route",
+      "slug": "mastery-stable-compaction",
+      "title": "Compact kept values in their original order",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:29.879Z",
+      "type": "online-route",
+      "slug": "mastery-warp-eligibility",
+      "title": "What runs while a warp waits?",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:29.922Z",
+      "type": "online-route",
+      "slug": "mastery-cache-reuse",
+      "title": "Why do repeated loads sometimes miss?",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:29.962Z",
+      "type": "online-route",
+      "slug": "mastery-mixed-precision",
+      "title": "What changes when inputs use fewer bits?",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:29.998Z",
+      "type": "online-route",
+      "slug": "mastery-registers",
+      "title": "Why can extra live values limit work?",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:30.033Z",
+      "type": "online-route",
+      "slug": "mastery-primitives",
+      "title": "How can lanes exchange values?",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:30.070Z",
+      "type": "online-route",
+      "slug": "mastery-streams",
+      "title": "When can transfers and kernels overlap?",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:30.095Z",
+      "type": "online-route",
+      "slug": "mastery-benchmark",
+      "title": "How do you measure a fair speedup?",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:30.129Z",
+      "type": "online-route",
+      "slug": "mastery-roofline",
+      "title": "What limits arithmetic throughput?",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:30.166Z",
+      "type": "online-route",
+      "slug": "mastery-mma",
+      "title": "How does a matrix tile accumulate?",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:30.205Z",
+      "type": "online-route",
+      "slug": "mastery-gemm",
+      "title": "Reuse one operand across two GEMM outputs",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:30.231Z",
+      "type": "online-route",
+      "slug": "mastery-attention",
+      "title": "Keep a stable attention numerator across tiles",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:30.254Z",
+      "type": "online-route",
+      "slug": "mastery-kv-cache",
+      "title": "Reuse cached keys and values during decode",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:30.292Z",
+      "type": "online-route",
+      "slug": "mastery-routing",
+      "title": "Route tokens without losing their original order",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:30.331Z",
+      "type": "online-route",
+      "slug": "mastery-instruction-dependencies",
+      "title": "Follow instruction dependencies and issue limits",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:30.356Z",
+      "type": "online-route",
+      "slug": "mastery-atomic-ordering",
+      "title": "Distinguish atomicity from publication",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:30.391Z",
+      "type": "online-route",
+      "slug": "mastery-buffer-lifetimes",
+      "title": "Reuse buffers only after their last consumer",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:30.416Z",
+      "type": "online-route",
+      "slug": "mastery-graph-replay",
+      "title": "Separate graph submission cost from device work",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:30.455Z",
+      "type": "online-route",
+      "slug": "mastery-quantisation",
+      "title": "Quantise storage, then reconstruct",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:30.480Z",
+      "type": "online-route",
+      "slug": "mastery-inference-accounting",
+      "title": "Prefill versus decode: account for work and bytes",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:30.513Z",
+      "type": "online-route",
+      "slug": "mastery-moe-execution",
+      "title": "Mixture of experts: dispatch, capacity and combine",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:30.532Z",
+      "type": "online-route",
+      "slug": "mastery-inference-capstone",
+      "title": "Choose an inference configuration under two constraints",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:30.553Z",
+      "type": "online-route",
+      "slug": "jetson-memory",
+      "title": "Integrated GPU memory: same DRAM, different access",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:30.572Z",
+      "type": "online-route",
+      "slug": "jetson-power",
+      "title": "Power, clocks and sustained throughput",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:30.593Z",
+      "type": "online-route",
+      "slug": "jetson-edge-inference",
+      "title": "Fit a small edge inference pipeline",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:30.613Z",
+      "type": "online-route",
+      "slug": "jetson-capstone",
+      "title": "Embedded engineering capstone: decide and falsify",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:30.632Z",
+      "type": "online-route",
+      "slug": "distributed-partition",
+      "title": "Partition inputs, weights and layers across GPUs",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:30.692Z",
+      "type": "online-route",
+      "slug": "distributed-topology",
+      "title": "Trace a transfer through a topology",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:30.716Z",
+      "type": "online-route",
+      "slug": "distributed-collectives",
+      "title": "Follow chunks through ring all-reduce",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:30.736Z",
+      "type": "online-route",
+      "slug": "distributed-scaling",
+      "title": "Choose a distributed design under constraints",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+    },
+    {
+      "time": "2026-12-04T20:08:37.272Z",
+      "type": "starter-output",
+      "output": "out = [42.0]",
+      "status": "Ran in GPGPU-Sim.",
+      "badge": "ready"
+    },
+    {
+      "time": "2026-12-04T20:08:42.749Z",
+      "type": "offline-saved",
+      "badge": "saved"
+    },
+    {
+      "time": "2026-12-04T20:08:49.974Z",
+      "type": "offline-edited-output",
+      "status": "Ran in GPGPU-Sim.",
+      "output": "out = [73.0]",
+      "notebookSha256": "839f5b9362172ca3e169d993d3778a707604ff5baf9ff5f79a5ff5d966b6d800",
+      "sourceSha256": "c4358498f4e45195be20b04f4ab4f2e193d6cacd5f3715857d0ba0c909a911dd"
+    },
+    {
+      "time": "2026-12-04T20:08:50.547Z",
+      "type": "offline-route",
+      "slug": "first-value",
+      "title": "Write your first GPU value"
+    },
+    {
+      "time": "2026-12-04T20:08:51.167Z",
+      "type": "offline-route",
+      "slug": "vector-add",
+      "title": "One thread, one element"
+    },
+    {
+      "time": "2026-12-04T20:08:51.840Z",
+      "type": "offline-route",
+      "slug": "grid-stride",
+      "title": "Let each thread do more work"
+    },
+    {
+      "time": "2026-12-04T20:08:52.434Z",
+      "type": "offline-route",
+      "slug": "transfers",
+      "title": "Count bytes moved between host and GPU"
+    },
+    {
+      "time": "2026-12-04T20:08:53.016Z",
+      "type": "offline-route",
+      "slug": "coalescing",
+      "title": "See how threads group memory accesses"
+    },
+    {
+      "time": "2026-12-04T20:08:53.529Z",
+      "type": "offline-route",
+      "slug": "divergence",
+      "title": "When threads take different branches"
+    },
+    {
+      "time": "2026-12-04T20:08:54.062Z",
+      "type": "offline-route",
+      "slug": "reduction",
+      "title": "Add values across a block"
+    },
+    {
+      "time": "2026-12-04T20:08:54.509Z",
+      "type": "offline-route",
+      "slug": "histogram",
+      "title": "Count inputs by category"
+    },
+    {
+      "time": "2026-12-04T20:08:55.082Z",
+      "type": "offline-route",
+      "slug": "scan",
+      "title": "Find positions with running totals"
+    },
+    {
+      "time": "2026-12-04T20:08:55.539Z",
+      "type": "offline-route",
+      "slug": "tiled-transpose",
+      "title": "Transpose through a shared tile"
+    },
+    {
+      "time": "2026-12-04T20:08:56.038Z",
+      "type": "offline-route",
+      "slug": "matmul",
+      "title": "Reuse inputs in matrix multiplication"
+    },
+    {
+      "time": "2026-12-04T20:08:56.626Z",
+      "type": "offline-route",
+      "slug": "softmax",
+      "title": "Build a stable softmax"
+    },
+    {
+      "time": "2026-12-04T20:08:57.186Z",
+      "type": "offline-route",
+      "slug": "gather",
+      "title": "Read values through an index array"
+    },
+    {
+      "time": "2026-12-04T20:08:57.730Z",
+      "type": "offline-route",
+      "slug": "stencil",
+      "title": "Share neighboring values across threads"
+    },
+    {
+      "time": "2026-12-04T20:08:58.182Z",
+      "type": "offline-route",
+      "slug": "precision",
+      "title": "See how rounding changes a sum"
+    },
+    {
+      "time": "2026-12-04T20:08:58.614Z",
+      "type": "offline-route",
+      "slug": "sync-debug",
+      "title": "Keep edge threads at the barrier"
+    },
+    {
+      "time": "2026-12-04T20:08:59.142Z",
+      "type": "offline-route",
+      "slug": "fusion",
+      "title": "Avoid temporary-array reads and writes"
+    },
+    {
+      "time": "2026-12-04T20:08:59.631Z",
+      "type": "offline-route",
+      "slug": "mastery-rectangular",
+      "title": "Own a rectangular output cell"
+    },
+    {
+      "time": "2026-12-04T20:09:00.077Z",
+      "type": "offline-route",
+      "slug": "mastery-adversarial",
+      "title": "Design a test that exposes a missing write"
+    },
+    {
+      "time": "2026-12-04T20:09:00.531Z",
+      "type": "offline-route",
+      "slug": "mastery-volume",
+      "title": "Own a cell in a three-dimensional volume"
+    },
+    {
+      "time": "2026-12-04T20:09:00.970Z",
+      "type": "offline-route",
+      "slug": "mastery-scatter",
+      "title": "Sum contributions into destination bins"
+    },
+    {
+      "time": "2026-12-04T20:09:01.474Z",
+      "type": "offline-route",
+      "slug": "mastery-block-choice",
+      "title": "Choose a block width and reason about resource limits"
+    },
+    {
+      "time": "2026-12-04T20:09:01.928Z",
+      "type": "offline-route",
+      "slug": "mastery-hierarchical-reduction",
+      "title": "Combine partial block sums"
+    },
+    {
+      "time": "2026-12-04T20:09:02.444Z",
+      "type": "offline-route",
+      "slug": "mastery-stable-compaction",
+      "title": "Compact kept values in their original order"
+    },
+    {
+      "time": "2026-12-04T20:09:02.876Z",
+      "type": "offline-route",
+      "slug": "mastery-warp-eligibility",
+      "title": "What runs while a warp waits?"
+    },
+    {
+      "time": "2026-12-04T20:09:03.431Z",
+      "type": "offline-route",
+      "slug": "mastery-cache-reuse",
+      "title": "Why do repeated loads sometimes miss?"
+    },
+    {
+      "time": "2026-12-04T20:09:03.966Z",
+      "type": "offline-route",
+      "slug": "mastery-mixed-precision",
+      "title": "What changes when inputs use fewer bits?"
+    },
+    {
+      "time": "2026-12-04T20:09:04.546Z",
+      "type": "offline-route",
+      "slug": "mastery-registers",
+      "title": "Why can extra live values limit work?"
+    },
+    {
+      "time": "2026-12-04T20:09:05.017Z",
+      "type": "offline-route",
+      "slug": "mastery-primitives",
+      "title": "How can lanes exchange values?"
+    },
+    {
+      "time": "2026-12-04T20:09:05.507Z",
+      "type": "offline-route",
+      "slug": "mastery-streams",
+      "title": "When can transfers and kernels overlap?"
+    },
+    {
+      "time": "2026-12-04T20:09:05.951Z",
+      "type": "offline-route",
+      "slug": "mastery-benchmark",
+      "title": "How do you measure a fair speedup?"
+    },
+    {
+      "time": "2026-12-04T20:09:06.403Z",
+      "type": "offline-route",
+      "slug": "mastery-roofline",
+      "title": "What limits arithmetic throughput?"
+    },
+    {
+      "time": "2026-12-04T20:09:06.884Z",
+      "type": "offline-route",
+      "slug": "mastery-mma",
+      "title": "How does a matrix tile accumulate?"
+    },
+    {
+      "time": "2026-12-04T20:09:07.363Z",
+      "type": "offline-route",
+      "slug": "mastery-gemm",
+      "title": "Reuse one operand across two GEMM outputs"
+    },
+    {
+      "time": "2026-12-04T20:09:07.870Z",
+      "type": "offline-route",
+      "slug": "mastery-attention",
+      "title": "Keep a stable attention numerator across tiles"
+    },
+    {
+      "time": "2026-12-04T20:09:08.264Z",
+      "type": "offline-route",
+      "slug": "mastery-kv-cache",
+      "title": "Reuse cached keys and values during decode"
+    },
+    {
+      "time": "2026-12-04T20:09:08.792Z",
+      "type": "offline-route",
+      "slug": "mastery-routing",
+      "title": "Route tokens without losing their original order"
+    },
+    {
+      "time": "2026-12-04T20:09:09.264Z",
+      "type": "offline-route",
+      "slug": "mastery-instruction-dependencies",
+      "title": "Follow instruction dependencies and issue limits"
+    },
+    {
+      "time": "2026-12-04T20:09:09.662Z",
+      "type": "offline-route",
+      "slug": "mastery-atomic-ordering",
+      "title": "Distinguish atomicity from publication"
+    },
+    {
+      "time": "2026-12-04T20:09:10.270Z",
+      "type": "offline-route",
+      "slug": "mastery-buffer-lifetimes",
+      "title": "Reuse buffers only after their last consumer"
+    },
+    {
+      "time": "2026-12-04T20:09:10.665Z",
+      "type": "offline-route",
+      "slug": "mastery-graph-replay",
+      "title": "Separate graph submission cost from device work"
+    },
+    {
+      "time": "2026-12-04T20:09:11.147Z",
+      "type": "offline-route",
+      "slug": "mastery-quantisation",
+      "title": "Quantise storage, then reconstruct"
+    },
+    {
+      "time": "2026-12-04T20:09:11.545Z",
+      "type": "offline-route",
+      "slug": "mastery-inference-accounting",
+      "title": "Prefill versus decode: account for work and bytes"
+    },
+    {
+      "time": "2026-12-04T20:09:12.040Z",
+      "type": "offline-route",
+      "slug": "mastery-moe-execution",
+      "title": "Mixture of experts: dispatch, capacity and combine"
+    },
+    {
+      "time": "2026-12-04T20:09:12.439Z",
+      "type": "offline-route",
+      "slug": "mastery-inference-capstone",
+      "title": "Choose an inference configuration under two constraints"
+    },
+    {
+      "time": "2026-12-04T20:09:12.947Z",
+      "type": "offline-route",
+      "slug": "jetson-memory",
+      "title": "Integrated GPU memory: same DRAM, different access"
+    },
+    {
+      "time": "2026-12-04T20:09:13.446Z",
+      "type": "offline-route",
+      "slug": "jetson-power",
+      "title": "Power, clocks and sustained throughput"
+    },
+    {
+      "time": "2026-12-04T20:09:13.930Z",
+      "type": "offline-route",
+      "slug": "jetson-edge-inference",
+      "title": "Fit a small edge inference pipeline"
+    },
+    {
+      "time": "2026-12-04T20:09:14.343Z",
+      "type": "offline-route",
+      "slug": "jetson-capstone",
+      "title": "Embedded engineering capstone: decide and falsify"
+    },
+    {
+      "time": "2026-12-04T20:09:14.875Z",
+      "type": "offline-route",
+      "slug": "distributed-partition",
+      "title": "Partition inputs, weights and layers across GPUs"
+    },
+    {
+      "time": "2026-12-04T20:09:15.286Z",
+      "type": "offline-route",
+      "slug": "distributed-topology",
+      "title": "Trace a transfer through a topology"
+    },
+    {
+      "time": "2026-12-04T20:09:15.729Z",
+      "type": "offline-route",
+      "slug": "distributed-collectives",
+      "title": "Follow chunks through ring all-reduce"
+    },
+    {
+      "time": "2026-12-04T20:09:16.208Z",
+      "type": "offline-route",
+      "slug": "distributed-scaling",
+      "title": "Choose a distributed design under constraints"
+    },
+    {
+      "time": "2026-12-04T20:09:16.248Z",
+      "type": "offline-resume",
+      "href": "#lesson/vector-add"
+    },
+    {
+      "time": "2026-12-04T20:09:19.989Z",
+      "type": "native-zoom",
+      "physicalWidth": 780,
+      "theme": "light",
+      "innerWidth": 390,
+      "dpr": 2,
+      "documentWidth": 390,
+      "headerWidth": 390,
+      "headerScrollWidth": 390,
+      "controls": [
+        {
+          "id": "code-runner-open",
+          "x": 16,
+          "y": 60,
+          "width": 150.0625,
+          "height": 48,
+          "label": "Code runner",
+          "badge": "neutral",
+          "name": "Code runner: not initialised",
+          "badgeSize": {
+            "x": 42,
+            "y": 84,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "app-status-open",
+          "x": 174.859375,
+          "y": 60,
+          "width": 106.921875,
+          "height": 48,
+          "label": "Offline",
+          "badge": "neutral",
+          "name": "App status and offline access",
+          "badgeSize": {
+            "x": 200.859375,
+            "y": 84,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "theme",
+          "x": 16,
+          "y": 116,
+          "width": 108.890625,
+          "height": 48,
+          "label": "Theme",
+          "name": "Switch to dark theme",
+          "badgeSize": null
+        }
+      ]
+    },
+    {
+      "time": "2026-12-04T20:09:20.201Z",
+      "type": "native-zoom",
+      "physicalWidth": 780,
+      "theme": "dark",
+      "innerWidth": 390,
+      "dpr": 2,
+      "documentWidth": 390,
+      "headerWidth": 390,
+      "headerScrollWidth": 390,
+      "controls": [
+        {
+          "id": "code-runner-open",
+          "x": 16,
+          "y": 60,
+          "width": 150.0625,
+          "height": 48,
+          "label": "Code runner",
+          "badge": "neutral",
+          "name": "Code runner: not initialised",
+          "badgeSize": {
+            "x": 42,
+            "y": 84,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "app-status-open",
+          "x": 174.859375,
+          "y": 60,
+          "width": 106.921875,
+          "height": 48,
+          "label": "Offline",
+          "badge": "neutral",
+          "name": "App status and offline access",
+          "badgeSize": {
+            "x": 200.859375,
+            "y": 84,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "theme",
+          "x": 16,
+          "y": 116,
+          "width": 108.890625,
+          "height": 48,
+          "label": "Theme",
+          "name": "Switch to light theme",
+          "badgeSize": null
+        }
+      ]
+    },
+    {
+      "time": "2026-12-04T20:09:23.269Z",
+      "type": "native-zoom",
+      "physicalWidth": 1440,
+      "theme": "light",
+      "innerWidth": 720,
+      "dpr": 2,
+      "documentWidth": 720,
+      "headerWidth": 720,
+      "headerScrollWidth": 720,
+      "controls": [
+        {
+          "id": "code-runner-open",
+          "x": 296.53125,
+          "y": 12.5,
+          "width": 150.0625,
+          "height": 48,
+          "label": "Code runner",
+          "badge": "neutral",
+          "name": "Code runner: not initialised",
+          "badgeSize": {
+            "x": 322.53125,
+            "y": 36.5,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "app-status-open",
+          "x": 460.9921875,
+          "y": 12.5,
+          "width": 106.921875,
+          "height": 48,
+          "label": "Offline",
+          "badge": "neutral",
+          "name": "App status and offline access",
+          "badgeSize": {
+            "x": 486.9921875,
+            "y": 36.5,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "theme",
+          "x": 582.3125,
+          "y": 12.5,
+          "width": 108.890625,
+          "height": 48,
+          "label": "Theme",
+          "name": "Switch to dark theme",
+          "badgeSize": null
+        }
+      ]
+    },
+    {
+      "time": "2026-12-04T20:09:23.673Z",
+      "type": "native-zoom",
+      "physicalWidth": 1440,
+      "theme": "dark",
+      "innerWidth": 720,
+      "dpr": 2,
+      "documentWidth": 720,
+      "headerWidth": 720,
+      "headerScrollWidth": 720,
+      "controls": [
+        {
+          "id": "code-runner-open",
+          "x": 296.53125,
+          "y": 12.5,
+          "width": 150.0625,
+          "height": 48,
+          "label": "Code runner",
+          "badge": "neutral",
+          "name": "Code runner: not initialised",
+          "badgeSize": {
+            "x": 322.53125,
+            "y": 36.5,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "app-status-open",
+          "x": 460.9921875,
+          "y": 12.5,
+          "width": 106.921875,
+          "height": 48,
+          "label": "Offline",
+          "badge": "neutral",
+          "name": "App status and offline access",
+          "badgeSize": {
+            "x": 486.9921875,
+            "y": 36.5,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "theme",
+          "x": 582.3125,
+          "y": 12.5,
+          "width": 108.890625,
+          "height": 48,
+          "label": "Theme",
+          "name": "Switch to light theme",
+          "badgeSize": null
+        }
+      ]
+    },
+    {
+      "time": "2026-12-04T20:09:23.769Z",
+      "type": "PASS",
+      "onlineRoutes": 53,
+      "offlineRoutes": 53,
+      "errors": [],
+      "badRequests": []
+    }
+  ],
+  "errors": [],
+  "badRequests": []
+}
