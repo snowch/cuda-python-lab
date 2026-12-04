@@ -130,7 +130,7 @@ export const modules = [
   },
   {
     title: "Design, debug, and tune kernels",
-    description: "Continue after the twelve core labs. Work with indirect indices and neighboring data, test rounding and synchronization, then compare designs with fewer memory accesses.",
+    description: "Work with indirect indices and neighboring data, test rounding and synchronization, then compare designs with fewer memory accesses.",
     lessons: ["gather", "stencil", "precision", "sync-debug", "fusion"],
   },
 ];

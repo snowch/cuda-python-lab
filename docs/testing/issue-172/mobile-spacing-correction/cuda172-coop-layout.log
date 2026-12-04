@@ -1,0 +1,26 @@
+✖ Cooperative cold entry has a compact visible task path, state-safe jump and opt-in recipes (3420.453442ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3828.355565
+
+✖ failing tests:
+
+test at tests/mastery-cooperative-layout.test.mjs:19:1
+✖ Cooperative cold entry has a compact visible task path, state-safe jump and opt-in recipes (3420.453442ms)
+  AssertionError [ERR_ASSERTION]: {"task":{"top":2216.546875,"bottom":2302.046875,"width":288,"height":85.5},"prediction":{"top":3517.609375,"bottom":3589.609375,"width":288,"height":72},"prompt":{"top":3424.671875,"bottom":3508.8125,"width":288,"height":84.140625},"source":{"top":3802.984375,"bottom":4220.984375,"width":288,"height":418},"run":{"top":4231.375,"bottom":4275.375,"width":50.984375,"height":44},"console":{"top":4378.109375,"bottom":4401.109375,"width":288,"height":23},"output":null,"continuation":{"top":3262.890625,"bottom":3333.359375,"width":288,"height":70.46875},"recovery":null,"taskText":"Select a block and predict its local ranks, preceding total and kept positions; run.","disclosure":false,"selectedTask":"worked","selectedCase":"0","editorToRun":10.390625,"runToConsole":102.734375,"viewport":320,"scrollWidth":320}
+      at TestContext.<anonymous> (file:///dev/shm/cuda-172-nav/tests/mastery-cooperative-layout.test.mjs:34:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

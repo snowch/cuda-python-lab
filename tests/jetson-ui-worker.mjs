@@ -24,12 +24,12 @@ test(`A166 production: four staged journeys at ${width}/${theme}`,{timeout:30000
   const page=await browser.newPage({viewport:{width,height:850},hasTouch:true,colorScheme:theme,reducedMotion:"reduce"});const errors=[];page.on("pageerror",e=>errors.push(String(e)));
   try{
 
-   await page.goto(url+"#course");await page.locator("#jetson-outline-jump").tap();
+   await page.goto(url+"#course");await page.locator("#part-embedded-outline-jump").tap();
    for(const [lab,c] of Object.entries(chapters)){
     await page.goto(url+"#lesson/first-value");await page.getByRole("textbox",{name:"Python program source"}).waitFor();
     await page.locator("#course-nav > summary").tap();
-    const jump=page.locator("#jetson-contents-jump");await jump.waitFor({state:"visible"});await jump.focus();await jump.press("Enter");
-    await page.waitForFunction(()=>document.activeElement?.id==="contents-jetson-title");
+    const jump=page.locator("#part-embedded-contents-jump");await jump.waitFor({state:"visible"});await jump.focus();await jump.press("Enter");
+    await page.waitForFunction(()=>document.activeElement?.id==="contents-part-embedded-title");
     assert.equal(await page.locator("#lesson-nav .lesson-link").count(),53);
     await page.locator('#contents-jetson a[href="#lesson/'+routes[lab]+'"]').tap();
     await page.getByRole("heading",{name:c.title,exact:true}).waitFor();

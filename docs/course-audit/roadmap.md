@@ -12,9 +12,16 @@ Priorities are ordered by learner consequence, then dependency. Preserve stable 
 | M5. Expand by capability (P2) | Offer H runtime, I compiler/ISA, J AI kernels, K system scale, L projects. Teach plain GEMM and stable softmax before attention and KV caching. Gate low-precision/tensor operations, asynchronous movement, graphs and multi-GPU by device and binding support. Add optional comparative architecture reading. | A browser-only reader can explain the model and limits. Each native lab runs on an identified configuration or has an explicit external/reference label. Budget documentation/testing effort for each additional backend. |
 | Release and reassess | Pilot with at least five Python-capable GPU novices and three intermediate learners, as the issue proposes. Novices perform first store, unseen thread ownership and coalescing tasks. Intermediate learners diagnose the race and choose a stencil optimization without coaching. Repeat with new cases after changes. | Capture independent completion, hints, misclicks, time to recover, teach-back and counterexamples. Collect accessibility feedback from people using assistive technology. Record failures and uncertainty; small formative samples support design decisions, not universal success claims. |
 
-## Post-foundation architecture decision
+## Current learning sequence and historical native roadmap
 
-Once M1 and M2 are stable, the curriculum architect should reconcile the existing A–L pathways and M3–M5 dependencies with the owner-approved five parts. Part 1 remains a substantial browser-only route. Parts 2 and 3 cover native performance engineering and GPU computing for AI. Parts 4 and 5 are optional embedded and advanced systems branches. The course owner and independent reviewer should review the proposed chapter map, route migration and environment requirements before restructuring. [Owner decision](https://github.com/snowch/cuda-python-lab/issues/43#issuecomment-7237213779)
+The owner-approved #172 learning outline keeps the 53 lesson routes in prerequisite order:
+1. CUDA programming (1–24).
+2. GPU architecture and performance (25–32).
+3. Advanced GPU and AI engineering (33–45).
+4. Embedded GPU computing (46–49).
+5. Distributed GPU computing (50–53).
+
+These learning parts supersede the old numbering in the learner-facing outline, not the historical native-hardware decisions. The earlier roadmap described Part 1 as browser-only, Parts 2/3 as native performance/AI and Parts 4/5 as optional embedded/advanced systems. The [owner decision](https://github.com/snowch/cuda-python-lab/issues/43#issuecomment-7237213779) remains historical evidence; current browser execution, calculated models and optional native investigations retain their distinct capability gates. Physical Jetson (#107), native verification and simulator work (#152) are not closed or advanced by the information architecture change.
 
 | Open release gate | Who supplies evidence | What the independent reviewer checks |
 | --- | --- | --- |

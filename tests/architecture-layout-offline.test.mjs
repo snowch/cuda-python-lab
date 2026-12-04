@@ -13,9 +13,9 @@ const ready=page=>page.getByRole('textbox',{name:'Python program source'}).waitF
 async function choose(page,base,slug){
  await page.goto(base+'#lesson/first-value');await ready(page);
  const id=n=>page.locator('#'+n);
- await page.locator('#course-nav > summary').tap();await id('architecture-contents-jump').waitFor({state:'visible'});
- await id('architecture-contents-jump').focus();await page.keyboard.press('Enter');
- await page.waitForFunction(()=>document.activeElement?.id==='contents-architecture-title');
+ await page.locator('#course-nav > summary').tap();await id('part-architecture-performance-contents-jump').waitFor({state:'visible'});
+ await id('part-architecture-performance-contents-jump').focus();await page.keyboard.press('Enter');
+ await page.waitForFunction(()=>document.activeElement?.id==='contents-part-architecture-performance-title');
  assert.equal(await id('contents-architecture').locator('.lesson-link').count(),3);
  assert.equal(await id('contents-mastery').locator('.lesson-link').count(),7);
  await id('contents-architecture').locator('a[href="#lesson/'+slug+'"]').tap();await ready(page);
@@ -26,9 +26,9 @@ test('Integrated architecture models, seven existing mastery links, task jumps a
  for(const width of [320,390,820,1440])for(const theme of ['light','dark']){
    const page=await browser.newPage({viewport:{width,height:900},hasTouch:true,colorScheme:theme,reducedMotion:'reduce'}),id=n=>page.locator('#'+n);
    const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
-   await page.goto(base+'#course');await id('architecture-outline-jump').waitFor();await id('architecture-outline-jump').tap();
+   await page.goto(base+'#course');await id('part-architecture-performance-outline-jump').waitFor();await id('part-architecture-performance-outline-jump').tap();
    assert.equal(await page.locator('.course-module').filter({has:page.getByRole('heading',{name:architectureModule.title,exact:true})}).locator('[data-progress-lesson]').count(),3);
-   await shot(page,width+'-'+theme+'-outline','.course-module:has(h2:text-is("Part 1 — Architecture foundations"))');
+   await shot(page,width+'-'+theme+'-outline','.course-module:has(h3:text-is("Architecture foundations"))');
    if([390,820].includes(width)){await page.goto(base+'#lesson/first-value');await ready(page);await shot(page,width+'-'+theme+'-lesson1','#run');}
    for(const slug of architectureModule.lessons){
      await choose(page,base,slug);await page.evaluate(()=>scrollTo(0,0));
