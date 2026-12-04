@@ -1,0 +1,22 @@
+✔ Jetson catalog and offline manifest retain accepted source and calculated-only capability (22.111393ms)
+✔ 49 routes offline with per-case Jetson notes, completion and export (9596.452266ms)
+ℹ Browser: 159.0.8154.6
+✔ Jetson reflow at 200% zoom-equivalent 720 CSS px, both themes (1672.686655ms)
+ℹ Browser: 159.0.8154.6
+✔ A166 production: complete 32-journey process-isolated matrix (99842.734853ms)
+ℹ 320-light: 4 journeys passed
+ℹ 320-dark: 4 journeys passed
+ℹ 390-light: 4 journeys passed
+ℹ 390-dark: 4 journeys passed
+ℹ 820-light: 4 journeys passed
+ℹ 820-dark: 4 journeys passed
+ℹ 1440-light: 4 journeys passed
+ℹ 1440-dark: 4 journeys passed
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 111640.345951

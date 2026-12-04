@@ -1,0 +1,87 @@
+// Optional publication-specific verification, not a replacement for the regular
+// deterministic lifecycle and offline tests. Supply a complete verified prior
+// published release directory and build the new course before running.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {resolve,join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {masteryModule,masteryLessons,architectureModule,architectureLessons,performanceModule,performanceLessons,aiModule,aiLessons,advancedModule,advancedLessons,inferenceModule,inferenceLessons,jetsonModule,jetsonLessons} from '../dist/mastery-catalog.mjs';
+import {lessons as coreLessons} from '../src/course.mjs';
+import {serveBuild,launchChromium} from './browser-support.mjs';
+
+test('Actual 45-route published release upgrades to four additional Jetson chapters without deleting learner work',{timeout:180000},async t=>{
+ assert.ok(process.env.CUDA166_PUBLISHED_DIST,'provide verified prior published dist');
+ const old=pathToFileURL(resolve(process.env.CUDA166_PUBLISHED_DIST)+'/'),next=new URL('../dist/',import.meta.url);
+ const original=JSON.parse(await readFile(new URL('release.json',old),'utf8')),updated=JSON.parse(await readFile(new URL('release.json',next),'utf8'));
+ assert.notEqual(original.id,updated.id);assert.ok(original.commit);assert.ok(updated.commit);
+ const prior=await import(new URL('mastery-catalog.mjs',old));const candidate=await import(new URL('mastery-catalog.mjs',next));
+ for(const name of Object.keys(prior))assert.deepEqual(candidate[name],prior[name],name);
+ for(const file of ['course.mjs','starters.json'])assert.deepEqual(await readFile(new URL(file,old)),await readFile(new URL(file,next)),file);
+ let directory=old;
+ const base=await serveBuild(t,{prefix:'/cuda-python-lab/',directory:()=>directory}),browser=await launchChromium(t);
+ const context=await browser.newContext({viewport:{width:390,height:900},hasTouch:true});
+ await context.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
+ const page=await context.newPage(),id=n=>page.locator('#'+n),editor=page.getByRole('textbox',{name:'Python program source'});
+ const evidence=process.env.CUDA166_EVIDENCE;
+ const capture=async name=>{if(evidence){await mkdir(evidence,{recursive:true});await page.screenshot({path:join(evidence,name+'.jpg'),type:'jpeg',quality:75});}};
+ const saved=()=>id('work-status').filter({hasText:'Learner work saved'}).waitFor();
+ await page.goto(base+'?download=1#lesson/first-value');await editor.waitFor();
+ await id('app-status-dialog').waitFor({state:'visible'});await id('app-status-close').click();
+ await id('app-status-open').click();await id('download-update').filter({hasText:'Save offline copy'}).click();
+ await id('version-status').filter({hasText:'Downloaded and ready to use offline'}).waitFor({timeout:90000});await id('app-status-close').click();
+ const oldRelease=await page.locator('meta[name="gpu-release"]').getAttribute('content');assert.equal(oldRelease,original.id);
+ await id('prediction').fill('Prediction saved on prior published release');await saved();
+ await page.goto(base+'#lesson/mastery-block-choice');await page.getByRole('heading',{name:masteryLessons['mastery-block-choice'].title,exact:true}).waitFor();
+ await id('case').selectOption({label:'Independent · 129 values, choose width'});await saved();
+ const oldDraft=masteryLessons['mastery-block-choice'].cases.find(f=>f.id==='held-out-129').program.replace('WIDTH = 64','WIDTH = 32');
+ await editor.press('Control+a');await page.keyboard.insertText(oldDraft);await id('prediction').fill('Mastery draft before updating');await saved();
+ await page.locator('#course-nav > summary').tap();await id('course-contents').waitFor({state:'visible'});
+ const oldLinks=await id('lesson-nav').locator('a[href^="#lesson/mastery-"]').count();assert.equal(oldLinks,28);assert.equal(await id('lesson-nav .lesson-link').count(),45);
+ await capture('upgrade-old-contents');await page.locator('#course-nav > summary').tap();
+ await context.setOffline(true);await page.reload();await editor.waitFor();
+ assert.equal(await id('prediction').inputValue(),'Mastery draft before updating');
+ assert.equal(await page.locator('meta[name="gpu-release"]').getAttribute('content'),original.id);
+ await context.setOffline(false);directory=next;
+ await id('app-status-open').click();await id('app-status-details').locator('summary').click();await id('check-update').click();
+ await id('version-status').filter({hasText:'Update available'}).waitFor();assert.match(await id('version-detail').innerText(),/saved work is kept/);
+ await capture('upgrade-available');
+ await id('download-update').filter({hasText:'Update offline copy'}).click();
+ await id('restart-update').waitFor({state:'visible',timeout:90000});
+ assert.equal(await page.locator('meta[name="gpu-release"]').getAttribute('content'),original.id);
+ await capture('upgrade-ready');
+ await id('restart-update').click();
+ await page.waitForFunction(id=>document.querySelector('meta[name="gpu-release"]')?.content===id,updated.id);await editor.waitFor();
+ assert.equal(await id('prediction').inputValue(),'Mastery draft before updating');
+ assert.equal(await id('case').locator('option:checked').innerText(),'Independent · 129 values, choose width');
+ let [file]=await Promise.all([page.waitForEvent('download'),id('download-notebook').click()]);
+ assert.equal(JSON.parse(await readFile(await file.path(),'utf8')).cells.at(-1).source,oldDraft);
+ await page.goto(base+'#lesson/first-value');await page.getByRole('heading',{name:'Write your first GPU value',exact:true}).waitFor();await editor.waitFor();
+ assert.equal(await id('prediction').inputValue(),'Prediction saved on prior published release');
+ await context.setOffline(true);await page.reload();await editor.waitFor();
+ const navigated=[];
+ try{
+   for(const slug of [...masteryModule.lessons,...architectureModule.lessons,...performanceModule.lessons,...aiModule.lessons,...advancedModule.lessons,...inferenceModule.lessons,...jetsonModule.lessons]){
+     await page.goto(base+'#lesson/first-value');await page.getByRole('heading',{name:'Write your first GPU value',exact:true}).waitFor();await editor.waitFor();
+     await page.locator('#course-nav > summary').tap();await id('mastery-contents-jump').waitFor({state:'visible'});
+     const group=jetsonLessons[slug]?'jetson':inferenceLessons[slug]?'inference':advancedLessons[slug]?'advanced':aiLessons[slug]?'ai':performanceLessons[slug]?'performance':architectureLessons[slug]?'architecture':'mastery';await id(group+'-contents-jump').tap();await page.waitForFunction(group=>document.activeElement?.id==='contents-'+group+'-title',group);
+     assert.equal(await id('contents-mastery').locator('.lesson-link').count(),7);
+     if(!navigated.length)await capture('upgrade-applied-mastery-contents');
+     assert.equal(await id('contents-architecture').locator('.lesson-link').count(),3);
+     assert.equal(await id('contents-performance').locator('.lesson-link').count(),5);
+     assert.equal(await id('contents-ai').locator('.lesson-link').count(),5);assert.equal(await id('contents-advanced').locator('.lesson-link').count(),4);assert.equal(await id('contents-inference').locator('.lesson-link').count(),4);assert.equal(await id('contents-jetson').locator('.lesson-link').count(),4);assert.equal(await id('lesson-nav .lesson-link').count(),49);
+     await id('contents-'+group).locator('a[href="#lesson/'+slug+'"]').tap();
+     await page.getByRole('heading',{name:(masteryLessons[slug]||architectureLessons[slug]||performanceLessons[slug]||aiLessons[slug]||advancedLessons[slug]||inferenceLessons[slug]||jetsonLessons[slug]).title,exact:true}).waitFor();if(performanceLessons[slug]?.conceptual||aiLessons[slug]?.conceptual||advancedLessons[slug]?.conceptual||inferenceLessons[slug]?.conceptual||jetsonLessons[slug]?.conceptual)await id('architecture-model').waitFor();else await editor.waitFor();
+     assert.equal(await page.locator('meta[name="gpu-release"]').getAttribute('content'),updated.id);
+     navigated.push(slug);
+   }
+   for(const [slug,lesson] of Object.entries(coreLessons)){
+     await page.goto(base+'#lesson/'+slug);
+     await page.getByRole('heading',{name:lesson.title,exact:true}).waitFor();await editor.waitFor();
+     assert.equal(await page.locator('meta[name="gpu-release"]').getAttribute('content'),updated.id);
+     navigated.push(slug);
+   }
+   assert.equal(new Set(navigated).size,49);
+ }finally{await context.setOffline(false);}
+ if(evidence)await writeFile(join(evidence,'published-to-candidate-upgrade.json'),JSON.stringify({original:{id:original.id,commit:original.commit},updated:{id:updated.id,commit:updated.commit},oldLinks,navigated,oldDraft,masteryPrediction:'Mastery draft before updating',corePrediction:'Prediction saved on prior published release',oldOfflineBefore:true,updatedOfflineAfter:true,notebookExact:true},null,2));
+});

@@ -1,6 +1,6 @@
 # CUDA Python Lab
 
-Learn GPU programming through seventeen core labs and twenty-eight follow-on mastery, architecture, performance, AI kernel foundations, advanced performance and AI inference chapters. In supported executable labs, edit the complete CUDA Python program and run it with GPGPU-Sim in the browser or study an optional NVIDIA GPU notebook. Clearly labelled calculated-only chapters separate numerical models from actual execution. The course follows the predict, run, and explain format of [CUDA C++ Lab](https://snowch.github.io/cuda-cpp-lab/v2/).
+Learn GPU programming through seventeen core labs and thirty-two follow-on mastery, architecture, performance, AI kernel foundations, advanced performance, AI inference and Jetson chapters. In supported executable labs, edit the complete CUDA Python program and run it with GPGPU-Sim in the browser or study an optional NVIDIA GPU notebook. Clearly labelled calculated-only chapters separate numerical models from actual execution. The course follows the predict, run, and explain format of [CUDA C++ Lab](https://snowch.github.io/cuda-cpp-lab/v2/).
 
 ## Take the course
 
@@ -23,8 +23,12 @@ Choose **Export .py** in **Editor tools** to run the complete program directly w
 | Performance foundations | Registers, warp primitives, streams, benchmarking (calculated), roofline |
 | AI kernel foundations | MMA scalar reference, GEMM reuse, attention (calculated only), KV cache (calculated only), stable token routing |
 | Advanced performance engineering | Instruction dependencies (scalar reference), atomic publication (calculated only), buffer lifetimes (sequential reuse), graph replay (calculated only) |
+| AI inference engineering | Quantisation, inference accounting, expert combine, inference capstone |
+| Part 4 — Jetson embedded GPU computing | Integrated GPU memory, power and sustained throughput, edge inference budget, embedded engineering capstone (all calculated only) |
 
 The attention and KV models use independently checked calculations and challenges. Their browser CUDA attempts returned incorrect results, so these routes have no Run or Console. Optional complete GPU reference source is unverified on native hardware. Simulator investigation is deferred under [#152](https://github.com/snowch/cuda-python-lab/issues/152).
+
+The four Jetson chapters use hypothetical inputs and independent numerical challenges, not GPU traces, telemetry or measured performance. The [chapter prerequisites and versioned reference map](docs/curriculum-expansion/jetson-batch-9/README.md) documents the accepted models. Native Jetson capability and measurements remain a separate [physical-device evidence gate (#107)](https://github.com/snowch/cuda-python-lab/issues/107).
 
 The first lesson has a self-paced host/device trace and text walkthrough. In vector addition, select a thread or element, edit the launch and use a sentinel to identify a missing write. Diagrams and the remaining captioned walkthroughs show how the programs use threads, blocks, warps, and GPU memory. Appendix A includes an occupancy worksheet and [GPU investigations](src/gpu/INVESTIGATIONS.md) with Compute Sanitizer, profiling, and a fusion capstone.
 

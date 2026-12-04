@@ -1,3 +1,4 @@
+import {isJetson} from './mastery-jetson.mjs';
 import {isInference} from './mastery-inference.mjs';
 import {isAdvanced} from './mastery-advanced.mjs';
 import {aiContent,isAI,isAICalculated,aiArrays,aiMatrix,admitAI,compareAI,mountAIModel} from './mastery-ai.mjs';
@@ -97,6 +98,7 @@ function reference(input,matrix){
 // value writes plus atomic visit patterns. This is not a Python sandbox or a
 // certificate for arbitrary CUDA programs.
 export function admitMastery(slug,fixture,source){
+  if(isJetson(slug))return {error:"This chapter is calculated-only; browser execution is not supported."};
   if(isAI(slug))return admitAI(slug,fixture,source);
   const matrix=rectangular(slug),current=parts(source),original=parts(fixture.program);
   if(isPerformance(slug))return admitPerformance(slug,fixture,source);
