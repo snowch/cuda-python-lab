@@ -3,6 +3,7 @@ import {test} from "node:test";
 import {spawnSync} from "node:child_process";
 import {readFile,mkdir,writeFile,appendFile,stat} from "node:fs/promises";
 import {resolve} from "node:path";
+import {createHash} from "node:crypto";
 import {fileURLToPath} from "node:url";
 import {chapters} from "./chapters.mjs";
 
@@ -52,4 +53,6 @@ test("E167: complete 32-journey process-isolated matrix",{timeout:2500000},async
  assert.equal(covered.size,32);
  assert.equal(screens.length,32+8*Object.values(chapters).reduce((n,c)=>n+c.scenarios.length,0)+4);
  await writeFile(resolve(root,"screenshots.json"),JSON.stringify(screens,null,2));
+ const checksums=[];for(const name of [...screens,"journeys.jsonl","batches.jsonl",...widths.flatMap(w=>themes.flatMap(t=>[w+"-"+t+".stdout.log",w+"-"+t+".stderr.log"]))])checksums.push(createHash("sha256").update(await readFile(resolve(root,name))).digest("hex")+"  "+name);
+ await writeFile(resolve(root,"SHA256SUMS"),checksums.join("\n")+"\n");
 });
