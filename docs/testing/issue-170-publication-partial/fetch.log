@@ -1,0 +1,3 @@
+current {'commit': '9c3c566d47cd187d25f0a7cc9936da4d8661ffc0', 'id': '73a90fbe9e24f78d60de0d48fad2310deaa8c8e27af9c12406613b7b48c8ef29', 'files': 249, 'bytes': 58231384, 'allHashesVerified': True}
+prior {'commit': '11528b67aa4b6571e679f76766fd6304147b0b32', 'id': '287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a', 'files': 237, 'bytes': 58189915, 'allHashesVerified': True}
+differences [{'path': 'index.html', 'candidate': '90c517f92a513a421fdba0709a725b8700a5fc2ebb6d2a035ae7192ca36bf81d', 'published': '491f9d8648b84b2fa97573723f67d9beaf0185a7508b688fd4e4b47d63a4cfca'}] normalized matches True
