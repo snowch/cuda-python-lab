@@ -7,6 +7,7 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {masteryModule,masteryLessons,architectureModule,architectureLessons,performanceModule,performanceLessons,aiModule,aiLessons,advancedModule,advancedLessons,inferenceModule,inferenceLessons,jetsonModule,jetsonLessons} from '../dist/mastery-catalog.mjs';
+import {lessons as coreLessons} from '../src/course.mjs';
 import {serveBuild,launchChromium} from './browser-support.mjs';
 
 test('Actual 45-route published release upgrades to four additional Jetson chapters without deleting learner work',{timeout:180000},async t=>{
@@ -74,6 +75,13 @@ test('Actual 45-route published release upgrades to four additional Jetson chapt
      assert.equal(await page.locator('meta[name="gpu-release"]').getAttribute('content'),updated.id);
      navigated.push(slug);
    }
+   for(const [slug,lesson] of Object.entries(coreLessons)){
+     await page.goto(base+'#lesson/'+slug);
+     await page.getByRole('heading',{name:lesson.title,exact:true}).waitFor();await editor.waitFor();
+     assert.equal(await page.locator('meta[name="gpu-release"]').getAttribute('content'),updated.id);
+     navigated.push(slug);
+   }
+   assert.equal(new Set(navigated).size,49);
  }finally{await context.setOffline(false);}
  if(evidence)await writeFile(join(evidence,'published-to-candidate-upgrade.json'),JSON.stringify({original:{id:original.id,commit:original.commit},updated:{id:updated.id,commit:updated.commit},oldLinks,navigated,oldDraft,masteryPrediction:'Mastery draft before updating',corePrediction:'Prediction saved on prior published release',oldOfflineBefore:true,updatedOfflineAfter:true,notebookExact:true},null,2));
 });
