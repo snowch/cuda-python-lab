@@ -1,0 +1,63 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {lessons as core} from '../src/course.mjs';
+import {masteryLessons,architectureLessons,performanceLessons,aiLessons,advancedLessons,inferenceLessons,jetsonLessons,jetsonModule} from '../dist/mastery-catalog.mjs';
+import {chapters,routes} from '../src/jetson-model.mjs';
+import {admitMastery} from '../src/mastery.mjs';
+import {serveBuild,launchChromium} from './browser-support.mjs';
+
+test('Jetson catalog and offline manifest retain accepted source and calculated-only capability',async()=>{
+ const starters=JSON.parse(await readFile(new URL('../dist/starters.json',import.meta.url),'utf8'));
+ const release=JSON.parse(await readFile(new URL('../dist/release.json',import.meta.url),'utf8'));
+ assert.deepEqual(jetsonModule.lessons,Object.values(routes));
+ for(const [lab,c] of Object.entries(chapters)){
+  const slug=routes[lab],lesson=jetsonLessons[slug];
+  assert.equal(lesson.title,c.title);assert.deepEqual(lesson.prerequisites,c.prerequisite);
+  assert.ok(lesson.conceptual);assert.ok(!Object.hasOwn(starters,slug));
+  for(const f of lesson.cases)assert.ok(admitMastery(slug,f,'anything').error);
+  assert.deepEqual(await readFile(new URL('../dist/jetson-stage/'+lab+'.mjs',import.meta.url)),await readFile(new URL('../docs/curriculum-expansion/jetson-batch-9/'+lab+'.mjs',import.meta.url)));
+ }
+ for(const name of ['chapters','memory','power','inference','capstone','numeric-answer'])assert.ok(release.files.some(f=>f.path==='jetson-stage/'+name+'.mjs'));
+});
+
+test('49 routes offline with per-case Jetson notes, completion and export',{timeout:180000},async t=>{
+ const base=await serveBuild(t),browser=await launchChromium(t),context=await browser.newContext({viewport:{width:390,height:900},hasTouch:true});
+ const page=await context.newPage(),id=n=>page.locator('#'+n);
+ const ready=async(slug,l)=>{await page.getByRole('heading',{name:l.title,exact:true}).waitFor();if(l.conceptual)await id('architecture-model').waitFor();else await page.getByRole('textbox',{name:'Python program source'}).waitFor();};
+ await page.goto(base+'?download=1#lesson/first-value');await ready('first-value',core['first-value']);
+ await id('app-status-dialog').waitFor({state:'visible'});await id('app-status-close').click();await id('app-status-open').click();
+ await id('download-update').filter({hasText:'Save offline copy'}).click();
+ await id('version-status').filter({hasText:'Downloaded and ready to use offline'}).waitFor({timeout:90000});await id('app-status-close').click();
+ const release=await page.locator('meta[name="gpu-release"]').getAttribute('content');
+ const saved=()=>id('work-status').filter({hasText:'Learner work saved'}).waitFor();
+ for(const [slug,l] of Object.entries(jetsonLessons)){
+  await page.goto(base+'#lesson/'+slug);await ready(slug,l);
+  const choices=id('architecture-model').getByRole('group',{name:'Model case'}).getByRole('button');
+  await id('prediction').fill('Worked note '+slug);await saved();
+  await choices.last().tap();await id('prediction').fill('Independent note '+slug);await saved();
+  await choices.first().tap();assert.equal(await id('prediction').inputValue(),'Worked note '+slug);
+  await choices.last().tap();assert.equal(await id('prediction').inputValue(),'Independent note '+slug);
+  await id('complete').check();await id('completion-note').filter({hasText:'Progress saved in this browser.'}).waitFor();
+  const [download]=await Promise.all([page.waitForEvent('download'),id('benchmark-export-work').click()]);
+  const backup=JSON.parse(await readFile(await download.path(),'utf8'));
+  assert.equal(backup.openLesson.slug,slug);assert.equal(backup.openLesson.prediction,'Independent note '+slug);
+  await page.reload();await ready(slug,l);assert.equal(await id('prediction').inputValue(),'Independent note '+slug);
+  assert.ok(await id('complete').isChecked());
+ }
+ await context.setOffline(true);
+ const all={...core,...masteryLessons,...architectureLessons,...performanceLessons,...aiLessons,...advancedLessons,...inferenceLessons,...jetsonLessons};
+ assert.equal(Object.keys(all).length,49);
+ try{for(const [slug,l] of Object.entries(all)){
+  await page.goto(base+'#lesson/'+slug);await ready(slug,l);
+  assert.equal(await page.locator('meta[name="gpu-release"]').getAttribute('content'),release);
+  if(l.conceptual)assert.equal(await page.locator('#run,#source,#run-output,#download-notebook').count(),0);
+  if(jetsonLessons[slug]){
+   assert.equal(await id('prediction').inputValue(),'Independent note '+slug);assert.ok(await id('complete').isChecked());
+   await id('architecture-model').getByRole('group',{name:'Model case'}).getByRole('button').first().tap();
+   assert.equal(await id('prediction').inputValue(),'Worked note '+slug);
+   const model=id('architecture-model');await model.locator('input[type=text]').fill('My prediction');await model.getByRole('button',{name:'Next',exact:true}).tap();
+   assert.match(await model.locator(':scope > p[role="status"]').innerText(),/^Step 1 of /);
+  }
+ }}finally{await context.setOffline(false);}
+});

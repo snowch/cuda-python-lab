@@ -35,7 +35,7 @@ test('AI five-chapter actual integrated responsive journeys, model checks and ga
    await page.locator('#course-nav > summary').tap();await id('ai-contents-jump').waitFor({state:'visible'});
    await id('ai-contents-jump').focus();await page.keyboard.press('Enter');
    await page.waitForFunction(()=>document.activeElement?.id==='contents-ai-title');
-   assert.equal(await id('lesson-nav').locator('.lesson-link').count(),45);
+   assert.equal(await id('lesson-nav').locator('.lesson-link').count(),49);
    assert.equal(await id('contents-ai').locator('.lesson-link').count(),5);
    await id('contents-ai').locator('a[href="#lesson/'+slug+'"]').tap();await ready(page,slug);
    const name=width+'-'+theme+'-'+slug;

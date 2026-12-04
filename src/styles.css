@@ -930,3 +930,11 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
 .ai-head-row { padding:.25rem 0; border-block-end:1px solid var(--line); }
 .ai-components { display:flex; flex-wrap:wrap; gap:.25rem .65rem; font-variant-numeric:tabular-nums; }
 .ai-components span { overflow-wrap:anywhere; max-width:100%; }
+
+/* Jetson calculated chapters use the shared local step controls and theme. */
+.jetson-model > p { margin-block:.55rem; }
+.jetson-model > h3 { margin-block:.75rem .25rem; }
+.jetson-model > label { display:block; }
+.jetson-model input[type="text"] { color:var(--ink); background:var(--paper); border:1px solid var(--ink); border-radius:.3rem; padding:.35rem .5rem; }
+.jetson-model > a { margin-right: .6rem; }
+.jetson-model > .prediction { margin-top:1rem; }
