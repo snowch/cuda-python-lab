@@ -1,0 +1,50 @@
+[
+  {
+    "path": "header-controls.mjs",
+    "bytes": 12367,
+    "sha256": "dc5ee90140da14e6fed3b02ed92b9d8ad43fb808732339f4a2c8a6959a034ead",
+    "verified": true
+  },
+  {
+    "path": "app-status.css",
+    "bytes": 6324,
+    "sha256": "f7cb1f9dc5b33bda9f4cdb48464fb3d23921838cfe9a3f79a0f03b63d2925386",
+    "verified": true
+  },
+  {
+    "path": "code-runner-host.mjs",
+    "bytes": 12677,
+    "sha256": "b7ecd0da380e7ac4d5fc6b2b104c56ce1cb1cbf8cd8e3cf7ee8e32a601ce5747",
+    "verified": true
+  },
+  {
+    "path": "code-runner.mjs",
+    "bytes": 6922,
+    "sha256": "9e1b2059e4a8620579d443b046c57598ff0386f94e572b2d9b19beba1f63d1c2",
+    "verified": true
+  },
+  {
+    "path": "offline.mjs",
+    "bytes": 36941,
+    "sha256": "106f0567a35b3a3ed51fdb172f0eb64fa7e49b0fc64e8a8b3e6fe65669e4b61b",
+    "verified": true
+  },
+  {
+    "path": "code-runner.css",
+    "bytes": 2122,
+    "sha256": "0ede553128771602a3d00de37cd5588073ba5cde5fab33163a226e3c382e8ef0",
+    "verified": true
+  },
+  {
+    "path": "course-structure.mjs",
+    "bytes": 2483,
+    "sha256": "d46cad7556a546718829eafff8cf66675b1b69308fcd825a16b09c70c6387fb5",
+    "verified": true
+  },
+  {
+    "path": "styles.css",
+    "bytes": 70584,
+    "sha256": "bb52df751307f1cc68f7e4d55d2c47259d1f27b3da63f04398352a8157418880",
+    "verified": true
+  }
+]

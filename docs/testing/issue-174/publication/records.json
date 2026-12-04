@@ -1,0 +1,787 @@
+{
+  "records": [
+    {
+      "event": "publication",
+      "url": "https://snowch.github.io/cuda-python-lab/#lesson/first-value",
+      "browser": "156.0.8078.79",
+      "sha": "fadf317157dd091f7e27c2c2304c0cc028387d8d",
+      "release": "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab",
+      "files": 250,
+      "bytes": 58233524
+    },
+    {
+      "event": "badge",
+      "tool": "code-runner-open",
+      "state": "neutral",
+      "label": "Code runner: not initialised",
+      "title": "Code runner: not initialised",
+      "at": "2026-12-04T20:13:50.056Z"
+    },
+    {
+      "event": "badge",
+      "tool": "code-runner-open",
+      "state": "busy",
+      "label": "Code runner: initialising",
+      "title": "Code runner: initialising",
+      "at": "2026-12-04T20:13:50.256Z"
+    },
+    {
+      "event": "badge",
+      "tool": "code-runner-open",
+      "state": "ready",
+      "label": "Code runner: ready",
+      "title": "Code runner: ready",
+      "at": "2026-12-04T20:13:58.518Z"
+    },
+    {
+      "event": "badge",
+      "tool": "code-runner-open",
+      "state": "busy",
+      "label": "Code runner: busy",
+      "title": "Code runner: busy",
+      "at": "2026-12-04T20:13:58.672Z"
+    },
+    {
+      "event": "badge",
+      "tool": "code-runner-open",
+      "state": "ready",
+      "label": "Code runner: ready",
+      "title": "Code runner: ready",
+      "at": "2026-12-04T20:14:03.091Z"
+    },
+    {
+      "event": "actual run",
+      "output": "out = [42.0]"
+    },
+    {
+      "event": "badge",
+      "tool": "code-runner-open",
+      "state": "ready",
+      "label": "Code runner: ready",
+      "title": "Code runner: ready",
+      "at": "2026-12-04T20:14:03.168Z"
+    },
+    {
+      "event": "route-return",
+      "output": "out = [42.0]"
+    },
+    {
+      "event": "badge",
+      "tool": "code-runner-open",
+      "state": "ready",
+      "label": "Code runner: ready",
+      "title": "Code runner: ready",
+      "at": "2026-12-04T20:14:03.442Z"
+    },
+    {
+      "event": "learner error",
+      "status": "Execution stopped with an error.",
+      "output": "Traceback (most recent call last):\n  File \"<exec>\", line 143, in run_program\n  File \"first-value.py\", line 1, in <module>\nValueError: published learner error\n"
+    },
+    {
+      "event": "responsive",
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "theme": "light",
+      "controls": [
+        {
+          "id": "code-runner-open",
+          "x": 16,
+          "y": -2794,
+          "width": 150.0625,
+          "height": 48,
+          "label": "Code runner",
+          "badge": "ready",
+          "icon": {
+            "x": 28,
+            "y": -2782,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": {
+            "x": 42,
+            "y": -2770,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "app-status-open",
+          "x": 174.859375,
+          "y": -2794,
+          "width": 106.921875,
+          "height": 48,
+          "label": "Offline",
+          "badge": "neutral",
+          "icon": {
+            "x": 186.859375,
+            "y": -2782,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": {
+            "x": 200.859375,
+            "y": -2770,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "theme",
+          "x": 16,
+          "y": -2738,
+          "width": 108.890625,
+          "height": 48,
+          "label": "Theme",
+          "icon": {
+            "x": 28,
+            "y": -2726,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": null
+        }
+      ]
+    },
+    {
+      "event": "responsive",
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "theme": "dark",
+      "controls": [
+        {
+          "id": "code-runner-open",
+          "x": 16,
+          "y": 60,
+          "width": 150.0625,
+          "height": 48,
+          "label": "Code runner",
+          "badge": "ready",
+          "icon": {
+            "x": 28,
+            "y": 72,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": {
+            "x": 42,
+            "y": 84,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "app-status-open",
+          "x": 174.859375,
+          "y": 60,
+          "width": 106.921875,
+          "height": 48,
+          "label": "Offline",
+          "badge": "neutral",
+          "icon": {
+            "x": 186.859375,
+            "y": 72,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": {
+            "x": 200.859375,
+            "y": 84,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "theme",
+          "x": 16,
+          "y": 116,
+          "width": 108.890625,
+          "height": 48,
+          "label": "Theme",
+          "icon": {
+            "x": 28,
+            "y": 128,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": null
+        }
+      ]
+    },
+    {
+      "event": "responsive",
+      "innerWidth": 360,
+      "scrollWidth": 360,
+      "theme": "light",
+      "controls": [
+        {
+          "id": "code-runner-open",
+          "x": 16,
+          "y": 60,
+          "width": 150.0625,
+          "height": 48,
+          "label": "Code runner",
+          "badge": "ready",
+          "icon": {
+            "x": 28,
+            "y": 72,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": {
+            "x": 42,
+            "y": 84,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "app-status-open",
+          "x": 174.859375,
+          "y": 60,
+          "width": 106.921875,
+          "height": 48,
+          "label": "Offline",
+          "badge": "neutral",
+          "icon": {
+            "x": 186.859375,
+            "y": 72,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": {
+            "x": 200.859375,
+            "y": 84,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "theme",
+          "x": 16,
+          "y": 116,
+          "width": 108.890625,
+          "height": 48,
+          "label": "Theme",
+          "icon": {
+            "x": 28,
+            "y": 128,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": null
+        }
+      ]
+    },
+    {
+      "event": "responsive",
+      "innerWidth": 360,
+      "scrollWidth": 360,
+      "theme": "dark",
+      "controls": [
+        {
+          "id": "code-runner-open",
+          "x": 16,
+          "y": 60,
+          "width": 150.0625,
+          "height": 48,
+          "label": "Code runner",
+          "badge": "ready",
+          "icon": {
+            "x": 28,
+            "y": 72,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": {
+            "x": 42,
+            "y": 84,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "app-status-open",
+          "x": 174.859375,
+          "y": 60,
+          "width": 106.921875,
+          "height": 48,
+          "label": "Offline",
+          "badge": "neutral",
+          "icon": {
+            "x": 186.859375,
+            "y": 72,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": {
+            "x": 200.859375,
+            "y": 84,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "theme",
+          "x": 16,
+          "y": 116,
+          "width": 108.890625,
+          "height": 48,
+          "label": "Theme",
+          "icon": {
+            "x": 28,
+            "y": 128,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": null
+        }
+      ]
+    },
+    {
+      "event": "responsive",
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "theme": "light",
+      "controls": [
+        {
+          "id": "code-runner-open",
+          "x": 16,
+          "y": 60,
+          "width": 150.0625,
+          "height": 48,
+          "label": "Code runner",
+          "badge": "ready",
+          "icon": {
+            "x": 28,
+            "y": 72,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": {
+            "x": 42,
+            "y": 84,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "app-status-open",
+          "x": 174.859375,
+          "y": 60,
+          "width": 106.921875,
+          "height": 48,
+          "label": "Offline",
+          "badge": "neutral",
+          "icon": {
+            "x": 186.859375,
+            "y": 72,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": {
+            "x": 200.859375,
+            "y": 84,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "theme",
+          "x": 16,
+          "y": 116,
+          "width": 108.890625,
+          "height": 48,
+          "label": "Theme",
+          "icon": {
+            "x": 28,
+            "y": 128,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": null
+        }
+      ]
+    },
+    {
+      "event": "responsive",
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "theme": "dark",
+      "controls": [
+        {
+          "id": "code-runner-open",
+          "x": 16,
+          "y": 60,
+          "width": 150.0625,
+          "height": 48,
+          "label": "Code runner",
+          "badge": "ready",
+          "icon": {
+            "x": 28,
+            "y": 72,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": {
+            "x": 42,
+            "y": 84,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "app-status-open",
+          "x": 174.859375,
+          "y": 60,
+          "width": 106.921875,
+          "height": 48,
+          "label": "Offline",
+          "badge": "neutral",
+          "icon": {
+            "x": 186.859375,
+            "y": 72,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": {
+            "x": 200.859375,
+            "y": 84,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "theme",
+          "x": 16,
+          "y": 116,
+          "width": 108.890625,
+          "height": 48,
+          "label": "Theme",
+          "icon": {
+            "x": 28,
+            "y": 128,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": null
+        }
+      ]
+    },
+    {
+      "event": "responsive",
+      "innerWidth": 820,
+      "scrollWidth": 820,
+      "theme": "light",
+      "controls": [
+        {
+          "id": "code-runner-open",
+          "x": 388.546875,
+          "y": 12.5,
+          "width": 150.0625,
+          "height": 48,
+          "label": "Code runner",
+          "badge": "ready",
+          "icon": {
+            "x": 400.546875,
+            "y": 24.5,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": {
+            "x": 414.546875,
+            "y": 36.5,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "app-status-open",
+          "x": 555,
+          "y": 12.5,
+          "width": 106.921875,
+          "height": 48,
+          "label": "Offline",
+          "badge": "neutral",
+          "icon": {
+            "x": 567,
+            "y": 24.5,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": {
+            "x": 581,
+            "y": 36.5,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "theme",
+          "x": 678.3125,
+          "y": 12.5,
+          "width": 108.890625,
+          "height": 48,
+          "label": "Theme",
+          "icon": {
+            "x": 690.3125,
+            "y": 24.5,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": null
+        }
+      ]
+    },
+    {
+      "event": "responsive",
+      "innerWidth": 820,
+      "scrollWidth": 820,
+      "theme": "dark",
+      "controls": [
+        {
+          "id": "code-runner-open",
+          "x": 388.546875,
+          "y": 12.5,
+          "width": 150.0625,
+          "height": 48,
+          "label": "Code runner",
+          "badge": "ready",
+          "icon": {
+            "x": 400.546875,
+            "y": 24.5,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": {
+            "x": 414.546875,
+            "y": 36.5,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "app-status-open",
+          "x": 555,
+          "y": 12.5,
+          "width": 106.921875,
+          "height": 48,
+          "label": "Offline",
+          "badge": "neutral",
+          "icon": {
+            "x": 567,
+            "y": 24.5,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": {
+            "x": 581,
+            "y": 36.5,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "theme",
+          "x": 678.3125,
+          "y": 12.5,
+          "width": 108.890625,
+          "height": 48,
+          "label": "Theme",
+          "icon": {
+            "x": 690.3125,
+            "y": 24.5,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": null
+        }
+      ]
+    },
+    {
+      "event": "responsive",
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "theme": "light",
+      "controls": [
+        {
+          "id": "code-runner-open",
+          "x": 990.125,
+          "y": 12.5,
+          "width": 150.0625,
+          "height": 48,
+          "label": "Code runner",
+          "badge": "ready",
+          "icon": {
+            "x": 1002.125,
+            "y": 24.5,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": {
+            "x": 1016.125,
+            "y": 36.5,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "app-status-open",
+          "x": 1164.1875,
+          "y": 12.5,
+          "width": 106.921875,
+          "height": 48,
+          "label": "Offline",
+          "badge": "neutral",
+          "icon": {
+            "x": 1176.1875,
+            "y": 24.5,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": {
+            "x": 1190.1875,
+            "y": 36.5,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "theme",
+          "x": 1295.109375,
+          "y": 12.5,
+          "width": 108.890625,
+          "height": 48,
+          "label": "Theme",
+          "icon": {
+            "x": 1307.109375,
+            "y": 24.5,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": null
+        }
+      ]
+    },
+    {
+      "event": "responsive",
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "theme": "dark",
+      "controls": [
+        {
+          "id": "code-runner-open",
+          "x": 990.125,
+          "y": 12.5,
+          "width": 150.0625,
+          "height": 48,
+          "label": "Code runner",
+          "badge": "ready",
+          "icon": {
+            "x": 1002.125,
+            "y": 24.5,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": {
+            "x": 1016.125,
+            "y": 36.5,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "app-status-open",
+          "x": 1164.1875,
+          "y": 12.5,
+          "width": 106.921875,
+          "height": 48,
+          "label": "Offline",
+          "badge": "neutral",
+          "icon": {
+            "x": 1176.1875,
+            "y": 24.5,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": {
+            "x": 1190.1875,
+            "y": 36.5,
+            "width": 15,
+            "height": 15
+          }
+        },
+        {
+          "id": "theme",
+          "x": 1295.109375,
+          "y": 12.5,
+          "width": 108.890625,
+          "height": 48,
+          "label": "Theme",
+          "icon": {
+            "x": 1307.109375,
+            "y": 24.5,
+            "width": 24,
+            "height": 24
+          },
+          "overlay": null
+        }
+      ]
+    },
+    {
+      "event": "badge",
+      "tool": "code-runner-open",
+      "state": "neutral",
+      "label": "Code runner: not initialised",
+      "title": "Code runner: not initialised",
+      "at": "2026-12-04T20:14:05.352Z"
+    },
+    {
+      "event": "badge",
+      "tool": "code-runner-open",
+      "state": "busy",
+      "label": "Code runner: initialising",
+      "title": "Code runner: initialising",
+      "at": "2026-12-04T20:14:05.543Z"
+    },
+    {
+      "event": "badge",
+      "tool": "code-runner-open",
+      "state": "neutral",
+      "label": "Code runner: not initialised",
+      "title": "Code runner: not initialised",
+      "at": "2026-12-04T20:14:05.608Z"
+    },
+    {
+      "event": "badge",
+      "tool": "app-status-open",
+      "state": "busy",
+      "label": "App status and offline access",
+      "title": "App status and offline access: Downloading course",
+      "at": "2026-12-04T20:14:05.814Z"
+    },
+    {
+      "event": "badge",
+      "tool": "app-status-open",
+      "state": "saved",
+      "label": "App status and offline access",
+      "title": "App status and offline access: Up to date online. Downloaded and ready to use offline",
+      "at": "2026-12-04T20:14:12.763Z"
+    },
+    {
+      "event": "badge",
+      "tool": "app-status-open",
+      "state": "saved",
+      "label": "App status and offline access",
+      "title": "App status and offline access: Downloaded. Downloaded and ready to use offline",
+      "at": "2026-12-04T20:14:13.421Z"
+    },
+    {
+      "event": "actual disconnected reload",
+      "online": false,
+      "result": "Traceback (most recent call last):\n  File \"<exec>\", line 143, in run_program\n  File \"first-value.py\", line 1, in <module>\nValueError: published learner error\n",
+      "prediction": "Published status verification saved offline"
+    }
+  ],
+  "errors": []
+}
