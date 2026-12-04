@@ -61,3 +61,20 @@ test('49 routes offline with per-case Jetson notes, completion and export',{time
   }
  }}finally{await context.setOffline(false);}
 });
+
+test('Jetson reflow at 200% zoom-equivalent 720 CSS px, both themes',{timeout:60000},async t=>{
+ const base=await serveBuild(t),browser=await launchChromium(t);
+ for(const theme of ['light','dark']){
+  const page=await browser.newPage({viewport:{width:1440,height:1000},colorScheme:theme});
+  for(const [slug,l] of Object.entries(jetsonLessons)){
+   await page.goto(base+'#lesson/'+slug);await page.getByRole('heading',{name:l.title,exact:true}).waitFor();
+   // CSS zoom applies a 200% scale and reflows layout; this is not native OS magnification.
+   await page.evaluate(()=>document.documentElement.style.zoom='2');
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth));
+   const m=page.locator('#architecture-model');await m.locator('input[type=text]').fill('prediction');await m.getByRole('button',{name:'Next',exact:true}).click();
+   assert.match(await m.locator(':scope > p[role="status"]').innerText(),/^Step 1 of /);
+   await page.evaluate(()=>document.documentElement.style.zoom='');
+  }
+  await page.close();
+ }
+});
