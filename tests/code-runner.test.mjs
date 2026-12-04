@@ -130,8 +130,8 @@ test('real runner availability overlay and responsive header retain local result
  await editor.press('ControlOrMeta+a');await page.keyboard.insertText('raise ValueError("learner result")');await page.locator('#run').tap();
  await page.locator('#run-output').filter({hasText:'learner result'}).waitFor({timeout:90000});await expectState('ready');await capture('program-error-ready');
  for(const width of [320,360,390,820,1440])for(const theme of ['light','dark']){
-  await page.setViewportSize({width,height:900});await page.emulateMedia({colorScheme:theme});
-  const control=page.locator('#theme');const wanted=theme==='dark'?'Switch to dark theme':'Switch to light theme';if(await control.getAttribute('aria-label')===wanted)await control.tap();
+  await page.setViewportSize({width,height:900});
+  const control=page.locator('#theme');if(await page.evaluate(()=>document.documentElement.dataset.theme)!==theme)await control.tap();
   await page.waitForFunction(theme=>document.documentElement.dataset.theme===theme,theme);
   const label=runner.locator('.lab-runner-label'),icon=runner.locator('.lab-runner-icon');
   const [b,l,i,s]=await Promise.all([runner.boundingBox(),label.boundingBox(),icon.boundingBox(),badge.boundingBox()]);
@@ -144,7 +144,8 @@ test('real runner availability overlay and responsive header retain local result
  }
  for(const theme of ['light','dark']){
    await page.setViewportSize({width:780,height:1000});
-   if(await page.locator('#theme').getAttribute('aria-label')===('Switch to '+theme+' theme'))await page.locator('#theme').tap();
+   if(await page.evaluate(()=>document.documentElement.dataset.theme)!==theme)await page.locator('#theme').tap();
+   await page.waitForFunction(theme=>document.documentElement.dataset.theme===theme,theme);
    await page.evaluate(()=>document.documentElement.style.zoom='2');
    assert.ok(await page.locator('header').first().evaluate(el=>el.scrollWidth<=el.clientWidth+1));
    assert.ok((await runner.boundingBox()).height>=96);
