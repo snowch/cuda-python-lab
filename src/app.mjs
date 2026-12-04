@@ -47,7 +47,8 @@ import { makeNotebook } from "./notebook.mjs";
 import { gridStrideTranscript, walkthroughs } from "./walkthroughs.mjs";
 import { attachRunner } from "./browser-runner.mjs";
 
-const order = modules.flatMap((module) => module.lessons);
+import {courseStructure,courseProgress} from "./course-structure.mjs";
+const {parts,order}=courseStructure(modules,lessons);
 const main = document.querySelector("main");
 const courseNav = document.querySelector("#course-nav");
 const courseNavigation = document.querySelector(".course-navigation");
@@ -58,11 +59,11 @@ syncCourseNav();
 courseNav.addEventListener("toggle", syncCourseNav);
 courseContents.addEventListener('click',event=>{
   const link=event.target.closest('a');
-  if(['mastery-contents-jump','architecture-contents-jump','performance-contents-jump','ai-contents-jump','advanced-contents-jump','inference-contents-jump','jetson-contents-jump','distributed-contents-jump'].includes(link?.id)){
+  if(link?.dataset.contentsTarget){
     event.preventDefault();
-    const heading=document.querySelector('#contents-'+link.id.replace('-contents-jump','')+'-title');
-    heading.focus({preventScroll:true});
-    heading.scrollIntoView({block:'start'});
+    const heading=document.getElementById(link.dataset.contentsTarget);
+    heading?.focus({preventScroll:true});
+    heading?.scrollIntoView({block:'start'});
     return;
   }
   if(link?.hash!==location.hash)return;
@@ -228,103 +229,84 @@ themeControl.addEventListener("click", () => {
   }
 });
 
-const sectionID=module=>"section-"+modules.indexOf(module);
-const masterySectionURL=()=> "#course/"+sectionID(masteryModule);
-const architectureSectionURL=()=> "#course/"+sectionID(architectureModule);
-const performanceSectionURL=()=> "#course/"+sectionID(performanceModule);
-const advancedSectionURL=()=> "#course/"+sectionID(advancedModule);
-const jetsonSectionURL=()=> "#course/"+sectionID(jetsonModule);
-const distributedSectionURL=()=> "#course/"+sectionID(distributedModule);
-const inferenceSectionURL=()=> "#course/"+sectionID(inferenceModule);
-const aiSectionURL=()=> "#course/"+sectionID(aiModule);
+const outlineURL=id=>"#course/"+id;
+const partLabel=part=>`Part ${part.number} — ${escape(part.title)}`;
+const partLinks=(surface)=>parts.map(part=>`<li><a class="course-part-link" id="${part.id}-${surface}-jump" href="${outlineURL(part.id)}" ${surface==='contents'?`data-contents-target="contents-${part.id}-title"`:''}><span class="part-number">${part.number}</span><span class="part-link-title">${escape(part.title)}</span><span class="part-count">${part.lessons.length} lessons</span></a></li>`).join('');
+function updateCourseProgress(){
+  const progress=courseProgress(order,state.completed);
+  const start=main.querySelector('#course-start-action');
+  if(start){
+    start.textContent=progress.label;
+    start.href=progress.next?lessonURL(progress.next):outlineURL('course-lessons-title');
+    main.querySelector('#course-start-progress').textContent=`${progress.count} of ${order.length} lessons marked complete`;
+    main.querySelector('#course-start-next').textContent=progress.next?`${number(progress.next)} · ${lessons[progress.next].title}`:'All lessons marked complete. Revisit any lesson below.';
+  }
+  document.querySelector('#course-progress-label').textContent=`${progress.count} of ${order.length} lessons marked complete`;
+  document.querySelector('#progress').max=order.length;
+  document.querySelector('#progress').value=progress.count;
+}
 function updateNav(page) {
-  const module = modules.find((part) => part.lessons.includes(page));
-  const current = lessons[page]?.title ?? { course: "Course outline", gpu: "Appendix A", compiler: "Compiler lab" }[page];
-  document.querySelector("#course-location").innerHTML = `<ol>
-    ${module ? `<li><span aria-hidden="true">/</span><a href="#course/${sectionID(module)}">${escape(module.title)}</a></li>` : ""}
+  const part=parts.find(p=>p.lessons.includes(page));
+  const topic=part?.topics.find(t=>t.lessons.includes(page));
+  const current=lessons[page]?.title ?? {course:'Course outline',gpu:'Appendix A',compiler:'Compiler lab'}[page];
+  document.querySelector('#course-location').innerHTML=`<ol>
+    ${part?`<li><a href="${outlineURL(part.id)}">${partLabel(part)}</a></li><li><span aria-hidden="true">/</span><a href="${outlineURL(topic.sectionId)}">${escape(topic.title)}</a></li>`:''}
     <li><span aria-hidden="true">/</span><span aria-current="page">${escape(current)}</span></li>
   </ol>`;
-  const completed = order.filter((slug) => state.completed[slug]).length;
-  document.querySelector("#progress").max = order.length;
-  document.querySelector("#progress").value = completed;
-  document.querySelectorAll("[data-page]").forEach((link) => {
-    if (link.dataset.page === page) link.setAttribute("aria-current", "page");
-    else link.removeAttribute("aria-current");
+  document.querySelectorAll('[data-page]').forEach(link=>{
+    if(link.dataset.page===page)link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
   });
-  document.querySelector("#mastery-contents-jump").href=masterySectionURL();
-  document.querySelector("#mastery-contents-jump").textContent=`Mastery labs — ${masteryModule.lessons.length} active`;
-  document.querySelector("#architecture-contents-jump").href=architectureSectionURL();
-  document.querySelector("#architecture-contents-jump").textContent=`Architecture foundations — ${architectureModule.lessons.length} active`;
-  document.querySelector("#performance-contents-jump").href=performanceSectionURL();
-  document.querySelector("#performance-contents-jump").textContent=`Performance foundations — ${performanceModule.lessons.length} active`;
-  document.querySelector("#ai-contents-jump").href=aiSectionURL();
-  document.querySelector("#ai-contents-jump").textContent=`AI kernel foundations — ${aiModule.lessons.length} active`;
-  document.querySelector('#advanced-contents-jump').href=advancedSectionURL();
-  document.querySelector('#advanced-contents-jump').textContent=`Advanced performance engineering — ${advancedModule.lessons.length} active`;
-  document.querySelector('#inference-contents-jump').href=inferenceSectionURL();
-  document.querySelector('#inference-contents-jump').textContent=`AI inference engineering — ${inferenceModule.lessons.length} active`;
-  document.querySelector('#jetson-contents-jump').href=jetsonSectionURL();
-  document.querySelector('#jetson-contents-jump').textContent=`Jetson embedded GPU computing — ${jetsonModule.lessons.length} active`;
-  document.querySelector('#distributed-contents-jump').href=distributedSectionURL();
-  document.querySelector('#distributed-contents-jump').textContent=`Distributed GPU computing — ${distributedModule.lessons.length} active`;
-  const focusedDistributed=document.activeElement?.id==='contents-distributed-title';
-  const focusedJetson=document.activeElement?.id==='contents-jetson-title';
-  const focusedInference=document.activeElement?.id==='contents-inference-title';
-  const focusedAdvanced=document.activeElement?.id==='contents-advanced-title';
-  const focusedAI=document.activeElement?.id==="contents-ai-title";
-  const focusedPerformance=document.activeElement?.id==="contents-performance-title";
-  const focusedMastery=document.activeElement?.id==="contents-mastery-title";
-  const focusedArchitecture=document.activeElement?.id==="contents-architecture-title";
-  const focusedHref=document.activeElement?.closest("#lesson-nav a")?.getAttribute("href");
-  document.querySelector("#lesson-nav").innerHTML = modules.map((module) => `
-    <section class="nav-group" ${module===masteryModule?'id="contents-mastery" aria-labelledby="contents-mastery-title"':module===architectureModule?'id="contents-architecture" aria-labelledby="contents-architecture-title"':module===performanceModule?'id="contents-performance" aria-labelledby="contents-performance-title"':module===aiModule?'id="contents-ai" aria-labelledby="contents-ai-title"':module===advancedModule?'id="contents-advanced" aria-labelledby="contents-advanced-title"':module===inferenceModule?'id="contents-inference" aria-labelledby="contents-inference-title"':module===jetsonModule?'id="contents-jetson" aria-labelledby="contents-jetson-title"':module===distributedModule?'id="contents-distributed" aria-labelledby="contents-distributed-title"':''}>
-      <h2 ${module===masteryModule?'id="contents-mastery-title" tabindex="-1"':module===architectureModule?'id="contents-architecture-title" tabindex="-1"':module===performanceModule?'id="contents-performance-title" tabindex="-1"':module===aiModule?'id="contents-ai-title" tabindex="-1"':module===advancedModule?'id="contents-advanced-title" tabindex="-1"':module===inferenceModule?'id="contents-inference-title" tabindex="-1"':module===jetsonModule?'id="contents-jetson-title" tabindex="-1"':module===distributedModule?'id="contents-distributed-title" tabindex="-1"':''}>${escape(module.title)}</h2>
-      <ul>${module.lessons.map((slug) => `
-        <li><a class="lesson-link" href="${lessonURL(slug)}" ${page === slug ? 'aria-current="page"' : ""}>
-          <span class="lesson-index">${number(slug)}</span>
-          <span>${escape(lessons[slug].title)}</span>
-          ${state.completed[slug] ? '<span class="lesson-done" role="img" aria-label="'+(practiceLessons[slug]?'Reading complete':'Complete')+'">'+materialSymbol('check')+'</span>' : ""}
-        </a></li>`).join("")}
-      </ul>
-    </section>`).join("");
-  if(focusedMastery)document.querySelector('#contents-mastery-title')?.focus({preventScroll:true});
-  if(focusedDistributed)document.querySelector('#contents-distributed-title')?.focus({preventScroll:true});
-  if(focusedJetson)document.querySelector('#contents-jetson-title')?.focus({preventScroll:true});
-  if(focusedInference)document.querySelector('#contents-inference-title')?.focus({preventScroll:true});
-  if(focusedAdvanced)document.querySelector('#contents-advanced-title')?.focus({preventScroll:true});
-  if(focusedAI)document.querySelector('#contents-ai-title')?.focus({preventScroll:true});
-  if(focusedPerformance)document.querySelector('#contents-performance-title')?.focus({preventScroll:true});
-  if(focusedArchitecture)document.querySelector('#contents-architecture-title')?.focus({preventScroll:true});
-  if(focusedHref)document.querySelector('#lesson-nav a[href="'+focusedHref+'"]')?.focus({preventScroll:true});
+  const focused=document.activeElement?.closest('#lesson-nav');
+  const focusId=focused?document.activeElement.id:null;
+  const focusHref=focused?document.activeElement.closest('a')?.getAttribute('href'):null;
+  document.querySelector('#lesson-nav').innerHTML=parts.map(part=>`
+    <section class="nav-group" id="contents-${part.id}" aria-labelledby="contents-${part.id}-title">
+      <h2 id="contents-${part.id}-title" tabindex="-1">${partLabel(part)}</h2>
+      ${part.topics.map(topic=>`<section class="nav-topic" id="contents-${topic.id}" aria-labelledby="contents-${topic.id}-title">
+        <h3 id="contents-${topic.id}-title" tabindex="-1">${escape(topic.title)}</h3>
+        <ul>${topic.lessons.map(slug=>`<li><a class="lesson-link" href="${lessonURL(slug)}" ${page===slug?'aria-current="page"':''}>
+          <span class="lesson-index">${number(slug)}</span><span>${escape(lessons[slug].title)}</span>
+          ${state.completed[slug]?'<span class="lesson-done" role="img" aria-label="'+(practiceLessons[slug]?'Reading complete':'Complete')+'">'+materialSymbol('check')+'</span>':''}
+        </a></li>`).join('')}</ul>
+      </section>`).join('')}
+    </section>`).join('');
+  if(focusId)document.getElementById(focusId)?.focus({preventScroll:true});
+  else if(focusHref)document.querySelector('#lesson-nav a[href="'+focusHref+'"]')?.focus({preventScroll:true});
   for(const link of main.querySelectorAll('[data-progress-lesson]'))link.querySelector('.lesson-done').hidden=!state.completed[link.dataset.progressLesson];
+  updateCourseProgress();
 }
-
-function showCourse() {
-  main.innerHTML = `<div class="resource-page">
-    <div class="course-home-opening"><div class="course-home-copy">
-    <h1>CUDA Python Lab</h1>
-    <p class="lead">Learn GPU programming with CUDA Python. Run supported complete programs with GPGPU-Sim in the browser; explore clearly labelled calculations where browser execution is unavailable.</p>
-    <p><a id="mastery-outline-jump" class="button" href="${masterySectionURL()}">Jump to mastery labs (${masteryModule.lessons.length} active)</a> <a id="architecture-outline-jump" class="button" href="${architectureSectionURL()}">Jump to architecture foundations (${architectureModule.lessons.length} active)</a> <a id="performance-outline-jump" class="button" href="${performanceSectionURL()}">Jump to performance foundations (${performanceModule.lessons.length} active)</a> <a id="ai-outline-jump" class="button" href="${aiSectionURL()}">Jump to AI kernel foundations (${aiModule.lessons.length} active)</a> <a id="advanced-outline-jump" class="button" href="${advancedSectionURL()}">Jump to advanced performance (${advancedModule.lessons.length} active)</a> <a id="inference-outline-jump" class="button" href="${inferenceSectionURL()}">Jump to AI inference (${inferenceModule.lessons.length} active)</a> <a id="jetson-outline-jump" class="button" href="${jetsonSectionURL()}">Jump to Jetson (${jetsonModule.lessons.length} active)</a> <a id="distributed-outline-jump" class="button" href="${distributedSectionURL()}">Jump to distributed GPUs (${distributedModule.lessons.length} active)</a></p>
-    <section class="reading course-start">
-      <h2>Before you start</h2>
-      <p>You’ll need to know how to read Python functions, loops, and array indices. The browser simulator needs no GPU or installation. For optional hardware experiments, use an NVIDIA GPU with Jupyter or a hosted GPU runtime such as Google Colab. Diagrams and recordings show how CUDA maps your code to hardware.</p>
-      <p>Start with twelve core labs, then continue with five follow-up labs on memory access, precision, synchronization, and tuning. Then put your skills together in seven independent mastery labs, three architecture foundations chapters, five performance foundations chapters and five AI kernel foundations chapters. Attention and KV use calculated models only.</p>
-      <p><a href="#gpu">Appendix A</a> covers notebook setup, debugging, and profiling.</p>
-      <a class="button primary" href="${lessonURL(order[0])}">Start the first lab</a>
-    </section></div>${homeArchitecture('python')}</div>
+document.querySelector('#course-part-links').innerHTML=partLinks('contents');
+function showCourse(){
+  main.innerHTML=`<div class="resource-page course-outline">
+    <header class="course-intro">
+      <p class="course-eyebrow">${order.length} lessons · 5 parts</p>
+      <h1>CUDA Python Lab</h1>
+      <p class="lead">Write and debug CUDA Python kernels, explain GPU performance, and design AI, embedded and multi-GPU workloads.</p>
+      <p>Prerequisites: Python functions, loops and array indexing. Supported programs run in GPGPU-Sim in your browser; calculated models are labelled. Optional native work needs compatible NVIDIA hardware.</p>
+      <div class="course-entry"><a id="course-start-action" class="button primary" href="#course"></a>
+        <div><p id="course-start-progress"></p><p id="course-start-next"></p></div></div>
+    </header>
+    <nav class="course-parts" aria-label="Course parts"><ol>${partLinks('outline')}</ol></nav>
+    <h2 id="course-lessons-title" tabindex="-1">All lessons</h2>
     <div class="course-modules">
-      ${modules.map((module) => `<section class="course-module" id="${sectionID(module)}">
-        <h2>${escape(module.title)}</h2>
-        <p>${escape(module.description)}</p>
-        <ol start="${Number(number(module.lessons[0]))}">
-          ${module.lessons.map((slug) => `<li>${lessonLink(slug)}<p>${escape(lessons[slug].summary)}</p></li>`).join("")}
-        </ol>
-      </section>`).join("")}
+      ${parts.map(part=>`<section class="course-part" id="${part.id}" aria-labelledby="${part.id}-title">
+        <h2 id="${part.id}-title" tabindex="-1">${partLabel(part)} <span class="section-count">${part.lessons.length} lessons</span></h2>
+        <p class="part-description">${escape(part.description)}</p>
+        ${part.topics.map(topic=>`<section class="course-module" id="${topic.sectionId}" aria-labelledby="${topic.id}-title">
+          <h3 id="${topic.id}-title" tabindex="-1">${escape(topic.title)}</h3>
+          <p>${escape(topic.description)}</p>
+          <ol start="${Number(number(topic.lessons[0]))}">
+            ${topic.lessons.map(slug=>`<li>${lessonLink(slug)}<p>${escape(lessons[slug].summary)}</p></li>`).join('')}
+          </ol></section>`).join('')}
+        </section>`).join('')}
     </div>
-    <p class="credit">These seven mastery labs, three architecture foundations chapters, five performance foundations chapters and five AI kernel foundations chapters are available in this course release. Future roadmap parts are planned, not active. If using an older saved course, open App status and offline access to check for an update; apply the downloaded update or reload online without deleting your saved work.</p>
+    <details class="course-context"><summary>How a CPU launches GPU work — optional overview</summary>${homeArchitecture('python')}</details>
+    <p class="credit"><a href="#gpu">Appendix A · Native notebook setup, debugging and profiling</a></p>
     <p class="credit"><a href="#compiler">Optional GPU lab · What happens at the first launch?</a></p>
     <p class="credit">Inspired by the predict, run, and explain activities in <a href="https://snowch.github.io/cuda-cpp-lab/v2/">CUDA C++ Lab</a>.</p>
   </div>`;
+  updateCourseProgress();
 }
 
 function showGpu() {
@@ -1025,7 +1007,12 @@ function route(moveFocus = false) {
     window.scrollTo(0, 0);
     main.focus({ preventScroll: true });
   }
-  if(section)requestAnimationFrame(()=>document.getElementById(section)?.scrollIntoView({block:"start"}));
+  if(section)requestAnimationFrame(()=>{
+    const target=document.getElementById(section);
+    const heading=target?.matches('h2,h3')?target:target?.querySelector('h2,h3');
+    heading?.focus({preventScroll:true});
+    (heading??target)?.scrollIntoView({block:"start"});
+  });
 }
 
 document.querySelector(".skip-link").addEventListener("click", (event) => {

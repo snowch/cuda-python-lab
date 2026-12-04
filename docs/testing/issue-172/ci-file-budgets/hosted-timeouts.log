@@ -1,0 +1,11 @@
+build	Run npm test	2026-12-04T17:04:32.5108806Z not ok 20 - tests/distributed-ui.test.mjs
+build	Run npm test	2026-12-04T17:04:32.5109939Z   duration_ms: 180019.567404
+build	Run npm test	2026-12-04T17:04:32.5113615Z   error: 'test timed out after 180000ms'
+build	Run npm test	2026-12-04T17:16:46.5584861Z not ok 36 - tests/learner-work.test.mjs
+build	Run npm test	2026-12-04T17:16:46.5612837Z   duration_ms: 180000.894029
+build	Run npm test	2026-12-04T17:16:46.5689114Z   error: 'test timed out after 180000ms'
+build	Run npm test	2026-12-04T17:32:13.6900776Z # tests 218
+build	Run npm test	2026-12-04T17:32:13.6901351Z # pass 216
+build	Run npm test	2026-12-04T17:32:13.6901538Z # fail 0
+build	Run npm test	2026-12-04T17:32:13.6901737Z # cancelled 2
+build	Run npm test	2026-12-04T17:32:13.6902299Z # skipped 0

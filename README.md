@@ -1,6 +1,6 @@
 # CUDA Python Lab
 
-Learn GPU programming through seventeen core labs and thirty-two follow-on mastery, architecture, performance, AI kernel foundations, advanced performance, AI inference and Jetson chapters. In supported executable labs, edit the complete CUDA Python program and run it with GPGPU-Sim in the browser or study an optional NVIDIA GPU notebook. Clearly labelled calculated-only chapters separate numerical models from actual execution. The course follows the predict, run, and explain format of [CUDA C++ Lab](https://snowch.github.io/cuda-cpp-lab/v2/).
+Learn to write and debug CUDA Python kernels, reason about GPU performance, and design AI, embedded and multi-GPU workloads across 53 lessons. The course combines supported complete programs running in GPGPU-Sim in the browser with clearly labelled calculated models. Optional native investigations require compatible NVIDIA hardware. Start with Python functions, loops and array indexing. The course follows the predict, run, and explain format of [CUDA C++ Lab](https://snowch.github.io/cuda-cpp-lab/v2/).
 
 ## Take the course
 
@@ -11,24 +11,21 @@ Learn GPU programming through seventeen core labs and thirty-two follow-on maste
 
 Choose **Export .py** in **Editor tools** to run the complete program directly with Python. Use Python 3.12, an NVIDIA GPU with compute capability 7.0 or later and a CUDA 12-compatible driver, and the dependencies in [requirements.txt](src/gpu/requirements.txt).
 
-| Module | Labs |
-| --- | --- |
-| CUDA foundations | First kernel, bounds checks, grid-stride loops |
-| Memory and execution | Host/device transfers, coalescing, warp divergence |
-| Parallel patterns | Block reduction, atomic histogram, block scan |
-| Reusing data and computing probabilities | Tiled transpose, tiled matrix multiplication, stable softmax |
-| Design, debug, and tune kernels | Gather, shared-memory stencil, float32 rounding, synchronization debugging, fusion |
-| Mastery labs | Rectangular and adversarial output, volume, scatter, block choice, hierarchical reduction, stable compaction |
-| Architecture foundations | Warp eligibility, cache reuse, mixed precision |
-| Performance foundations | Registers, warp primitives, streams, benchmarking (calculated), roofline |
-| AI kernel foundations | MMA scalar reference, GEMM reuse, attention (calculated only), KV cache (calculated only), stable token routing |
-| Advanced performance engineering | Instruction dependencies (scalar reference), atomic publication (calculated only), buffer lifetimes (sequential reuse), graph replay (calculated only) |
-| AI inference engineering | Quantisation, inference accounting, expert combine, inference capstone |
-| Part 4 — Jetson embedded GPU computing | Integrated GPU memory, power and sustained throughput, edge inference budget, embedded engineering capstone (all calculated only) |
+| Learning part | Lessons | Topics |
+| --- | --- | --- |
+| 1. CUDA programming | 1–24 (24) | CUDA foundations, memory and execution, parallel patterns, reuse and probabilities, design/debug/tune, mastery labs |
+| 2. GPU architecture and performance | 25–32 (8) | Architecture foundations, performance foundations |
+| 3. Advanced GPU and AI engineering | 33–45 (13) | AI kernel foundations, advanced performance engineering, AI inference engineering |
+| 4. Embedded GPU computing | 46–49 (4) | Jetson: integrated memory, power and sustained throughput, edge inference and embedded engineering capstone |
+| 5. Distributed GPU computing | 50–53 (4) | Partition ownership, directed topology, collectives and distributed performance |
+
+The [course outline](https://snowch.github.io/cuda-python-lab/#course) offers **Start learning**, **Continue learning** at the first lesson not marked complete, or **Review contents** after all lessons are marked complete. Completion records reading/progress, not assessment success. The learning-part numbers describe the 53-lesson sequence, not the earlier native hardware roadmap phases.
 
 The attention and KV models use independently checked calculations and challenges. Their browser CUDA attempts returned incorrect results, so these routes have no Run or Console. Optional complete GPU reference source is unverified on native hardware. Simulator investigation is deferred under [#152](https://github.com/snowch/cuda-python-lab/issues/152).
 
-The four Jetson chapters use hypothetical inputs and independent numerical challenges, not GPU traces, telemetry or measured performance. The [chapter prerequisites and versioned reference map](docs/curriculum-expansion/jetson-batch-9/README.md) documents the accepted models. Native Jetson capability and measurements remain a separate [physical-device evidence gate (#107)](https://github.com/snowch/cuda-python-lab/issues/107).
+The four Jetson lessons use hypothetical inputs and independent numerical challenges, not GPU traces, telemetry or measured performance. The [chapter prerequisites and versioned reference map](docs/curriculum-expansion/jetson-batch-9/README.md) documents the accepted models. Native Jetson capability and measurements remain a separate [physical-device evidence gate (#107)](https://github.com/snowch/cuda-python-lab/issues/107).
+
+The four distributed lessons also use calculated models, not native multi-GPU execution, measured communication or performance.
 
 The first lesson has a self-paced host/device trace and text walkthrough. In vector addition, select a thread or element, edit the launch and use a sentinel to identify a missing write. Diagrams and the remaining captioned walkthroughs show how the programs use threads, blocks, warps, and GPU memory. Appendix A includes an occupancy worksheet and [GPU investigations](src/gpu/INVESTIGATIONS.md) with Compute Sanitizer, profiling, and a fusion capstone.
 

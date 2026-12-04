@@ -156,28 +156,28 @@ function assertFlow(g,width){
 const ready=page=>page.getByRole('textbox',{name:'Python program source'}).waitFor();
 const firstLesson=async(page,base)=>{await page.goto(base+'#lesson/first-value');await page.getByRole('heading',{name:'Write your first GPU value',exact:true}).waitFor();await ready(page);};
 const saved=page=>page.locator('#work-status').filter({hasText:'Learner work saved'}).waitFor();
-async function choose(page,slug){const f=masteryLessons[slug];await page.locator('#course-nav > summary').click();const link=page.locator('#mastery-contents-jump');await link.waitFor({state:'visible'});await link.focus();await page.keyboard.press('Enter');await page.waitForFunction(()=>document.activeElement?.id==='contents-mastery-title');await page.locator('#contents-mastery a[href="#lesson/'+slug+'"]').click();await page.getByRole('heading',{name:f.title,exact:true}).waitFor();await ready(page);}
+async function choose(page,slug){const f=masteryLessons[slug];await page.locator('#course-nav > summary').click();const link=page.locator('#part-programming-contents-jump');await link.waitFor({state:'visible'});await link.focus();await page.keyboard.press('Enter');await page.waitForFunction(()=>document.activeElement?.id==='contents-part-programming-title');await page.locator('#contents-mastery a[href="#lesson/'+slug+'"]').click();await page.getByRole('heading',{name:f.title,exact:true}).waitFor();await ready(page);}
 
 test('Contents gives direct touch and keyboard access to all seven active labs, and models retain compact flow', {timeout:180000}, async t=>{
  const base=await serveBuild(t),browser=await launchChromium(t),geometry=[],nav=[];
  for(const width of widths)for(const theme of themes){
    const page=await browser.newPage({viewport:{width,height:900},hasTouch:true,colorScheme:theme,reducedMotion:'reduce'}),id=n=>page.locator('#'+n),errors=[];
    page.on('pageerror',e=>errors.push(e.message));
-   await page.goto(base+'#course');await id('mastery-outline-jump').waitFor();
-   await capture(page,`${width}-${theme}-outline-jump`,'#mastery-outline-jump');
-   await id('mastery-outline-jump').tap();
-   assert.equal(await page.locator('.course-module').filter({has:page.getByRole('heading',{name:'Part 1 — Mastery labs',exact:true})}).locator('[data-progress-lesson]').count(),7);
-   await capture(page,`${width}-${theme}-outline-mastery`,'.course-module:has(h2:text-is("Part 1 — Mastery labs")) h2');
+   await page.goto(base+'#course');await id('part-programming-outline-jump').waitFor();
+   await capture(page,`${width}-${theme}-outline-jump`,'#part-programming-outline-jump');
+   await id('part-programming-outline-jump').tap();
+   assert.equal(await page.locator('.course-module').filter({has:page.getByRole('heading',{name:'Mastery labs',exact:true})}).locator('[data-progress-lesson]').count(),7);
+   await capture(page,`${width}-${theme}-outline-mastery`,'.course-module:has(h3:text-is("Mastery labs")) h3');
    await firstLesson(page,base);
    if([390,820].includes(width))await capture(page,`${width}-${theme}-first-value`,'#run');
    for(const slug of masteryModule.lessons){
      await firstLesson(page,base);
      await page.locator('#course-nav > summary').tap();
-     const jump=id('mastery-contents-jump');
+     const jump=id('part-programming-contents-jump');
      await jump.waitFor({state:'visible'});
-     assert.match(await jump.innerText(),/7 active/);
+     assert.match(await jump.innerText(),/24 lessons/);
      await jump.focus();await page.keyboard.press('Enter');
-     await page.waitForFunction(()=>document.activeElement?.id==='contents-mastery-title');
+     await page.waitForFunction(()=>document.activeElement?.id==='contents-part-programming-title');
      assert.equal(await id('contents-mastery').locator('.lesson-link').count(),7);
      if(slug===masteryModule.lessons[0])await capture(page,`${width}-${theme}-contents-mastery`,'#contents-mastery-title');
      const link=id('contents-mastery').locator('a[href="#lesson/'+slug+'"]');
