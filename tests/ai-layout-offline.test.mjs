@@ -26,15 +26,15 @@ test('AI five-chapter actual integrated responsive journeys, model checks and ga
   const page=await browser.newPage({viewport:{width,height:900},hasTouch:true,colorScheme:theme,reducedMotion:'reduce'}),id=n=>page.locator('#'+n);
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
-  await page.goto(base+'#course');await id('ai-outline-jump').waitFor();await id('ai-outline-jump').tap();
+  await page.goto(base+'#course');await id('part-advanced-ai-outline-jump').waitFor();await id('part-advanced-ai-outline-jump').tap();
   assert.equal(await page.locator('.course-module').filter({has:page.getByRole('heading',{name:aiModule.title,exact:true})}).locator('[data-progress-lesson]').count(),5);
   if([390,820].includes(width)){await page.goto(base+'#lesson/first-value');await page.locator('#walkthrough').waitFor();await shot(page,width+'-'+theme+'-lesson1','#walkthrough');}
   for(const slug of aiModule.lessons){
    // Direct contents navigation using keyboard and touch; each lesson uses same page.
    await page.goto(base+'#lesson/first-value');await page.getByRole('textbox',{name:'Python program source'}).waitFor();
-   await page.locator('#course-nav > summary').tap();await id('ai-contents-jump').waitFor({state:'visible'});
-   await id('ai-contents-jump').focus();await page.keyboard.press('Enter');
-   await page.waitForFunction(()=>document.activeElement?.id==='contents-ai-title');
+   await page.locator('#course-nav > summary').tap();await id('part-advanced-ai-contents-jump').waitFor({state:'visible'});
+   await id('part-advanced-ai-contents-jump').focus();await page.keyboard.press('Enter');
+   await page.waitForFunction(()=>document.activeElement?.id==='contents-part-advanced-ai-title');
    assert.equal(await id('lesson-nav').locator('.lesson-link').count(),53);
    assert.equal(await id('contents-ai').locator('.lesson-link').count(),5);
    await id('contents-ai').locator('a[href="#lesson/'+slug+'"]').tap();await ready(page,slug);

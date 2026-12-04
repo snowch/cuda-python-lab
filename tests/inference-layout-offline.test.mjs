@@ -24,12 +24,12 @@ test('32 production inference model journeys with prediction gating, exact sourc
  for(const width of [320,390,820,1440])for(const theme of ['light','dark']){
   const page=await browser.newPage({viewport:{width,height:900},hasTouch:true,colorScheme:theme,reducedMotion:'reduce'}),id=n=>page.locator('#'+n),errors=[];
   page.on('pageerror',e=>errors.push(e.message));await page.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
-  await page.goto(base+'#course');await id('inference-outline-jump').tap();await page.goto(base+'#lesson/first-value');await page.getByRole('textbox',{name:'Python program source'}).waitFor();
+  await page.goto(base+'#course');await id('part-advanced-ai-outline-jump').tap();await page.goto(base+'#lesson/first-value');await page.getByRole('textbox',{name:'Python program source'}).waitFor();
   if([390,820].includes(width)){await id('walkthrough').scrollIntoViewIfNeeded();await shot(page,`${width}-${theme}-lesson1`);}
   for(const [i,slug] of inferenceModule.lessons.entries()){
    await page.goto(base+'#lesson/first-value');await page.getByRole('textbox',{name:'Python program source'}).waitFor();
-   await page.locator('#course-nav > summary').tap();await id('inference-contents-jump').waitFor({state:'visible'});
-   await id('inference-contents-jump').focus();await page.keyboard.press('Enter');await page.waitForFunction(()=>document.activeElement?.id==='contents-inference-title');
+   await page.locator('#course-nav > summary').tap();await id('part-advanced-ai-contents-jump').waitFor({state:'visible'});
+   await id('part-advanced-ai-contents-jump').focus();await page.keyboard.press('Enter');await page.waitForFunction(()=>document.activeElement?.id==='contents-part-advanced-ai-title');
    assert.equal(await id('lesson-nav').locator('.lesson-link').count(),53);
    await id('contents-inference').locator('a[href="#lesson/'+slug+'"]').tap();await ready(page,slug);
    const model=id('architecture-model'),next=model.getByRole('button',{name:'Next',exact:true}),reset=model.getByRole('button',{name:'Reset',exact:true}),status=model.locator(':scope > p[role="status"]'),summary=model.locator('[data-model-summary]'),input=model.locator('input[type="text"]'),scalar=model.locator('[data-scalar-source]'),lab=keys[i],l=inferenceLessons[slug],scenarios=[];let held=0;

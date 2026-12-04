@@ -13,9 +13,9 @@ const ready=(page,slug)=>slug==='mastery-benchmark'?page.locator('#architecture-
 async function choose(page,base,slug){
  await page.goto(base+'#lesson/first-value');await ready(page);
  const id=n=>page.locator('#'+n);
- await page.locator('#course-nav > summary').tap();await id('performance-contents-jump').waitFor({state:'visible'});
- await id('performance-contents-jump').focus();await page.keyboard.press('Enter');
- await page.waitForFunction(()=>document.activeElement?.id==='contents-performance-title');
+ await page.locator('#course-nav > summary').tap();await id('part-architecture-performance-contents-jump').waitFor({state:'visible'});
+ await id('part-architecture-performance-contents-jump').focus();await page.keyboard.press('Enter');
+ await page.waitForFunction(()=>document.activeElement?.id==='contents-part-architecture-performance-title');
  assert.equal(await id('contents-performance').locator('.lesson-link').count(),5);
  assert.equal(await id('contents-architecture').locator('.lesson-link').count(),3);
  assert.equal(await id('contents-mastery').locator('.lesson-link').count(),7);
@@ -27,9 +27,9 @@ test('Integrated performance models, ten existing practice links, task jumps and
  for(const width of [320,390,820,1440])for(const theme of ['light','dark']){
    const page=await browser.newPage({viewport:{width,height:900},hasTouch:true,colorScheme:theme,reducedMotion:'reduce'}),id=n=>page.locator('#'+n);
    const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
-   await page.goto(base+'#course');await id('performance-outline-jump').waitFor();await id('performance-outline-jump').tap();
+   await page.goto(base+'#course');await id('part-architecture-performance-outline-jump').waitFor();await id('part-architecture-performance-outline-jump').tap();
    assert.equal(await page.locator('.course-module').filter({has:page.getByRole('heading',{name:performanceModule.title,exact:true})}).locator('[data-progress-lesson]').count(),5);
-   await shot(page,width+'-'+theme+'-outline','.course-module:has(h2:text-is("Part 1 — Performance foundations"))');
+   await shot(page,width+'-'+theme+'-outline','.course-module:has(h3:text-is("Performance foundations"))');
    if([390,820].includes(width)){await page.goto(base+'#lesson/first-value');await ready(page);await shot(page,width+'-'+theme+'-lesson1','#run');}
    for(const slug of performanceModule.lessons){
      await choose(page,base,slug);await page.evaluate(()=>scrollTo(0,0));

@@ -938,3 +938,37 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
 .jetson-model input[type="text"] { color:var(--ink); background:var(--paper); border:1px solid var(--ink); border-radius:.3rem; padding:.35rem .5rem; }
 .jetson-model > a { margin-right: .6rem; }
 .jetson-model > .prediction { margin-top:1rem; }
+
+/* Course outline: one compact, ordered route into the five learning parts. */
+.course-intro{max-width:76ch;margin-bottom:1.25rem}
+.course-intro h1{margin-bottom:.6rem}
+.course-intro .lead{margin-bottom:.65rem}
+.course-eyebrow{margin-bottom:.4rem;color:var(--accent);font-weight:650}
+.course-entry{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1rem;margin-top:1rem}
+.course-entry .button{min-height:44px}
+.course-entry p{margin:0;color:var(--muted);font-size:.88rem}
+.course-parts ol,.course-part-list{list-style:none;padding:0;margin:0;display:grid;gap:.35rem}
+.course-parts{margin-bottom:2rem}
+.course-part-link{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;align-items:center;gap:.6rem;min-height:44px;padding:.55rem .7rem;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--ink);background:var(--paper)}
+.course-part-link:hover{border-color:var(--accent);background:var(--accent-soft)}
+.part-number{color:var(--accent);font-weight:650;text-align:center}
+.part-link-title{font-weight:650;overflow-wrap:anywhere}
+.part-count,.section-count{color:var(--muted);font-size:.83rem;font-weight:400}
+.course-part{margin:0 0 2.2rem;padding:1rem 0 0;border-top:1px solid var(--line)}
+.course-part h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:.45rem}
+.part-description{color:var(--muted);margin-bottom:1rem}
+.course-module h3{font-size:1.12rem;margin-bottom:.35rem}
+.course-module a[data-progress-lesson]{display:inline-flex;align-items:center;min-height:44px}
+.course-context summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+.course-context .home-architecture{max-width:480px;margin-top:.75rem}
+.course-part-list{margin:0 0 1rem}
+#course-progress-label{font-size:.88rem;color:var(--muted);margin-bottom:.35rem}
+#lesson-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nav-group h2{font-size:1rem;color:var(--ink);margin-bottom:.5rem}
+.nav-topic h3{font-size:.86rem;color:var(--muted);margin:.65rem 0 .2rem}
+@media(min-width:820px){.course-parts ol,.course-part-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){#lesson-nav{grid-template-columns:minmax(0,1fr)}.course-part-link{grid-template-columns:1.45rem minmax(0,1fr) auto;gap:.4rem;padding:.5rem}.part-count{font-size:.76rem}}
+
+.course-parts li,.course-part-list li{min-width:0}
+.course-parts .course-part-link,.course-part-list .course-part-link{height:100%}
+@media(max-width:500px){.course-intro .lead,.course-intro>p:not(.course-eyebrow){line-height:1.45;font-size:.96rem}.course-entry{margin-top:.7rem}.course-intro h1{font-size:2rem}}
