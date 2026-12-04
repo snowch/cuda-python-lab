@@ -97,6 +97,9 @@ test('real tiny functional runs and exact source/case/run identity, including cu
   const unseen=starter.replace('kernel[2, 2]','kernel[1, 1]');
   await edit(unseen);await get('prediction-prompt').filter({hasText:'1 block × 1 thread'}).waitFor();
   await execute([launchRecord(1,'kernel',1,1)],'out = [11.0, 0.0, 0.0]',unseen);
+  assert.match(await get('observed-launch-list').innerText(),/1 logical thread\./);
+  assert.match(await get('observed-launch-comparison').innerText(),/1 block × 1 thread per block = 1 logical thread\./);
+  assert.doesNotMatch(await panel.innerText(),/1 logical threads|1 threads per block/);
   assert.match(await get('debug-status').innerText(),/First disagreement: out\[1\] = 0, expected 22/);
   assert.match(await get('debug-coverage').innerText(),/out\[1\], out\[2\]/);
   await get('map-array').locator('[data-index="1"]').press('Enter');

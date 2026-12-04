@@ -17,7 +17,7 @@ export function firstValuePrediction(program) {
   if (program.store === 42 && !program.printed && program.host === 0) {
     return 'In the starter, the host starts at 0 and the kernel stores 42. What will each array contain after copy-back: out_host, out and result? What would change if the kernel stored 73?';
   }
-  return `In the open program, the host starts at ${program.host} and the kernel stores ${program.store}. What will out_host, out and result contain after copy-back?`;
+  return `In the open program, the host starts at ${program.host} and the kernel stores ${program.store}. What will out_host, out and result contain after copy-back? ${program.printed?'Predict both printed arrays in order: the copied result, then the original host array.':'Predict the printed result.'}`;
 }
 
 const launch = ['    kernel[1, 1](out)'];

@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: first-value notebook predicts the actual recognized program, or leaves custom Python uninferred
+ok 1 - first-value notebook predicts the actual recognized program, or leaves custom Python uninferred
+  ---
+  duration_ms: 4.954332
+  type: 'test'
+  ...
+# Subtest: eight advanced and inference lessons teach visible notation, units and setup before model questions
+not ok 2 - eight advanced and inference lessons teach visible notation, units and setup before model questions
+  ---
+  duration_ms: 8413.194799
+  type: 'test'
+  location: '/workspace/impl-quality/tests/residual-quality.test.mjs:95:1'
+  failureType: 'testCodeFailure'
+  error: 'Please use browser.newContext()'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    _BrowserContext.newPage (/workspace/impl-quality/node_modules/playwright-core/lib/coreBundle.js:64528:17)
+    TestContext.<anonymous> (file:///workspace/impl-quality/tests/residual-quality.test.mjs:180:51)
+    runNextTicks (node:internal/process/task_queues:64:5)
+    process.processImmediate (node:internal/timers:452:9)
+    process.callbackTrampoline (node:internal/async_hooks:130:17)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Browser: 159.0.8154.6
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8997.717255

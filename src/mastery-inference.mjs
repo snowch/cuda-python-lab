@@ -35,6 +35,9 @@ export function mountInferenceModel(slug,root){
  assumptions.className='advanced-assumptions';
  assumptionsHeading.textContent='Model assumptions and vocabulary';
  assumptions.append(assumptionsHeading,intro,domain);
+ const choices=root.querySelector('[aria-label="Model case"]');
+ // Read the model's notation, units and rules before choosing or answering a case.
+ root.insertBefore(assumptions,choices);
  const code=root.querySelector('pre[data-scalar-source]')?.parentElement;
  if(code){
   code.querySelector('h3').textContent='Complete scalar source (reference)';
@@ -42,13 +45,17 @@ export function mountInferenceModel(slug,root){
   // question supplies the necessary values; the editable program is below.
   root.append(code);
  }
- if(code)root.insertBefore(assumptions,code);else root.append(assumptions);
  heading.textContent='Calculated model — not a GPU trace';
  provenance.textContent=s.kernel?'The model is calculated. The exact scalar program in the workbench below produces separate actual output and emitted PTX.':'Calculated / CPU reference only; no Run or hardware measurement.';
  for(const b of root.querySelectorAll('button'))b.classList.add('button');
- root.querySelector('[aria-label="Model case"]').classList.add('architecture-model-choices');
+ choices.classList.add('architecture-model-choices');
  root.querySelector('[aria-label="Model steps"]').classList.add('architecture-model-steps');
- const buttons=[...root.querySelectorAll('[aria-label="Model case"] button')];
+ const answer=root.querySelector('input[type="text"]');
+ const scope=root.ownerDocument.createElement('p');
+ scope.id='inference-answer-scope';scope.className='editor-note';
+ scope.textContent='Model answers reset when you change model cases or reload. '+(s.kernel?'The separate Python experiment prediction is saved for its selected starter case.':'Save your explanation in the notes below.');
+ answer.setAttribute('aria-describedby',scope.id);answer.closest('label').after(scope);
+ const buttons=[...choices.querySelectorAll('button')];
  return fixture=>{
   if(s.kernel&&fixture.id!=='held-out'){
    const i=chapters[s.lab].scenarios.findIndex(sc=>sc.scalarFixture===fixture.id);

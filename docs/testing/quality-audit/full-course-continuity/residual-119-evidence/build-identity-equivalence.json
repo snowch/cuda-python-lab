@@ -1,0 +1,29 @@
+{
+  "renderedId": "bc8659b668a1a0f5a93b82fb06f2b27ebfec05da2e1e9749b0417d3b978cea49",
+  "renderedCommit": null,
+  "cleanId": "bfd15ebb50a39843d49162cf75d3872428a9c9c6a913898823b611af928d25f2",
+  "cleanCommit": "e45567bebcf0233b63af64d4cc00e1bab34d1f52",
+  "matchingFiles": 248,
+  "changedFiles": {
+    "editor.LICENSE.txt": {
+      "rendered": [
+        22121,
+        "0c27eaa19aec717ae662e92c12183ef8bcfb51b63af7a8a2ddbb74de536cc4a9"
+      ],
+      "clean": [
+        21760,
+        "aecc7ebb8a5aa858dbebf68f31c5af1c4fae2cd489b4fd576beb29dfe227833d"
+      ]
+    },
+    "index.html": {
+      "rendered": [
+        6561,
+        "a12fd7132c9598b08192363bfd3fa8d13aaf07f66bf8ec2eb8e7d0f9d70eda67"
+      ],
+      "clean": [
+        6676,
+        "f9653601b72721091a97cd843adfaa74fad8cdbb7a4856f9c139533f3f1f9e53"
+      ]
+    }
+  }
+}
