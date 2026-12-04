@@ -1291,8 +1291,8 @@
     }
   ],
   "count": 207,
-  "ui": "not executed",
+  "ui": "A: 32 distinct diagnostic journeys at authorized head; original harness exit 1. See execution-evidence.json for historical harness blob and corrected test identity; corrected full run pending.",
   "native": "not executed",
   "oracleBlob": "88fad7f8a35f616105cb0a1caf948d3d7b8d596d",
-  "browserTestBlob": "cbefe3af51483a3997b97dccc2a7bfd37ba4e63a"
+  "browserTestBlob": "469449da54f3fd679d82da746367d60bfd5fd7c2"
 }
