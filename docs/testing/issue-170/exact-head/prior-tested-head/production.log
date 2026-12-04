@@ -1,0 +1,17 @@
+✔ A170 production: complete 32-journey process-isolated matrix (164350.450982ms)
+ℹ 320-light: 4 journeys passed
+ℹ 320-dark: 4 journeys passed
+ℹ 390-light: 4 journeys passed
+ℹ 390-dark: 4 journeys passed
+ℹ 820-light: 4 journeys passed
+ℹ 820-dark: 4 journeys passed
+ℹ 1440-light: 4 journeys passed
+ℹ 1440-dark: 4 journeys passed
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 164433.255745

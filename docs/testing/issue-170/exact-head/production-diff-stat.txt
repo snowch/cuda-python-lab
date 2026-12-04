@@ -1,0 +1,40 @@
+ .../distributed-batch-10/README.md                 |  28 ++
+ .../distributed-batch-10/chapters.mjs              |  43 ++
+ .../distributed-batch-10/collectives.mjs           |   2 +-
+ .../distributed-batch-10/model-ui-worker.mjs       |   7 +-
+ .../distributed-batch-10/model-ui.test.mjs         |   4 +-
+ .../distributed-batch-10/oracle-checks.mjs         |   7 +
+ .../distributed-batch-10/partition.mjs             |  14 +
+ .../distributed-batch-10/topology.mjs              |   2 +-
+ .../distributed-batch-10/visual-test-helper.mjs    |  32 ++
+ docs/testing/issue-170/smoke/SHA256SUMS            |   7 +
+ docs/testing/issue-170/smoke/after.jpg             | Bin 0 -> 403230 bytes
+ docs/testing/issue-170/smoke/before.jpg            | Bin 0 -> 84104 bytes
+ docs/testing/issue-170/smoke/events.jsonl          | 504 +++++++++++++++++++++
+ docs/testing/issue-170/smoke/final.json            |  22 +
+ docs/testing/issue-170/smoke/run.exit              |   1 +
+ docs/testing/issue-170/smoke/run.log               |   1 +
+ docs/testing/issue-170/smoke/smoke.mjs             |   8 +
+ package.json                                       |   2 +-
+ scripts/build.mjs                                  |  10 +-
+ src/app.mjs                                        |  32 +-
+ src/distributed-collectives.mjs                    |   1 +
+ src/distributed-model.mjs                          |   1 +
+ src/distributed-partition.mjs                      |   1 +
+ src/distributed-scaling.mjs                        |   1 +
+ src/distributed-topology.mjs                       |   1 +
+ src/index.html                                     |   2 +-
+ src/mastery-distributed.mjs                        |  41 ++
+ src/mastery.mjs                                    |   3 +-
+ tests/advanced-layout-offline.test.mjs             |   2 +-
+ tests/ai-layout-offline.test.mjs                   |   2 +-
+ tests/browser.test.mjs                             |   4 +-
+ tests/distributed-integration.test.mjs             |  21 +
+ tests/distributed-ui-worker.mjs                    |  59 +++
+ tests/distributed-ui.test.mjs                      |  62 +++
+ tests/distributed-upgrade-evidence.mjs             | 100 ++++
+ tests/inference-layout-offline.test.mjs            |   2 +-
+ tests/jetson-offline.test.mjs                      |  22 +-
+ tests/jetson-ui-worker.mjs                         |   2 +-
+ tests/shared-style.test.mjs                        |   4 +-
+ 39 files changed, 1014 insertions(+), 43 deletions(-)

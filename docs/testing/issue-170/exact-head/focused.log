@@ -1,0 +1,21 @@
+✔ Jetson catalog and offline manifest retain accepted source and calculated-only capability (17.81583ms)
+✔ 53 routes offline with per-case Jetson and distributed notes, completion and export (13019.211566ms)
+ℹ Browser: 156.0.8078.79
+✔ Jetson and distributed reflow at 200% zoom-equivalent 720 CSS px, both themes (2206.310507ms)
+ℹ Browser: 156.0.8078.79
+✔ Jetson prerequisite, chapter sequence and browser history links preserve saved notes (1171.207423ms)
+ℹ Browser: 156.0.8078.79
+✔ the bare homepage orients visitors and the start link preserves saved lesson work (1233.428956ms)
+ℹ Browser: 156.0.8078.79
+✔ all lesson topic references and shared ending components are present (7317.035484ms)
+ℹ Browser: 156.0.8078.79
+✔ completion survives stale snapshots and concurrent edits in another tab (6576.684504ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 32180.368354

@@ -1,0 +1,16 @@
+Fri Dec  4 13:38:17 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          32G  1.8G   29G   6% /
+               total        used        free      shared  buff/cache   available
+Mem:            17Gi       782Mi        16Gi       220Ki       843Mi        16Gi
+Swap:             0B          0B          0B
+      1 R
+      5 S
+      1 STAT
+     41 Sl
+      8 Ss
+     18 Ssl
+     92 Z
+     16 Zs
+179
+max

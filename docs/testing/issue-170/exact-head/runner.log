@@ -1,0 +1,19 @@
+
+> cuda-python-lab@0.1.0 test:runner
+> npm run build && node --test tests/runner.test.mjs
+
+
+> cuda-python-lab@0.1.0 build
+> node scripts/build.mjs
+
+Built 17 core lessons and 7 independent practice labs and 3 architecture chapters and 5 performance chapters and 5 AI chapters and 4 advanced chapters and 4 inference chapters in /workspace/cuda-python-lab/dist/
+✔ Numba compiles the edited kernel and the browser runs the program in GPGPU-Sim (41578.196259ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41827.391543
