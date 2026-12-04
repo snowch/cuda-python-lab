@@ -91,19 +91,10 @@ test("isolated model component keyboard, touch and responsive layouts",{timeout:
         if(lab==="attention"||lab==="kv-cache")assert.match(await page.locator("#model").textContent(),/Separate conceptual (exercise|layout), not the (held-out CUDA program|CUDA fixture)/);
         assert.match(await page.getByRole("status").textContent(),/^Before first step/);
         if(lab==="attention"||lab==="kv-cache"){
-          assert.match(await page.locator("#model").textContent(),/browser CUDA execution is unavailable/);
+          // This standalone page mounts only the calculated model; it never claims a CUDA run.
           assert.equal(await page.getByRole("button",{name:"Run",exact:true}).count(),0);
           assert.equal(await page.locator("#run-output, #run-status, textarea").count(),0);
-          assert.equal(await page.getByText("Optional unverified GPU reference source",{exact:true}).count(),1);
           assert.equal(await next.isDisabled(),true);
-          const disclosure=page.getByText("Optional unverified GPU reference source",{exact:true});
-          await disclosure.tap();
-          await page.getByText("Held-out learner source",{exact:true}).tap();
-          assert.match(await page.locator("pre").last().textContent(),/    pass\n/);
-          const referenceGeometry=await measureTargets(page);
-          assert.ok(referenceGeometry.targets.filter(t=>t.name.startsWith("SUMMARY:")).length===3,JSON.stringify(referenceGeometry));
-          records.push({lab,case:"reference-open",width,theme,geometry:referenceGeometry});
-          await disclosure.tap();
           const input=page.getByRole("textbox",{name:lab==="attention"?/Predicted final output/:/KV head, logical bytes/});
           assert.equal(await input.isEnabled(),true);
           assert.equal(await page.getByRole("button",{name:"Check answer"}).isEnabled(),true);

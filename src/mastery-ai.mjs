@@ -18,12 +18,14 @@ export const isAI=slug=>Object.hasOwn(aiContent,slug);
 export const isAICalculated=slug=>isInference(slug)?isInferenceCalculated(slug):isAdvanced(slug)?isAdvancedCalculated(slug):isAI(slug)&&capability[aiContent[slug].lab]==='calculated-only';
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 export const aiArrays=slug=>slug==='mastery-routing'?['out','counts','starts']:['out'];
-export const aiMatrix=slug=>slug==='mastery-mma'||slug==='mastery-gemm'||slug==='mastery-buffer-lifetimes';
+export const aiMatrix=slug=>slug==='mastery-mma'||slug==='mastery-gemm'||slug==='mastery-attention'||slug==='mastery-kv-cache'||slug==='mastery-buffer-lifetimes';
 const canonical=f=>program({...f,counterexample:false});
 const one=(kernel,blocks)=>({kernel,grid:[blocks,1,1],block:[8,1,1]});
 export function aiLaunches(f){
  if(f.lab==='mma')return [one('mma_scalar',Math.ceil(f.a.length*f.b[0].length/8))];
  if(f.lab==='gemm')return [one('gemm',Math.ceil(f.a.length*(f.mode==='paired'?Math.ceil(f.b[0].length/2):f.b[0].length)/8))];
+ if(f.lab==='attention')return [one('online',Math.ceil(f.q.length*(f.v[0].length+1)/8))];
+ if(f.lab==='kv-cache')return [one('decode',Math.ceil(f.qHeads*f.d/8))];
  if(f.lab==='routing')return [one('count_experts',1),one('prefix',1),one('scatter',Math.ceil(f.a.length/8))];
  throw Error('No executable AI capability');
 }
@@ -37,7 +39,7 @@ function split(s){
 const lines=s=>s.split('\n').filter(l=>l.trim()&&!l.trimStart().startsWith('#')).map(l=>l.trimEnd()).join('\n');
 export function distinctAI(f){
  const [head,body,tail]=split(canonical(f));
- const [before,after]=f.lab==='mma'?['acc','total']:f.lab==='gemm'?(f.mode==='paired'?['av','cached']:['acc','total']):['slot','destination'];
+ const [before,after]=f.lab==='mma'?['acc','total']:f.lab==='gemm'?(f.mode==='paired'?['av','cached']:['acc','total']):['attention','kv-cache'].includes(f.lab)?['denom','total']:['slot','destination'];
  return head+body.replace(new RegExp('\\b'+before+'\\b','g'),after)+tail;
 }
 function bodyMatches(a,b){return a[0]===b[0]&&a[2]===b[2]&&lines(a[1])===lines(b[1]);}
@@ -66,6 +68,10 @@ export function compareAI(fields,oracle,slug){
   const shape=name==='out'?'shape':name+'_shape',dtype=name==='out'?'dtype':name+'_dtype';
   if(!same(fields[shape],oracle[shape])||fields[dtype]!==oracle[dtype])return name+' shape or dtype differs.';
   if(!(oracle[dtype]==='int32'?same(fields[name],oracle[name]):close(fields[name],oracle[name])))return name+' values differ from the CPU reference.';
+  if(slug==='mastery-attention'&&name==='out'){
+   if(!oracle.out.every((row,i)=>fields.out[i].at(-1)===row.at(-1)))return 'Valid-row markers differ from the CPU reference.';
+   if(!oracle.out.every((row,i)=>row.at(-1)!==0||fields.out[i].every(x=>x===0)))return 'An all-masked row must contain only zeros.';
+  }
  }
  return '';
 }
@@ -119,6 +125,12 @@ export function mountAIModel(slug,root){
  if(isAdvanced(slug))return mountAdvancedModel(slug,root);
  const s=aiContent[slug];mountModel(root,s.lab);decorate(root);
  if(slug==='mastery-kv-cache')labelKV(root,slug);
+ if(['mastery-attention','mastery-kv-cache'].includes(slug)){
+   const input=root.querySelector('input[type="text"]'),scope=root.ownerDocument.createElement('p');
+   scope.id='ai-model-answer-scope';
+   scope.textContent='This calculated model answer resets on case selection or reload. Your separate program prediction is saved with its starter case.';
+   input.setAttribute('aria-describedby',scope.id);input.parentElement.after(scope);
+ }
  const buttons=[...root.querySelectorAll('[aria-label="Model case"] button')];
  if(!isAICalculated(slug)){
    for(const b of buttons)if(b.textContent==='Held out'){b.hidden=true;b.inert=true;b.disabled=true;}

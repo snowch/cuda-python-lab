@@ -13,8 +13,8 @@ const outdir = process.env.E149_EVIDENCE;
 if (!outdir) throw Error("Set E149_EVIDENCE to a new external directory");
 const records = resolve(outdir,"runs.jsonl");
 const selectedCases=[...browserCases,...probes];
-assert.equal(selectedCases.length,12);
-assert.ok(selectedCases.every(f=>["mma","gemm","routing"].includes(f.lab)));
+assert.equal(selectedCases.length,20);
+assert.ok(selectedCases.every(f=>["mma","gemm","attention","kv-cache","routing"].includes(f.lab)));
 // Keep this predicate self-contained: Playwright evaluates it in the page.
 // A repeated output is not proof of a fresh run (especially the masked case).
 function currentResult({source, previousId, caseId}) {

@@ -9,8 +9,8 @@ export const chapters={mma,gemm,attention,"kv-cache":kvCache,routing};
 export const cases=Object.entries(chapters).flatMap(([lab,c])=>c.fixtures.map(f=>({...f,lab})));
 // Explicit integration contract: pending is not accepted or executable.
 export const capability=Object.freeze({
- mma:"browser-functional",gemm:"browser-functional",attention:"calculated-only",
- "kv-cache":"calculated-only",routing:"browser-functional"
+ mma:"browser-functional",gemm:"browser-functional",attention:"browser-functional",
+ "kv-cache":"browser-functional",routing:"browser-functional"
 });
 export const browserCases=cases.filter(f=>capability[f.lab]==="browser-functional");
 export const probes=[]; // no repeat of known unsupported features, no new MMA intrinsic claim
