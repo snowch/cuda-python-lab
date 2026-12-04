@@ -15,7 +15,7 @@ export function mountModel(root,lab){
  root.replaceChildren();Object.assign(root.style,{minWidth:"0",overflowWrap:"anywhere"});
  el("h2",c.title,root);const prereqs=el("p","Prerequisites: ",root);
  c.prerequisite.forEach((p,i)=>{if(i)prereqs.append(" · ");const a=el("a",p.replace(/^mastery-/,"").replaceAll("-"," "),prereqs);a.href="#lesson/"+p;target(a);Object.assign(a.style,{display:"inline-flex",alignItems:"center"});});
- el("p",c.intro,root);el("h3","Calculated model — not a GPU trace/measurement",root);el("p",capability[lab]==="functional-pending"?"Scalar source staged separately; actual WASM acceptance pending. No GPU execution is claimed here.":"Calculated / CPU reference only; no Run or hardware measurement.",root);
+ el("p",c.intro,root);el("h3","Calculated model — not a GPU trace/measurement",root);el("p","Calculated / CPU reference only; no Run or hardware measurement.",root);
  let selected=0,step=-1,checked=false,rows=[];
  el("h3","Assumptions and units",root);el("p",c.domain,root);
  const choices=group(root,"Model case"),buttons=c.scenarios.map((s,i)=>button(choices,s.label,()=>{selected=i;reset();}));
