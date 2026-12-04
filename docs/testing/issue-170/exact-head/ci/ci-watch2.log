@@ -1,0 +1,936 @@
+Refreshing run status every 45 seconds. Press Ctrl+C to quit.
+
+* a/170-distributed-gpu Deploy CUDA Python Lab snowch/cuda-python-lab#171 · 47346162915
+Triggered via pull_request about 12 minutes ago
+
+JOBS
+* build (ID 145086453620)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci
+  ✓ Run npx playwright-core install --with-deps chromium --no-shell
+  * Run npm test
+  * Attach learner-work screenshots to the PR checks
+  * Run npm run test:runner
+  * Run npm run build
+  * Run actions/upload-pages-artifact@v3
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+✓ native-mlir in 47s (ID 145086454513)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Run actions/setup-node@v4
+  ✓ Run python -m pip install -r src/gpu/requirements.txt nbformat ipython
+  ✓ Run python tests/test_notebooks.py
+  ✓ Run python scripts/check_native.py --ptx --cpu-only
+  ✓ Post Run actions/setup-node@v4
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+native-mlir: .github#2
+
+Refreshing run status every 45 seconds. Press Ctrl+C to quit.
+
+* a/170-distributed-gpu Deploy CUDA Python Lab snowch/cuda-python-lab#171 · 47346162915
+Triggered via pull_request about 13 minutes ago
+
+JOBS
+* build (ID 145086453620)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci
+  ✓ Run npx playwright-core install --with-deps chromium --no-shell
+  * Run npm test
+  * Attach learner-work screenshots to the PR checks
+  * Run npm run test:runner
+  * Run npm run build
+  * Run actions/upload-pages-artifact@v3
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+✓ native-mlir in 47s (ID 145086454513)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Run actions/setup-node@v4
+  ✓ Run python -m pip install -r src/gpu/requirements.txt nbformat ipython
+  ✓ Run python tests/test_notebooks.py
+  ✓ Run python scripts/check_native.py --ptx --cpu-only
+  ✓ Post Run actions/setup-node@v4
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+native-mlir: .github#2
+
+Refreshing run status every 45 seconds. Press Ctrl+C to quit.
+
+* a/170-distributed-gpu Deploy CUDA Python Lab snowch/cuda-python-lab#171 · 47346162915
+Triggered via pull_request about 14 minutes ago
+
+JOBS
+* build (ID 145086453620)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci
+  ✓ Run npx playwright-core install --with-deps chromium --no-shell
+  * Run npm test
+  * Attach learner-work screenshots to the PR checks
+  * Run npm run test:runner
+  * Run npm run build
+  * Run actions/upload-pages-artifact@v3
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+✓ native-mlir in 47s (ID 145086454513)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Run actions/setup-node@v4
+  ✓ Run python -m pip install -r src/gpu/requirements.txt nbformat ipython
+  ✓ Run python tests/test_notebooks.py
+  ✓ Run python scripts/check_native.py --ptx --cpu-only
+  ✓ Post Run actions/setup-node@v4
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+native-mlir: .github#2
+
+Refreshing run status every 45 seconds. Press Ctrl+C to quit.
+
+* a/170-distributed-gpu Deploy CUDA Python Lab snowch/cuda-python-lab#171 · 47346162915
+Triggered via pull_request about 15 minutes ago
+
+JOBS
+* build (ID 145086453620)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci
+  ✓ Run npx playwright-core install --with-deps chromium --no-shell
+  * Run npm test
+  * Attach learner-work screenshots to the PR checks
+  * Run npm run test:runner
+  * Run npm run build
+  * Run actions/upload-pages-artifact@v3
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+✓ native-mlir in 47s (ID 145086454513)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Run actions/setup-node@v4
+  ✓ Run python -m pip install -r src/gpu/requirements.txt nbformat ipython
+  ✓ Run python tests/test_notebooks.py
+  ✓ Run python scripts/check_native.py --ptx --cpu-only
+  ✓ Post Run actions/setup-node@v4
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+native-mlir: .github#2
+
+Refreshing run status every 45 seconds. Press Ctrl+C to quit.
+
+* a/170-distributed-gpu Deploy CUDA Python Lab snowch/cuda-python-lab#171 · 47346162915
+Triggered via pull_request about 16 minutes ago
+
+JOBS
+* build (ID 145086453620)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci
+  ✓ Run npx playwright-core install --with-deps chromium --no-shell
+  * Run npm test
+  * Attach learner-work screenshots to the PR checks
+  * Run npm run test:runner
+  * Run npm run build
+  * Run actions/upload-pages-artifact@v3
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+✓ native-mlir in 47s (ID 145086454513)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Run actions/setup-node@v4
+  ✓ Run python -m pip install -r src/gpu/requirements.txt nbformat ipython
+  ✓ Run python tests/test_notebooks.py
+  ✓ Run python scripts/check_native.py --ptx --cpu-only
+  ✓ Post Run actions/setup-node@v4
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+native-mlir: .github#2
+
+Refreshing run status every 45 seconds. Press Ctrl+C to quit.
+
+* a/170-distributed-gpu Deploy CUDA Python Lab snowch/cuda-python-lab#171 · 47346162915
+Triggered via pull_request about 16 minutes ago
+
+JOBS
+* build (ID 145086453620)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci
+  ✓ Run npx playwright-core install --with-deps chromium --no-shell
+  * Run npm test
+  * Attach learner-work screenshots to the PR checks
+  * Run npm run test:runner
+  * Run npm run build
+  * Run actions/upload-pages-artifact@v3
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+✓ native-mlir in 47s (ID 145086454513)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Run actions/setup-node@v4
+  ✓ Run python -m pip install -r src/gpu/requirements.txt nbformat ipython
+  ✓ Run python tests/test_notebooks.py
+  ✓ Run python scripts/check_native.py --ptx --cpu-only
+  ✓ Post Run actions/setup-node@v4
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+native-mlir: .github#2
+
+Refreshing run status every 45 seconds. Press Ctrl+C to quit.
+
+* a/170-distributed-gpu Deploy CUDA Python Lab snowch/cuda-python-lab#171 · 47346162915
+Triggered via pull_request about 17 minutes ago
+
+JOBS
+* build (ID 145086453620)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci
+  ✓ Run npx playwright-core install --with-deps chromium --no-shell
+  * Run npm test
+  * Attach learner-work screenshots to the PR checks
+  * Run npm run test:runner
+  * Run npm run build
+  * Run actions/upload-pages-artifact@v3
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+✓ native-mlir in 47s (ID 145086454513)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Run actions/setup-node@v4
+  ✓ Run python -m pip install -r src/gpu/requirements.txt nbformat ipython
+  ✓ Run python tests/test_notebooks.py
+  ✓ Run python scripts/check_native.py --ptx --cpu-only
+  ✓ Post Run actions/setup-node@v4
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+native-mlir: .github#2
+
+Refreshing run status every 45 seconds. Press Ctrl+C to quit.
+
+* a/170-distributed-gpu Deploy CUDA Python Lab snowch/cuda-python-lab#171 · 47346162915
+Triggered via pull_request about 18 minutes ago
+
+JOBS
+* build (ID 145086453620)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci
+  ✓ Run npx playwright-core install --with-deps chromium --no-shell
+  * Run npm test
+  * Attach learner-work screenshots to the PR checks
+  * Run npm run test:runner
+  * Run npm run build
+  * Run actions/upload-pages-artifact@v3
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+✓ native-mlir in 47s (ID 145086454513)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Run actions/setup-node@v4
+  ✓ Run python -m pip install -r src/gpu/requirements.txt nbformat ipython
+  ✓ Run python tests/test_notebooks.py
+  ✓ Run python scripts/check_native.py --ptx --cpu-only
+  ✓ Post Run actions/setup-node@v4
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+native-mlir: .github#2
+
+Refreshing run status every 45 seconds. Press Ctrl+C to quit.
+
+* a/170-distributed-gpu Deploy CUDA Python Lab snowch/cuda-python-lab#171 · 47346162915
+Triggered via pull_request about 19 minutes ago
+
+JOBS
+* build (ID 145086453620)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci
+  ✓ Run npx playwright-core install --with-deps chromium --no-shell
+  * Run npm test
+  * Attach learner-work screenshots to the PR checks
+  * Run npm run test:runner
+  * Run npm run build
+  * Run actions/upload-pages-artifact@v3
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+✓ native-mlir in 47s (ID 145086454513)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Run actions/setup-node@v4
+  ✓ Run python -m pip install -r src/gpu/requirements.txt nbformat ipython
+  ✓ Run python tests/test_notebooks.py
+  ✓ Run python scripts/check_native.py --ptx --cpu-only
+  ✓ Post Run actions/setup-node@v4
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+native-mlir: .github#2
+
+Refreshing run status every 45 seconds. Press Ctrl+C to quit.
+
+* a/170-distributed-gpu Deploy CUDA Python Lab snowch/cuda-python-lab#171 · 47346162915
+Triggered via pull_request about 20 minutes ago
+
+JOBS
+* build (ID 145086453620)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci
+  ✓ Run npx playwright-core install --with-deps chromium --no-shell
+  * Run npm test
+  * Attach learner-work screenshots to the PR checks
+  * Run npm run test:runner
+  * Run npm run build
+  * Run actions/upload-pages-artifact@v3
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+✓ native-mlir in 47s (ID 145086454513)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Run actions/setup-node@v4
+  ✓ Run python -m pip install -r src/gpu/requirements.txt nbformat ipython
+  ✓ Run python tests/test_notebooks.py
+  ✓ Run python scripts/check_native.py --ptx --cpu-only
+  ✓ Post Run actions/setup-node@v4
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+native-mlir: .github#2
+
+Refreshing run status every 45 seconds. Press Ctrl+C to quit.
+
+* a/170-distributed-gpu Deploy CUDA Python Lab snowch/cuda-python-lab#171 · 47346162915
+Triggered via pull_request about 20 minutes ago
+
+JOBS
+* build (ID 145086453620)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci
+  ✓ Run npx playwright-core install --with-deps chromium --no-shell
+  * Run npm test
+  * Attach learner-work screenshots to the PR checks
+  * Run npm run test:runner
+  * Run npm run build
+  * Run actions/upload-pages-artifact@v3
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+✓ native-mlir in 47s (ID 145086454513)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Run actions/setup-node@v4
+  ✓ Run python -m pip install -r src/gpu/requirements.txt nbformat ipython
+  ✓ Run python tests/test_notebooks.py
+  ✓ Run python scripts/check_native.py --ptx --cpu-only
+  ✓ Post Run actions/setup-node@v4
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+native-mlir: .github#2
+
+Refreshing run status every 45 seconds. Press Ctrl+C to quit.
+
+* a/170-distributed-gpu Deploy CUDA Python Lab snowch/cuda-python-lab#171 · 47346162915
+Triggered via pull_request about 21 minutes ago
+
+JOBS
+* build (ID 145086453620)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci
+  ✓ Run npx playwright-core install --with-deps chromium --no-shell
+  * Run npm test
+  * Attach learner-work screenshots to the PR checks
+  * Run npm run test:runner
+  * Run npm run build
+  * Run actions/upload-pages-artifact@v3
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+✓ native-mlir in 47s (ID 145086454513)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Run actions/setup-node@v4
+  ✓ Run python -m pip install -r src/gpu/requirements.txt nbformat ipython
+  ✓ Run python tests/test_notebooks.py
+  ✓ Run python scripts/check_native.py --ptx --cpu-only
+  ✓ Post Run actions/setup-node@v4
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+native-mlir: .github#2
+
+Refreshing run status every 45 seconds. Press Ctrl+C to quit.
+
+* a/170-distributed-gpu Deploy CUDA Python Lab snowch/cuda-python-lab#171 · 47346162915
+Triggered via pull_request about 22 minutes ago
+
+JOBS
+* build (ID 145086453620)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci
+  ✓ Run npx playwright-core install --with-deps chromium --no-shell
+  * Run npm test
+  * Attach learner-work screenshots to the PR checks
+  * Run npm run test:runner
+  * Run npm run build
+  * Run actions/upload-pages-artifact@v3
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+✓ native-mlir in 47s (ID 145086454513)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Run actions/setup-node@v4
+  ✓ Run python -m pip install -r src/gpu/requirements.txt nbformat ipython
+  ✓ Run python tests/test_notebooks.py
+  ✓ Run python scripts/check_native.py --ptx --cpu-only
+  ✓ Post Run actions/setup-node@v4
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+native-mlir: .github#2
+
+Refreshing run status every 45 seconds. Press Ctrl+C to quit.
+
+* a/170-distributed-gpu Deploy CUDA Python Lab snowch/cuda-python-lab#171 · 47346162915
+Triggered via pull_request about 23 minutes ago
+
+JOBS
+* build (ID 145086453620)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci
+  ✓ Run npx playwright-core install --with-deps chromium --no-shell
+  * Run npm test
+  * Attach learner-work screenshots to the PR checks
+  * Run npm run test:runner
+  * Run npm run build
+  * Run actions/upload-pages-artifact@v3
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+✓ native-mlir in 47s (ID 145086454513)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Run actions/setup-node@v4
+  ✓ Run python -m pip install -r src/gpu/requirements.txt nbformat ipython
+  ✓ Run python tests/test_notebooks.py
+  ✓ Run python scripts/check_native.py --ptx --cpu-only
+  ✓ Post Run actions/setup-node@v4
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+native-mlir: .github#2
+
+Refreshing run status every 45 seconds. Press Ctrl+C to quit.
+
+* a/170-distributed-gpu Deploy CUDA Python Lab snowch/cuda-python-lab#171 · 47346162915
+Triggered via pull_request about 24 minutes ago
+
+JOBS
+* build (ID 145086453620)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci
+  ✓ Run npx playwright-core install --with-deps chromium --no-shell
+  * Run npm test
+  * Attach learner-work screenshots to the PR checks
+  * Run npm run test:runner
+  * Run npm run build
+  * Run actions/upload-pages-artifact@v3
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+✓ native-mlir in 47s (ID 145086454513)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Run actions/setup-node@v4
+  ✓ Run python -m pip install -r src/gpu/requirements.txt nbformat ipython
+  ✓ Run python tests/test_notebooks.py
+  ✓ Run python scripts/check_native.py --ptx --cpu-only
+  ✓ Post Run actions/setup-node@v4
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+native-mlir: .github#2
+
+Refreshing run status every 45 seconds. Press Ctrl+C to quit.
+
+* a/170-distributed-gpu Deploy CUDA Python Lab snowch/cuda-python-lab#171 · 47346162915
+Triggered via pull_request about 24 minutes ago
+
+JOBS
+* build (ID 145086453620)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci
+  ✓ Run npx playwright-core install --with-deps chromium --no-shell
+  * Run npm test
+  * Attach learner-work screenshots to the PR checks
+  * Run npm run test:runner
+  * Run npm run build
+  * Run actions/upload-pages-artifact@v3
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+✓ native-mlir in 47s (ID 145086454513)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Run actions/setup-node@v4
+  ✓ Run python -m pip install -r src/gpu/requirements.txt nbformat ipython
+  ✓ Run python tests/test_notebooks.py
+  ✓ Run python scripts/check_native.py --ptx --cpu-only
+  ✓ Post Run actions/setup-node@v4
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+native-mlir: .github#2
+
+Refreshing run status every 45 seconds. Press Ctrl+C to quit.
+
+* a/170-distributed-gpu Deploy CUDA Python Lab snowch/cuda-python-lab#171 · 47346162915
+Triggered via pull_request about 25 minutes ago
+
+JOBS
+* build (ID 145086453620)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci
+  ✓ Run npx playwright-core install --with-deps chromium --no-shell
+  * Run npm test
+  * Attach learner-work screenshots to the PR checks
+  * Run npm run test:runner
+  * Run npm run build
+  * Run actions/upload-pages-artifact@v3
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+✓ native-mlir in 47s (ID 145086454513)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Run actions/setup-node@v4
+  ✓ Run python -m pip install -r src/gpu/requirements.txt nbformat ipython
+  ✓ Run python tests/test_notebooks.py
+  ✓ Run python scripts/check_native.py --ptx --cpu-only
+  ✓ Post Run actions/setup-node@v4
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+native-mlir: .github#2
+
+Refreshing run status every 45 seconds. Press Ctrl+C to quit.
+
+* a/170-distributed-gpu Deploy CUDA Python Lab snowch/cuda-python-lab#171 · 47346162915
+Triggered via pull_request about 26 minutes ago
+
+JOBS
+* build (ID 145086453620)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci
+  ✓ Run npx playwright-core install --with-deps chromium --no-shell
+  * Run npm test
+  * Attach learner-work screenshots to the PR checks
+  * Run npm run test:runner
+  * Run npm run build
+  * Run actions/upload-pages-artifact@v3
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+✓ native-mlir in 47s (ID 145086454513)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Run actions/setup-node@v4
+  ✓ Run python -m pip install -r src/gpu/requirements.txt nbformat ipython
+  ✓ Run python tests/test_notebooks.py
+  ✓ Run python scripts/check_native.py --ptx --cpu-only
+  ✓ Post Run actions/setup-node@v4
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+native-mlir: .github#2
+
+Refreshing run status every 45 seconds. Press Ctrl+C to quit.
+
+* a/170-distributed-gpu Deploy CUDA Python Lab snowch/cuda-python-lab#171 · 47346162915
+Triggered via pull_request about 27 minutes ago
+
+JOBS
+* build (ID 145086453620)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci
+  ✓ Run npx playwright-core install --with-deps chromium --no-shell
+  * Run npm test
+  * Attach learner-work screenshots to the PR checks
+  * Run npm run test:runner
+  * Run npm run build
+  * Run actions/upload-pages-artifact@v3
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+✓ native-mlir in 47s (ID 145086454513)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Run actions/setup-node@v4
+  ✓ Run python -m pip install -r src/gpu/requirements.txt nbformat ipython
+  ✓ Run python tests/test_notebooks.py
+  ✓ Run python scripts/check_native.py --ptx --cpu-only
+  ✓ Post Run actions/setup-node@v4
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+native-mlir: .github#2
+
+Refreshing run status every 45 seconds. Press Ctrl+C to quit.
+
+* a/170-distributed-gpu Deploy CUDA Python Lab snowch/cuda-python-lab#171 · 47346162915
+Triggered via pull_request about 28 minutes ago
+
+JOBS
+* build (ID 145086453620)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci
+  ✓ Run npx playwright-core install --with-deps chromium --no-shell
+  * Run npm test
+  * Attach learner-work screenshots to the PR checks
+  * Run npm run test:runner
+  * Run npm run build
+  * Run actions/upload-pages-artifact@v3
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+✓ native-mlir in 47s (ID 145086454513)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Run actions/setup-node@v4
+  ✓ Run python -m pip install -r src/gpu/requirements.txt nbformat ipython
+  ✓ Run python tests/test_notebooks.py
+  ✓ Run python scripts/check_native.py --ptx --cpu-only
+  ✓ Post Run actions/setup-node@v4
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+native-mlir: .github#2
+
+Refreshing run status every 45 seconds. Press Ctrl+C to quit.
+
+* a/170-distributed-gpu Deploy CUDA Python Lab snowch/cuda-python-lab#171 · 47346162915
+Triggered via pull_request about 28 minutes ago
+
+JOBS
+* build (ID 145086453620)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci
+  ✓ Run npx playwright-core install --with-deps chromium --no-shell
+  * Run npm test
+  * Attach learner-work screenshots to the PR checks
+  * Run npm run test:runner
+  * Run npm run build
+  * Run actions/upload-pages-artifact@v3
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+✓ native-mlir in 47s (ID 145086454513)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Run actions/setup-node@v4
+  ✓ Run python -m pip install -r src/gpu/requirements.txt nbformat ipython
+  ✓ Run python tests/test_notebooks.py
+  ✓ Run python scripts/check_native.py --ptx --cpu-only
+  ✓ Post Run actions/setup-node@v4
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+native-mlir: .github#2
+
+Refreshing run status every 45 seconds. Press Ctrl+C to quit.
+
+* a/170-distributed-gpu Deploy CUDA Python Lab snowch/cuda-python-lab#171 · 47346162915
+Triggered via pull_request about 29 minutes ago
+
+JOBS
+* build (ID 145086453620)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci
+  ✓ Run npx playwright-core install --with-deps chromium --no-shell
+  * Run npm test
+  * Attach learner-work screenshots to the PR checks
+  * Run npm run test:runner
+  * Run npm run build
+  * Run actions/upload-pages-artifact@v3
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+✓ native-mlir in 47s (ID 145086454513)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Run actions/setup-node@v4
+  ✓ Run python -m pip install -r src/gpu/requirements.txt nbformat ipython
+  ✓ Run python tests/test_notebooks.py
+  ✓ Run python scripts/check_native.py --ptx --cpu-only
+  ✓ Post Run actions/setup-node@v4
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+native-mlir: .github#2
+
+Refreshing run status every 45 seconds. Press Ctrl+C to quit.
+
+* a/170-distributed-gpu Deploy CUDA Python Lab snowch/cuda-python-lab#171 · 47346162915
+Triggered via pull_request about 30 minutes ago
+
+JOBS
+* build (ID 145086453620)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci
+  ✓ Run npx playwright-core install --with-deps chromium --no-shell
+  * Run npm test
+  * Attach learner-work screenshots to the PR checks
+  * Run npm run test:runner
+  * Run npm run build
+  * Run actions/upload-pages-artifact@v3
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+✓ native-mlir in 47s (ID 145086454513)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Run actions/setup-node@v4
+  ✓ Run python -m pip install -r src/gpu/requirements.txt nbformat ipython
+  ✓ Run python tests/test_notebooks.py
+  ✓ Run python scripts/check_native.py --ptx --cpu-only
+  ✓ Post Run actions/setup-node@v4
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+native-mlir: .github#2
+
+Refreshing run status every 45 seconds. Press Ctrl+C to quit.
+
+* a/170-distributed-gpu Deploy CUDA Python Lab snowch/cuda-python-lab#171 · 47346162915
+Triggered via pull_request about 31 minutes ago
+
+JOBS
+* build (ID 145086453620)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci
+  ✓ Run npx playwright-core install --with-deps chromium --no-shell
+  * Run npm test
+  * Attach learner-work screenshots to the PR checks
+  * Run npm run test:runner
+  * Run npm run build
+  * Run actions/upload-pages-artifact@v3
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+✓ native-mlir in 47s (ID 145086454513)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Run actions/setup-node@v4
+  ✓ Run python -m pip install -r src/gpu/requirements.txt nbformat ipython
+  ✓ Run python tests/test_notebooks.py
+  ✓ Run python scripts/check_native.py --ptx --cpu-only
+  ✓ Post Run actions/setup-node@v4
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+native-mlir: .github#2
+
+Refreshing run status every 45 seconds. Press Ctrl+C to quit.
+
+* a/170-distributed-gpu Deploy CUDA Python Lab snowch/cuda-python-lab#171 · 47346162915
+Triggered via pull_request about 32 minutes ago
+
+JOBS
+* build (ID 145086453620)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci
+  ✓ Run npx playwright-core install --with-deps chromium --no-shell
+  ✓ Run npm test
+  ✓ Attach learner-work screenshots to the PR checks
+  * Run npm run test:runner
+  * Run npm run build
+  * Run actions/upload-pages-artifact@v3
+  * Post Run actions/setup-node@v4
+  * Post Run actions/checkout@v4
+✓ native-mlir in 47s (ID 145086454513)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Run actions/setup-node@v4
+  ✓ Run python -m pip install -r src/gpu/requirements.txt nbformat ipython
+  ✓ Run python tests/test_notebooks.py
+  ✓ Run python scripts/check_native.py --ptx --cpu-only
+  ✓ Post Run actions/setup-node@v4
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+native-mlir: .github#2
+
+✓ a/170-distributed-gpu Deploy CUDA Python Lab snowch/cuda-python-lab#171 · 47346162915
+Triggered via pull_request about 33 minutes ago
+
+JOBS
+✓ build in 32m28s (ID 145086453620)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-node@v4
+  ✓ Run npm ci
+  ✓ Run npx playwright-core install --with-deps chromium --no-shell
+  ✓ Run npm test
+  ✓ Attach learner-work screenshots to the PR checks
+  ✓ Run npm run test:runner
+  ✓ Run npm run build
+  - Run actions/upload-pages-artifact@v3
+  ✓ Post Run actions/setup-node@v4
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+✓ native-mlir in 47s (ID 145086454513)
+  ✓ Set up job
+  ✓ Run actions/checkout@v4
+  ✓ Run actions/setup-python@v5
+  ✓ Run actions/setup-node@v4
+  ✓ Run python -m pip install -r src/gpu/requirements.txt nbformat ipython
+  ✓ Run python tests/test_notebooks.py
+  ✓ Run python scripts/check_native.py --ptx --cpu-only
+  ✓ Post Run actions/setup-node@v4
+  ✓ Post Run actions/setup-python@v5
+  ✓ Post Run actions/checkout@v4
+  ✓ Complete job
+- deploy in 0s (ID 145105586353)
+
+ANNOTATIONS
+! Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/setup-python@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+native-mlir: .github#2
+
