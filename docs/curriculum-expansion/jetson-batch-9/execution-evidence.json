@@ -208,6 +208,25 @@
   ],
   "correctedBrowserTestBlob": "469449da54f3fd679d82da746367d60bfd5fd7c2",
   "correction": "Adopt exact successful serialized diagnostic harness with original full viewport/theme matrix restored; reference page and its context closed before creating staged page. All chapter/model/oracle sources and assertions unchanged.",
-  "status": "A executed prior-head Node and diagnostic browser journeys; corrected full matrix not run by E. D determines targeted revalidation, independent review and final CI. Not deployed; no GPU, native, real AT or learner test claims.",
-  "screenshotInspection": "A inspected actual captures including Lesson 1 at 390/820 both themes. Mobile task/assumption vertical density and production theme/state styling remain integration concerns."
+  "status": "Prior-head 207 Node and 32 distinct split diagnostics retained. Corrected serialized replay exit 1 after 16/32. New aggregate process-isolated harness not executed; D decides bounded revalidation. No native/AT/learner/deployment claim.",
+  "screenshotInspection": "A inspected actual captures including Lesson 1 at 390/820 both themes. Mobile task/assumption vertical density and production theme/state styling remain integration concerns.",
+  "replay": {
+    "testedHead": "fdf58771d3a2ee1cc553818ee0aa1b893dc86f39",
+    "report": "https://github.com/snowch/cuda-python-lab/pull/165#issuecomment-7403045724",
+    "rawEvidenceCommit": "dd241f4792ce0ff63f58ca6091a7e5733e017185",
+    "rawEvidenceDirectory": "https://github.com/snowch/cuda-python-lab/tree/dd241f4792ce0ff63f58ca6091a7e5733e017185/docs/testing/issue-164-replay",
+    "summaryBlob": "4bb83606a66bdc1e5ae9839d6fa1179359324fe8",
+    "buildExit": 0,
+    "browserExit": 1,
+    "completedJourneys": 16,
+    "requiredJourneys": 32,
+    "scenarios": 60,
+    "rows": 236,
+    "geometrySamples": 312,
+    "targetSamples": 4192,
+    "screenshots": 78,
+    "failure": "820-light Lesson 1 source textbox target crashed; host resource pressure observed but causation not proven",
+    "priorHeadCI": "47271813089 success"
+  },
+  "nextCorrection": "One aggregate invocation sequentially launches eight fresh worker Node/browser/server processes; all original learner assertions unchanged; validates exact 32 unique journeys and 156 screenshot paths, fails on any worker failure without retry. Raw per-worker logs and partial directories retained."
 }

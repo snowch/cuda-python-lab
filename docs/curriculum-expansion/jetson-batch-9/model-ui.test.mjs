@@ -1,48 +1,55 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
-import {readFile,mkdir,writeFile,appendFile} from "node:fs/promises";
+import {spawnSync} from "node:child_process";
+import {readFile,mkdir,writeFile,appendFile,stat} from "node:fs/promises";
 import {resolve} from "node:path";
-import {launchChromium,serveBuild} from "../../../tests/browser-support.mjs";
+import {fileURLToPath} from "node:url";
 import {chapters} from "./chapters.mjs";
+
+// One required invocation; no selective pass, retry, or concurrent browser processes.
+// A fresh Node/Chromium/server per viewport/theme bounds cumulative process pressure.
 const out=process.env.E164_UI;
 if(!out)throw Error("Set E164_UI to a new external directory");
-const files=["chapters.mjs","memory.mjs","power.mjs","inference.mjs","capstone.mjs","numeric-answer.mjs"];
-const answers={memory:["1.2e2,0.00,144.0,YES"],power:["29.0,2.50,2.90"],inference:["96,1e-1,yes"],capstone:["none,a,error","a,b,energy"]};
-async function measure(page){const g=await page.evaluate(()=>({width:innerWidth,root:document.documentElement.scrollWidth,targets:[...document.querySelectorAll("#model button,#model input,#model a")].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility==="visible").map(e=>({name:e.textContent.trim()||e.tagName,width:e.getBoundingClientRect().width,height:e.getBoundingClientRect().height})),overflow:[...document.querySelectorAll("#model *")].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().right>innerWidth+.5).map(e=>e.tagName)}));assert.ok(g.root<=g.width,JSON.stringify(g));assert.deepEqual(g.overflow,[]);assert.ok(g.targets.length>=5);assert.ok(g.targets.every(x=>x.width>=44&&x.height>=44),JSON.stringify(g));return g;}
-test("E164: 32 staged responsive journeys, prediction gates and reference snapshots",{timeout:300000},async t=>{
- await mkdir(out,{recursive:false});const log=resolve(out,"journeys.jsonl");await writeFile(log,"",{flag:"wx"});const url=await serveBuild(t),browser=await launchChromium(t),screens=[];
- for(const width of [320,390,820,1440])for(const theme of ["light","dark"]){
-   if([390,820].includes(width)){const referencePage=await browser.newPage({viewport:{width,height:850},hasTouch:true,colorScheme:theme,reducedMotion:"reduce"});try{await referencePage.goto(url+"#lesson/first-value");await referencePage.getByRole("textbox",{name:"Python program source"}).waitFor();const filename="lesson1-"+width+"-"+theme+".png";await referencePage.screenshot({path:resolve(out,filename),fullPage:true});screens.push(filename);}finally{await referencePage.close();}}
-  const page=await browser.newPage({viewport:{width,height:850},hasTouch:true,colorScheme:theme,reducedMotion:"reduce"});const errors=[];page.on("pageerror",e=>errors.push(String(e)));
-  try{
-
-   await page.route(url+"stage/**",async route=>{const file=new URL(route.request().url()).pathname.split("/").at(-1);
-    if(file==="model.html")return route.fulfill({contentType:"text/html",body:`<!doctype html><html lang="en"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Staged verification only</title><style>body{font:16px/1.5 system-ui;margin:12px;color:${theme==="dark"?"#e4efeb":"#193237"};background:${theme==="dark"?"#142326":"#f7faf9"}}main{max-width:720px;margin:auto}button,input{font:inherit}button{padding:6px 10px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:6px}button[aria-pressed=true]{font-weight:bold;text-decoration:underline}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #478baf}a{color:inherit}pre{border:1px solid currentColor}input{color:inherit;background:transparent;border:1px solid currentColor}</style><main id="model"></main></html>`});
-    if(files.includes(file))return route.fulfill({contentType:"text/javascript",body:await readFile(new URL(file,import.meta.url),"utf8")});return route.abort();});
-   await page.goto(url+"stage/model.html");
-   for(const [lab,c] of Object.entries(chapters)){
-    await page.evaluate(async ({lab,url})=>{const {mountModel}=await import(url+"stage/chapters.mjs");mountModel(document.querySelector("#model"),lab);},{lab,url});
-    const next=page.getByRole("button",{name:"Next",exact:true}),prev=page.getByRole("button",{name:"Previous",exact:true}),reset=page.getByRole("button",{name:"Reset",exact:true}),group=page.getByRole("group",{name:"Model case"}),status=page.getByRole("status"),summary=page.locator("[data-model-summary]"),input=page.getByRole("textbox");
-    assert.equal(await page.getByRole("button",{name:"Run",exact:true}).count(),0);assert.equal(await page.getByRole("link",{name:c.reference[0]}).getAttribute("href"),c.reference[1]);
-    const start=await measure(page);assert.equal(await next.isDisabled(),true);assert.equal(await summary.textContent(),"No row revealed yet");await input.fill("   ");assert.equal(await next.isDisabled(),true);await input.fill("prediction");assert.equal(await next.isDisabled(),false);await next.focus();await next.press("Enter");assert.match(await status.textContent(),/^Step 1 of /);assert.equal(await next.evaluate(e=>document.activeElement===e),true);
-    await next.tap();await prev.tap();assert.match(await status.textContent(),/^Step 1 of /);const worked=lab+"-worked-"+width+"-"+theme+".png";await page.screenshot({path:resolve(out,worked),fullPage:true});screens.push(worked);
-    let held=0;const scenarios=[];
-    for(const [idx,s] of c.scenarios.entries()){
-     const choice=group.getByRole("button",{name:s.label,exact:true});await choice.tap();assert.equal(await choice.getAttribute("aria-pressed"),"true");assert.equal(await status.textContent(),"Before first step");assert.equal(await summary.textContent(),"No row revealed yet");
-     assert.equal(await next.isDisabled(),true);
-
-     if(s.check){const check=page.getByRole("button",{name:"Check answer"});assert.equal(await next.isDisabled(),true);await input.fill("wrong");await check.tap();assert.equal(await next.isDisabled(),true);assert.equal(await summary.textContent(),"No row revealed yet");await input.fill(answers[lab][held++]);await check.tap();assert.equal(await next.isDisabled(),false);}
-     else{await input.fill("   ");assert.equal(await next.isDisabled(),true);await input.fill("prediction");assert.equal(await next.isDisabled(),false);assert.equal(await input.evaluate(e=>document.activeElement===e),true);assert.equal(await page.getByRole("button",{name:"Check answer"}).count(),0);}
-     const geometry=await measure(page),stepGeometry=[],observed=[];for(let step=1;step<=s.rows().length;step++){await next.tap();assert.equal(await status.textContent(),"Step "+step+" of "+s.rows().length);stepGeometry.push(await measure(page));observed.push(await summary.locator("dt,dd").allTextContents());}
-     const expected=s.rows().map(row=>Object.entries(row).flatMap(([k,v])=>[k,String(v)]));assert.deepEqual(observed,expected);
-     const filename=lab+"-"+idx+"-"+width+"-"+theme+".png";await page.screenshot({path:resolve(out,filename),fullPage:true});screens.push(filename);
-     if(s.check){await input.fill("changed");}else{await input.fill("");}assert.equal(await next.isDisabled(),true);assert.equal(await summary.textContent(),"No row revealed yet");
-     await reset.tap();assert.equal(await input.inputValue(),"");assert.equal(await status.textContent(),"Before first step");assert.equal(await next.isDisabled(),true);
-     scenarios.push({case:s.label,geometry,stepGeometry,observed,screenshot:filename});
-    }
-    assert.deepEqual(errors,[]);await appendFile(log,JSON.stringify({lab,width,theme,start,scenarios,keyboard:true,touchEmulated:true,reducedMotion:true,browser:browser.version()})+"\n");
+const widths=[320,390,820,1440],themes=["light","dark"],labs=Object.keys(chapters);
+const worker=fileURLToPath(new URL("./model-ui-worker.mjs",import.meta.url));
+test("E164: complete 32-journey process-isolated matrix",{timeout:2500000},async t=>{
+ const root=resolve(out);
+ await mkdir(root,{recursive:false});
+ const log=resolve(root,"journeys.jsonl"),statusLog=resolve(root,"batches.jsonl");
+ await writeFile(log,"",{flag:"wx"});await writeFile(statusLog,"",{flag:"wx"});
+ assert.deepEqual([...labs].sort(),["capstone","inference","memory","power"]);
+ const covered=new Set(),screens=[];
+ for(const width of widths)for(const theme of themes){
+  const key=width+"-"+theme,dir=resolve(root,key);
+  const run=spawnSync(process.execPath,[worker],{env:{...process.env,E164_UI:dir,E164_WIDTH:String(width),E164_THEME:theme},encoding:"utf8",timeout:310000,maxBuffer:4*1024*1024});
+  await writeFile(resolve(root,key+".stdout.log"),run.stdout??"");
+  await writeFile(resolve(root,key+".stderr.log"),run.stderr??"");
+  await appendFile(statusLog,JSON.stringify({width,theme,status:run.status,signal:run.signal,error:run.error?.message??null})+"\n");
+  // Preserve the partial child directory and logs on any failure. Never count it as a pass.
+  assert.ifError(run.error);assert.equal(run.signal,null,key);assert.equal(run.status,0,key+" browser worker failed");
+  const rows=(await readFile(resolve(dir,"journeys.jsonl"),"utf8")).trim().split("\n").map(JSON.parse);
+  assert.deepEqual(rows.map(row=>row.lab).sort(),[...labs].sort(),key);
+  const childScreens=JSON.parse(await readFile(resolve(dir,"screenshots.json"),"utf8"));
+  const expectedScreens=[];
+  if([390,820].includes(width))expectedScreens.push("lesson1-"+width+"-"+theme+".png");
+  for(const row of rows){
+   assert.equal(row.width,width);assert.equal(row.theme,theme);
+   assert.equal(row.keyboard,true);assert.equal(row.touchEmulated,true);assert.equal(row.reducedMotion,true);
+   const id=row.lab+":"+width+":"+theme;assert.ok(!covered.has(id),id);covered.add(id);
+   assert.deepEqual(row.scenarios.map(s=>s.case),chapters[row.lab].scenarios.map(s=>s.label));
+   expectedScreens.push(row.lab+"-worked-"+width+"-"+theme+".png");
+   for(const [idx,s] of row.scenarios.entries()){
+    const name=row.lab+"-"+idx+"-"+width+"-"+theme+".png";
+    assert.equal(s.screenshot,name);expectedScreens.push(name);
+    s.screenshot=key+"/"+name;
    }
-  }finally{await page.close();}
+  }
+  assert.deepEqual([...childScreens].sort(),expectedScreens.sort(),key+" screenshot coverage");
+  for(const name of childScreens){assert.ok((await stat(resolve(dir,name))).size>0,name);screens.push(key+"/"+name);}
+  for(const row of rows)await appendFile(log,JSON.stringify(row)+"\n");
+  t.diagnostic(key+": "+rows.length+" journeys passed");
  }
- await writeFile(resolve(out,"screenshots.json"),JSON.stringify(screens,null,2));
+ assert.equal(covered.size,32);
+ assert.equal(screens.length,156); // 32 worked, 120 scenario, four Lesson 1 references.
+ await writeFile(resolve(root,"screenshots.json"),JSON.stringify(screens,null,2));
 });
