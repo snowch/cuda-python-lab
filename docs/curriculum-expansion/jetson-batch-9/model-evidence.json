@@ -1,18 +1,21 @@
 {
   "base": "ba8c2e081fd2790e606d885daef8c1a0cb65bcde",
-  "runtime": "Connector V8; fetched exact source, stripped ESM export declarations for evaluation, not Node/Chromium/native",
+  "runtime": "Connector V8; fetched pinned exact sources plus corrected source bytes, removed ESM import/export declarations and injected actual shared parser for evaluation; not Node/Chromium/native",
   "source": {
     "memory": {
-      "blob": "26c8a1fe65ce2860b961ea4e7353726c9fb7ffa1"
+      "blob": "dd9ff5e50b56b082fd6f6879b0b6fbaa3b1aca7e"
     },
     "power": {
-      "blob": "932355c2b8dcb2ecdf34fe7193161592422ce0e1"
+      "blob": "129631e69b67381a409fe7c73b4639f53b093604"
     },
     "inference": {
-      "blob": "368bdb184f907cafd0a7150b7cd971605e768bb1"
+      "blob": "7043123824f6fda2cc01e2cc4f77e735704be09f"
     },
     "capstone": {
       "blob": "965f700a13c6e167caaeb0ed5d31e55a37ac3415"
+    },
+    "numericAnswer": {
+      "blob": "a1ce8f8f9fc2122c716f2d4765b49e78f99b965c"
     }
   },
   "records": [
@@ -1009,9 +1012,287 @@
       "observed": false,
       "expected": false,
       "pass": true
+    },
+    {
+      "name": "memory/numeric/valid/0",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/valid/1",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/valid/2",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/invalid/0",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/invalid/1",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/invalid/2",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/invalid/3",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/invalid/4",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/invalid/5",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/invalid/6",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/invalid/7",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/invalid/8",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/invalid/9",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/invalid/10",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/invalid/11",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/invalid/12",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/valid/0",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/valid/1",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/valid/2",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/valid/3",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/invalid/0",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/invalid/1",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/invalid/2",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/invalid/3",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/invalid/4",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/invalid/5",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/invalid/6",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/invalid/7",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/invalid/8",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/invalid/9",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/invalid/10",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/invalid/11",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "inference/numeric/valid/0",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "inference/numeric/valid/1",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "inference/numeric/valid/2",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "inference/numeric/invalid/0",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "inference/numeric/invalid/1",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "inference/numeric/invalid/2",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "inference/numeric/invalid/3",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "inference/numeric/invalid/4",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "inference/numeric/invalid/5",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "inference/numeric/invalid/6",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "inference/numeric/invalid/7",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "inference/numeric/invalid/8",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "inference/numeric/invalid/9",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "inference/numeric/invalid/10",
+      "observed": false,
+      "expected": false,
+      "pass": true
     }
   ],
-  "count": 161,
+  "count": 207,
   "ui": "not executed",
-  "native": "not executed"
+  "native": "not executed",
+  "oracleBlob": "88fad7f8a35f616105cb0a1caf948d3d7b8d596d",
+  "browserTestBlob": "cbefe3af51483a3997b97dccc2a7bfd37ba4e63a"
 }

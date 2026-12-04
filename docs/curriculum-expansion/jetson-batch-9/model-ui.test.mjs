@@ -6,8 +6,8 @@ import {launchChromium,serveBuild} from "../../../tests/browser-support.mjs";
 import {chapters} from "./chapters.mjs";
 const out=process.env.E164_UI;
 if(!out)throw Error("Set E164_UI to a new external directory");
-const files=["chapters.mjs","memory.mjs","power.mjs","inference.mjs","capstone.mjs"];
-const answers={memory:["120,0,144,yes"],power:["29,2.5,2.9"],inference:["96,.1,yes"],capstone:["none,a,error","a,b,energy"]};
+const files=["chapters.mjs","memory.mjs","power.mjs","inference.mjs","capstone.mjs","numeric-answer.mjs"];
+const answers={memory:["1.2e2,0.00,144.0,YES"],power:["29.0,2.50,2.90"],inference:["96,1e-1,yes"],capstone:["none,a,error","a,b,energy"]};
 async function measure(page){const g=await page.evaluate(()=>({width:innerWidth,root:document.documentElement.scrollWidth,targets:[...document.querySelectorAll("#model button,#model input,#model a")].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility==="visible").map(e=>({name:e.textContent.trim()||e.tagName,width:e.getBoundingClientRect().width,height:e.getBoundingClientRect().height})),overflow:[...document.querySelectorAll("#model *")].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().right>innerWidth+.5).map(e=>e.tagName)}));assert.ok(g.root<=g.width,JSON.stringify(g));assert.deepEqual(g.overflow,[]);assert.ok(g.targets.length>=5);assert.ok(g.targets.every(x=>x.width>=44&&x.height>=44),JSON.stringify(g));return g;}
 test("E164: 32 staged responsive journeys, prediction gates and reference snapshots",{timeout:300000},async t=>{
  await mkdir(out,{recursive:false});const log=resolve(out,"journeys.jsonl");await writeFile(log,"",{flag:"wx"});const url=await serveBuild(t),browser=await launchChromium(t),screens=[];
