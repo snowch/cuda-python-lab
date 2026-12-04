@@ -1,0 +1,21 @@
+{
+  "advanced": {
+    "scenarios": 17,
+    "stepRows": 80,
+    "gates": 4,
+    "executable": 2,
+    "calculated": 2,
+    "admissionCases": 24,
+    "casesSha": "6ebb3629e238486bddf98361567500847ec0c38a3f3ad8eee651d117f3ffe923"
+  },
+  "inference": {
+    "scenarios": 24,
+    "stepRows": 132,
+    "gates": 8,
+    "executable": 2,
+    "calculated": 2,
+    "admissionCases": 24,
+    "casesSha": "0f2cba37eae30f0344ee514d98f8189da5c6941717f71afc2143ef34a40464eb"
+  }
+}
+All 8 catalogs and all fixture/case/oracle/source/admission contracts equal except explicitly intended scenario row label and introduction text.
