@@ -1,0 +1,134 @@
+[
+  {
+    "physicalWidth": 1440,
+    "innerWidth": 720,
+    "innerHeight": 456,
+    "dpr": 2,
+    "documentWidth": 720,
+    "headerWidth": 720,
+    "headerScrollWidth": 720,
+    "theme": "light",
+    "controls": [
+      {
+        "id": "code-runner-open",
+        "x": 296.53125,
+        "y": 12.5,
+        "width": 150.0625,
+        "height": 48
+      },
+      {
+        "id": "app-status-open",
+        "x": 460.9921875,
+        "y": 12.5,
+        "width": 106.921875,
+        "height": 48
+      },
+      {
+        "id": "theme",
+        "x": 582.3125,
+        "y": 12.5,
+        "width": 108.890625,
+        "height": 48
+      }
+    ]
+  },
+  {
+    "physicalWidth": 1440,
+    "innerWidth": 720,
+    "innerHeight": 456,
+    "dpr": 2,
+    "documentWidth": 720,
+    "headerWidth": 720,
+    "headerScrollWidth": 720,
+    "theme": "dark",
+    "controls": [
+      {
+        "id": "code-runner-open",
+        "x": 296.53125,
+        "y": 12.5,
+        "width": 150.0625,
+        "height": 48
+      },
+      {
+        "id": "app-status-open",
+        "x": 460.9921875,
+        "y": 12.5,
+        "width": 106.921875,
+        "height": 48
+      },
+      {
+        "id": "theme",
+        "x": 582.3125,
+        "y": 12.5,
+        "width": 108.890625,
+        "height": 48
+      }
+    ]
+  },
+  {
+    "physicalWidth": 780,
+    "innerWidth": 390,
+    "innerHeight": 456,
+    "dpr": 2,
+    "documentWidth": 390,
+    "headerWidth": 390,
+    "headerScrollWidth": 390,
+    "theme": "light",
+    "controls": [
+      {
+        "id": "code-runner-open",
+        "x": 16,
+        "y": 60,
+        "width": 150.0625,
+        "height": 48
+      },
+      {
+        "id": "app-status-open",
+        "x": 174.859375,
+        "y": 60,
+        "width": 106.921875,
+        "height": 48
+      },
+      {
+        "id": "theme",
+        "x": 16,
+        "y": 116,
+        "width": 108.890625,
+        "height": 48
+      }
+    ]
+  },
+  {
+    "physicalWidth": 780,
+    "innerWidth": 390,
+    "innerHeight": 456,
+    "dpr": 2,
+    "documentWidth": 390,
+    "headerWidth": 390,
+    "headerScrollWidth": 390,
+    "theme": "dark",
+    "controls": [
+      {
+        "id": "code-runner-open",
+        "x": 16,
+        "y": 60,
+        "width": 150.0625,
+        "height": 48
+      },
+      {
+        "id": "app-status-open",
+        "x": 174.859375,
+        "y": 60,
+        "width": 106.921875,
+        "height": 48
+      },
+      {
+        "id": "theme",
+        "x": 16,
+        "y": 116,
+        "width": 108.890625,
+        "height": 48
+      }
+    ]
+  }
+]
