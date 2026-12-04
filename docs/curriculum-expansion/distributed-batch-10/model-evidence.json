@@ -1,0 +1,9916 @@
+{
+  "testedSourceHead": "6f7dd50030c3200b3d84be065725567e159b4677",
+  "environment": "Connector V8, exact fetched sources with ESM imports/exports removed and unchanged shared parser injected. Not Node/browser/WASM/native.",
+  "sourceBlobs": {
+    "numeric-answer.mjs": "a1ce8f8f9fc2122c716f2d4765b49e78f99b965c",
+    "partition.mjs": "2c0ec6dffe34264bae879585b6bf0eb73fb0ead5",
+    "topology.mjs": "72f55f7f40deaa19a047a7b0d572b1cc23d5d1df",
+    "collectives.mjs": "a361fc9aeed0cc7d97afa21c528c1052825c5c0b",
+    "scaling.mjs": "97ac0e15e65818652299efae735f6524c34507a7"
+  },
+  "oracleCommit": "16c6826343408707ae54ee81f32f96f49e6ade8b",
+  "total": 551,
+  "failed": 0,
+  "records": [
+    {
+      "name": "partition/output/1/1/1/data",
+      "actual": [
+        [
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/1/1/1/data",
+      "actual": [
+        0
+      ],
+      "expected": [
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/1/1/1/data",
+      "actual": [
+        4,
+        8,
+        8
+      ],
+      "expected": [
+        4,
+        8,
+        8
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/1/1/1/tensor",
+      "actual": [
+        [
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/1/1/1/tensor",
+      "actual": [
+        0
+      ],
+      "expected": [
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/1/1/1/tensor",
+      "actual": [
+        4,
+        8,
+        8
+      ],
+      "expected": [
+        4,
+        8,
+        8
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/1/1/2/data",
+      "actual": [
+        [
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/1/1/2/data",
+      "actual": [
+        0
+      ],
+      "expected": [
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/1/1/2/data",
+      "actual": [
+        4,
+        16,
+        8
+      ],
+      "expected": [
+        4,
+        16,
+        8
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/1/1/2/tensor",
+      "actual": [
+        [
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/1/1/2/tensor",
+      "actual": [
+        0
+      ],
+      "expected": [
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/1/1/2/tensor",
+      "actual": [
+        4,
+        8,
+        16
+      ],
+      "expected": [
+        4,
+        8,
+        16
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/1/1/4/data",
+      "actual": [
+        [
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/1/1/4/data",
+      "actual": [
+        0
+      ],
+      "expected": [
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/1/1/4/data",
+      "actual": [
+        4,
+        32,
+        8
+      ],
+      "expected": [
+        4,
+        32,
+        8
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/1/1/4/tensor",
+      "actual": [
+        [
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/1/1/4/tensor",
+      "actual": [
+        0
+      ],
+      "expected": [
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/1/1/4/tensor",
+      "actual": [
+        4,
+        8,
+        32
+      ],
+      "expected": [
+        4,
+        8,
+        32
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/1/3/1/data",
+      "actual": [
+        [
+          14,
+          20
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          20
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/1/3/1/data",
+      "actual": [
+        0
+      ],
+      "expected": [
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/1/3/1/data",
+      "actual": [
+        12,
+        24,
+        8
+      ],
+      "expected": [
+        12,
+        24,
+        8
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/1/3/1/tensor",
+      "actual": [
+        [
+          14,
+          20
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          20
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/1/3/1/tensor",
+      "actual": [
+        0,
+        1,
+        2
+      ],
+      "expected": [
+        0,
+        1,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/1/3/1/tensor",
+      "actual": [
+        12,
+        24,
+        8
+      ],
+      "expected": [
+        12,
+        24,
+        8
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/1/3/2/data",
+      "actual": [
+        [
+          14,
+          20
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          20
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/1/3/2/data",
+      "actual": [
+        0
+      ],
+      "expected": [
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/1/3/2/data",
+      "actual": [
+        12,
+        48,
+        8
+      ],
+      "expected": [
+        12,
+        48,
+        8
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/1/3/2/tensor",
+      "actual": [
+        [
+          14,
+          20
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          20
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/1/3/2/tensor",
+      "actual": [
+        0,
+        1,
+        2
+      ],
+      "expected": [
+        0,
+        1,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/1/3/2/tensor",
+      "actual": [
+        12,
+        24,
+        16
+      ],
+      "expected": [
+        12,
+        24,
+        16
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/1/3/4/data",
+      "actual": [
+        [
+          14,
+          20
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          20
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/1/3/4/data",
+      "actual": [
+        0
+      ],
+      "expected": [
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/1/3/4/data",
+      "actual": [
+        12,
+        96,
+        8
+      ],
+      "expected": [
+        12,
+        96,
+        8
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/1/3/4/tensor",
+      "actual": [
+        [
+          14,
+          20
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          20
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/1/3/4/tensor",
+      "actual": [
+        0,
+        1,
+        2
+      ],
+      "expected": [
+        0,
+        1,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/1/3/4/tensor",
+      "actual": [
+        12,
+        24,
+        32
+      ],
+      "expected": [
+        12,
+        24,
+        32
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/1/4/1/data",
+      "actual": [
+        [
+          30,
+          40
+        ]
+      ],
+      "expected": [
+        [
+          30,
+          40
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/1/4/1/data",
+      "actual": [
+        0
+      ],
+      "expected": [
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/1/4/1/data",
+      "actual": [
+        16,
+        32,
+        8
+      ],
+      "expected": [
+        16,
+        32,
+        8
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/1/4/1/tensor",
+      "actual": [
+        [
+          30,
+          40
+        ]
+      ],
+      "expected": [
+        [
+          30,
+          40
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/1/4/1/tensor",
+      "actual": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/1/4/1/tensor",
+      "actual": [
+        16,
+        32,
+        8
+      ],
+      "expected": [
+        16,
+        32,
+        8
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/1/4/2/data",
+      "actual": [
+        [
+          30,
+          40
+        ]
+      ],
+      "expected": [
+        [
+          30,
+          40
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/1/4/2/data",
+      "actual": [
+        0
+      ],
+      "expected": [
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/1/4/2/data",
+      "actual": [
+        16,
+        64,
+        8
+      ],
+      "expected": [
+        16,
+        64,
+        8
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/1/4/2/tensor",
+      "actual": [
+        [
+          30,
+          40
+        ]
+      ],
+      "expected": [
+        [
+          30,
+          40
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/1/4/2/tensor",
+      "actual": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/1/4/2/tensor",
+      "actual": [
+        16,
+        32,
+        16
+      ],
+      "expected": [
+        16,
+        32,
+        16
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/1/4/4/data",
+      "actual": [
+        [
+          30,
+          40
+        ]
+      ],
+      "expected": [
+        [
+          30,
+          40
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/1/4/4/data",
+      "actual": [
+        0
+      ],
+      "expected": [
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/1/4/4/data",
+      "actual": [
+        16,
+        128,
+        8
+      ],
+      "expected": [
+        16,
+        128,
+        8
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/1/4/4/tensor",
+      "actual": [
+        [
+          30,
+          40
+        ]
+      ],
+      "expected": [
+        [
+          30,
+          40
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/1/4/4/tensor",
+      "actual": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/1/4/4/tensor",
+      "actual": [
+        16,
+        32,
+        32
+      ],
+      "expected": [
+        16,
+        32,
+        32
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/5/1/1/data",
+      "actual": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/5/1/1/data",
+      "actual": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/5/1/1/data",
+      "actual": [
+        20,
+        8,
+        40
+      ],
+      "expected": [
+        20,
+        8,
+        40
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/5/1/1/tensor",
+      "actual": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/5/1/1/tensor",
+      "actual": [
+        0
+      ],
+      "expected": [
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/5/1/1/tensor",
+      "actual": [
+        20,
+        8,
+        40
+      ],
+      "expected": [
+        20,
+        8,
+        40
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/5/1/2/data",
+      "actual": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/5/1/2/data",
+      "actual": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/5/1/2/data",
+      "actual": [
+        20,
+        16,
+        40
+      ],
+      "expected": [
+        20,
+        16,
+        40
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/5/1/2/tensor",
+      "actual": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/5/1/2/tensor",
+      "actual": [
+        0
+      ],
+      "expected": [
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/5/1/2/tensor",
+      "actual": [
+        20,
+        8,
+        80
+      ],
+      "expected": [
+        20,
+        8,
+        80
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/5/1/4/data",
+      "actual": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/5/1/4/data",
+      "actual": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/5/1/4/data",
+      "actual": [
+        20,
+        32,
+        40
+      ],
+      "expected": [
+        20,
+        32,
+        40
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/5/1/4/tensor",
+      "actual": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/5/1/4/tensor",
+      "actual": [
+        0
+      ],
+      "expected": [
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/5/1/4/tensor",
+      "actual": [
+        20,
+        8,
+        160
+      ],
+      "expected": [
+        20,
+        8,
+        160
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/5/3/1/data",
+      "actual": [
+        [
+          14,
+          20
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          26,
+          38
+        ],
+        [
+          32,
+          47
+        ],
+        [
+          38,
+          56
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          20
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          26,
+          38
+        ],
+        [
+          32,
+          47
+        ],
+        [
+          38,
+          56
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/5/3/1/data",
+      "actual": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/5/3/1/data",
+      "actual": [
+        60,
+        24,
+        40
+      ],
+      "expected": [
+        60,
+        24,
+        40
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/5/3/1/tensor",
+      "actual": [
+        [
+          14,
+          20
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          26,
+          38
+        ],
+        [
+          32,
+          47
+        ],
+        [
+          38,
+          56
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          20
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          26,
+          38
+        ],
+        [
+          32,
+          47
+        ],
+        [
+          38,
+          56
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/5/3/1/tensor",
+      "actual": [
+        0,
+        1,
+        2
+      ],
+      "expected": [
+        0,
+        1,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/5/3/1/tensor",
+      "actual": [
+        60,
+        24,
+        40
+      ],
+      "expected": [
+        60,
+        24,
+        40
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/5/3/2/data",
+      "actual": [
+        [
+          14,
+          20
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          26,
+          38
+        ],
+        [
+          32,
+          47
+        ],
+        [
+          38,
+          56
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          20
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          26,
+          38
+        ],
+        [
+          32,
+          47
+        ],
+        [
+          38,
+          56
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/5/3/2/data",
+      "actual": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/5/3/2/data",
+      "actual": [
+        60,
+        48,
+        40
+      ],
+      "expected": [
+        60,
+        48,
+        40
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/5/3/2/tensor",
+      "actual": [
+        [
+          14,
+          20
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          26,
+          38
+        ],
+        [
+          32,
+          47
+        ],
+        [
+          38,
+          56
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          20
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          26,
+          38
+        ],
+        [
+          32,
+          47
+        ],
+        [
+          38,
+          56
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/5/3/2/tensor",
+      "actual": [
+        0,
+        1,
+        2
+      ],
+      "expected": [
+        0,
+        1,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/5/3/2/tensor",
+      "actual": [
+        60,
+        24,
+        80
+      ],
+      "expected": [
+        60,
+        24,
+        80
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/5/3/4/data",
+      "actual": [
+        [
+          14,
+          20
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          26,
+          38
+        ],
+        [
+          32,
+          47
+        ],
+        [
+          38,
+          56
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          20
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          26,
+          38
+        ],
+        [
+          32,
+          47
+        ],
+        [
+          38,
+          56
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/5/3/4/data",
+      "actual": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/5/3/4/data",
+      "actual": [
+        60,
+        96,
+        40
+      ],
+      "expected": [
+        60,
+        96,
+        40
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/5/3/4/tensor",
+      "actual": [
+        [
+          14,
+          20
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          26,
+          38
+        ],
+        [
+          32,
+          47
+        ],
+        [
+          38,
+          56
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          20
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          26,
+          38
+        ],
+        [
+          32,
+          47
+        ],
+        [
+          38,
+          56
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/5/3/4/tensor",
+      "actual": [
+        0,
+        1,
+        2
+      ],
+      "expected": [
+        0,
+        1,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/5/3/4/tensor",
+      "actual": [
+        60,
+        24,
+        160
+      ],
+      "expected": [
+        60,
+        24,
+        160
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/5/4/1/data",
+      "actual": [
+        [
+          30,
+          40
+        ],
+        [
+          40,
+          54
+        ],
+        [
+          50,
+          68
+        ],
+        [
+          60,
+          82
+        ],
+        [
+          70,
+          96
+        ]
+      ],
+      "expected": [
+        [
+          30,
+          40
+        ],
+        [
+          40,
+          54
+        ],
+        [
+          50,
+          68
+        ],
+        [
+          60,
+          82
+        ],
+        [
+          70,
+          96
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/5/4/1/data",
+      "actual": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/5/4/1/data",
+      "actual": [
+        80,
+        32,
+        40
+      ],
+      "expected": [
+        80,
+        32,
+        40
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/5/4/1/tensor",
+      "actual": [
+        [
+          30,
+          40
+        ],
+        [
+          40,
+          54
+        ],
+        [
+          50,
+          68
+        ],
+        [
+          60,
+          82
+        ],
+        [
+          70,
+          96
+        ]
+      ],
+      "expected": [
+        [
+          30,
+          40
+        ],
+        [
+          40,
+          54
+        ],
+        [
+          50,
+          68
+        ],
+        [
+          60,
+          82
+        ],
+        [
+          70,
+          96
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/5/4/1/tensor",
+      "actual": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/5/4/1/tensor",
+      "actual": [
+        80,
+        32,
+        40
+      ],
+      "expected": [
+        80,
+        32,
+        40
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/5/4/2/data",
+      "actual": [
+        [
+          30,
+          40
+        ],
+        [
+          40,
+          54
+        ],
+        [
+          50,
+          68
+        ],
+        [
+          60,
+          82
+        ],
+        [
+          70,
+          96
+        ]
+      ],
+      "expected": [
+        [
+          30,
+          40
+        ],
+        [
+          40,
+          54
+        ],
+        [
+          50,
+          68
+        ],
+        [
+          60,
+          82
+        ],
+        [
+          70,
+          96
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/5/4/2/data",
+      "actual": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/5/4/2/data",
+      "actual": [
+        80,
+        64,
+        40
+      ],
+      "expected": [
+        80,
+        64,
+        40
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/5/4/2/tensor",
+      "actual": [
+        [
+          30,
+          40
+        ],
+        [
+          40,
+          54
+        ],
+        [
+          50,
+          68
+        ],
+        [
+          60,
+          82
+        ],
+        [
+          70,
+          96
+        ]
+      ],
+      "expected": [
+        [
+          30,
+          40
+        ],
+        [
+          40,
+          54
+        ],
+        [
+          50,
+          68
+        ],
+        [
+          60,
+          82
+        ],
+        [
+          70,
+          96
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/5/4/2/tensor",
+      "actual": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/5/4/2/tensor",
+      "actual": [
+        80,
+        32,
+        80
+      ],
+      "expected": [
+        80,
+        32,
+        80
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/5/4/4/data",
+      "actual": [
+        [
+          30,
+          40
+        ],
+        [
+          40,
+          54
+        ],
+        [
+          50,
+          68
+        ],
+        [
+          60,
+          82
+        ],
+        [
+          70,
+          96
+        ]
+      ],
+      "expected": [
+        [
+          30,
+          40
+        ],
+        [
+          40,
+          54
+        ],
+        [
+          50,
+          68
+        ],
+        [
+          60,
+          82
+        ],
+        [
+          70,
+          96
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/5/4/4/data",
+      "actual": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/5/4/4/data",
+      "actual": [
+        80,
+        128,
+        40
+      ],
+      "expected": [
+        80,
+        128,
+        40
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/5/4/4/tensor",
+      "actual": [
+        [
+          30,
+          40
+        ],
+        [
+          40,
+          54
+        ],
+        [
+          50,
+          68
+        ],
+        [
+          60,
+          82
+        ],
+        [
+          70,
+          96
+        ]
+      ],
+      "expected": [
+        [
+          30,
+          40
+        ],
+        [
+          40,
+          54
+        ],
+        [
+          50,
+          68
+        ],
+        [
+          60,
+          82
+        ],
+        [
+          70,
+          96
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/5/4/4/tensor",
+      "actual": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/5/4/4/tensor",
+      "actual": [
+        80,
+        32,
+        160
+      ],
+      "expected": [
+        80,
+        32,
+        160
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/7/1/1/data",
+      "actual": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          7,
+          14
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          7,
+          14
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/7/1/1/data",
+      "actual": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/7/1/1/data",
+      "actual": [
+        28,
+        8,
+        56
+      ],
+      "expected": [
+        28,
+        8,
+        56
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/7/1/1/tensor",
+      "actual": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          7,
+          14
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          7,
+          14
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/7/1/1/tensor",
+      "actual": [
+        0
+      ],
+      "expected": [
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/7/1/1/tensor",
+      "actual": [
+        28,
+        8,
+        56
+      ],
+      "expected": [
+        28,
+        8,
+        56
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/7/1/2/data",
+      "actual": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          7,
+          14
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          7,
+          14
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/7/1/2/data",
+      "actual": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/7/1/2/data",
+      "actual": [
+        28,
+        16,
+        56
+      ],
+      "expected": [
+        28,
+        16,
+        56
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/7/1/2/tensor",
+      "actual": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          7,
+          14
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          7,
+          14
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/7/1/2/tensor",
+      "actual": [
+        0
+      ],
+      "expected": [
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/7/1/2/tensor",
+      "actual": [
+        28,
+        8,
+        112
+      ],
+      "expected": [
+        28,
+        8,
+        112
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/7/1/4/data",
+      "actual": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          7,
+          14
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          7,
+          14
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/7/1/4/data",
+      "actual": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/7/1/4/data",
+      "actual": [
+        28,
+        32,
+        56
+      ],
+      "expected": [
+        28,
+        32,
+        56
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/7/1/4/tensor",
+      "actual": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          7,
+          14
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          7,
+          14
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/7/1/4/tensor",
+      "actual": [
+        0
+      ],
+      "expected": [
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/7/1/4/tensor",
+      "actual": [
+        28,
+        8,
+        224
+      ],
+      "expected": [
+        28,
+        8,
+        224
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/7/3/1/data",
+      "actual": [
+        [
+          14,
+          20
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          26,
+          38
+        ],
+        [
+          32,
+          47
+        ],
+        [
+          38,
+          56
+        ],
+        [
+          44,
+          65
+        ],
+        [
+          50,
+          74
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          20
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          26,
+          38
+        ],
+        [
+          32,
+          47
+        ],
+        [
+          38,
+          56
+        ],
+        [
+          44,
+          65
+        ],
+        [
+          50,
+          74
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/7/3/1/data",
+      "actual": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/7/3/1/data",
+      "actual": [
+        84,
+        24,
+        56
+      ],
+      "expected": [
+        84,
+        24,
+        56
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/7/3/1/tensor",
+      "actual": [
+        [
+          14,
+          20
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          26,
+          38
+        ],
+        [
+          32,
+          47
+        ],
+        [
+          38,
+          56
+        ],
+        [
+          44,
+          65
+        ],
+        [
+          50,
+          74
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          20
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          26,
+          38
+        ],
+        [
+          32,
+          47
+        ],
+        [
+          38,
+          56
+        ],
+        [
+          44,
+          65
+        ],
+        [
+          50,
+          74
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/7/3/1/tensor",
+      "actual": [
+        0,
+        1,
+        2
+      ],
+      "expected": [
+        0,
+        1,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/7/3/1/tensor",
+      "actual": [
+        84,
+        24,
+        56
+      ],
+      "expected": [
+        84,
+        24,
+        56
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/7/3/2/data",
+      "actual": [
+        [
+          14,
+          20
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          26,
+          38
+        ],
+        [
+          32,
+          47
+        ],
+        [
+          38,
+          56
+        ],
+        [
+          44,
+          65
+        ],
+        [
+          50,
+          74
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          20
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          26,
+          38
+        ],
+        [
+          32,
+          47
+        ],
+        [
+          38,
+          56
+        ],
+        [
+          44,
+          65
+        ],
+        [
+          50,
+          74
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/7/3/2/data",
+      "actual": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/7/3/2/data",
+      "actual": [
+        84,
+        48,
+        56
+      ],
+      "expected": [
+        84,
+        48,
+        56
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/7/3/2/tensor",
+      "actual": [
+        [
+          14,
+          20
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          26,
+          38
+        ],
+        [
+          32,
+          47
+        ],
+        [
+          38,
+          56
+        ],
+        [
+          44,
+          65
+        ],
+        [
+          50,
+          74
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          20
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          26,
+          38
+        ],
+        [
+          32,
+          47
+        ],
+        [
+          38,
+          56
+        ],
+        [
+          44,
+          65
+        ],
+        [
+          50,
+          74
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/7/3/2/tensor",
+      "actual": [
+        0,
+        1,
+        2
+      ],
+      "expected": [
+        0,
+        1,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/7/3/2/tensor",
+      "actual": [
+        84,
+        24,
+        112
+      ],
+      "expected": [
+        84,
+        24,
+        112
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/7/3/4/data",
+      "actual": [
+        [
+          14,
+          20
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          26,
+          38
+        ],
+        [
+          32,
+          47
+        ],
+        [
+          38,
+          56
+        ],
+        [
+          44,
+          65
+        ],
+        [
+          50,
+          74
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          20
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          26,
+          38
+        ],
+        [
+          32,
+          47
+        ],
+        [
+          38,
+          56
+        ],
+        [
+          44,
+          65
+        ],
+        [
+          50,
+          74
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/7/3/4/data",
+      "actual": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/7/3/4/data",
+      "actual": [
+        84,
+        96,
+        56
+      ],
+      "expected": [
+        84,
+        96,
+        56
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/7/3/4/tensor",
+      "actual": [
+        [
+          14,
+          20
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          26,
+          38
+        ],
+        [
+          32,
+          47
+        ],
+        [
+          38,
+          56
+        ],
+        [
+          44,
+          65
+        ],
+        [
+          50,
+          74
+        ]
+      ],
+      "expected": [
+        [
+          14,
+          20
+        ],
+        [
+          20,
+          29
+        ],
+        [
+          26,
+          38
+        ],
+        [
+          32,
+          47
+        ],
+        [
+          38,
+          56
+        ],
+        [
+          44,
+          65
+        ],
+        [
+          50,
+          74
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/7/3/4/tensor",
+      "actual": [
+        0,
+        1,
+        2
+      ],
+      "expected": [
+        0,
+        1,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/7/3/4/tensor",
+      "actual": [
+        84,
+        24,
+        224
+      ],
+      "expected": [
+        84,
+        24,
+        224
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/7/4/1/data",
+      "actual": [
+        [
+          30,
+          40
+        ],
+        [
+          40,
+          54
+        ],
+        [
+          50,
+          68
+        ],
+        [
+          60,
+          82
+        ],
+        [
+          70,
+          96
+        ],
+        [
+          80,
+          110
+        ],
+        [
+          90,
+          124
+        ]
+      ],
+      "expected": [
+        [
+          30,
+          40
+        ],
+        [
+          40,
+          54
+        ],
+        [
+          50,
+          68
+        ],
+        [
+          60,
+          82
+        ],
+        [
+          70,
+          96
+        ],
+        [
+          80,
+          110
+        ],
+        [
+          90,
+          124
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/7/4/1/data",
+      "actual": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/7/4/1/data",
+      "actual": [
+        112,
+        32,
+        56
+      ],
+      "expected": [
+        112,
+        32,
+        56
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/7/4/1/tensor",
+      "actual": [
+        [
+          30,
+          40
+        ],
+        [
+          40,
+          54
+        ],
+        [
+          50,
+          68
+        ],
+        [
+          60,
+          82
+        ],
+        [
+          70,
+          96
+        ],
+        [
+          80,
+          110
+        ],
+        [
+          90,
+          124
+        ]
+      ],
+      "expected": [
+        [
+          30,
+          40
+        ],
+        [
+          40,
+          54
+        ],
+        [
+          50,
+          68
+        ],
+        [
+          60,
+          82
+        ],
+        [
+          70,
+          96
+        ],
+        [
+          80,
+          110
+        ],
+        [
+          90,
+          124
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/7/4/1/tensor",
+      "actual": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/7/4/1/tensor",
+      "actual": [
+        112,
+        32,
+        56
+      ],
+      "expected": [
+        112,
+        32,
+        56
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/7/4/2/data",
+      "actual": [
+        [
+          30,
+          40
+        ],
+        [
+          40,
+          54
+        ],
+        [
+          50,
+          68
+        ],
+        [
+          60,
+          82
+        ],
+        [
+          70,
+          96
+        ],
+        [
+          80,
+          110
+        ],
+        [
+          90,
+          124
+        ]
+      ],
+      "expected": [
+        [
+          30,
+          40
+        ],
+        [
+          40,
+          54
+        ],
+        [
+          50,
+          68
+        ],
+        [
+          60,
+          82
+        ],
+        [
+          70,
+          96
+        ],
+        [
+          80,
+          110
+        ],
+        [
+          90,
+          124
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/7/4/2/data",
+      "actual": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/7/4/2/data",
+      "actual": [
+        112,
+        64,
+        56
+      ],
+      "expected": [
+        112,
+        64,
+        56
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/7/4/2/tensor",
+      "actual": [
+        [
+          30,
+          40
+        ],
+        [
+          40,
+          54
+        ],
+        [
+          50,
+          68
+        ],
+        [
+          60,
+          82
+        ],
+        [
+          70,
+          96
+        ],
+        [
+          80,
+          110
+        ],
+        [
+          90,
+          124
+        ]
+      ],
+      "expected": [
+        [
+          30,
+          40
+        ],
+        [
+          40,
+          54
+        ],
+        [
+          50,
+          68
+        ],
+        [
+          60,
+          82
+        ],
+        [
+          70,
+          96
+        ],
+        [
+          80,
+          110
+        ],
+        [
+          90,
+          124
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/7/4/2/tensor",
+      "actual": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/7/4/2/tensor",
+      "actual": [
+        112,
+        32,
+        112
+      ],
+      "expected": [
+        112,
+        32,
+        112
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/7/4/4/data",
+      "actual": [
+        [
+          30,
+          40
+        ],
+        [
+          40,
+          54
+        ],
+        [
+          50,
+          68
+        ],
+        [
+          60,
+          82
+        ],
+        [
+          70,
+          96
+        ],
+        [
+          80,
+          110
+        ],
+        [
+          90,
+          124
+        ]
+      ],
+      "expected": [
+        [
+          30,
+          40
+        ],
+        [
+          40,
+          54
+        ],
+        [
+          50,
+          68
+        ],
+        [
+          60,
+          82
+        ],
+        [
+          70,
+          96
+        ],
+        [
+          80,
+          110
+        ],
+        [
+          90,
+          124
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/7/4/4/data",
+      "actual": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/7/4/4/data",
+      "actual": [
+        112,
+        128,
+        56
+      ],
+      "expected": [
+        112,
+        128,
+        56
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/output/7/4/4/tensor",
+      "actual": [
+        [
+          30,
+          40
+        ],
+        [
+          40,
+          54
+        ],
+        [
+          50,
+          68
+        ],
+        [
+          60,
+          82
+        ],
+        [
+          70,
+          96
+        ],
+        [
+          80,
+          110
+        ],
+        [
+          90,
+          124
+        ]
+      ],
+      "expected": [
+        [
+          30,
+          40
+        ],
+        [
+          40,
+          54
+        ],
+        [
+          50,
+          68
+        ],
+        [
+          60,
+          82
+        ],
+        [
+          70,
+          96
+        ],
+        [
+          80,
+          110
+        ],
+        [
+          90,
+          124
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/coverage/7/4/4/tensor",
+      "actual": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "expected": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/bytes/7/4/4/tensor",
+      "actual": [
+        112,
+        32,
+        224
+      ],
+      "expected": [
+        112,
+        32,
+        224
+      ],
+      "pass": true
+    },
+    {
+      "name": "partition/zero",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "partition/rank",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "pipeline/output/1/1",
+      "actual": [
+        [
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "pipeline/counts/1/1",
+      "actual": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "expected": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "name": "pipeline/output/1/3",
+      "actual": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "pipeline/counts/1/3",
+      "actual": [
+        3,
+        0,
+        0,
+        3
+      ],
+      "expected": [
+        3,
+        0,
+        0,
+        3
+      ],
+      "pass": true
+    },
+    {
+      "name": "pipeline/output/1/8",
+      "actual": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "pipeline/counts/1/8",
+      "actual": [
+        8,
+        0,
+        0,
+        8
+      ],
+      "expected": [
+        8,
+        0,
+        0,
+        8
+      ],
+      "pass": true
+    },
+    {
+      "name": "pipeline/output/2/1",
+      "actual": [
+        [
+          3,
+          4
+        ]
+      ],
+      "expected": [
+        [
+          3,
+          4
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "pipeline/counts/2/1",
+      "actual": [
+        2,
+        2,
+        8,
+        2
+      ],
+      "expected": [
+        2,
+        2,
+        8,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "name": "pipeline/output/2/3",
+      "actual": [
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "expected": [
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "pipeline/counts/2/3",
+      "actual": [
+        4,
+        2,
+        24,
+        6
+      ],
+      "expected": [
+        4,
+        2,
+        24,
+        6
+      ],
+      "pass": true
+    },
+    {
+      "name": "pipeline/output/2/8",
+      "actual": [
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ]
+      ],
+      "expected": [
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "pipeline/counts/2/8",
+      "actual": [
+        9,
+        2,
+        64,
+        16
+      ],
+      "expected": [
+        9,
+        2,
+        64,
+        16
+      ],
+      "pass": true
+    },
+    {
+      "name": "pipeline/output/4/1",
+      "actual": [
+        [
+          10,
+          11
+        ]
+      ],
+      "expected": [
+        [
+          10,
+          11
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "pipeline/counts/4/1",
+      "actual": [
+        4,
+        12,
+        24,
+        4
+      ],
+      "expected": [
+        4,
+        12,
+        24,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "name": "pipeline/output/4/3",
+      "actual": [
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "expected": [
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "pipeline/counts/4/3",
+      "actual": [
+        6,
+        12,
+        72,
+        12
+      ],
+      "expected": [
+        6,
+        12,
+        72,
+        12
+      ],
+      "pass": true
+    },
+    {
+      "name": "pipeline/output/4/8",
+      "actual": [
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ]
+      ],
+      "expected": [
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          14,
+          15
+        ],
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "pipeline/counts/4/8",
+      "actual": [
+        11,
+        12,
+        192,
+        32
+      ],
+      "expected": [
+        11,
+        12,
+        192,
+        32
+      ],
+      "pass": true
+    },
+    {
+      "name": "pipeline/zero",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "transfer/summary/0",
+      "actual": [
+        true,
+        3,
+        16000,
+        16
+      ],
+      "expected": [
+        true,
+        3,
+        16000,
+        16
+      ],
+      "pass": true
+    },
+    {
+      "name": "transfer/hops/0",
+      "actual": [
+        16000
+      ],
+      "expected": [
+        16000
+      ],
+      "pass": true
+    },
+    {
+      "name": "transfer/summary/1",
+      "actual": [
+        true,
+        13,
+        32000,
+        4
+      ],
+      "expected": [
+        true,
+        13,
+        32000,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "name": "transfer/hops/1",
+      "actual": [
+        16000,
+        16000
+      ],
+      "expected": [
+        16000,
+        16000
+      ],
+      "pass": true
+    },
+    {
+      "name": "transfer/summary/2",
+      "actual": [
+        false,
+        null,
+        0,
+        null
+      ],
+      "expected": [
+        false,
+        null,
+        0,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "name": "transfer/hops/2",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "transfer/summary/3",
+      "actual": [
+        true,
+        0,
+        0,
+        null
+      ],
+      "expected": [
+        true,
+        0,
+        0,
+        null
+      ],
+      "pass": true
+    },
+    {
+      "name": "transfer/hops/3",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "transfer/summary/4",
+      "actual": [
+        true,
+        10,
+        16000,
+        4
+      ],
+      "expected": [
+        true,
+        10,
+        16000,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "name": "transfer/hops/4",
+      "actual": [
+        8000,
+        8000
+      ],
+      "expected": [
+        8000,
+        8000
+      ],
+      "pass": true
+    },
+    {
+      "name": "transfer/negative",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "transfer/fractional",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "transfer/zero bandwidth",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "transfer/infinite",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "transfer/nonboolean",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "ring/output/1/0",
+      "actual": [
+        []
+      ],
+      "expected": [
+        []
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/traffic/1/0",
+      "actual": [
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/steps/1/0",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "ring/output/1/1",
+      "actual": [
+        [
+          -3
+        ]
+      ],
+      "expected": [
+        [
+          -3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/traffic/1/1",
+      "actual": [
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/steps/1/1",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "ring/output/1/2",
+      "actual": [
+        [
+          -3,
+          -2
+        ]
+      ],
+      "expected": [
+        [
+          -3,
+          -2
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/traffic/1/2",
+      "actual": [
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/steps/1/2",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "ring/output/1/8",
+      "actual": [
+        [
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "expected": [
+        [
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/traffic/1/8",
+      "actual": [
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/steps/1/8",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "ring/output/2/0",
+      "actual": [
+        [],
+        []
+      ],
+      "expected": [
+        [],
+        []
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/traffic/2/0",
+      "actual": [
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/steps/2/0",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "name": "ring/membership/2/0/0",
+      "actual": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/2/0/0/0",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/2/0/0/1",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/send/2/0/0/1",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/2/0/0/0",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/membership/2/0/1",
+      "actual": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/2/0/1/0",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/2/0/1/1",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/send/2/0/1/1",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/2/0/1/0",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/output/2/2",
+      "actual": [
+        [
+          -11,
+          -8
+        ],
+        [
+          -11,
+          -8
+        ]
+      ],
+      "expected": [
+        [
+          -11,
+          -8
+        ],
+        [
+          -11,
+          -8
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/traffic/2/2",
+      "actual": [
+        8,
+        8,
+        16
+      ],
+      "expected": [
+        8,
+        8,
+        16
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/steps/2/2",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "name": "ring/membership/2/2/0",
+      "actual": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/2/2/0/0",
+      "actual": [
+        -3
+      ],
+      "expected": [
+        -3
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/2/2/0/1",
+      "actual": [
+        -11
+      ],
+      "expected": [
+        -11
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/2/2/0/1",
+      "actual": [
+        -6
+      ],
+      "expected": [
+        -6
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/2/2/0/0",
+      "actual": [
+        -8
+      ],
+      "expected": [
+        -8
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/membership/2/2/1",
+      "actual": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/2/2/1/0",
+      "actual": [
+        -8
+      ],
+      "expected": [
+        -8
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/2/2/1/1",
+      "actual": [
+        -8
+      ],
+      "expected": [
+        -8
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/2/2/1/1",
+      "actual": [
+        -11
+      ],
+      "expected": [
+        -11
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/2/2/1/0",
+      "actual": [
+        -11
+      ],
+      "expected": [
+        -11
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/output/2/4",
+      "actual": [
+        [
+          -11,
+          -8,
+          -5,
+          -2
+        ],
+        [
+          -11,
+          -8,
+          -5,
+          -2
+        ]
+      ],
+      "expected": [
+        [
+          -11,
+          -8,
+          -5,
+          -2
+        ],
+        [
+          -11,
+          -8,
+          -5,
+          -2
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/traffic/2/4",
+      "actual": [
+        16,
+        16,
+        32
+      ],
+      "expected": [
+        16,
+        16,
+        32
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/steps/2/4",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "name": "ring/membership/2/4/0",
+      "actual": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/2/4/0/0",
+      "actual": [
+        -3,
+        -2
+      ],
+      "expected": [
+        -3,
+        -2
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/2/4/0/1",
+      "actual": [
+        -11,
+        -8
+      ],
+      "expected": [
+        -11,
+        -8
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/2/4/0/1",
+      "actual": [
+        -4,
+        -2
+      ],
+      "expected": [
+        -4,
+        -2
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/2/4/0/0",
+      "actual": [
+        -5,
+        -2
+      ],
+      "expected": [
+        -5,
+        -2
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/membership/2/4/1",
+      "actual": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/2/4/1/0",
+      "actual": [
+        -5,
+        -2
+      ],
+      "expected": [
+        -5,
+        -2
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/2/4/1/1",
+      "actual": [
+        -5,
+        -2
+      ],
+      "expected": [
+        -5,
+        -2
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/2/4/1/1",
+      "actual": [
+        -11,
+        -8
+      ],
+      "expected": [
+        -11,
+        -8
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/2/4/1/0",
+      "actual": [
+        -11,
+        -8
+      ],
+      "expected": [
+        -11,
+        -8
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/output/2/16",
+      "actual": [
+        [
+          -11,
+          -8,
+          -5,
+          -2,
+          1,
+          4,
+          7,
+          10,
+          13,
+          16,
+          19,
+          22,
+          25,
+          28,
+          31,
+          34
+        ],
+        [
+          -11,
+          -8,
+          -5,
+          -2,
+          1,
+          4,
+          7,
+          10,
+          13,
+          16,
+          19,
+          22,
+          25,
+          28,
+          31,
+          34
+        ]
+      ],
+      "expected": [
+        [
+          -11,
+          -8,
+          -5,
+          -2,
+          1,
+          4,
+          7,
+          10,
+          13,
+          16,
+          19,
+          22,
+          25,
+          28,
+          31,
+          34
+        ],
+        [
+          -11,
+          -8,
+          -5,
+          -2,
+          1,
+          4,
+          7,
+          10,
+          13,
+          16,
+          19,
+          22,
+          25,
+          28,
+          31,
+          34
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/traffic/2/16",
+      "actual": [
+        64,
+        64,
+        128
+      ],
+      "expected": [
+        64,
+        64,
+        128
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/steps/2/16",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "name": "ring/membership/2/16/0",
+      "actual": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/2/16/0/0",
+      "actual": [
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "expected": [
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/2/16/0/1",
+      "actual": [
+        -11,
+        -8,
+        -5,
+        -2,
+        1,
+        4,
+        7,
+        10
+      ],
+      "expected": [
+        -11,
+        -8,
+        -5,
+        -2,
+        1,
+        4,
+        7,
+        10
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/2/16/0/1",
+      "actual": [
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22
+      ],
+      "expected": [
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/2/16/0/0",
+      "actual": [
+        13,
+        16,
+        19,
+        22,
+        25,
+        28,
+        31,
+        34
+      ],
+      "expected": [
+        13,
+        16,
+        19,
+        22,
+        25,
+        28,
+        31,
+        34
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/membership/2/16/1",
+      "actual": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/2/16/1/0",
+      "actual": [
+        13,
+        16,
+        19,
+        22,
+        25,
+        28,
+        31,
+        34
+      ],
+      "expected": [
+        13,
+        16,
+        19,
+        22,
+        25,
+        28,
+        31,
+        34
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/2/16/1/1",
+      "actual": [
+        13,
+        16,
+        19,
+        22,
+        25,
+        28,
+        31,
+        34
+      ],
+      "expected": [
+        13,
+        16,
+        19,
+        22,
+        25,
+        28,
+        31,
+        34
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/2/16/1/1",
+      "actual": [
+        -11,
+        -8,
+        -5,
+        -2,
+        1,
+        4,
+        7,
+        10
+      ],
+      "expected": [
+        -11,
+        -8,
+        -5,
+        -2,
+        1,
+        4,
+        7,
+        10
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/2/16/1/0",
+      "actual": [
+        -11,
+        -8,
+        -5,
+        -2,
+        1,
+        4,
+        7,
+        10
+      ],
+      "expected": [
+        -11,
+        -8,
+        -5,
+        -2,
+        1,
+        4,
+        7,
+        10
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/output/4/0",
+      "actual": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "expected": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/traffic/4/0",
+      "actual": [
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/steps/4/0",
+      "actual": 6,
+      "expected": 6,
+      "pass": true
+    },
+    {
+      "name": "ring/membership/4/0/0",
+      "actual": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/0/0/0",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/0/0/1",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/0/0/1",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/0/0/2",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/0/0/2",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/0/0/3",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/0/0/3",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/0/0/0",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/membership/4/0/1",
+      "actual": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/0/1/0",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/0/1/1",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/0/1/1",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/0/1/2",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/0/1/2",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/0/1/3",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/0/1/3",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/0/1/0",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/membership/4/0/2",
+      "actual": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/0/2/0",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/0/2/1",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/0/2/1",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/0/2/2",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/0/2/2",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/0/2/3",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/0/2/3",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/0/2/0",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/membership/4/0/3",
+      "actual": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/0/3/0",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/0/3/1",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/0/3/1",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/0/3/2",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/0/3/2",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/0/3/3",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/0/3/3",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/0/3/0",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/membership/4/0/4",
+      "actual": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/0/4/0",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/0/4/1",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/0/4/1",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/0/4/2",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/0/4/2",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/0/4/3",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/0/4/3",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/0/4/0",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/membership/4/0/5",
+      "actual": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/0/5/0",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/0/5/1",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/0/5/1",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/0/5/2",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/0/5/2",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/0/5/3",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/0/5/3",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/0/5/0",
+      "actual": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "ring/output/4/4",
+      "actual": [
+        [
+          -42,
+          -32,
+          -22,
+          -12
+        ],
+        [
+          -42,
+          -32,
+          -22,
+          -12
+        ],
+        [
+          -42,
+          -32,
+          -22,
+          -12
+        ],
+        [
+          -42,
+          -32,
+          -22,
+          -12
+        ]
+      ],
+      "expected": [
+        [
+          -42,
+          -32,
+          -22,
+          -12
+        ],
+        [
+          -42,
+          -32,
+          -22,
+          -12
+        ],
+        [
+          -42,
+          -32,
+          -22,
+          -12
+        ],
+        [
+          -42,
+          -32,
+          -22,
+          -12
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/traffic/4/4",
+      "actual": [
+        24,
+        24,
+        96
+      ],
+      "expected": [
+        24,
+        24,
+        96
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/steps/4/4",
+      "actual": 6,
+      "expected": 6,
+      "pass": true
+    },
+    {
+      "name": "ring/membership/4/4/0",
+      "actual": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/4/0/0",
+      "actual": [
+        -3
+      ],
+      "expected": [
+        -3
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/4/0/1",
+      "actual": [
+        -11
+      ],
+      "expected": [
+        -11
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/4/0/1",
+      "actual": [
+        -6
+      ],
+      "expected": [
+        -6
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/4/0/2",
+      "actual": [
+        -16
+      ],
+      "expected": [
+        -16
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/4/0/2",
+      "actual": [
+        -7
+      ],
+      "expected": [
+        -7
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/4/0/3",
+      "actual": [
+        -17
+      ],
+      "expected": [
+        -17
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/4/0/3",
+      "actual": [
+        -6
+      ],
+      "expected": [
+        -6
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/4/0/0",
+      "actual": [
+        -6
+      ],
+      "expected": [
+        -6
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/membership/4/4/1",
+      "actual": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/4/1/0",
+      "actual": [
+        -6
+      ],
+      "expected": [
+        -6
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/4/1/1",
+      "actual": [
+        -8
+      ],
+      "expected": [
+        -8
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/4/1/1",
+      "actual": [
+        -11
+      ],
+      "expected": [
+        -11
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/4/1/2",
+      "actual": [
+        -24
+      ],
+      "expected": [
+        -24
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/4/1/2",
+      "actual": [
+        -16
+      ],
+      "expected": [
+        -16
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/4/1/3",
+      "actual": [
+        -30
+      ],
+      "expected": [
+        -30
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/4/1/3",
+      "actual": [
+        -17
+      ],
+      "expected": [
+        -17
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/4/1/0",
+      "actual": [
+        -18
+      ],
+      "expected": [
+        -18
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/membership/4/4/2",
+      "actual": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/4/2/0",
+      "actual": [
+        -18
+      ],
+      "expected": [
+        -18
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/4/2/1",
+      "actual": [
+        -22
+      ],
+      "expected": [
+        -22
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/4/2/1",
+      "actual": [
+        -8
+      ],
+      "expected": [
+        -8
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/4/2/2",
+      "actual": [
+        -12
+      ],
+      "expected": [
+        -12
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/4/2/2",
+      "actual": [
+        -24
+      ],
+      "expected": [
+        -24
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/4/2/3",
+      "actual": [
+        -42
+      ],
+      "expected": [
+        -42
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/4/2/3",
+      "actual": [
+        -30
+      ],
+      "expected": [
+        -30
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/4/2/0",
+      "actual": [
+        -32
+      ],
+      "expected": [
+        -32
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/membership/4/4/3",
+      "actual": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/4/3/0",
+      "actual": [
+        -32
+      ],
+      "expected": [
+        -32
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/4/3/1",
+      "actual": [
+        -32
+      ],
+      "expected": [
+        -32
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/4/3/1",
+      "actual": [
+        -22
+      ],
+      "expected": [
+        -22
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/4/3/2",
+      "actual": [
+        -22
+      ],
+      "expected": [
+        -22
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/4/3/2",
+      "actual": [
+        -12
+      ],
+      "expected": [
+        -12
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/4/3/3",
+      "actual": [
+        -12
+      ],
+      "expected": [
+        -12
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/4/3/3",
+      "actual": [
+        -42
+      ],
+      "expected": [
+        -42
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/4/3/0",
+      "actual": [
+        -42
+      ],
+      "expected": [
+        -42
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/membership/4/4/4",
+      "actual": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/4/4/0",
+      "actual": [
+        -42
+      ],
+      "expected": [
+        -42
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/4/4/1",
+      "actual": [
+        -42
+      ],
+      "expected": [
+        -42
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/4/4/1",
+      "actual": [
+        -32
+      ],
+      "expected": [
+        -32
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/4/4/2",
+      "actual": [
+        -32
+      ],
+      "expected": [
+        -32
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/4/4/2",
+      "actual": [
+        -22
+      ],
+      "expected": [
+        -22
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/4/4/3",
+      "actual": [
+        -22
+      ],
+      "expected": [
+        -22
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/4/4/3",
+      "actual": [
+        -12
+      ],
+      "expected": [
+        -12
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/4/4/0",
+      "actual": [
+        -12
+      ],
+      "expected": [
+        -12
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/membership/4/4/5",
+      "actual": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/4/5/0",
+      "actual": [
+        -12
+      ],
+      "expected": [
+        -12
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/4/5/1",
+      "actual": [
+        -12
+      ],
+      "expected": [
+        -12
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/4/5/1",
+      "actual": [
+        -42
+      ],
+      "expected": [
+        -42
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/4/5/2",
+      "actual": [
+        -42
+      ],
+      "expected": [
+        -42
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/4/5/2",
+      "actual": [
+        -32
+      ],
+      "expected": [
+        -32
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/4/5/3",
+      "actual": [
+        -32
+      ],
+      "expected": [
+        -32
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/4/5/3",
+      "actual": [
+        -22
+      ],
+      "expected": [
+        -22
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/4/5/0",
+      "actual": [
+        -22
+      ],
+      "expected": [
+        -22
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/output/4/8",
+      "actual": [
+        [
+          -42,
+          -32,
+          -22,
+          -12,
+          -2,
+          8,
+          18,
+          28
+        ],
+        [
+          -42,
+          -32,
+          -22,
+          -12,
+          -2,
+          8,
+          18,
+          28
+        ],
+        [
+          -42,
+          -32,
+          -22,
+          -12,
+          -2,
+          8,
+          18,
+          28
+        ],
+        [
+          -42,
+          -32,
+          -22,
+          -12,
+          -2,
+          8,
+          18,
+          28
+        ]
+      ],
+      "expected": [
+        [
+          -42,
+          -32,
+          -22,
+          -12,
+          -2,
+          8,
+          18,
+          28
+        ],
+        [
+          -42,
+          -32,
+          -22,
+          -12,
+          -2,
+          8,
+          18,
+          28
+        ],
+        [
+          -42,
+          -32,
+          -22,
+          -12,
+          -2,
+          8,
+          18,
+          28
+        ],
+        [
+          -42,
+          -32,
+          -22,
+          -12,
+          -2,
+          8,
+          18,
+          28
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/traffic/4/8",
+      "actual": [
+        48,
+        48,
+        192
+      ],
+      "expected": [
+        48,
+        48,
+        192
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/steps/4/8",
+      "actual": 6,
+      "expected": 6,
+      "pass": true
+    },
+    {
+      "name": "ring/membership/4/8/0",
+      "actual": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/8/0/0",
+      "actual": [
+        -3,
+        -2
+      ],
+      "expected": [
+        -3,
+        -2
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/8/0/1",
+      "actual": [
+        -11,
+        -8
+      ],
+      "expected": [
+        -11,
+        -8
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/8/0/1",
+      "actual": [
+        -4,
+        -2
+      ],
+      "expected": [
+        -4,
+        -2
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/8/0/2",
+      "actual": [
+        -11,
+        -6
+      ],
+      "expected": [
+        -11,
+        -6
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/8/0/2",
+      "actual": [
+        -1,
+        2
+      ],
+      "expected": [
+        -1,
+        2
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/8/0/3",
+      "actual": [
+        -3,
+        4
+      ],
+      "expected": [
+        -3,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/8/0/3",
+      "actual": [
+        6,
+        10
+      ],
+      "expected": [
+        6,
+        10
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/8/0/0",
+      "actual": [
+        9,
+        14
+      ],
+      "expected": [
+        9,
+        14
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/membership/4/8/1",
+      "actual": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/8/1/0",
+      "actual": [
+        9,
+        14
+      ],
+      "expected": [
+        9,
+        14
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/8/1/1",
+      "actual": [
+        13,
+        20
+      ],
+      "expected": [
+        13,
+        20
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/8/1/1",
+      "actual": [
+        -11,
+        -8
+      ],
+      "expected": [
+        -11,
+        -8
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/8/1/2",
+      "actual": [
+        -24,
+        -18
+      ],
+      "expected": [
+        -24,
+        -18
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/8/1/2",
+      "actual": [
+        -11,
+        -6
+      ],
+      "expected": [
+        -11,
+        -6
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/8/1/3",
+      "actual": [
+        -21,
+        -12
+      ],
+      "expected": [
+        -21,
+        -12
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/8/1/3",
+      "actual": [
+        -3,
+        4
+      ],
+      "expected": [
+        -3,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/8/1/0",
+      "actual": [
+        -2,
+        6
+      ],
+      "expected": [
+        -2,
+        6
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/membership/4/8/2",
+      "actual": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/8/2/0",
+      "actual": [
+        -2,
+        6
+      ],
+      "expected": [
+        -2,
+        6
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/8/2/1",
+      "actual": [
+        -2,
+        8
+      ],
+      "expected": [
+        -2,
+        8
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/8/2/1",
+      "actual": [
+        13,
+        20
+      ],
+      "expected": [
+        13,
+        20
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/8/2/2",
+      "actual": [
+        18,
+        28
+      ],
+      "expected": [
+        18,
+        28
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/8/2/2",
+      "actual": [
+        -24,
+        -18
+      ],
+      "expected": [
+        -24,
+        -18
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/8/2/3",
+      "actual": [
+        -42,
+        -32
+      ],
+      "expected": [
+        -42,
+        -32
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/8/2/3",
+      "actual": [
+        -21,
+        -12
+      ],
+      "expected": [
+        -21,
+        -12
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/8/2/0",
+      "actual": [
+        -22,
+        -12
+      ],
+      "expected": [
+        -22,
+        -12
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/membership/4/8/3",
+      "actual": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/8/3/0",
+      "actual": [
+        -22,
+        -12
+      ],
+      "expected": [
+        -22,
+        -12
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/8/3/1",
+      "actual": [
+        -22,
+        -12
+      ],
+      "expected": [
+        -22,
+        -12
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/8/3/1",
+      "actual": [
+        -2,
+        8
+      ],
+      "expected": [
+        -2,
+        8
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/8/3/2",
+      "actual": [
+        -2,
+        8
+      ],
+      "expected": [
+        -2,
+        8
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/8/3/2",
+      "actual": [
+        18,
+        28
+      ],
+      "expected": [
+        18,
+        28
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/8/3/3",
+      "actual": [
+        18,
+        28
+      ],
+      "expected": [
+        18,
+        28
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/8/3/3",
+      "actual": [
+        -42,
+        -32
+      ],
+      "expected": [
+        -42,
+        -32
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/8/3/0",
+      "actual": [
+        -42,
+        -32
+      ],
+      "expected": [
+        -42,
+        -32
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/membership/4/8/4",
+      "actual": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/8/4/0",
+      "actual": [
+        -42,
+        -32
+      ],
+      "expected": [
+        -42,
+        -32
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/8/4/1",
+      "actual": [
+        -42,
+        -32
+      ],
+      "expected": [
+        -42,
+        -32
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/8/4/1",
+      "actual": [
+        -22,
+        -12
+      ],
+      "expected": [
+        -22,
+        -12
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/8/4/2",
+      "actual": [
+        -22,
+        -12
+      ],
+      "expected": [
+        -22,
+        -12
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/8/4/2",
+      "actual": [
+        -2,
+        8
+      ],
+      "expected": [
+        -2,
+        8
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/8/4/3",
+      "actual": [
+        -2,
+        8
+      ],
+      "expected": [
+        -2,
+        8
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/8/4/3",
+      "actual": [
+        18,
+        28
+      ],
+      "expected": [
+        18,
+        28
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/8/4/0",
+      "actual": [
+        18,
+        28
+      ],
+      "expected": [
+        18,
+        28
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/membership/4/8/5",
+      "actual": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/8/5/0",
+      "actual": [
+        18,
+        28
+      ],
+      "expected": [
+        18,
+        28
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/8/5/1",
+      "actual": [
+        18,
+        28
+      ],
+      "expected": [
+        18,
+        28
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/8/5/1",
+      "actual": [
+        -42,
+        -32
+      ],
+      "expected": [
+        -42,
+        -32
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/8/5/2",
+      "actual": [
+        -42,
+        -32
+      ],
+      "expected": [
+        -42,
+        -32
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/8/5/2",
+      "actual": [
+        -22,
+        -12
+      ],
+      "expected": [
+        -22,
+        -12
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/8/5/3",
+      "actual": [
+        -22,
+        -12
+      ],
+      "expected": [
+        -22,
+        -12
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/8/5/3",
+      "actual": [
+        -2,
+        8
+      ],
+      "expected": [
+        -2,
+        8
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/8/5/0",
+      "actual": [
+        -2,
+        8
+      ],
+      "expected": [
+        -2,
+        8
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/output/4/32",
+      "actual": [
+        [
+          -42,
+          -32,
+          -22,
+          -12,
+          -2,
+          8,
+          18,
+          28,
+          38,
+          48,
+          58,
+          68,
+          78,
+          88,
+          98,
+          108,
+          118,
+          128,
+          138,
+          148,
+          158,
+          168,
+          178,
+          188,
+          198,
+          208,
+          218,
+          228,
+          238,
+          248,
+          258,
+          268
+        ],
+        [
+          -42,
+          -32,
+          -22,
+          -12,
+          -2,
+          8,
+          18,
+          28,
+          38,
+          48,
+          58,
+          68,
+          78,
+          88,
+          98,
+          108,
+          118,
+          128,
+          138,
+          148,
+          158,
+          168,
+          178,
+          188,
+          198,
+          208,
+          218,
+          228,
+          238,
+          248,
+          258,
+          268
+        ],
+        [
+          -42,
+          -32,
+          -22,
+          -12,
+          -2,
+          8,
+          18,
+          28,
+          38,
+          48,
+          58,
+          68,
+          78,
+          88,
+          98,
+          108,
+          118,
+          128,
+          138,
+          148,
+          158,
+          168,
+          178,
+          188,
+          198,
+          208,
+          218,
+          228,
+          238,
+          248,
+          258,
+          268
+        ],
+        [
+          -42,
+          -32,
+          -22,
+          -12,
+          -2,
+          8,
+          18,
+          28,
+          38,
+          48,
+          58,
+          68,
+          78,
+          88,
+          98,
+          108,
+          118,
+          128,
+          138,
+          148,
+          158,
+          168,
+          178,
+          188,
+          198,
+          208,
+          218,
+          228,
+          238,
+          248,
+          258,
+          268
+        ]
+      ],
+      "expected": [
+        [
+          -42,
+          -32,
+          -22,
+          -12,
+          -2,
+          8,
+          18,
+          28,
+          38,
+          48,
+          58,
+          68,
+          78,
+          88,
+          98,
+          108,
+          118,
+          128,
+          138,
+          148,
+          158,
+          168,
+          178,
+          188,
+          198,
+          208,
+          218,
+          228,
+          238,
+          248,
+          258,
+          268
+        ],
+        [
+          -42,
+          -32,
+          -22,
+          -12,
+          -2,
+          8,
+          18,
+          28,
+          38,
+          48,
+          58,
+          68,
+          78,
+          88,
+          98,
+          108,
+          118,
+          128,
+          138,
+          148,
+          158,
+          168,
+          178,
+          188,
+          198,
+          208,
+          218,
+          228,
+          238,
+          248,
+          258,
+          268
+        ],
+        [
+          -42,
+          -32,
+          -22,
+          -12,
+          -2,
+          8,
+          18,
+          28,
+          38,
+          48,
+          58,
+          68,
+          78,
+          88,
+          98,
+          108,
+          118,
+          128,
+          138,
+          148,
+          158,
+          168,
+          178,
+          188,
+          198,
+          208,
+          218,
+          228,
+          238,
+          248,
+          258,
+          268
+        ],
+        [
+          -42,
+          -32,
+          -22,
+          -12,
+          -2,
+          8,
+          18,
+          28,
+          38,
+          48,
+          58,
+          68,
+          78,
+          88,
+          98,
+          108,
+          118,
+          128,
+          138,
+          148,
+          158,
+          168,
+          178,
+          188,
+          198,
+          208,
+          218,
+          228,
+          238,
+          248,
+          258,
+          268
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/traffic/4/32",
+      "actual": [
+        192,
+        192,
+        768
+      ],
+      "expected": [
+        192,
+        192,
+        768
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/steps/4/32",
+      "actual": 6,
+      "expected": 6,
+      "pass": true
+    },
+    {
+      "name": "ring/membership/4/32/0",
+      "actual": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/32/0/0",
+      "actual": [
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "expected": [
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/32/0/1",
+      "actual": [
+        -11,
+        -8,
+        -5,
+        -2,
+        1,
+        4,
+        7,
+        10
+      ],
+      "expected": [
+        -11,
+        -8,
+        -5,
+        -2,
+        1,
+        4,
+        7,
+        10
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/32/0/1",
+      "actual": [
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22
+      ],
+      "expected": [
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/32/0/2",
+      "actual": [
+        19,
+        24,
+        29,
+        34,
+        39,
+        44,
+        49,
+        54
+      ],
+      "expected": [
+        19,
+        24,
+        29,
+        34,
+        39,
+        44,
+        49,
+        54
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/32/0/2",
+      "actual": [
+        35,
+        38,
+        41,
+        44,
+        47,
+        50,
+        53,
+        56
+      ],
+      "expected": [
+        35,
+        38,
+        41,
+        44,
+        47,
+        50,
+        53,
+        56
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/32/0/3",
+      "actual": [
+        81,
+        88,
+        95,
+        102,
+        109,
+        116,
+        123,
+        130
+      ],
+      "expected": [
+        81,
+        88,
+        95,
+        102,
+        109,
+        116,
+        123,
+        130
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/32/0/3",
+      "actual": [
+        78,
+        82,
+        86,
+        90,
+        94,
+        98,
+        102,
+        106
+      ],
+      "expected": [
+        78,
+        82,
+        86,
+        90,
+        94,
+        98,
+        102,
+        106
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/32/0/0",
+      "actual": [
+        99,
+        104,
+        109,
+        114,
+        119,
+        124,
+        129,
+        134
+      ],
+      "expected": [
+        99,
+        104,
+        109,
+        114,
+        119,
+        124,
+        129,
+        134
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/membership/4/32/1",
+      "actual": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/32/1/0",
+      "actual": [
+        99,
+        104,
+        109,
+        114,
+        119,
+        124,
+        129,
+        134
+      ],
+      "expected": [
+        99,
+        104,
+        109,
+        114,
+        119,
+        124,
+        129,
+        134
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/32/1/1",
+      "actual": [
+        139,
+        146,
+        153,
+        160,
+        167,
+        174,
+        181,
+        188
+      ],
+      "expected": [
+        139,
+        146,
+        153,
+        160,
+        167,
+        174,
+        181,
+        188
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/32/1/1",
+      "actual": [
+        -11,
+        -8,
+        -5,
+        -2,
+        1,
+        4,
+        7,
+        10
+      ],
+      "expected": [
+        -11,
+        -8,
+        -5,
+        -2,
+        1,
+        4,
+        7,
+        10
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/32/1/2",
+      "actual": [
+        -24,
+        -18,
+        -12,
+        -6,
+        0,
+        6,
+        12,
+        18
+      ],
+      "expected": [
+        -24,
+        -18,
+        -12,
+        -6,
+        0,
+        6,
+        12,
+        18
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/32/1/2",
+      "actual": [
+        19,
+        24,
+        29,
+        34,
+        39,
+        44,
+        49,
+        54
+      ],
+      "expected": [
+        19,
+        24,
+        29,
+        34,
+        39,
+        44,
+        49,
+        54
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/32/1/3",
+      "actual": [
+        33,
+        42,
+        51,
+        60,
+        69,
+        78,
+        87,
+        96
+      ],
+      "expected": [
+        33,
+        42,
+        51,
+        60,
+        69,
+        78,
+        87,
+        96
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/32/1/3",
+      "actual": [
+        81,
+        88,
+        95,
+        102,
+        109,
+        116,
+        123,
+        130
+      ],
+      "expected": [
+        81,
+        88,
+        95,
+        102,
+        109,
+        116,
+        123,
+        130
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/32/1/0",
+      "actual": [
+        94,
+        102,
+        110,
+        118,
+        126,
+        134,
+        142,
+        150
+      ],
+      "expected": [
+        94,
+        102,
+        110,
+        118,
+        126,
+        134,
+        142,
+        150
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/membership/4/32/2",
+      "actual": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/32/2/0",
+      "actual": [
+        94,
+        102,
+        110,
+        118,
+        126,
+        134,
+        142,
+        150
+      ],
+      "expected": [
+        94,
+        102,
+        110,
+        118,
+        126,
+        134,
+        142,
+        150
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/32/2/1",
+      "actual": [
+        118,
+        128,
+        138,
+        148,
+        158,
+        168,
+        178,
+        188
+      ],
+      "expected": [
+        118,
+        128,
+        138,
+        148,
+        158,
+        168,
+        178,
+        188
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/32/2/1",
+      "actual": [
+        139,
+        146,
+        153,
+        160,
+        167,
+        174,
+        181,
+        188
+      ],
+      "expected": [
+        139,
+        146,
+        153,
+        160,
+        167,
+        174,
+        181,
+        188
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/32/2/2",
+      "actual": [
+        198,
+        208,
+        218,
+        228,
+        238,
+        248,
+        258,
+        268
+      ],
+      "expected": [
+        198,
+        208,
+        218,
+        228,
+        238,
+        248,
+        258,
+        268
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/32/2/2",
+      "actual": [
+        -24,
+        -18,
+        -12,
+        -6,
+        0,
+        6,
+        12,
+        18
+      ],
+      "expected": [
+        -24,
+        -18,
+        -12,
+        -6,
+        0,
+        6,
+        12,
+        18
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/32/2/3",
+      "actual": [
+        -42,
+        -32,
+        -22,
+        -12,
+        -2,
+        8,
+        18,
+        28
+      ],
+      "expected": [
+        -42,
+        -32,
+        -22,
+        -12,
+        -2,
+        8,
+        18,
+        28
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/32/2/3",
+      "actual": [
+        33,
+        42,
+        51,
+        60,
+        69,
+        78,
+        87,
+        96
+      ],
+      "expected": [
+        33,
+        42,
+        51,
+        60,
+        69,
+        78,
+        87,
+        96
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/32/2/0",
+      "actual": [
+        38,
+        48,
+        58,
+        68,
+        78,
+        88,
+        98,
+        108
+      ],
+      "expected": [
+        38,
+        48,
+        58,
+        68,
+        78,
+        88,
+        98,
+        108
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/membership/4/32/3",
+      "actual": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/32/3/0",
+      "actual": [
+        38,
+        48,
+        58,
+        68,
+        78,
+        88,
+        98,
+        108
+      ],
+      "expected": [
+        38,
+        48,
+        58,
+        68,
+        78,
+        88,
+        98,
+        108
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/32/3/1",
+      "actual": [
+        38,
+        48,
+        58,
+        68,
+        78,
+        88,
+        98,
+        108
+      ],
+      "expected": [
+        38,
+        48,
+        58,
+        68,
+        78,
+        88,
+        98,
+        108
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/32/3/1",
+      "actual": [
+        118,
+        128,
+        138,
+        148,
+        158,
+        168,
+        178,
+        188
+      ],
+      "expected": [
+        118,
+        128,
+        138,
+        148,
+        158,
+        168,
+        178,
+        188
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/32/3/2",
+      "actual": [
+        118,
+        128,
+        138,
+        148,
+        158,
+        168,
+        178,
+        188
+      ],
+      "expected": [
+        118,
+        128,
+        138,
+        148,
+        158,
+        168,
+        178,
+        188
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/32/3/2",
+      "actual": [
+        198,
+        208,
+        218,
+        228,
+        238,
+        248,
+        258,
+        268
+      ],
+      "expected": [
+        198,
+        208,
+        218,
+        228,
+        238,
+        248,
+        258,
+        268
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/32/3/3",
+      "actual": [
+        198,
+        208,
+        218,
+        228,
+        238,
+        248,
+        258,
+        268
+      ],
+      "expected": [
+        198,
+        208,
+        218,
+        228,
+        238,
+        248,
+        258,
+        268
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/32/3/3",
+      "actual": [
+        -42,
+        -32,
+        -22,
+        -12,
+        -2,
+        8,
+        18,
+        28
+      ],
+      "expected": [
+        -42,
+        -32,
+        -22,
+        -12,
+        -2,
+        8,
+        18,
+        28
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/32/3/0",
+      "actual": [
+        -42,
+        -32,
+        -22,
+        -12,
+        -2,
+        8,
+        18,
+        28
+      ],
+      "expected": [
+        -42,
+        -32,
+        -22,
+        -12,
+        -2,
+        8,
+        18,
+        28
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/membership/4/32/4",
+      "actual": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/32/4/0",
+      "actual": [
+        -42,
+        -32,
+        -22,
+        -12,
+        -2,
+        8,
+        18,
+        28
+      ],
+      "expected": [
+        -42,
+        -32,
+        -22,
+        -12,
+        -2,
+        8,
+        18,
+        28
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/32/4/1",
+      "actual": [
+        -42,
+        -32,
+        -22,
+        -12,
+        -2,
+        8,
+        18,
+        28
+      ],
+      "expected": [
+        -42,
+        -32,
+        -22,
+        -12,
+        -2,
+        8,
+        18,
+        28
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/32/4/1",
+      "actual": [
+        38,
+        48,
+        58,
+        68,
+        78,
+        88,
+        98,
+        108
+      ],
+      "expected": [
+        38,
+        48,
+        58,
+        68,
+        78,
+        88,
+        98,
+        108
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/32/4/2",
+      "actual": [
+        38,
+        48,
+        58,
+        68,
+        78,
+        88,
+        98,
+        108
+      ],
+      "expected": [
+        38,
+        48,
+        58,
+        68,
+        78,
+        88,
+        98,
+        108
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/32/4/2",
+      "actual": [
+        118,
+        128,
+        138,
+        148,
+        158,
+        168,
+        178,
+        188
+      ],
+      "expected": [
+        118,
+        128,
+        138,
+        148,
+        158,
+        168,
+        178,
+        188
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/32/4/3",
+      "actual": [
+        118,
+        128,
+        138,
+        148,
+        158,
+        168,
+        178,
+        188
+      ],
+      "expected": [
+        118,
+        128,
+        138,
+        148,
+        158,
+        168,
+        178,
+        188
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/32/4/3",
+      "actual": [
+        198,
+        208,
+        218,
+        228,
+        238,
+        248,
+        258,
+        268
+      ],
+      "expected": [
+        198,
+        208,
+        218,
+        228,
+        238,
+        248,
+        258,
+        268
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/32/4/0",
+      "actual": [
+        198,
+        208,
+        218,
+        228,
+        238,
+        248,
+        258,
+        268
+      ],
+      "expected": [
+        198,
+        208,
+        218,
+        228,
+        238,
+        248,
+        258,
+        268
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/membership/4/32/5",
+      "actual": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/32/5/0",
+      "actual": [
+        198,
+        208,
+        218,
+        228,
+        238,
+        248,
+        258,
+        268
+      ],
+      "expected": [
+        198,
+        208,
+        218,
+        228,
+        238,
+        248,
+        258,
+        268
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/32/5/1",
+      "actual": [
+        198,
+        208,
+        218,
+        228,
+        238,
+        248,
+        258,
+        268
+      ],
+      "expected": [
+        198,
+        208,
+        218,
+        228,
+        238,
+        248,
+        258,
+        268
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/32/5/1",
+      "actual": [
+        -42,
+        -32,
+        -22,
+        -12,
+        -2,
+        8,
+        18,
+        28
+      ],
+      "expected": [
+        -42,
+        -32,
+        -22,
+        -12,
+        -2,
+        8,
+        18,
+        28
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/32/5/2",
+      "actual": [
+        -42,
+        -32,
+        -22,
+        -12,
+        -2,
+        8,
+        18,
+        28
+      ],
+      "expected": [
+        -42,
+        -32,
+        -22,
+        -12,
+        -2,
+        8,
+        18,
+        28
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/32/5/2",
+      "actual": [
+        38,
+        48,
+        58,
+        68,
+        78,
+        88,
+        98,
+        108
+      ],
+      "expected": [
+        38,
+        48,
+        58,
+        68,
+        78,
+        88,
+        98,
+        108
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/32/5/3",
+      "actual": [
+        38,
+        48,
+        58,
+        68,
+        78,
+        88,
+        98,
+        108
+      ],
+      "expected": [
+        38,
+        48,
+        58,
+        68,
+        78,
+        88,
+        98,
+        108
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/send/4/32/5/3",
+      "actual": [
+        118,
+        128,
+        138,
+        148,
+        158,
+        168,
+        178,
+        188
+      ],
+      "expected": [
+        118,
+        128,
+        138,
+        148,
+        158,
+        168,
+        178,
+        188
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/receive/4/32/5/0",
+      "actual": [
+        118,
+        128,
+        138,
+        148,
+        158,
+        168,
+        178,
+        188
+      ],
+      "expected": [
+        118,
+        128,
+        138,
+        148,
+        158,
+        168,
+        178,
+        188
+      ],
+      "pass": true
+    },
+    {
+      "name": "collective/broadcast",
+      "actual": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "collective/all-gather",
+      "actual": [
+        [
+          1,
+          2,
+          10,
+          20
+        ],
+        [
+          1,
+          2,
+          10,
+          20
+        ]
+      ],
+      "expected": [
+        [
+          1,
+          2,
+          10,
+          20
+        ],
+        [
+          1,
+          2,
+          10,
+          20
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "collective/reduce-scatter",
+      "actual": [
+        [
+          11
+        ],
+        [
+          22
+        ]
+      ],
+      "expected": [
+        [
+          11
+        ],
+        [
+          22
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "collective/all-reduce",
+      "actual": [
+        [
+          11,
+          22
+        ],
+        [
+          11,
+          22
+        ]
+      ],
+      "expected": [
+        [
+          11,
+          22
+        ],
+        [
+          11,
+          22
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "collective/nonzero root",
+      "actual": [
+        [
+          10,
+          20
+        ],
+        [
+          10,
+          20
+        ]
+      ],
+      "expected": [
+        [
+          10,
+          20
+        ],
+        [
+          10,
+          20
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "name": "ring/null",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "ring/empty ranks",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "ring/uneven",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "ring/mismatch",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "ring/noninteger",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "ring/too many",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "collective/root",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "collective/kind",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "scale/summary/0",
+      "actual": [
+        18,
+        18,
+        48,
+        true,
+        true
+      ],
+      "expected": [
+        18,
+        18,
+        48,
+        true,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "name": "scale/ratios/0",
+      "actual": [
+        1,
+        1,
+        0.4444444444444444
+      ],
+      "expected": [
+        1,
+        1,
+        0.4444444444444444
+      ],
+      "pass": true
+    },
+    {
+      "name": "scale/summary/1",
+      "actual": [
+        14,
+        18,
+        32,
+        true,
+        true
+      ],
+      "expected": [
+        14,
+        18,
+        32,
+        true,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "name": "scale/ratios/1",
+      "actual": [
+        1.2857142857142858,
+        0.6428571428571429,
+        0.5714285714285714
+      ],
+      "expected": [
+        1.2857142857142858,
+        0.6428571428571429,
+        0.5714285714285714
+      ],
+      "pass": true
+    },
+    {
+      "name": "scale/summary/2",
+      "actual": [
+        22,
+        66,
+        48,
+        true,
+        false
+      ],
+      "expected": [
+        22,
+        66,
+        48,
+        true,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "name": "scale/ratios/2",
+      "actual": [
+        3,
+        0.75,
+        1.4545454545454546
+      ],
+      "expected": [
+        3,
+        0.75,
+        1.4545454545454546
+      ],
+      "pass": true
+    },
+    {
+      "name": "scale/summary/3",
+      "actual": [
+        18,
+        20,
+        28,
+        false,
+        false
+      ],
+      "expected": [
+        18,
+        20,
+        28,
+        false,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "name": "scale/ratios/3",
+      "actual": [
+        1.1111111111111112,
+        0.2777777777777778,
+        0.5
+      ],
+      "expected": [
+        1.1111111111111112,
+        0.2777777777777778,
+        0.5
+      ],
+      "pass": true
+    },
+    {
+      "name": "scale/summary/4",
+      "actual": [
+        17,
+        16,
+        32,
+        true,
+        false
+      ],
+      "expected": [
+        17,
+        16,
+        32,
+        true,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "name": "scale/ratios/4",
+      "actual": [
+        0.9411764705882353,
+        0.47058823529411764,
+        0.4117647058823529
+      ],
+      "expected": [
+        0.9411764705882353,
+        0.47058823529411764,
+        0.4117647058823529
+      ],
+      "pass": true
+    },
+    {
+      "name": "scale/zero work",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "scale/zero bandwidth",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "scale/fractional work",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "scale/negative budget",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "scale/single rank traffic",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "scale/nan",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "arrangements/capacity",
+      "actual": [
+        72,
+        48,
+        48
+      ],
+      "expected": [
+        72,
+        48,
+        48
+      ],
+      "pass": true
+    },
+    {
+      "name": "arrangements/traffic",
+      "actual": [
+        0,
+        192,
+        96
+      ],
+      "expected": [
+        0,
+        192,
+        96
+      ],
+      "pass": true
+    },
+    {
+      "name": "arrangements/fit",
+      "actual": [
+        false,
+        true,
+        true
+      ],
+      "expected": [
+        false,
+        true,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "name": "arrangements/uneven",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "assessment/Partition inputs, weights and layers across GPUs/good",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "assessment/Partition inputs, weights and layers across GPUs/equiv",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "assessment/Partition inputs, weights and layers across GPUs/wrong",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "assessment/Partition inputs, weights and layers across GPUs/blank",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "assessment/Partition inputs, weights and layers across GPUs/extra",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "assessment/Partition inputs, weights and layers across GPUs/nonfinite",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "assessment/Partition inputs, weights and layers across GPUs/hex",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "assessment/Trace a transfer through a topology/good",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "assessment/Trace a transfer through a topology/equiv",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "assessment/Trace a transfer through a topology/wrong",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "assessment/Trace a transfer through a topology/blank",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "assessment/Trace a transfer through a topology/extra",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "assessment/Trace a transfer through a topology/nonfinite",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "assessment/Trace a transfer through a topology/hex",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "assessment/Follow chunks through ring all-reduce/good",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "assessment/Follow chunks through ring all-reduce/equiv",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "assessment/Follow chunks through ring all-reduce/wrong",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "assessment/Follow chunks through ring all-reduce/blank",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "assessment/Follow chunks through ring all-reduce/extra",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "assessment/Follow chunks through ring all-reduce/nonfinite",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "assessment/Follow chunks through ring all-reduce/hex",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "assessment/Choose a distributed design under constraints/good",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "assessment/Choose a distributed design under constraints/equiv",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "assessment/Choose a distributed design under constraints/wrong",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "assessment/Choose a distributed design under constraints/blank",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "assessment/Choose a distributed design under constraints/extra",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "assessment/Choose a distributed design under constraints/nonfinite",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "assessment/Choose a distributed design under constraints/hex",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    }
+  ]
+}
