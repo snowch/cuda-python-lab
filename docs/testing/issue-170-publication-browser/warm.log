@@ -1,0 +1,55 @@
+Chromium 156.0.8078.79 prior 287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a 11528b67aa4b6571e679f76766fd6304147b0b32 current 73a90fbe9e24f78d60de0d48fad2310deaa8c8e27af9c12406613b7b48c8ef29 9c3c566d47cd187d25f0a7cc9936da4d8661ffc0
+offline #lesson/first-value Write your first GPU value
+offline #lesson/vector-add One thread, one element
+offline #lesson/grid-stride Let each thread do more work
+offline #lesson/transfers Count bytes moved between host and GPU
+offline #lesson/coalescing See how threads group memory accesses
+offline #lesson/divergence When threads take different branches
+offline #lesson/reduction Add values across a block
+offline #lesson/histogram Count inputs by category
+offline #lesson/scan Find positions with running totals
+offline #lesson/tiled-transpose Transpose through a shared tile
+offline #lesson/matmul Reuse inputs in matrix multiplication
+offline #lesson/softmax Build a stable softmax
+offline #lesson/gather Read values through an index array
+offline #lesson/stencil Share neighboring values across threads
+offline #lesson/precision See how rounding changes a sum
+offline #lesson/sync-debug Keep edge threads at the barrier
+offline #lesson/fusion Avoid temporary-array reads and writes
+offline #lesson/mastery-rectangular Own a rectangular output cell
+offline #lesson/mastery-adversarial Design a test that exposes a missing write
+offline #lesson/mastery-volume Own a cell in a three-dimensional volume
+offline #lesson/mastery-scatter Sum contributions into destination bins
+offline #lesson/mastery-block-choice Choose a block width and reason about resource limits
+offline #lesson/mastery-hierarchical-reduction Combine partial block sums
+offline #lesson/mastery-stable-compaction Compact kept values in their original order
+offline #lesson/mastery-warp-eligibility What runs while a warp waits?
+offline #lesson/mastery-cache-reuse Why do repeated loads sometimes miss?
+offline #lesson/mastery-mixed-precision What changes when inputs use fewer bits?
+offline #lesson/mastery-registers Why can extra live values limit work?
+offline #lesson/mastery-primitives How can lanes exchange values?
+offline #lesson/mastery-streams When can transfers and kernels overlap?
+offline #lesson/mastery-benchmark How do you measure a fair speedup?
+offline #lesson/mastery-roofline What limits arithmetic throughput?
+offline #lesson/mastery-mma How does a matrix tile accumulate?
+offline #lesson/mastery-gemm Reuse one operand across two GEMM outputs
+offline #lesson/mastery-attention Keep a stable attention numerator across tiles
+offline #lesson/mastery-kv-cache Reuse cached keys and values during decode
+offline #lesson/mastery-routing Route tokens without losing their original order
+offline #lesson/mastery-instruction-dependencies Follow instruction dependencies and issue limits
+offline #lesson/mastery-atomic-ordering Distinguish atomicity from publication
+offline #lesson/mastery-buffer-lifetimes Reuse buffers only after their last consumer
+offline #lesson/mastery-graph-replay Separate graph submission cost from device work
+offline #lesson/mastery-quantisation Quantise storage, then reconstruct
+offline #lesson/mastery-inference-accounting Prefill versus decode: account for work and bytes
+offline #lesson/mastery-moe-execution Mixture of experts: dispatch, capacity and combine
+offline #lesson/mastery-inference-capstone Choose an inference configuration under two constraints
+offline #lesson/jetson-memory Integrated GPU memory: same DRAM, different access
+offline #lesson/jetson-power Power, clocks and sustained throughput
+offline #lesson/jetson-edge-inference Fit a small edge inference pipeline
+offline #lesson/jetson-capstone Embedded engineering capstone: decide and falsify
+offline #lesson/distributed-partition Partition inputs, weights and layers across GPUs
+offline #lesson/distributed-topology Trace a transfer through a topology
+offline #lesson/distributed-collectives Follow chunks through ring all-reduce
+offline #lesson/distributed-scaling Choose a distributed design under constraints
+PASS: warm upgrade and 53 offline routes; exact notebook bytes

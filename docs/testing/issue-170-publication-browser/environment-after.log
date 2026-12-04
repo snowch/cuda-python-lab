@@ -1,0 +1,31 @@
+Fri Dec  4 15:58:32 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          32G  1.3G   29G   5% /
+               total        used        free      shared  buff/cache   available
+Mem:            17Gi       755Mi        15Gi       220Ki       1.3Gi        16Gi
+Swap:             0B          0B          0B
+processes
+29
+threads
+82
+zombies
+9
+/sys/fs/cgroup/pids.current 81
+/sys/fs/cgroup/pids.max max
+/sys/fs/cgroup/memory.current 1430769664
+/sys/fs/cgroup/memory.max 17179869184
+71955
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
+v24.22.3
+9c3c566d47cd187d25f0a7cc9936da4d8661ffc0
+9c3c566d47cd187d25f0a7cc9936da4d8661ffc0	HEAD
+HTTP/1.1 200 OK
+date: Fri, 04 Dec 2026 15:58:32 GMT
+server: envoy
+
+HTTP/2 200 
+server: envoy
+content-type: text/html; charset=utf-8
+last-modified: Fri, 04 Dec 2026 14:53:45 GMT
+access-control-allow-origin: *
+etag: "6b12d3f9-1c50"

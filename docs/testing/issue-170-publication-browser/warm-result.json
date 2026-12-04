@@ -1,0 +1,233 @@
+{
+  "browser": "156.0.8078.79",
+  "prior": {
+    "id": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "commit": "11528b67aa4b6571e679f76766fd6304147b0b32"
+  },
+  "current": {
+    "id": "73a90fbe9e24f78d60de0d48fad2310deaa8c8e27af9c12406613b7b48c8ef29",
+    "commit": "9c3c566d47cd187d25f0a7cc9936da4d8661ffc0"
+  },
+  "routes": [
+    {
+      "href": "#lesson/first-value",
+      "title": "Write your first GPU value"
+    },
+    {
+      "href": "#lesson/vector-add",
+      "title": "One thread, one element"
+    },
+    {
+      "href": "#lesson/grid-stride",
+      "title": "Let each thread do more work"
+    },
+    {
+      "href": "#lesson/transfers",
+      "title": "Count bytes moved between host and GPU"
+    },
+    {
+      "href": "#lesson/coalescing",
+      "title": "See how threads group memory accesses"
+    },
+    {
+      "href": "#lesson/divergence",
+      "title": "When threads take different branches"
+    },
+    {
+      "href": "#lesson/reduction",
+      "title": "Add values across a block"
+    },
+    {
+      "href": "#lesson/histogram",
+      "title": "Count inputs by category"
+    },
+    {
+      "href": "#lesson/scan",
+      "title": "Find positions with running totals"
+    },
+    {
+      "href": "#lesson/tiled-transpose",
+      "title": "Transpose through a shared tile"
+    },
+    {
+      "href": "#lesson/matmul",
+      "title": "Reuse inputs in matrix multiplication"
+    },
+    {
+      "href": "#lesson/softmax",
+      "title": "Build a stable softmax"
+    },
+    {
+      "href": "#lesson/gather",
+      "title": "Read values through an index array"
+    },
+    {
+      "href": "#lesson/stencil",
+      "title": "Share neighboring values across threads"
+    },
+    {
+      "href": "#lesson/precision",
+      "title": "See how rounding changes a sum"
+    },
+    {
+      "href": "#lesson/sync-debug",
+      "title": "Keep edge threads at the barrier"
+    },
+    {
+      "href": "#lesson/fusion",
+      "title": "Avoid temporary-array reads and writes"
+    },
+    {
+      "href": "#lesson/mastery-rectangular",
+      "title": "Own a rectangular output cell"
+    },
+    {
+      "href": "#lesson/mastery-adversarial",
+      "title": "Design a test that exposes a missing write"
+    },
+    {
+      "href": "#lesson/mastery-volume",
+      "title": "Own a cell in a three-dimensional volume"
+    },
+    {
+      "href": "#lesson/mastery-scatter",
+      "title": "Sum contributions into destination bins"
+    },
+    {
+      "href": "#lesson/mastery-block-choice",
+      "title": "Choose a block width and reason about resource limits"
+    },
+    {
+      "href": "#lesson/mastery-hierarchical-reduction",
+      "title": "Combine partial block sums"
+    },
+    {
+      "href": "#lesson/mastery-stable-compaction",
+      "title": "Compact kept values in their original order"
+    },
+    {
+      "href": "#lesson/mastery-warp-eligibility",
+      "title": "What runs while a warp waits?"
+    },
+    {
+      "href": "#lesson/mastery-cache-reuse",
+      "title": "Why do repeated loads sometimes miss?"
+    },
+    {
+      "href": "#lesson/mastery-mixed-precision",
+      "title": "What changes when inputs use fewer bits?"
+    },
+    {
+      "href": "#lesson/mastery-registers",
+      "title": "Why can extra live values limit work?"
+    },
+    {
+      "href": "#lesson/mastery-primitives",
+      "title": "How can lanes exchange values?"
+    },
+    {
+      "href": "#lesson/mastery-streams",
+      "title": "When can transfers and kernels overlap?"
+    },
+    {
+      "href": "#lesson/mastery-benchmark",
+      "title": "How do you measure a fair speedup?"
+    },
+    {
+      "href": "#lesson/mastery-roofline",
+      "title": "What limits arithmetic throughput?"
+    },
+    {
+      "href": "#lesson/mastery-mma",
+      "title": "How does a matrix tile accumulate?"
+    },
+    {
+      "href": "#lesson/mastery-gemm",
+      "title": "Reuse one operand across two GEMM outputs"
+    },
+    {
+      "href": "#lesson/mastery-attention",
+      "title": "Keep a stable attention numerator across tiles"
+    },
+    {
+      "href": "#lesson/mastery-kv-cache",
+      "title": "Reuse cached keys and values during decode"
+    },
+    {
+      "href": "#lesson/mastery-routing",
+      "title": "Route tokens without losing their original order"
+    },
+    {
+      "href": "#lesson/mastery-instruction-dependencies",
+      "title": "Follow instruction dependencies and issue limits"
+    },
+    {
+      "href": "#lesson/mastery-atomic-ordering",
+      "title": "Distinguish atomicity from publication"
+    },
+    {
+      "href": "#lesson/mastery-buffer-lifetimes",
+      "title": "Reuse buffers only after their last consumer"
+    },
+    {
+      "href": "#lesson/mastery-graph-replay",
+      "title": "Separate graph submission cost from device work"
+    },
+    {
+      "href": "#lesson/mastery-quantisation",
+      "title": "Quantise storage, then reconstruct"
+    },
+    {
+      "href": "#lesson/mastery-inference-accounting",
+      "title": "Prefill versus decode: account for work and bytes"
+    },
+    {
+      "href": "#lesson/mastery-moe-execution",
+      "title": "Mixture of experts: dispatch, capacity and combine"
+    },
+    {
+      "href": "#lesson/mastery-inference-capstone",
+      "title": "Choose an inference configuration under two constraints"
+    },
+    {
+      "href": "#lesson/jetson-memory",
+      "title": "Integrated GPU memory: same DRAM, different access"
+    },
+    {
+      "href": "#lesson/jetson-power",
+      "title": "Power, clocks and sustained throughput"
+    },
+    {
+      "href": "#lesson/jetson-edge-inference",
+      "title": "Fit a small edge inference pipeline"
+    },
+    {
+      "href": "#lesson/jetson-capstone",
+      "title": "Embedded engineering capstone: decide and falsify"
+    },
+    {
+      "href": "#lesson/distributed-partition",
+      "title": "Partition inputs, weights and layers across GPUs"
+    },
+    {
+      "href": "#lesson/distributed-topology",
+      "title": "Trace a transfer through a topology"
+    },
+    {
+      "href": "#lesson/distributed-collectives",
+      "title": "Follow chunks through ring all-reduce"
+    },
+    {
+      "href": "#lesson/distributed-scaling",
+      "title": "Choose a distributed design under constraints"
+    }
+  ],
+  "priorOffline": true,
+  "currentOffline": true,
+  "note": true,
+  "case": true,
+  "prediction": true,
+  "draft": true,
+  "completion": true,
+  "exactNotebookBytes": true
+}

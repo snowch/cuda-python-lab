@@ -1,0 +1,55 @@
+Chromium 156.0.8078.79
+#lesson/first-value Write your first GPU value
+#lesson/vector-add One thread, one element
+#lesson/grid-stride Let each thread do more work
+#lesson/transfers Count bytes moved between host and GPU
+#lesson/coalescing See how threads group memory accesses
+#lesson/divergence When threads take different branches
+#lesson/reduction Add values across a block
+#lesson/histogram Count inputs by category
+#lesson/scan Find positions with running totals
+#lesson/tiled-transpose Transpose through a shared tile
+#lesson/matmul Reuse inputs in matrix multiplication
+#lesson/softmax Build a stable softmax
+#lesson/gather Read values through an index array
+#lesson/stencil Share neighboring values across threads
+#lesson/precision See how rounding changes a sum
+#lesson/sync-debug Keep edge threads at the barrier
+#lesson/fusion Avoid temporary-array reads and writes
+#lesson/mastery-rectangular Own a rectangular output cell
+#lesson/mastery-adversarial Design a test that exposes a missing write
+#lesson/mastery-volume Own a cell in a three-dimensional volume
+#lesson/mastery-scatter Sum contributions into destination bins
+#lesson/mastery-block-choice Choose a block width and reason about resource limits
+#lesson/mastery-hierarchical-reduction Combine partial block sums
+#lesson/mastery-stable-compaction Compact kept values in their original order
+#lesson/mastery-warp-eligibility What runs while a warp waits?
+#lesson/mastery-cache-reuse Why do repeated loads sometimes miss?
+#lesson/mastery-mixed-precision What changes when inputs use fewer bits?
+#lesson/mastery-registers Why can extra live values limit work?
+#lesson/mastery-primitives How can lanes exchange values?
+#lesson/mastery-streams When can transfers and kernels overlap?
+#lesson/mastery-benchmark How do you measure a fair speedup?
+#lesson/mastery-roofline What limits arithmetic throughput?
+#lesson/mastery-mma How does a matrix tile accumulate?
+#lesson/mastery-gemm Reuse one operand across two GEMM outputs
+#lesson/mastery-attention Keep a stable attention numerator across tiles
+#lesson/mastery-kv-cache Reuse cached keys and values during decode
+#lesson/mastery-routing Route tokens without losing their original order
+#lesson/mastery-instruction-dependencies Follow instruction dependencies and issue limits
+#lesson/mastery-atomic-ordering Distinguish atomicity from publication
+#lesson/mastery-buffer-lifetimes Reuse buffers only after their last consumer
+#lesson/mastery-graph-replay Separate graph submission cost from device work
+#lesson/mastery-quantisation Quantise storage, then reconstruct
+#lesson/mastery-inference-accounting Prefill versus decode: account for work and bytes
+#lesson/mastery-moe-execution Mixture of experts: dispatch, capacity and combine
+#lesson/mastery-inference-capstone Choose an inference configuration under two constraints
+#lesson/jetson-memory Integrated GPU memory: same DRAM, different access
+#lesson/jetson-power Power, clocks and sustained throughput
+#lesson/jetson-edge-inference Fit a small edge inference pipeline
+#lesson/jetson-capstone Embedded engineering capstone: decide and falsify
+#lesson/distributed-partition Partition inputs, weights and layers across GPUs
+#lesson/distributed-topology Trace a transfer through a topology
+#lesson/distributed-collectives Follow chunks through ring all-reduce
+#lesson/distributed-scaling Choose a distributed design under constraints
+PASS: 53 routes

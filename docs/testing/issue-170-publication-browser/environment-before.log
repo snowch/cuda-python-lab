@@ -1,0 +1,11 @@
+Observed 2026-12-04 15:54:23 UTC (preflight command):
+/workspace overlay 32G total, 820K used, 30G available (1%);
+17Gi memory total, 617Mi used, 16Gi available, no swap;
+20 processes, 75 threads, zero zombies;
+pids.current 75, pids.max max; memory.current 75390976, memory.max 17179869184;
+ulimit -u 71955;
+git ls-remote HEAD 9c3c566d47cd187d25f0a7cc9936da4d8661ffc0;
+gh auth status logged in snowch (token redacted);
+GitHub API permissions push=true, pull=true; default branch main, open PR list empty.
+Public HTTPS HTTP/2 200 observed 15:55:05 UTC.
+Chromium 156.0.8078.79, Node v24.22.3, installed Playwright core.
