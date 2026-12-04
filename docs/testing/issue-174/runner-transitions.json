@@ -1,0 +1,122 @@
+{
+  "history": [
+    {
+      "state": "neutral",
+      "label": "Code runner: not initialised"
+    },
+    {
+      "state": "busy",
+      "label": "Code runner: initialising"
+    },
+    {
+      "state": "ready",
+      "label": "Code runner: ready"
+    },
+    {
+      "state": "busy",
+      "label": "Code runner: busy"
+    },
+    {
+      "state": "ready",
+      "label": "Code runner: ready"
+    },
+    {
+      "state": "ready",
+      "label": "Code runner: ready"
+    },
+    {
+      "state": "ready",
+      "label": "Code runner: ready"
+    },
+    {
+      "state": "neutral",
+      "label": "Code runner: not initialised"
+    },
+    {
+      "state": "busy",
+      "label": "Code runner: initialising"
+    },
+    {
+      "state": "neutral",
+      "label": "Code runner: not initialised"
+    }
+  ],
+  "events": [
+    {
+      "runtime": "starting",
+      "badge": "neutral"
+    },
+    {
+      "runtime": "starting",
+      "badge": "busy"
+    },
+    {
+      "runtime": "ready",
+      "badge": "busy"
+    },
+    {
+      "runtime": "ready",
+      "badge": "ready"
+    },
+    {
+      "runtime": "compiling",
+      "badge": "ready"
+    },
+    {
+      "runtime": "compiling",
+      "badge": "busy"
+    },
+    {
+      "runtime": "running",
+      "badge": "busy"
+    },
+    {
+      "runtime": "ready",
+      "badge": "busy"
+    },
+    {
+      "runtime": "ready",
+      "badge": "ready"
+    },
+    {
+      "runtime": "compiling",
+      "badge": "ready"
+    },
+    {
+      "runtime": "compiling",
+      "badge": "busy"
+    },
+    {
+      "runtime": "ready",
+      "badge": "busy"
+    },
+    {
+      "runtime": "ready",
+      "badge": "ready"
+    },
+    {
+      "runtime": "stopped",
+      "badge": "ready"
+    },
+    {
+      "runtime": "stopped",
+      "badge": "neutral"
+    },
+    {
+      "runtime": "starting",
+      "badge": "neutral"
+    },
+    {
+      "runtime": "starting",
+      "badge": "busy"
+    },
+    {
+      "runtime": "stopped",
+      "badge": "busy"
+    },
+    {
+      "runtime": "stopped",
+      "badge": "neutral"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+✔ reuses one worker across clients, while messages/results belong to each current run (2.09575ms)
+✔ idle release counts from completion and never interrupts a running job (0.50351ms)
+✔ explicit stop cancels the owner, ignores late replies and allows a fresh worker (0.31857ms)
+✔ timeout and crashes release memory and next run can start again (0.506043ms)
+✔ a second client cannot replace the busy job, and detaching another client cannot cancel it (0.359722ms)
+✔ manual startup prepares without running code, and compile errors keep the toolchain ready (0.374374ms)
+✔ Compile during manual startup waits, then runs automatically on the same worker (0.368706ms)
+✔ stopping or detaching a queued compile cancels startup without running that code (0.34514ms)
+✔ startup errors reach the queued compile without leaving an editor waiting (0.31813ms)
+✔ default idle policy is thirty minutes and settings keep the last completion as the deadline origin (0.455167ms)
+✔ shortening an expired idle policy releases memory; changing it during a run does not interrupt code (0.274994ms)
+✔ telemetry updates allocation without completing a job; elapsed time includes queued startup and survives memory release (0.296497ms)
+✔ Python program errors keep the toolchain and do not count as completed runs (0.23886ms)
+✔ only infrastructure download failures emit runtime recovery (0.262235ms)
+✔ a worker import failure during startup opens infrastructure recovery (0.213682ms)
+✔ availability follows actual lifecycle, not normal program results (0.338921ms)
+✔ real runner availability overlay and responsive header retain local results and keyboard/touch controls (17240.049507ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 17642.690912

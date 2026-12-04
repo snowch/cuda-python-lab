@@ -1,0 +1,482 @@
+[
+  {
+    "mode": "css-px",
+    "physicalWidth": 320,
+    "innerWidth": 320,
+    "dpr": 1,
+    "documentWidth": 320,
+    "headerWidth": 320,
+    "headerScrollWidth": 320,
+    "theme": "light",
+    "taskTop": 3318.375,
+    "guidedTop": 2586.609375,
+    "runTop": 4263.734375,
+    "breadcrumb": "Write your first GPU value",
+    "controls": [
+      {
+        "id": "code-runner-open",
+        "x": 16,
+        "y": 60,
+        "width": 150.0625,
+        "height": 48,
+        "label": "Code runner",
+        "badge": "neutral"
+      },
+      {
+        "id": "app-status-open",
+        "x": 174.859375,
+        "y": 60,
+        "width": 106.921875,
+        "height": 48,
+        "label": "Offline",
+        "badge": "neutral"
+      },
+      {
+        "id": "theme",
+        "x": 16,
+        "y": 116,
+        "width": 108.890625,
+        "height": 48,
+        "label": "Theme"
+      }
+    ],
+    "baseline": {
+      "taskTop": 3328.734375,
+      "guidedTop": 2596.96875,
+      "runTop": 4274.09375
+    },
+    "drawerFocus": "restored"
+  },
+  {
+    "mode": "css-px",
+    "physicalWidth": 320,
+    "innerWidth": 320,
+    "dpr": 1,
+    "documentWidth": 320,
+    "headerWidth": 320,
+    "headerScrollWidth": 320,
+    "theme": "dark",
+    "taskTop": 3318.375,
+    "guidedTop": 2586.609375,
+    "runTop": 4263.734375,
+    "breadcrumb": "Write your first GPU value",
+    "controls": [
+      {
+        "id": "code-runner-open",
+        "x": 16,
+        "y": 60,
+        "width": 150.0625,
+        "height": 48,
+        "label": "Code runner",
+        "badge": "neutral"
+      },
+      {
+        "id": "app-status-open",
+        "x": 174.859375,
+        "y": 60,
+        "width": 106.921875,
+        "height": 48,
+        "label": "Offline",
+        "badge": "neutral"
+      },
+      {
+        "id": "theme",
+        "x": 16,
+        "y": 116,
+        "width": 108.890625,
+        "height": 48,
+        "label": "Theme"
+      }
+    ],
+    "baseline": {
+      "taskTop": 3328.734375,
+      "guidedTop": 2596.96875,
+      "runTop": 4274.09375
+    },
+    "drawerFocus": "restored"
+  },
+  {
+    "mode": "css-px",
+    "physicalWidth": 360,
+    "innerWidth": 360,
+    "dpr": 1,
+    "documentWidth": 360,
+    "headerWidth": 360,
+    "headerScrollWidth": 360,
+    "theme": "light",
+    "taskTop": 3109.25,
+    "guidedTop": 2433.578125,
+    "runTop": 4026.5625,
+    "breadcrumb": "Write your first GPU value",
+    "controls": [
+      {
+        "id": "code-runner-open",
+        "x": 16,
+        "y": 60,
+        "width": 150.0625,
+        "height": 48,
+        "label": "Code runner",
+        "badge": "neutral"
+      },
+      {
+        "id": "app-status-open",
+        "x": 174.859375,
+        "y": 60,
+        "width": 106.921875,
+        "height": 48,
+        "label": "Offline",
+        "badge": "neutral"
+      },
+      {
+        "id": "theme",
+        "x": 16,
+        "y": 116,
+        "width": 108.890625,
+        "height": 48,
+        "label": "Theme"
+      }
+    ],
+    "baseline": {
+      "taskTop": 3119.609375,
+      "guidedTop": 2443.9375,
+      "runTop": 4036.921875
+    },
+    "drawerFocus": "restored"
+  },
+  {
+    "mode": "css-px",
+    "physicalWidth": 360,
+    "innerWidth": 360,
+    "dpr": 1,
+    "documentWidth": 360,
+    "headerWidth": 360,
+    "headerScrollWidth": 360,
+    "theme": "dark",
+    "taskTop": 3109.25,
+    "guidedTop": 2433.578125,
+    "runTop": 4026.5625,
+    "breadcrumb": "Write your first GPU value",
+    "controls": [
+      {
+        "id": "code-runner-open",
+        "x": 16,
+        "y": 60,
+        "width": 150.0625,
+        "height": 48,
+        "label": "Code runner",
+        "badge": "neutral"
+      },
+      {
+        "id": "app-status-open",
+        "x": 174.859375,
+        "y": 60,
+        "width": 106.921875,
+        "height": 48,
+        "label": "Offline",
+        "badge": "neutral"
+      },
+      {
+        "id": "theme",
+        "x": 16,
+        "y": 116,
+        "width": 108.890625,
+        "height": 48,
+        "label": "Theme"
+      }
+    ],
+    "baseline": {
+      "taskTop": 3119.609375,
+      "guidedTop": 2443.9375,
+      "runTop": 4036.921875
+    },
+    "drawerFocus": "restored"
+  },
+  {
+    "mode": "css-px",
+    "physicalWidth": 390,
+    "innerWidth": 390,
+    "dpr": 1,
+    "documentWidth": 390,
+    "headerWidth": 390,
+    "headerScrollWidth": 390,
+    "theme": "light",
+    "taskTop": 2991.21875,
+    "guidedTop": 2371.640625,
+    "runTop": 3884.25,
+    "breadcrumb": "Write your first GPU value",
+    "controls": [
+      {
+        "id": "code-runner-open",
+        "x": 16,
+        "y": 60,
+        "width": 150.0625,
+        "height": 48,
+        "label": "Code runner",
+        "badge": "neutral"
+      },
+      {
+        "id": "app-status-open",
+        "x": 174.859375,
+        "y": 60,
+        "width": 106.921875,
+        "height": 48,
+        "label": "Offline",
+        "badge": "neutral"
+      },
+      {
+        "id": "theme",
+        "x": 16,
+        "y": 116,
+        "width": 108.890625,
+        "height": 48,
+        "label": "Theme"
+      }
+    ],
+    "baseline": {
+      "taskTop": 3001.578125,
+      "guidedTop": 2382,
+      "runTop": 3894.609375
+    },
+    "drawerFocus": "restored"
+  },
+  {
+    "mode": "css-px",
+    "physicalWidth": 390,
+    "innerWidth": 390,
+    "dpr": 1,
+    "documentWidth": 390,
+    "headerWidth": 390,
+    "headerScrollWidth": 390,
+    "theme": "dark",
+    "taskTop": 2991.21875,
+    "guidedTop": 2371.640625,
+    "runTop": 3884.25,
+    "breadcrumb": "Write your first GPU value",
+    "controls": [
+      {
+        "id": "code-runner-open",
+        "x": 16,
+        "y": 60,
+        "width": 150.0625,
+        "height": 48,
+        "label": "Code runner",
+        "badge": "neutral"
+      },
+      {
+        "id": "app-status-open",
+        "x": 174.859375,
+        "y": 60,
+        "width": 106.921875,
+        "height": 48,
+        "label": "Offline",
+        "badge": "neutral"
+      },
+      {
+        "id": "theme",
+        "x": 16,
+        "y": 116,
+        "width": 108.890625,
+        "height": 48,
+        "label": "Theme"
+      }
+    ],
+    "baseline": {
+      "taskTop": 3001.578125,
+      "guidedTop": 2382,
+      "runTop": 3894.609375
+    },
+    "drawerFocus": "restored"
+  },
+  {
+    "mode": "truezoom",
+    "physicalWidth": 780,
+    "innerWidth": 390,
+    "dpr": 2,
+    "documentWidth": 390,
+    "headerWidth": 390,
+    "headerScrollWidth": 390,
+    "theme": "light",
+    "taskTop": 2994.25,
+    "guidedTop": 2371.671875,
+    "runTop": 3887.3046875,
+    "breadcrumb": "Write your first GPU value",
+    "controls": [
+      {
+        "id": "code-runner-open",
+        "x": 16,
+        "y": 60,
+        "width": 150.0625,
+        "height": 48,
+        "label": "Code runner",
+        "badge": "neutral"
+      },
+      {
+        "id": "app-status-open",
+        "x": 174.859375,
+        "y": 60,
+        "width": 106.921875,
+        "height": 48,
+        "label": "Offline",
+        "badge": "neutral"
+      },
+      {
+        "id": "theme",
+        "x": 16,
+        "y": 116,
+        "width": 108.890625,
+        "height": 48,
+        "label": "Theme"
+      }
+    ],
+    "baseline": {
+      "taskTop": 3004.6015625,
+      "guidedTop": 2382.0234375,
+      "runTop": 3897.65625
+    },
+    "drawerFocus": "restored"
+  },
+  {
+    "mode": "truezoom",
+    "physicalWidth": 780,
+    "innerWidth": 390,
+    "dpr": 2,
+    "documentWidth": 390,
+    "headerWidth": 390,
+    "headerScrollWidth": 390,
+    "theme": "dark",
+    "taskTop": 2994.25,
+    "guidedTop": 2371.671875,
+    "runTop": 3887.3046875,
+    "breadcrumb": "Write your first GPU value",
+    "controls": [
+      {
+        "id": "code-runner-open",
+        "x": 16,
+        "y": 60,
+        "width": 150.0625,
+        "height": 48,
+        "label": "Code runner",
+        "badge": "neutral"
+      },
+      {
+        "id": "app-status-open",
+        "x": 174.859375,
+        "y": 60,
+        "width": 106.921875,
+        "height": 48,
+        "label": "Offline",
+        "badge": "neutral"
+      },
+      {
+        "id": "theme",
+        "x": 16,
+        "y": 116,
+        "width": 108.890625,
+        "height": 48,
+        "label": "Theme"
+      }
+    ],
+    "baseline": {
+      "taskTop": 3004.6015625,
+      "guidedTop": 2382.0234375,
+      "runTop": 3897.65625
+    },
+    "drawerFocus": "restored"
+  },
+  {
+    "mode": "truezoom",
+    "physicalWidth": 1440,
+    "innerWidth": 720,
+    "dpr": 2,
+    "documentWidth": 720,
+    "headerWidth": 720,
+    "headerScrollWidth": 720,
+    "theme": "light",
+    "taskTop": 2342.171875,
+    "guidedTop": 1833.28125,
+    "runTop": 3179.1328125,
+    "breadcrumb": "Write your first GPU value",
+    "controls": [
+      {
+        "id": "code-runner-open",
+        "x": 296.53125,
+        "y": 12.5,
+        "width": 150.0625,
+        "height": 48,
+        "label": "Code runner",
+        "badge": "neutral"
+      },
+      {
+        "id": "app-status-open",
+        "x": 460.9921875,
+        "y": 12.5,
+        "width": 106.921875,
+        "height": 48,
+        "label": "Offline",
+        "badge": "neutral"
+      },
+      {
+        "id": "theme",
+        "x": 582.3125,
+        "y": 12.5,
+        "width": 108.890625,
+        "height": 48,
+        "label": "Theme"
+      }
+    ],
+    "baseline": {
+      "taskTop": 2343.5234375,
+      "guidedTop": 1834.6328125,
+      "runTop": 3180.484375
+    },
+    "drawerFocus": "restored"
+  },
+  {
+    "mode": "truezoom",
+    "physicalWidth": 1440,
+    "innerWidth": 720,
+    "dpr": 2,
+    "documentWidth": 720,
+    "headerWidth": 720,
+    "headerScrollWidth": 720,
+    "theme": "dark",
+    "taskTop": 2342.171875,
+    "guidedTop": 1833.28125,
+    "runTop": 3179.1328125,
+    "breadcrumb": "Write your first GPU value",
+    "controls": [
+      {
+        "id": "code-runner-open",
+        "x": 296.53125,
+        "y": 12.5,
+        "width": 150.0625,
+        "height": 48,
+        "label": "Code runner",
+        "badge": "neutral"
+      },
+      {
+        "id": "app-status-open",
+        "x": 460.9921875,
+        "y": 12.5,
+        "width": 106.921875,
+        "height": 48,
+        "label": "Offline",
+        "badge": "neutral"
+      },
+      {
+        "id": "theme",
+        "x": 582.3125,
+        "y": 12.5,
+        "width": 108.890625,
+        "height": 48,
+        "label": "Theme"
+      }
+    ],
+    "baseline": {
+      "taskTop": 2343.5234375,
+      "guidedTop": 1834.6328125,
+      "runTop": 3180.484375
+    },
+    "drawerFocus": "restored"
+  }
+]

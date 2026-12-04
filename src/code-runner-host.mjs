@@ -10,7 +10,7 @@ if(!embedded&&!window.cudaPythonCodeRunner) {
   const actions=document.querySelector('.site-nav')??document.querySelector('main>header');
   if(actions) {
     const button=document.createElement('button');button.type='button';button.className='button';button.id='code-runner-open';button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-controls','code-runner-dialog');button.setAttribute('popovertarget','code-runner-dialog');button.setAttribute('aria-expanded','false');
-    button.append('Code runner');const status=document.createElement('span');status.id='code-runner-summary';button.append(status);actions.prepend(button);
+    button.append('Code runner');const status=document.createElement('span');status.id='code-runner-summary';status.className='runner-status-announcement';status.setAttribute('role','status');document.body.append(status);actions.prepend(button);
     const panel=document.createElement('section');panel.id='code-runner-dialog';panel.className='code-runner-panel';panel.setAttribute('role','dialog');panel.setAttribute('aria-labelledby','code-runner-title');panel.setAttribute('popover','auto');
     const native='showPopover' in panel;if(!native)panel.hidden=true;
     panel.innerHTML=`<div class="runner-heading"><h2 id="code-runner-title">Code runner</h2><button type="button" data-runner-close>Close</button></div>
@@ -93,7 +93,13 @@ if(!embedded&&!window.cudaPythonCodeRunner) {
     const names={stopped:'Stopped',starting:'Starting',compiling:'Compiling',running:'Running',ready:'Ready'};
     const text=(element,value)=>{if(element.textContent!==value)element.textContent=value;};
     const render=()=>{
-      text(status,names[runner.state]);button.dataset.state=runner.state;
+      const availability=runner.availability;
+      const label={neutral:'not initialised',busy:runner.state==='starting'?'initialising':'busy',ready:'ready',unavailable:'unavailable'}[availability];
+      if(button.dataset.state!==runner.state)button.dataset.state=runner.state;
+      if(button.dataset.runnerAvailability!==availability)button.dataset.runnerAvailability=availability;
+      if(button.getAttribute('aria-label')!=='Code runner: '+label)button.setAttribute('aria-label','Code runner: '+label);
+      if(button.title!=='Code runner: '+label)button.title='Code runner: '+label;
+      text(status,'Code runner: '+label);
       text(panel.querySelector('[data-runner-status]'),runner.reason||names[runner.state]+'…');
       text(panel.querySelector('[data-runner-memory]'),wasmSize(runner.wasmBytes));
       text(panel.querySelector('[data-runner-time]'),elapsedTime(runner.lastRunMs));

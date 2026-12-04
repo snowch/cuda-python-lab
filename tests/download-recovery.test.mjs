@@ -24,8 +24,14 @@ for(const fault of ['headers','body','disconnect','hash'])test('Foreground '+fau
  assert.equal(failure.job.wanted,false);
  assert.match(failure.reason,fault==='hash'?/did not match the release/:fault==='disconnect'?/Connection interrupted|No new file bytes/:/No new file bytes/);
  assert.match(failure.action,/Resume download in this tab/);
+ await h.page.waitForFunction(()=>document.querySelector('#app-status-open .lab-header-badge')?.dataset.badge==='paused');
  await h.capture('paused');
  if(fault==='hash'){
+   if(process.env.CUDA174_EVIDENCE){
+     await h.id('app-status-close').click();
+     await h.page.locator('header').first().screenshot({path:process.env.CUDA174_EVIDENCE+'/offline-paused.png'});
+     await h.id('app-status-open').click();
+   }
    // Error/retry remains legible and reachable in the existing modal.
    for(const width of [320,390,820,1440])for(const theme of ['light','dark']){
      await h.page.setViewportSize({width,height:900});await h.page.emulateMedia({colorScheme:theme});
