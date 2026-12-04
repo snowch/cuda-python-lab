@@ -1,0 +1,538 @@
+diff --git a/README.md b/README.md
+index 094bfeb..3a4a5d2 100644
+--- a/README.md
++++ b/README.md
+@@ -21,7 +21,7 @@ Choose **Export .py** in **Editor tools** to run the complete program directly w
+ 
+ The [course outline](https://snowch.github.io/cuda-python-lab/#course) offers **Start learning**, **Continue learning** at the first lesson not marked complete, or **Review contents** after all lessons are marked complete. Completion records reading/progress, not assessment success. The learning-part numbers describe the 53-lesson sequence, not the earlier native hardware roadmap phases.
+ 
+-The attention and KV models use independently checked calculations and challenges. Their browser CUDA attempts returned incorrect results, so these routes have no Run or Console. Optional complete GPU reference source is unverified on native hardware. Simulator investigation is deferred under [#152](https://github.com/snowch/cuda-python-lab/issues/152).
++The attention and KV lessons use independently checked calculations and a qualified bounded scalar CUDA experiment. The supplied host passes a float32 scale divisor because the pinned simulator incorrectly converts 64-bit integers to floating-point; generic conversion remains unsupported. Their shifted exponent arguments use float32 rather than unavailable double-precision libdevice. Only the supplied browser fixtures are qualified, not arbitrary kernels or native hardware. See the [#152 investigation](https://github.com/snowch/cuda-python-lab/issues/152).
+ 
+ The four Jetson lessons use hypothetical inputs and independent numerical challenges, not GPU traces, telemetry or measured performance. The [chapter prerequisites and versioned reference map](docs/curriculum-expansion/jetson-batch-9/README.md) documents the accepted models. Native Jetson capability and measurements remain a separate [physical-device evidence gate (#107)](https://github.com/snowch/cuda-python-lab/issues/107).
+ 
+diff --git a/docs/curriculum-expansion/ai-kernel-batch-6/README.md b/docs/curriculum-expansion/ai-kernel-batch-6/README.md
+index d7e4e43..fb52c62 100644
+--- a/docs/curriculum-expansion/ai-kernel-batch-6/README.md
++++ b/docs/curriculum-expansion/ai-kernel-batch-6/README.md
+@@ -124,3 +124,16 @@ E149_UI="$E149_UI" node --test "$p/model-ui.test.mjs"
+ ```
+ 
+ Check 40 viewport/theme journeys, both gated challenges' reject/reset/reference disclosure, full calculated comparisons, no Run/Console, keyboard/touch and target/overflow, inspect actual screenshots. Record first-use and Lesson 1 comparison; integrated production/recovery/offline evidence remains A's separate gate. E reconciles raw evidence before READY_FOR_REVIEW; D independent review and exact-head required CI before SHA-guarded merge. No native execution or production release claimed. GPT-6.2 variant/effort unknown.
++
++## #152 integration follow-up
++
++The initial 12/20 staging evidence above is historical and must not be treated as
++a successful attention or KV run. Later #152 diagnostics reproduced the old
++failures using the pinned browser assets, isolated the simulator's incorrect
++64-bit integer-to-floating conversion, and qualified an explicit float32 host
++scale-divisor workaround. The recurrence, packed fixtures, independent oracles
++and tolerance are unchanged. The two lessons now use the existing bounded
++scalar workbench with separate calculated and conceptual challenges. The
++generic simulator conversion defect, FP64 exp/libdevice, FP16 device arrays and
++warp intrinsics remain outside this qualification. See the exact #152
++investigation and test evidence for causal probes and tested outputs.
+diff --git a/docs/curriculum-expansion/ai-kernel-batch-6/attention.mjs b/docs/curriculum-expansion/ai-kernel-batch-6/attention.mjs
+index a8d5e4a..a3c1c77 100644
+--- a/docs/curriculum-expansion/ai-kernel-batch-6/attention.mjs
++++ b/docs/curriculum-expansion/ai-kernel-batch-6/attention.mjs
+@@ -1,9 +1,13 @@
+ import {materializedAttention,checkMatrix,header,printResult,result,pair,seq,fp} from "./common.mjs";
+ export const title="Keep a stable attention numerator across tiles";
+ export const prerequisite=["softmax","mma","gemm","mixed-precision"];
+-export const explanation=`A query Q row scores each key K row by dot product times 1/sqrt(head width); the weighted average of value V rows is the output. Q and K share width d, while V can have a different width w. A causal query at position p may use keys at positions <= p. Masked keys contribute nothing. A query with no valid keys returns a zero vector and marker 0; other rows have marker 1. The marker is a teaching field, not part of standard attention output.
++export const explanation=`A query Q row scores each key K row by dot product times 1/sqrt(head width); the weighted average of value V rows is the output. Q and K share width d; V can have width w instead. A causal query at position p may use keys at positions <= p. Masked keys contribute nothing. A query with no valid keys returns a zero vector and marker 0; other rows have marker 1. The marker is a teaching field, not part of standard attention output.
+ 
+-Stable softmax subtracts a common maximum before exponentiation. When a new tile has a larger maximum, the old sum and weighted numerator use the old scale. Multiply BOTH by exp(old max - new max) before adding new contributions. Divide numerator by sum only after all tiles. An empty tile leaves state unchanged; the first nonempty tile starts from zero, avoiding minus infinity minus minus infinity. Worked model: two tiles of scaled scores [0,1] and [3], values [2,4] and [8]. Predict whether the old sum shrinks when the maximum increases. Rows show prior/new maximum, factor, denominator and numerator. The optional unverified GPU reference source explicitly converts each shifted exponent argument to float32 (32-bit floating point) so the existing browser compiler can use its approximate single-precision exponential path instead of requiring NVIDIA libdevice. The browser implementation was attempted but produced incorrect numerical output. Browser CUDA execution is unavailable for all four attention fixtures; use the calculated model and checked challenge here. The optional GPU reference is unverified on native hardware. Its intended full results are independently calculated with 2e-5 absolute and relative tolerance, not bitwise equality. The host packs Q, K and V into one padded two-dimensional input buffer to reduce launch arguments; Q starts at row 0, K at row M and V at row M+N. Positions remain a separate integer array. Padding is storage only: D and W still bound the reads. For these fixtures the score scale is exactly 1 or 1/2, supplied as an integer divisor. The scalar reference source uses one key per update and one thread per query/output component; it is not a tiled GPU implementation or FlashAttention. Compare the calculated full output and marker with independent materialized CPU softmax. Guided: select Missing numerator rescale (keep denominator correct) and compare the two calculated outputs. Held out: predict the weighted value for a new partial final tile before revealing its steps. The separate optional three-query Q/K/V reference includes a different value width and an all-masked row; its blank learner body is available for offline study, not browser execution. Explain why a high score is harmless after shifting and why equal totals alone do not verify attention. No fused kernel, traffic, physical performance or actual Tensor Core claim.`;
++Stable softmax subtracts a common maximum before exponentiation. When a new key raises the maximum, multiply BOTH the old sum and weighted numerator by exp(old max - new max) before adding the new contribution. Divide only after all keys. Start from zero on the first valid key; an empty tile leaves the state unchanged. In the worked model, two tiles have scores [0,1] and [3], values [2,4] and [8]. Predict whether the old sum shrinks when the maximum rises.
++
++Run the supplied scalar CUDA program in the browser, then compare every output component and valid-row marker against independent materialized CPU softmax (absolute and relative tolerance 2e-5). The host packs Q, K and V into one padded input buffer: Q starts at row 0, K at M and V at M+N. D and W still bound the reads; positions are in a separate integer array. The host passes the scale divisor 1 or 2 explicitly as a float32 scalar, avoiding this simulator's faulty conversion of 64-bit integers to floating-point. Both shifted exponent arguments are float32: the browser maps the single-precision exp to an approximate instruction, while double-precision exp requires NVIDIA libdevice, which is unavailable here. This does not determine all intermediate precision or repair the generic simulator conversion.
++
++The program uses one key per update and one thread per query/output component (including the marker), not a tiled GPU implementation or FlashAttention. In the negative case, omit only numerator rescaling to see why the sum alone is insufficient. In Extreme and masked, compare the large shifted scores and the all-masked row. A separate model challenge asks you to predict a new weighted value before revealing calculation steps. In Independent, write the blank kernel for new Q/K/V widths. Browser results establish only the tested scalar cases; native correctness, fusion, physical performance and Tensor Core execution are unverified.`;
+ export function onlineRows(scores,values,valid,tile=2,wrong=false){
+  if(!Number.isInteger(tile)||tile<1||tile>4||scores.length<1||scores.length>8||scores.length!==values.length||scores.length!==valid.length||scores.some(x=>!Number.isFinite(x)||Math.abs(x)>1e6)||values.some(x=>!Number.isFinite(x)||Math.abs(x)>1024))throw RangeError("bounded scores");
+  let max=null,den=0,num=0,rows=[];
+@@ -27,7 +31,7 @@ export function checkHeldOut(answer){
+  if(typeof answer!=="string"||!answer.trim()||!Number.isFinite(Number(answer)))return false;
+  return Math.abs(Number(answer)-(2+8*Math.exp(-2))/(1+Math.exp(-2)))<=0.0005;
+ }
+-export const scenarios=[{label:"Maximum rises",question:"Scores 0,1 then 3. Predict whether the old sum shrinks.",rows:()=>onlineRows([0,1,3],[2,4,8],[1,1,1])},{label:"Missing numerator rescale",question:"Same inputs; omit only numerator rescale. Predict whether the final average is too high.",rows:()=>onlineRows([0,1,3],[2,4,8],[1,1,1],2,true)},{label:"Held out",question:"Separate conceptual exercise, not the held-out CUDA program: scores [1000, -1000, 998], values [2, 4, 8]. Key 1 is masked; tile size 2. Predict the final output to three decimal places.",check:checkHeldOut,rows:()=>onlineRows([1000,-1000,998],[2,4,8],[1,0,1])}];
++export const scenarios=[{label:"Maximum rises",question:"Scores 0,1 then 3. Predict whether the old sum shrinks.",rows:()=>onlineRows([0,1,3],[2,4,8],[1,1,1])},{label:"Missing numerator rescale",question:"Same inputs; omit only numerator rescale. Predict whether the final average is too high.",rows:()=>onlineRows([0,1,3],[2,4,8],[1,1,1],2,true)},{label:"Extreme and masked",question:"Exact extreme fixture: first query scores are -1000, 1000 and 0; the first V component is 2, 7 or 4. Predict the dominant first component. The second query has no valid key and returns zeros with marker 0.",rows:()=>onlineRows([-1000,1000,0],[2,7,4],[1,1,1])},{label:"Model challenge",question:"Separate conceptual exercise, not the held-out CUDA program: scores [1000, -1000, 998], values [2, 4, 8]. Key 1 is masked; tile size 2. Predict the final output to three decimal places.",check:checkHeldOut,rows:()=>onlineRows([1000,-1000,998],[2,4,8],[1,0,1])}];
+ export function expected(f){
+  const w=f.v[0].length,ref=materializedAttention(f.q,f.k,f.v,f.scale,(i,j)=>j<=f.pos[i]);
+  if(f.pos.length!==f.q.length||f.pos.some(x=>!Number.isInteger(x)||x< -1||x>=f.k.length))throw RangeError("causal positions");
+@@ -94,5 +98,5 @@ packed[M+N:,:W] = V
+ data = cuda.to_device(packed)
+ pos = cuda.to_device(np.array(POS,dtype=np.int32))
+ out = cuda.to_device(np.full((M,W+1),-9999,dtype=np.float32))
+-online[(M*(W+1)+7)//8,8](data,pos,out,M,N,D,W,SCALE_DIVISOR)
++online[(M*(W+1)+7)//8,8](data,pos,out,M,N,D,W,np.float32(SCALE_DIVISOR))
+ `+printResult();}
+diff --git a/docs/curriculum-expansion/ai-kernel-batch-6/browser.test.mjs b/docs/curriculum-expansion/ai-kernel-batch-6/browser.test.mjs
+index 8184460..e63fe5b 100644
+--- a/docs/curriculum-expansion/ai-kernel-batch-6/browser.test.mjs
++++ b/docs/curriculum-expansion/ai-kernel-batch-6/browser.test.mjs
+@@ -13,8 +13,8 @@ const outdir = process.env.E149_EVIDENCE;
+ if (!outdir) throw Error("Set E149_EVIDENCE to a new external directory");
+ const records = resolve(outdir,"runs.jsonl");
+ const selectedCases=[...browserCases,...probes];
+-assert.equal(selectedCases.length,12);
+-assert.ok(selectedCases.every(f=>["mma","gemm","routing"].includes(f.lab)));
++assert.equal(selectedCases.length,20);
++assert.ok(selectedCases.every(f=>["mma","gemm","attention","kv-cache","routing"].includes(f.lab)));
+ // Keep this predicate self-contained: Playwright evaluates it in the page.
+ // A repeated output is not proof of a fresh run (especially the masked case).
+ function currentResult({source, previousId, caseId}) {
+diff --git a/docs/curriculum-expansion/ai-kernel-batch-6/chapters.mjs b/docs/curriculum-expansion/ai-kernel-batch-6/chapters.mjs
+index a50caed..b3848fe 100644
+--- a/docs/curriculum-expansion/ai-kernel-batch-6/chapters.mjs
++++ b/docs/curriculum-expansion/ai-kernel-batch-6/chapters.mjs
+@@ -9,8 +9,8 @@ export const chapters={mma,gemm,attention,"kv-cache":kvCache,routing};
+ export const cases=Object.entries(chapters).flatMap(([lab,c])=>c.fixtures.map(f=>({...f,lab})));
+ // Explicit integration contract: pending is not accepted or executable.
+ export const capability=Object.freeze({
+- mma:"browser-functional",gemm:"browser-functional",attention:"calculated-only",
+- "kv-cache":"calculated-only",routing:"browser-functional"
++ mma:"browser-functional",gemm:"browser-functional",attention:"browser-functional",
++ "kv-cache":"browser-functional",routing:"browser-functional"
+ });
+ export const browserCases=cases.filter(f=>capability[f.lab]==="browser-functional");
+ export const probes=[]; // no repeat of known unsupported features, no new MMA intrinsic claim
+diff --git a/docs/curriculum-expansion/ai-kernel-batch-6/kv-cache.mjs b/docs/curriculum-expansion/ai-kernel-batch-6/kv-cache.mjs
+index 5c22e27..6a68dc9 100644
+--- a/docs/curriculum-expansion/ai-kernel-batch-6/kv-cache.mjs
++++ b/docs/curriculum-expansion/ai-kernel-batch-6/kv-cache.mjs
+@@ -5,7 +5,11 @@ export const explanation=`Prefill processes the prompt and produces keys and val
+ 
+ For equal key/value widths, uncompressed logical cache bytes = 2 × batch × layers × stored tokens × KV heads × head width × element bytes. This excludes queries, metadata, allocator overhead and padding. A fixed capacity buffer allocates the same formula using capacity instead of tokens; the difference is unused capacity, not a measured allocator footprint. Hypothetical read volume per query head, per layer, per batch item, reading all keys and values once is 2 × tokens × width × element bytes, before caching/reuse; do not equate it to observed DRAM traffic. Model append, choose a different query head, compare MHA/GQA and compare 2 vs 4 bytes per element. Predict the group and logical bytes before stepping.
+ 
+-The calculated sizing scenarios use separate conceptual layouts (different capacity, width or element size); they do not predict the exact output or total payload of the CUDA fixtures. The optional unverified GPU reference uses tiny head-major rows (head × capacity + position), a fixed capacity and one query per head. Host input K/V represents the prefix and appended token; fill unused positions with zeros and restrict the loop to stored length. As in the attention lab, the host packs Q, padded K and padded V into a single two-dimensional input buffer: Q starts at row 0, K at H, V at H+G×CAPACITY. Padding remains outside the stored length. The scale for these fixtures is exactly 1 or 1/2, supplied as an integer divisor. The code converts each shifted exponent argument to float32 for the existing browser compiler's approximate single-precision exponential path; this is not a claim about all intermediate precision. The kernel computes a stable weighted average from cached K/V; it does not generate projections, allocate pages or measure bandwidth. The independent CPU oracle reconstructs attention from unpadded per-head sequences, as if all previous projections were recomputed. Browser CUDA execution is unavailable: the actual worked launch returned nonfinite output. Use the calculated exact-case comparison instead; optional GPU reference source is unverified on native hardware. Select Worked decode, predict the group and compare every calculated output with the independent recomputation. Append adds one K/V pair per head while capacity stays fixed. Wrong head uses remainder rather than group division, selecting a valid but sometimes wrong KV head. The held-out reference has a different head arrangement; the independent sizing challenge uses unseen dimensions and checks group, payload and capacity before revealing. No execution completion is claimed. Explain why unused capacity must not enter softmax and why logical cache size depends on KV heads, not Q heads.`;
++The sizing scenarios use separate conceptual layouts (different capacity, width or element size); they do not predict the exact output or total payload of the CUDA fixtures. The runnable scalar kernel uses tiny head-major rows (head × capacity + position), a fixed capacity and one query per head. The host packs Q, padded K and padded V into one two-dimensional input: Q starts at row 0, K at H, V at H+G×CAPACITY. Loop only over stored length, not padding.
++
++The supplied host passes the scale divisor 1 or 2 explicitly as a float32 scalar, avoiding the browser simulator's faulty conversion of 64-bit integers to floating-point. Each shifted exponent argument is float32 so the browser can lower exp to an approximate single-precision instruction. Double-precision exp needs unavailable NVIDIA libdevice; the typed divisor does not repair arbitrary conversions. This is not a claim about all intermediate precision.
++
++Run the four-head worked decode, predict the group, and compare every output with independent materialized recomputation from unpadded K/V (absolute and relative tolerance 2e-5). Append adds one K/V pair per head while capacity stays fixed; Wrong head uses remainder rather than group division, selecting valid but sometimes wrong heads. Independent starts with a blank kernel for six Q heads, three KV heads and width four. The separate sizing challenge tests group, logical payload and capacity; it is a calculation, not a GPU trace. The program does not generate projections, allocate pages or measure bandwidth; native correctness and performance remain unverified.`;
+ export function cacheRows({batch=1,layers=2,length,capacity,qHeads,kvHeads,width,bytes,head}){
+  if(![batch,layers,capacity,qHeads,kvHeads,width,bytes].every(x=>Number.isInteger(x)&&x>=1&&x<=64)||![2,4].includes(bytes)||qHeads%kvHeads||!Number.isInteger(length)||length<0||length>capacity||!Number.isInteger(head)||head<0||head>=qHeads)throw RangeError("cache shape/capacity");
+  const one=2*batch*layers*kvHeads*width*bytes,make=(t,action)=>({Action:action,"Stored tokens":t,"Selected Q head":head,"KV head":Math.floor(head/(qHeads/kvHeads)),"Logical bytes":one*t,"Allocated payload bytes":one*capacity,"Unused payload bytes":one*(capacity-t),"Ideal read bytes per Q head, layer, batch item":2*t*width*bytes});
+@@ -65,7 +69,7 @@ export const scenarios=[
+  {label:"Wrong head",question:"Exact worked inputs again; use remainder (head % KV heads) instead of group division. Which query heads change their group and output?",rows:()=>decodeRows(fixtures[2])},
+  {label:"Larger decode",question:"Exact larger reference fixture: six Q heads, three KV heads, width 4, length 3 of capacity 4. Predict the group for query head 4 and compare all calculated components.",rows:()=>decodeRows(held)},
+  ...sizingScenarios,
+- {label:"Held out",question:"Separate conceptual layout, not the CUDA fixture: one batch, one layer, 8 Q / 2 KV heads, width 3, 2 bytes per element, length 5 and capacity 5. For query head 6, enter KV head, logical bytes, and append verdict (append or reject), separated by commas.",answerLabel:"KV head, logical bytes, append verdict ",inputMode:"text",wrongFeedback:"Not yet. Divide Q heads into equal contiguous groups; count both K and V and all stored positions. At capacity, reject the append.",check:checkHeldOut,rows:()=>cacheRows({batch:1,layers:1,length:5,capacity:5,qHeads:8,kvHeads:2,width:3,bytes:2,head:6})}
++ {label:"Model challenge",question:"Separate conceptual layout, not the CUDA fixture: one batch, one layer, 8 Q / 2 KV heads, width 3, 2 bytes per element, length 5 and capacity 5. For query head 6, enter KV head, logical bytes, and append verdict (append or reject), separated by commas.",answerLabel:"KV head, logical bytes, append verdict ",inputMode:"text",wrongFeedback:"Not yet. Divide Q heads into equal contiguous groups; count both K and V and all stored positions. At capacity, reject the append.",check:checkHeldOut,rows:()=>cacheRows({batch:1,layers:1,length:5,capacity:5,qHeads:8,kvHeads:2,width:3,bytes:2,head:6})}
+ ];
+ 
+ export function program(f){expected(f);if(![1,0.5].includes(f.scale))throw RangeError("supported scale");const pad=arr=>arr.flatMap(head=>[...head,...matrix(f.capacity-f.length,f.d,()=>0)]);return header+`from numba_cuda_mlir.types import float32
+@@ -117,5 +121,5 @@ packed[H:H+G*CAPACITY,:] = K_CACHE
+ packed[H+G*CAPACITY:,:] = V_CACHE
+ data = cuda.to_device(packed)
+ out = cuda.to_device(np.full((H,D),-9999,dtype=np.float32))
+-decode[(H*D+7)//8,8](data,out,LENGTH,CAPACITY,H,G,D,SCALE_DIVISOR)
++decode[(H*D+7)//8,8](data,out,LENGTH,CAPACITY,H,G,D,np.float32(SCALE_DIVISOR))
+ `+printResult();}
+diff --git a/docs/curriculum-expansion/ai-kernel-batch-6/model-ui.test.mjs b/docs/curriculum-expansion/ai-kernel-batch-6/model-ui.test.mjs
+index 4d7708b..58affdd 100644
+--- a/docs/curriculum-expansion/ai-kernel-batch-6/model-ui.test.mjs
++++ b/docs/curriculum-expansion/ai-kernel-batch-6/model-ui.test.mjs
+@@ -91,19 +91,10 @@ test("isolated model component keyboard, touch and responsive layouts",{timeout:
+         if(lab==="attention"||lab==="kv-cache")assert.match(await page.locator("#model").textContent(),/Separate conceptual (exercise|layout), not the (held-out CUDA program|CUDA fixture)/);
+         assert.match(await page.getByRole("status").textContent(),/^Before first step/);
+         if(lab==="attention"||lab==="kv-cache"){
+-          assert.match(await page.locator("#model").textContent(),/browser CUDA execution is unavailable/);
++          // This standalone page mounts only the calculated model; it never claims a CUDA run.
+           assert.equal(await page.getByRole("button",{name:"Run",exact:true}).count(),0);
+           assert.equal(await page.locator("#run-output, #run-status, textarea").count(),0);
+-          assert.equal(await page.getByText("Optional unverified GPU reference source",{exact:true}).count(),1);
+           assert.equal(await next.isDisabled(),true);
+-          const disclosure=page.getByText("Optional unverified GPU reference source",{exact:true});
+-          await disclosure.tap();
+-          await page.getByText("Held-out learner source",{exact:true}).tap();
+-          assert.match(await page.locator("pre").last().textContent(),/    pass\n/);
+-          const referenceGeometry=await measureTargets(page);
+-          assert.ok(referenceGeometry.targets.filter(t=>t.name.startsWith("SUMMARY:")).length===3,JSON.stringify(referenceGeometry));
+-          records.push({lab,case:"reference-open",width,theme,geometry:referenceGeometry});
+-          await disclosure.tap();
+           const input=page.getByRole("textbox",{name:lab==="attention"?/Predicted final output/:/KV head, logical bytes/});
+           assert.equal(await input.isEnabled(),true);
+           assert.equal(await page.getByRole("button",{name:"Check answer"}).isEnabled(),true);
+diff --git a/docs/curriculum-expansion/ai-kernel-batch-6/model.test.mjs b/docs/curriculum-expansion/ai-kernel-batch-6/model.test.mjs
+index f4ff7cb..a42549a 100644
+--- a/docs/curriculum-expansion/ai-kernel-batch-6/model.test.mjs
++++ b/docs/curriculum-expansion/ai-kernel-batch-6/model.test.mjs
+@@ -135,7 +135,7 @@ test("packed attention and cached decode preserve exact fixture coordinates and
+    assert.ok(source.includes("packed = np.zeros((M+2*N,max(D,W)),dtype=np.float32)"));
+    for(const line of ["packed[:M,:D] = Q","packed[M:M+N,:D] = K","packed[M+N:,:W] = V",
+     "def online(data,pos,out,m,n,d,w,scale_divisor):","score += data[row,z]*data[m+j,z]","weight*data[m+n+j,col]",
+-    "](data,pos,out,M,N,D,W,SCALE_DIVISOR)"])assert.ok(source.includes(line),line);
++    "](data,pos,out,M,N,D,W,np.float32(SCALE_DIVISOR))"])assert.ok(source.includes(line),line);
+    assert.equal((source.match(/cuda\.to_device\(/g)||[]).length,3);
+    assert.equal(9+7+9+5,30);
+    assert.ok(source.includes(f.counterexample?"numer = numer*1.0+":"numer = numer*factor+"));
+@@ -159,7 +159,7 @@ test("packed attention and cached decode preserve exact fixture coordinates and
+    for(const line of ["packed = np.zeros((H+2*G*CAPACITY,D),dtype=np.float32)","packed[:H,:] = Q",
+     "packed[H:H+G*CAPACITY,:] = K_CACHE","packed[H+G*CAPACITY:,:] = V_CACHE",
+     "def decode(data,out,length,capacity,h,g,d,scale_divisor):","score += data[head,z]*data[h+base+j,z]",
+-    "weight*data[h+g*capacity+base+j,col]","](data,out,LENGTH,CAPACITY,H,G,D,SCALE_DIVISOR)"])assert.ok(source.includes(line),line);
++    "weight*data[h+g*capacity+base+j,col]","](data,out,LENGTH,CAPACITY,H,G,D,np.float32(SCALE_DIVISOR))"])assert.ok(source.includes(line),line);
+    assert.equal((source.match(/cuda\.to_device\(/g)||[]).length,2);
+    assert.equal(9+9+6,24);
+    const unpacked=Q.map((_,i)=>{
+@@ -171,11 +171,11 @@ test("packed attention and cached decode preserve exact fixture coordinates and
+  }
+ });
+ 
+-test("attention calculated-only capability, independent challenge and full calculated outputs",()=>{
+- assert.equal(capability.attention,"calculated-only");
+- assert.equal(capability["kv-cache"],"calculated-only");
+- assert.equal(browserCases.length,12);
+- assert.ok(browserCases.every(f=>["mma","gemm","routing"].includes(f.lab)));
++test("attention bounded browser capability, independent model challenge and full calculated outputs",()=>{
++ assert.equal(capability.attention,"browser-functional");
++ assert.equal(capability["kv-cache"],"browser-functional");
++ assert.equal(browserCases.length,20);
++ assert.deepEqual(browserCases,cases);
+  const challenge=chapters.attention.scenarios.at(-1);
+  const answer=(2+8*Math.exp(-2))/(1+Math.exp(-2));
+  assert.equal(challenge.check(answer.toFixed(3)),true);
+@@ -191,9 +191,9 @@ test("attention calculated-only capability, independent challenge and full calcu
+  }
+ });
+ 
+-test("KV calculated-only exact cases, append, wrong head and independent unseen challenge",()=>{
++test("KV bounded exact cases, append, wrong head and independent unseen sizing challenge",()=>{
+  const c=chapters["kv-cache"], [worked,append,wrong,held]=c.fixtures;
+- assert.deepEqual(browserCases.map(f=>f.lab+"--"+f.id),cases.filter(f=>["mma","gemm","routing"].includes(f.lab)).map(f=>f.lab+"--"+f.id));
++ assert.deepEqual(browserCases.map(f=>f.lab+"--"+f.id),cases.map(f=>f.lab+"--"+f.id));
+  for(const f of c.fixtures){
+   const actual=calculatedDecode(f);
+   assert.ok(close(actual.out,c.expected(f).observed.out),f.id);
+diff --git a/scripts/build.mjs b/scripts/build.mjs
+index 9afec71..cfc745e 100644
+--- a/scripts/build.mjs
++++ b/scripts/build.mjs
+@@ -158,7 +158,7 @@ const distributedModule={title:'Distributed systems and scaling',description:'Fo
+ const inferenceLessons=buildInferenceCatalog();
+ const inferenceModule={title:'AI inference engineering',description:'Quantisation, inference accounting, expert combine and capstone. Two scalar functional labs and two calculated-only lessons.',lessons:Object.keys(inferenceLessons)};
+ const aiLessons=buildAICatalog();
+-const aiModule={title:"AI kernel foundations",description:"Three executable practical lessons and two calculated-only interactive lessons. Attention and KV browser CUDA execution is unavailable; optional GPU reference is unverified.",lessons:Object.keys(aiLessons)};
++const aiModule={title:"AI kernel foundations",description:"Five browser-functional scalar practice lessons with separate calculated models; optional native GPU investigations are unverified.",lessons:Object.keys(aiLessons)};
+ const masteryLessons=await buildMasteryCatalog();
+ const masteryModule={title:"Mastery labs",description:"Seven practical lessons: after the core lessons, write and test your own kernels. Each case keeps its own full program.",lessons:Object.keys(masteryLessons)};
+ const architectureLessons=buildArchitectureCatalog();
+diff --git a/src/ai-attention.mjs b/src/ai-attention.mjs
+index ab502fa..0fbeb8e 100644
+--- a/src/ai-attention.mjs
++++ b/src/ai-attention.mjs
+@@ -1,6 +1,14 @@
+ export default {
+- lab:'attention',summary:'Calculate stable online softmax and rescale both accumulators when the maximum rises.',
++ lab:'attention',kernel:'online',summary:'Calculate stable online softmax and run a guarded scalar attention reference.',
+  heading:'Predict, then check stable attention',
+- explain:'Why must the old numerator and denominator both change scale? Explain why an all-masked row needs an explicit policy.',
+- native:'Optional complete CUDA reference is unverified on native hardware. Browser CUDA execution is unavailable for these cases.'
++ labels:{worked:'Worked · maximum rises','wrong-rescale':'Counterexample · missing numerator rescale',extreme:'Guided · extreme and masked','held-out':'Independent · new widths and masked row'},
++ modelCase:{worked:'Maximum rises','wrong-rescale':'Missing numerator rescale',extreme:'Extreme and masked'},
++ question:'Predict every output component and the valid-row marker. When the maximum rises, what changes in the numerator and denominator?',
++ challenge:'Fill the blank kernel for the new three-query input and three value components. Include the valid-row marker and all-masked zero policy.',
++ domain:'Keep the supplied packed inputs, dimensions, float32 scale divisor, signature and eight-thread launch. Compare fixtures by selecting their cases.',
++ constraints:'Keep the guard t < m*(w+1), one output per thread including the marker, and the causal limit j <= pos[row]. Read Q and K only across d and V only when col < w. Rescale the two accumulators; never divide by an empty sum.',
++ patterns:['Use the consistent local name total instead of denom if desired.','Within the guarded thread, row = t//(w+1), col = t%(w+1). Set maximum, denom, numer to 0.0. Loop over j in range(n) only if j <= pos[row]. Set score = 0.0, add data[row,z]*data[m+j,z] for z in range(d), then score /= scale_divisor.','Set newmax = score; when denom > 0.0 and maximum > score, retain maximum. Start factor = 0.0; if denom > 0.0, factor = math.exp(float32(maximum-newmax)). Set weight = math.exp(float32(score-newmax)). Update denom = denom*factor+weight; if col < w, numer = numer*factor+weight*data[m+n+j,col]; set maximum = newmax.','After the loop, if denom > 0.0, write numer/denom for col < w and 1.0 for the marker. Otherwise write 0.0. For the safe negative change only numer*factor to numer*1.0.'],
++ hint:'A larger maximum reduces the contribution of earlier keys. Rescale their numerator and denominator together. If no keys were valid, write the zero row and zero marker.',
++ explain:'Compare every component and valid-row marker against the independent CPU reference with the stated tolerance. A scalar functional simulator result is not evidence of tiling, fusion or native speed.',
++ native:'Optional native notebook is unverified on physical NVIDIA hardware. Only the supplied small scalar browser cases are qualified; the generic 64-bit integer-to-float conversion remains unsupported.'
+ };
+diff --git a/src/ai-kv-cache.mjs b/src/ai-kv-cache.mjs
+index 95d9947..a87d2bd 100644
+--- a/src/ai-kv-cache.mjs
++++ b/src/ai-kv-cache.mjs
+@@ -1,6 +1,14 @@
+ export default {
+- lab:'kv-cache',summary:'Calculate cached decode, head grouping and logical payload; compare with independent recomputation.',
++ lab:'kv-cache',kernel:'decode',summary:'Calculate cache grouping and payload, then run a bounded scalar decode reference.',
+  heading:'Predict group, payload and decoded output',
+- explain:'Explain why unused capacity must not enter softmax and why cache size depends on KV heads rather than query heads.',
+- native:'Optional complete CUDA reference is unverified on native hardware. Browser CUDA execution is unavailable for these cases.'
++ labels:{worked:'Worked · four query heads',append:'Guided · append token','wrong-head':'Counterexample · wrong KV group','held-out':'Independent · six query heads, width four'},
++ modelCase:{worked:'Worked decode',append:'Append token','wrong-head':'Wrong head'},
++ question:'Predict the KV group for each head and every decoded component. What must change when another stored token is appended?',
++ challenge:'Fill the blank scalar decode kernel for six Q heads, three KV heads, width four, and three stored tokens of capacity four.',
++ domain:'Keep packed data, stored length, capacity, dimensions and the float32 scale divisor, signature and eight-thread launch. Select the append case to compare a different stored length.',
++ constraints:'Keep t < h*d. Assign head = t//d, col = t%d. Derive the contiguous KV group and base, use range(length) (not capacity), preserve stable numerator and denominator, and write one component of each query.',
++ patterns:['Use the consistent local name total instead of denom if desired.','Within the guard, head = t//d, col = t%d, group = head//(h//g), base = group*capacity. Set maximum, denom, numer to 0.0. For j in range(length), set score = 0.0, add data[head,z]*data[h+base+j,z] over z in range(d), then score /= scale_divisor.','Set newmax = score; when denom > 0.0 and maximum > score, retain maximum. Start factor = 0.0; if denom > 0.0, factor = math.exp(float32(maximum-newmax)). Set weight = math.exp(float32(score-newmax)). Update denom = denom*factor+weight and numer = numer*factor+weight*data[h+g*capacity+base+j,col]; set maximum = newmax.','After the loop write out[head,col] = numer/denom. The fixed fixtures have at least one stored token. For the safe wrong-head variant, change only group = head//(h//g) to group = head%g.'],
++ hint:'First map contiguous groups of query heads, then stay within each group’s stored length rather than allocated capacity.',
++ explain:'Compare every output component with independent unpadded CPU recomputation. Logical bytes and ideal reads are model quantities, not measured traffic.',
++ native:'Optional native notebook is unverified on physical NVIDIA hardware. Only the supplied small scalar browser cases are qualified; the generic 64-bit integer-to-float conversion remains unsupported.'
+ };
+diff --git a/src/guided-experiments.mjs b/src/guided-experiments.mjs
+index 10eab2a..2b0a127 100644
+--- a/src/guided-experiments.mjs
++++ b/src/guided-experiments.mjs
+@@ -44,6 +44,8 @@ export const edits = {
+   aiMmaC:['C = [[5,1],[2,-3]]','C = [[8,1],[2,-3]]'],
+   aiMmaZero:['acc = out[row, col]','acc = 0.0'],
+   aiGemmOmit:['        if col+1 < n:\n            out[row,col+1] = right\n',''],
++  aiAttentionNumer:['numer = numer*factor+','numer = numer*1.0+'],
++  aiKVGroup:['group = head//(h//g)','group = head%g'],
+   aiRoutingLast:['ASSIGNMENTS = [2,0,2,0,2]','ASSIGNMENTS = [2,0,2,0,1]'],
+   aiRoutingOrder:['slot = starts[expert]+rank','slot = i'],
+   perfZero:['x = 2.0 * x + 1.0','x = 2.0 * x + 0.0'],
+@@ -98,6 +100,18 @@ export const guides = {
+     phase(2,'negative','wrong-store','Omit the second store','Observe which sentinels remain.',{instruction:'Remove only the final guarded right output store; Run and examine the sentinel.',after:['aiGemmOmit'],anchor:'out[row,col+1] = right'}),
+     phase(3,'held','held-out','Implement independent pair mapping','Compare all 15 values.',{instruction:'Fill the blank guarded paired kernel.'})
+   ],
++  'mastery-attention':[
++    phase(1,'worked','worked','Rescale both accumulators','Compare all output components and valid-row markers.',{instruction:'Predict the output and markers, then Run.'}),
++    phase(2,'negative','wrong-rescale','Omit numerator rescale','Compare the safe wrong result against the correct CPU reference.',{instruction:'Change only numer*factor to numer*1.0. Predict and Run.',after:['aiAttentionNumer'],anchor:'numer = numer*'}),
++    phase(2,'extreme','extreme','Compare extreme and masked rows','Check shifted output and all-masked zero row.',{instruction:'Predict both rows and markers, then Run.'}),
++    phase(3,'held','held-out','Independent scalar attention','Compare all twelve components, including the markers.',{instruction:'Fill the blank guarded kernel for the new Q/K/V widths.'})
++  ],
++  'mastery-kv-cache':[
++    phase(1,'worked','worked','Map each query head','Compare all four decoded values.',{instruction:'Predict the KV group and each decoded component, then Run.'}),
++    phase(2,'append','append','Decode with another stored token','Compare the additional K/V pair in each head.',{instruction:'Predict the appended-case results and Run.'}),
++    phase(2,'negative','wrong-head','Select the wrong group','Compare the deliberately wrong decoded values against independent recomputation.',{instruction:'Change group = head//(h//g) to group = head%g. Predict and Run.',after:['aiKVGroup'],anchor:'group ='}),
++    phase(3,'held','held-out','Independent larger decode','Compare all 24 decoded components.',{instruction:'Fill the blank guarded scalar decode kernel.'})
++  ],
+   'mastery-routing':[
+     phase(1,'worked','worked','Count, prefix, scatter','Compare permutation, counts and starts.',{instruction:'Predict all three arrays; Run.'}),
+     phase(2,'change','worked','Change the last token','Compare each expert count, start and output slot.',{instruction:'Change final ASSIGNMENTS entry from 2 to 1. Predict and Run.',after:['aiRoutingLast'],anchor:'ASSIGNMENTS ='}),
+diff --git a/src/mastery-ai.mjs b/src/mastery-ai.mjs
+index 492b60d..23b214b 100644
+--- a/src/mastery-ai.mjs
++++ b/src/mastery-ai.mjs
+@@ -18,12 +18,14 @@ export const isAI=slug=>Object.hasOwn(aiContent,slug);
+ export const isAICalculated=slug=>isInference(slug)?isInferenceCalculated(slug):isAdvanced(slug)?isAdvancedCalculated(slug):isAI(slug)&&capability[aiContent[slug].lab]==='calculated-only';
+ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+ export const aiArrays=slug=>slug==='mastery-routing'?['out','counts','starts']:['out'];
+-export const aiMatrix=slug=>slug==='mastery-mma'||slug==='mastery-gemm'||slug==='mastery-buffer-lifetimes';
++export const aiMatrix=slug=>slug==='mastery-mma'||slug==='mastery-gemm'||slug==='mastery-attention'||slug==='mastery-kv-cache'||slug==='mastery-buffer-lifetimes';
+ const canonical=f=>program({...f,counterexample:false});
+ const one=(kernel,blocks)=>({kernel,grid:[blocks,1,1],block:[8,1,1]});
+ export function aiLaunches(f){
+  if(f.lab==='mma')return [one('mma_scalar',Math.ceil(f.a.length*f.b[0].length/8))];
+  if(f.lab==='gemm')return [one('gemm',Math.ceil(f.a.length*(f.mode==='paired'?Math.ceil(f.b[0].length/2):f.b[0].length)/8))];
++ if(f.lab==='attention')return [one('online',Math.ceil(f.q.length*(f.v[0].length+1)/8))];
++ if(f.lab==='kv-cache')return [one('decode',Math.ceil(f.qHeads*f.d/8))];
+  if(f.lab==='routing')return [one('count_experts',1),one('prefix',1),one('scatter',Math.ceil(f.a.length/8))];
+  throw Error('No executable AI capability');
+ }
+@@ -37,7 +39,7 @@ function split(s){
+ const lines=s=>s.split('\n').filter(l=>l.trim()&&!l.trimStart().startsWith('#')).map(l=>l.trimEnd()).join('\n');
+ export function distinctAI(f){
+  const [head,body,tail]=split(canonical(f));
+- const [before,after]=f.lab==='mma'?['acc','total']:f.lab==='gemm'?(f.mode==='paired'?['av','cached']:['acc','total']):['slot','destination'];
++ const [before,after]=f.lab==='mma'?['acc','total']:f.lab==='gemm'?(f.mode==='paired'?['av','cached']:['acc','total']):['attention','kv-cache'].includes(f.lab)?['denom','total']:['slot','destination'];
+  return head+body.replace(new RegExp('\\b'+before+'\\b','g'),after)+tail;
+ }
+ function bodyMatches(a,b){return a[0]===b[0]&&a[2]===b[2]&&lines(a[1])===lines(b[1]);}
+@@ -66,6 +68,10 @@ export function compareAI(fields,oracle,slug){
+   const shape=name==='out'?'shape':name+'_shape',dtype=name==='out'?'dtype':name+'_dtype';
+   if(!same(fields[shape],oracle[shape])||fields[dtype]!==oracle[dtype])return name+' shape or dtype differs.';
+   if(!(oracle[dtype]==='int32'?same(fields[name],oracle[name]):close(fields[name],oracle[name])))return name+' values differ from the CPU reference.';
++  if(slug==='mastery-attention'&&name==='out'){
++   if(!oracle.out.every((row,i)=>fields.out[i].at(-1)===row.at(-1)))return 'Valid-row markers differ from the CPU reference.';
++   if(!oracle.out.every((row,i)=>row.at(-1)!==0||fields.out[i].every(x=>x===0)))return 'An all-masked row must contain only zeros.';
++  }
+  }
+  return '';
+ }
+@@ -119,6 +125,12 @@ export function mountAIModel(slug,root){
+  if(isAdvanced(slug))return mountAdvancedModel(slug,root);
+  const s=aiContent[slug];mountModel(root,s.lab);decorate(root);
+  if(slug==='mastery-kv-cache')labelKV(root,slug);
++ if(['mastery-attention','mastery-kv-cache'].includes(slug)){
++   const input=root.querySelector('input[type="text"]'),scope=root.ownerDocument.createElement('p');
++   scope.id='ai-model-answer-scope';
++   scope.textContent='This calculated model answer resets on case selection or reload. Your separate program prediction is saved with its starter case.';
++   input.setAttribute('aria-describedby',scope.id);input.parentElement.after(scope);
++ }
+  const buttons=[...root.querySelectorAll('[aria-label="Model case"] button')];
+  if(!isAICalculated(slug)){
+    for(const b of buttons)if(b.textContent==='Held out'){b.hidden=true;b.inert=true;b.disabled=true;}
+diff --git a/tests/ai-integration.test.mjs b/tests/ai-integration.test.mjs
+index 1d0a43b..0a0cfcc 100644
+--- a/tests/ai-integration.test.mjs
++++ b/tests/ai-integration.test.mjs
+@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
+ import {aiLessons,aiModule} from '../dist/mastery-catalog.mjs';
+ import {admitMastery,evaluateMastery} from '../src/mastery.mjs';
+ import {distinctAI,aiArrays} from '../src/mastery-ai.mjs';
+-import {capability,cases,program,expected} from '../src/ai-model.mjs';
++import {capability,cases,program,expected,close} from '../src/ai-model.mjs';
+ import {variant} from '../src/guided-experiments.mjs';
+ import {serveBuild,launchChromium} from './browser-support.mjs';
+ import {freshRun} from './compact-experiment-support.mjs';
+@@ -16,10 +16,10 @@ const save=async(name,x)=>{if(ev){await mkdir(ev,{recursive:true});await writeFi
+ const shot=async(page,name)=>{if(ev){await page.locator('#mastery-feedback').scrollIntoViewIfNeeded();await page.screenshot({path:join(ev,name+'.jpg'),type:'jpeg',quality:75});}};
+ const defined=(slug,f)=>cases.find(x=>x.lab===f.lab&&x.id===f.id);
+ const blankExpected=f=>{
+- const out=f.lab==='mma'?f.c:f.lab==='gemm'?f.oracle.out.map(r=>r.map(()=>-9999)):f.oracle.out.map(()=>-9999);
++ const out=f.lab==='mma'?f.c:['gemm','attention','kv-cache'].includes(f.lab)?f.oracle.out.map(r=>r.map(()=>-9999)):f.oracle.out.map(()=>-9999);
+  return {...f.oracle,out};
+ };
+-const edits={'wrong-c':'aiMmaZero','wrong-store':'aiGemmOmit','wrong-order':'aiRoutingOrder'};
++const edits={'wrong-c':'aiMmaZero','wrong-store':'aiGemmOmit','wrong-order':'aiRoutingOrder','wrong-rescale':'aiAttentionNumer','wrong-head':'aiKVGroup'};
+ function mock(f,source,fields,slug){
+  const a=admitMastery(slug,f,source);assert.ok(!a.error,a.error);
+  return {source,caseId:f.id,runId:'unit-only',status:'Ran in GPGPU-Sim.',output:Object.entries(fields).map(([k,v])=>k+' = '+(k.endsWith('dtype')?v:JSON.stringify(v))).join('\n'),
+@@ -47,6 +47,20 @@ test('AI catalog, capability gates, bounded source and assessment',async()=>{
+        assert.equal(evaluateMastery(slug,f,py,mock(f,py,{...f.oracle,shape:[99]},slug)).passed,false);
+        assert.equal(evaluateMastery(slug,f,py,mock(f,py,{...f.oracle,dtype:'bad'},slug)).passed,false);
+        assert.equal(evaluateMastery(slug,f,py,mock(f,py,{...f.oracle,out:[]},slug)).passed,false);
++       if(f.lab==='attention'){
++         const altered=f.oracle.out.map(row=>[...row]);altered[0][altered[0].length-1]+=0.000001;
++         assert.equal(evaluateMastery(slug,f,py,mock(f,py,{...f.oracle,out:altered},slug)).passed,false);
++         const nonzeroMask=f.oracle.out.map(row=>[...row]);nonzeroMask.find(row=>row.at(-1)===0)[0]=0.000001;
++         assert.equal(evaluateMastery(slug,f,py,mock(f,py,{...f.oracle,out:nonzeroMask},slug)).passed,false);
++       }
++       if(['attention','kv-cache'].includes(f.lab)){
++         const altered=f.oracle.out.map(row=>[...row]);altered[0][0]=null;
++         assert.equal(evaluateMastery(slug,f,py,mock(f,py,{...f.oracle,out:altered},slug)).passed,false);
++         const valid=mock(f,py,{...f.oracle,out:altered},slug);
++         for(const nonfinite of ['nan','inf','-inf'])assert.equal(evaluateMastery(slug,f,py,{...valid,output:valid.output.replace('null',nonfinite)}).passed,false);
++         assert.ok(admitMastery(slug,f,py.replace('np.float32(SCALE_DIVISOR)','SCALE_DIVISOR')).error);
++
++       }
+        if(f.lab==='routing')assert.equal(evaluateMastery(slug,f,py,mock(f,py,{...f.oracle,starts:[0,0,0,0]},slug)).passed,false);
+        for(const bad of [py+'\nprint("extra")',py.replace('cuda.grid(1)','cuda.grid(2)'),py.replace('    # LEARNER_BODY_BEGIN','    # LEARNER_BODY_BEGIN\n    while True: pass'),py.replace(/    if (i|t) < /,'    if $1 <= ')]){
+          assert.notEqual(bad,py);const a=admitMastery(slug,f,bad);assert.ok(a.error,bad);rejected.push({slug,case:f.id,sha:sha(bad),reason:a.error,executed:false});
+@@ -68,7 +82,18 @@ test('Integrated real executable AI journeys, exact source, full output and laun
+      await id('case').selectOption({label:f.label});await saved();
+      const run=async(label,source,fields,passed)=>{
+        const r=await freshRun(page,slug,index,f,source,()=>id('run').tap());assert.ok(!ids.has(r.result.runId));ids.add(r.result.runId);
+-       const a=evaluateMastery(slug,f,source,r.result);assert.ok(a);assert.deepEqual(a.fields,fields);assert.equal(a.passed,passed,a.message);
++       const a=evaluateMastery(slug,f,source,r.result);assert.ok(a);
++       if(['attention','kv-cache'].includes(f.lab)){
++         assert.deepEqual(a.fields.shape,fields.shape);assert.equal(a.fields.dtype,fields.dtype);
++         assert.ok(close(a.fields.out,fields.out),JSON.stringify({actual:a.fields,expected:fields}));
++         if(f.lab==='attention'){
++           assert.deepEqual(a.fields.out.map(row=>row.at(-1)),fields.out.map(row=>row.at(-1)));
++           fields.out.forEach((row,i)=>{if(row.at(-1)===0)assert.ok(a.fields.out[i].every(x=>x===0));});
++         }
++         assert.equal((r.result.ptx.match(/ex2\.approx(?:\.ftz)?\.f32/g)||[]).length,label==='blank'?0:2);
++         assert.doesNotMatch(r.result.ptx,/__nv_exp|cvt\.rn\.f(?:32|64)\.s64/);
++       }else assert.deepEqual(a.fields,fields);
++       assert.equal(a.passed,passed,a.message);
+        assert.equal(await id('mastery-verdict').innerText(),a.message);
+        assert.equal(await id('mastery-result-rows').locator('tr').count(),aiArrays(slug).reduce((n,k)=>n+(Array.isArray(f.oracle[k][0])?f.oracle[k].flat().length:f.oracle[k].length),0));
+        await id('editor-tools').evaluate(e=>e.open=true);
+@@ -99,5 +124,5 @@ test('Integrated real executable AI journeys, exact source, full output and laun
+    }
+    await page.close();
+  }
+- assert.equal(records.length,20);
++ assert.equal(records.length,32);
+ });
+diff --git a/tests/ai-layout-offline.test.mjs b/tests/ai-layout-offline.test.mjs
+index 92342b5..c354f67 100644
+--- a/tests/ai-layout-offline.test.mjs
++++ b/tests/ai-layout-offline.test.mjs
+@@ -7,7 +7,7 @@ import {lessons as core} from '../src/course.mjs';
+ import {serveBuild,launchChromium} from './browser-support.mjs';
+ import {measureCompactFlow,freshRun} from './compact-experiment-support.mjs';
+ import {evaluateMastery} from '../src/mastery.mjs';
+-import {chapters} from '../src/ai-model.mjs';
++import {chapters,close} from '../src/ai-model.mjs';
+ const ev=process.env.CUDA153_EVIDENCE;
+ const save=async(name,x)=>{if(ev){await mkdir(ev,{recursive:true});await writeFile(join(ev,name),JSON.stringify(x,null,2));}};
+ const shot=async(page,name,selector)=>{if(ev){await mkdir(ev,{recursive:true});if(selector)await page.locator(selector).scrollIntoViewIfNeeded();await page.screenshot({path:join(ev,name+'.jpg'),type:'jpeg',quality:75});}};
+@@ -61,19 +61,23 @@ test('AI five-chapter actual integrated responsive journeys, model checks and ga
+      }
+      await shot(page,name+'-larger','#architecture-model');
+    }
+-   if(aiLessons[slug].conceptual){
+-     assert.match(await model.innerText(),/browser CUDA execution is unavailable/);await gate(page);
+-     await choices.getByRole('button',{name:'Held out',exact:true}).tap();
++   if(['mastery-attention','mastery-kv-cache'].includes(slug)){
++     // Keep the independent calculated challenge, separate from the real blank CUDA case.
++     await choices.getByRole('button',{name:'Model challenge',exact:true}).tap();
+      assert.ok(await next.isDisabled());const input=model.getByRole('textbox',{name:slug.endsWith('attention')?/Predicted final output/:/KV head, logical bytes/});
++     assert.equal(await input.getAttribute('aria-describedby'),'ai-model-answer-scope');
++     assert.match(await model.locator('#ai-model-answer-scope').innerText(),/resets on case selection or reload/);
+      await input.fill('wrong');await model.getByRole('button',{name:'Check answer'}).tap();assert.ok(await next.isDisabled());assert.match(await model.innerText(),/No row revealed yet/);
+      const answer=slug.endsWith('attention')?'2.715':'1, 120, reject';
+      await input.fill(answer);await model.getByRole('button',{name:'Check answer'}).tap();assert.equal(await next.isDisabled(),false);await next.tap();
+      await shot(page,name+'-challenge','#architecture-model');
+      await model.getByRole('button',{name:'Reset',exact:true}).tap();assert.equal(await input.inputValue(),'');assert.ok(await next.isDisabled());
+-     await model.getByText('Optional unverified GPU reference source',{exact:true}).tap();await model.getByText('Held-out learner source',{exact:true}).tap();assert.match(await model.locator('pre').last().textContent(),/    pass\n/);await gate(page);
+-     await shot(page,name+'-reference','#architecture-model');
+-     await model.getByText('Optional unverified GPU reference source',{exact:true}).tap();
+-   }else{
++     // Inspect an actual executable program, not a faux reference control.
++     assert.ok(await id('run').isVisible());assert.ok(await id('download-notebook').isVisible());
++     await choices.getByRole('button',{name:slug.endsWith('attention')?'Maximum rises':'Worked decode',exact:true}).tap();
++   }
++   if(aiLessons[slug].conceptual)await gate(page);
++   else{
+      await shot(page,name+'-model','#architecture-model');await jump.tap();await shot(page,name+'-task','#guided-title');
+      const f=aiLessons[slug].cases.at(-1);await id('case').selectOption({label:f.label});assert.ok(await model.isHidden());assert.ok(await id('mastery-recipe-body').isHidden());
+      await id('case').selectOption('0');
+@@ -86,7 +90,7 @@ test('AI five-chapter actual integrated responsive journeys, model checks and ga
+  }
+  assert.equal(records.length,40);
+ });
+-test('AI notes survive reload, gated routes remain non-executable offline, supported actual offline runs', {timeout:180000},async t=>{
++test('AI notes survive reload, other gated routes remain non-executable offline, supported actual offline runs', {timeout:180000},async t=>{
+  const base=await serveBuild(t),browser=await launchChromium(t),context=await browser.newContext({viewport:{width:390,height:900},hasTouch:true});
+  await context.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
+  const page=await context.newPage(),id=n=>page.locator('#'+n),records=[];
+@@ -95,13 +99,13 @@ test('AI notes survive reload, gated routes remain non-executable offline, suppo
+  await id('app-status-dialog').waitFor({state:'visible'});await id('app-status-close').click();await id('app-status-open').click();
+  await id('download-update').filter({hasText:'Save offline copy'}).click();await id('version-status').filter({hasText:'Downloaded and ready to use offline'}).waitFor({timeout:90000});await id('app-status-close').click();
+  const release=await page.locator('meta[name="gpu-release"]').getAttribute('content');
+- for(const slug of aiModule.lessons.filter(s=>aiLessons[s].conceptual)){
++ for(const slug of ['mastery-attention','mastery-kv-cache']){
+    await page.goto(base+'#lesson/'+slug);await ready(page,slug);
+-   const model=id('architecture-model');await model.getByRole('button',{name:'Held out',exact:true}).tap();
++   const model=id('architecture-model');await model.getByRole('button',{name:'Model challenge',exact:true}).tap();
++   const transient=model.getByRole('textbox');await transient.fill('unsaved model answer');
+    await id('prediction').fill('Saved analysis '+slug);await saved();await page.reload();await ready(page,slug);
+-   assert.equal(await id('prediction').inputValue(),'Saved analysis '+slug);await gate(page);
+-   const [file]=await Promise.all([page.waitForEvent('download'),id('benchmark-export-work').click()]);const backup=JSON.parse(await readFile(await file.path(),'utf8'));
+-   assert.equal(backup.openLesson.program,'');assert.equal(backup.tab.results[slug],undefined);
++   assert.equal(await id('prediction').inputValue(),'Saved analysis '+slug);
++   await model.getByRole('button',{name:'Model challenge',exact:true}).tap();assert.equal(await transient.inputValue(),'');
+  }
+  await context.setOffline(true);
+  try{
+@@ -110,22 +114,27 @@ test('AI notes survive reload, gated routes remain non-executable offline, suppo
+      await page.goto(base+'#lesson/'+slug);await page.getByRole('heading',{name:l.title,exact:true}).waitFor();
+      if(l.conceptual)await gate(page);else await page.getByRole('textbox',{name:'Python program source'}).waitFor();
+      assert.equal(await page.locator('meta[name="gpu-release"]').getAttribute('content'),release);
+-     if(aiLessons[slug]?.conceptual){assert.equal(await id('prediction').inputValue(),'Saved analysis '+slug);await gate(page);}
++     if(aiLessons[slug]?.conceptual){await gate(page);}
+      else if(aiLessons[slug]){
+-       const f=l.cases[0],r=await freshRun(page,slug,0,f,f.program);assert.deepEqual(evaluateMastery(slug,f,f.program,r.result).fields,f.oracle);records.push({slug,release,...r});await save('offline-runs.json',records);
++       const f=l.cases[0],r=await freshRun(page,slug,0,f,f.program),assessment=evaluateMastery(slug,f,f.program,r.result);
++       assert.ok(assessment?.passed);
++       if(['mastery-attention','mastery-kv-cache'].includes(slug)){assert.ok(close(assessment.fields,f.oracle));assert.equal(await id('prediction').inputValue(),'Saved analysis '+slug);}
++       else assert.deepEqual(assessment.fields,f.oracle);
++       records.push({slug,release,...r});await save('offline-runs.json',records);
+      }
+    }
+  }finally{await context.setOffline(false);}
+- assert.equal(records.length,3);
++ assert.equal(records.length,5);
+ });
+-test('AI draft and calculated notes stay independent across tabs and recover after refused save',async t=>{
++test('AI draft and separate prediction/model response stay independent across tabs and recover after refused save',async t=>{
+  const base=await serveBuild(t),browser=await launchChromium(t),context=await browser.newContext();
+  await context.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
+  const a=await context.newPage(),b=await context.newPage(),get=(page,n)=>page.locator('#'+n);
+  const saved=page=>get(page,'work-status').filter({hasText:'Learner work saved'}).waitFor();
+  await a.goto(base+'#lesson/mastery-mma');await ready(a,'mastery-mma');
+  await b.goto(base+'#lesson/mastery-kv-cache');await ready(b,'mastery-kv-cache');
+- await get(b,'architecture-model').getByRole('button',{name:'Held out',exact:true}).click();
++ await get(b,'architecture-model').getByRole('button',{name:'Model challenge',exact:true}).click();
++ await get(b,'architecture-model').getByRole('textbox').fill('1,120,reject');
+  await get(b,'prediction').fill('Independent conceptual note');await saved(b);
+  const f=aiLessons['mastery-mma'].cases.at(-1);await get(a,'case').selectOption({label:f.label});await saved(a);
+  const py=f.program.replace('    pass','    # My own draft\n    pass');
+@@ -136,6 +145,6 @@ test('AI draft and calculated notes stay independent across tabs and recover aft
+  await a.evaluate(()=>window.restoreWrites());await get(a,'retry-save').click();await saved(a);
+  await a.reload();await a.getByRole('heading',{name:aiLessons['mastery-mma'].title,exact:true}).waitFor();await editor.waitFor();assert.ok(await get(a,'architecture-model').isHidden());assert.equal(await get(a,'prediction').inputValue(),'Recovered independent MMA prediction');
+  await get(a,'editor-tools').evaluate(e=>e.open=true);const [raw]=await Promise.all([a.waitForEvent('download'),get(a,'download-source').click()]);assert.equal(await readFile(await raw.path(),'utf8'),py);
+- await b.reload();await ready(b,'mastery-kv-cache');assert.equal(await get(b,'prediction').inputValue(),'Independent conceptual note');await gate(b);
++ await b.reload();await ready(b,'mastery-kv-cache');assert.equal(await get(b,'prediction').inputValue(),'Independent conceptual note');await get(b,'architecture-model').getByRole('button',{name:'Model challenge',exact:true}).click();assert.equal(await get(b,'architecture-model').getByRole('textbox').inputValue(),'');assert.ok(await get(b,'run').isVisible());
+  await save('two-tab-recovery.json',{retainedDraft:py,retainedMMA:await get(a,'prediction').inputValue(),retainedKV:await get(b,'prediction').inputValue()});
+ });

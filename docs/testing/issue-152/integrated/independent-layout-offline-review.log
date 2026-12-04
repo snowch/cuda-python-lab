@@ -1,0 +1,43 @@
+mastery-mma 320 light minimum target 55.78125 44 editor→Run 10.390625 Run→Console 102.734375
+mastery-gemm 320 light minimum target 55.78125 44 editor→Run 10.390625 Run→Console 102.734375
+mastery-attention 320 light minimum target 55.78125 44 editor→Run 10.390625 Run→Console 102.734375
+mastery-kv-cache 320 light minimum target 55.78125 44 editor→Run 10.390625 Run→Console 102.734375
+mastery-routing 320 light minimum target 55.78125 44 editor→Run 10.390625 Run→Console 102.734375
+mastery-mma 320 dark minimum target 55.78125 44 editor→Run 10.390625 Run→Console 102.734375
+mastery-gemm 320 dark minimum target 55.78125 44 editor→Run 10.390625 Run→Console 102.734375
+mastery-attention 320 dark minimum target 55.78125 44 editor→Run 10.390625 Run→Console 102.734375
+mastery-kv-cache 320 dark minimum target 55.78125 44 editor→Run 10.390625 Run→Console 102.734375
+mastery-routing 320 dark minimum target 55.78125 44 editor→Run 10.390625 Run→Console 102.734375
+mastery-mma 390 light minimum target 55.78125 44 editor→Run 10.390625 Run→Console 102.734375
+mastery-gemm 390 light minimum target 55.78125 44 editor→Run 10.390625 Run→Console 102.734375
+mastery-attention 390 light minimum target 55.78125 44 editor→Run 10.390625 Run→Console 102.734375
+mastery-kv-cache 390 light minimum target 55.78125 44 editor→Run 10.390625 Run→Console 102.734375
+mastery-routing 390 light minimum target 55.78125 44 editor→Run 10.390625 Run→Console 102.734375
+mastery-mma 390 dark minimum target 55.78125 44 editor→Run 10.390625 Run→Console 102.734375
+mastery-gemm 390 dark minimum target 55.78125 44 editor→Run 10.390625 Run→Console 102.734375
+mastery-attention 390 dark minimum target 55.78125 44 editor→Run 10.390625 Run→Console 102.734375
+mastery-kv-cache 390 dark minimum target 55.78125 44 editor→Run 10.390625 Run→Console 102.734375
+mastery-routing 390 dark minimum target 55.78125 44 editor→Run 10.390625 Run→Console 102.734375
+mastery-mma 820 light minimum target 55.78125 44 editor→Run 10.390625 Run→Console 33
+mastery-gemm 820 light minimum target 55.78125 44 editor→Run 10.390625 Run→Console 33
+mastery-attention 820 light minimum target 55.78125 44 editor→Run 10.390625 Run→Console 33
+mastery-kv-cache 820 light minimum target 55.78125 44 editor→Run 10.390625 Run→Console 33
+mastery-routing 820 light minimum target 55.78125 44 editor→Run 10.390625 Run→Console 33
+mastery-mma 820 dark minimum target 55.78125 44 editor→Run 10.390625 Run→Console 33
+mastery-gemm 820 dark minimum target 55.78125 44 editor→Run 10.390625 Run→Console 33
+mastery-attention 820 dark minimum target 55.78125 44 editor→Run 10.390625 Run→Console 33
+mastery-kv-cache 820 dark minimum target 55.78125 44 editor→Run 10.390625 Run→Console 33
+mastery-routing 820 dark minimum target 55.78125 44 editor→Run 10.390625 Run→Console 33
+mastery-mma 1440 light minimum target 55.78125 44 editor→Run 10.390625 Run→Console 33
+mastery-gemm 1440 light minimum target 55.78125 44 editor→Run 10.390625 Run→Console 33
+mastery-attention 1440 light minimum target 55.78125 44 editor→Run 10.390625 Run→Console 33
+mastery-kv-cache 1440 light minimum target 55.78125 44 editor→Run 10.390625 Run→Console 33
+mastery-routing 1440 light minimum target 55.78125 44 editor→Run 10.390625 Run→Console 33
+mastery-mma 1440 dark minimum target 55.78125 44 editor→Run 10.390625 Run→Console 33
+mastery-gemm 1440 dark minimum target 55.78125 44 editor→Run 10.390625 Run→Console 33
+mastery-attention 1440 dark minimum target 55.78125 44 editor→Run 10.390625 Run→Console 33
+mastery-kv-cache 1440 dark minimum target 55.78125 44 editor→Run 10.390625 Run→Console 33
+mastery-routing 1440 dark minimum target 55.78125 44 editor→Run 10.390625 Run→Console 33
+mastery-attention actual offline values [[7.291158676147461, 4.032593250274658, 1.0], [0.0, 0.0, 0.0]] CPU reference validated 31dc140a-cc82-4cc0-afc9-a17e5c2e0ec3
+mastery-kv-cache actual offline values [[0.23840583860874176], [1.0], [5.761594295501709], [4.238405704498291]] CPU reference validated 399e4ce2-5874-4f50-8079-d8d654dc254d
+all 40 layouts and both actual offline restored runs independently match expected

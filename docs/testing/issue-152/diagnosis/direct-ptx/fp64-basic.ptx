@@ -1,0 +1,26 @@
+.version 6.0
+.target sm_70
+.address_size 64
+.visible .entry probe(.param .u64 output) {
+.reg .b64 %rd<9>;
+.reg .b32 %r<9>;
+.reg .pred %p;
+ld.param.u64 %rd1, [output];
+mov.b64 %rd2, 1;
+cvt.rn.f64.s64 %rd3, %rd2;
+st.global.b64 [%rd1], %rd3;
+mov.b64 %rd4, 0d4000000000000000;
+st.global.b64 [%rd1+8], %rd4;
+div.rn.f64 %rd5, %rd4, %rd3;
+st.global.b64 [%rd1+16], %rd5;
+cvt.rn.f32.f64 %r1, %rd5;
+cvt.f64.f32 %rd6, %r1;
+st.global.b64 [%rd1+24], %rd6;
+ex2.approx.f32 %r2, %r1;
+cvt.f64.f32 %rd7, %r2;
+st.global.b64 [%rd1+32], %rd7;
+setp.leu.f64 %p, %rd3, 0d0000000000000000;
+selp.b64 %rd8, %rd4, %rd3, %p;
+st.global.b64 [%rd1+40], %rd8;
+ret;
+}

@@ -1,0 +1,18 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.evaluate: RangeError: WebAssembly.Instance is disallowed on the main thread, if the buffer size is larger than 8MB. Use WebAssembly.instantiate, or use the flag `--enable-features=WebAssemblyUnlimitedSyncCompilation`.
+    at Object.instantiateWasm (http://127.0.0.1:41903/wasm-compiler.mjs:54:24)
+    at http://127.0.0.1:41903/runtime/nvptx.mjs:1:4762
+    at new Promise (<anonymous>)
+    at createWasm (http://127.0.0.1:41903/runtime/nvptx.mjs:1:4706)
+    at createNvptxCompiler (http://127.0.0.1:41903/runtime/nvptx.mjs:1:70227)
+    at loadCompiler (http://127.0.0.1:41903/wasm-compiler.mjs:52:25)
+    at async eval (eval at evaluate (:370:30), <anonymous>:4:18)
+    at async <anonymous>:381:23
+    at /workspace/sim152-evidence/ir-capture.mjs:18:13 {
+  log: []
+}
+
+Node.js v24.22.3

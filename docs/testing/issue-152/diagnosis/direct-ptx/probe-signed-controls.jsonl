@@ -1,0 +1,3 @@
+{"kind":"start","evidence":"raw PTX direct functional machine, pinned simulator WASM only","node":"v24.22.3","glueSha256":"fdc787d13622f972f89a93ede2835d5ddba4db1992d3f7df360fe3735ad4ee7d","wasmSha256":"59fa21ccd1a1f3b4e82e51a7436c925aad72e1b8f415eabee81fbac231708919","adapter":"c612bba544b0207c901e43b161496be3ea154139b23e609cf7fc799a07c3b2e3"}
+{"kind":"case-start","name":"signed-controls","slots":1,"ptxSha256":"c7d8948e48e44e31a4a4e6bc6d751476c651b6d3a85ff32b59930b9f09b91956","compatibleSha256":"c7d8948e48e44e31a4a4e6bc6d751476c651b6d3a85ff32b59930b9f09b91956"}
+{"kind":"result","name":"signed-controls","rc":0,"values":[1,0,0,-3,0,-3],"expected":[1,1,1,-3,-3,-3],"expectedRc":0,"matches":false}

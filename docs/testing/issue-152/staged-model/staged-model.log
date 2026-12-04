@@ -1,0 +1,17 @@
+TAP version 13
+# Subtest: isolated model component keyboard, touch and responsive layouts
+ok 1 - isolated model component keyboard, touch and responsive layouts
+  ---
+  duration_ms: 47206.318979
+  type: 'test'
+  ...
+# Browser: 159.0.8154.6
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 47666.13385

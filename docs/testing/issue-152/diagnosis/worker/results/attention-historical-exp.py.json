@@ -1,0 +1,27 @@
+{
+  "filename": "attention-historical-exp.py",
+  "sha": "f79dee07964100f7b4ca359f8bb9740a5afc06471da21f40902f211f01e1e666",
+  "runId": "3338d9e0-000e-4222-8fec-97fb8e64275d",
+  "result": {
+    "stdout": "",
+    "error": "Traceback (most recent call last):\n  File \"<exec>\", line 143, in run_program\n  File \"attention-historical-exp.py\", line 57, in <module>\n  File \"<exec>\", line 108, in launch\n  File \"http://127.0.0.1:38897/gpgpu-device.mjs\", line 163, in Object.launch\n  File \"http://127.0.0.1:38897/gpgpu-device.mjs\", line 90, in linked\n  File \"http://127.0.0.1:38897/gpgpu-device.mjs\", line 39, in span\n  File \"http://127.0.0.1:38897/execution-trace.mjs\", line 69, in Object.span\n  File \"http://127.0.0.1:38897/gpgpu-device.mjs\", line 90, in ???\npyodide.ffi.JsException: Error: This device math function (exp) needs NVIDIA libdevice. Run it in the GPU notebook.\n",
+    "ptx": "",
+    "launched": 0,
+    "runId": "3338d9e0-000e-4222-8fec-97fb8e64275d",
+    "programError": true,
+    "wasmBytes": 96796672
+  },
+  "stages": [
+    {
+      "stage": "Loading Python, the compiler, and GPGPU-Sim…",
+      "phase": "starting",
+      "wasmBytes": null
+    },
+    {
+      "stage": "Compiling CUDA with Numba…",
+      "phase": "compiling",
+      "wasmBytes": 73728000
+    }
+  ],
+  "ms": 4447.5
+}

@@ -1,0 +1,3 @@
+6201b96c27a071f4043a9c0777a9ac244d93843e1df67b94ad19c0e68ddc66bb  upstream-instructions.cc
+8cd461a89e6c12eabeff52f287119d8c847b26a7198644edb70d0a052f5e284a  candidate-run-module.cc
+59d445e212046fae482158cdbf03107d30bdb090dd2e53c0d5a7fcea3b587e7d  candidate-gpgpu-sim.patch

@@ -1,0 +1,234 @@
+[
+  {
+    "fixture": "attention--worked",
+    "runId": "ff4152e7-168e-4dca-b482-f04bdcb80674",
+    "sha256": "87984340334759516fa1ee77bbe673f3aca2ae984a0909178ed0d6a5697d347d",
+    "ptx_sha256": "0e0f1243806785cae56bf3ca342a50577ef7d48d34a7041ef6c18d1fbdd34c24",
+    "shape": [
+      2,
+      3
+    ],
+    "finite": true,
+    "launch": {
+      "ordinal": 1,
+      "kernel": "online",
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        8,
+        1,
+        1
+      ],
+      "totalThreads": 8
+    },
+    "correct_reference_match": true,
+    "expected_actual_match": true,
+    "max_abs_error_expected_actual": 0.0
+  },
+  {
+    "fixture": "attention--wrong-rescale",
+    "runId": "79086a3b-17ac-43db-ad03-dae0aecdfff7",
+    "sha256": "cfc8773a12018ccf5ee1b808bc6b2b4e8bde5a0b686baf4c820eedce77adb9ff",
+    "ptx_sha256": "f116d6a97be411c6dbf8d3a85bade4dbac2a6ac8cb608b3f3f660452f023ddbe",
+    "shape": [
+      2,
+      3
+    ],
+    "finite": true,
+    "launch": {
+      "ordinal": 1,
+      "kernel": "online",
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        8,
+        1,
+        1
+      ],
+      "totalThreads": 8
+    },
+    "correct_reference_match": false,
+    "expected_actual_match": true,
+    "max_abs_error_expected_actual": 0.0
+  },
+  {
+    "fixture": "attention--extreme",
+    "runId": "d8fced18-819a-4f88-b948-89928fcd0a32",
+    "sha256": "84f20116cfd5fff33fbbeb584747a505591d7ac868b89763d4062fa87623f3b2",
+    "ptx_sha256": "c93498932d261db3a83f16f3daeedf79eff303f5e62422ae92326ae56cb30d0d",
+    "shape": [
+      2,
+      3
+    ],
+    "finite": true,
+    "launch": {
+      "ordinal": 1,
+      "kernel": "online",
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        8,
+        1,
+        1
+      ],
+      "totalThreads": 8
+    },
+    "correct_reference_match": true,
+    "expected_actual_match": true,
+    "max_abs_error_expected_actual": 0.0
+  },
+  {
+    "fixture": "attention--held-out",
+    "runId": "97947bb8-70ae-4273-a0e0-f0c89434e32a",
+    "sha256": "da6238e530283651d85161b17e51a7279700954af5ebfb8b29d5be72aee53af6",
+    "ptx_sha256": "78c4e0984525299636f25baf0dfa8de4b6772d65bc18585484683e7fe48b2619",
+    "shape": [
+      3,
+      4
+    ],
+    "finite": true,
+    "launch": {
+      "ordinal": 1,
+      "kernel": "online",
+      "grid": [
+        2,
+        1,
+        1
+      ],
+      "block": [
+        8,
+        1,
+        1
+      ],
+      "totalThreads": 16
+    },
+    "correct_reference_match": true,
+    "expected_actual_match": true,
+    "max_abs_error_expected_actual": 5.960464477539063e-08
+  },
+  {
+    "fixture": "kv-cache--worked",
+    "runId": "732dce32-bb69-42d8-9d00-8743bb18c88a",
+    "sha256": "9215adefa697cd4e48b18714f4b471006a42afe6c1abc90b1d6058813094626f",
+    "ptx_sha256": "547040b33f7ae415e719e350734a19719bc88eda8822ae20981b93f7695a81ff",
+    "shape": [
+      4,
+      1
+    ],
+    "finite": true,
+    "launch": {
+      "ordinal": 1,
+      "kernel": "decode",
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        8,
+        1,
+        1
+      ],
+      "totalThreads": 8
+    },
+    "correct_reference_match": true,
+    "expected_actual_match": true,
+    "max_abs_error_expected_actual": 0.0
+  },
+  {
+    "fixture": "kv-cache--append",
+    "runId": "0358c942-606b-4644-87c9-53ba331aa03a",
+    "sha256": "e8e1ac9328c0f3827cd3ed524fabda26520eb7ad2d461c731aaad5d99b839bb3",
+    "ptx_sha256": "11f133adb301782fa83ba86d064eeed2050f6247880b43dd9099b2f0adfd1c0c",
+    "shape": [
+      4,
+      1
+    ],
+    "finite": true,
+    "launch": {
+      "ordinal": 1,
+      "kernel": "decode",
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        8,
+        1,
+        1
+      ],
+      "totalThreads": 8
+    },
+    "correct_reference_match": true,
+    "expected_actual_match": true,
+    "max_abs_error_expected_actual": 0.0
+  },
+  {
+    "fixture": "kv-cache--wrong-head",
+    "runId": "482b5cfe-3a15-4faa-9e06-a2f820bc6121",
+    "sha256": "cfa170c4b779bdb46e92a71466aa76bf1921835b9448d9adb82aba4614dc4896",
+    "ptx_sha256": "5717b6ce304148ed20ed6b998ed8f508c3da01446783ad27ad67c4774789f197",
+    "shape": [
+      4,
+      1
+    ],
+    "finite": true,
+    "launch": {
+      "ordinal": 1,
+      "kernel": "decode",
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        8,
+        1,
+        1
+      ],
+      "totalThreads": 8
+    },
+    "correct_reference_match": false,
+    "expected_actual_match": true,
+    "max_abs_error_expected_actual": 0.0
+  },
+  {
+    "fixture": "kv-cache--held-out",
+    "runId": "23c6edca-694f-4e9d-bd8e-ae1cfd78f3d0",
+    "sha256": "7fa04a997580705fda557a3972eb57cde0aab6ae7f4cd7ba4c9cfda98b7d9994",
+    "ptx_sha256": "8deddcef557440ebe7ad3942d291f966377bef8694b33dcf8af78311771cbfbc",
+    "shape": [
+      6,
+      4
+    ],
+    "finite": true,
+    "launch": {
+      "ordinal": 1,
+      "kernel": "decode",
+      "grid": [
+        3,
+        1,
+        1
+      ],
+      "block": [
+        8,
+        1,
+        1
+      ],
+      "totalThreads": 24
+    },
+    "correct_reference_match": true,
+    "expected_actual_match": true,
+    "max_abs_error_expected_actual": 2.9802322387695312e-08
+  }
+]
