@@ -38,7 +38,7 @@ test(`E167: four staged journeys at ${width}/${theme}`,{timeout:300000},async t=
      const geometry=await measure(page),stepGeometry=[],observed=[];for(let step=1;step<=s.rows().length;step++){await next.tap();assert.equal(await status.textContent(),"Step "+step+" of "+s.rows().length);stepGeometry.push(await measure(page));observed.push(await summary.locator("dt,dd").allTextContents());}
      const expected=s.rows().map(row=>Object.entries(row).flatMap(([k,v])=>[k,String(v)]));assert.deepEqual(observed,expected);
      const filename=lab+"-"+idx+"-"+width+"-"+theme+".png";await page.screenshot({path:resolve(out,filename),fullPage:true});screens.push(filename);
-     if(s.check){await input.fill("changed");}else{await input.fill("new prediction");}assert.equal(await next.isDisabled(),true);assert.equal(await summary.textContent(),"No row revealed yet");
+     if(s.check){await input.fill("changed");}else{await input.fill("new prediction");}assert.equal(await next.isDisabled(),!!s.check);assert.equal(await summary.textContent(),"No row revealed yet");
      await reset.tap();assert.equal(await input.inputValue(),"");assert.equal(await status.textContent(),"Before first step");assert.equal(await next.isDisabled(),true);
      scenarios.push({case:s.label,geometry,stepGeometry,observed,screenshot:filename});
     }
