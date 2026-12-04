@@ -1,0 +1,9 @@
+# #162 / #160 live publication check
+2026-12-04 UTC, implementation A. PR #163 reviewed head e7939a06b39b16c6f9b70a781e6aa967e2fed744, merged main ba8c2e081fd2790e606d885daef8c1a0cb65bcde.
+- PR CI: https://github.com/snowch/cuda-python-lab/actions/runs/47223239602 (success)
+- Main workflow: https://github.com/snowch/cuda-python-lab/actions/runs/47234158266 (success; individual job listing unavailable after timeouts).
+- Actual public root/release.json and all 225 versioned files verified bytes/SHA256, 58,160,608 bytes; 214 prior archived files independently verified. Current downloaded build equals the previously locally tested build for 223 of 225 files; normalized HTML release metadata and license dependency path prefixes account exactly for the other two. All 21 runtime and five staged model identities match accepted source manifest.
+- Browser 159.0.8154.6, direct public origin: 45 offline routes, inference saved notes and two real supported scalar launches. Raw ledger includes source, result, launch, PTX. Public mobile screenshots inspected (quantisation before reveal, MoE row, capstone row).
+- Upgrade: serve the verified previous and current public bytes on one local origin with the real service worker; navigate 24→28 mastery labs, preserve exact notebook, core/mastery prediction and offline before/after. This is an isolated controlled upgrade of actual published artifacts, not an attempted mutation of the live site's visitor state. 
+- The runnable browser tests are adapted from merged repository tests (public offline test uses public URL instead of local serving; visual spot-check is additional). Reproduce in a scratch checkout with same dependencies, Chromium and downloaded dist artifacts. Prior comprehensive source/candidate acceptance evidence is in docs/testing/issue-162 on main.
+- No native GPU claims from browser experiments. This branch adds evidence only; main is unchanged.
