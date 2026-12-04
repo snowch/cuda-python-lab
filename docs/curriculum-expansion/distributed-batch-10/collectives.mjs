@@ -1,6 +1,6 @@
 import {matchesNumericAnswer as match} from "./numeric-answer.mjs";
 export const title="Follow chunks through ring all-reduce";
-export const prerequisite=["mastery-reduction","distributed-partition","distributed-topology"];
+export const prerequisite=["mastery-hierarchical-reduction","distributed-partition","distributed-topology"];
 export const intro="A collective coordinates participating ranks. Broadcast copies one root's input to all ranks. All-gather concatenates each rank's contribution in rank order at every rank. Reduce-scatter sums corresponding entries across ranks, leaving each rank one chunk of the result. All-reduce leaves the full reduction at every rank. All participants must agree on collective order, count and dtype (and root where applicable); mismatches can stall or fail.";
 export const domain="This arithmetic model uses a logical directed ring r→(r+1) mod p, p=1,2,4. Each rank starts with the same number of integer elements, 4 B each; divide equally into p chunks, reject non-divisible lengths rather than padding. Zero elements allowed as an algebraic empty identity, not a claim about a library call. Each step reads a snapshot of all previous values before applying receives. Sum exact small integers here; real floating-point sums can differ by reduction order, compare with a justified tolerance. No NCCL trace, deadlock detection or timing.";
 export const reference=["NCCL 2.26.5: collective operations","https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2265/user-guide/docs/usage/collectives.html"];
