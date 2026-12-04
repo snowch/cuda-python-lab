@@ -102,7 +102,7 @@ export function renderObservedLaunches(panel, state, model) {
   list.replaceChildren(...launches.map(r=>{
     const li=document.createElement('li'),title=document.createElement('strong'),values=document.createElement('span');
     title.textContent=r.kernel;
-    values.textContent=`Grid (${r.grid.join(', ')}); block (${r.block.join(', ')}); ${r.totalThreads} logical threads.`;
+    values.textContent=`Grid (${r.grid.join(', ')}); block (${r.block.join(', ')}); ${r.totalThreads} logical thread${r.totalThreads===1?'':'s'}.`;
     li.append(title,values);return li;
   }));
   compare.hidden=!launches.length;
@@ -111,6 +111,6 @@ export function renderObservedLaunches(panel, state, model) {
   const expected=launchStatistics(model),r=launches[0];
   const same=launches.length===1&&r.kernel===expected.kernel&&r.grid.every((n,i)=>n===expected.grid[i])&&r.block.every((n,i)=>n===expected.block[i]);
   compare.textContent=same
-    ? `Matches the source prediction: ${model.blocks} block${model.blocks===1?'':'s'} × ${model.width} threads per block = ${r.totalThreads} logical threads. Equal totals (2 × 2 and 1 × 4) can have different groups.`
+    ? `Matches the source prediction: ${model.blocks} block${model.blocks===1?'':'s'} × ${model.width} thread${model.width===1?'':'s'} per block = ${r.totalThreads} logical thread${r.totalThreads===1?'':'s'}. Equal totals (2 × 2 and 1 × 4) can have different groups.`
     : 'The observed launches differ from the source prediction. Compare the kernel, grid and block dimensions separately, not only the total.';
 }

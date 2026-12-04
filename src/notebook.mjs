@@ -1,4 +1,5 @@
 import {mapPrediction,vectorPrograms} from "./thread-map-model.mjs";
+import {firstValuePrograms,firstValuePrediction} from "./first-value-model.mjs";
 import {stridePrediction, stridePrograms} from "./grid-stride-model.mjs";
 import {supportedTransfers} from "./transfer-model.mjs";
 import {transposePrediction} from "./coalescing-model.mjs";
@@ -118,7 +119,7 @@ export function makeNotebook({slug, lesson, kernel, source, fixture, selectedTas
       ? `${transferProgram.launches} ${transferProgram.launches===1?'launch':'launches'} · ${transferProgram.format==='counts'?(transferProgram.policy==='every'?'Copy on every launch':'Keep data on the GPU'):'Starter copy policy'}`
       : 'Custom Python; read its copy calls and launch before predicting.'}`
     : undefined;
-  const editedMatrixOrArray = ["matmul","softmax","gather","stencil","precision","sync-debug","fusion"].includes(slug) && source !== exportedStarter;
+  const editedMatrixOrArray = ["first-value","matmul","softmax","gather","stencil","precision","sync-debug","fusion"].includes(slug) && source !== exportedStarter;
   const editedIdentity = editedMatrixOrArray
     ? `**Starter case (reference only)** · ${fixture.label} · \`${fixture.id}\``
     : undefined;
@@ -148,6 +149,9 @@ This is the fixed 2 × 2 starter example, not a description of your exported pro
         : predict(fixture);
   if (slug === "histogram") {
     exportedPrediction = "**Predict the output of your exported program.** " + histogramProgramQuestion(source,exportedStarter);
+  }
+  if (slug === "first-value") {
+    exportedPrediction = "**Predict the output of your exported program.** " + firstValuePrediction(firstValuePrograms(exportedStarter).get(source));
   }
   if (slug === "tiled-transpose") {
     exportedPrediction = "**Predict the output of your exported program.** " + tiledProgramQuestion(source,exportedStarter,lesson,fixture);

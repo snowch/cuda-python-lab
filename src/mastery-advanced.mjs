@@ -23,13 +23,18 @@ export function admitAdvanced(slug,fixture,source){
 export function compareAdvanced(fields,oracle){if(!same(Object.keys(fields).sort(),['dtype','out','shape']))return 'Missing or unexpected Console fields.';if(!same(fields.shape,oracle.shape)||fields.dtype!==oracle.dtype)return 'Output shape or dtype differs.';return same(fields.out,oracle.out)?'':'Output values differ from the CPU reference.';}
 export function mountAdvancedModel(slug,root){
  const s=advancedContent[slug],c=chapters[s.lab];mountModel(root,s.lab);const h=root.querySelector('h2');h.remove();
- // Keep full staged definitions visible after the trace, but teach the concise prerequisite first in the shell.
+ // Keep the full staged vocabulary and rules visible before the model question.
  const before=[...root.children];const prereq=before[0],intro=before[1],heading=before[2],domain=before[3],provenance=before[4];prereq.remove();
- const assumptions=root.ownerDocument.createElement('section');assumptions.className='advanced-assumptions';const title=root.ownerDocument.createElement('h3');title.textContent='Model assumptions and vocabulary';assumptions.append(title,intro,domain);root.append(assumptions);
+ const assumptions=root.ownerDocument.createElement('section');assumptions.className='advanced-assumptions';const title=root.ownerDocument.createElement('h3');title.textContent='Model assumptions and vocabulary';assumptions.append(title,intro,domain);
+ const choices=root.querySelector('[aria-label="Model case"]');root.insertBefore(assumptions,choices);
  heading.textContent='Calculated model — not a GPU trace';provenance.textContent=s.kernel?'The model is calculated. Run the verified scalar program in the workbench below; its output and emitted PTX are separate evidence.':'Calculated/reference-only; no Run or hardware measurement.';
  for(const d of root.querySelectorAll('details'))d.remove();
  if(c.capability){const p=[...root.children].find(e=>e.tagName==='P'&&e.textContent===c.capability);p?.remove();}
- for(const b of root.querySelectorAll('button'))b.classList.add('button');root.querySelector('[aria-label="Model case"]').classList.add('architecture-model-choices');root.querySelector('[aria-label="Model steps"]').classList.add('architecture-model-steps');
+ for(const b of root.querySelectorAll('button'))b.classList.add('button');choices.classList.add('architecture-model-choices');root.querySelector('[aria-label="Model steps"]').classList.add('architecture-model-steps');
+ const answer=root.querySelector('input[type="text"]');
+ const scope=root.ownerDocument.createElement('p');scope.id='advanced-answer-scope';scope.className='editor-note';
+ scope.textContent='Model answers reset when you change model cases or reload. '+(s.kernel?'The separate Python experiment prediction is saved for its selected starter case.':'Save your explanation in the notes below.');
+ answer.setAttribute('aria-describedby',scope.id);answer.closest('label').after(scope);
  // Model challenge is independent from the scalar held-out fixture; model result cannot award GPU credit.
  return f=>{if(s.kernel&&f.id!=='held-out')root.querySelector('[aria-label="Model case"] button').click();};
 }
