@@ -1,0 +1,37 @@
+Fri Dec  4 06:02:53 UTC 2026
+fdf58771d3a2ee1cc553818ee0aa1b893dc86f39
+44c392d886cc07734acbc0ebd018a97b20214d96
+?? evidence/
+?? node_modules
+v24.22.3
+11.19.1
+1.65.1
+100644 91ee56964550eefc50ed36b07a564f77faa27560 0	docs/curriculum-expansion/jetson-batch-9/README.md
+100644 965f700a13c6e167caaeb0ed5d31e55a37ac3415 0	docs/curriculum-expansion/jetson-batch-9/capstone.mjs
+100644 8605fcb292bfacb47787a4a97aae4ec681eb1ae7 0	docs/curriculum-expansion/jetson-batch-9/chapters.mjs
+100644 597f0c318a5e1ec72068137a78f4538f992cfe97 0	docs/curriculum-expansion/jetson-batch-9/execution-evidence.json
+100644 7043123824f6fda2cc01e2cc4f77e735704be09f 0	docs/curriculum-expansion/jetson-batch-9/inference.mjs
+100644 dd9ff5e50b56b082fd6f6879b0b6fbaa3b1aca7e 0	docs/curriculum-expansion/jetson-batch-9/memory.mjs
+100644 f6bbe52f1eb85483a0d71112df630a34f0fe5972 0	docs/curriculum-expansion/jetson-batch-9/model-evidence.json
+100644 469449da54f3fd679d82da746367d60bfd5fd7c2 0	docs/curriculum-expansion/jetson-batch-9/model-ui.test.mjs
+100644 3a77cbdec6d0205c14b7dd8f2276b3c31ea4524b 0	docs/curriculum-expansion/jetson-batch-9/model.test.mjs
+100644 a1ce8f8f9fc2122c716f2d4765b49e78f99b965c 0	docs/curriculum-expansion/jetson-batch-9/numeric-answer.mjs
+100644 88fad7f8a35f616105cb0a1caf948d3d7b8d596d 0	docs/curriculum-expansion/jetson-batch-9/oracle-checks.mjs
+100644 129631e69b67381a409fe7c73b4639f53b093604 0	docs/curriculum-expansion/jetson-batch-9/power.mjs
+917a5f1cde7bec16eadc61954efb3caa502d6816d94b622a70852f3a4c78d088  docs/curriculum-expansion/jetson-batch-9/README.md
+bc5fd1a1764f4669a1c095866802e82631efcb236add0b1f1d1e4d07db1c6d79  docs/curriculum-expansion/jetson-batch-9/capstone.mjs
+14bb7a9ab7ab562ccf5ce9e4f0b84b27a955569c6e7473b1400a184ef70dbafd  docs/curriculum-expansion/jetson-batch-9/chapters.mjs
+6ad59c87ee9662b3d6219c7fce8ff806ad1e4ea12bf172e5186fb786bbbaa039  docs/curriculum-expansion/jetson-batch-9/execution-evidence.json
+a5fd81f28f88e6d7bbd331836e1548afb852a70d1db8aa4916cd56b4fc52e006  docs/curriculum-expansion/jetson-batch-9/inference.mjs
+2fff109a85f68e0dd7e74d47cd9e9a5b44d0f5b8076dc43520eda76837c67349  docs/curriculum-expansion/jetson-batch-9/memory.mjs
+8da36aede3eb78fa8bccddf3356d70ed929b8a9208b88964f4bf91b2214437dd  docs/curriculum-expansion/jetson-batch-9/model-evidence.json
+51354aa988410d5f40f789c1b1bf8353f51f25feb44a29caf065d6daf291f2a4  docs/curriculum-expansion/jetson-batch-9/model-ui.test.mjs
+c4c9246d0d526fbd033d0d066839a99ba8ebb2d1d4e3b023aeecc2508a5587b3  docs/curriculum-expansion/jetson-batch-9/model.test.mjs
+9ba3817deedd9c3a27503c279ce283a652c15f3f6d6026442ad1b6751135cf11  docs/curriculum-expansion/jetson-batch-9/numeric-answer.mjs
+e3121ed9e03ebe4acc630dc52c5214d5e9668cf46e845be92cc42ffaa5e7a493  docs/curriculum-expansion/jetson-batch-9/oracle-checks.mjs
+53231d35a809d8c84c72eec9c16063ecbb37519b3ff4c24e558967f1f80c88bb  docs/curriculum-expansion/jetson-batch-9/power.mjs
+package-lock identical
+docs/curriculum-expansion/jetson-batch-9/README.md
+docs/curriculum-expansion/jetson-batch-9/execution-evidence.json
+docs/curriculum-expansion/jetson-batch-9/model-evidence.json
+docs/curriculum-expansion/jetson-batch-9/model-ui.test.mjs

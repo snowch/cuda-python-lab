@@ -1,0 +1,648 @@
+{
+  "head": "fdf58771d3a2ee1cc553818ee0aa1b893dc86f39",
+  "buildExit": 0,
+  "browserExit": 1,
+  "completed": 16,
+  "required": 32,
+  "scenarios": 60,
+  "rows": 236,
+  "geometrySamples": 312,
+  "targetSamples": 4192,
+  "minTargetWidth": 57.109375,
+  "minTargetHeight": 44,
+  "completedMatrix": [
+    {
+      "lab": "capstone",
+      "width": 320,
+      "theme": "dark"
+    },
+    {
+      "lab": "capstone",
+      "width": 320,
+      "theme": "light"
+    },
+    {
+      "lab": "capstone",
+      "width": 390,
+      "theme": "dark"
+    },
+    {
+      "lab": "capstone",
+      "width": 390,
+      "theme": "light"
+    },
+    {
+      "lab": "inference",
+      "width": 320,
+      "theme": "dark"
+    },
+    {
+      "lab": "inference",
+      "width": 320,
+      "theme": "light"
+    },
+    {
+      "lab": "inference",
+      "width": 390,
+      "theme": "dark"
+    },
+    {
+      "lab": "inference",
+      "width": 390,
+      "theme": "light"
+    },
+    {
+      "lab": "memory",
+      "width": 320,
+      "theme": "dark"
+    },
+    {
+      "lab": "memory",
+      "width": 320,
+      "theme": "light"
+    },
+    {
+      "lab": "memory",
+      "width": 390,
+      "theme": "dark"
+    },
+    {
+      "lab": "memory",
+      "width": 390,
+      "theme": "light"
+    },
+    {
+      "lab": "power",
+      "width": 320,
+      "theme": "dark"
+    },
+    {
+      "lab": "power",
+      "width": 320,
+      "theme": "light"
+    },
+    {
+      "lab": "power",
+      "width": 390,
+      "theme": "dark"
+    },
+    {
+      "lab": "power",
+      "width": 390,
+      "theme": "light"
+    }
+  ],
+  "missingMatrix": [
+    {
+      "lab": "capstone",
+      "width": 820,
+      "theme": "dark"
+    },
+    {
+      "lab": "capstone",
+      "width": 820,
+      "theme": "light"
+    },
+    {
+      "lab": "capstone",
+      "width": 1440,
+      "theme": "dark"
+    },
+    {
+      "lab": "capstone",
+      "width": 1440,
+      "theme": "light"
+    },
+    {
+      "lab": "inference",
+      "width": 820,
+      "theme": "dark"
+    },
+    {
+      "lab": "inference",
+      "width": 820,
+      "theme": "light"
+    },
+    {
+      "lab": "inference",
+      "width": 1440,
+      "theme": "dark"
+    },
+    {
+      "lab": "inference",
+      "width": 1440,
+      "theme": "light"
+    },
+    {
+      "lab": "memory",
+      "width": 820,
+      "theme": "dark"
+    },
+    {
+      "lab": "memory",
+      "width": 820,
+      "theme": "light"
+    },
+    {
+      "lab": "memory",
+      "width": 1440,
+      "theme": "dark"
+    },
+    {
+      "lab": "memory",
+      "width": 1440,
+      "theme": "light"
+    },
+    {
+      "lab": "power",
+      "width": 820,
+      "theme": "dark"
+    },
+    {
+      "lab": "power",
+      "width": 820,
+      "theme": "light"
+    },
+    {
+      "lab": "power",
+      "width": 1440,
+      "theme": "dark"
+    },
+    {
+      "lab": "power",
+      "width": 1440,
+      "theme": "light"
+    }
+  ],
+  "failure": "820px light Lesson 1 reference: locator.waitFor: Target crashed",
+  "screenshots": [
+    {
+      "path": "ui/capstone-0-320-dark.png",
+      "width": 320,
+      "height": 2083,
+      "sha256": "c88e10450a1f9d1fe5ef63664c7b57f3fceb123447c02660a4e2903faefdaca3"
+    },
+    {
+      "path": "ui/capstone-0-320-light.png",
+      "width": 320,
+      "height": 2083,
+      "sha256": "3b991ac49a6cfaf46b2d098a4fc17a219d3001409422853b81b87f85fd5d7017"
+    },
+    {
+      "path": "ui/capstone-0-390-dark.png",
+      "width": 390,
+      "height": 1761,
+      "sha256": "45bf236f5e7a20b67260ac76ac7ae68417fc8694aed32223863d29d33cb15a56"
+    },
+    {
+      "path": "ui/capstone-0-390-light.png",
+      "width": 390,
+      "height": 1761,
+      "sha256": "ed68c3d34b222acbd369a467131f8373506cfcb4ef3e44eaa81b2251a54f4d38"
+    },
+    {
+      "path": "ui/capstone-1-320-dark.png",
+      "width": 320,
+      "height": 2365,
+      "sha256": "248167cfb65a5012baedae066dcedd0cf1213f43f50d799869760ee167166eec"
+    },
+    {
+      "path": "ui/capstone-1-320-light.png",
+      "width": 320,
+      "height": 2365,
+      "sha256": "e20a8ca6ce354a6c665d071a67c134cbc44bcfd6e9b5e26cb08802125bbf88f0"
+    },
+    {
+      "path": "ui/capstone-1-390-dark.png",
+      "width": 390,
+      "height": 1995,
+      "sha256": "3bddbad850f6ee26d51ac5053de60c8d2d27715f2ae3b421f6766f944d93b2c5"
+    },
+    {
+      "path": "ui/capstone-1-390-light.png",
+      "width": 390,
+      "height": 1995,
+      "sha256": "bb50fcbe9db26afdd612dabb58d5d093a23ee94cf7310e194567357f91b98a23"
+    },
+    {
+      "path": "ui/capstone-2-320-dark.png",
+      "width": 320,
+      "height": 2389,
+      "sha256": "87eef0a03e55ec38a45b7e6134dba06fd3be3788c935dc79eed0d960d821d023"
+    },
+    {
+      "path": "ui/capstone-2-320-light.png",
+      "width": 320,
+      "height": 2389,
+      "sha256": "e62c2e0a4637e9687077648e44a6c8f5e41d4a736fd8b8a202ef3e12f7c563dd"
+    },
+    {
+      "path": "ui/capstone-2-390-dark.png",
+      "width": 390,
+      "height": 1995,
+      "sha256": "7e077f27e2e8c89274853624af39164adf15169ae3e97e3c748f19a763b6774f"
+    },
+    {
+      "path": "ui/capstone-2-390-light.png",
+      "width": 390,
+      "height": 1995,
+      "sha256": "32cfeb0b9107864f622b118a6b4ef17350b9780956c2f3c281e8a999714cce42"
+    },
+    {
+      "path": "ui/capstone-worked-320-dark.png",
+      "width": 320,
+      "height": 2035,
+      "sha256": "f5ba99b43cf5baab7c11612cba2159bfacb6aafbf5a7306a626e653201ef852e"
+    },
+    {
+      "path": "ui/capstone-worked-320-light.png",
+      "width": 320,
+      "height": 2035,
+      "sha256": "54d63d7fae386b5876601967c0417f98054aa8ae4a48ded0f9f5e167b44aba35"
+    },
+    {
+      "path": "ui/capstone-worked-390-dark.png",
+      "width": 390,
+      "height": 1737,
+      "sha256": "2a92c18d2b19887920bf2bf124ea70ec724be35e7f3608911127408d06d535fa"
+    },
+    {
+      "path": "ui/capstone-worked-390-light.png",
+      "width": 390,
+      "height": 1737,
+      "sha256": "036584583e50156d6152d2a5afc2da68d51a54676c705f84e03b6c119be421b3"
+    },
+    {
+      "path": "ui/inference-0-320-dark.png",
+      "width": 320,
+      "height": 2171,
+      "sha256": "96b228d5a7e47249e0bd175765725770020cd7b8898cab04dbc1ffcbf48d0872"
+    },
+    {
+      "path": "ui/inference-0-320-light.png",
+      "width": 320,
+      "height": 2171,
+      "sha256": "fec76c7b44879d1b41bd11647f29529de5e2e6967c63b625a43084a96cea8467"
+    },
+    {
+      "path": "ui/inference-0-390-dark.png",
+      "width": 390,
+      "height": 1905,
+      "sha256": "1d2068a4cdfd4af0b5a1849d98d05372eb5cf7e82713daddefff957a4f0557a8"
+    },
+    {
+      "path": "ui/inference-0-390-light.png",
+      "width": 390,
+      "height": 1905,
+      "sha256": "3307078512e8c34578e8b92e8579d120fa8f3c6daa6d6f8f39032e28b5e44724"
+    },
+    {
+      "path": "ui/inference-1-320-dark.png",
+      "width": 320,
+      "height": 2171,
+      "sha256": "42e2156071eab535c39dcac47c39cab0171049c4b74960b226af6d839e4d6c53"
+    },
+    {
+      "path": "ui/inference-1-320-light.png",
+      "width": 320,
+      "height": 2171,
+      "sha256": "2a15be451bb09faeac65a6cde9a31ebd4983657e528842b12366df054bb8cf2a"
+    },
+    {
+      "path": "ui/inference-1-390-dark.png",
+      "width": 390,
+      "height": 1905,
+      "sha256": "aee6e2f171ec08d29a657f73fc078da2aa2cf0c8a8fff9acef15da5419de5dfa"
+    },
+    {
+      "path": "ui/inference-1-390-light.png",
+      "width": 390,
+      "height": 1905,
+      "sha256": "642f1034ebf9da75851ed92f0b63d05a7e8c12c95d94a760da90a92a153725a9"
+    },
+    {
+      "path": "ui/inference-2-320-dark.png",
+      "width": 320,
+      "height": 2171,
+      "sha256": "eab82896fffede7e9e1fa201501a7dc7a3542d91905be309c19879c070794182"
+    },
+    {
+      "path": "ui/inference-2-320-light.png",
+      "width": 320,
+      "height": 2171,
+      "sha256": "b7cf25e2e94eb1f7c8027d9738b9fe6efc2be7f88fa981c217ec2ceecff4f325"
+    },
+    {
+      "path": "ui/inference-2-390-dark.png",
+      "width": 390,
+      "height": 1905,
+      "sha256": "880605162e6f648ff873ab5f648278641a6bc5f96372271efe69a23b3d8c1dad"
+    },
+    {
+      "path": "ui/inference-2-390-light.png",
+      "width": 390,
+      "height": 1905,
+      "sha256": "13bfa325e816f4e50302dfa60d48ac8534ae22dc925403454166926b12aca27e"
+    },
+    {
+      "path": "ui/inference-3-320-dark.png",
+      "width": 320,
+      "height": 2309,
+      "sha256": "4c171fa42a8721b07614d9d0d8fb4dff7aadfd5875ce3369703e27f8987ae71c"
+    },
+    {
+      "path": "ui/inference-3-320-light.png",
+      "width": 320,
+      "height": 2309,
+      "sha256": "68903c3cfcdd7a3f9992ea551367f15b63c97e334e0ea4cb4ddbf30eb61ec83e"
+    },
+    {
+      "path": "ui/inference-3-390-dark.png",
+      "width": 390,
+      "height": 2019,
+      "sha256": "3057f4b31ffd6472e7f9a8f3b74b0d256fae993f15bb19c32ac0b9871f38cbbd"
+    },
+    {
+      "path": "ui/inference-3-390-light.png",
+      "width": 390,
+      "height": 2019,
+      "sha256": "7ee16f1b22473626fde0a1bf51f73e97f46959d6ba02b277f0c81661535a924e"
+    },
+    {
+      "path": "ui/inference-worked-320-dark.png",
+      "width": 320,
+      "height": 1987,
+      "sha256": "fe05bd54f9a89a8c92963e3db4693ed077f82596ed2d94e0da1d155e5e85395f"
+    },
+    {
+      "path": "ui/inference-worked-320-light.png",
+      "width": 320,
+      "height": 1987,
+      "sha256": "b07ede46b93f8cce76b36772aa81af117759734769264dae9251404f02b774d8"
+    },
+    {
+      "path": "ui/inference-worked-390-dark.png",
+      "width": 390,
+      "height": 1745,
+      "sha256": "e9afbab24222514dc1ca338f8701fe8d340fea57e4a353d7cee2975acf0b0a5f"
+    },
+    {
+      "path": "ui/inference-worked-390-light.png",
+      "width": 390,
+      "height": 1745,
+      "sha256": "a124257acde9f0374cb4b4f77607510840235e5f5c3f0ec6345f6c3e554bcb46"
+    },
+    {
+      "path": "ui/lesson1-390-dark.png",
+      "width": 390,
+      "height": 6071,
+      "sha256": "b21f493f46acdbdb36f07e510274e8d6380d4d44f05a8212c959b2aa5cd1cb7a"
+    },
+    {
+      "path": "ui/lesson1-390-light.png",
+      "width": 390,
+      "height": 6071,
+      "sha256": "87fa181c3d65352c500c9bc297e12a7e8319cb84444dd6d8101e90244d533866"
+    },
+    {
+      "path": "ui/memory-0-320-dark.png",
+      "width": 320,
+      "height": 2091,
+      "sha256": "64226b1183e83e1a5482eb259281d00e4afe5d7117cac03d1863d1bc26622529"
+    },
+    {
+      "path": "ui/memory-0-320-light.png",
+      "width": 320,
+      "height": 2091,
+      "sha256": "810d94cfdd4e75e47d42373f20f7cc6aaac99b195be91a36f15d25b4f70bcc53"
+    },
+    {
+      "path": "ui/memory-0-390-dark.png",
+      "width": 390,
+      "height": 1857,
+      "sha256": "4d90e79f39e8b8f51fe17c0997cc8442d007d0ec5bdd08742cbf092a40425e85"
+    },
+    {
+      "path": "ui/memory-0-390-light.png",
+      "width": 390,
+      "height": 1857,
+      "sha256": "808cb026daf7e07d4ef1847b7e0dfe38f544e26444a5bcd08ea16182f91a85f2"
+    },
+    {
+      "path": "ui/memory-1-320-dark.png",
+      "width": 320,
+      "height": 2091,
+      "sha256": "2aa7c81c5e91cb48287ca1c9871129002b950fc478ce0ba1f1eb13ae907756f1"
+    },
+    {
+      "path": "ui/memory-1-320-light.png",
+      "width": 320,
+      "height": 2091,
+      "sha256": "909da6d51e5a3d8a862205c707790cdd52b18e4c484579b992fade73f6faeed8"
+    },
+    {
+      "path": "ui/memory-1-390-dark.png",
+      "width": 390,
+      "height": 1857,
+      "sha256": "2127efb115060d6ed15f75a2f60e0ccc560c592161557d5570e87cc7ba83f7b0"
+    },
+    {
+      "path": "ui/memory-1-390-light.png",
+      "width": 390,
+      "height": 1857,
+      "sha256": "382929a4c4baad05df972aeee7613f65ee499b0e985a5ff59ef516ed7c8a293f"
+    },
+    {
+      "path": "ui/memory-2-320-dark.png",
+      "width": 320,
+      "height": 2115,
+      "sha256": "757c16db8736b7ae34345795a192f0579f58b56c601f5d7c6149d50c7aafa742"
+    },
+    {
+      "path": "ui/memory-2-320-light.png",
+      "width": 320,
+      "height": 2115,
+      "sha256": "0d9614165c7cbd546cfbe915952b859d6ec8c4edc2138d9cd7d0c4c3f41b32d4"
+    },
+    {
+      "path": "ui/memory-2-390-dark.png",
+      "width": 390,
+      "height": 1857,
+      "sha256": "4790014d2f67aa8ea00e562ef91958c96c18ae7d339495c5307fac5c79ebbc9d"
+    },
+    {
+      "path": "ui/memory-2-390-light.png",
+      "width": 390,
+      "height": 1857,
+      "sha256": "31bf4624296022e31eee35c7777adc95c8989c93e424df2c791c60644af9ad4d"
+    },
+    {
+      "path": "ui/memory-3-320-dark.png",
+      "width": 320,
+      "height": 2253,
+      "sha256": "0c774758dc5dba78c310c4b600e1ba7cc00564f012ad5f4b43c356ef41c0909d"
+    },
+    {
+      "path": "ui/memory-3-320-light.png",
+      "width": 320,
+      "height": 2253,
+      "sha256": "e4642c03775570fde9d906e688818fe18746928980703c545d33e792ba83c591"
+    },
+    {
+      "path": "ui/memory-3-390-dark.png",
+      "width": 390,
+      "height": 1971,
+      "sha256": "0677e9c93cc16df8a6bbced6f827ee5f979a835fea6b2255ca406388fd83a19b"
+    },
+    {
+      "path": "ui/memory-3-390-light.png",
+      "width": 390,
+      "height": 1971,
+      "sha256": "8b0a395e9bb2e78954da85d474665b913629007204ea2d0fd7e215a4268bd7a1"
+    },
+    {
+      "path": "ui/memory-worked-320-dark.png",
+      "width": 320,
+      "height": 1975,
+      "sha256": "9c790d4271dcc660bece5df4c9b146ed9c6adaf488e518b280497a5578387fd5"
+    },
+    {
+      "path": "ui/memory-worked-320-light.png",
+      "width": 320,
+      "height": 1975,
+      "sha256": "b3c95a85b3779fac1fa71962a923c5df402f1dfd16177113b972f281bfb7438f"
+    },
+    {
+      "path": "ui/memory-worked-390-dark.png",
+      "width": 390,
+      "height": 1741,
+      "sha256": "249cbfd77afe32feed7bb54f9da95975741b2ab98eaa04399d4008af9a5aad20"
+    },
+    {
+      "path": "ui/memory-worked-390-light.png",
+      "width": 390,
+      "height": 1741,
+      "sha256": "fbfaeec7ef8204b800fd2d90480d3a4c5dae6b43e319b972408a70194d915055"
+    },
+    {
+      "path": "ui/power-0-320-dark.png",
+      "width": 320,
+      "height": 1949,
+      "sha256": "1b800dfda39eee86588f51d61307985503f0887e7a07b6e8f60d6ae5fdc04ba0"
+    },
+    {
+      "path": "ui/power-0-320-light.png",
+      "width": 320,
+      "height": 1949,
+      "sha256": "9ef0174243a68dc4cb1903413db27ef9747b47884334f991498255bb889ff069"
+    },
+    {
+      "path": "ui/power-0-390-dark.png",
+      "width": 390,
+      "height": 1805,
+      "sha256": "c32aac27b9902b990201aba91f9242f2e7c5609e598df6e8a1058a66c274ed0f"
+    },
+    {
+      "path": "ui/power-0-390-light.png",
+      "width": 390,
+      "height": 1805,
+      "sha256": "b18704b93b02263adec644de73a2205c6b41169f00cc4895fe409bada1ce6174"
+    },
+    {
+      "path": "ui/power-1-320-dark.png",
+      "width": 320,
+      "height": 1949,
+      "sha256": "da80ecb572b18eccf764497b5a82e8416f5b50e3d13337c870448daa53b1b634"
+    },
+    {
+      "path": "ui/power-1-320-light.png",
+      "width": 320,
+      "height": 1949,
+      "sha256": "23c0566064ed4b26ebac80cbaf10afd185f94f5389cdcd2974b8b631b2a050d0"
+    },
+    {
+      "path": "ui/power-1-390-dark.png",
+      "width": 390,
+      "height": 1805,
+      "sha256": "ca1f28cacc6cd3fb47a840e48a991a607b69bfcf2602a82132c613095abfe396"
+    },
+    {
+      "path": "ui/power-1-390-light.png",
+      "width": 390,
+      "height": 1805,
+      "sha256": "de0277a6428c2613ef7b5ab47db23b3b52b5d6dde6b235714785160afe628250"
+    },
+    {
+      "path": "ui/power-2-320-dark.png",
+      "width": 320,
+      "height": 1949,
+      "sha256": "1b6cb06ee2506d073a93effd50c579fe4853d272af3c9c2cab5e9eb1f4b69dea"
+    },
+    {
+      "path": "ui/power-2-320-light.png",
+      "width": 320,
+      "height": 1949,
+      "sha256": "bcc43cf3203595552f88e12e7804818f9574ed2b0d7adf80d711d52a208bb901"
+    },
+    {
+      "path": "ui/power-2-390-dark.png",
+      "width": 390,
+      "height": 1805,
+      "sha256": "2994adb29837ebe8f4ab1d473ef40bdc6175098bb6586a01845d7be66902f435"
+    },
+    {
+      "path": "ui/power-2-390-light.png",
+      "width": 390,
+      "height": 1805,
+      "sha256": "24f09bfb8413aa212ac54714b7a286b7f2502a1fadb694468e52c612377dc2b5"
+    },
+    {
+      "path": "ui/power-3-320-dark.png",
+      "width": 320,
+      "height": 2231,
+      "sha256": "08d0f897c921a0d2ea0d523abd3e2b1bac2afdffdaef1fcc4fc1d1be875ad3ca"
+    },
+    {
+      "path": "ui/power-3-320-light.png",
+      "width": 320,
+      "height": 2231,
+      "sha256": "255a88e561e15f8b5d7ed137c35a2122b0204980023dcc150c27d80976004e37"
+    },
+    {
+      "path": "ui/power-3-390-dark.png",
+      "width": 390,
+      "height": 2039,
+      "sha256": "c82878817359ebde6029abe4fd35ae946c83d04e0e523d802f7f72cacb1c1dbb"
+    },
+    {
+      "path": "ui/power-3-390-light.png",
+      "width": 390,
+      "height": 2039,
+      "sha256": "1b9c214da63365cb12800eec718401c291dd2f16112fd8bbcdb13b4e9935ebeb"
+    },
+    {
+      "path": "ui/power-worked-320-dark.png",
+      "width": 320,
+      "height": 1657,
+      "sha256": "fc3433f81e79cfb40a97b185ee64d6a42c61cac12d38ebdb21433991f535cee7"
+    },
+    {
+      "path": "ui/power-worked-320-light.png",
+      "width": 320,
+      "height": 1657,
+      "sha256": "8c8b5fe5fe2ff91639869d26be336c93fe8b9ca8bd79795f35e22b20fa4fe107"
+    },
+    {
+      "path": "ui/power-worked-390-dark.png",
+      "width": 390,
+      "height": 1537,
+      "sha256": "ec2bc11a91eeec2d7bdd00baeca2d5c188b347e52be48114a7af6bf9ffe39115"
+    },
+    {
+      "path": "ui/power-worked-390-light.png",
+      "width": 390,
+      "height": 1537,
+      "sha256": "c830041209494001d884576c0677ad64509365447d43509ce8550ec97b164c2d"
+    }
+  ]
+}
