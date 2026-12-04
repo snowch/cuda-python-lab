@@ -109,31 +109,31 @@ header:has(.lab-header-control) :is(nav, .top-actions, .global-nav, .header-acti
 }
 .lab-header-badge {
   position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  right: -6px;
-  bottom: -5px;
-  width: 13px;
-  height: 13px;
-  color: inherit;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  right: -5px;
+  bottom: -3px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--paper);
   border-radius: 50%;
-  background: Canvas;
+  background: #52616b;
+  color: #fff;
 }
 .lab-header-badge > svg {
   display: block;
-  width: 13px;
-  height: 13px;
+  width: 11px;
+  height: 11px;
   fill: currentColor;
 }
-.lab-header-badge[data-badge="update"] {
-  right: -4px;
-  top: -3px;
-  bottom: auto;
-  width: 8px;
-  height: 8px;
-  background: currentColor;
-  outline: 2px solid Canvas;
+.lab-header-badge:is([data-badge="saved"],[data-badge="ready"]) { background: #176b5b; }
+.lab-header-badge:is([data-badge="busy"],[data-badge="update"]) { background: #175cd3; }
+.lab-header-badge[data-badge="unavailable"] { background: #b42318; }
+.lab-header-badge[data-badge="paused"] { background: #925500; }
+@media (prefers-reduced-motion: no-preference) {
+  .lab-header-badge[data-badge="busy"] > svg { animation: header-activity 1s linear infinite; }
+  @keyframes header-activity { to { transform: rotate(1turn); } }
 }
 .header-theme-settings {
   display: flex;
@@ -149,30 +149,16 @@ header:has(.lab-header-control) :is(nav, .top-actions, .global-nav, .header-acti
   }
 }
 
-/* The terminal icon stays beside the native two-line runner label and status. */
-header button.lab-header-runner {
-  display: grid !important;
-  grid-template-columns: 24px auto;
-  grid-template-rows: auto auto;
-  column-gap: 8px !important;
-  row-gap: 0 !important;
-  text-align: left;
-}
-header button.lab-header-runner > .lab-runner-icon {
-  grid-column: 1;
-  grid-row: 1 / 3;
-  align-self: center;
-}
+/* The status announcement is available to AT, not a second visible row. */
 header button.lab-header-runner > .lab-runner-label {
-  grid-column: 2;
-  grid-row: 1;
   font: inherit;
   white-space: nowrap;
 }
-header button.lab-header-runner > :is(#runner-summary, #code-runner-summary, #runner-state) {
-  grid-column: 2;
-  grid-row: 2;
-  display: block;
-  text-align: left;
+.runner-status-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
   white-space: nowrap;
 }

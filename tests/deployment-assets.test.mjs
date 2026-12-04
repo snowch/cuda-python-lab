@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cp,mkdtemp,readFile,writeFile,rm} from 'node:fs/promises';
+import {cp,mkdtemp,readFile,writeFile,rm,mkdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
@@ -69,6 +69,12 @@ test('an open lesson runs after deployment; an expired runtime recovers without 
  // Beyond retention, classify download failure separately and keep the previous result.
  current=pathToFileURL(expired+'/');await recover.locator('#run').click();await recover.getByRole('alertdialog').waitFor();assert.equal(await recover.getByRole('alertdialog').evaluate(el=>el.matches(':modal')),true);
  assert.equal(await recover.locator('#run-status').textContent(),'Code runner files could not be loaded.');
+ await recover.waitForFunction(()=>document.querySelector('#code-runner-open .lab-header-badge')?.dataset.badge==='unavailable');
+ assert.equal(await recover.locator('#code-runner-open').getAttribute('aria-label'),'Code runner: unavailable');
+ if(process.env.CUDA174_EVIDENCE) {
+   await mkdir(process.env.CUDA174_EVIDENCE,{recursive:true});
+   await recover.screenshot({path:process.env.CUDA174_EVIDENCE+'/runner-infrastructure-error.png'});
+ }
  assert.equal(await recover.locator('#run-output').textContent(),'out = [42.0]');
  assert.equal(await recover.evaluate(()=>JSON.parse(localStorage.getItem('cuda-python-lab-v1')).results['first-value'][0].output),'out = [42.0]');
  for(const [width,theme]of[[390,'dark'],[1440,'light']]){
@@ -92,5 +98,7 @@ test('an open lesson runs after deployment; an expired runtime recovers without 
  await confirmed.waitFor();
  assert.equal(await savedProgram(),edited);
  await recover.locator('#run').click();await finished(recover);assert.equal(await recover.locator('#run-output').textContent(),'out = [43.0]');
+ await recover.waitForFunction(()=>document.querySelector('#code-runner-open .lab-header-badge')?.dataset.badge==='ready');
+ if(process.env.CUDA174_EVIDENCE)await recover.locator('header').first().screenshot({path:process.env.CUDA174_EVIDENCE+'/runner-recovered.png'});
  await context.close();await recoveryContext.close();
 });

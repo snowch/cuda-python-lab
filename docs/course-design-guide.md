@@ -135,7 +135,7 @@ and the shared controls in this order:
 - **Offline**, with a cloud-download icon, when the course supports a complete offline copy. It opens App status.
 - **Theme**, with a sun or moon icon, whose action switches between light and dark.
 
-Keep Code runner labelled, with its status subordinate to the label. Do not add controls
+Keep Code runner labelled on one line, with a compact status badge over its terminal icon. Do not add controls
 for capabilities the course does not provide. On phones, allow the header to wrap
 without changing its keyboard order or obscuring the focused content.
 
@@ -145,11 +145,24 @@ without changing its keyboard order or obscuring the focused content.
 
 Use bundled official Material 3 Symbols Rounded at 24px, followed by a short
 visible label with an 8px gap. Use **Offline** and **Theme**; retain **Calculator**
-and **Reference** where provided. Code runner keeps its visible label and its
-Stopped/Starting/Ready/Running status underneath. Use the **terminal** symbol for
-Code runner, centred beside the two lines of text. Keep that icon constant as
-the status changes; opening the control shows runner settings and does not start
-the runtime. The status text describes runtime state. A status-only course uses **App status**.
+and **Reference** where provided. Code runner keeps its visible label on one line beside the **terminal** symbol.
+Use Pico’s existing compact Offline badge as the visual reference: a 15 × 15px
+circle anchored 5px beyond the right and 3px below the 24px tool icon, with a
+2px theme-surface border and 11px glyph. Do not add permanent second-line
+status text, legend, pill or status column. Keep the tool icon and hit area
+constant across states; opening settings must not initialise the runtime.
+Use green tick (#176b5b) for ready, blue activity (#175cd3) for preparation
+or work in progress, grey dot (#52616b) for not initialised, red exclamation
+(#b42318) for genuine unavailability/failure, and amber pause (#925500) only
+for an actual paused operation. Use white glyphs; never rely on colour alone.
+The busy glyph remains recognisable without motion. Announce meaningful changes
+without repeating telemetry; the full accessible name, title and existing
+dialog explain the state on keyboard and touch.
+Runner availability does not imply physical NVIDIA/Jetson GPU availability.
+The simulator can remain ready after a normal result or a program error;
+releasing its actual worker (including cancellation) means it needs
+initialisation again, not that it is unavailable. Keep local execution
+progress, output, debugging and errors beside the editor. A status-only course uses **App status**.
 The complete control is at least 48px tall and expands to fit its icon and text.
 Keep labels visible at every width; wrap the header into rows on phones. Do not
 shrink text, clip labels or use an icon-only breakpoint. A tooltip supplements
@@ -168,7 +181,7 @@ inputs and dialogs as well as the page background.
 The cloud-download icon opens **App status and offline access**. Opening it does
 not download the course. Only the explicit action in that dialog starts a save
 or update. Its check badge means the current complete offline copy has passed
-verification. Its update dot means a newer version is offered or prepared.
+verification. Its blue upward arrow means a newer version is offered or prepared; do not claim the new offline copy is ready before verification. Active transfers use the activity glyph and resumable paused transfers the amber pause.
 Drive badges from the same native verified state as the dialog; do not infer
 readiness from a version number or the presence of some cached files. Keep the
 full status available to assistive technology and inside the dialog. Hide stale
@@ -188,8 +201,8 @@ The [reusable browser check](testing/header-controls.cjs) accepts one or more
 already-served built course URLs. With this repository’s Playwright dependency
 installed, run `node docs/testing/header-controls.cjs http://localhost:8000/`.
 It checks actual controls, both themes, 320/390/820/1440px layouts, keyboard
-focus, modal backdrops, preference persistence and the terminal/label/status
-layout for existing runner controls. Opening and closing runner settings must
+focus, modal backdrops, preference persistence and the terminal/label/overlay
+layout for existing runner controls. Check 200% zoom and reduced motion. Opening and closing runner settings must
 preserve the runtime state. Each course’s real offline
 save/update tests must also check verified and update badge states. The UI check
 does not itself prove that an offline copy is complete.

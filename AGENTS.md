@@ -3,6 +3,9 @@
 Consult the [shared course design guide](docs/course-design-guide.md) when changing
 course layout or interactions. It records the preferred patterns across courses;
 its adoption gaps do not authorise unrelated UI changes during another task.
+Global status controls use the [compact icon overlay contract](docs/course-design-guide.md#header-icons-and-labels):
+never reintroduce a persistent second status line or confuse simulator availability
+with local program results or physical GPU availability.
 
 ## Read the course as a learner
 

@@ -107,9 +107,12 @@ export async function setup(t,name,{native=false,suppressProgress=false}={}){
     const final=await state('complete');
     assert.equal(final.job.state,'ready');assert.equal(final.job.bytes,release.bytes);
     assert.equal(final.cacheCount,release.files.length+1);
+    await page.waitForFunction(()=>document.querySelector('#app-status-open .lab-header-badge')?.dataset.badge==='saved');
     await capture('ready');
     await id('app-status-close').click();await context.setOffline(true);await page.reload();await ready();
     assert.equal(await id('prediction').inputValue(),'Saved learner work '+name);
+    await page.waitForFunction(()=>document.querySelector('#app-status-open .lab-header-badge')?.dataset.badge==='saved');
+    if(process.env.CUDA174_EVIDENCE)await page.locator('header').first().screenshot({path:join(process.env.CUDA174_EVIDENCE,name+'-verified-offline.png')});
     assert.equal(await page.locator('meta[name="gpu-release"]').getAttribute('content'),release.id);
     states.push({t:now(),sample:'offline-reload',prediction:await id('prediction').inputValue(),release:release.id});
   };

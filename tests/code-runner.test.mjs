@@ -82,3 +82,79 @@ test('only infrastructure download failures emit runtime recovery',()=>{
 test('a worker import failure during startup opens infrastructure recovery',()=>{
  const {runner:r,workers:w}=fixture(),seen=[];r.addEventListener('runtime-load-error',event=>seen.push(event.detail));r.execute({},'worker',{},()=>{});w[0].onerror({message:'Worker import failed'});assert.equal(seen.length,1);assert.equal(seen[0].runtimeLoad,true);
 });
+
+test('availability follows actual lifecycle, not normal program results',()=>{
+ const {runner:r,workers:w}=fixture();assert.equal(r.availability,'neutral');
+ r.execute({},'worker',{},()=>{});assert.equal(r.availability,'busy');
+ w[0].reply({stage:'Running'});assert.equal(r.availability,'busy');
+ w[0].reply({stdout:'done'});assert.equal(r.availability,'ready');
+ r.execute({},'worker',{},()=>{});w[0].reply({error:'SyntaxError',programError:true});assert.equal(r.availability,'ready');
+ r.execute({},'worker',{},()=>{});w[0].onerror({message:'Crash'});assert.equal(r.availability,'unavailable');
+ r.execute({},'worker',{},()=>{});assert.equal(r.availability,'busy');
+ w[1].reply({stdout:'recovered'});assert.equal(r.availability,'ready');r.release();assert.equal(r.availability,'neutral');
+ r.execute({},'worker',{},()=>{});r.release();assert.equal(r.availability,'neutral');
+});
+
+import {launchChromium,serveBuild} from './browser-support.mjs';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {join} from 'node:path';
+test('real runner availability overlay and responsive header retain local results and keyboard/touch controls',{timeout:150000},async t=>{
+ const url=await serveBuild(t),browser=await launchChromium(t);
+ const context=await browser.newContext({viewport:{width:390,height:900},hasTouch:true,reducedMotion:'reduce'});
+ await context.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
+ const page=await context.newPage(),runner=page.locator('#code-runner-open'),badge=runner.locator('.lab-header-badge'),editor=page.getByRole('textbox',{name:'Python program source'});
+ const evidence=process.env.CUDA174_EVIDENCE,history=[];
+ if(evidence)await mkdir(evidence,{recursive:true});
+ const capture=async name=>{if(evidence)await page.locator('header').first().screenshot({path:join(evidence,name+'.png')});};
+ const expectState=async state=>{
+  await page.waitForFunction(state=>document.querySelector('#code-runner-open .lab-header-badge')?.dataset.badge===state,state,{timeout:90000});
+  const label=await runner.getAttribute('aria-label');history.push({state,label});assert.match(label,/^Code runner: /);
+  assert.equal(await badge.getAttribute('aria-hidden'),'true');
+  assert.equal(await badge.locator('svg').count(),1);
+  assert.equal(await badge.locator('svg').evaluate(el=>getComputedStyle(el).animationName),'none');
+ };
+ await page.goto(url+'#lesson/first-value');await editor.waitFor();await expectState('neutral');await capture('initial');
+ await page.evaluate(()=>{
+   window.runnerStatusEvents=[];
+   const runner=window.cudaPythonCodeRunner;
+   new MutationObserver(()=>{const button=document.querySelector('#code-runner-open');window.runnerStatusEvents.push({runtime:runner.state,badge:button.querySelector('.lab-header-badge')?.dataset.badge});})
+     .observe(document.querySelector('#code-runner-open'),{attributes:true,attributeFilter:['data-state','data-runner-availability'],childList:true,subtree:true});
+ });
+ await runner.tap();await page.locator('[data-runner-start]').tap();await expectState('busy');await page.keyboard.press('Escape');await capture('initialising');
+ await expectState('ready');await capture('ready');assert.equal(await page.locator('#run-output').textContent(),'');
+ await page.locator('#run').tap();await expectState('busy');await capture('executing');
+ await page.locator('#run-status').filter({hasText:'Ran in GPGPU-Sim.'}).waitFor({timeout:90000});await expectState('ready');
+ assert.equal(await page.locator('#run-output').textContent(),'out = [42.0]');
+ await page.evaluate(()=>location.hash='lesson/vector-add');await page.getByRole('heading',{name:'One thread, one element',exact:true}).first().waitFor();await expectState('ready');
+ await page.evaluate(()=>location.hash='lesson/first-value');await editor.waitFor();
+ await editor.press('ControlOrMeta+a');await page.keyboard.insertText('raise ValueError("learner result")');await page.locator('#run').tap();
+ await page.locator('#run-output').filter({hasText:'learner result'}).waitFor({timeout:90000});await expectState('ready');await capture('program-error-ready');
+ for(const width of [320,360,390,820,1440])for(const theme of ['light','dark']){
+  await page.setViewportSize({width,height:900});await page.emulateMedia({colorScheme:theme});
+  const control=page.locator('#theme');const wanted=theme==='dark'?'Switch to dark theme':'Switch to light theme';if(await control.getAttribute('aria-label')===wanted)await control.tap();
+  await page.waitForFunction(theme=>document.documentElement.dataset.theme===theme,theme);
+  const label=runner.locator('.lab-runner-label'),icon=runner.locator('.lab-runner-icon');
+  const [b,l,i,s]=await Promise.all([runner.boundingBox(),label.boundingBox(),icon.boundingBox(),badge.boundingBox()]);
+  assert.equal(await label.textContent(),'Code runner');assert.ok(b.height>=48&&b.width>=48&&l.x+l.width<=b.x+b.width+0.5);
+  assert.equal(s.width,15);assert.equal(s.height,15);assert.ok(Math.abs(s.x+s.width-i.x-i.width-5)<1);assert.ok(Math.abs(s.y+s.height-i.y-i.height-3)<1);
+  assert.ok(Math.abs(l.y+l.height/2-i.y-i.height/2)<1);
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await runner.focus();await page.keyboard.press('Enter');await page.locator('#code-runner-dialog').waitFor();await page.keyboard.press('Escape');assert.equal(await runner.evaluate(el=>el===document.activeElement),true);
+  await capture('after-'+width+'-'+theme);
+ }
+ for(const theme of ['light','dark']){
+   await page.setViewportSize({width:780,height:1000});
+   if(await page.locator('#theme').getAttribute('aria-label')===('Switch to '+theme+' theme'))await page.locator('#theme').tap();
+   await page.evaluate(()=>document.documentElement.style.zoom='2');
+   assert.ok(await page.locator('header').first().evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+   assert.ok((await runner.boundingBox()).height>=96);
+   await capture('zoom-200-'+theme);
+   await page.evaluate(()=>document.documentElement.style.zoom='');
+ }
+ await runner.tap();await page.locator('[data-runner-free]').tap();await expectState('neutral');await page.keyboard.press('Escape');await capture('freed');
+ await runner.tap();await page.locator('[data-runner-start]').tap();await expectState('busy');await page.locator('[data-runner-stop]').tap();await expectState('neutral');await page.keyboard.press('Escape');await capture('cancelled');
+ const events=await page.evaluate(()=>window.runnerStatusEvents);
+ assert.ok(events.some(event=>event.runtime==='running'&&event.badge==='busy'));
+ if(evidence)await writeFile(join(evidence,'runner-transitions.json'),JSON.stringify({history,events},null,2));
+ await context.close();
+});

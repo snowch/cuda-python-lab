@@ -91,9 +91,7 @@ const assert = require("node:assert/strict");
             );
             if (await runner.count()) {
               const label = runner.locator(".lab-runner-label");
-              const state = runner.locator(
-                "#runner-summary,#code-runner-summary,#runner-state",
-              );
+              const state = runner.locator(".lab-header-badge");
               await expect(label).toHaveText("Code runner");
               await expect(label).toBeVisible();
               await expect(state).toBeVisible();
@@ -114,21 +112,24 @@ const assert = require("node:assert/strict");
                 "runner icon and label gap",
               );
               assert(
-                Math.abs(lb.x - sb.x) < 1 && sb.y >= lb.y + lb.height - 1,
-                "status beneath runner label",
+                sb.width === 15 && sb.height === 15 &&
+                  Math.abs(sb.x + sb.width - ib.x - ib.width - 5) < 1 &&
+                  Math.abs(sb.y + sb.height - ib.y - ib.height - 3) < 1,
+                "status badge overlays icon's lower right",
               );
               assert(
-                sb.x + sb.width <= box.x + box.width + 0.5,
-                "runner status fits",
+                lb.x + lb.width <= box.x + box.width + 0.5 &&
+                  Math.abs(lb.y + lb.height / 2 - ib.y - ib.height / 2) < 1,
+                "single-line runner label fits and aligns",
               );
-              const before = await state.textContent();
+              const before = await state.getAttribute("data-badge");
               await runner.click();
               const panel = page.locator("#code-runner-dialog,#runner-dialog");
               await expect(panel).toBeVisible();
               await page.keyboard.press("Escape");
               await expect(panel).toBeHidden();
               await expect(runner).toBeFocused();
-              await expect(state).toHaveText(before);
+              await expect(state).toHaveAttribute("data-badge", before);
             }
             assert(
               await page.evaluate(
