@@ -1,0 +1,64 @@
+✔ actual retained #172 release upgrades to exact published #119; all routes and changed learner state preserved (26709.106661ms)
+ℹ Browser: 156.0.8078.79
+ℹ Verified offline updated first-value
+ℹ Verified offline updated vector-add
+ℹ Verified offline updated grid-stride
+ℹ Verified offline updated transfers
+ℹ Verified offline updated coalescing
+ℹ Verified offline updated divergence
+ℹ Verified offline updated reduction
+ℹ Verified offline updated histogram
+ℹ Verified offline updated scan
+ℹ Verified offline updated tiled-transpose
+ℹ Verified offline updated matmul
+ℹ Verified offline updated softmax
+ℹ Verified offline updated gather
+ℹ Verified offline updated stencil
+ℹ Verified offline updated precision
+ℹ Verified offline updated sync-debug
+ℹ Verified offline updated fusion
+ℹ Verified offline updated mastery-rectangular
+ℹ Verified offline updated mastery-adversarial
+ℹ Verified offline updated mastery-volume
+ℹ Verified offline updated mastery-scatter
+ℹ Verified offline updated mastery-block-choice
+ℹ Verified offline updated mastery-hierarchical-reduction
+ℹ Verified offline updated mastery-stable-compaction
+ℹ Verified offline updated mastery-warp-eligibility
+ℹ Verified offline updated mastery-cache-reuse
+ℹ Verified offline updated mastery-mixed-precision
+ℹ Verified offline updated mastery-registers
+ℹ Verified offline updated mastery-primitives
+ℹ Verified offline updated mastery-streams
+ℹ Verified offline updated mastery-benchmark
+ℹ Verified offline updated mastery-roofline
+ℹ Verified offline updated mastery-mma
+ℹ Verified offline updated mastery-gemm
+ℹ Verified offline updated mastery-attention
+ℹ Verified offline updated mastery-kv-cache
+ℹ Verified offline updated mastery-routing
+ℹ Verified offline updated mastery-instruction-dependencies
+ℹ Verified offline updated mastery-atomic-ordering
+ℹ Verified offline updated mastery-buffer-lifetimes
+ℹ Verified offline updated mastery-graph-replay
+ℹ Verified offline updated mastery-quantisation
+ℹ Verified offline updated mastery-inference-accounting
+ℹ Verified offline updated mastery-moe-execution
+ℹ Verified offline updated mastery-inference-capstone
+ℹ Verified offline updated jetson-memory
+ℹ Verified offline updated jetson-power
+ℹ Verified offline updated jetson-edge-inference
+ℹ Verified offline updated jetson-capstone
+ℹ Verified offline updated distributed-partition
+ℹ Verified offline updated distributed-topology
+ℹ Verified offline updated distributed-collectives
+ℹ Verified offline updated distributed-scaling
+ℹ First-value before/after edited source SHA256 1588cf4961b8f157b40ab36b17c27e5db1f866e77f2d3758b7b4155692a88de7; unaffected notebook byte-identical SHA256 92e7af2d12ea28de55a8666eb7cf0140d0a163124bc2d85d3a1a56a6a78f23c9
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27289.581633

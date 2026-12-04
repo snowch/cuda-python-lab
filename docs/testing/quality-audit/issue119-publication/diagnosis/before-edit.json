@@ -1,0 +1,13 @@
+{
+  "label": "before-edit",
+  "workStatus": "No edits to save yet.",
+  "editorValue": "from numba_cuda_mlir import cuda\n\n\n\n\n@cuda.jit\ndef kernel(out):\n    out[0] = 42\n\n\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n\n    out_host = np.zeros(1, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n\n    kernel[1, 1](out)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\n\n\nif __name__ == \"__main__\":\n    actual = main()\n\n",
+  "activeElement": "<button id=\"app-status-open\" type=\"button\" aria-haspopup=\"dialog\" data-offline-state=\"saved\" aria-describedby=\"app-status-summary offline-status\" class=\"lab-header-control\" data-header-action=\"offline",
+  "dialog": {
+    "open": false,
+    "modal": false
+  },
+  "mirror": null,
+  "checkpoint": null,
+  "errors": []
+}

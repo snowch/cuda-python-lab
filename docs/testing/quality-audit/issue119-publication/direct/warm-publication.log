@@ -1,0 +1,25 @@
+✖ actual retained #172 release upgrades to exact published #119; all routes and changed learner state preserved (35338.7336ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 36090.301704
+
+✖ failing tests:
+
+test at warm-replay.mjs:8:1
+✖ actual retained #172 release upgrades to exact published #119; all routes and changed learner state preserved (35338.7336ms)
+  locator.waitFor: Timeout 30000ms exceeded.
+  Call log:
+  [2m  - waiting for locator('#work-status').filter({ hasText: 'Learner work saved' }) to be visible[22m
+  
+      at saved (/workspace/119-publication/attempt-20261204T230138Z-14011/common.mjs:36:94)
+      at replaceSource (/workspace/119-publication/attempt-20261204T230138Z-14011/common.mjs:60:133)
+      at async TestContext.<anonymous> (/workspace/119-publication/attempt-20261204T230138Z-14011/warm-replay.mjs:32:3) {
+    name: 'TimeoutError',
+    log: [ "  - waiting for locator('#work-status').filter({ hasText: 'Learner work saved' }) to be visible" ]
+  }

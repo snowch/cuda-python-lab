@@ -1,0 +1,32 @@
+{
+  "label": "after-insert",
+  "workStatus": "Learner work saved in this browser.",
+  "editorValue": "from numba_cuda_mlir import cuda\n\n\n\n\n@cuda.jit\ndef kernel(out):\n    out[0] = 73\n\n\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n\n    out_host = np.array([5], dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n\n    kernel[1, 1](out)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    print(out_host.tolist())\n    return result\n\n\n\n\nif __name__ == \"__main__\":\n    actual = main()\n\n",
+  "activeElement": "<div spellcheck=\"false\" autocorrect=\"off\" autocapitalize=\"off\" writingsuggestions=\"false\" translate=\"no\" contenteditable=\"true\" class=\"cm-content\" role=\"textbox\" aria-multiline=\"true\" tabindex=\"0\" ari",
+  "dialog": {
+    "open": false,
+    "modal": false
+  },
+  "mirror": "{\"drafts\":{\"first-value\":\"from numba_cuda_mlir import cuda\\n\\n\\n@cuda.jit\\ndef kernel(out):\\n    out[0] = 73\\n\"},\"programs\":{\"first-value\":{\"0\":\"from numba_cuda_mlir import cuda\\n\\n\\n@cuda.jit\\ndef kernel(out):\\n    out[0] = 73\\n\\n\\n# Host code\\ndef main():\\n    import numpy as np\\n    from numba_cuda_mlir import cuda\\n\\n    out_host = np.array([5], dtype=np.float32)\\n    out = cuda.to_device(out_host)\\n\\n    kernel[1, 1](out)\\n    result = out.copy_to_host()\\n    print(\\\"out =\\\", result.tolist())\\n    print(out_host.tolist())\\n    return result\\n\\n\\nif __name__ == \\\"__main__\\\":\\n    actual = main()\\n\"}},\"restoredDrafts\":{},\"restoredPrograms\":{},\"results\":{},\"predictions\":{},\"caseAnswers\":{},\"preparations\":{},\"completed\":{},\"cases\":{},\"recoveryCopies\":[],\"workRevision\":1}\n",
+  "checkpoint": {
+    "drafts": {
+      "first-value": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(out):\n    out[0] = 73\n"
+    },
+    "programs": {
+      "first-value": {
+        "0": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(out):\n    out[0] = 73\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    out_host = np.array([5], dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[1, 1](out)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    print(out_host.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n"
+      }
+    },
+    "restoredDrafts": {},
+    "restoredPrograms": {},
+    "results": {},
+    "predictions": {},
+    "caseAnswers": {},
+    "preparations": {},
+    "completed": {},
+    "cases": {},
+    "recoveryCopies": [],
+    "workRevision": 1
+  },
+  "errors": []
+}

@@ -1,0 +1,7 @@
+{
+  staticOnly: true,
+  routeCount: 53,
+  changedCount: 8,
+  sourceSha256: '1588cf4961b8f157b40ab36b17c27e5db1f866e77f2d3758b7b4155692a88de7',
+  notebookStableOutsideMarkdown: true
+}

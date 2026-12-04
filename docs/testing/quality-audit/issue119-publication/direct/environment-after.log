@@ -1,0 +1,8 @@
+Fri Dec  4 23:03:51 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          32G  4.6G   26G  16% /
+               total        used        free      shared  buff/cache   available
+Mem:            17Gi       775Mi        16Gi       404Ki       305Mi        16Gi
+Swap:             0B          0B          0B
+Threads: 163
+Zombies: 89
