@@ -1,0 +1,50 @@
+Chromium 156.0.8078.79 287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a
+PASS first-value Write your first GPU value
+PASS vector-add One thread, one element
+PASS grid-stride Let each thread do more work
+PASS transfers Count bytes moved between host and GPU
+PASS coalescing See how threads group memory accesses
+PASS divergence When threads take different branches
+PASS reduction Add values across a block
+PASS histogram Count inputs by category
+PASS scan Find positions with running totals
+PASS tiled-transpose Transpose through a shared tile
+PASS matmul Reuse inputs in matrix multiplication
+PASS softmax Build a stable softmax
+PASS gather Read values through an index array
+PASS stencil Share neighboring values across threads
+PASS precision See how rounding changes a sum
+PASS sync-debug Keep edge threads at the barrier
+PASS fusion Avoid temporary-array reads and writes
+PASS mastery-instruction-dependencies Follow instruction dependencies and issue limits
+PASS mastery-atomic-ordering Distinguish atomicity from publication
+PASS mastery-buffer-lifetimes Reuse buffers only after their last consumer
+PASS mastery-graph-replay Separate graph submission cost from device work
+PASS mastery-mma How does a matrix tile accumulate?
+PASS mastery-gemm Reuse one operand across two GEMM outputs
+PASS mastery-attention Keep a stable attention numerator across tiles
+PASS mastery-kv-cache Reuse cached keys and values during decode
+PASS mastery-routing Route tokens without losing their original order
+PASS mastery-warp-eligibility What runs while a warp waits?
+PASS mastery-cache-reuse Why do repeated loads sometimes miss?
+PASS mastery-mixed-precision What changes when inputs use fewer bits?
+PASS mastery-quantisation Quantise storage, then reconstruct
+PASS mastery-inference-accounting Prefill versus decode: account for work and bytes
+PASS mastery-moe-execution Mixture of experts: dispatch, capacity and combine
+PASS mastery-inference-capstone Choose an inference configuration under two constraints
+PASS jetson-memory Integrated GPU memory: same DRAM, different access
+PASS jetson-power Power, clocks and sustained throughput
+PASS jetson-edge-inference Fit a small edge inference pipeline
+PASS jetson-capstone Embedded engineering capstone: decide and falsify
+PASS mastery-rectangular Own a rectangular output cell
+PASS mastery-adversarial Design a test that exposes a missing write
+PASS mastery-volume Own a cell in a three-dimensional volume
+PASS mastery-scatter Sum contributions into destination bins
+PASS mastery-block-choice Choose a block width and reason about resource limits
+PASS mastery-hierarchical-reduction Combine partial block sums
+PASS mastery-stable-compaction Compact kept values in their original order
+PASS mastery-registers Why can extra live values limit work?
+PASS mastery-primitives How can lanes exchange values?
+PASS mastery-streams When can transfers and kernels overlap?
+PASS mastery-benchmark How do you measure a fair speedup?
+PASS mastery-roofline What limits arithmetic throughput?

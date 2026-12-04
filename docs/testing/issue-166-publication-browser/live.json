@@ -1,0 +1,345 @@
+[
+  {
+    "slug": "first-value",
+    "title": "Write your first GPU value",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/first-value",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "vector-add",
+    "title": "One thread, one element",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/vector-add",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "grid-stride",
+    "title": "Let each thread do more work",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/grid-stride",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "transfers",
+    "title": "Count bytes moved between host and GPU",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/transfers",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "coalescing",
+    "title": "See how threads group memory accesses",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/coalescing",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "divergence",
+    "title": "When threads take different branches",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/divergence",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "reduction",
+    "title": "Add values across a block",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/reduction",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "histogram",
+    "title": "Count inputs by category",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/histogram",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "scan",
+    "title": "Find positions with running totals",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/scan",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "tiled-transpose",
+    "title": "Transpose through a shared tile",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/tiled-transpose",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "matmul",
+    "title": "Reuse inputs in matrix multiplication",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/matmul",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "softmax",
+    "title": "Build a stable softmax",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/softmax",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "gather",
+    "title": "Read values through an index array",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/gather",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "stencil",
+    "title": "Share neighboring values across threads",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/stencil",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "precision",
+    "title": "See how rounding changes a sum",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/precision",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "sync-debug",
+    "title": "Keep edge threads at the barrier",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/sync-debug",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "fusion",
+    "title": "Avoid temporary-array reads and writes",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/fusion",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-instruction-dependencies",
+    "title": "Follow instruction dependencies and issue limits",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/mastery-instruction-dependencies",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-atomic-ordering",
+    "title": "Distinguish atomicity from publication",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/mastery-atomic-ordering",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": true
+  },
+  {
+    "slug": "mastery-buffer-lifetimes",
+    "title": "Reuse buffers only after their last consumer",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/mastery-buffer-lifetimes",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-graph-replay",
+    "title": "Separate graph submission cost from device work",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/mastery-graph-replay",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": true
+  },
+  {
+    "slug": "mastery-mma",
+    "title": "How does a matrix tile accumulate?",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/mastery-mma",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-gemm",
+    "title": "Reuse one operand across two GEMM outputs",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/mastery-gemm",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-attention",
+    "title": "Keep a stable attention numerator across tiles",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/mastery-attention",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": true
+  },
+  {
+    "slug": "mastery-kv-cache",
+    "title": "Reuse cached keys and values during decode",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/mastery-kv-cache",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": true
+  },
+  {
+    "slug": "mastery-routing",
+    "title": "Route tokens without losing their original order",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/mastery-routing",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-warp-eligibility",
+    "title": "What runs while a warp waits?",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/mastery-warp-eligibility",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-cache-reuse",
+    "title": "Why do repeated loads sometimes miss?",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/mastery-cache-reuse",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-mixed-precision",
+    "title": "What changes when inputs use fewer bits?",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/mastery-mixed-precision",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-quantisation",
+    "title": "Quantise storage, then reconstruct",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/mastery-quantisation",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-inference-accounting",
+    "title": "Prefill versus decode: account for work and bytes",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/mastery-inference-accounting",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": true
+  },
+  {
+    "slug": "mastery-moe-execution",
+    "title": "Mixture of experts: dispatch, capacity and combine",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/mastery-moe-execution",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-inference-capstone",
+    "title": "Choose an inference configuration under two constraints",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/mastery-inference-capstone",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": true
+  },
+  {
+    "slug": "jetson-memory",
+    "title": "Integrated GPU memory: same DRAM, different access",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/jetson-memory",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": true
+  },
+  {
+    "slug": "jetson-power",
+    "title": "Power, clocks and sustained throughput",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/jetson-power",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": true
+  },
+  {
+    "slug": "jetson-edge-inference",
+    "title": "Fit a small edge inference pipeline",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/jetson-edge-inference",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": true
+  },
+  {
+    "slug": "jetson-capstone",
+    "title": "Embedded engineering capstone: decide and falsify",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/jetson-capstone",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": true
+  },
+  {
+    "slug": "mastery-rectangular",
+    "title": "Own a rectangular output cell",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/mastery-rectangular",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-adversarial",
+    "title": "Design a test that exposes a missing write",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/mastery-adversarial",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-volume",
+    "title": "Own a cell in a three-dimensional volume",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/mastery-volume",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-scatter",
+    "title": "Sum contributions into destination bins",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/mastery-scatter",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-block-choice",
+    "title": "Choose a block width and reason about resource limits",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/mastery-block-choice",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-hierarchical-reduction",
+    "title": "Combine partial block sums",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/mastery-hierarchical-reduction",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-stable-compaction",
+    "title": "Compact kept values in their original order",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/mastery-stable-compaction",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-registers",
+    "title": "Why can extra live values limit work?",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/mastery-registers",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-primitives",
+    "title": "How can lanes exchange values?",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/mastery-primitives",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-streams",
+    "title": "When can transfers and kernels overlap?",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/mastery-streams",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  },
+  {
+    "slug": "mastery-benchmark",
+    "title": "How do you measure a fair speedup?",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/mastery-benchmark",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": true
+  },
+  {
+    "slug": "mastery-roofline",
+    "title": "What limits arithmetic throughput?",
+    "url": "https://snowch.github.io/cuda-python-lab/#lesson/mastery-roofline",
+    "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+    "conceptual": false
+  }
+]

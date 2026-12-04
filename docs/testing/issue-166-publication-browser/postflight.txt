@@ -1,0 +1,22 @@
+Fri Dec  4 13:06:59 UTC 2026
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          32G  1.4G   29G   5% /
+overlay          32G  1.4G   29G   5% /
+               total        used        free      shared  buff/cache   available
+Mem:            17Gi       823Mi        15Gi       220Ki       1.6Gi        16Gi
+Swap:             0B          0B          0B
+      1 R
+      5 S
+      1 STAT
+     40 Sl
+      8 Ss
+     18 Ssl
+     15 Z
+85
+max
+1724194816
+17179869184
+71955
+v24.22.3
+11.19.1
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)
