@@ -66,8 +66,8 @@ test("course location shares the outline row across routes, sizes and themes", a
         await openLesson(page, slug);
         await trigger.focus(); await page.keyboard.press("Enter");
         await contents.waitFor({ state: "visible" });
-        assert.equal(await contents.locator(".nav-group").count(), 12);
-        assert.equal(await contents.locator(".lesson-link").count(), 49);
+        assert.equal(await contents.locator(".nav-group").count(), 13);
+        assert.equal(await contents.locator(".lesson-link").count(), 53);
         const row = await page.locator(".course-row").boundingBox();
         const panel = await contents.boundingBox();
         const heading = await page.locator("main h1").boundingBox();

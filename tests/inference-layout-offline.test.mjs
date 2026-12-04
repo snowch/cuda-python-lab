@@ -30,7 +30,7 @@ test('32 production inference model journeys with prediction gating, exact sourc
    await page.goto(base+'#lesson/first-value');await page.getByRole('textbox',{name:'Python program source'}).waitFor();
    await page.locator('#course-nav > summary').tap();await id('inference-contents-jump').waitFor({state:'visible'});
    await id('inference-contents-jump').focus();await page.keyboard.press('Enter');await page.waitForFunction(()=>document.activeElement?.id==='contents-inference-title');
-   assert.equal(await id('lesson-nav').locator('.lesson-link').count(),49);
+   assert.equal(await id('lesson-nav').locator('.lesson-link').count(),53);
    await id('contents-inference').locator('a[href="#lesson/'+slug+'"]').tap();await ready(page,slug);
    const model=id('architecture-model'),next=model.getByRole('button',{name:'Next',exact:true}),reset=model.getByRole('button',{name:'Reset',exact:true}),status=model.locator(':scope > p[role="status"]'),summary=model.locator('[data-model-summary]'),input=model.locator('input[type="text"]'),scalar=model.locator('[data-scalar-source]'),lab=keys[i],l=inferenceLessons[slug],scenarios=[];let held=0;
    assert.match(await model.innerText(),/Calculated model — not a GPU trace/);assert.doesNotMatch(await model.innerText(),/execution pending|acceptance pending|pending WASM acceptance/);
