@@ -31,3 +31,17 @@ export const scenarios=fixtures.map((f,i)=>({label:["One GPU","Two data ranks","
 
 const trace=pipeline(4,3);
 scenarios.splice(3,0,{label:"Four pipeline ranks",question:"Three microbatches, four successive stages. Each stage adds rank+1 to both scalars; each stage owns two 4 B parameters and takes one tick. Transfers between ticks are assumed instantaneous. Batch b starts [b,b+1]. Predict when the first batch finishes and how many stage slots are idle.",rows:()=>[{"Setup":"Four stages, three batches; each rank holds 8 B of parameters. Only adjacent stages exchange an 8 B activation."},...trace.slots.map((slot,t)=>({"Tick":t+1,"Stage slots":slot.map((s,r)=>"Rank "+r+": "+(s?"batch "+s.batch+" "+JSON.stringify(s.input)+" → "+JSON.stringify(s.output):"idle")).join("; ")})),{"Outputs in batch order":JSON.stringify(trace.output),"Idle stage slots":trace.idle,"Activation bytes across all boundaries":trace.transferBytes}],teachBack:"Why can rank 3 not work on batch 0 at tick 1? What changes if transfers take time?"});
+
+// Counts alone do not establish that every input row has exactly one owner.
+export function auditOwnership(n, assignments){
+ if(!Number.isInteger(n)||n<1||n>16||!Array.isArray(assignments)||![1,2,4].includes(assignments.length)||!assignments.every(ids=>Array.isArray(ids)&&ids.every(i=>Number.isInteger(i)&&i>=0&&i<n)))throw RangeError("bounded row ownership");
+ const counts=Array(n).fill(0);
+ for(const ids of assignments)for(const i of ids)counts[i]++;
+ return {duplicates:counts.flatMap((count,i)=>count>1?[i]:[]),missing:counts.flatMap((count,i)=>count===0?[i]:[]),counts:assignments.map(ids=>ids.length)};
+}
+const faulty=[[0,1],[2,3],[3,5],[6]], repair=[[0,1],[2,3],[4,5],[6]];
+scenarios.push({label:"Independent · audit ownership",question:"Seven rows (IDs 0–6) on four ranks: rank 0 owns [0,1], rank 1 [2,3], rank 2 [3,5], rank 3 [6]. The counts match the expected 2,2,2,1. Enter: duplicated ID, missing ID, rank to repair (keep rank 1 unchanged), replacement ID, reconstruction code (1=concatenate in original row order, 2=sum matrices).",
+ check:s=>match(s,[3,4,2,4,1].map(expected=>({kind:"integer",expected}))),
+ hint:"Compare the entire list of row IDs, not just its length. Keep rank 1 unchanged and replace the repeated row on the other rank.",
+ rows:()=>{const a=auditOwnership(7,faulty),b=auditOwnership(7,repair);return [{"Counts by rank":a.counts.join(", "),"Faulty assignment":faulty.map((ids,r)=>"Rank "+r+": "+ids.join(", ")).join("; ")},{"Duplicate ID":a.duplicates.join(", "),"Missing ID":a.missing.join(", ")},{"Repair":repair.map((ids,r)=>"Rank "+r+": "+ids.join(", ")).join("; "),"Duplicates after repair":b.duplicates.length,"Missing after repair":b.missing.length},{"Reconstruction":"Concatenate outputs in increasing row ID order. Exactly one output per input row."}];},
+ teachBack:"Why does checking only total row counts or payload bytes miss this defect?"});
