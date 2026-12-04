@@ -1,0 +1,71 @@
+{
+  "head": "14b5a5a11690bec232c9aec27f962b3ea457c196",
+  "tree": "ff231816c6fc4eac05dd9ebb408df3c7431397cd",
+  "journeys": 32,
+  "scenarios": 120,
+  "revealed_rows": 472,
+  "geometries": 624,
+  "targets": 6936,
+  "min_width": 60.765625,
+  "min_height": 44,
+  "screenshots": 156,
+  "batches": [
+    {
+      "width": 320,
+      "theme": "light",
+      "status": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "status": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "status": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "status": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "width": 820,
+      "theme": "light",
+      "status": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "width": 820,
+      "theme": "dark",
+      "status": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "status": 0,
+      "signal": null,
+      "error": null
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "status": 0,
+      "signal": null,
+      "error": null
+    }
+  ],
+  "browser": "159.0.8154.6"
+}
