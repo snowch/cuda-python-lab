@@ -972,3 +972,10 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
 .course-parts li,.course-part-list li{min-width:0}
 .course-parts .course-part-link,.course-part-list .course-part-link{height:100%}
 @media(max-width:500px){.course-intro .lead,.course-intro>p:not(.course-eyebrow){line-height:1.45;font-size:.96rem}.course-entry{margin-top:.7rem}.course-intro h1{font-size:2rem}}
+/* Keep the two-level breadcrumb from pushing the existing lesson task below
+   its cold-entry viewport budget on phones; do not shrink click targets. */
+@media(max-width:500px){
+  #course-location ol{gap:0 .4rem}
+  #course-location li{gap:.4rem}
+  .course-navigation{margin-bottom:.65rem}
+}
