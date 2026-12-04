@@ -5,6 +5,7 @@ export const intro="A collective coordinates participating ranks. Broadcast copi
 export const domain="This arithmetic model uses a logical directed ring r→(r+1) mod p, p=1,2,4. Each rank starts with the same number of integer elements, 4 B each; divide equally into p chunks, reject non-divisible lengths rather than padding. Zero elements allowed as an algebraic empty identity, not a claim about a library call. Each step reads a snapshot of all previous values before applying receives. Sum exact small integers here; real floating-point sums can differ by reduction order, compare with a justified tolerance. No NCCL trace, deadlock detection or timing.";
 export const reference=["NCCL 2.26.5: collective operations","https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2265/user-guide/docs/usage/collectives.html"];
 export function ring(input){
+ if(!Array.isArray(input))throw RangeError("rank input");
  const p=input.length;if(![1,2,4].includes(p)||!Array.isArray(input[0]))throw RangeError("rank count");
  const n=input[0].length;if(n>32||n%p||!input.every(a=>Array.isArray(a)&&a.length===n&&a.every(x=>Number.isInteger(x)&&Math.abs(x)<=1000)))throw RangeError("equal shape and divisible chunks required");
  const size=n/p;let state=input.map(a=>Array.from({length:p},(_,c)=>a.slice(c*size,(c+1)*size)));
