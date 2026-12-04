@@ -94,7 +94,8 @@ test("200% reflow of course outline and navigation (Chromium CSS zoom)",async t=
   await page.goto(base+"#course");await page.locator("#course-start-action").waitFor();
   await page.evaluate(()=>document.documentElement.style.zoom='2');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth));
-  await page.locator("#course-nav > summary").tap();
+  await page.locator("#course-nav > summary").press('Enter');
+  await page.locator("#part-advanced-ai-contents-jump").waitFor({state:'visible'});
   await page.locator("#part-advanced-ai-contents-jump").focus();
   await page.keyboard.press("Enter");await page.waitForFunction(()=>document.activeElement?.id==="contents-part-advanced-ai-title");
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth));
