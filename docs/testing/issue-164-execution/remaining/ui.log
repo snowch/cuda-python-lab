@@ -1,0 +1,23 @@
+✖ E164: 32 staged responsive journeys, prediction gates and reference snapshots (955.64843ms)
+ℹ Browser: 159.0.8154.6
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1669.19806
+
+✖ failing tests:
+
+test at docs/curriculum-expansion/jetson-batch-9/model-ui.remaining.test.mjs:12:1
+✖ E164: 32 staged responsive journeys, prediction gates and reference snapshots (955.64843ms)
+  locator.waitFor: Target crashed 
+  Call log:
+  [2m  - waiting for getByRole('textbox', { name: 'Python program source' }) to be visible[22m
+  
+      at TestContext.<anonymous> (/dev/shm/cuda164-exec/docs/curriculum-expansion/jetson-batch-9/model-ui.remaining.test.mjs:17:290) {
+    name: 'Error',
+    log: [ "  - waiting for getByRole('textbox', { name: 'Python program source' }) to be visible" ]
+  }

@@ -1,0 +1,14 @@
+--- evidence/remaining/model-ui.remaining.test.mjs	2026-12-04 05:03:19.950391126 +0000
++++ evidence/serialized/model-ui.serialized.test.mjs	2026-12-04 05:03:44.590698276 +0000
+@@ -12,9 +12,10 @@
+ test("E164: 32 staged responsive journeys, prediction gates and reference snapshots",{timeout:300000},async t=>{
+  await mkdir(out,{recursive:false});const log=resolve(out,"journeys.jsonl");await writeFile(log,"",{flag:"wx"});const url=await serveBuild(t),browser=await launchChromium(t),screens=[];
+  for(const width of [820,1440])for(const theme of ["light","dark"]){if(width===820&&theme==="light")continue;
++   if([390,820].includes(width)){const referencePage=await browser.newPage({viewport:{width,height:850},hasTouch:true,colorScheme:theme,reducedMotion:"reduce"});try{await referencePage.goto(url+"#lesson/first-value");await referencePage.getByRole("textbox",{name:"Python program source"}).waitFor();const filename="lesson1-"+width+"-"+theme+".png";await referencePage.screenshot({path:resolve(out,filename),fullPage:true});screens.push(filename);}finally{await referencePage.close();}}
+   const page=await browser.newPage({viewport:{width,height:850},hasTouch:true,colorScheme:theme,reducedMotion:"reduce"});const errors=[];page.on("pageerror",e=>errors.push(String(e)));
+   try{
+-   if([390,820].includes(width)){const referencePage=await browser.newPage({viewport:{width,height:850},hasTouch:true,colorScheme:theme,reducedMotion:"reduce"});try{await referencePage.goto(url+"#lesson/first-value");await referencePage.getByRole("textbox",{name:"Python program source"}).waitFor();const filename="lesson1-"+width+"-"+theme+".png";await referencePage.screenshot({path:resolve(out,filename),fullPage:true});screens.push(filename);}finally{await referencePage.close();}}
++
+    await page.route(url+"stage/**",async route=>{const file=new URL(route.request().url()).pathname.split("/").at(-1);
+     if(file==="model.html")return route.fulfill({contentType:"text/html",body:`<!doctype html><html lang="en"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Staged verification only</title><style>body{font:16px/1.5 system-ui;margin:12px;color:${theme==="dark"?"#e4efeb":"#193237"};background:${theme==="dark"?"#142326":"#f7faf9"}}main{max-width:720px;margin:auto}button,input{font:inherit}button{padding:6px 10px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:6px}button[aria-pressed=true]{font-weight:bold;text-decoration:underline}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #478baf}a{color:inherit}pre{border:1px solid currentColor}input{color:inherit;background:transparent;border:1px solid currentColor}</style><main id="model"></main></html>`});
+     if(files.includes(file))return route.fulfill({contentType:"text/javascript",body:await readFile(new URL(file,import.meta.url),"utf8")});return route.abort();});
