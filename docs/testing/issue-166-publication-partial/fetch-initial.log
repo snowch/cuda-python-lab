@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/dev/shm/cuda166-public/fetch.py", line 32, in <module>
+    assert prior['id'] in m['retainedReleases']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

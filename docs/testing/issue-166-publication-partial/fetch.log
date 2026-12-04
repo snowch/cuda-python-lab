@@ -1,0 +1,47 @@
+current {'commit': '11528b67aa4b6571e679f76766fd6304147b0b32', 'id': '287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a', 'files': 237, 'bytes': 58189915, 'allHashesVerified': True}
+prior {'commit': 'e3aa6f3391bc91b5e9a4041b6e5b2d21b0f7b396', 'id': '1a5a1244f7bfd78f3385eb6854c1254fa6bb2f012f4d82b9db382adf2405bca5', 'files': 225, 'bytes': 58160608, 'allHashesVerified': True}
+Traceback (most recent call last):
+  File "/dev/shm/cuda166-public/fetch.py", line 37, in <module>
+    previous=verify_release(liveprior);print('prior',previous,flush=True); initialJetson=verify_release(jetsonmerge,keep=False);print('initial Jetson',initialJetson,flush=True)
+                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/cuda166-public/fetch.py", line 25, in verify_release
+    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool: records=list(pool.map(dl,meta['files']))
+                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/cuda166-public/fetch.py", line 21, in dl
+    d=get(base+prefix+f['path']); assert (digest(d),len(d))==(f['sha256'],f['bytes']),f['path']
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/dev/shm/cuda166-public/fetch.py", line 6, in get
+    with urllib.request.urlopen(url,timeout=75) as r: return r.read()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/urllib/request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 503: Service Unavailable
