@@ -1,0 +1,1298 @@
+{
+  "base": "ba8c2e081fd2790e606d885daef8c1a0cb65bcde",
+  "runtime": "Connector V8; fetched pinned exact sources plus corrected source bytes, removed ESM import/export declarations and injected actual shared parser for evaluation; not Node/Chromium/native",
+  "source": {
+    "memory": {
+      "blob": "dd9ff5e50b56b082fd6f6879b0b6fbaa3b1aca7e"
+    },
+    "power": {
+      "blob": "129631e69b67381a409fe7c73b4639f53b093604"
+    },
+    "inference": {
+      "blob": "7043123824f6fda2cc01e2cc4f77e735704be09f"
+    },
+    "capstone": {
+      "blob": "965f700a13c6e167caaeb0ed5d31e55a37ac3415"
+    },
+    "numericAnswer": {
+      "blob": "a1ce8f8f9fc2122c716f2d4765b49e78f99b965c"
+    }
+  },
+  "records": [
+    {
+      "name": "memory/0/cpu",
+      "observed": 128,
+      "expected": 128,
+      "pass": true
+    },
+    {
+      "name": "memory/0/device",
+      "observed": 160,
+      "expected": 160,
+      "pass": true
+    },
+    {
+      "name": "memory/0/total",
+      "observed": 288,
+      "expected": 288,
+      "pass": true
+    },
+    {
+      "name": "memory/0/copy",
+      "observed": 128,
+      "expected": 128,
+      "pass": true
+    },
+    {
+      "name": "memory/0/logical",
+      "observed": 192,
+      "expected": 192,
+      "pass": true
+    },
+    {
+      "name": "memory/0/fits",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "memory/1/cpu",
+      "observed": 128,
+      "expected": 128,
+      "pass": true
+    },
+    {
+      "name": "memory/1/device",
+      "observed": 160,
+      "expected": 160,
+      "pass": true
+    },
+    {
+      "name": "memory/1/total",
+      "observed": 288,
+      "expected": 288,
+      "pass": true
+    },
+    {
+      "name": "memory/1/copy",
+      "observed": 128,
+      "expected": 128,
+      "pass": true
+    },
+    {
+      "name": "memory/1/logical",
+      "observed": 192,
+      "expected": 192,
+      "pass": true
+    },
+    {
+      "name": "memory/1/fits",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "memory/2/cpu",
+      "observed": 128,
+      "expected": 128,
+      "pass": true
+    },
+    {
+      "name": "memory/2/device",
+      "observed": 32,
+      "expected": 32,
+      "pass": true
+    },
+    {
+      "name": "memory/2/total",
+      "observed": 160,
+      "expected": 160,
+      "pass": true
+    },
+    {
+      "name": "memory/2/copy",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "memory/2/logical",
+      "observed": 192,
+      "expected": 192,
+      "pass": true
+    },
+    {
+      "name": "memory/2/fits",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "memory/3/cpu",
+      "observed": 96,
+      "expected": 96,
+      "pass": true
+    },
+    {
+      "name": "memory/3/device",
+      "observed": 24,
+      "expected": 24,
+      "pass": true
+    },
+    {
+      "name": "memory/3/total",
+      "observed": 120,
+      "expected": 120,
+      "pass": true
+    },
+    {
+      "name": "memory/3/copy",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "memory/3/logical",
+      "observed": 144,
+      "expected": 144,
+      "pass": true
+    },
+    {
+      "name": "memory/3/fits",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "memory invalid n-1",
+      "observed": "RangeError",
+      "expected": "RangeError",
+      "pass": true
+    },
+    {
+      "name": "memory invalid nInfinity",
+      "observed": "RangeError",
+      "expected": "RangeError",
+      "pass": true
+    },
+    {
+      "name": "memory invalid n0",
+      "observed": "RangeError",
+      "expected": "RangeError",
+      "pass": true
+    },
+    {
+      "name": "memory invalid sNaN",
+      "observed": "RangeError",
+      "expected": "RangeError",
+      "pass": true
+    },
+    {
+      "name": "memory invalid modeinvalid",
+      "observed": "RangeError",
+      "expected": "RangeError",
+      "pass": true
+    },
+    {
+      "name": "memory invalid host-1",
+      "observed": "RangeError",
+      "expected": "RangeError",
+      "pass": true
+    },
+    {
+      "name": "unsupported discrete mapped",
+      "observed": "RangeError",
+      "expected": "RangeError",
+      "pass": true
+    },
+    {
+      "name": "one byte below shared capacity",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "separate capacity not pooled",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "power/0/joules",
+      "observed": 24,
+      "expected": 24,
+      "pass": true
+    },
+    {
+      "name": "power/0/seconds",
+      "observed": 4,
+      "expected": 4,
+      "pass": true
+    },
+    {
+      "name": "power/0/rate",
+      "observed": 3,
+      "expected": 3,
+      "pass": true
+    },
+    {
+      "name": "power/0/perItem",
+      "observed": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "name": "power/1/joules",
+      "observed": 26,
+      "expected": 26,
+      "pass": true
+    },
+    {
+      "name": "power/1/seconds",
+      "observed": 4,
+      "expected": 4,
+      "pass": true
+    },
+    {
+      "name": "power/1/rate",
+      "observed": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "name": "power/1/perItem",
+      "observed": 3.25,
+      "expected": 3.25,
+      "pass": true
+    },
+    {
+      "name": "power/2/joules",
+      "observed": 9,
+      "expected": 9,
+      "pass": true
+    },
+    {
+      "name": "power/2/seconds",
+      "observed": 3,
+      "expected": 3,
+      "pass": true
+    },
+    {
+      "name": "power/2/rate",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "power/2/perItem",
+      "observed": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "name": "power/3/joules",
+      "observed": 29,
+      "expected": 29,
+      "pass": true
+    },
+    {
+      "name": "power/3/seconds",
+      "observed": 4,
+      "expected": 4,
+      "pass": true
+    },
+    {
+      "name": "power/3/rate",
+      "observed": 2.5,
+      "expected": 2.5,
+      "pass": true
+    },
+    {
+      "name": "power/3/perItem",
+      "observed": 2.9,
+      "expected": 2.9,
+      "pass": true
+    },
+    {
+      "name": "invalid sample [[0,1],[0,2]]",
+      "observed": "RangeError",
+      "expected": "RangeError",
+      "pass": true
+    },
+    {
+      "name": "invalid sample [[1,1],[0,2]]",
+      "observed": "RangeError",
+      "expected": "RangeError",
+      "pass": true
+    },
+    {
+      "name": "invalid sample [[0,1],[2,null]]",
+      "observed": "RangeError",
+      "expected": "RangeError",
+      "pass": true
+    },
+    {
+      "name": "invalid sample [[0,1],[2,null]]",
+      "observed": "RangeError",
+      "expected": "RangeError",
+      "pass": true
+    },
+    {
+      "name": "invalid sample [[0,1],[2,-1]]",
+      "observed": "RangeError",
+      "expected": "RangeError",
+      "pass": true
+    },
+    {
+      "name": "invalid sample [[0,1]]",
+      "observed": "RangeError",
+      "expected": "RangeError",
+      "pass": true
+    },
+    {
+      "name": "invalid sample [[0,1],null]",
+      "observed": "RangeError",
+      "expected": "RangeError",
+      "pass": true
+    },
+    {
+      "name": "invalid work",
+      "observed": "RangeError",
+      "expected": "RangeError",
+      "pass": true
+    },
+    {
+      "name": "inference/0/bytes",
+      "observed": 224,
+      "expected": 224,
+      "pass": true
+    },
+    {
+      "name": "inference/0/output",
+      "observed": 0.6,
+      "expected": 0.6,
+      "pass": true
+    },
+    {
+      "name": "inference/0/error",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "inference/0/fits",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "inference/0/accurate",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "inference/0/feasible",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "inference/1/bytes",
+      "observed": 132,
+      "expected": 132,
+      "pass": true
+    },
+    {
+      "name": "inference/1/output",
+      "observed": 0.5,
+      "expected": 0.5,
+      "pass": true
+    },
+    {
+      "name": "inference/1/error",
+      "observed": 0.09999999999999998,
+      "expected": 0.1,
+      "pass": true
+    },
+    {
+      "name": "inference/1/fits",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "inference/1/accurate",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "inference/1/feasible",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "inference/2/bytes",
+      "observed": 132,
+      "expected": 132,
+      "pass": true
+    },
+    {
+      "name": "inference/2/output",
+      "observed": 0.5,
+      "expected": 0.5,
+      "pass": true
+    },
+    {
+      "name": "inference/2/error",
+      "observed": 0.09999999999999998,
+      "expected": 0.1,
+      "pass": true
+    },
+    {
+      "name": "inference/2/fits",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "inference/2/accurate",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "inference/2/feasible",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "inference/3/bytes",
+      "observed": 96,
+      "expected": 96,
+      "pass": true
+    },
+    {
+      "name": "inference/3/output",
+      "observed": 0.5,
+      "expected": 0.5,
+      "pass": true
+    },
+    {
+      "name": "inference/3/error",
+      "observed": 0.09999999999999998,
+      "expected": 0.1,
+      "pass": true
+    },
+    {
+      "name": "inference/3/fits",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "inference/3/accurate",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "inference/3/feasible",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "inference invalid scale",
+      "observed": "RangeError",
+      "expected": "RangeError",
+      "pass": true
+    },
+    {
+      "name": "inference invalid scale",
+      "observed": "RangeError",
+      "expected": "RangeError",
+      "pass": true
+    },
+    {
+      "name": "inference invalid a",
+      "observed": "RangeError",
+      "expected": "RangeError",
+      "pass": true
+    },
+    {
+      "name": "inference invalid w",
+      "observed": "RangeError",
+      "expected": "RangeError",
+      "pass": true
+    },
+    {
+      "name": "inference invalid tol",
+      "observed": "RangeError",
+      "expected": "RangeError",
+      "pass": true
+    },
+    {
+      "name": "inference invalid p",
+      "observed": "RangeError",
+      "expected": "RangeError",
+      "pass": true
+    },
+    {
+      "name": "one byte below edge boundary",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "error just below boundary",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "capstone/0/0/J",
+      "observed": 0.072,
+      "expected": 0.072,
+      "pass": true
+    },
+    {
+      "name": "capstone/0/0/error",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "capstone/0/0/failures",
+      "observed": [
+        "capacity"
+      ],
+      "expected": [
+        "capacity"
+      ],
+      "pass": true
+    },
+    {
+      "name": "capstone/0/0/feasible",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "capstone/0/1/J",
+      "observed": 0.12,
+      "expected": 0.12,
+      "pass": true
+    },
+    {
+      "name": "capstone/0/1/error",
+      "observed": 0.09999999999999998,
+      "expected": 0.1,
+      "pass": true
+    },
+    {
+      "name": "capstone/0/1/failures",
+      "observed": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "capstone/0/1/feasible",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "capstone/0/2/J",
+      "observed": 0.088,
+      "expected": 0.088,
+      "pass": true
+    },
+    {
+      "name": "capstone/0/2/error",
+      "observed": 0.09999999999999998,
+      "expected": 0.1,
+      "pass": true
+    },
+    {
+      "name": "capstone/0/2/failures",
+      "observed": [
+        "latency"
+      ],
+      "expected": [
+        "latency"
+      ],
+      "pass": true
+    },
+    {
+      "name": "capstone/0/2/feasible",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "capstone/1/0/J",
+      "observed": 0.08,
+      "expected": 0.08,
+      "pass": true
+    },
+    {
+      "name": "capstone/1/0/error",
+      "observed": 0.09999999999999998,
+      "expected": 0.1,
+      "pass": true
+    },
+    {
+      "name": "capstone/1/0/failures",
+      "observed": [
+        "error"
+      ],
+      "expected": [
+        "error"
+      ],
+      "pass": true
+    },
+    {
+      "name": "capstone/1/0/feasible",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "capstone/1/1/J",
+      "observed": 0.072,
+      "expected": 0.072,
+      "pass": true
+    },
+    {
+      "name": "capstone/1/1/error",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "capstone/1/1/failures",
+      "observed": [
+        "latency"
+      ],
+      "expected": [
+        "latency"
+      ],
+      "pass": true
+    },
+    {
+      "name": "capstone/1/1/feasible",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "capstone/1/2/J",
+      "observed": 0.05,
+      "expected": 0.05,
+      "pass": true
+    },
+    {
+      "name": "capstone/1/2/error",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "capstone/1/2/failures",
+      "observed": [
+        "capacity"
+      ],
+      "expected": [
+        "capacity"
+      ],
+      "pass": true
+    },
+    {
+      "name": "capstone/1/2/feasible",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "capstone/2/0/J",
+      "observed": 0.08,
+      "expected": 0.08,
+      "pass": true
+    },
+    {
+      "name": "capstone/2/0/error",
+      "observed": 0.09999999999999998,
+      "expected": 0.1,
+      "pass": true
+    },
+    {
+      "name": "capstone/2/0/failures",
+      "observed": [],
+      "expected": [],
+      "pass": true
+    },
+    {
+      "name": "capstone/2/0/feasible",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "capstone/2/1/J",
+      "observed": 0.096,
+      "expected": 0.096,
+      "pass": true
+    },
+    {
+      "name": "capstone/2/1/error",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "capstone/2/1/failures",
+      "observed": [
+        "energy"
+      ],
+      "expected": [
+        "energy"
+      ],
+      "pass": true
+    },
+    {
+      "name": "capstone/2/1/feasible",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "capstone/2/2/J",
+      "observed": 0.032,
+      "expected": 0.032,
+      "pass": true
+    },
+    {
+      "name": "capstone/2/2/error",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "capstone/2/2/failures",
+      "observed": [
+        "capacity"
+      ],
+      "expected": [
+        "capacity"
+      ],
+      "pass": true
+    },
+    {
+      "name": "capstone/2/2/feasible",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "capstone invalid ms",
+      "observed": "RangeError",
+      "expected": "RangeError",
+      "pass": true
+    },
+    {
+      "name": "capstone invalid bytes",
+      "observed": "RangeError",
+      "expected": "RangeError",
+      "pass": true
+    },
+    {
+      "name": "capstone invalid watts",
+      "observed": "RangeError",
+      "expected": "RangeError",
+      "pass": true
+    },
+    {
+      "name": "capstone invalid output",
+      "observed": "RangeError",
+      "expected": "RangeError",
+      "pass": true
+    },
+    {
+      "name": "memory/Discrete explicit/has steps",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "memory/Integrated explicit/has steps",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "memory/Integrated mapped/has steps",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "memory/Independent/has steps",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "memory/Independent/correct",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "memory/Independent/wrong",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "memory/Independent/blank",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "power/Warm window/has steps",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "power/Unequal intervals/has steps",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "power/Zero work/has steps",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "power/Independent/has steps",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "power/Independent/correct",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "power/Independent/wrong",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "power/Independent/blank",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "inference/Float budget/has steps",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "inference/INT8 budget/has steps",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "inference/Accuracy counterexample/has steps",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "inference/Independent/has steps",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "inference/Independent/correct",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "inference/Independent/wrong",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "inference/Independent/blank",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "capstone/Worked trade-off/has steps",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "capstone/Independent infeasible/has steps",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "capstone/Independent infeasible/correct",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "capstone/Independent infeasible/wrong",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "capstone/Independent infeasible/blank",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "capstone/Independent boundary/has steps",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "capstone/Independent boundary/correct",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "capstone/Independent boundary/wrong",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "capstone/Independent boundary/blank",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "infeasible alternate counterexample",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "invalid counterexample reason",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/valid/0",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/valid/1",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/valid/2",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/invalid/0",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/invalid/1",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/invalid/2",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/invalid/3",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/invalid/4",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/invalid/5",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/invalid/6",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/invalid/7",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/invalid/8",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/invalid/9",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/invalid/10",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/invalid/11",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "memory/numeric/invalid/12",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/valid/0",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/valid/1",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/valid/2",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/valid/3",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/invalid/0",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/invalid/1",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/invalid/2",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/invalid/3",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/invalid/4",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/invalid/5",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/invalid/6",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/invalid/7",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/invalid/8",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/invalid/9",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/invalid/10",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "power/numeric/invalid/11",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "inference/numeric/valid/0",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "inference/numeric/valid/1",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "inference/numeric/valid/2",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "inference/numeric/invalid/0",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "inference/numeric/invalid/1",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "inference/numeric/invalid/2",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "inference/numeric/invalid/3",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "inference/numeric/invalid/4",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "inference/numeric/invalid/5",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "inference/numeric/invalid/6",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "inference/numeric/invalid/7",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "inference/numeric/invalid/8",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "inference/numeric/invalid/9",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "inference/numeric/invalid/10",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    }
+  ],
+  "count": 207,
+  "ui": "A: 32 distinct diagnostic journeys at authorized head; original harness exit 1. See execution-evidence.json for historical harness blob and corrected test identity; corrected full run pending.",
+  "native": "not executed",
+  "oracleBlob": "88fad7f8a35f616105cb0a1caf948d3d7b8d596d",
+  "browserTestBlob": "469449da54f3fd679d82da746367d60bfd5fd7c2"
+}

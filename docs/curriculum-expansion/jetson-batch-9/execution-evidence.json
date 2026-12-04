@@ -1,0 +1,232 @@
+{
+  "issue": 164,
+  "pr": 165,
+  "authorizedHead": "8bcda8d218c83fed4d9fe93c7046d772c1354e9c",
+  "authorization": "https://github.com/snowch/cuda-python-lab/pull/165#issuecomment-7401013060",
+  "reportedByA": "https://github.com/snowch/cuda-python-lab/pull/165#issuecomment-7401994555",
+  "rawEvidenceCommit": "c008d52ae7f4c97a78a0f5c3631f950abf15dd66",
+  "rawEvidenceDirectory": "https://github.com/snowch/cuda-python-lab/tree/c008d52ae7f4c97a78a0f5c3631f950abf15dd66/docs/testing/issue-164-execution",
+  "summaryBlob": "383be3103ebf6cca996bd2f2f3d09ad2c7308f94",
+  "rawIndex": "summary.json",
+  "checksumIndex": "SHA256SUMS",
+  "sourceBlobs": {
+    "README.md": "d3223df99417eb87bb12f4785b38cf87d8c91204",
+    "capstone.mjs": "965f700a13c6e167caaeb0ed5d31e55a37ac3415",
+    "chapters.mjs": "8605fcb292bfacb47787a4a97aae4ec681eb1ae7",
+    "inference.mjs": "7043123824f6fda2cc01e2cc4f77e735704be09f",
+    "memory.mjs": "dd9ff5e50b56b082fd6f6879b0b6fbaa3b1aca7e",
+    "model-evidence.json": "30ff6697db267fc46192119217fdcb98c808a6d2",
+    "model-ui.test.mjs": "cbefe3af51483a3997b97dccc2a7bfd37ba4e63a",
+    "model.test.mjs": "3a77cbdec6d0205c14b7dd8f2276b3c31ea4524b",
+    "numeric-answer.mjs": "a1ce8f8f9fc2122c716f2d4765b49e78f99b965c",
+    "oracle-checks.mjs": "88fad7f8a35f616105cb0a1caf948d3d7b8d596d",
+    "power.mjs": "129631e69b67381a409fe7c73b4639f53b093604"
+  },
+  "environment": {
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "playwright": "1.65.1",
+    "chromium": "159.0.8154.6"
+  },
+  "buildExit": 0,
+  "nodeExit": 0,
+  "nodeChecks": 207,
+  "originalBrowserExit": 1,
+  "originalCompletedJourneys": 8,
+  "diagnosticBrowserExit": 1,
+  "diagnosticCompletedJourneys": 20,
+  "serializedBrowserExit": 0,
+  "serializedRemainingJourneys": 12,
+  "uniqueJourneys": 32,
+  "scenarios": 120,
+  "rows": 472,
+  "geometrySamples": 624,
+  "targetSamples": 8384,
+  "minTargetWidth": 57.109375,
+  "minTargetHeight": 44,
+  "coverage": [
+    {
+      "lab": "capstone",
+      "width": 320,
+      "theme": "dark"
+    },
+    {
+      "lab": "capstone",
+      "width": 320,
+      "theme": "light"
+    },
+    {
+      "lab": "capstone",
+      "width": 390,
+      "theme": "dark"
+    },
+    {
+      "lab": "capstone",
+      "width": 390,
+      "theme": "light"
+    },
+    {
+      "lab": "capstone",
+      "width": 820,
+      "theme": "dark"
+    },
+    {
+      "lab": "capstone",
+      "width": 820,
+      "theme": "light"
+    },
+    {
+      "lab": "capstone",
+      "width": 1440,
+      "theme": "dark"
+    },
+    {
+      "lab": "capstone",
+      "width": 1440,
+      "theme": "light"
+    },
+    {
+      "lab": "inference",
+      "width": 320,
+      "theme": "dark"
+    },
+    {
+      "lab": "inference",
+      "width": 320,
+      "theme": "light"
+    },
+    {
+      "lab": "inference",
+      "width": 390,
+      "theme": "dark"
+    },
+    {
+      "lab": "inference",
+      "width": 390,
+      "theme": "light"
+    },
+    {
+      "lab": "inference",
+      "width": 820,
+      "theme": "dark"
+    },
+    {
+      "lab": "inference",
+      "width": 820,
+      "theme": "light"
+    },
+    {
+      "lab": "inference",
+      "width": 1440,
+      "theme": "dark"
+    },
+    {
+      "lab": "inference",
+      "width": 1440,
+      "theme": "light"
+    },
+    {
+      "lab": "memory",
+      "width": 320,
+      "theme": "dark"
+    },
+    {
+      "lab": "memory",
+      "width": 320,
+      "theme": "light"
+    },
+    {
+      "lab": "memory",
+      "width": 390,
+      "theme": "dark"
+    },
+    {
+      "lab": "memory",
+      "width": 390,
+      "theme": "light"
+    },
+    {
+      "lab": "memory",
+      "width": 820,
+      "theme": "dark"
+    },
+    {
+      "lab": "memory",
+      "width": 820,
+      "theme": "light"
+    },
+    {
+      "lab": "memory",
+      "width": 1440,
+      "theme": "dark"
+    },
+    {
+      "lab": "memory",
+      "width": 1440,
+      "theme": "light"
+    },
+    {
+      "lab": "power",
+      "width": 320,
+      "theme": "dark"
+    },
+    {
+      "lab": "power",
+      "width": 320,
+      "theme": "light"
+    },
+    {
+      "lab": "power",
+      "width": 390,
+      "theme": "dark"
+    },
+    {
+      "lab": "power",
+      "width": 390,
+      "theme": "light"
+    },
+    {
+      "lab": "power",
+      "width": 820,
+      "theme": "dark"
+    },
+    {
+      "lab": "power",
+      "width": 820,
+      "theme": "light"
+    },
+    {
+      "lab": "power",
+      "width": 1440,
+      "theme": "dark"
+    },
+    {
+      "lab": "power",
+      "width": 1440,
+      "theme": "light"
+    }
+  ],
+  "correctedBrowserTestBlob": "469449da54f3fd679d82da746367d60bfd5fd7c2",
+  "correction": "Adopt exact successful serialized diagnostic harness with original full viewport/theme matrix restored; reference page and its context closed before creating staged page. All chapter/model/oracle sources and assertions unchanged.",
+  "status": "Prior-head 207 Node and 32 distinct split diagnostics retained. Corrected serialized replay exit 1 after 16/32. New aggregate process-isolated harness not executed; D decides bounded revalidation. No native/AT/learner/deployment claim.",
+  "screenshotInspection": "A inspected actual captures including Lesson 1 at 390/820 both themes. Mobile task/assumption vertical density and production theme/state styling remain integration concerns.",
+  "replay": {
+    "testedHead": "fdf58771d3a2ee1cc553818ee0aa1b893dc86f39",
+    "report": "https://github.com/snowch/cuda-python-lab/pull/165#issuecomment-7403045724",
+    "rawEvidenceCommit": "dd241f4792ce0ff63f58ca6091a7e5733e017185",
+    "rawEvidenceDirectory": "https://github.com/snowch/cuda-python-lab/tree/dd241f4792ce0ff63f58ca6091a7e5733e017185/docs/testing/issue-164-replay",
+    "summaryBlob": "4bb83606a66bdc1e5ae9839d6fa1179359324fe8",
+    "buildExit": 0,
+    "browserExit": 1,
+    "completedJourneys": 16,
+    "requiredJourneys": 32,
+    "scenarios": 60,
+    "rows": 236,
+    "geometrySamples": 312,
+    "targetSamples": 4192,
+    "screenshots": 78,
+    "failure": "820-light Lesson 1 source textbox target crashed; host resource pressure observed but causation not proven",
+    "priorHeadCI": "47271813089 success"
+  },
+  "nextCorrection": "One aggregate invocation sequentially launches eight fresh worker Node/browser/server processes; all original learner assertions unchanged; validates exact 32 unique journeys and 156 screenshot paths, fails on any worker failure without retry. Raw per-worker logs and partial directories retained."
+}
