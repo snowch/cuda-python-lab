@@ -1,0 +1,24 @@
+import {matchesNumericAnswer as match} from "./numeric-answer.mjs";
+export const title="Partition inputs, weights and layers across GPUs";
+export const prerequisite=["mastery-buffer-lifetimes","mastery-streams","mastery-inference-accounting"];
+export const intro="A rank is a logical participant, usually one process using one GPU in this model. Start with five input rows, three features per row and two output features. A single GPU multiplies X[5,3] by W[3,2]. Partitioning means assigning disjoint parts of that work; replication means keeping a copy. The correct output still has five rows and two columns.";
+export const domain="Each scalar occupies 4 B; counts describe named live payloads only. Rank count is 1, 2 or 4. Data parallel splits input rows into contiguous chunks (first remainder ranks receive one extra row), replicates W and concatenates outputs in row order. Tensor parallel here splits the inner feature dimension, partitions matching columns of X and rows of W, and sums partial output matrices elementwise. Empty slices contribute zero; no padding. Pipeline parallel instead assigns successive layers to ranks: microbatch outputs become the next stage's inputs. It needs inter-stage transfers and may have idle fill/drain slots. Data-parallel inference needs no gradient reduction; replicated training usually combines gradients before synchronized updates. Counts exclude communication buffers and framework overhead.";
+export const reference=["CUDA 12.6.3 programming guide: multi-device system","https://docs.nvidia.com/cuda/archive/12.6.3/cuda-c-programming-guide/index.html#multi-device-system"];
+export function partition({n,k,m,p,mode}){
+ if(![n,k,m].every(x=>Number.isInteger(x)&&x>=1&&x<=16)||![1,2,4].includes(p)||!["data","tensor"].includes(mode))throw RangeError("bounded shape/rank");
+ const X=Array.from({length:n},(_,i)=>Array.from({length:k},(_,j)=>i+j+1));
+ const W=Array.from({length:k},(_,j)=>Array.from({length:m},(_,h)=>j+h+1));
+ const size=mode==="data"?n:k;
+ const ranks=Array.from({length:p},(_,rank)=>{
+  const len=Math.floor(size/p)+(rank<size%p?1:0),start=rank*Math.floor(size/p)+Math.min(rank,size%p);
+  const ids=Array.from({length:len},(_,i)=>start+i);
+  const rows=mode==="data"?ids:Array.from({length:n},(_,i)=>i);
+  const features=mode==="tensor"?ids:Array.from({length:k},(_,i)=>i);
+  return {rank,ids,input:4*rows.length*features.length,weights:4*features.length*m,output:4*rows.length*m,partial:rows.map(i=>Array.from({length:m},(_,h)=>features.reduce((s,j)=>s+X[i][j]*W[j][h],0)))};
+ });
+ const output=mode==="data"?ranks.flatMap(r=>r.partial):Array.from({length:n},(_,i)=>Array.from({length:m},(_,h)=>ranks.reduce((s,r)=>s+r.partial[i][h],0)));
+ return {ranks,output};
+}
+export const fixtures=[{n:5,k:3,m:2,p:1,mode:"data"},{n:5,k:3,m:2,p:2,mode:"data"},{n:5,k:3,m:2,p:4,mode:"tensor"},{n:7,k:3,m:2,p:4,mode:"data"}];
+function rows(f){const a=partition(f);return [{"Baseline":f.n+" × "+f.k+" times "+f.k+" × "+f.m+" → "+f.n+" × "+f.m,...(f.mode==="data"?{"Split":"Input rows; concatenate in original order"}:{"Split":"Inner features; add same-shaped partials"})},...a.ranks.map(r=>({"Rank":r.rank,"Owned "+(f.mode==="data"?"rows":"features"):r.ids.join(", ")||"empty","Input / weight / output bytes":[r.input,r.weights,r.output].join(" / "),"Partial values":JSON.stringify(r.partial)})),{"Reconstruction":JSON.stringify(a.output),"Why":f.mode==="data"?"Each row appears once.":"Each feature contributes once to every output."}];}
+export const scenarios=fixtures.map((f,i)=>({label:["One GPU","Two data ranks","Four tensor ranks","Independent"][i],question:"X has "+f.n+" rows and "+f.k+" features, W has "+f.m+" output features; "+f.p+" ranks, "+f.mode+" partition. X[i,j]=i+j+1; W[j,h]=j+h+1 (zero-based). "+(i===3?"Enter four row counts, total input bytes and reconstruction code (1=concatenate rows, 2=sum matrices), comma separated.":"Predict ownership and how to reconstruct the output."),rows:()=>rows(f),...(i===3?{check:s=>match(s,[2,2,2,1,84,1].map(expected=>({kind:"integer",expected}))),hint:"Seven rows: distribute one extra to each of the first three ranks. Each row uses 12 B. Concatenate in original order.",teachBack:"Why would summing these disjoint row outputs be wrong? What changes if feature slices are used instead?"}:{})}));
