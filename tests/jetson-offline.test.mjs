@@ -78,3 +78,22 @@ test('Jetson reflow at 200% zoom-equivalent 720 CSS px, both themes',{timeout:60
   await page.close();
  }
 });
+
+test('Jetson prerequisite, chapter sequence and browser history links preserve saved notes',async t=>{
+ const base=await serveBuild(t),browser=await launchChromium(t),page=await browser.newPage({viewport:{width:390,height:900},hasTouch:true});
+ const ready=async slug=>{await page.getByRole('heading',{name:jetsonLessons[slug].title,exact:true}).waitFor();await page.locator('#architecture-model').waitFor();};
+ const slugs=jetsonModule.lessons;
+ await page.goto(base+'#lesson/'+slugs[0]);await ready(slugs[0]);
+ for(let i=0;i<slugs.length;i++){
+  const slug=slugs[i],note=page.locator('#prediction');
+  for(const prereq of jetsonLessons[slug].prerequisites)assert.equal(await page.locator('.value-trace a[href="#lesson/'+prereq+'"]').count(),1);
+  await note.fill('Sequence note '+slug);
+  await page.locator('#work-status').filter({hasText:'Learner work saved'}).waitFor();
+  const next=page.locator('.lesson-footer .lesson-next');
+  assert.equal(await next.getAttribute('href'),i+1<slugs.length?'#lesson/'+slugs[i+1]:'#course');
+  await next.tap();
+  if(i+1<slugs.length)await ready(slugs[i+1]);else await page.locator('.course-modules').waitFor();
+  await page.goBack();await ready(slug);assert.equal(await note.inputValue(),'Sequence note '+slug);
+  await page.goForward();if(i+1<slugs.length)await ready(slugs[i+1]);else await page.locator('.course-modules').waitFor();
+ }
+});
