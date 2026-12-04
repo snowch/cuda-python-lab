@@ -20,7 +20,7 @@ export function partition({n,k,m,p,mode}){
  return {ranks,output};
 }
 export const fixtures=[{n:5,k:3,m:2,p:1,mode:"data"},{n:5,k:3,m:2,p:2,mode:"data"},{n:5,k:3,m:2,p:4,mode:"tensor"},{n:7,k:3,m:2,p:4,mode:"data"}];
-function rows(f){const a=partition(f);return [{"Baseline":f.n+" × "+f.k+" times "+f.k+" × "+f.m+" → "+f.n+" × "+f.m,...(f.mode==="data"?{"Split":"Input rows; concatenate in original order"}:{"Split":"Inner features; add same-shaped partials"})},...a.ranks.map(r=>({"Rank":r.rank,"Owned "+(f.mode==="data"?"rows":"features"):r.ids.join(", ")||"empty","Input / weight / output bytes":[r.input,r.weights,r.output].join(" / "),"Partial values":JSON.stringify(r.partial)})),{"Reconstruction":JSON.stringify(a.output),"Why":f.mode==="data"?"Each row appears once.":"Each feature contributes once to every output."}];}
+function rows(f){const a=partition(f);return [{"Baseline":f.n+" × "+f.k+" times "+f.k+" × "+f.m+" → "+f.n+" × "+f.m,...(f.mode==="data"?{"Split":"Input rows; concatenate in original order"}:{"Split":"Inner features; add same-shaped partials"})},...a.ranks.map(r=>({"Rank":r.rank,["Owned "+(f.mode==="data"?"rows":"features")]:r.ids.join(", ")||"empty","Input / weight / output bytes":[r.input,r.weights,r.output].join(" / "),"Partial values":JSON.stringify(r.partial)})),{"Reconstruction":JSON.stringify(a.output),"Why":f.mode==="data"?"Each row appears once.":"Each feature contributes once to every output."}];}
 export function pipeline(p,batches){
  if(![1,2,4].includes(p)||!Number.isInteger(batches)||batches<1||batches>8)throw RangeError("bounded pipeline");
  // p sequential layers, each maps two scalars x -> x+rank+1; 1 tick per stage, transfers assumed instantaneous between ticks.
