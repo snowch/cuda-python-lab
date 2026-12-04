@@ -1,0 +1,133 @@
+diff --git a/tests/residual-quality.test.mjs b/tests/residual-quality.test.mjs
+index ad74ba3..b211122 100644
+--- a/tests/residual-quality.test.mjs
++++ b/tests/residual-quality.test.mjs
+@@ -10,7 +10,8 @@ import {chapters as advanced} from '../src/advanced-model.mjs';
+ import {chapters as inference} from '../src/inference-model.mjs';
+ import {advancedContent,buildAdvancedCatalog} from '../src/mastery-advanced.mjs';
+ import {inferenceContent,buildInferenceCatalog} from '../src/mastery-inference.mjs';
+-import {serveBuild,launchChromium} from './browser-support.mjs';
++import {serveBuild,launchChromium,holdTransaction} from './browser-support.mjs';
++import {workKey} from '../src/learner-work.mjs';
+ 
+ const evidence=process.env.CUDA119_EVIDENCE;
+ const widths=[320,390,820,1440],themes=['light','dark'];
+@@ -67,11 +68,36 @@ const models=Object.fromEntries([
+   ...Object.entries(inferenceContent).map(([route,s])=>[route,inference[s.lab]])
+ ]);
+ 
++// Wait for the transaction owning the actual selected case, not merely for
++// the earlier note save. Read the durable IndexedDB checkpoint and its mirror
++// after the UI reports the save complete (not the in-memory prediction value).
++const saved=page=>page.locator('#work-status').filter({hasText:'Learner work saved'}).waitFor();
++async function committedWork(page,route,caseId){
++  await saved(page);
++  const result=await page.evaluate(async({route,caseId,key})=>{
++    const checkpoint=await new Promise((resolve,reject)=>{
++      const open=indexedDB.open('cuda-python-lab-work',1);
++      open.onerror=()=>reject(open.error);open.onsuccess=()=>{
++        const db=open.result,tx=db.transaction('work'),get=tx.objectStore('work').get('current');
++        tx.oncomplete=()=>{db.close();resolve(get.result);};
++        tx.onerror=()=>{db.close();reject(tx.error);};
++        tx.onabort=()=>{db.close();reject(tx.error);};
++      };
++    });
++    const snapshot=record=>({revision:record.workRevision,caseIndex:record.cases[route]??null,note:record.caseAnswers[route]?.[caseId]});
++    return {checkpoint:snapshot(checkpoint),mirror:snapshot(JSON.parse(localStorage.getItem(key)))};
++  },{route,caseId,key:workKey});
++  assert.deepEqual(result.mirror,result.checkpoint,route+' checkpoint agrees with mirror');
++  assert.ok(Number.isInteger(result.checkpoint.revision)&&result.checkpoint.revision>0);
++  return result.checkpoint;
++}
++
+ test('eight advanced and inference lessons teach visible notation, units and setup before model questions', {timeout:180000}, async t=>{
+   const base=await serveBuild(t),browser=await launchChromium(t),records=[];
+   if(evidence)await mkdir(evidence,{recursive:true});
+   for(const width of widths)for(const theme of themes){
+-    const page=await browser.newPage({viewport:{width,height:900},colorScheme:theme,hasTouch:true,reducedMotion:'reduce'});
++    const context=await browser.newContext({viewport:{width,height:900},colorScheme:theme,hasTouch:true,reducedMotion:'reduce'});
++    const page=await context.newPage();
+     const errors=[];page.on('pageerror',e=>errors.push(e.message));
+     if(evidence){
+       await page.goto(base+'#lesson/first-value');
+@@ -140,19 +166,63 @@ test('eight advanced and inference lessons teach visible notation, units and set
+         assert.ok(await next.isDisabled());
+         record.independentWrongAndCorrectGate=true;
+         const note='Persisted explanation or program prediction '+route;
++        const conceptual=catalog[route].conceptual;
++        const caseIndex=conceptual?c.scenarios.indexOf(independent):Number(await page.locator('#case').inputValue());
++        const caseId=catalog[route].cases[caseIndex].id;
+         await page.locator('#prediction').fill(note);
+-        await page.locator('#work-status').filter({hasText:'Learner work saved'}).waitFor();
++        const noteSaved=await committedWork(page,route,caseId);
++        assert.equal(noteSaved.note,note);
++        assert.equal(noteSaved.caseIndex??0,caseIndex);
+         await choices.getByRole('button',{name:c.scenarios[0].label,exact:true}).tap();
+-        await choices.getByRole('button',{name:independent.label,exact:true}).tap();
+-        assert.equal(await input.inputValue(),'');
+-        assert.equal(await page.locator('#prediction').inputValue(),note);
+-        await input.fill('Transient again');
++        // Force the exact adverse schedule observed on hosted CI: the first
++        // case has committed but another tab delays saving the reselect. The
++        // note stays durable even while the current selection is unsaved.
++        const delayed=route==='mastery-graph-replay';
++        const locker=delayed?await page.context().newPage():null;
++        let beforeReload;
++        try{
++          if(locker){
++            const first=await committedWork(page,route,caseId);
++            assert.equal(first.caseIndex,0);assert.equal(first.note,note);
++            await locker.goto(base+'#course');
++            await locker.getByRole('heading',{name:'CUDA Python Lab',exact:true}).waitFor();
++            await holdTransaction(locker);
++          }
++          await choices.getByRole('button',{name:independent.label,exact:true}).tap();
++          assert.equal(await input.inputValue(),'');
++          assert.equal(await page.locator('#prediction').inputValue(),note);
++          await input.fill('Transient again');
++          if(locker){
++            await page.locator('#work-status').filter({hasText:'Saving learner work'}).waitFor();
++            const pending=await page.evaluate(({route,caseId,key})=>{
++              const persisted=JSON.parse(localStorage.getItem(key));
++              return {revision:persisted.workRevision,caseIndex:persisted.cases[route],note:persisted.caseAnswers[route][caseId]};
++            },{route,caseId,key:workKey});
++            assert.equal(pending.caseIndex,0);assert.equal(pending.note,note);
++            record.delayedSelectionWhileNoteDurable=pending;
++            await locker.evaluate(()=>window.releaseSaveLock());
++          }
++          // Reload only once the selected case as well as the note is durable.
++          beforeReload=await committedWork(page,route,caseId);
++          assert.equal(beforeReload.caseIndex??0,caseIndex);
++          assert.equal(beforeReload.note,note);
++          if(delayed)assert.ok(beforeReload.revision>record.delayedSelectionWhileNoteDurable.revision);
++        }finally{if(locker)await locker.close();}
+         await page.reload();await choices.waitFor();
+-        // Calculated notes restore the saved model case; functional model
+-        // selection is independent from the restored Python case.
+-        if(!catalog[route].conceptual)await choices.getByRole('button',{name:independent.label,exact:true}).tap();
++        // Calculated notes restore the saved model case directly. Functional
++        // model selection is independent from the restored Python case.
++        if(conceptual){
++          assert.equal(await choices.getByRole('button',{name:independent.label,exact:true}).getAttribute('aria-pressed'),'true');
++          assert.ok((await page.locator('#prediction-label').innerText()).endsWith(independent.label));
++        }else{
++          assert.equal(await page.locator('#case').inputValue(),String(caseIndex));
++          await choices.getByRole('button',{name:independent.label,exact:true}).tap();
++        }
+         assert.equal(await input.inputValue(),'');
+         assert.equal(await page.locator('#prediction').inputValue(),note);
++        const afterReload=await committedWork(page,route,caseId);
++        assert.deepEqual(afterReload,beforeReload,route+' exact durable revision restored');
++        record.persistedWork={caseId,beforeReload,afterReload};
+         record.transientModelAnswerResetAndSavedNotePreserved=true;
+         if(evidence){
+           await scope.evaluate(el=>el.scrollIntoView({block:'center'}));
+@@ -163,7 +233,7 @@ test('eight advanced and inference lessons teach visible notation, units and set
+     }
+     assert.deepEqual(errors,[]);
+     if(evidence)await writeFile(join(evidence,'layouts.json'),JSON.stringify(records,null,2));
+-    await page.close();
++    await context.close();
+   }
+   assert.equal(records.length,64);
+ });
