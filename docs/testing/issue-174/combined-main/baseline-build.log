@@ -1,0 +1,6 @@
+
+> cuda-python-lab@0.1.0 build
+> node scripts/build.mjs
+
+Course parts: 24/8/13/4/4 lessons: 53
+Built 17 core lessons and 7 independent practice labs and 3 architecture chapters and 5 performance chapters and 5 AI chapters and 4 advanced chapters and 4 inference chapters in /workspace/scratch/cuda174-main-baseline/dist/

@@ -1,0 +1,10 @@
+✔ manual startup introduces the runner once, retains it between lessons, and releases memory without losing work (17471.60002ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18185.227928
