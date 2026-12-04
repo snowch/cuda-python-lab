@@ -1,0 +1,22 @@
+{
+  "url": "https://snowch.github.io/cuda-python-lab/#lesson/first-value",
+  "release": "287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a",
+  "online": true,
+  "controller": "https://snowch.github.io/cuda-python-lab/sw.js",
+  "registrations": [
+    {
+      "scope": "https://snowch.github.io/cuda-python-lab/",
+      "active": "activated",
+      "script": "https://snowch.github.io/cuda-python-lab/sw.js"
+    }
+  ],
+  "cacheKeys": [
+    "cuda-python-lab:https://snowch.github.io/cuda-python-lab/:status-v1",
+    "cuda-python-lab:https://snowch.github.io/cuda-python-lab/:release-287952ef59a8b91baac3eb41f8f8df556d9871892b70bc2bb7716bec678aa81a"
+  ],
+  "status": "Ran in GPGPU-Sim.",
+  "output": "out = [42.0]",
+  "error": "",
+  "body": "ram options\nPredict before you run (optional)\n\nIn the starter, the host starts at 0 and the kernel stores 42. What will each array contain after copy-back: out_host, out and result? What would change if the kernel stored 73?\n\nYour prediction is saved here, including after edits.\n\nPython source\nfirst-value.py\nEditor tools\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n14\n15\n16\n17\n18\n19\n20\n21\n22\n23\n24\n25\n⌄\n⌄\n⌄\nfrom numba_cuda_mlir import cuda\n\n\n\n\n@cuda.jit\ndef kernel(out):\n    out[0] = 42\n\n\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n\n    out_host = np.zeros(1, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n\n    kernel[1, 1](out)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\n\n\nif __name__ == \"__main__\":\n    actual = main()\n\n\nRun\nDownload notebook\nCtrl/⌘ + Enter to run · Esc then Tab to leave the editor\n\nLearner work saved in this browser.\n\nConsole\nGPGPU-Sim\n\nRan in GPGPU-Sim.\n\nout = [42.0]\nInspect compiled PTX\nUnderstand your result\n\nThis run printed 42 from the copied CPU array. Add a print of out_host to observe the original.\n\nThe third experiment starts the host array at zero, stores 73 on the GPU and prints both CPU arrays.\n\nExpected values for the third experiment\nCopied CPU array\nout = [73.0]\nOriginal CPU array\n[0.0]\n\nThe first line reads result, the CPU copy. The second reads out_host, which still holds its starting value. The diagram models the intermediate contents of out on the GPU. Neither print reads directly from device memory.\n\nOptional experiment · Start the host array at 5\nCheck your understanding (optional)\n\nIn the third experiment, why does the original CPU array still contain zero after the GPU writes 73?\n\nThe kernel writes to the original CPU array.\nThe kernel writes to the separate device array.\nCopying the result resets the original CPU array.\n\nWhat you have learnt\n\nThe host prepares data, launches the kernel and retrieves the result. The device runs the kernel using its own array. Compiling and loading make the instructions available. The launch submits the work. In the next lesson, several threads will share the work by writing to different elements.\n\nReferences\nKernel definition · Launch syntax · Array transfers\nFurther GPU investigation\nRun or measure this example on an NVIDIA GPU\nMark lesson complete\n\nCourse overview\nChoose a lesson\nNext lesson →\nOne thread, one element\nCopyright © 2026 Christopher Snow\nMaterial Symbols licence\nFont licences\nReport a problem",
+  "runDisabled": false
+}
