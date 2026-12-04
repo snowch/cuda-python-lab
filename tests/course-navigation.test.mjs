@@ -34,6 +34,7 @@ test("five-part outline and drawer: all routes, focus, touch, responsive layout 
   assert.equal(await page.locator("#course-start-action").innerText(),"Start learning");
   const links=page.locator(".course-parts a");
   assert.equal(await links.count(),5);
+  assert.ok(await links.evaluateAll(nodes=>nodes.every(a=>Boolean(document.getElementById(a.hash.slice("#course/".length))))));
   assert.deepEqual(await page.locator(".course-module a[data-progress-lesson]").evaluateAll(a=>a.map(x=>x.dataset.progressLesson)),expected);
   assert.deepEqual(await page.locator(".course-part h2 .section-count").allTextContents(),["24 lessons","8 lessons","13 lessons","4 lessons","4 lessons"]);
   assert.equal(await page.locator(".course-module h3").count(),13);
@@ -46,6 +47,7 @@ test("five-part outline and drawer: all routes, focus, touch, responsive layout 
   await page.locator("#course-nav > summary").tap();
   await page.locator("#course-part-links").waitFor();
   assert.deepEqual(await page.locator("#lesson-nav .lesson-link").evaluateAll(a=>a.map(x=>x.hash.slice(8))),expected);
+  assert.ok(await page.locator("#course-part-links a").evaluateAll(nodes=>nodes.every(a=>Boolean(document.getElementById(a.dataset.contentsTarget)))));
   const jump=page.locator("#part-embedded-contents-jump");
   await jump.focus();await jump.press("Enter");await page.waitForFunction(()=>document.activeElement?.id==="contents-part-embedded-title");
   if(evidence)await page.screenshot({path:evidence+"/drawer-"+width+"-"+theme+".jpg",type:"jpeg",quality:82});
