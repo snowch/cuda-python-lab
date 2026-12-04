@@ -30,6 +30,11 @@ export function mountJetsonModel(slug,root){
   for(const b of root.querySelectorAll('button'))b.classList.add('button');
   root.querySelector('[aria-label="Model case"]').classList.add('architecture-model-choices');
   root.querySelector('[aria-label="Model steps"]').classList.add('architecture-model-steps');
+  const answer=root.querySelector('input[type="text"]');
+  const scope=root.ownerDocument.createElement("p");
+  scope.id="jetson-answer-scope";scope.className="editor-note";
+  scope.textContent="Model answers reset when you change cases or reload. Save your explanation in the notes below.";
+  answer.setAttribute("aria-describedby",scope.id);answer.closest("label").after(scope);
   const choices=root.querySelector('[aria-label="Model case"]');
   root.insertBefore(choices,assumptions);
   root.classList.add('jetson-model');
