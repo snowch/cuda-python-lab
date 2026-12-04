@@ -1,0 +1,18 @@
+export const title="Integrated GPU memory: same DRAM, different access";
+export const prerequisite=["memory-transfer","mastery-buffer-lifetimes","mastery-streams"];
+export const intro="An Arm CPU and integrated GPU (iGPU) on a Jetson system-on-chip share physical DRAM. A conventional discrete GPU has separate device memory. CUDA device, host and mapped allocations still have distinct access rules: sharing DRAM does not make arbitrary CPU pointers usable by the GPU. Predict capacity separately from the data moved and ownership.";
+export const domain="Hypothetical payloads, in bytes, no allocator/cache overhead. Input and output have N bytes each; scratch S is device-only. All allocations remain live. Explicit mode uses distinct CPU and GPU input/output buffers. Mapped mode assumes supported pinned host mapping, a valid GPU-visible pointer, exclusive CPU/GPU phases and completed synchronization before handoff; it is not a claim of identical pointer values or universal coherence. Managed memory is a separate driver-managed allocation policy with possible maintenance overhead, not modelled as mapped. No physical traffic or bandwidth inferred.";
+export const reference=["CUDA for Tegra 12.6.3: memory selection","https://docs.nvidia.com/cuda/archive/12.6.3/cuda-for-tegra-appnote/index.html"];
+export function account({n,s,host,gpu,kind,mode}){
+ if(![n,s,host,gpu].every(v=>Number.isSafeInteger(v)&&v>=0&&v<=1000000000)||n===0||!["integrated","discrete"].includes(kind)||!["explicit","mapped"].includes(mode)||kind==="discrete"&&mode==="mapped")throw RangeError("bounded allocation model");
+ const cpu=2*n,device=s+(mode==="explicit"?2*n:0),copy=mode==="explicit"?2*n:0,logical=2*n+2*s;
+ return {cpu,device,total:cpu+device,copy,logical,fits:kind==="integrated"?cpu+device<=host:cpu<=host&&device<=gpu};
+}
+export const fixtures=[
+ {n:64,s:32,host:300,gpu:256,kind:"discrete",mode:"explicit"},
+ {n:64,s:32,host:256,gpu:0,kind:"integrated",mode:"explicit"},
+ {n:64,s:32,host:256,gpu:0,kind:"integrated",mode:"mapped"},
+ {n:48,s:24,host:120,gpu:0,kind:"integrated",mode:"mapped"}];
+function rows(f){const a=account(f);return [{"CPU prepares input":"CPU owns input; no GPU access until preparation completes.","Host payload bytes":a.cpu},{"Allocate GPU storage":f.mode==="mapped"?"Only device scratch; obtain valid mapped GPU address for host buffers.":"Separate input/output and scratch; copy input before launch.","Device allocation bytes":a.device,"Total allocated bytes":a.total},{"GPU phase":"GPU reads input, writes output, writes and reads scratch once. CPU does not touch GPU-owned buffers.","Logical GPU access bytes":a.logical},{"CPU consumes output":f.mode==="mapped"?"Wait for completion and applicable visibility guarantees; no explicit copy in this model.":"Wait for output copy to complete before CPU reads.","Explicit copy bytes":a.copy,"Capacity fits":a.fits}];}
+const labels=["Discrete explicit","Integrated explicit","Integrated mapped","Independent"];
+export const scenarios=fixtures.map((f,i)=>({label:labels[i],question:"Input and output each "+f.n+" B; scratch "+f.s+" B; "+f.kind+" "+f.mode+". "+(f.kind==="integrated"?"Shared capacity "+f.host:"Host "+f.host+" B; GPU "+f.gpu)+" B. Predict total allocation, explicit copy and logical GPU access bytes, fits (yes/no). Enter four comma-separated values.",rows:()=>rows(f),...(i===3?{check:s=>/^\\s*120\\s*,\\s*0\\s*,\\s*144\\s*,\\s*yes\\s*$/i.test(s),hint:"Count the two mapped host buffers only once, plus scratch. Count both scratch accesses; equality fits.",teachBack:"Why must the CPU wait even though the GPU shares DRAM? Why does zero explicit copy not mean zero traffic?"}:{})}));
