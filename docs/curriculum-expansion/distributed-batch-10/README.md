@@ -33,3 +33,31 @@ node --test docs/curriculum-expansion/distributed-batch-10/model.test.mjs
 E167_UI=/tmp/e167-ui-NEW node --test docs/curriculum-expansion/distributed-batch-10/model-ui.test.mjs
 ```
 Use existing dependencies and new absolute output directory. Preserve exit statuses and raw logs including failures. Eight sequential fresh process workers (width/theme), 32 distinct chapter journeys, 22 scenarios × 8 plus 32 worked and four Lesson 1 screenshots = 212 screenshots. Aggregate verifies exact membership, scenario coverage, geometry, touch emulation, keyboard, prediction/answer gates, reset and edit invalidation; writes SHA256SUMS. Inspect actual screenshots including Lesson 1 side by side at 390 and 820 in both themes. Report source IDs and actual image notes, retain partial failures; do not count split diagnostics as full pass. No repeated attempts/paid runners/new workflows, no A branch changes. D alone reviews and merges; no READY_FOR_REVIEW until evidence and exact-head CI established.
+
+## #170 production integration (Agent A)
+
+Historical staged status and preliminary evidence above remain attributable to E.
+D accepted #164/#166 and released #170 after one bounded live Lesson 1 smoke; see
+`docs/testing/issue-170/smoke`. Production registers the four routes in order
+after Jetson; all are calculated-only and use the existing lesson shell with
+persistent case-specific explanation, completion and work export. The model
+answer remains intentionally local/resettable.
+
+Corrections: the seven-row count exercise remains; the independent ownership
+audit now requires identifying duplicate ID 3, missing ID 4, repair rank 2
+while retaining rank 1, replacement ID 4 and ordered concatenation. The
+independent oracle checks counts, ID membership, repair, invalid inputs and
+wrong/equivalent answers. The directed topology uses vertically separated
+node/edge rows, clear arrow direction, active-hop text, bytes and distinct
+zero/unreachable states; no connector crosses an object. The ring displays
+rank cards with before/after chunk values and directed sends/receives; the
+textual trace below is retained. Both visualizations read the same numerical
+model snapshots and only reveal after prediction/check.
+
+The original staged aggregate is retained and extended with every intermediate
+topology/ring state, not replaced by production assertions. Production reuses the
+same source models with actual lesson navigation, extra capability checks,
+identical model row assertions and intermediate captures. External UX and
+instructional-design skills unavailable in this workspace; reviewed AGENTS.md
+and course design guide directly. No native execution, actual assistive
+technology, or learner-effectiveness claim. #107 separate, #152 deferred.

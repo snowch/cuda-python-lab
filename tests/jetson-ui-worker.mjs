@@ -30,7 +30,7 @@ test(`A166 production: four staged journeys at ${width}/${theme}`,{timeout:30000
     await page.locator("#course-nav > summary").tap();
     const jump=page.locator("#jetson-contents-jump");await jump.waitFor({state:"visible"});await jump.focus();await jump.press("Enter");
     await page.waitForFunction(()=>document.activeElement?.id==="contents-jetson-title");
-    assert.equal(await page.locator("#lesson-nav .lesson-link").count(),49);
+    assert.equal(await page.locator("#lesson-nav .lesson-link").count(),53);
     await page.locator('#contents-jetson a[href="#lesson/'+routes[lab]+'"]').tap();
     await page.getByRole("heading",{name:c.title,exact:true}).waitFor();
     const model=page.locator("#architecture-model");

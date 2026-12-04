@@ -38,5 +38,12 @@ export function oracle(P,T,C,S){
   const s=chapter.scenarios.find(s=>s.check);
   for(const [label,value,expected] of [["good",good,true],["equiv",equiv,true],["wrong",bad,false],["blank","",false],["extra",good+",0",false],["nonfinite","Infinity",false],["hex","0x10",false]])check("assessment/"+chapter.title+"/"+label,s.check(value),expected);
  }
+ const fault=P.scenarios.find(s=>s.label==="Independent · audit ownership");
+ const a=P.auditOwnership(7,[[0,1],[2,3],[3,5],[6]]);
+ check("ownership/counts",a.counts,[2,2,2,1]);check("ownership/duplicates",a.duplicates,[3]);check("ownership/missing",a.missing,[4]);
+ const fixed=P.auditOwnership(7,[[0,1],[2,3],[4,5],[6]]);
+ check("ownership/repair",[fixed.duplicates,fixed.missing],[[],[]]);
+ reject("ownership/invalid id",()=>P.auditOwnership(7,[[0,7],[1,2]]));
+ for(const [name,value,expected] of [["correct","3,4,2,4,1",true],["equivalent","3.0,4e0,2,4,1",true],["swapped","4,3,2,3,1",false],["incorrect rank","3,4,1,4,1",false],["sum","3,4,2,4,2",false],["blank","",false],["nonfinite","3,4,2,Infinity,1",false],["extra","3,4,2,4,1,0",false]])check("ownership/assessment/"+name,fault.check(value),expected);
  return records;
 }

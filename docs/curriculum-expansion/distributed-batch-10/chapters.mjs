@@ -26,6 +26,7 @@ export function mountModel(root,lab){
  const feedback=el("p","",root);feedback.setAttribute("aria-live","polite");
  const controls=group(root,"Model steps"),prev=button(controls,"Previous",()=>{step--;render();}),next=button(controls,"Next",()=>{step++;render();}),restart=button(controls,"Reset",reset);
  const status=el("p","",root);status.setAttribute("role","status");
+ const visual=el("div",undefined,root);visual.dataset.modelVisual="";visual.hidden=true;
  const result=el("dl",undefined,root);result.dataset.modelSummary="";Object.assign(result.style,{border:"1px solid currentColor",padding:"8px",minHeight:"90px"});
  const teach=el("p","",root);
  const a=el("a",c.reference[0],root);a.href=c.reference[1];target(a);Object.assign(a.style,{display:"inline-flex",alignItems:"center"});
@@ -36,8 +37,50 @@ export function mountModel(root,lab){
 
  prev.disabled=step<0;next.disabled=(held?!checked:!answer.value.trim())||step>=rows.length-1;
  status.textContent=step<0?"Before first step":("Step "+(step+1)+" of "+rows.length);
+ visual.replaceChildren();visual.hidden=step<0||!s.visual;if(!visual.hidden)renderVisual(visual,s.visual(step),el);
  result.replaceChildren();if(step<0)el("dt","No row revealed yet",result);else for(const [key,value] of Object.entries(rows[step])){const dt=el("dt",key,result);dt.style.fontWeight="bold";const dd=el("dd",String(value),result);dd.style.margin="0 0 4px";}
  teach.textContent=step===rows.length-1?(s.teachBack||"Explain the result in your own words before changing cases."):"";
  }
  reset();
+}
+
+// Diagram and textual trace share the same calculated model, with no separate arithmetic.
+function renderVisual(root,v,el){
+ if(!v){root.hidden=true;return;}
+ if(v.type==="topology"){
+  const caption=el("p",v.bytes===0?"Zero payload — no transfer":!v.reachable?"Unreachable — no enabled path":"Directed route · "+v.bytes+" B",root);caption.style.fontWeight="bold";
+  const graph=el("div",undefined,root);graph.dataset.topologyPath=v.hops.map(h=>h.name).join(" then ");
+  Object.assign(graph.style,{display:"grid",justifyItems:"center",gap:"0",padding:"8px",border:"1px solid currentColor",borderRadius:"6px",maxWidth:"420px"});
+  const node=(name)=>{const n=el("div",name,graph);n.dataset.node=name;Object.assign(n.style,{border:"1px solid currentColor",padding:"6px 16px",borderRadius:"6px",minWidth:"70px",textAlign:"center",fontWeight:"bold"});};
+  node("GPU A");
+  if(v.hops.length){
+   for(const [i,h] of v.hops.entries()){
+    const edge=el("div",undefined,graph);edge.dataset.hop=h.name;edge.dataset.active=String(v.active===i);
+    Object.assign(edge.style,{display:"grid",gridTemplateColumns:"24px minmax(0,1fr)",alignItems:"center",gap:"6px",padding:"3px",fontWeight:v.active===i?"bold":"normal"});
+    const arrow=el("span","↓",edge);arrow.setAttribute("aria-hidden","true");arrow.style.fontSize="1.5em";
+    el("span",h.name+" · "+h.bytes+" B"+(v.active===i?" · active hop":""),edge);
+    node(h.name.endsWith("Host")?"Host":"GPU B");
+   }
+  }else{const state=el("p",v.bytes===0?"No bytes moved":"No connected route",graph);state.style.margin="4px";node("GPU B");}
+ }else if(v.type==="ring"){
+  const title=el("p",v.phase+" · step "+v.step+" — rank/chunk values before → after",root);title.style.fontWeight="bold";
+  const grid=el("div",undefined,root);grid.dataset.ringPhase=v.phase;grid.dataset.ringStep=String(v.step);
+  Object.assign(grid.style,{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,220px),1fr))",gap:"8px"});
+  for(const [rank,chunks] of v.before.entries()){
+   const card=el("section",undefined,grid);card.dataset.rank=String(rank);
+   Object.assign(card.style,{border:"1px solid currentColor",borderRadius:"6px",padding:"8px",minWidth:"0"});
+   el("h4","Rank "+rank,card).style.margin="0 0 4px";
+   const sent=v.messages.find(m=>m.from===rank),recv=v.messages.find(m=>m.to===rank);
+   el("p","Send chunk "+sent.chunk+" → rank "+sent.to+" ("+sent.bytes+" B); receive chunk "+recv.chunk+" ← rank "+recv.from,card).style.margin="0 0 6px";
+   const cells=el("div",undefined,card);Object.assign(cells.style,{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:"4px"});
+   for(const [chunk,before] of chunks.entries()){
+    const cell=el("div",undefined,cells);cell.dataset.chunk=String(chunk);cell.dataset.received=String(recv.chunk===chunk);cell.dataset.sent=String(sent.chunk===chunk);
+    Object.assign(cell.style,{border:(recv.chunk===chunk?"2px solid currentColor":"1px solid currentColor"),padding:"4px",borderRadius:"4px",overflowWrap:"anywhere"});
+    el("strong","Chunk "+chunk,cell);
+    el("div",JSON.stringify(before)+" → "+JSON.stringify(v.after[rank][chunk]),cell);
+    if(sent.chunk===chunk)el("small","Sent",cell);
+    if(recv.chunk===chunk)el("small",v.phase==="reduce-scatter"?" Received + reduced":" Received complete",cell);
+   }
+  }
+ }
 }

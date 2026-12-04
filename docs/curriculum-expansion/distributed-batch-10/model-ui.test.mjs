@@ -42,6 +42,8 @@ test("E167: complete 32-journey process-isolated matrix",{timeout:2500000},async
    for(const [idx,s] of row.scenarios.entries()){
     const name=row.lab+"-"+idx+"-"+width+"-"+theme+".png";
     assert.equal(s.screenshot,name);expectedScreens.push(name);
+    const expectedIntermediate=chapters[row.lab].scenarios[idx].rows().flatMap((_,step)=>chapters[row.lab].scenarios[idx].visual?.(step)?[row.lab+"-"+idx+"-step-"+(step+1)+"-"+width+"-"+theme+".png"]:[]);
+    assert.deepEqual(s.intermediate,expectedIntermediate);expectedScreens.push(...expectedIntermediate);
     s.screenshot=key+"/"+name;
    }
   }
@@ -51,7 +53,7 @@ test("E167: complete 32-journey process-isolated matrix",{timeout:2500000},async
   t.diagnostic(key+": "+rows.length+" journeys passed");
  }
  assert.equal(covered.size,32);
- assert.equal(screens.length,32+8*Object.values(chapters).reduce((n,c)=>n+c.scenarios.length,0)+4);
+ assert.equal(screens.length,32+8*Object.values(chapters).reduce((n,c)=>n+c.scenarios.length+c.scenarios.reduce((m,s)=>m+s.rows().filter((_,i)=>s.visual?.(i)).length,0),0)+4);
  await writeFile(resolve(root,"screenshots.json"),JSON.stringify(screens,null,2));
  const checksums=[];for(const name of [...screens,"journeys.jsonl","batches.jsonl",...widths.flatMap(w=>themes.flatMap(t=>[w+"-"+t+".stdout.log",w+"-"+t+".stderr.log"]))])checksums.push(createHash("sha256").update(await readFile(resolve(root,name))).digest("hex")+"  "+name);
  await writeFile(resolve(root,"SHA256SUMS"),checksums.join("\n")+"\n");

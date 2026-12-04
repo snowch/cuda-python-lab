@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {lessons as core} from '../src/course.mjs';
-import {masteryLessons,architectureLessons,performanceLessons,aiLessons,advancedLessons,inferenceLessons,jetsonLessons,jetsonModule} from '../dist/mastery-catalog.mjs';
+import {masteryLessons,architectureLessons,performanceLessons,aiLessons,advancedLessons,inferenceLessons,jetsonLessons,jetsonModule,distributedLessons} from '../dist/mastery-catalog.mjs';
 import {chapters,routes} from '../src/jetson-model.mjs';
 import {admitMastery} from '../src/mastery.mjs';
 import {serveBuild,launchChromium} from './browser-support.mjs';
@@ -21,7 +21,7 @@ test('Jetson catalog and offline manifest retain accepted source and calculated-
  for(const name of ['chapters','memory','power','inference','capstone','numeric-answer'])assert.ok(release.files.some(f=>f.path==='jetson-stage/'+name+'.mjs'));
 });
 
-test('49 routes offline with per-case Jetson notes, completion and export',{timeout:180000},async t=>{
+test('53 routes offline with per-case Jetson and distributed notes, completion and export',{timeout:180000},async t=>{
  const base=await serveBuild(t),browser=await launchChromium(t),context=await browser.newContext({viewport:{width:390,height:900},hasTouch:true});
  const page=await context.newPage(),id=n=>page.locator('#'+n);
  const ready=async(slug,l)=>{await page.getByRole('heading',{name:l.title,exact:true}).waitFor();if(l.conceptual)await id('architecture-model').waitFor();else await page.getByRole('textbox',{name:'Python program source'}).waitFor();};
@@ -31,7 +31,7 @@ test('49 routes offline with per-case Jetson notes, completion and export',{time
  await id('version-status').filter({hasText:'Downloaded and ready to use offline'}).waitFor({timeout:90000});await id('app-status-close').click();
  const release=await page.locator('meta[name="gpu-release"]').getAttribute('content');
  const saved=()=>id('work-status').filter({hasText:'Learner work saved'}).waitFor();
- for(const [slug,l] of Object.entries(jetsonLessons)){
+ for(const [slug,l] of Object.entries({...jetsonLessons,...distributedLessons})){
   await page.goto(base+'#lesson/'+slug);await ready(slug,l);
   const choices=id('architecture-model').getByRole('group',{name:'Model case'}).getByRole('button');
   await id('prediction').fill('Worked note '+slug);await saved();
@@ -46,13 +46,13 @@ test('49 routes offline with per-case Jetson notes, completion and export',{time
   assert.ok(await id('complete').isChecked());
  }
  await context.setOffline(true);
- const all={...core,...masteryLessons,...architectureLessons,...performanceLessons,...aiLessons,...advancedLessons,...inferenceLessons,...jetsonLessons};
- assert.equal(Object.keys(all).length,49);
+ const all={...core,...masteryLessons,...architectureLessons,...performanceLessons,...aiLessons,...advancedLessons,...inferenceLessons,...jetsonLessons,...distributedLessons};
+ assert.equal(Object.keys(all).length,53);
  try{for(const [slug,l] of Object.entries(all)){
   await page.goto(base+'#lesson/'+slug);await ready(slug,l);
   assert.equal(await page.locator('meta[name="gpu-release"]').getAttribute('content'),release);
   if(l.conceptual)assert.equal(await page.locator('#run,#source,#run-output,#download-notebook').count(),0);
-  if(jetsonLessons[slug]){
+  if(jetsonLessons[slug]||distributedLessons[slug]){
    assert.equal(await id('prediction').inputValue(),'Independent note '+slug);assert.ok(await id('complete').isChecked());
    await id('architecture-model').getByRole('group',{name:'Model case'}).getByRole('button').first().tap();
    assert.equal(await id('prediction').inputValue(),'Worked note '+slug);
@@ -62,11 +62,11 @@ test('49 routes offline with per-case Jetson notes, completion and export',{time
  }}finally{await context.setOffline(false);}
 });
 
-test('Jetson reflow at 200% zoom-equivalent 720 CSS px, both themes',{timeout:60000},async t=>{
+test('Jetson and distributed reflow at 200% zoom-equivalent 720 CSS px, both themes',{timeout:60000},async t=>{
  const base=await serveBuild(t),browser=await launchChromium(t);
  for(const theme of ['light','dark']){
   const page=await browser.newPage({viewport:{width:1440,height:1000},colorScheme:theme});
-  for(const [slug,l] of Object.entries(jetsonLessons)){
+  for(const [slug,l] of Object.entries({...jetsonLessons,...distributedLessons})){
    await page.goto(base+'#lesson/'+slug);await page.getByRole('heading',{name:l.title,exact:true}).waitFor();
    // CSS zoom applies a 200% scale and reflows layout; this is not native OS magnification.
    await page.evaluate(()=>document.documentElement.style.zoom='2');
@@ -90,10 +90,10 @@ test('Jetson prerequisite, chapter sequence and browser history links preserve s
   await note.fill('Sequence note '+slug);
   await page.locator('#work-status').filter({hasText:'Learner work saved'}).waitFor();
   const next=page.locator('.lesson-footer .lesson-next');
-  assert.equal(await next.getAttribute('href'),i+1<slugs.length?'#lesson/'+slugs[i+1]:'#course');
+  assert.equal(await next.getAttribute('href'),i+1<slugs.length?'#lesson/'+slugs[i+1]:'#lesson/distributed-partition');
   await next.tap();
-  if(i+1<slugs.length)await ready(slugs[i+1]);else await page.locator('.course-modules').waitFor();
+  if(i+1<slugs.length)await ready(slugs[i+1]);else await page.getByRole('heading',{name:distributedLessons['distributed-partition'].title,exact:true}).waitFor();
   await page.goBack();await ready(slug);assert.equal(await note.inputValue(),'Sequence note '+slug);
-  await page.goForward();if(i+1<slugs.length)await ready(slugs[i+1]);else await page.locator('.course-modules').waitFor();
+  await page.goForward();if(i+1<slugs.length)await ready(slugs[i+1]);else await page.getByRole('heading',{name:distributedLessons['distributed-partition'].title,exact:true}).waitFor();
  }
 });

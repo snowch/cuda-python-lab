@@ -30,14 +30,15 @@ import {mountSavedReview} from "./saved-version.mjs";
 import {openLearnerWork, workKey} from "./learner-work.mjs";
 import { registerReadingState, savedReadingState, legacyReadingWork, clearLegacyReadingWork, restoreReadingState } from "./experiment-state.mjs";
 import { lessons as coreLessons, modules as coreModules } from "./course.mjs";
-import { masteryLessons, masteryModule, architectureLessons, architectureModule, performanceLessons, performanceModule, aiLessons, aiModule, advancedLessons, advancedModule, inferenceLessons, inferenceModule, jetsonLessons, jetsonModule } from "./mastery-catalog.mjs";
+import { masteryLessons, masteryModule, architectureLessons, architectureModule, performanceLessons, performanceModule, aiLessons, aiModule, advancedLessons, advancedModule, inferenceLessons, inferenceModule, jetsonLessons, jetsonModule, distributedLessons, distributedModule } from "./mastery-catalog.mjs";
 import {isJetson,jetsonContent,jetsonScenarios,mountJetsonModel} from "./mastery-jetson.mjs";
-const practiceLessons={...masteryLessons,...architectureLessons,...performanceLessons,...aiLessons,...advancedLessons,...inferenceLessons,...jetsonLessons};
+import {isDistributed,distributedContent,distributedScenarios,mountDistributedModel} from "./mastery-distributed.mjs";
+const practiceLessons={...masteryLessons,...architectureLessons,...performanceLessons,...aiLessons,...advancedLessons,...inferenceLessons,...jetsonLessons,...distributedLessons};
 import {benchmarkRoute,benchmarkScenarios,mountPerformanceModel,performanceContent} from "./mastery-performance.mjs";
 import {isAICalculated,aiContent,aiScenarios,mountAIModel} from "./mastery-ai.mjs";
 import { masteryMarkup, masteryPractical, masteryReference, masteryConsole, mountMastery, admitMastery, masteryNotebook } from "./mastery.mjs";
 const lessons={...coreLessons,...practiceLessons};
-const modules=[...coreModules,masteryModule,architectureModule,performanceModule,aiModule,advancedModule,inferenceModule,jetsonModule];
+const modules=[...coreModules,masteryModule,architectureModule,performanceModule,aiModule,advancedModule,inferenceModule,jetsonModule,distributedModule];
 import { diagrams } from "./diagrams.mjs";
 import { mountProgramEditor } from "./editor.mjs";
 import { joinProgram, programExcerpt, splitProgram, standaloneProgram } from "./host-program.mjs";
@@ -57,7 +58,7 @@ syncCourseNav();
 courseNav.addEventListener("toggle", syncCourseNav);
 courseContents.addEventListener('click',event=>{
   const link=event.target.closest('a');
-  if(['mastery-contents-jump','architecture-contents-jump','performance-contents-jump','ai-contents-jump','advanced-contents-jump','inference-contents-jump','jetson-contents-jump'].includes(link?.id)){
+  if(['mastery-contents-jump','architecture-contents-jump','performance-contents-jump','ai-contents-jump','advanced-contents-jump','inference-contents-jump','jetson-contents-jump','distributed-contents-jump'].includes(link?.id)){
     event.preventDefault();
     const heading=document.querySelector('#contents-'+link.id.replace('-contents-jump','')+'-title');
     heading.focus({preventScroll:true});
@@ -233,6 +234,7 @@ const architectureSectionURL=()=> "#course/"+sectionID(architectureModule);
 const performanceSectionURL=()=> "#course/"+sectionID(performanceModule);
 const advancedSectionURL=()=> "#course/"+sectionID(advancedModule);
 const jetsonSectionURL=()=> "#course/"+sectionID(jetsonModule);
+const distributedSectionURL=()=> "#course/"+sectionID(distributedModule);
 const inferenceSectionURL=()=> "#course/"+sectionID(inferenceModule);
 const aiSectionURL=()=> "#course/"+sectionID(aiModule);
 function updateNav(page) {
@@ -263,6 +265,9 @@ function updateNav(page) {
   document.querySelector('#inference-contents-jump').textContent=`AI inference engineering — ${inferenceModule.lessons.length} active`;
   document.querySelector('#jetson-contents-jump').href=jetsonSectionURL();
   document.querySelector('#jetson-contents-jump').textContent=`Jetson embedded GPU computing — ${jetsonModule.lessons.length} active`;
+  document.querySelector('#distributed-contents-jump').href=distributedSectionURL();
+  document.querySelector('#distributed-contents-jump').textContent=`Distributed GPU computing — ${distributedModule.lessons.length} active`;
+  const focusedDistributed=document.activeElement?.id==='contents-distributed-title';
   const focusedJetson=document.activeElement?.id==='contents-jetson-title';
   const focusedInference=document.activeElement?.id==='contents-inference-title';
   const focusedAdvanced=document.activeElement?.id==='contents-advanced-title';
@@ -272,8 +277,8 @@ function updateNav(page) {
   const focusedArchitecture=document.activeElement?.id==="contents-architecture-title";
   const focusedHref=document.activeElement?.closest("#lesson-nav a")?.getAttribute("href");
   document.querySelector("#lesson-nav").innerHTML = modules.map((module) => `
-    <section class="nav-group" ${module===masteryModule?'id="contents-mastery" aria-labelledby="contents-mastery-title"':module===architectureModule?'id="contents-architecture" aria-labelledby="contents-architecture-title"':module===performanceModule?'id="contents-performance" aria-labelledby="contents-performance-title"':module===aiModule?'id="contents-ai" aria-labelledby="contents-ai-title"':module===advancedModule?'id="contents-advanced" aria-labelledby="contents-advanced-title"':module===inferenceModule?'id="contents-inference" aria-labelledby="contents-inference-title"':module===jetsonModule?'id="contents-jetson" aria-labelledby="contents-jetson-title"':''}>
-      <h2 ${module===masteryModule?'id="contents-mastery-title" tabindex="-1"':module===architectureModule?'id="contents-architecture-title" tabindex="-1"':module===performanceModule?'id="contents-performance-title" tabindex="-1"':module===aiModule?'id="contents-ai-title" tabindex="-1"':module===advancedModule?'id="contents-advanced-title" tabindex="-1"':module===inferenceModule?'id="contents-inference-title" tabindex="-1"':module===jetsonModule?'id="contents-jetson-title" tabindex="-1"':''}>${escape(module.title)}</h2>
+    <section class="nav-group" ${module===masteryModule?'id="contents-mastery" aria-labelledby="contents-mastery-title"':module===architectureModule?'id="contents-architecture" aria-labelledby="contents-architecture-title"':module===performanceModule?'id="contents-performance" aria-labelledby="contents-performance-title"':module===aiModule?'id="contents-ai" aria-labelledby="contents-ai-title"':module===advancedModule?'id="contents-advanced" aria-labelledby="contents-advanced-title"':module===inferenceModule?'id="contents-inference" aria-labelledby="contents-inference-title"':module===jetsonModule?'id="contents-jetson" aria-labelledby="contents-jetson-title"':module===distributedModule?'id="contents-distributed" aria-labelledby="contents-distributed-title"':''}>
+      <h2 ${module===masteryModule?'id="contents-mastery-title" tabindex="-1"':module===architectureModule?'id="contents-architecture-title" tabindex="-1"':module===performanceModule?'id="contents-performance-title" tabindex="-1"':module===aiModule?'id="contents-ai-title" tabindex="-1"':module===advancedModule?'id="contents-advanced-title" tabindex="-1"':module===inferenceModule?'id="contents-inference-title" tabindex="-1"':module===jetsonModule?'id="contents-jetson-title" tabindex="-1"':module===distributedModule?'id="contents-distributed-title" tabindex="-1"':''}>${escape(module.title)}</h2>
       <ul>${module.lessons.map((slug) => `
         <li><a class="lesson-link" href="${lessonURL(slug)}" ${page === slug ? 'aria-current="page"' : ""}>
           <span class="lesson-index">${number(slug)}</span>
@@ -283,6 +288,7 @@ function updateNav(page) {
       </ul>
     </section>`).join("");
   if(focusedMastery)document.querySelector('#contents-mastery-title')?.focus({preventScroll:true});
+  if(focusedDistributed)document.querySelector('#contents-distributed-title')?.focus({preventScroll:true});
   if(focusedJetson)document.querySelector('#contents-jetson-title')?.focus({preventScroll:true});
   if(focusedInference)document.querySelector('#contents-inference-title')?.focus({preventScroll:true});
   if(focusedAdvanced)document.querySelector('#contents-advanced-title')?.focus({preventScroll:true});
@@ -298,7 +304,7 @@ function showCourse() {
     <div class="course-home-opening"><div class="course-home-copy">
     <h1>CUDA Python Lab</h1>
     <p class="lead">Learn GPU programming with CUDA Python. Run supported complete programs with GPGPU-Sim in the browser; explore clearly labelled calculations where browser execution is unavailable.</p>
-    <p><a id="mastery-outline-jump" class="button" href="${masterySectionURL()}">Jump to mastery labs (${masteryModule.lessons.length} active)</a> <a id="architecture-outline-jump" class="button" href="${architectureSectionURL()}">Jump to architecture foundations (${architectureModule.lessons.length} active)</a> <a id="performance-outline-jump" class="button" href="${performanceSectionURL()}">Jump to performance foundations (${performanceModule.lessons.length} active)</a> <a id="ai-outline-jump" class="button" href="${aiSectionURL()}">Jump to AI kernel foundations (${aiModule.lessons.length} active)</a> <a id="advanced-outline-jump" class="button" href="${advancedSectionURL()}">Jump to advanced performance (${advancedModule.lessons.length} active)</a> <a id="inference-outline-jump" class="button" href="${inferenceSectionURL()}">Jump to AI inference (${inferenceModule.lessons.length} active)</a> <a id="jetson-outline-jump" class="button" href="${jetsonSectionURL()}">Jump to Jetson (${jetsonModule.lessons.length} active)</a></p>
+    <p><a id="mastery-outline-jump" class="button" href="${masterySectionURL()}">Jump to mastery labs (${masteryModule.lessons.length} active)</a> <a id="architecture-outline-jump" class="button" href="${architectureSectionURL()}">Jump to architecture foundations (${architectureModule.lessons.length} active)</a> <a id="performance-outline-jump" class="button" href="${performanceSectionURL()}">Jump to performance foundations (${performanceModule.lessons.length} active)</a> <a id="ai-outline-jump" class="button" href="${aiSectionURL()}">Jump to AI kernel foundations (${aiModule.lessons.length} active)</a> <a id="advanced-outline-jump" class="button" href="${advancedSectionURL()}">Jump to advanced performance (${advancedModule.lessons.length} active)</a> <a id="inference-outline-jump" class="button" href="${inferenceSectionURL()}">Jump to AI inference (${inferenceModule.lessons.length} active)</a> <a id="jetson-outline-jump" class="button" href="${jetsonSectionURL()}">Jump to Jetson (${jetsonModule.lessons.length} active)</a> <a id="distributed-outline-jump" class="button" href="${distributedSectionURL()}">Jump to distributed GPUs (${distributedModule.lessons.length} active)</a></p>
     <section class="reading course-start">
       <h2>Before you start</h2>
       <p>You’ll need to know how to read Python functions, loops, and array indices. The browser simulator needs no GPU or installation. For optional hardware experiments, use an NVIDIA GPU with Jupyter or a hosted GPU runtime such as Google Colab. Diagrams and recordings show how CUDA maps your code to hardware.</p>
@@ -434,7 +440,7 @@ function formatLessonIntro(intro, program) {
 }
 
 function showCalculatedLesson(slug) {
-  const lesson=lessons[slug],ai=isAICalculated(slug),jetson=isJetson(slug),modelOnly=ai||jetson,spec=jetson?jetsonContent[slug]:ai?aiContent[slug]:performanceContent[slug],scenarios=jetson?jetsonScenarios(slug):ai?aiScenarios(slug):benchmarkScenarios,index=order.indexOf(slug);
+  const lesson=lessons[slug],ai=isAICalculated(slug),jetson=isJetson(slug),distributed=isDistributed(slug),modelOnly=ai||jetson||distributed,spec=distributed?distributedContent[slug]:jetson?jetsonContent[slug]:ai?aiContent[slug]:performanceContent[slug],scenarios=distributed?distributedScenarios(slug):jetson?jetsonScenarios(slug):ai?aiScenarios(slug):benchmarkScenarios,index=order.indexOf(slug);
   main.innerHTML=`<article>
     <header class="lesson-heading"><h1>${escape(lesson.title)}</h1><p class="lead">${escape(lesson.summary)}</p>
       <button type="button" class="trace-link mastery-task-jump" id="mastery-task-jump" aria-controls="guided-title">Jump to current analysis task</button>
@@ -454,23 +460,23 @@ function showCalculatedLesson(slug) {
       <p>On a compatible real NVIDIA GPU, use NumPy and a Numba CUDA installation that supports <code>from numba import cuda</code>; this script is not the browser’s MLIR runner. Consult <a href="#gpu">GPU setup and tools</a> for hardware context, then run the script in that compatible environment. Keep the raw JSON, complete correctness checks and environment record. Do not compare host times with CUDA-event times.</p>
       <pre tabindex="0"><code>python native-measure.py</code></pre>
     </section>`}
-    ${jetson?"":`<section class="lesson-resources" aria-label="Optional lesson resources">${lessonReferences(slug)}</section>`}
+    ${jetson||distributed?"":`<section class="lesson-resources" aria-label="Optional lesson resources">${lessonReferences(slug)}</section>`}
     <section class="lesson-completion" aria-label="Lesson completion"><label class="completion-label"><input type="checkbox" id="complete" aria-describedby="completion-note" ${state.completed[slug]?'checked':''}> Mark reading complete</label><p id="completion-note" role="status"></p></section>
     <nav class="lesson-footer" aria-label="Lesson sequence">
       <a class="lesson-card" href="${lessonURL(order[index-1])}"><span class="lesson-direction">← Previous lesson</span><strong>${escape(lessons[order[index-1]].title)}</strong></a>
       ${order[index+1]?`<a class="lesson-card lesson-next" href="${lessonURL(order[index+1])}"><span class="lesson-direction">Next lesson →</span><strong>${escape(lessons[order[index+1]].title)}</strong></a>`:'<a class="lesson-card lesson-next" href="#course">Course outline</a>'}
     </nav></article>`;
   const find=id=>main.querySelector('#'+id),root=find('architecture-model');
-  if(jetson)mountJetsonModel(slug,root);else if(ai)mountAIModel(slug,root);else mountPerformanceModel(slug,root);
+  if(distributed)mountDistributedModel(slug,root);else if(jetson)mountJetsonModel(slug,root);else if(ai)mountAIModel(slug,root);else mountPerformanceModel(slug,root);
   const notes=document.createElement('section');notes.className='prediction benchmark-prediction';
   notes.innerHTML='<label for="prediction" id="prediction-label">Your prediction</label><textarea id="prediction" rows="2" placeholder="Record your prediction or interpretation."></textarea><p class="editor-note">Saved for this case; model rows are calculations.</p><span id="benchmark-review" hidden></span>';
-  if(jetson)root.append(notes);else root.insertBefore(notes,root.querySelector('[aria-label="Model steps"]'));
+  if(jetson||distributed)root.append(notes);else root.insertBefore(notes,root.querySelector('[aria-label="Model steps"]'));
   const exportButton=document.createElement('button');exportButton.type='button';exportButton.id='benchmark-export-work';exportButton.className='button';exportButton.textContent='Export learner work';root.append(exportButton);
   const prediction=find('prediction'),buttons=[...root.querySelectorAll('[aria-label="Model case"] button')];
   let current=0,initializing=true;
   const answer=(record=state)=>record.caseAnswers?.[slug]?.[lesson.cases[current].id]??'';
   function choose(i,save=true){
-    current=i;prediction.value=answer();find('prediction-label').textContent=((inferenceLessons[slug]||jetson)?'Your saved explanation · ':'Your prediction · ')+scenarios[i].label;
+    current=i;prediction.value=answer();find('prediction-label').textContent=((inferenceLessons[slug]||jetson||distributed)?'Your saved explanation · ':'Your prediction · ')+scenarios[i].label;
     if(save)work.change(['cases',slug],i);
     latestReview.reset();updateSaveStatus();
   }
@@ -1008,7 +1014,7 @@ function route(moveFocus = false) {
     main.innerHTML=compilerLabHTML();
     document.querySelector("#download-compiler-notebook").addEventListener("click",()=>download("first-launch-mlir.ipynb",JSON.stringify(compilerNotebook(notebookRuntime),null,2),"application/json"));
   }
-  else if(page===benchmarkRoute||isAICalculated(page)||isJetson(page)) showCalculatedLesson(page);
+  else if(page===benchmarkRoute||isAICalculated(page)||isJetson(page)||isDistributed(page)) showCalculatedLesson(page);
   else showLesson(page);
   (main.querySelector('.first-value-lesson .workbench-controls')?.parentElement ?? main.querySelector('.prediction') ?? main).append(workPanel);
   updateSaveStatus();

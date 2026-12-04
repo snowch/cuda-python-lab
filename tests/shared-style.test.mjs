@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {modules,lessons} from '../src/course.mjs';
-import {masteryLessons,masteryModule,architectureLessons,architectureModule,performanceLessons,performanceModule,aiLessons,aiModule,advancedLessons,advancedModule,inferenceLessons,inferenceModule,jetsonLessons} from '../dist/mastery-catalog.mjs';
-const allLessons={...lessons,...masteryLessons,...architectureLessons,...performanceLessons,...aiLessons,...advancedLessons,...inferenceLessons,...jetsonLessons};
+import {masteryLessons,masteryModule,architectureLessons,architectureModule,performanceLessons,performanceModule,aiLessons,aiModule,advancedLessons,advancedModule,inferenceLessons,inferenceModule,jetsonLessons,distributedLessons} from '../dist/mastery-catalog.mjs';
+const allLessons={...lessons,...masteryLessons,...architectureLessons,...performanceLessons,...aiLessons,...advancedLessons,...inferenceLessons,...jetsonLessons,...distributedLessons};
 import {serveBuild,launchChromium} from './browser-support.mjs';
 const editor=page=>page.getByRole('textbox',{name:'Python program source'});
 test('the bare homepage orients visitors and the start link preserves saved lesson work',async t=>{
