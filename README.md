@@ -1,6 +1,6 @@
 # CUDA Python Lab
 
-Learn GPU programming through seventeen core labs and twenty-four follow-on mastery, architecture, performance, AI kernel foundations and advanced performance chapters. In supported executable labs, edit the complete CUDA Python program and run it with GPGPU-Sim in the browser or study an optional NVIDIA GPU notebook. Clearly labelled calculated-only chapters separate numerical models from actual execution. The course follows the predict, run, and explain format of [CUDA C++ Lab](https://snowch.github.io/cuda-cpp-lab/v2/).
+Learn GPU programming through seventeen core labs and twenty-eight follow-on mastery, architecture, performance, AI kernel foundations, advanced performance and AI inference chapters. In supported executable labs, edit the complete CUDA Python program and run it with GPGPU-Sim in the browser or study an optional NVIDIA GPU notebook. Clearly labelled calculated-only chapters separate numerical models from actual execution. The course follows the predict, run, and explain format of [CUDA C++ Lab](https://snowch.github.io/cuda-cpp-lab/v2/).
 
 ## Take the course
 

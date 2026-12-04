@@ -98,10 +98,11 @@ import {buildMasteryCatalog} from './src/mastery-catalog-build.mjs';
 import {buildArchitectureCatalog} from './src/mastery-architecture.mjs';
 import {buildPerformanceCatalog} from './src/mastery-performance.mjs';
 import {buildAdvancedCatalog} from './src/mastery-advanced.mjs';
+import {buildInferenceCatalog} from './src/mastery-inference.mjs';
 import {buildAICatalog} from './src/mastery-ai.mjs';
 import {masteryNotebook} from './src/mastery.mjs';
 const runtime=await readFile('./src/notebook-runtime.py','utf8');
-const lessons={...await buildMasteryCatalog(),...buildArchitectureCatalog(),...buildPerformanceCatalog(),...buildAICatalog(),...buildAdvancedCatalog()};
+const lessons={...await buildMasteryCatalog(),...buildArchitectureCatalog(),...buildPerformanceCatalog(),...buildAICatalog(),...buildAdvancedCatalog(),...buildInferenceCatalog()};
 const rows=[];
 for(const [slug,lesson] of Object.entries(lessons))
   for(const fixture of lesson.cases)
@@ -111,7 +112,7 @@ for(const [slug,lesson] of Object.entries(lessons))
 process.stdout.write(JSON.stringify(rows));
 """
         rows = json.loads(subprocess.check_output(["node", "--input-type=module", "-e", probe], cwd=ROOT))
-        self.assertEqual(len(rows), 100)
+        self.assertEqual(len(rows), 108)
         for row in rows:
             with self.subTest(slug=row["slug"], selected=row["caseId"]):
                 book = row["book"]
@@ -124,7 +125,7 @@ process.stdout.write(JSON.stringify(rows));
                         compile(c["source"], "<mastery-notebook-test>", "exec")
                 if row["challenge"]:
                     self.assertIn("    pass", row["source"])
-        print("100 mastery, architecture, performance, AI and advanced starter/guided exports validated with nbformat and exact Python source syntax (no GPU execution).")
+        print("108 mastery, architecture, performance, AI, advanced and inference starter/guided exports validated with nbformat and exact Python source syntax (no GPU execution).")
 
     def test_all_task_contracts_against_archived_simulator_observations(self):
         totals = {"pristine":0, "run":0, "reason":0}

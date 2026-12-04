@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import {join} from 'node:path';
-import {aiLessons,aiModule,masteryLessons,architectureLessons,performanceLessons,advancedLessons} from '../dist/mastery-catalog.mjs';
+import {aiLessons,aiModule,masteryLessons,architectureLessons,performanceLessons,advancedLessons,inferenceLessons} from '../dist/mastery-catalog.mjs';
 import {lessons as core} from '../src/course.mjs';
 import {serveBuild,launchChromium} from './browser-support.mjs';
 import {measureCompactFlow,freshRun} from './compact-experiment-support.mjs';
@@ -35,7 +35,7 @@ test('AI five-chapter actual integrated responsive journeys, model checks and ga
    await page.locator('#course-nav > summary').tap();await id('ai-contents-jump').waitFor({state:'visible'});
    await id('ai-contents-jump').focus();await page.keyboard.press('Enter');
    await page.waitForFunction(()=>document.activeElement?.id==='contents-ai-title');
-   assert.equal(await id('lesson-nav').locator('.lesson-link').count(),41);
+   assert.equal(await id('lesson-nav').locator('.lesson-link').count(),45);
    assert.equal(await id('contents-ai').locator('.lesson-link').count(),5);
    await id('contents-ai').locator('a[href="#lesson/'+slug+'"]').tap();await ready(page,slug);
    const name=width+'-'+theme+'-'+slug;
@@ -105,7 +105,7 @@ test('AI notes survive reload, gated routes remain non-executable offline, suppo
  }
  await context.setOffline(true);
  try{
-   const all={...core,...masteryLessons,...architectureLessons,...performanceLessons,...aiLessons,...advancedLessons};
+   const all={...core,...masteryLessons,...architectureLessons,...performanceLessons,...aiLessons,...advancedLessons,...inferenceLessons};
    for(const [slug,l] of Object.entries(all)){
      await page.goto(base+'#lesson/'+slug);await page.getByRole('heading',{name:l.title,exact:true}).waitFor();
      if(l.conceptual)await gate(page);else await page.getByRole('textbox',{name:'Python program source'}).waitFor();

@@ -37,6 +37,8 @@ export const edits = {
   perfPredicate:['VALUES = [3,0,7,2]','VALUES = [3,1,7,2]'],
   perfPrimitiveMinus:['total = total + values[i]','total = total - values[i]'],
   perfFactor:['out[i] = 2 * values[i] + 1','out[i] = 3 * values[i] + 1'],
+  inferenceScaleOmit:['out[i] = q[i] * scale','out[i] = q[i]'],
+  inferenceWeightOmit:['total += values[j] * weights[j]','total += values[j]'],
   advancedSumOmit:['out[1] = r + values[4]','out[1] = r'],
   advancedReuseAdd:['out[i] = 2 * values[i]','out[i] = values[i] + 1'],
   aiMmaC:['C = [[5,1],[2,-3]]','C = [[8,1],[2,-3]]'],
@@ -67,6 +69,14 @@ function phase(step, id, fixture, title, evidence, options = {}) {
 }
 const read = {kind:'reason'};
 export const guides = {
+ 'mastery-quantisation':[
+ phase(1,'worked','worked','Reconstruct supplied integer codes','Compare all reconstructed values.',{instruction:'Predict the reconstructed values and Run.'}),
+ phase(2,'negative','safe-negative','Omit scale','Compare the unscaled output with the correct reconstruction.',{instruction:'Change only out[i] = q[i] * scale to out[i] = q[i]. Predict and Run.',after:['inferenceScaleOmit'],anchor:'out[i] ='}),
+ phase(3,'held','held-out','Independent reconstruction','Compare all four values.',{instruction:'Fill the blank guarded reconstruction kernel.'})],
+ 'mastery-moe-execution':[
+ phase(1,'worked','worked','Combine accepted rows','Compare weighted totals in original token order.',{instruction:'Predict every weighted total and Run.'}),
+ phase(2,'negative','safe-negative','Omit weights','Compare weighted and unweighted totals.',{instruction:'Change only total += values[j] * weights[j] to total += values[j]. Predict and Run.',after:['inferenceWeightOmit'],anchor:'total +='}),
+ phase(3,'held','held-out','Independent weighted combine','Compare four totals including empty token.',{instruction:'Fill the blank guarded scalar combine kernel.'})],
  'mastery-instruction-dependencies':[
  phase(1,'worked','worked','Compare equal-work sums','Compare both output values.',{instruction:'Predict both sums, then Run.'}),
  phase(2,'negative','safe-negative','Omit one operand','Compare both output values.',{instruction:'Change out[1] = r + values[4] to out[1] = r. Predict and Run.',after:['advancedSumOmit'],anchor:'out[1] ='}),

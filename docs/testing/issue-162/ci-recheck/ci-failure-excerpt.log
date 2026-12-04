@@ -1,0 +1,34 @@
+2026-12-03T22:16:57.8909830Z   duration_ms: 16144.412407
+2026-12-03T22:16:57.8910224Z   type: 'test'
+2026-12-03T22:16:57.8910528Z   ...
+2026-12-03T22:16:57.8910839Z # Browser: 159.0.8154.6
+2026-12-03T22:17:59.4148559Z # Subtest: 32 production responsive model journeys with all cases, gates, keyboard and touch
+2026-12-03T22:17:59.4149318Z ok 28 - 32 production responsive model journeys with all cases, gates, keyboard and touch
+2026-12-03T22:17:59.4149835Z   ---
+2026-12-03T22:17:59.4150118Z   duration_ms: 61200.326764
+2026-12-03T22:17:59.4150388Z   type: 'test'
+2026-12-03T22:17:59.4150681Z   ...
+2026-12-03T22:17:59.4150953Z # Browser: 159.0.8154.6
+2026-12-03T22:18:04.1383629Z # Subtest: 45 routes and advanced notes offline, two real supported runs
+2026-12-03T22:18:04.1389018Z not ok 29 - 45 routes and advanced notes offline, two real supported runs
+2026-12-03T22:18:04.1389593Z   ---
+2026-12-03T22:18:04.1389927Z   duration_ms: 4723.641562
+2026-12-03T22:18:04.1390325Z   type: 'test'
+2026-12-03T22:18:04.1391109Z   location: '/home/runner/work/cuda-python-lab/cuda-python-lab/tests/advanced-layout-offline.test.mjs:6:1'
+2026-12-03T22:18:04.1391811Z   failureType: 'testCodeFailure'
+2026-12-03T22:18:04.1392314Z   error: 'inferenceLessons is not defined'
+2026-12-03T22:18:04.1392703Z   code: 'ERR_TEST_FAILURE'
+2026-12-03T22:18:04.1393796Z   name: 'ReferenceError'
+2026-12-03T22:18:04.1394233Z   stack: |-
+2026-12-03T22:18:04.1395012Z     TestContext.<anonymous> (file:///home/runner/work/cuda-python-lab/cuda-python-lab/tests/advanced-layout-offline.test.mjs:12:347)
+2026-12-03T22:18:04.1395868Z     async Test.run (node:internal/test_runner/test:1054:7)
+2026-12-03T22:18:04.1396543Z     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+2026-12-03T22:18:04.1397042Z   ...
+2026-12-03T22:18:04.1397358Z # Browser: 159.0.8154.6
+2026-12-03T22:18:04.4843727Z # Subtest: AI catalog, capability gates, bounded source and assessment
+2026-12-03T22:18:04.4844914Z ok 30 - AI catalog, capability gates, bounded source and assessment
+2026-12-03T22:18:04.4845488Z   ---
+2026-12-03T22:41:27.9584301Z # tests 207
+2026-12-03T22:41:27.9584749Z # pass 206
+2026-12-03T22:41:27.9584947Z # fail 1
+2026-12-03T22:41:27.9585844Z # duration_ms 1486809.99303

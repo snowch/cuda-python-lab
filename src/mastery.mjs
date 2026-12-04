@@ -1,3 +1,4 @@
+import {isInference} from './mastery-inference.mjs';
 import {isAdvanced} from './mastery-advanced.mjs';
 import {aiContent,isAI,isAICalculated,aiArrays,aiMatrix,admitAI,compareAI,mountAIModel} from './mastery-ai.mjs';
 import {visualSelection} from './visual-selection.mjs';
@@ -216,7 +217,7 @@ export const masteryPractical=slug=>`${taskFirst(slug)?'<p>Try worked → guided
   ${taskFirst(slug)?`<p id="case-note" class="editor-note">Each case keeps its own complete program and prediction.</p>${cooperativeChallenge(slug)}
     <div id="mastery-constraints"><h3>Required practice constraints</h3>
       <p>${practiceContent[slug].domain}</p>
-      <p>${practiceContent[slug].constraints} ${isAdvanced(slug)?'Use the exact variable names and four-space indentation in the recipe.':'Use consistent local names and four-space indentation.'} Blank bodies may use pass. These narrow checks bound this exercise; they are not a general CUDA safety verifier.</p>
+      <p>${practiceContent[slug].constraints} ${(isAdvanced(slug)||isInference(slug))?'Use the exact variable names and four-space indentation in the recipe.':'Use consistent local names and four-space indentation.'} Blank bodies may use pass. These narrow checks bound this exercise; they are not a general CUDA safety verifier.</p>
       <button type="button" id="mastery-open-recipes" class="trace-link" aria-controls="mastery-supported">Open exact code recipes (optional)</button>
     </div>`:''}`;
 export const masteryConsole=slug=>`<section id="mastery-feedback" aria-labelledby="mastery-feedback-title">
