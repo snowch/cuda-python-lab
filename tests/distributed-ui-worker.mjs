@@ -16,12 +16,12 @@ test(`A170 production: four staged journeys at ${width}/${theme}`,{timeout:30000
  await mkdir(out,{recursive:false});const log=resolve(out,"journeys.jsonl");await writeFile(log,"",{flag:"wx"});const url=await serveBuild(t),browser=await launchChromium(t),screens=[];
  {
    if([390,820].includes(width)){const referencePage=await browser.newPage({viewport:{width,height:850},hasTouch:true,colorScheme:theme,reducedMotion:"reduce"});try{await referencePage.goto(url+"#lesson/first-value");await referencePage.getByRole("textbox",{name:"Python program source"}).waitFor();const filename="lesson1-"+width+"-"+theme+".png";await referencePage.screenshot({path:resolve(out,filename),fullPage:true});screens.push(filename);}finally{await referencePage.close();}}
-  const page=await browser.newPage({viewport:{width,height:850},hasTouch:true,colorScheme:theme,reducedMotion:"reduce"});const errors=[];page.on("pageerror",e=>errors.push(String(e)));
+  const page=await browser.newPage({viewport:{width,height:850},hasTouch:true,colorScheme:theme,reducedMotion:"reduce"});const errors=[];await page.addInitScript(()=>localStorage.setItem("cuda-python-lab:code-runner-intro:3","1"));page.on("pageerror",e=>errors.push(String(e)));
   try{
 
    for(const [lab,c] of Object.entries(chapters)){
     await page.goto(url+"#lesson/first-value");await page.getByRole("textbox",{name:"Python program source"}).waitFor();
-    await page.locator("#course-nav > summary").tap();const jump=page.locator("#distributed-contents-jump");await jump.focus();await jump.press("Enter");
+    await page.locator("#course-nav > summary").tap();const jump=page.locator("#distributed-contents-jump");await jump.waitFor({state:"visible"});await jump.focus();assert.equal(await jump.evaluate(e=>document.activeElement===e),true);await jump.press("Enter");
     await page.waitForFunction(()=>document.activeElement?.id==="contents-distributed-title");
     assert.equal(await page.locator("#lesson-nav .lesson-link").count(),53);
     await page.locator('#contents-distributed a[href="#lesson/'+routes[lab]+'"]').tap();
@@ -48,7 +48,7 @@ test(`A170 production: four staged journeys at ${width}/${theme}`,{timeout:30000
     }
     assert.deepEqual(errors,[]);await appendFile(log,JSON.stringify({lab,width,theme,start,scenarios,keyboard:true,touchEmulated:true,reducedMotion:true,browser:browser.version()})+"\n");
    }
-  }finally{await page.close();}
+  }catch(e){await page.screenshot({path:resolve(out,"failure.png"),fullPage:true});console.error("failure state",await page.evaluate(()=>({url:location.href,active:document.activeElement?.id,navOpen:document.querySelector("#course-nav")?.open})));throw e;}finally{await page.close();}
  }
  await writeFile(resolve(out,"screenshots.json"),JSON.stringify(screens,null,2));
 });

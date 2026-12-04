@@ -23,7 +23,8 @@ test("A170 production: complete 32-journey process-isolated matrix",{timeout:250
  const covered=new Set(),screens=[];
  for(const width of widths)for(const theme of themes){
   const key=width+"-"+theme,dir=resolve(root,key);
-  const run=spawnSync(process.execPath,[worker],{env:{...process.env,A170_UI:dir,A170_WIDTH:String(width),A170_THEME:theme},encoding:"utf8",timeout:310000,maxBuffer:4*1024*1024});
+  const env={...process.env,A170_UI:dir,A170_WIDTH:String(width),A170_THEME:theme};delete env.NODE_TEST_CONTEXT;
+  const run=spawnSync(process.execPath,[worker],{env,encoding:"utf8",timeout:310000,maxBuffer:4*1024*1024});
   await writeFile(resolve(root,key+".stdout.log"),run.stdout??"");
   await writeFile(resolve(root,key+".stderr.log"),run.stderr??"");
   await appendFile(statusLog,JSON.stringify({width,theme,status:run.status,signal:run.signal,error:run.error?.message??null})+"\n");
