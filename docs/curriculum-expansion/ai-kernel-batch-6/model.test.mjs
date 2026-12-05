@@ -135,7 +135,7 @@ test("packed attention and cached decode preserve exact fixture coordinates and 
    assert.ok(source.includes("packed = np.zeros((M+2*N,max(D,W)),dtype=np.float32)"));
    for(const line of ["packed[:M,:D] = Q","packed[M:M+N,:D] = K","packed[M+N:,:W] = V",
     "def online(data,pos,out,m,n,d,w,scale_divisor):","score += data[row,z]*data[m+j,z]","weight*data[m+n+j,col]",
-    "](data,pos,out,M,N,D,W,SCALE_DIVISOR)"])assert.ok(source.includes(line),line);
+    "](data,pos,out,M,N,D,W,np.float32(SCALE_DIVISOR))"])assert.ok(source.includes(line),line);
    assert.equal((source.match(/cuda\.to_device\(/g)||[]).length,3);
    assert.equal(9+7+9+5,30);
    assert.ok(source.includes(f.counterexample?"numer = numer*1.0+":"numer = numer*factor+"));
@@ -159,7 +159,7 @@ test("packed attention and cached decode preserve exact fixture coordinates and 
    for(const line of ["packed = np.zeros((H+2*G*CAPACITY,D),dtype=np.float32)","packed[:H,:] = Q",
     "packed[H:H+G*CAPACITY,:] = K_CACHE","packed[H+G*CAPACITY:,:] = V_CACHE",
     "def decode(data,out,length,capacity,h,g,d,scale_divisor):","score += data[head,z]*data[h+base+j,z]",
-    "weight*data[h+g*capacity+base+j,col]","](data,out,LENGTH,CAPACITY,H,G,D,SCALE_DIVISOR)"])assert.ok(source.includes(line),line);
+    "weight*data[h+g*capacity+base+j,col]","](data,out,LENGTH,CAPACITY,H,G,D,np.float32(SCALE_DIVISOR))"])assert.ok(source.includes(line),line);
    assert.equal((source.match(/cuda\.to_device\(/g)||[]).length,2);
    assert.equal(9+9+6,24);
    const unpacked=Q.map((_,i)=>{
@@ -171,11 +171,11 @@ test("packed attention and cached decode preserve exact fixture coordinates and 
  }
 });
 
-test("attention calculated-only capability, independent challenge and full calculated outputs",()=>{
- assert.equal(capability.attention,"calculated-only");
- assert.equal(capability["kv-cache"],"calculated-only");
- assert.equal(browserCases.length,12);
- assert.ok(browserCases.every(f=>["mma","gemm","routing"].includes(f.lab)));
+test("attention bounded browser capability, independent model challenge and full calculated outputs",()=>{
+ assert.equal(capability.attention,"browser-functional");
+ assert.equal(capability["kv-cache"],"browser-functional");
+ assert.equal(browserCases.length,20);
+ assert.deepEqual(browserCases,cases);
  const challenge=chapters.attention.scenarios.at(-1);
  const answer=(2+8*Math.exp(-2))/(1+Math.exp(-2));
  assert.equal(challenge.check(answer.toFixed(3)),true);
@@ -191,9 +191,9 @@ test("attention calculated-only capability, independent challenge and full calcu
  }
 });
 
-test("KV calculated-only exact cases, append, wrong head and independent unseen challenge",()=>{
+test("KV bounded exact cases, append, wrong head and independent unseen sizing challenge",()=>{
  const c=chapters["kv-cache"], [worked,append,wrong,held]=c.fixtures;
- assert.deepEqual(browserCases.map(f=>f.lab+"--"+f.id),cases.filter(f=>["mma","gemm","routing"].includes(f.lab)).map(f=>f.lab+"--"+f.id));
+ assert.deepEqual(browserCases.map(f=>f.lab+"--"+f.id),cases.map(f=>f.lab+"--"+f.id));
  for(const f of c.fixtures){
   const actual=calculatedDecode(f);
   assert.ok(close(actual.out,c.expected(f).observed.out),f.id);

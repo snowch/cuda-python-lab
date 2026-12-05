@@ -44,6 +44,8 @@ export const edits = {
   aiMmaC:['C = [[5,1],[2,-3]]','C = [[8,1],[2,-3]]'],
   aiMmaZero:['acc = out[row, col]','acc = 0.0'],
   aiGemmOmit:['        if col+1 < n:\n            out[row,col+1] = right\n',''],
+  aiAttentionNumer:['numer = numer*factor+','numer = numer*1.0+'],
+  aiKVGroup:['group = head//(h//g)','group = head%g'],
   aiRoutingLast:['ASSIGNMENTS = [2,0,2,0,2]','ASSIGNMENTS = [2,0,2,0,1]'],
   aiRoutingOrder:['slot = starts[expert]+rank','slot = i'],
   perfZero:['x = 2.0 * x + 1.0','x = 2.0 * x + 0.0'],
@@ -97,6 +99,18 @@ export const guides = {
     phase(2,'paired','paired','Reuse A across adjacent columns','Compare the same work and full output.',{instruction:'Predict the paired result including the last odd column; Run.'}),
     phase(2,'negative','wrong-store','Omit the second store','Observe which sentinels remain.',{instruction:'Remove only the final guarded right output store; Run and examine the sentinel.',after:['aiGemmOmit'],anchor:'out[row,col+1] = right'}),
     phase(3,'held','held-out','Implement independent pair mapping','Compare all 15 values.',{instruction:'Fill the blank guarded paired kernel.'})
+  ],
+  'mastery-attention':[
+    phase(1,'worked','worked','Rescale both accumulators','Compare all output components and valid-row markers.',{instruction:'Predict the output and markers, then Run.'}),
+    phase(2,'negative','wrong-rescale','Omit numerator rescale','Compare the safe wrong result against the correct CPU reference.',{instruction:'Change only numer*factor to numer*1.0. Predict and Run.',after:['aiAttentionNumer'],anchor:'numer = numer*'}),
+    phase(2,'extreme','extreme','Compare extreme and masked rows','Check shifted output and all-masked zero row.',{instruction:'Predict both rows and markers, then Run.'}),
+    phase(3,'held','held-out','Independent scalar attention','Compare all twelve components, including the markers.',{instruction:'Fill the blank guarded kernel for the new Q/K/V widths.'})
+  ],
+  'mastery-kv-cache':[
+    phase(1,'worked','worked','Map each query head','Compare all four decoded values.',{instruction:'Predict the KV group and each decoded component, then Run.'}),
+    phase(2,'append','append','Decode with another stored token','Compare the additional K/V pair in each head.',{instruction:'Predict the appended-case results and Run.'}),
+    phase(2,'negative','wrong-head','Select the wrong group','Compare the deliberately wrong decoded values against independent recomputation.',{instruction:'Change group = head//(h//g) to group = head%g. Predict and Run.',after:['aiKVGroup'],anchor:'group ='}),
+    phase(3,'held','held-out','Independent larger decode','Compare all 24 decoded components.',{instruction:'Fill the blank guarded scalar decode kernel.'})
   ],
   'mastery-routing':[
     phase(1,'worked','worked','Count, prefix, scatter','Compare permutation, counts and starts.',{instruction:'Predict all three arrays; Run.'}),

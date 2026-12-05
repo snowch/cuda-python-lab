@@ -1,0 +1,7 @@
+TAP version 13
+# Subtest: AI catalog, capability gates, bounded source and assessment
+ok 1 - AI catalog, capability gates, bounded source and assessment
+  ---
+  duration_ms: 83.263072
+  type: 'test'
+  ...

@@ -7,7 +7,7 @@ import {lessons as core} from '../src/course.mjs';
 import {serveBuild,launchChromium} from './browser-support.mjs';
 import {measureCompactFlow,freshRun} from './compact-experiment-support.mjs';
 import {evaluateMastery} from '../src/mastery.mjs';
-import {chapters} from '../src/ai-model.mjs';
+import {chapters,close} from '../src/ai-model.mjs';
 const ev=process.env.CUDA153_EVIDENCE;
 const save=async(name,x)=>{if(ev){await mkdir(ev,{recursive:true});await writeFile(join(ev,name),JSON.stringify(x,null,2));}};
 const shot=async(page,name,selector)=>{if(ev){await mkdir(ev,{recursive:true});if(selector)await page.locator(selector).scrollIntoViewIfNeeded();await page.screenshot({path:join(ev,name+'.jpg'),type:'jpeg',quality:75});}};
@@ -61,19 +61,23 @@ test('AI five-chapter actual integrated responsive journeys, model checks and ga
      }
      await shot(page,name+'-larger','#architecture-model');
    }
-   if(aiLessons[slug].conceptual){
-     assert.match(await model.innerText(),/browser CUDA execution is unavailable/);await gate(page);
-     await choices.getByRole('button',{name:'Held out',exact:true}).tap();
+   if(['mastery-attention','mastery-kv-cache'].includes(slug)){
+     // Keep the independent calculated challenge, separate from the real blank CUDA case.
+     await choices.getByRole('button',{name:'Model challenge',exact:true}).tap();
      assert.ok(await next.isDisabled());const input=model.getByRole('textbox',{name:slug.endsWith('attention')?/Predicted final output/:/KV head, logical bytes/});
+     assert.equal(await input.getAttribute('aria-describedby'),'ai-model-answer-scope');
+     assert.match(await model.locator('#ai-model-answer-scope').innerText(),/resets on case selection or reload/);
      await input.fill('wrong');await model.getByRole('button',{name:'Check answer'}).tap();assert.ok(await next.isDisabled());assert.match(await model.innerText(),/No row revealed yet/);
      const answer=slug.endsWith('attention')?'2.715':'1, 120, reject';
      await input.fill(answer);await model.getByRole('button',{name:'Check answer'}).tap();assert.equal(await next.isDisabled(),false);await next.tap();
      await shot(page,name+'-challenge','#architecture-model');
      await model.getByRole('button',{name:'Reset',exact:true}).tap();assert.equal(await input.inputValue(),'');assert.ok(await next.isDisabled());
-     await model.getByText('Optional unverified GPU reference source',{exact:true}).tap();await model.getByText('Held-out learner source',{exact:true}).tap();assert.match(await model.locator('pre').last().textContent(),/    pass\n/);await gate(page);
-     await shot(page,name+'-reference','#architecture-model');
-     await model.getByText('Optional unverified GPU reference source',{exact:true}).tap();
-   }else{
+     // Inspect an actual executable program, not a faux reference control.
+     assert.ok(await id('run').isVisible());assert.ok(await id('download-notebook').isVisible());
+     await choices.getByRole('button',{name:slug.endsWith('attention')?'Maximum rises':'Worked decode',exact:true}).tap();
+   }
+   if(aiLessons[slug].conceptual)await gate(page);
+   else{
      await shot(page,name+'-model','#architecture-model');await jump.tap();await shot(page,name+'-task','#guided-title');
      const f=aiLessons[slug].cases.at(-1);await id('case').selectOption({label:f.label});assert.ok(await model.isHidden());assert.ok(await id('mastery-recipe-body').isHidden());
      await id('case').selectOption('0');
@@ -86,7 +90,7 @@ test('AI five-chapter actual integrated responsive journeys, model checks and ga
  }
  assert.equal(records.length,40);
 });
-test('AI notes survive reload, gated routes remain non-executable offline, supported actual offline runs', {timeout:180000},async t=>{
+test('AI notes survive reload, other gated routes remain non-executable offline, supported actual offline runs', {timeout:180000},async t=>{
  const base=await serveBuild(t),browser=await launchChromium(t),context=await browser.newContext({viewport:{width:390,height:900},hasTouch:true});
  await context.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
  const page=await context.newPage(),id=n=>page.locator('#'+n),records=[];
@@ -95,13 +99,13 @@ test('AI notes survive reload, gated routes remain non-executable offline, suppo
  await id('app-status-dialog').waitFor({state:'visible'});await id('app-status-close').click();await id('app-status-open').click();
  await id('download-update').filter({hasText:'Save offline copy'}).click();await id('version-status').filter({hasText:'Downloaded and ready to use offline'}).waitFor({timeout:90000});await id('app-status-close').click();
  const release=await page.locator('meta[name="gpu-release"]').getAttribute('content');
- for(const slug of aiModule.lessons.filter(s=>aiLessons[s].conceptual)){
+ for(const slug of ['mastery-attention','mastery-kv-cache']){
    await page.goto(base+'#lesson/'+slug);await ready(page,slug);
-   const model=id('architecture-model');await model.getByRole('button',{name:'Held out',exact:true}).tap();
+   const model=id('architecture-model');await model.getByRole('button',{name:'Model challenge',exact:true}).tap();
+   const transient=model.getByRole('textbox');await transient.fill('unsaved model answer');
    await id('prediction').fill('Saved analysis '+slug);await saved();await page.reload();await ready(page,slug);
-   assert.equal(await id('prediction').inputValue(),'Saved analysis '+slug);await gate(page);
-   const [file]=await Promise.all([page.waitForEvent('download'),id('benchmark-export-work').click()]);const backup=JSON.parse(await readFile(await file.path(),'utf8'));
-   assert.equal(backup.openLesson.program,'');assert.equal(backup.tab.results[slug],undefined);
+   assert.equal(await id('prediction').inputValue(),'Saved analysis '+slug);
+   await model.getByRole('button',{name:'Model challenge',exact:true}).tap();assert.equal(await transient.inputValue(),'');
  }
  await context.setOffline(true);
  try{
@@ -110,22 +114,27 @@ test('AI notes survive reload, gated routes remain non-executable offline, suppo
      await page.goto(base+'#lesson/'+slug);await page.getByRole('heading',{name:l.title,exact:true}).waitFor();
      if(l.conceptual)await gate(page);else await page.getByRole('textbox',{name:'Python program source'}).waitFor();
      assert.equal(await page.locator('meta[name="gpu-release"]').getAttribute('content'),release);
-     if(aiLessons[slug]?.conceptual){assert.equal(await id('prediction').inputValue(),'Saved analysis '+slug);await gate(page);}
+     if(aiLessons[slug]?.conceptual){await gate(page);}
      else if(aiLessons[slug]){
-       const f=l.cases[0],r=await freshRun(page,slug,0,f,f.program);assert.deepEqual(evaluateMastery(slug,f,f.program,r.result).fields,f.oracle);records.push({slug,release,...r});await save('offline-runs.json',records);
+       const f=l.cases[0],r=await freshRun(page,slug,0,f,f.program),assessment=evaluateMastery(slug,f,f.program,r.result);
+       assert.ok(assessment?.passed);
+       if(['mastery-attention','mastery-kv-cache'].includes(slug)){assert.ok(close(assessment.fields,f.oracle));assert.equal(await id('prediction').inputValue(),'Saved analysis '+slug);}
+       else assert.deepEqual(assessment.fields,f.oracle);
+       records.push({slug,release,...r});await save('offline-runs.json',records);
      }
    }
  }finally{await context.setOffline(false);}
- assert.equal(records.length,3);
+ assert.equal(records.length,5);
 });
-test('AI draft and calculated notes stay independent across tabs and recover after refused save',async t=>{
+test('AI draft and separate prediction/model response stay independent across tabs and recover after refused save',async t=>{
  const base=await serveBuild(t),browser=await launchChromium(t),context=await browser.newContext();
  await context.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
  const a=await context.newPage(),b=await context.newPage(),get=(page,n)=>page.locator('#'+n);
  const saved=page=>get(page,'work-status').filter({hasText:'Learner work saved'}).waitFor();
  await a.goto(base+'#lesson/mastery-mma');await ready(a,'mastery-mma');
  await b.goto(base+'#lesson/mastery-kv-cache');await ready(b,'mastery-kv-cache');
- await get(b,'architecture-model').getByRole('button',{name:'Held out',exact:true}).click();
+ await get(b,'architecture-model').getByRole('button',{name:'Model challenge',exact:true}).click();
+ await get(b,'architecture-model').getByRole('textbox').fill('1,120,reject');
  await get(b,'prediction').fill('Independent conceptual note');await saved(b);
  const f=aiLessons['mastery-mma'].cases.at(-1);await get(a,'case').selectOption({label:f.label});await saved(a);
  const py=f.program.replace('    pass','    # My own draft\n    pass');
@@ -136,6 +145,6 @@ test('AI draft and calculated notes stay independent across tabs and recover aft
  await a.evaluate(()=>window.restoreWrites());await get(a,'retry-save').click();await saved(a);
  await a.reload();await a.getByRole('heading',{name:aiLessons['mastery-mma'].title,exact:true}).waitFor();await editor.waitFor();assert.ok(await get(a,'architecture-model').isHidden());assert.equal(await get(a,'prediction').inputValue(),'Recovered independent MMA prediction');
  await get(a,'editor-tools').evaluate(e=>e.open=true);const [raw]=await Promise.all([a.waitForEvent('download'),get(a,'download-source').click()]);assert.equal(await readFile(await raw.path(),'utf8'),py);
- await b.reload();await ready(b,'mastery-kv-cache');assert.equal(await get(b,'prediction').inputValue(),'Independent conceptual note');await gate(b);
+ await b.reload();await ready(b,'mastery-kv-cache');assert.equal(await get(b,'prediction').inputValue(),'Independent conceptual note');await get(b,'architecture-model').getByRole('button',{name:'Model challenge',exact:true}).click();assert.equal(await get(b,'architecture-model').getByRole('textbox').inputValue(),'');assert.ok(await get(b,'run').isVisible());
  await save('two-tab-recovery.json',{retainedDraft:py,retainedMMA:await get(a,'prediction').inputValue(),retainedKV:await get(b,'prediction').inputValue()});
 });

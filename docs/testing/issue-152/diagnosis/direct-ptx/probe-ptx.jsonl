@@ -1,0 +1,7 @@
+{"kind":"start","evidence":"raw PTX direct functional machine, pinned simulator WASM only","node":"v24.22.3","glueSha256":"fdc787d13622f972f89a93ede2835d5ddba4db1992d3f7df360fe3735ad4ee7d","wasmSha256":"59fa21ccd1a1f3b4e82e51a7436c925aad72e1b8f415eabee81fbac231708919","adapter":"c612bba544b0207c901e43b161496be3ea154139b23e609cf7fc799a07c3b2e3"}
+{"kind":"case-start","name":"fp64-basic","slots":1,"ptxSha256":"3994f6f5d285f27de7977120294f5c6c4235995327ec7b5a52f8ff5a8be8e282","compatibleSha256":"edf87775f66bd10ef71a23c2ed4c0da98fff9eba4177cd137b27849c7afa6bd0"}
+{"kind":"result","name":"fp64-basic","rc":0,"values":[0,2,"Infinity","Infinity","Infinity",2],"expected":[1,2,2,2,4,1],"expectedRc":0,"matches":false}
+{"kind":"case-start","name":"abi-32-slots","slots":32,"ptxSha256":"75b48acf99a89219ef2deb5fc5296cd8656d60b36abd7e3144864fdd1853d1de","compatibleSha256":"75b48acf99a89219ef2deb5fc5296cd8656d60b36abd7e3144864fdd1853d1de"}
+{"kind":"result","name":"abi-32-slots","rc":0,"values":[31],"expected":[31],"expectedRc":0,"matches":true}
+{"kind":"case-start","name":"abi-33-slots","slots":33,"ptxSha256":"8f304d06eb5f3be3a150c3704d6e001ac29c502c3c245b8f73fbe8d23d616b32","compatibleSha256":"8f304d06eb5f3be3a150c3704d6e001ac29c502c3c245b8f73fbe8d23d616b32"}
+{"kind":"result","name":"abi-33-slots","rc":1,"values":[3735928559],"expected":null,"expectedRc":1,"matches":true}

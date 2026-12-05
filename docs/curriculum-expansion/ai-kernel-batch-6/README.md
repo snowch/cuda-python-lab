@@ -124,3 +124,16 @@ E149_UI="$E149_UI" node --test "$p/model-ui.test.mjs"
 ```
 
 Check 40 viewport/theme journeys, both gated challenges' reject/reset/reference disclosure, full calculated comparisons, no Run/Console, keyboard/touch and target/overflow, inspect actual screenshots. Record first-use and Lesson 1 comparison; integrated production/recovery/offline evidence remains A's separate gate. E reconciles raw evidence before READY_FOR_REVIEW; D independent review and exact-head required CI before SHA-guarded merge. No native execution or production release claimed. GPT-6.2 variant/effort unknown.
+
+## #152 integration follow-up
+
+The initial 12/20 staging evidence above is historical and must not be treated as
+a successful attention or KV run. Later #152 diagnostics reproduced the old
+failures using the pinned browser assets, isolated the simulator's incorrect
+64-bit integer-to-floating conversion, and qualified an explicit float32 host
+scale-divisor workaround. The recurrence, packed fixtures, independent oracles
+and tolerance are unchanged. The two lessons now use the existing bounded
+scalar workbench with separate calculated and conceptual challenges. The
+generic simulator conversion defect, FP64 exp/libdevice, FP16 device arrays and
+warp intrinsics remain outside this qualification. See the exact #152
+investigation and test evidence for causal probes and tested outputs.

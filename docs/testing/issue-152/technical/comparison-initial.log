@@ -1,0 +1,38 @@
+{"lab":"mma","id":"worked","typed":false,"sameOracle":true,"sourceHash":"6d969931d173d42600d71a8f95abeb682e36d4a384a4c2083d0c493a934b903c"}
+{"lab":"mma","id":"guided","typed":false,"sameOracle":true,"sourceHash":"03adb94a730ab0944bc9ff2859b46fb357cded36cf2dc1a9f774ba2cfa37d353"}
+{"lab":"mma","id":"wrong-c","typed":false,"sameOracle":true,"sourceHash":"cc82e70bbac642877380dff2954470425dc9b26fbe352956beffc519c0515650"}
+{"lab":"mma","id":"held-out","typed":false,"sameOracle":true,"sourceHash":"d74c5d90010b21dbfe2f243709f885d6f2302c99519f03b3206133e128a189e1"}
+{"lab":"gemm","id":"naive","typed":false,"sameOracle":true,"sourceHash":"afee08c4ed9bae47e08d0b9317725a3efc79e6e58875e7b4bbf72fab7b4f080c"}
+{"lab":"gemm","id":"paired","typed":false,"sameOracle":true,"sourceHash":"e0fe64dac3339a27173735238082253c88b556a71c806b0ffca27c91fc8219a5"}
+{"lab":"gemm","id":"wrong-store","typed":false,"sameOracle":true,"sourceHash":"2484178fec0255aba7125375917bc1e4a8457f25d0891fed6c871b3be8bf4642"}
+{"lab":"gemm","id":"held-out","typed":false,"sameOracle":true,"sourceHash":"8ed64e30dbca8bb52c96ad9b027319467e2e9ab776f5f94f3c16127f2deb2593"}
+{"lab":"attention","id":"worked","typed":true,"sameOracle":true,"sourceHash":"87984340334759516fa1ee77bbe673f3aca2ae984a0909178ed0d6a5697d347d"}
+{"lab":"attention","id":"wrong-rescale","typed":true,"sameOracle":true,"sourceHash":"cfc8773a12018ccf5ee1b808bc6b2b4e8bde5a0b686baf4c820eedce77adb9ff"}
+{"lab":"attention","id":"extreme","typed":true,"sameOracle":true,"sourceHash":"84f20116cfd5fff33fbbeb584747a505591d7ac868b89763d4062fa87623f3b2"}
+{"lab":"attention","id":"held-out","typed":true,"sameOracle":true,"sourceHash":"da6238e530283651d85161b17e51a7279700954af5ebfb8b29d5be72aee53af6"}
+{"lab":"kv-cache","id":"worked","typed":true,"sameOracle":true,"sourceHash":"9215adefa697cd4e48b18714f4b471006a42afe6c1abc90b1d6058813094626f"}
+{"lab":"kv-cache","id":"append","typed":true,"sameOracle":true,"sourceHash":"e8e1ac9328c0f3827cd3ed524fabda26520eb7ad2d461c731aaad5d99b839bb3"}
+{"lab":"kv-cache","id":"wrong-head","typed":true,"sameOracle":true,"sourceHash":"cfa170c4b779bdb46e92a71466aa76bf1921835b9448d9adb82aba4614dc4896"}
+{"lab":"kv-cache","id":"held-out","typed":true,"sameOracle":true,"sourceHash":"7fa04a997580705fda557a3972eb57cde0aab6ae7f4cd7ba4c9cfda98b7d9994"}
+{"lab":"routing","id":"worked","typed":false,"sameOracle":true,"sourceHash":"58faf5040751dbd4a93c7d89bf1466b64a70333313234620eab83bc6d8414c6f"}
+{"lab":"routing","id":"guided","typed":false,"sameOracle":true,"sourceHash":"c4bf468da90b70a651e2ccf670e502a36ddf6f27be720301b0066dff1a0757bb"}
+{"lab":"routing","id":"wrong-order","typed":false,"sameOracle":true,"sourceHash":"08367b70f3d52d9741727ecb8d88e8db21b81bfeb5a99afda1d0c06432de0a87"}
+{"lab":"routing","id":"held-out","typed":false,"sameOracle":true,"sourceHash":"5f39c980b8ea992f363d1b1225347fd139cf3357c58bccbb0389f5bcaa68bae8"}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+4 !== 3
+
+    at file:///workspace/sim152-technical-review/compare.mjs:33:9 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 4,
+  expected: 3,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3

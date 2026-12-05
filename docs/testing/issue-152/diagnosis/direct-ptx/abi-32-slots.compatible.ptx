@@ -1,0 +1,10 @@
+.version 6.0
+.target sm_70
+.address_size 64
+.visible .entry probe(.param .u64 p0, .param .u64 p1, .param .u64 p2, .param .u64 p3, .param .u64 p4, .param .u64 p5, .param .u64 p6, .param .u64 p7, .param .u64 p8, .param .u64 p9, .param .u64 p10, .param .u64 p11, .param .u64 p12, .param .u64 p13, .param .u64 p14, .param .u64 p15, .param .u64 p16, .param .u64 p17, .param .u64 p18, .param .u64 p19, .param .u64 p20, .param .u64 p21, .param .u64 p22, .param .u64 p23, .param .u64 p24, .param .u64 p25, .param .u64 p26, .param .u64 p27, .param .u64 p28, .param .u64 p29, .param .u64 p30, .param .u64 p31) {
+.reg .u64 %r<3>;
+ld.param.u64 %r1, [p0];
+ld.param.u64 %r2, [p31];
+st.global.u64 [%r1], %r2;
+ret;
+}

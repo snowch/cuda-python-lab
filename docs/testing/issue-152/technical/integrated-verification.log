@@ -1,0 +1,350 @@
+[
+  {
+    "lab": "attention",
+    "fixture": "worked",
+    "label": "prescribed",
+    "runId": "1859eb46-36c5-4d1a-a432-8994085734f1",
+    "shape": [
+      2,
+      3
+    ],
+    "maxAbsError": 0.0,
+    "correctRefMatch": true,
+    "expectedBranchMatch": true,
+    "verifiedExactSourceAndNotebook": true,
+    "launch": {
+      "ordinal": 1,
+      "kernel": "online",
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        8,
+        1,
+        1
+      ],
+      "totalThreads": 8
+    }
+  },
+  {
+    "lab": "attention",
+    "fixture": "wrong-rescale",
+    "label": "prescribed-negative",
+    "runId": "87510d2a-10e9-45a1-8111-eca54b8bb0d4",
+    "shape": [
+      2,
+      3
+    ],
+    "maxAbsError": 0.0,
+    "correctRefMatch": false,
+    "expectedBranchMatch": true,
+    "verifiedExactSourceAndNotebook": true,
+    "launch": {
+      "ordinal": 1,
+      "kernel": "online",
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        8,
+        1,
+        1
+      ],
+      "totalThreads": 8
+    }
+  },
+  {
+    "lab": "attention",
+    "fixture": "extreme",
+    "label": "prescribed",
+    "runId": "7bda9309-80aa-4fc9-954e-6fe8931c37b8",
+    "shape": [
+      2,
+      3
+    ],
+    "maxAbsError": 0.0,
+    "correctRefMatch": true,
+    "expectedBranchMatch": true,
+    "verifiedExactSourceAndNotebook": true,
+    "launch": {
+      "ordinal": 1,
+      "kernel": "online",
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        8,
+        1,
+        1
+      ],
+      "totalThreads": 8
+    }
+  },
+  {
+    "lab": "attention",
+    "fixture": "held-out",
+    "label": "blank",
+    "runId": "14ea7a39-b68f-42f1-865d-124871532e04",
+    "shape": [
+      3,
+      4
+    ],
+    "maxAbsError": 0.0,
+    "correctRefMatch": false,
+    "expectedBranchMatch": true,
+    "verifiedExactSourceAndNotebook": true,
+    "launch": {
+      "ordinal": 1,
+      "kernel": "online",
+      "grid": [
+        2,
+        1,
+        1
+      ],
+      "block": [
+        8,
+        1,
+        1
+      ],
+      "totalThreads": 16
+    }
+  },
+  {
+    "lab": "attention",
+    "fixture": "held-out",
+    "label": "wrong",
+    "runId": "10d95855-5e97-4815-879f-cff180083d01",
+    "shape": [
+      3,
+      4
+    ],
+    "maxAbsError": 0.0,
+    "correctRefMatch": false,
+    "expectedBranchMatch": true,
+    "verifiedExactSourceAndNotebook": true,
+    "launch": {
+      "ordinal": 1,
+      "kernel": "online",
+      "grid": [
+        2,
+        1,
+        1
+      ],
+      "block": [
+        8,
+        1,
+        1
+      ],
+      "totalThreads": 16
+    }
+  },
+  {
+    "lab": "attention",
+    "fixture": "held-out",
+    "label": "distinct-correct",
+    "runId": "79e26a6e-9f67-4089-99cc-0a044874e8bb",
+    "shape": [
+      3,
+      4
+    ],
+    "maxAbsError": 5.960464477539063e-08,
+    "correctRefMatch": true,
+    "expectedBranchMatch": true,
+    "verifiedExactSourceAndNotebook": true,
+    "launch": {
+      "ordinal": 1,
+      "kernel": "online",
+      "grid": [
+        2,
+        1,
+        1
+      ],
+      "block": [
+        8,
+        1,
+        1
+      ],
+      "totalThreads": 16
+    }
+  },
+  {
+    "lab": "kv-cache",
+    "fixture": "worked",
+    "label": "prescribed",
+    "runId": "51b525a8-869a-4911-bc56-266ab72a7f77",
+    "shape": [
+      4,
+      1
+    ],
+    "maxAbsError": 0.0,
+    "correctRefMatch": true,
+    "expectedBranchMatch": true,
+    "verifiedExactSourceAndNotebook": true,
+    "launch": {
+      "ordinal": 1,
+      "kernel": "decode",
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        8,
+        1,
+        1
+      ],
+      "totalThreads": 8
+    }
+  },
+  {
+    "lab": "kv-cache",
+    "fixture": "append",
+    "label": "prescribed",
+    "runId": "b50abb99-d5e8-429c-965f-9619514d8b78",
+    "shape": [
+      4,
+      1
+    ],
+    "maxAbsError": 0.0,
+    "correctRefMatch": true,
+    "expectedBranchMatch": true,
+    "verifiedExactSourceAndNotebook": true,
+    "launch": {
+      "ordinal": 1,
+      "kernel": "decode",
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        8,
+        1,
+        1
+      ],
+      "totalThreads": 8
+    }
+  },
+  {
+    "lab": "kv-cache",
+    "fixture": "wrong-head",
+    "label": "prescribed-negative",
+    "runId": "a40aad19-3dca-44cc-a948-9bb7ab328379",
+    "shape": [
+      4,
+      1
+    ],
+    "maxAbsError": 0.0,
+    "correctRefMatch": false,
+    "expectedBranchMatch": true,
+    "verifiedExactSourceAndNotebook": true,
+    "launch": {
+      "ordinal": 1,
+      "kernel": "decode",
+      "grid": [
+        1,
+        1,
+        1
+      ],
+      "block": [
+        8,
+        1,
+        1
+      ],
+      "totalThreads": 8
+    }
+  },
+  {
+    "lab": "kv-cache",
+    "fixture": "held-out",
+    "label": "blank",
+    "runId": "b48d6a2f-92cf-450e-abbc-a7ead77e623a",
+    "shape": [
+      6,
+      4
+    ],
+    "maxAbsError": 0.0,
+    "correctRefMatch": false,
+    "expectedBranchMatch": true,
+    "verifiedExactSourceAndNotebook": true,
+    "launch": {
+      "ordinal": 1,
+      "kernel": "decode",
+      "grid": [
+        3,
+        1,
+        1
+      ],
+      "block": [
+        8,
+        1,
+        1
+      ],
+      "totalThreads": 24
+    }
+  },
+  {
+    "lab": "kv-cache",
+    "fixture": "held-out",
+    "label": "wrong",
+    "runId": "f1eabcbc-2f95-467d-aa02-01dbdf68f47f",
+    "shape": [
+      6,
+      4
+    ],
+    "maxAbsError": 2.9802322387695312e-08,
+    "correctRefMatch": false,
+    "expectedBranchMatch": true,
+    "verifiedExactSourceAndNotebook": true,
+    "launch": {
+      "ordinal": 1,
+      "kernel": "decode",
+      "grid": [
+        3,
+        1,
+        1
+      ],
+      "block": [
+        8,
+        1,
+        1
+      ],
+      "totalThreads": 24
+    }
+  },
+  {
+    "lab": "kv-cache",
+    "fixture": "held-out",
+    "label": "distinct-correct",
+    "runId": "ef6ecd3b-f44e-49db-b3a6-d36b2398b44f",
+    "shape": [
+      6,
+      4
+    ],
+    "maxAbsError": 2.9802322387695312e-08,
+    "correctRefMatch": true,
+    "expectedBranchMatch": true,
+    "verifiedExactSourceAndNotebook": true,
+    "launch": {
+      "ordinal": 1,
+      "kernel": "decode",
+      "grid": [
+        3,
+        1,
+        1
+      ],
+      "block": [
+        8,
+        1,
+        1
+      ],
+      "totalThreads": 24
+    }
+  }
+]
