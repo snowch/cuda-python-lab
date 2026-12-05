@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn CUDA Python across 53 lessons, with supported browser programs, calculated models and optional native investigations.">
+  <meta name="color-scheme" content="light dark">
+  <title>CUDA Python Lab</title>
+  <link rel="stylesheet" href="./releases/81e27c127ff71c8e32d6814655fd76c93962d355ee51c290a3d52db3ff4e08c5/styles.css">
+    <link rel="stylesheet" href="./releases/81e27c127ff71c8e32d6814655fd76c93962d355ee51c290a3d52db3ff4e08c5/first-value.css">
+  <link rel="stylesheet" href="./releases/81e27c127ff71c8e32d6814655fd76c93962d355ee51c290a3d52db3ff4e08c5/material-symbols.css">
+  <link rel="stylesheet" href="./releases/81e27c127ff71c8e32d6814655fd76c93962d355ee51c290a3d52db3ff4e08c5/home-architecture.css">
+  <link rel="stylesheet" href="./releases/81e27c127ff71c8e32d6814655fd76c93962d355ee51c290a3d52db3ff4e08c5/code-runner.css">
+  <link rel="stylesheet" href="./releases/81e27c127ff71c8e32d6814655fd76c93962d355ee51c290a3d52db3ff4e08c5/execution-timeline.css">
+  <link rel="stylesheet" href="./releases/81e27c127ff71c8e32d6814655fd76c93962d355ee51c290a3d52db3ff4e08c5/runtime-recovery.css">
+  <link rel="stylesheet" href="./releases/81e27c127ff71c8e32d6814655fd76c93962d355ee51c290a3d52db3ff4e08c5/app-status.css">
+  <script type="module" src="./releases/81e27c127ff71c8e32d6814655fd76c93962d355ee51c290a3d52db3ff4e08c5/app.mjs"></script>
+<meta name="gpu-base" content="./"><meta name="gpu-release" content="81e27c127ff71c8e32d6814655fd76c93962d355ee51c290a3d52db3ff4e08c5"><script type="module" src="./releases/81e27c127ff71c8e32d6814655fd76c93962d355ee51c290a3d52db3ff4e08c5/offline.mjs"></script></head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <header class="site-header">
+    <a class="brand" href="#course">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-copy">CUDA Python Lab <span>Numba CUDA MLIR</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Course resources">
+      <button id="app-status-open" disabled type="button" aria-haspopup="dialog">App status <span id="app-status-summary">Check version</span></button><button type="button" class="button" id="theme">Theme</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="course-navigation">
+      <div class="course-row">
+      <details id="course-nav">
+        <summary aria-controls="course-contents">Course lessons</summary>
+        <div class="contents" id="course-contents">
+          <p><a href="#course" data-page="course">Course outline</a> · <a href="#gpu" data-page="gpu">Appendix A</a> · <a href="#compiler" data-page="compiler">Compiler lab</a></p>
+          <ol id="course-part-links" class="course-part-list" aria-label="Course parts"></ol>
+          <p id="course-progress-label"></p>
+          <progress id="progress" aria-label="Course progress"></progress>
+          <nav id="lesson-nav" aria-label="Lessons"></nav>
+        </div>
+      </details>
+      <nav id="course-location" aria-label="Breadcrumb"></nav>
+      </div>
+    </aside>
+    <main id="main" tabindex="-1">
+      <p class="loading-site" role="status">Loading CUDA Python Lab…</p>
+    </main>
+  </div>
+
+  <noscript><p>This course requires JavaScript for the Python workbench. Enable JavaScript to use the lessons.</p></noscript>
+  <footer class="site-footer"><span>Copyright © 2026 Christopher Snow</span><nav aria-label="Site information"><a href="./icons/material/LICENSE.txt">Material Symbols licence</a><a href="./fonts/ibmplexsans-OFL.txt">Font licences</a><a href="https://github.com/snowch/cuda-python-lab/issues" target="_blank" rel="noopener">Report a problem</a></nav></footer>
+<span hidden><span class="build-info">Commit <a href="https://github.com/snowch/cuda-python-lab/commit/200c7a5539a7820b3c8ba6879ee04b9e1422c8ad">200c7a5</a> · 2026-12-04</span></span><dialog id="app-status-dialog" aria-labelledby="app-status-title">
+<div class="status-heading"><h2 id="app-status-title">App status</h2><button id="app-status-close" type="button" autofocus>Close</button></div>
+<div id="app-status-feedback"><p id="app-status-error" role="status"></p></div>
+<section id="course-status" aria-labelledby="version-title" tabindex="-1"><h3 id="version-title">Course status</h3>
+<div id="update-section" class="course-state"><svg id="course-ready-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden><path d="m5 12 4 4 10-10"/></svg><p id="version-status" role="status">Checking for updates</p></div>
+<div id="offline-section"><p id="offline-status" role="status"></p></div>
+<p id="version-detail"></p>
+<p id="offline-size"></p>
+<div class="status-actions"><button id="restart-update" class="primary" type="button" hidden>Restart to update</button><button id="download-update" class="primary" type="button" hidden>Save offline copy</button><button id="later-update" type="button" hidden>Later</button><button id="retry-update" type="button" hidden>Retry</button></div>
+<div id="update-download-feedback"></div>
+<div id="offline-download-feedback"><div id="download-progress" hidden><label id="download-progress-label" for="asset-progress">Checking files</label><progress id="asset-progress"></progress><p id="progress-text" role="status"></p><p id="download-behaviour"></p><button id="cancel-download" type="button">Cancel download</button></div></div>
+<p id="restart-note" hidden>Restart reloads your open CUDA Python Lab windows and restores their lessons and saved work. Finish any running experiment first.</p></section>
+<details id="app-status-details"><summary>Version and download details</summary><p id="running-version"></p><p id="release-detail"></p>
+<button id="check-update" type="button">Check for updates</button>
+<p>Downloads include all lessons, recordings, diagrams, examples, browser simulators and the Python and CUDA compilers. Browser storage overhead is additional. External links need internet access.</p>
+<p>Running examples outside the browser needs separate Python, Numba-CUDA-MLIR and NVIDIA GPU tools.</p>
+<button id="remove-offline" type="button" hidden>Remove offline copy</button>
+<div id="remove-confirmation" hidden><p>Remove CUDA Python Lab’s downloaded files from this browser? Your experiment work, preferences and other apps will be kept.</p><button id="confirm-remove" type="button">Remove downloaded files</button><button id="cancel-remove" type="button">Keep offline copy</button></div></details>
+<div id="install-help" hidden></div>
+</dialog></body>
+</html>

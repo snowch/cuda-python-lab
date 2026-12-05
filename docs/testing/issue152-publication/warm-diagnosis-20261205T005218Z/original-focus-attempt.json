@@ -1,0 +1,33 @@
+{
+  "label": "original-focus-attempt",
+  "workStatus": "No edits to save yet.",
+  "editorValue": "from numba_cuda_mlir import cuda\n\n\n\n\n@cuda.jit\ndef kernel(out):\n    out[0] = 42\n\n\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n\n    out_host = np.zeros(1, dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n\n    kernel[1, 1](out)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    return result\n\n\n\n\nif __name__ == \"__main__\":\n    actual = main()\n\n",
+  "activeElement": "<div spellcheck=\"false\" autocorrect=\"off\" autocapitalize=\"off\" writingsuggestions=\"false\" translate=\"no\" contenteditable=\"true\" class=\"cm-content\" role=\"textbox\" aria-multiline=\"true\" tabindex=\"0\" ari",
+  "dialog": {
+    "open": false,
+    "modal": false
+  },
+  "mirror": null,
+  "checkpoint": null,
+  "focusTrace": [
+    {
+      "event": "focusin",
+      "time": 5055.10000000149,
+      "element": "app-status-open",
+      "active": "app-status-open"
+    },
+    {
+      "event": "close-handled",
+      "time": 5065,
+      "element": "app-status-dialog",
+      "active": "app-status-open"
+    },
+    {
+      "event": "focusin",
+      "time": 5067.900000002235,
+      "element": "Python program source",
+      "active": "Python program source"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,11 @@
+Sat Dec  5 00:48:48 UTC 2026
+/workspace/152-publication/attempt-20261205T004848Z-23331
+Filesystem      Size  Used Avail Use% Mounted on
+overlay          32G  6.8G   24G  23% /
+               total        used        free      shared  buff/cache   available
+Mem:            17Gi       733Mi        16Gi       220Ki       270Mi        16Gi
+Swap:             0B          0B          0B
+Threads: 249
+Zombies: 172
+v24.22.3
+Chromium 156.0.8078.79 built on Debian GNU/Linux 13 (trixie)

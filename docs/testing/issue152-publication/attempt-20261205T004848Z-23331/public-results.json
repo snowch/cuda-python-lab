@@ -1,0 +1,2228 @@
+{
+  "id": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e",
+  "expectedCommit": "ff5fdab3916e18cf379e71f1fc8e6927a9acd97a",
+  "events": [
+    {
+      "time": "2026-12-05T00:49:12.594Z",
+      "type": "browser",
+      "version": "156.0.8078.79",
+      "id": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e",
+      "expectedCommit": "ff5fdab3916e18cf379e71f1fc8e6927a9acd97a",
+      "candidateMatchingAssets": 249,
+      "priorRuntimeUnchanged": [
+        "compile_kernel.py",
+        "gpgpu-device.mjs",
+        "run-worker.mjs",
+        "runner_host.py",
+        "runtime/gpgpu-sim-LICENSE.txt",
+        "runtime/gpgpu-sim.mjs",
+        "runtime/gpgpu-sim.wasm",
+        "runtime/llvmlite.zip",
+        "runtime/numba-0.68.1-cp312-cp312-pyodide_2024_0_wasm32.whl",
+        "runtime/numpy-2.0.2-cp312-cp312-pyodide_2024_0_wasm32.whl",
+        "runtime/nvptx.mjs",
+        "runtime/nvptx.wasm",
+        "runtime/pyodide-LICENSE.txt",
+        "runtime/pyodide-lock.json",
+        "runtime/pyodide.asm.js",
+        "runtime/pyodide.asm.wasm",
+        "runtime/pyodide.mjs",
+        "runtime/python_stdlib.zip",
+        "wasm-compiler.mjs",
+        "wasm-numba.py"
+      ]
+    },
+    {
+      "time": "2026-12-05T00:49:14.739Z",
+      "type": "public-layout-sample",
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "theme": "light",
+      "targets": [
+        {
+          "name": "Maximum rises",
+          "width": 123.984375,
+          "height": 44
+        },
+        {
+          "name": "Missing numerator rescale",
+          "width": 197.171875,
+          "height": 44
+        },
+        {
+          "name": "Extreme and masked",
+          "width": 162.71875,
+          "height": 44
+        },
+        {
+          "name": "Model challenge",
+          "width": 131.328125,
+          "height": 44
+        },
+        {
+          "name": "Previous",
+          "width": 81.75,
+          "height": 44
+        },
+        {
+          "name": "Next",
+          "width": 55.78125,
+          "height": 44
+        },
+        {
+          "name": "Reset",
+          "width": 62.1875,
+          "height": 44
+        }
+      ],
+      "slug": "mastery-attention",
+      "modelProvenance": "calculated, separate actual CUDA workbench",
+      "focus": "model"
+    },
+    {
+      "time": "2026-12-05T00:49:14.945Z",
+      "type": "public-layout-sample",
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "theme": "light",
+      "targets": [
+        {
+          "name": "Worked decode",
+          "width": 126.46875,
+          "height": 44
+        },
+        {
+          "name": "Append token",
+          "width": 116.21875,
+          "height": 44
+        },
+        {
+          "name": "Wrong head",
+          "width": 103.5,
+          "height": 44
+        },
+        {
+          "name": "Larger decode",
+          "width": 117.640625,
+          "height": 44
+        },
+        {
+          "name": "GQA append",
+          "width": 106.84375,
+          "height": 44
+        },
+        {
+          "name": "MHA head 3",
+          "width": 103.578125,
+          "height": 44
+        },
+        {
+          "name": "Select head 1",
+          "width": 113.53125,
+          "height": 44
+        },
+        {
+          "name": "Four byte storage",
+          "width": 138.671875,
+          "height": 44
+        },
+        {
+          "name": "Model challenge",
+          "width": 131.328125,
+          "height": 44
+        },
+        {
+          "name": "Previous",
+          "width": 81.75,
+          "height": 44
+        },
+        {
+          "name": "Next",
+          "width": 55.78125,
+          "height": 44
+        },
+        {
+          "name": "Reset",
+          "width": 62.1875,
+          "height": 44
+        }
+      ],
+      "slug": "mastery-kv-cache",
+      "modelProvenance": "calculated, separate actual CUDA workbench",
+      "focus": "workbench"
+    },
+    {
+      "time": "2026-12-05T00:49:16.741Z",
+      "type": "public-layout-sample",
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "theme": "dark",
+      "targets": [
+        {
+          "name": "Maximum rises",
+          "width": 123.984375,
+          "height": 44
+        },
+        {
+          "name": "Missing numerator rescale",
+          "width": 197.171875,
+          "height": 44
+        },
+        {
+          "name": "Extreme and masked",
+          "width": 162.71875,
+          "height": 44
+        },
+        {
+          "name": "Model challenge",
+          "width": 131.328125,
+          "height": 44
+        },
+        {
+          "name": "Previous",
+          "width": 81.75,
+          "height": 44
+        },
+        {
+          "name": "Next",
+          "width": 55.78125,
+          "height": 44
+        },
+        {
+          "name": "Reset",
+          "width": 62.1875,
+          "height": 44
+        }
+      ],
+      "slug": "mastery-attention",
+      "modelProvenance": "calculated, separate actual CUDA workbench",
+      "focus": "workbench"
+    },
+    {
+      "time": "2026-12-05T00:49:16.944Z",
+      "type": "public-layout-sample",
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "theme": "dark",
+      "targets": [
+        {
+          "name": "Worked decode",
+          "width": 126.46875,
+          "height": 44
+        },
+        {
+          "name": "Append token",
+          "width": 116.21875,
+          "height": 44
+        },
+        {
+          "name": "Wrong head",
+          "width": 103.5,
+          "height": 44
+        },
+        {
+          "name": "Larger decode",
+          "width": 117.640625,
+          "height": 44
+        },
+        {
+          "name": "GQA append",
+          "width": 106.84375,
+          "height": 44
+        },
+        {
+          "name": "MHA head 3",
+          "width": 103.578125,
+          "height": 44
+        },
+        {
+          "name": "Select head 1",
+          "width": 113.53125,
+          "height": 44
+        },
+        {
+          "name": "Four byte storage",
+          "width": 138.671875,
+          "height": 44
+        },
+        {
+          "name": "Model challenge",
+          "width": 131.328125,
+          "height": 44
+        },
+        {
+          "name": "Previous",
+          "width": 81.75,
+          "height": 44
+        },
+        {
+          "name": "Next",
+          "width": 55.78125,
+          "height": 44
+        },
+        {
+          "name": "Reset",
+          "width": 62.1875,
+          "height": 44
+        }
+      ],
+      "slug": "mastery-kv-cache",
+      "modelProvenance": "calculated, separate actual CUDA workbench",
+      "focus": "model"
+    },
+    {
+      "time": "2026-12-05T00:49:18.676Z",
+      "type": "public-layout-sample",
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "theme": "light",
+      "targets": [
+        {
+          "name": "Maximum rises",
+          "width": 123.984375,
+          "height": 44
+        },
+        {
+          "name": "Missing numerator rescale",
+          "width": 197.171875,
+          "height": 44
+        },
+        {
+          "name": "Extreme and masked",
+          "width": 162.71875,
+          "height": 44
+        },
+        {
+          "name": "Model challenge",
+          "width": 131.328125,
+          "height": 44
+        },
+        {
+          "name": "Previous",
+          "width": 81.75,
+          "height": 44
+        },
+        {
+          "name": "Next",
+          "width": 55.78125,
+          "height": 44
+        },
+        {
+          "name": "Reset",
+          "width": 62.1875,
+          "height": 44
+        }
+      ],
+      "slug": "mastery-attention",
+      "modelProvenance": "calculated, separate actual CUDA workbench",
+      "focus": "model"
+    },
+    {
+      "time": "2026-12-05T00:49:18.882Z",
+      "type": "public-layout-sample",
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "theme": "light",
+      "targets": [
+        {
+          "name": "Worked decode",
+          "width": 126.46875,
+          "height": 44
+        },
+        {
+          "name": "Append token",
+          "width": 116.21875,
+          "height": 44
+        },
+        {
+          "name": "Wrong head",
+          "width": 103.5,
+          "height": 44
+        },
+        {
+          "name": "Larger decode",
+          "width": 117.640625,
+          "height": 44
+        },
+        {
+          "name": "GQA append",
+          "width": 106.84375,
+          "height": 44
+        },
+        {
+          "name": "MHA head 3",
+          "width": 103.578125,
+          "height": 44
+        },
+        {
+          "name": "Select head 1",
+          "width": 113.53125,
+          "height": 44
+        },
+        {
+          "name": "Four byte storage",
+          "width": 138.671875,
+          "height": 44
+        },
+        {
+          "name": "Model challenge",
+          "width": 131.328125,
+          "height": 44
+        },
+        {
+          "name": "Previous",
+          "width": 81.75,
+          "height": 44
+        },
+        {
+          "name": "Next",
+          "width": 55.78125,
+          "height": 44
+        },
+        {
+          "name": "Reset",
+          "width": 62.1875,
+          "height": 44
+        }
+      ],
+      "slug": "mastery-kv-cache",
+      "modelProvenance": "calculated, separate actual CUDA workbench",
+      "focus": "workbench"
+    },
+    {
+      "time": "2026-12-05T00:49:20.558Z",
+      "type": "public-layout-sample",
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "theme": "dark",
+      "targets": [
+        {
+          "name": "Maximum rises",
+          "width": 123.984375,
+          "height": 44
+        },
+        {
+          "name": "Missing numerator rescale",
+          "width": 197.171875,
+          "height": 44
+        },
+        {
+          "name": "Extreme and masked",
+          "width": 162.71875,
+          "height": 44
+        },
+        {
+          "name": "Model challenge",
+          "width": 131.328125,
+          "height": 44
+        },
+        {
+          "name": "Previous",
+          "width": 81.75,
+          "height": 44
+        },
+        {
+          "name": "Next",
+          "width": 55.78125,
+          "height": 44
+        },
+        {
+          "name": "Reset",
+          "width": 62.1875,
+          "height": 44
+        }
+      ],
+      "slug": "mastery-attention",
+      "modelProvenance": "calculated, separate actual CUDA workbench",
+      "focus": "workbench"
+    },
+    {
+      "time": "2026-12-05T00:49:20.722Z",
+      "type": "public-layout-sample",
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "theme": "dark",
+      "targets": [
+        {
+          "name": "Worked decode",
+          "width": 126.46875,
+          "height": 44
+        },
+        {
+          "name": "Append token",
+          "width": 116.21875,
+          "height": 44
+        },
+        {
+          "name": "Wrong head",
+          "width": 103.5,
+          "height": 44
+        },
+        {
+          "name": "Larger decode",
+          "width": 117.640625,
+          "height": 44
+        },
+        {
+          "name": "GQA append",
+          "width": 106.84375,
+          "height": 44
+        },
+        {
+          "name": "MHA head 3",
+          "width": 103.578125,
+          "height": 44
+        },
+        {
+          "name": "Select head 1",
+          "width": 113.53125,
+          "height": 44
+        },
+        {
+          "name": "Four byte storage",
+          "width": 138.671875,
+          "height": 44
+        },
+        {
+          "name": "Model challenge",
+          "width": 131.328125,
+          "height": 44
+        },
+        {
+          "name": "Previous",
+          "width": 81.75,
+          "height": 44
+        },
+        {
+          "name": "Next",
+          "width": 55.78125,
+          "height": 44
+        },
+        {
+          "name": "Reset",
+          "width": 62.1875,
+          "height": 44
+        }
+      ],
+      "slug": "mastery-kv-cache",
+      "modelProvenance": "calculated, separate actual CUDA workbench",
+      "focus": "model"
+    },
+    {
+      "time": "2026-12-05T00:49:22.483Z",
+      "type": "public-layout-sample",
+      "innerWidth": 820,
+      "scrollWidth": 820,
+      "theme": "light",
+      "targets": [
+        {
+          "name": "Maximum rises",
+          "width": 123.984375,
+          "height": 44
+        },
+        {
+          "name": "Missing numerator rescale",
+          "width": 197.171875,
+          "height": 44
+        },
+        {
+          "name": "Extreme and masked",
+          "width": 162.71875,
+          "height": 44
+        },
+        {
+          "name": "Model challenge",
+          "width": 131.328125,
+          "height": 44
+        },
+        {
+          "name": "Previous",
+          "width": 81.75,
+          "height": 44
+        },
+        {
+          "name": "Next",
+          "width": 55.78125,
+          "height": 44
+        },
+        {
+          "name": "Reset",
+          "width": 62.1875,
+          "height": 44
+        }
+      ],
+      "slug": "mastery-attention",
+      "modelProvenance": "calculated, separate actual CUDA workbench",
+      "focus": "model"
+    },
+    {
+      "time": "2026-12-05T00:49:22.697Z",
+      "type": "public-layout-sample",
+      "innerWidth": 820,
+      "scrollWidth": 820,
+      "theme": "light",
+      "targets": [
+        {
+          "name": "Worked decode",
+          "width": 126.46875,
+          "height": 44
+        },
+        {
+          "name": "Append token",
+          "width": 116.21875,
+          "height": 44
+        },
+        {
+          "name": "Wrong head",
+          "width": 103.5,
+          "height": 44
+        },
+        {
+          "name": "Larger decode",
+          "width": 117.640625,
+          "height": 44
+        },
+        {
+          "name": "GQA append",
+          "width": 106.84375,
+          "height": 44
+        },
+        {
+          "name": "MHA head 3",
+          "width": 103.578125,
+          "height": 44
+        },
+        {
+          "name": "Select head 1",
+          "width": 113.53125,
+          "height": 44
+        },
+        {
+          "name": "Four byte storage",
+          "width": 138.671875,
+          "height": 44
+        },
+        {
+          "name": "Model challenge",
+          "width": 131.328125,
+          "height": 44
+        },
+        {
+          "name": "Previous",
+          "width": 81.75,
+          "height": 44
+        },
+        {
+          "name": "Next",
+          "width": 55.78125,
+          "height": 44
+        },
+        {
+          "name": "Reset",
+          "width": 62.1875,
+          "height": 44
+        }
+      ],
+      "slug": "mastery-kv-cache",
+      "modelProvenance": "calculated, separate actual CUDA workbench",
+      "focus": "workbench"
+    },
+    {
+      "time": "2026-12-05T00:49:24.534Z",
+      "type": "public-layout-sample",
+      "innerWidth": 820,
+      "scrollWidth": 820,
+      "theme": "dark",
+      "targets": [
+        {
+          "name": "Maximum rises",
+          "width": 123.984375,
+          "height": 44
+        },
+        {
+          "name": "Missing numerator rescale",
+          "width": 197.171875,
+          "height": 44
+        },
+        {
+          "name": "Extreme and masked",
+          "width": 162.71875,
+          "height": 44
+        },
+        {
+          "name": "Model challenge",
+          "width": 131.328125,
+          "height": 44
+        },
+        {
+          "name": "Previous",
+          "width": 81.75,
+          "height": 44
+        },
+        {
+          "name": "Next",
+          "width": 55.78125,
+          "height": 44
+        },
+        {
+          "name": "Reset",
+          "width": 62.1875,
+          "height": 44
+        }
+      ],
+      "slug": "mastery-attention",
+      "modelProvenance": "calculated, separate actual CUDA workbench",
+      "focus": "workbench"
+    },
+    {
+      "time": "2026-12-05T00:49:24.758Z",
+      "type": "public-layout-sample",
+      "innerWidth": 820,
+      "scrollWidth": 820,
+      "theme": "dark",
+      "targets": [
+        {
+          "name": "Worked decode",
+          "width": 126.46875,
+          "height": 44
+        },
+        {
+          "name": "Append token",
+          "width": 116.21875,
+          "height": 44
+        },
+        {
+          "name": "Wrong head",
+          "width": 103.5,
+          "height": 44
+        },
+        {
+          "name": "Larger decode",
+          "width": 117.640625,
+          "height": 44
+        },
+        {
+          "name": "GQA append",
+          "width": 106.84375,
+          "height": 44
+        },
+        {
+          "name": "MHA head 3",
+          "width": 103.578125,
+          "height": 44
+        },
+        {
+          "name": "Select head 1",
+          "width": 113.53125,
+          "height": 44
+        },
+        {
+          "name": "Four byte storage",
+          "width": 138.671875,
+          "height": 44
+        },
+        {
+          "name": "Model challenge",
+          "width": 131.328125,
+          "height": 44
+        },
+        {
+          "name": "Previous",
+          "width": 81.75,
+          "height": 44
+        },
+        {
+          "name": "Next",
+          "width": 55.78125,
+          "height": 44
+        },
+        {
+          "name": "Reset",
+          "width": 62.1875,
+          "height": 44
+        }
+      ],
+      "slug": "mastery-kv-cache",
+      "modelProvenance": "calculated, separate actual CUDA workbench",
+      "focus": "model"
+    },
+    {
+      "time": "2026-12-05T00:49:26.568Z",
+      "type": "public-layout-sample",
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "theme": "light",
+      "targets": [
+        {
+          "name": "Maximum rises",
+          "width": 123.984375,
+          "height": 44
+        },
+        {
+          "name": "Missing numerator rescale",
+          "width": 197.171875,
+          "height": 44
+        },
+        {
+          "name": "Extreme and masked",
+          "width": 162.71875,
+          "height": 44
+        },
+        {
+          "name": "Model challenge",
+          "width": 131.328125,
+          "height": 44
+        },
+        {
+          "name": "Previous",
+          "width": 81.75,
+          "height": 44
+        },
+        {
+          "name": "Next",
+          "width": 55.78125,
+          "height": 44
+        },
+        {
+          "name": "Reset",
+          "width": 62.1875,
+          "height": 44
+        }
+      ],
+      "slug": "mastery-attention",
+      "modelProvenance": "calculated, separate actual CUDA workbench",
+      "focus": "model"
+    },
+    {
+      "time": "2026-12-05T00:49:26.771Z",
+      "type": "public-layout-sample",
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "theme": "light",
+      "targets": [
+        {
+          "name": "Worked decode",
+          "width": 126.46875,
+          "height": 44
+        },
+        {
+          "name": "Append token",
+          "width": 116.21875,
+          "height": 44
+        },
+        {
+          "name": "Wrong head",
+          "width": 103.5,
+          "height": 44
+        },
+        {
+          "name": "Larger decode",
+          "width": 117.640625,
+          "height": 44
+        },
+        {
+          "name": "GQA append",
+          "width": 106.84375,
+          "height": 44
+        },
+        {
+          "name": "MHA head 3",
+          "width": 103.578125,
+          "height": 44
+        },
+        {
+          "name": "Select head 1",
+          "width": 113.53125,
+          "height": 44
+        },
+        {
+          "name": "Four byte storage",
+          "width": 138.671875,
+          "height": 44
+        },
+        {
+          "name": "Model challenge",
+          "width": 131.328125,
+          "height": 44
+        },
+        {
+          "name": "Previous",
+          "width": 81.75,
+          "height": 44
+        },
+        {
+          "name": "Next",
+          "width": 55.78125,
+          "height": 44
+        },
+        {
+          "name": "Reset",
+          "width": 62.1875,
+          "height": 44
+        }
+      ],
+      "slug": "mastery-kv-cache",
+      "modelProvenance": "calculated, separate actual CUDA workbench",
+      "focus": "workbench"
+    },
+    {
+      "time": "2026-12-05T00:49:28.526Z",
+      "type": "public-layout-sample",
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "theme": "dark",
+      "targets": [
+        {
+          "name": "Maximum rises",
+          "width": 123.984375,
+          "height": 44
+        },
+        {
+          "name": "Missing numerator rescale",
+          "width": 197.171875,
+          "height": 44
+        },
+        {
+          "name": "Extreme and masked",
+          "width": 162.71875,
+          "height": 44
+        },
+        {
+          "name": "Model challenge",
+          "width": 131.328125,
+          "height": 44
+        },
+        {
+          "name": "Previous",
+          "width": 81.75,
+          "height": 44
+        },
+        {
+          "name": "Next",
+          "width": 55.78125,
+          "height": 44
+        },
+        {
+          "name": "Reset",
+          "width": 62.1875,
+          "height": 44
+        }
+      ],
+      "slug": "mastery-attention",
+      "modelProvenance": "calculated, separate actual CUDA workbench",
+      "focus": "workbench"
+    },
+    {
+      "time": "2026-12-05T00:49:28.784Z",
+      "type": "public-layout-sample",
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "theme": "dark",
+      "targets": [
+        {
+          "name": "Worked decode",
+          "width": 126.46875,
+          "height": 44
+        },
+        {
+          "name": "Append token",
+          "width": 116.21875,
+          "height": 44
+        },
+        {
+          "name": "Wrong head",
+          "width": 103.5,
+          "height": 44
+        },
+        {
+          "name": "Larger decode",
+          "width": 117.640625,
+          "height": 44
+        },
+        {
+          "name": "GQA append",
+          "width": 106.84375,
+          "height": 44
+        },
+        {
+          "name": "MHA head 3",
+          "width": 103.578125,
+          "height": 44
+        },
+        {
+          "name": "Select head 1",
+          "width": 113.53125,
+          "height": 44
+        },
+        {
+          "name": "Four byte storage",
+          "width": 138.671875,
+          "height": 44
+        },
+        {
+          "name": "Model challenge",
+          "width": 131.328125,
+          "height": 44
+        },
+        {
+          "name": "Previous",
+          "width": 81.75,
+          "height": 44
+        },
+        {
+          "name": "Next",
+          "width": 55.78125,
+          "height": 44
+        },
+        {
+          "name": "Reset",
+          "width": 62.1875,
+          "height": 44
+        }
+      ],
+      "slug": "mastery-kv-cache",
+      "modelProvenance": "calculated, separate actual CUDA workbench",
+      "focus": "model"
+    },
+    {
+      "time": "2026-12-05T00:49:30.553Z",
+      "type": "online-route",
+      "slug": "first-value",
+      "title": "Write your first GPU value",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:30.616Z",
+      "type": "online-route",
+      "slug": "vector-add",
+      "title": "One thread, one element",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:30.669Z",
+      "type": "online-route",
+      "slug": "grid-stride",
+      "title": "Let each thread do more work",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:30.744Z",
+      "type": "online-route",
+      "slug": "transfers",
+      "title": "Count bytes moved between host and GPU",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:30.835Z",
+      "type": "online-route",
+      "slug": "coalescing",
+      "title": "See how threads group memory accesses",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:30.914Z",
+      "type": "online-route",
+      "slug": "divergence",
+      "title": "When threads take different branches",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:30.999Z",
+      "type": "online-route",
+      "slug": "reduction",
+      "title": "Add values across a block",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:31.065Z",
+      "type": "online-route",
+      "slug": "histogram",
+      "title": "Count inputs by category",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:31.143Z",
+      "type": "online-route",
+      "slug": "scan",
+      "title": "Find positions with running totals",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:31.235Z",
+      "type": "online-route",
+      "slug": "tiled-transpose",
+      "title": "Transpose through a shared tile",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:31.327Z",
+      "type": "online-route",
+      "slug": "matmul",
+      "title": "Reuse inputs in matrix multiplication",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:31.424Z",
+      "type": "online-route",
+      "slug": "softmax",
+      "title": "Build a stable softmax",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:31.512Z",
+      "type": "online-route",
+      "slug": "gather",
+      "title": "Read values through an index array",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:31.563Z",
+      "type": "online-route",
+      "slug": "stencil",
+      "title": "Share neighboring values across threads",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:31.610Z",
+      "type": "online-route",
+      "slug": "precision",
+      "title": "See how rounding changes a sum",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:31.651Z",
+      "type": "online-route",
+      "slug": "sync-debug",
+      "title": "Keep edge threads at the barrier",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:31.690Z",
+      "type": "online-route",
+      "slug": "fusion",
+      "title": "Avoid temporary-array reads and writes",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:31.725Z",
+      "type": "online-route",
+      "slug": "mastery-rectangular",
+      "title": "Own a rectangular output cell",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:31.767Z",
+      "type": "online-route",
+      "slug": "mastery-adversarial",
+      "title": "Design a test that exposes a missing write",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:31.808Z",
+      "type": "online-route",
+      "slug": "mastery-volume",
+      "title": "Own a cell in a three-dimensional volume",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:31.844Z",
+      "type": "online-route",
+      "slug": "mastery-scatter",
+      "title": "Sum contributions into destination bins",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:31.881Z",
+      "type": "online-route",
+      "slug": "mastery-block-choice",
+      "title": "Choose a block width and reason about resource limits",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:31.915Z",
+      "type": "online-route",
+      "slug": "mastery-hierarchical-reduction",
+      "title": "Combine partial block sums",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:31.958Z",
+      "type": "online-route",
+      "slug": "mastery-stable-compaction",
+      "title": "Compact kept values in their original order",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:32.004Z",
+      "type": "online-route",
+      "slug": "mastery-warp-eligibility",
+      "title": "What runs while a warp waits?",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:32.040Z",
+      "type": "online-route",
+      "slug": "mastery-cache-reuse",
+      "title": "Why do repeated loads sometimes miss?",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:32.077Z",
+      "type": "online-route",
+      "slug": "mastery-mixed-precision",
+      "title": "What changes when inputs use fewer bits?",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:32.116Z",
+      "type": "online-route",
+      "slug": "mastery-registers",
+      "title": "Why can extra live values limit work?",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:32.149Z",
+      "type": "online-route",
+      "slug": "mastery-primitives",
+      "title": "How can lanes exchange values?",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:32.184Z",
+      "type": "online-route",
+      "slug": "mastery-streams",
+      "title": "When can transfers and kernels overlap?",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:32.209Z",
+      "type": "online-route",
+      "slug": "mastery-benchmark",
+      "title": "How do you measure a fair speedup?",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:32.242Z",
+      "type": "online-route",
+      "slug": "mastery-roofline",
+      "title": "What limits arithmetic throughput?",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:32.288Z",
+      "type": "online-route",
+      "slug": "mastery-mma",
+      "title": "How does a matrix tile accumulate?",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:32.333Z",
+      "type": "online-route",
+      "slug": "mastery-gemm",
+      "title": "Reuse one operand across two GEMM outputs",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:32.375Z",
+      "type": "online-route",
+      "slug": "mastery-attention",
+      "title": "Keep a stable attention numerator across tiles",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:32.419Z",
+      "type": "online-route",
+      "slug": "mastery-kv-cache",
+      "title": "Reuse cached keys and values during decode",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:32.457Z",
+      "type": "online-route",
+      "slug": "mastery-routing",
+      "title": "Route tokens without losing their original order",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:32.493Z",
+      "type": "online-route",
+      "slug": "mastery-instruction-dependencies",
+      "title": "Follow instruction dependencies and issue limits",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:32.532Z",
+      "type": "online-route",
+      "slug": "mastery-atomic-ordering",
+      "title": "Distinguish atomicity from publication",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:32.569Z",
+      "type": "online-route",
+      "slug": "mastery-buffer-lifetimes",
+      "title": "Reuse buffers only after their last consumer",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:32.615Z",
+      "type": "online-route",
+      "slug": "mastery-graph-replay",
+      "title": "Separate graph submission cost from device work",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:32.647Z",
+      "type": "online-route",
+      "slug": "mastery-quantisation",
+      "title": "Quantise storage, then reconstruct",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:32.670Z",
+      "type": "online-route",
+      "slug": "mastery-inference-accounting",
+      "title": "Prefill versus decode: account for work and bytes",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:32.700Z",
+      "type": "online-route",
+      "slug": "mastery-moe-execution",
+      "title": "Mixture of experts: dispatch, capacity and combine",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:32.720Z",
+      "type": "online-route",
+      "slug": "mastery-inference-capstone",
+      "title": "Choose an inference configuration under two constraints",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:32.738Z",
+      "type": "online-route",
+      "slug": "jetson-memory",
+      "title": "Integrated GPU memory: same DRAM, different access",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:32.756Z",
+      "type": "online-route",
+      "slug": "jetson-power",
+      "title": "Power, clocks and sustained throughput",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:32.776Z",
+      "type": "online-route",
+      "slug": "jetson-edge-inference",
+      "title": "Fit a small edge inference pipeline",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:32.794Z",
+      "type": "online-route",
+      "slug": "jetson-capstone",
+      "title": "Embedded engineering capstone: decide and falsify",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:32.817Z",
+      "type": "online-route",
+      "slug": "distributed-partition",
+      "title": "Partition inputs, weights and layers across GPUs",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:32.836Z",
+      "type": "online-route",
+      "slug": "distributed-topology",
+      "title": "Trace a transfer through a topology",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:32.854Z",
+      "type": "online-route",
+      "slug": "distributed-collectives",
+      "title": "Follow chunks through ring all-reduce",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:32.874Z",
+      "type": "online-route",
+      "slug": "distributed-scaling",
+      "title": "Choose a distributed design under constraints",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:49:33.139Z",
+      "type": "public-model-gate",
+      "slug": "mastery-attention",
+      "scope": "This calculated model answer resets on case selection or reload. Your separate program prediction is saved with its starter case.",
+      "wrongAndCorrectSeparateCalculation": true
+    },
+    {
+      "time": "2026-12-05T00:49:42.757Z",
+      "type": "actual-run",
+      "slug": "mastery-attention",
+      "caseId": "worked",
+      "label": "online-worked",
+      "runId": "9c0b4ee2-f16b-4d80-ab86-296395f82eae",
+      "actual": [
+        [
+          7.291158676147461,
+          4.032593250274658,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "shape": [
+        2,
+        3
+      ],
+      "dtype": "float32",
+      "correctReferenceMatch": true,
+      "expectedBranchMatch": true,
+      "sourceSha256": "87984340334759516fa1ee77bbe673f3aca2ae984a0909178ed0d6a5697d347d",
+      "ptxSha256": "0e0f1243806785cae56bf3ca342a50577ef7d48d34a7041ef6c18d1fbdd34c24",
+      "notebookSha256": "446a71ef45017f495a101d768afecdebf3a0beb12c85f6a384c673b1bf679713",
+      "launch": {
+        "ordinal": 1,
+        "kernel": "online",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          8,
+          1,
+          1
+        ],
+        "totalThreads": 8
+      },
+      "verdict": "All output values, shape and dtype match the CPU reference. Observed launch dimensions cover the prescribed input domain; this alone does not establish writes. Reference case matches for this run.",
+      "maxAbsError": 0
+    },
+    {
+      "time": "2026-12-05T00:49:42.975Z",
+      "type": "legacy-divisor-refused",
+      "slug": "mastery-attention",
+      "caseId": "worked",
+      "runStatus": "Program not run. Keep imports, fixed arrays, auxiliary kernels, signature and host. Use the exact bounded guarded body or named guided edit in the practice recipes. Previous output belongs to an earlier run."
+    },
+    {
+      "time": "2026-12-05T00:49:44.322Z",
+      "type": "actual-run",
+      "slug": "mastery-attention",
+      "caseId": "wrong-rescale",
+      "label": "intentional-negative",
+      "runId": "ab6762b9-a103-43f7-803c-c35ac3bbf058",
+      "actual": [
+        [
+          11.813126564025879,
+          3.3751790523529053,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "shape": [
+        2,
+        3
+      ],
+      "dtype": "float32",
+      "correctReferenceMatch": false,
+      "expectedBranchMatch": true,
+      "sourceSha256": "cfc8773a12018ccf5ee1b808bc6b2b4e8bde5a0b686baf4c820eedce77adb9ff",
+      "ptxSha256": "f116d6a97be411c6dbf8d3a85bade4dbac2a6ac8cb608b3f3f660452f023ddbe",
+      "notebookSha256": "b8a75f9dd99dc408c9a5c4d4b24bb1e6f0ec90f581e7b7b402e8eec599e1cfff",
+      "launch": {
+        "ordinal": 1,
+        "kernel": "online",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          8,
+          1,
+          1
+        ],
+        "totalThreads": 8
+      },
+      "verdict": "out values differ from the CPU reference. Observed launch dimensions cover the prescribed input domain; this alone does not establish writes. Inspect the difference before restoring or correcting the program.",
+      "maxAbsError": 0
+    },
+    {
+      "time": "2026-12-05T00:49:45.506Z",
+      "type": "actual-run",
+      "slug": "mastery-attention",
+      "caseId": "held-out",
+      "label": "online-independent",
+      "runId": "8f3d2d42-00f5-40ce-8d58-9475d56156aa",
+      "actual": [
+        [
+          5.126949787139893,
+          0.6594690680503845,
+          0.07310488820075989,
+          1
+        ],
+        [
+          -1.6423912048339844,
+          3.76159405708313,
+          0.35760876536369324,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "shape": [
+        3,
+        4
+      ],
+      "dtype": "float32",
+      "correctReferenceMatch": true,
+      "expectedBranchMatch": true,
+      "sourceSha256": "bec5dcb880e93b8b1a0c3daeae63f0a2fe848b92f0290b9097e0db64102fd0f0",
+      "ptxSha256": "c93498932d261db3a83f16f3daeedf79eff303f5e62422ae92326ae56cb30d0d",
+      "notebookSha256": "90eda9b0822571ff07c20e1822a5bdb43fc8c6f3b5e3770870648919e98fd7f4",
+      "launch": {
+        "ordinal": 1,
+        "kernel": "online",
+        "grid": [
+          2,
+          1,
+          1
+        ],
+        "block": [
+          8,
+          1,
+          1
+        ],
+        "totalThreads": 16
+      },
+      "verdict": "All output values, shape and dtype match the CPU reference. Observed launch dimensions cover the prescribed input domain; this alone does not establish writes. Independent case passed for this exact submission.",
+      "maxAbsError": 5.960464477539063e-8
+    },
+    {
+      "time": "2026-12-05T00:49:46.194Z",
+      "type": "separate-note-persistence",
+      "slug": "mastery-attention",
+      "caseId": "worked",
+      "beforeReload": {
+        "revision": 12,
+        "caseIndex": 0,
+        "note": "Public saved prediction mastery-attention worked"
+      },
+      "afterReload": {
+        "revision": 12,
+        "caseIndex": 0,
+        "note": "Public saved prediction mastery-attention worked"
+      },
+      "modelAnswerTransient": true
+    },
+    {
+      "time": "2026-12-05T00:49:46.455Z",
+      "type": "public-model-gate",
+      "slug": "mastery-kv-cache",
+      "scope": "This calculated model answer resets on case selection or reload. Your separate program prediction is saved with its starter case.",
+      "wrongAndCorrectSeparateCalculation": true
+    },
+    {
+      "time": "2026-12-05T00:49:52.755Z",
+      "type": "actual-run",
+      "slug": "mastery-kv-cache",
+      "caseId": "worked",
+      "label": "online-worked",
+      "runId": "0c346e95-a2ff-4925-9cfa-03331110a75f",
+      "actual": [
+        [
+          0.23840583860874176
+        ],
+        [
+          1
+        ],
+        [
+          5.761594295501709
+        ],
+        [
+          4.238405704498291
+        ]
+      ],
+      "shape": [
+        4,
+        1
+      ],
+      "dtype": "float32",
+      "correctReferenceMatch": true,
+      "expectedBranchMatch": true,
+      "sourceSha256": "9215adefa697cd4e48b18714f4b471006a42afe6c1abc90b1d6058813094626f",
+      "ptxSha256": "45503b629597a900d90fe98095d6a5afbfbc370207a1262a2a55d65456da1a9a",
+      "notebookSha256": "af7f4d30cc7a572a705327d5c133b4edf1b0ad77a13271ad40071936246562cb",
+      "launch": {
+        "ordinal": 1,
+        "kernel": "decode",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          8,
+          1,
+          1
+        ],
+        "totalThreads": 8
+      },
+      "verdict": "All output values, shape and dtype match the CPU reference. Observed launch dimensions cover the prescribed input domain; this alone does not establish writes. Reference case matches for this run.",
+      "maxAbsError": 0
+    },
+    {
+      "time": "2026-12-05T00:49:52.959Z",
+      "type": "legacy-divisor-refused",
+      "slug": "mastery-kv-cache",
+      "caseId": "worked",
+      "runStatus": "Program not run. Keep imports, fixed arrays, auxiliary kernels, signature and host. Use the exact bounded guarded body or named guided edit in the practice recipes. Previous output belongs to an earlier run."
+    },
+    {
+      "time": "2026-12-05T00:49:54.322Z",
+      "type": "actual-run",
+      "slug": "mastery-kv-cache",
+      "caseId": "wrong-head",
+      "label": "intentional-negative",
+      "runId": "09e1411f-8feb-43d0-b4d3-f964d7f44173",
+      "actual": [
+        [
+          0.23840583860874176
+        ],
+        [
+          5
+        ],
+        [
+          1.7615941762924194
+        ],
+        [
+          4.238405704498291
+        ]
+      ],
+      "shape": [
+        4,
+        1
+      ],
+      "dtype": "float32",
+      "correctReferenceMatch": false,
+      "expectedBranchMatch": true,
+      "sourceSha256": "cfa170c4b779bdb46e92a71466aa76bf1921835b9448d9adb82aba4614dc4896",
+      "ptxSha256": "14fb5740b3a3c1e8d6783a40b2f1886378e8d2f97e62dce84b891a09f76e6d81",
+      "notebookSha256": "94f6032d04cbc8a14d325644b3a500c38b600729a4c855ec893e6597eef816f0",
+      "launch": {
+        "ordinal": 1,
+        "kernel": "decode",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          8,
+          1,
+          1
+        ],
+        "totalThreads": 8
+      },
+      "verdict": "out values differ from the CPU reference. Observed launch dimensions cover the prescribed input domain; this alone does not establish writes. Inspect the difference before restoring or correcting the program.",
+      "maxAbsError": 0
+    },
+    {
+      "time": "2026-12-05T00:49:55.756Z",
+      "type": "actual-run",
+      "slug": "mastery-kv-cache",
+      "caseId": "held-out",
+      "label": "online-independent",
+      "runId": "03ffa5d0-170f-4bc9-90e1-7bde4d3fe643",
+      "actual": [
+        [
+          1.6921271085739136,
+          0.6921271085739136,
+          -0.3078728914260864,
+          -1.3078728914260864
+        ],
+        [
+          2,
+          1,
+          0,
+          -1
+        ],
+        [
+          5.569899082183838,
+          4.569899082183838,
+          3.569899082183838,
+          2.569899082183838
+        ],
+        [
+          6.430100917816162,
+          5.430100917816162,
+          4.430100917816162,
+          3.430100917816162
+        ],
+        [
+          10,
+          9,
+          8,
+          7
+        ],
+        [
+          10.307872772216797,
+          9.307872772216797,
+          8.307872772216797,
+          7.307872772216797
+        ]
+      ],
+      "shape": [
+        6,
+        4
+      ],
+      "dtype": "float32",
+      "correctReferenceMatch": true,
+      "expectedBranchMatch": true,
+      "sourceSha256": "5b4a871874fa897c8814bc032dfa81d39cf1439e4bb9c9ca043bfe823b660c37",
+      "ptxSha256": "e01162887d64b2749da6ad90203c9fa724dc98931c8f88b9b0ff1212dcef6440",
+      "notebookSha256": "f64e53980960d881262a74a3d6f25d9c8522bd8a1835b350eaa319730a9448e1",
+      "launch": {
+        "ordinal": 1,
+        "kernel": "decode",
+        "grid": [
+          3,
+          1,
+          1
+        ],
+        "block": [
+          8,
+          1,
+          1
+        ],
+        "totalThreads": 24
+      },
+      "verdict": "All output values, shape and dtype match the CPU reference. Observed launch dimensions cover the prescribed input domain; this alone does not establish writes. Independent case passed for this exact submission.",
+      "maxAbsError": 2.9802322387695312e-8
+    },
+    {
+      "time": "2026-12-05T00:49:56.336Z",
+      "type": "separate-note-persistence",
+      "slug": "mastery-kv-cache",
+      "caseId": "worked",
+      "beforeReload": {
+        "revision": 24,
+        "caseIndex": 0,
+        "note": "Public saved prediction mastery-kv-cache worked"
+      },
+      "afterReload": {
+        "revision": 24,
+        "caseIndex": 0,
+        "note": "Public saved prediction mastery-kv-cache worked"
+      },
+      "modelAnswerTransient": true
+    },
+    {
+      "time": "2026-12-05T00:50:01.679Z",
+      "type": "offline-route",
+      "slug": "first-value",
+      "title": "Write your first GPU value",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:02.173Z",
+      "type": "offline-route",
+      "slug": "vector-add",
+      "title": "One thread, one element",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:02.680Z",
+      "type": "offline-route",
+      "slug": "grid-stride",
+      "title": "Let each thread do more work",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:03.175Z",
+      "type": "offline-route",
+      "slug": "transfers",
+      "title": "Count bytes moved between host and GPU",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:03.563Z",
+      "type": "offline-route",
+      "slug": "coalescing",
+      "title": "See how threads group memory accesses",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:04.041Z",
+      "type": "offline-route",
+      "slug": "divergence",
+      "title": "When threads take different branches",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:04.594Z",
+      "type": "offline-route",
+      "slug": "reduction",
+      "title": "Add values across a block",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:05.137Z",
+      "type": "offline-route",
+      "slug": "histogram",
+      "title": "Count inputs by category",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:05.575Z",
+      "type": "offline-route",
+      "slug": "scan",
+      "title": "Find positions with running totals",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:06.034Z",
+      "type": "offline-route",
+      "slug": "tiled-transpose",
+      "title": "Transpose through a shared tile",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:06.495Z",
+      "type": "offline-route",
+      "slug": "matmul",
+      "title": "Reuse inputs in matrix multiplication",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:06.984Z",
+      "type": "offline-route",
+      "slug": "softmax",
+      "title": "Build a stable softmax",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:07.406Z",
+      "type": "offline-route",
+      "slug": "gather",
+      "title": "Read values through an index array",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:07.866Z",
+      "type": "offline-route",
+      "slug": "stencil",
+      "title": "Share neighboring values across threads",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:08.301Z",
+      "type": "offline-route",
+      "slug": "precision",
+      "title": "See how rounding changes a sum",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:08.810Z",
+      "type": "offline-route",
+      "slug": "sync-debug",
+      "title": "Keep edge threads at the barrier",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:09.332Z",
+      "type": "offline-route",
+      "slug": "fusion",
+      "title": "Avoid temporary-array reads and writes",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:09.837Z",
+      "type": "offline-route",
+      "slug": "mastery-rectangular",
+      "title": "Own a rectangular output cell",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:10.392Z",
+      "type": "offline-route",
+      "slug": "mastery-adversarial",
+      "title": "Design a test that exposes a missing write",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:11.017Z",
+      "type": "offline-route",
+      "slug": "mastery-volume",
+      "title": "Own a cell in a three-dimensional volume",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:11.463Z",
+      "type": "offline-route",
+      "slug": "mastery-scatter",
+      "title": "Sum contributions into destination bins",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:11.906Z",
+      "type": "offline-route",
+      "slug": "mastery-block-choice",
+      "title": "Choose a block width and reason about resource limits",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:12.383Z",
+      "type": "offline-route",
+      "slug": "mastery-hierarchical-reduction",
+      "title": "Combine partial block sums",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:12.882Z",
+      "type": "offline-route",
+      "slug": "mastery-stable-compaction",
+      "title": "Compact kept values in their original order",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:13.354Z",
+      "type": "offline-route",
+      "slug": "mastery-warp-eligibility",
+      "title": "What runs while a warp waits?",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:13.824Z",
+      "type": "offline-route",
+      "slug": "mastery-cache-reuse",
+      "title": "Why do repeated loads sometimes miss?",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:14.317Z",
+      "type": "offline-route",
+      "slug": "mastery-mixed-precision",
+      "title": "What changes when inputs use fewer bits?",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:14.788Z",
+      "type": "offline-route",
+      "slug": "mastery-registers",
+      "title": "Why can extra live values limit work?",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:15.294Z",
+      "type": "offline-route",
+      "slug": "mastery-primitives",
+      "title": "How can lanes exchange values?",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:15.735Z",
+      "type": "offline-route",
+      "slug": "mastery-streams",
+      "title": "When can transfers and kernels overlap?",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:16.110Z",
+      "type": "offline-route",
+      "slug": "mastery-benchmark",
+      "title": "How do you measure a fair speedup?",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:16.579Z",
+      "type": "offline-route",
+      "slug": "mastery-roofline",
+      "title": "What limits arithmetic throughput?",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:17.050Z",
+      "type": "offline-route",
+      "slug": "mastery-mma",
+      "title": "How does a matrix tile accumulate?",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:17.508Z",
+      "type": "offline-route",
+      "slug": "mastery-gemm",
+      "title": "Reuse one operand across two GEMM outputs",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:17.974Z",
+      "type": "offline-route",
+      "slug": "mastery-attention",
+      "title": "Keep a stable attention numerator across tiles",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:18.445Z",
+      "type": "offline-route",
+      "slug": "mastery-kv-cache",
+      "title": "Reuse cached keys and values during decode",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:18.928Z",
+      "type": "offline-route",
+      "slug": "mastery-routing",
+      "title": "Route tokens without losing their original order",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:19.381Z",
+      "type": "offline-route",
+      "slug": "mastery-instruction-dependencies",
+      "title": "Follow instruction dependencies and issue limits",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:19.747Z",
+      "type": "offline-route",
+      "slug": "mastery-atomic-ordering",
+      "title": "Distinguish atomicity from publication",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:20.233Z",
+      "type": "offline-route",
+      "slug": "mastery-buffer-lifetimes",
+      "title": "Reuse buffers only after their last consumer",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:20.572Z",
+      "type": "offline-route",
+      "slug": "mastery-graph-replay",
+      "title": "Separate graph submission cost from device work",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:21.138Z",
+      "type": "offline-route",
+      "slug": "mastery-quantisation",
+      "title": "Quantise storage, then reconstruct",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:21.492Z",
+      "type": "offline-route",
+      "slug": "mastery-inference-accounting",
+      "title": "Prefill versus decode: account for work and bytes",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:22.041Z",
+      "type": "offline-route",
+      "slug": "mastery-moe-execution",
+      "title": "Mixture of experts: dispatch, capacity and combine",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:22.411Z",
+      "type": "offline-route",
+      "slug": "mastery-inference-capstone",
+      "title": "Choose an inference configuration under two constraints",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:22.766Z",
+      "type": "offline-route",
+      "slug": "jetson-memory",
+      "title": "Integrated GPU memory: same DRAM, different access",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:23.145Z",
+      "type": "offline-route",
+      "slug": "jetson-power",
+      "title": "Power, clocks and sustained throughput",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:23.508Z",
+      "type": "offline-route",
+      "slug": "jetson-edge-inference",
+      "title": "Fit a small edge inference pipeline",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:23.964Z",
+      "type": "offline-route",
+      "slug": "jetson-capstone",
+      "title": "Embedded engineering capstone: decide and falsify",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:24.308Z",
+      "type": "offline-route",
+      "slug": "distributed-partition",
+      "title": "Partition inputs, weights and layers across GPUs",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:24.702Z",
+      "type": "offline-route",
+      "slug": "distributed-topology",
+      "title": "Trace a transfer through a topology",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:25.182Z",
+      "type": "offline-route",
+      "slug": "distributed-collectives",
+      "title": "Follow chunks through ring all-reduce",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:25.750Z",
+      "type": "offline-route",
+      "slug": "distributed-scaling",
+      "title": "Choose a distributed design under constraints",
+      "release": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e"
+    },
+    {
+      "time": "2026-12-05T00:50:32.438Z",
+      "type": "actual-run",
+      "slug": "mastery-attention",
+      "caseId": "worked",
+      "label": "offline-worked",
+      "runId": "200b335d-8a64-47dc-baec-c4d5cfe4a001",
+      "actual": [
+        [
+          7.291158676147461,
+          4.032593250274658,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "shape": [
+        2,
+        3
+      ],
+      "dtype": "float32",
+      "correctReferenceMatch": true,
+      "expectedBranchMatch": true,
+      "sourceSha256": "87984340334759516fa1ee77bbe673f3aca2ae984a0909178ed0d6a5697d347d",
+      "ptxSha256": "0e0f1243806785cae56bf3ca342a50577ef7d48d34a7041ef6c18d1fbdd34c24",
+      "notebookSha256": "446a71ef45017f495a101d768afecdebf3a0beb12c85f6a384c673b1bf679713",
+      "launch": {
+        "ordinal": 1,
+        "kernel": "online",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          8,
+          1,
+          1
+        ],
+        "totalThreads": 8
+      },
+      "verdict": "All output values, shape and dtype match the CPU reference. Observed launch dimensions cover the prescribed input domain; this alone does not establish writes. Reference case matches for this run.",
+      "maxAbsError": 0
+    },
+    {
+      "time": "2026-12-05T00:50:33.536Z",
+      "type": "actual-run",
+      "slug": "mastery-kv-cache",
+      "caseId": "worked",
+      "label": "offline-worked",
+      "runId": "7e8cad2c-92a7-4852-9be0-16d8cccfe413",
+      "actual": [
+        [
+          0.23840583860874176
+        ],
+        [
+          1
+        ],
+        [
+          5.761594295501709
+        ],
+        [
+          4.238405704498291
+        ]
+      ],
+      "shape": [
+        4,
+        1
+      ],
+      "dtype": "float32",
+      "correctReferenceMatch": true,
+      "expectedBranchMatch": true,
+      "sourceSha256": "9215adefa697cd4e48b18714f4b471006a42afe6c1abc90b1d6058813094626f",
+      "ptxSha256": "ceda8664e3f5e5fce5f4e62843e38b1ed19383f1cbd4b738ac2048b0b76f3df0",
+      "notebookSha256": "af7f4d30cc7a572a705327d5c133b4edf1b0ad77a13271ad40071936246562cb",
+      "launch": {
+        "ordinal": 1,
+        "kernel": "decode",
+        "grid": [
+          1,
+          1,
+          1
+        ],
+        "block": [
+          8,
+          1,
+          1
+        ],
+        "totalThreads": 8
+      },
+      "verdict": "All output values, shape and dtype match the CPU reference. Observed launch dimensions cover the prescribed input domain; this alone does not establish writes. Reference case matches for this run.",
+      "maxAbsError": 0
+    },
+    {
+      "time": "2026-12-05T00:50:33.571Z",
+      "type": "offline-resume",
+      "href": "#lesson/vector-add"
+    },
+    {
+      "time": "2026-12-05T00:50:33.641Z",
+      "type": "PASS",
+      "onlineRoutes": 53,
+      "offlineRoutes": 53,
+      "layoutSamples": 16,
+      "modelIndependentGates": 2,
+      "realRuns": 8,
+      "correct": 6,
+      "intentionalNegative": 2,
+      "errors": [],
+      "badRequests": []
+    }
+  ],
+  "errors": [],
+  "badRequests": []
+}

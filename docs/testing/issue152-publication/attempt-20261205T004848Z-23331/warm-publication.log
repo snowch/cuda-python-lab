@@ -1,0 +1,21 @@
+✖ actual retained #119 release upgrades to exact published #152; all routes and unaffected learner state preserved (35434.222163ms)
+ℹ Browser: 156.0.8078.79
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 36195.158948
+
+✖ failing tests:
+
+test at warm-replay.mjs:8:1
+✖ actual retained #119 release upgrades to exact published #152; all routes and unaffected learner state preserved (35434.222163ms)
+  page.waitForFunction: Timeout 30000ms exceeded.
+      at replaceSource (/workspace/152-publication/attempt-20261205T004848Z-23331/common.mjs:76:13)
+      at async TestContext.<anonymous> (/workspace/152-publication/attempt-20261205T004848Z-23331/warm-replay.mjs:32:3) {
+    name: 'TimeoutError',
+    log: []
+  }

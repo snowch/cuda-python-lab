@@ -1,0 +1,3556 @@
+{
+  "root": "https://snowch.github.io/cuda-python-lab/",
+  "expectedCommit": "ff5fdab3916e18cf379e71f1fc8e6927a9acd97a",
+  "id": "a555b4e43462894f64489afcf1617b29f6fe62b6803328f42d0cd663ec4e110e",
+  "priorId": "e346e9ae9804c838af6b8c5019086084176e8d4992a5e9c5257dfb08521f10eb",
+  "priorCommit": "c27fe3a995ff20ca8b6aabb20259f3914d557bad",
+  "candidateCommit": "200c7a5539a7820b3c8ba6879ee04b9e1422c8ad",
+  "retainedReleases": [
+    "e346e9ae9804c838af6b8c5019086084176e8d4992a5e9c5257dfb08521f10eb",
+    "59901bc16f9d5c14f322ef4ebc4f1deca8fbeaf9e848b7f3509c1aba179c26ab"
+  ],
+  "currentAssets": [
+    {
+      "path": "advanced-atomic.mjs",
+      "bytes": 440,
+      "sha256": "4dfef9619ac5fe58a275e86aca66dc7c0e5de361c3a8218e17e3206cd0f72a92",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "advanced-graphs.mjs",
+      "bytes": 506,
+      "sha256": "723329309bc58c6d6bc657cb2d43136f7734da5b9c0d305dc431c8ff4235ef18",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "advanced-instructions.mjs",
+      "bytes": 1350,
+      "sha256": "906f25c2ecdf790a3c4315b7bc465a38d838e82cb2e5e407c28fbf1137b7f92a",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "advanced-lifetimes.mjs",
+      "bytes": 1268,
+      "sha256": "229ae3d8a90a6dd82084f855562ba21f9b23463b88cd4b0539d5b6abfe8d6712",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "advanced-model.mjs",
+      "bytes": 47,
+      "sha256": "95c056218af7dee923a3db8e4bf04df58b3038dfe2b47bd6e699b2122f51d074",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "advanced-stage/atomic-ordering.mjs",
+      "bytes": 3933,
+      "sha256": "7cbb319d998b7d2034f7461742c8a65a44c883c5fa0b6f8b051fdd43aea768d6",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "advanced-stage/chapters.mjs",
+      "bytes": 9064,
+      "sha256": "1528c48f4c4c24e014b3ba547688be540af7f590d9e591a5885d33f36562dbe3",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "advanced-stage/graphs.mjs",
+      "bytes": 4770,
+      "sha256": "2e9fbf7dd3442dec68a32478737405219be522419fcd72a6338cd883bf0ca7ff",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "advanced-stage/instructions.mjs",
+      "bytes": 5722,
+      "sha256": "7bb722c2ff2c5f7ee86a31eb924dcb67d3a45bc26f48c81dcd3dbafec0035b3f",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "advanced-stage/lifetimes.mjs",
+      "bytes": 8113,
+      "sha256": "6f6b308838969efcc48473d6f68e419ad1b66eadfad12b6b4c593fc3c62cbf09",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "ai-attention.mjs",
+      "bytes": 2638,
+      "sha256": "4b4e99eda86acf36555e6a0974e653b9989c1a45b73505ebde30b7dd943cd9ef",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "ai-gemm.mjs",
+      "bytes": 2137,
+      "sha256": "9fe0e7cea957daf76999a868bd3d348a72f27a4d329e1cbb63a866a765d14bd0",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "ai-kv-cache.mjs",
+      "bytes": 2542,
+      "sha256": "e56030406a7e9bd68693abba4db810ffc167e823987805150ea2ee00666cdaf5",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "ai-mma.mjs",
+      "bytes": 1768,
+      "sha256": "a284d1728828b170bab16df0d8e51ff679953d92b84d3d00e76e1c944637ce6d",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "ai-model.mjs",
+      "bytes": 41,
+      "sha256": "1fc0fd82b4b9b477abd6f0ff3ba5db4afc8de75697f7a8ecd8cb93e25defef73",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "ai-routing.mjs",
+      "bytes": 1922,
+      "sha256": "faa998ac670e216bba3d409f2d2b6e3d32cf0e1519f5304e50ef5895b05b2da8",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "ai-stage/attention.mjs",
+      "bytes": 8220,
+      "sha256": "a8346691341d456853619fe5fab34669876436a1e9ef0df98a98c405a323ebb4",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "ai-stage/chapters.mjs",
+      "bytes": 8422,
+      "sha256": "f373da81cc74b78fb031901422952d0b7fdcfd8c709c60626e6852d483a24859",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "ai-stage/common.mjs",
+      "bytes": 2685,
+      "sha256": "a09e14f5a06a5f81069c48dda80e9485d21dbb669760453fa8a563b783c01662",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "ai-stage/gemm.mjs",
+      "bytes": 4276,
+      "sha256": "8e11bc8f81f731006720e27cc6853ccc76add5da0e89a60083b7b3d75d9db9a9",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "ai-stage/kv-cache.mjs",
+      "bytes": 11747,
+      "sha256": "2dec4be3a2faf1838b5f240130b41548293d64bd8fbbff79b590381310fb6f7a",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "ai-stage/mma.mjs",
+      "bytes": 4180,
+      "sha256": "fe527921d5441531b601edfafc34420ace519f31c049d8db4a5a8901ba4dc97a",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "ai-stage/routing.mjs",
+      "bytes": 5555,
+      "sha256": "eb92384048787bdae5259d59e8f8458b57ca851bbb0815f950e5b0eef305bf99",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "app-status.css",
+      "bytes": 6324,
+      "sha256": "f7cb1f9dc5b33bda9f4cdb48464fb3d23921838cfe9a3f79a0f03b63d2925386",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "app.mjs",
+      "bytes": 74596,
+      "sha256": "33019832ba5f92cc29eeda0d0ca07556a32b7e3d7069ac196653bb36734e68ef",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "architecture-cache.mjs",
+      "bytes": 3061,
+      "sha256": "89b9134ed8f3ab919d7e822fe5256ba2d4f03d5ea472d3ac40956363fc950420",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "architecture-mixed.mjs",
+      "bytes": 3335,
+      "sha256": "fbbd92caf1a842cc6afc887bcd083610d864e3fbf5c3174b1f65348eca58d56b",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "architecture-model.mjs",
+      "bytes": 4209,
+      "sha256": "2ce4deae4bcd0531c5e554b90669c4756b420c0ebdde3ce8db83ddb53bd22770",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "architecture-warp.mjs",
+      "bytes": 3171,
+      "sha256": "40838545719eb21284d02287ff2771ed854ccc80eb3f8975e0831d37f555c337",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "benchmark.mjs",
+      "bytes": 4167,
+      "sha256": "b0336b842782b5bf724e9d56082d774a044c13b4766b7b96092e21b57e58159c",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "browser-runner.mjs",
+      "bytes": 4397,
+      "sha256": "bad474a06e655a963a7a0a72361e043c9ffdc910c573cd4c3d214aa9553b3b75",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "cache.mjs",
+      "bytes": 4651,
+      "sha256": "1c8c33566cbcd43c98f7b753455c045e7f6aea93f7a868f9b38959597f9cde0f",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "coalescing-model.mjs",
+      "bytes": 3431,
+      "sha256": "117adcde5f92ce93127782b1c190b4f470b4b27c715b05b41d7878a937f484f3",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "coalescing.mjs",
+      "bytes": 16896,
+      "sha256": "5d5ffebe228fc0847d61b3a44523b8a65651deda21b334c90f2c5ac6b3eb5b5e",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "code-runner-host.mjs",
+      "bytes": 12677,
+      "sha256": "b7ecd0da380e7ac4d5fc6b2b104c56ce1cb1cbf8cd8e3cf7ee8e32a601ce5747",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "code-runner-settings.mjs",
+      "bytes": 569,
+      "sha256": "78a5245ff6e31f4bce3cfa851bfaa9bcbd2d637432668eb29e1a925cdbbddebf",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "code-runner.css",
+      "bytes": 2122,
+      "sha256": "0ede553128771602a3d00de37cd5588073ba5cde5fab33163a226e3c382e8ef0",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "code-runner.mjs",
+      "bytes": 6922,
+      "sha256": "9e1b2059e4a8620579d443b046c57598ff0386f94e572b2d9b19beba1f63d1c2",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "compile_kernel.py",
+      "bytes": 8167,
+      "sha256": "b9d5904d85528c42b85c016fbd0775c203f5e0175f6221d51a2f2e816d9017ec",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "compiler-lab.mjs",
+      "bytes": 8005,
+      "sha256": "51e76cfe949315ba488e615e4c447de271890bcc172a5cef2cd42009d295bbd6",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "course-structure.mjs",
+      "bytes": 2483,
+      "sha256": "d46cad7556a546718829eafff8cf66675b1b69308fcd825a16b09c70c6387fb5",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "course.mjs",
+      "bytes": 43250,
+      "sha256": "90cc5e5f01ec26835eaef585cf61365771564e06a757ba7eacec3583c194978e",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "cuda-inspector.mjs",
+      "bytes": 12240,
+      "sha256": "602868a2b6e63d576d8105a6e7fec50602afaa2ebb6956de5081cb1ef7bbbd31",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "diagrams.mjs",
+      "bytes": 7335,
+      "sha256": "8a8fe6859586310309782c9b2ef62f19e9aeab9e65b208039391afa6d8ef6c55",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "distributed-collectives.mjs",
+      "bytes": 106,
+      "sha256": "cfa42cc6d5cc3fe00e0461869c2e775529d68129e12e230aac188a3fc3f0cbe4",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "distributed-model.mjs",
+      "bytes": 50,
+      "sha256": "1678eeb79a27b4d10c1c6f063fa793ffccbbb6a0e8fabd24b4610f4f72c6d8a6",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "distributed-partition.mjs",
+      "bytes": 101,
+      "sha256": "dbefa3398dc3cae1c3f97f3b2fe396037b1d2548cb2c86e7d5bb6b4d5ee02ba8",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "distributed-scaling.mjs",
+      "bytes": 107,
+      "sha256": "06c33a9d53c183319dd25c4066d001c3a874814ad919b7bc379a243ed5b182cc",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "distributed-stage/chapters.mjs",
+      "bytes": 8197,
+      "sha256": "5be8e4e6bfa1552c5a87d567b4e34a62a6b6303409a51c66968d9a967660a612",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "distributed-stage/collectives.mjs",
+      "bytes": 5551,
+      "sha256": "54671815900e9dd4ce277418ce58d55dee53c9f2e5e8ed5c83b5ae5f8293c74e",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "distributed-stage/numeric-answer.mjs",
+      "bytes": 1441,
+      "sha256": "9ba3817deedd9c3a27503c279ce283a652c15f3f6d6026442ad1b6751135cf11",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "distributed-stage/partition.mjs",
+      "bytes": 7857,
+      "sha256": "374d94e34cbd7ebf9110a33f0e5ebc002795c0e3e21e5c090f597b4a37c2da14",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "distributed-stage/scaling.mjs",
+      "bytes": 6708,
+      "sha256": "47957676a8533f4dce77eeba8f4b3b0dc132e05ba23e44030356cf21113d4d50",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "distributed-stage/topology.mjs",
+      "bytes": 3753,
+      "sha256": "b3849823fc666c13625e4cce0657e32918028778e36d692ca7a4ae830ef9cf83",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "distributed-topology.mjs",
+      "bytes": 113,
+      "sha256": "1e332634fc6f34e38cf09ba523516ae3fa5afbf2a821fa884d29de5d2f783892",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "divergence-model.mjs",
+      "bytes": 1679,
+      "sha256": "e4c15ab9200e57d3a031d2249b258cebbd4b7068e1914cc26e0071c6f942c544",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "divergence.mjs",
+      "bytes": 12530,
+      "sha256": "cf3ea84c6ec717dc18b189babf77ce003663d1871cf82cd6b0254f9e80a42b9b",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "editor.LICENSE.txt",
+      "bytes": 21760,
+      "sha256": "aecc7ebb8a5aa858dbebf68f31c5af1c4fae2cd489b4fd576beb29dfe227833d",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "editor.mjs",
+      "bytes": 469098,
+      "sha256": "80045db79f5fc946b5403505104d10efe5e549e0008ad8d5c15ae84f6ccdd4ce",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "execution-timeline.css",
+      "bytes": 763,
+      "sha256": "63f2fc4d03044420bf6d46d3c1fdce3702ce0bc35c385ad4689205beb72dc5a4",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "execution-timeline.mjs",
+      "bytes": 7275,
+      "sha256": "1a43f7fa0d437e283c00b21de3ca4a80e6054ba385108f852f19107c542035fc",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "execution-trace.mjs",
+      "bytes": 9450,
+      "sha256": "3288b9d6114b6d63eee5f94abf9848bb857d8b459cae0d80af32261ef739cac8",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "experiment-state.mjs",
+      "bytes": 3911,
+      "sha256": "da93f0e47e71e74127a305268e782d9c9ef2c5d7b7c8574526d77f30f8e8be77",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "first-value-model.mjs",
+      "bytes": 5381,
+      "sha256": "36f06ee649bad56068f691348648cdc2c8ab863f7076159d1dfde929c05f2db1",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "first-value-trace.mjs",
+      "bytes": 12907,
+      "sha256": "b2c49a3c9f5d21b486852db72fa28dbf64d55ccff25ad5073c5ce6ef336220f5",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "first-value.css",
+      "bytes": 8014,
+      "sha256": "5baa1fdc11018fac509546fbf8344da8ce3ac24114e0fb481af9cd6cc646d8aa",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "fonts/README.txt",
+      "bytes": 499,
+      "sha256": "d3f2897f9dc278db2a8f92d71948ff1e8f23eb54850b94a600a125215e0ebc11",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "fonts/ibmplexmono-OFL.txt",
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "fonts/ibmplexsans-OFL.txt",
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "fonts/plex-mono-400.woff2",
+      "bytes": 14708,
+      "sha256": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "fonts/plex-mono-600.woff2",
+      "bytes": 15620,
+      "sha256": "0d1f0b8d0722224e32e9f28261bdc86c79115be73444ae5eceb73976a1bcdf83",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "fonts/plex-sans.woff2",
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "fusion-trace.mjs",
+      "bytes": 5993,
+      "sha256": "e1ccf4e145e86677831687515755a4e51a98ea6b981f551e19e171f668676444",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "gather-model.mjs",
+      "bytes": 1365,
+      "sha256": "a7f3d83d2532d4f4a7b5c4d935c1ffb4a459a9178cb611546e29cd574a1d179b",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "gather-trace.mjs",
+      "bytes": 11524,
+      "sha256": "5b7259c76067a994c4bc1835fcb35a6b5a49a5458b87dfdc127247ee866e58d3",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "gpgpu-device.mjs",
+      "bytes": 8405,
+      "sha256": "c612bba544b0207c901e43b161496be3ea154139b23e609cf7fc799a07c3b2e3",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "gpu/cuda-python-investigations.zip",
+      "bytes": 13590,
+      "sha256": "69042d5051f404d7a9765a7fd35cafee53dbbdf5d808690b5c2b87b3f5ce66d3",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "gpu/native-gemm.py",
+      "bytes": 6095,
+      "sha256": "d48e2e02713f4e6f58272f8473c167839e0774e1b9b95c54823770c5667b4557",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "gpu/native-measure.py",
+      "bytes": 7098,
+      "sha256": "34566e5afe7aab1c96bd851434b282ed21284ad81bb6f1a1f13faee2904aa8c4",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "gpu/requirements.txt",
+      "bytes": 46,
+      "sha256": "1601021e173a8fc22033d1cb6ee53c25c3bfa5d19b73ac577cc0cd7d1b4095e1",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "grid-stride-map.mjs",
+      "bytes": 15223,
+      "sha256": "682aa95096aca6e5fe6eb98dba232500948976dac3f15fb59668ede6da1c5745",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "grid-stride-model.mjs",
+      "bytes": 5832,
+      "sha256": "df19edbd38bed25dcd6500d9c86370c91c6a471763b2de2c95bd1a6259b7ea95",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "guided-experiments.mjs",
+      "bytes": 42350,
+      "sha256": "5772e7ae5324d5ca665e4ed3debd251e9054e12e0d3dab257556f4fb80a5014e",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "guided-panel.mjs",
+      "bytes": 11223,
+      "sha256": "0c974bf5360cb4e59c08b54fa1086b4dcee26ce256dc8595222c78e8a8f625f6",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "header-controls.LICENSE.txt",
+      "bytes": 11357,
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "header-controls.mjs",
+      "bytes": 12367,
+      "sha256": "dc5ee90140da14e6fed3b02ed92b9d8ad43fb808732339f4a2c8a6959a034ead",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "histogram-model.mjs",
+      "bytes": 1834,
+      "sha256": "1c758845d21924c866bc4faa747d1081f416964fd5bb681c53ba348ad9eee32b",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "histogram.mjs",
+      "bytes": 14904,
+      "sha256": "3cad6c63442aa0d8f7ae3c614e1c25cb7dd433f72134ace1c0c1cef6c2f9a37a",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "home-architecture.css",
+      "bytes": 2082,
+      "sha256": "044690a8002a14364b91cf54c25ced477d9d62f18aacf49f39f9c107271c6fa0",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "home-architecture.mjs",
+      "bytes": 3208,
+      "sha256": "6d4a3d3dac424b8b5aaf40e75aa4be69db657b94438583fa7de4e1105901b60a",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "host-program.mjs",
+      "bytes": 2754,
+      "sha256": "192d9925ddab6548b716b2ed4b7f505097c7f10ead047f213a5975acf90c5217",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "icons/material/LICENSE.txt",
+      "bytes": 11357,
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "icons/material/README.md",
+      "bytes": 214,
+      "sha256": "571178e31875f351a8a19c3a1fb223c29b64662b509473f1097bb189efe9eee7",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "icons/material/check.svg",
+      "bytes": 300,
+      "sha256": "b743edee1e451d4b5dd62cccddd8b2726d3eb8587806c2dcf341e527edf95607",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "icons/material/chevron_right.svg",
+      "bytes": 309,
+      "sha256": "186abebee7bef0b2bc9dc8598c057074d932b355bc37239c5a0ddb308fbf588f",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "icons/material/expand_more.svg",
+      "bytes": 313,
+      "sha256": "9802c62be8f937eee6f808e478a20a72e70ddb35793e5e0db422e23e83858678",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "icons/material/explore.svg",
+      "bytes": 608,
+      "sha256": "2a8433fe386c496e725ce39deb77b84840d71c5dad8948173452041108af2c7b",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "icons/material/memory.svg",
+      "bytes": 853,
+      "sha256": "f3347c10693aa75265d3dde22b02c244bb5093163b3078510da055ef3db6a10d",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "icons/material/menu_book.svg",
+      "bytes": 1138,
+      "sha256": "3327047961e6ec0a924c09c4beed9873642c1f4173638989d91cd14d3fc69e44",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "icons/material/play_circle.svg",
+      "bytes": 485,
+      "sha256": "19f3aeb5b6b74991d4bb1f4f3ecddff7109eaf61c4eb59ccc45dd3fa908ab936",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "icons/material/science.svg",
+      "bytes": 345,
+      "sha256": "8798e7d12cc1eac54595c2b4a28a9eabbdfe23f6735cb4cdf9f74ce3943949c2",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "icons/material/smart_display.svg",
+      "bytes": 346,
+      "sha256": "67842cb205e9f4d4aae3a626f1af282f3c33b6ea6a3a2587a77b029ea55e6e5c",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "icons/material/terminal.svg",
+      "bytes": 502,
+      "sha256": "ba924a0c39561794685040e624daa32ac86a130323eeec67093611518cf03560",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "index.html",
+      "bytes": 6676,
+      "sha256": "18bc76d88b56dd219d0774cf0d3dd5229c62628d716aee1948e54ba7eca5a4f7",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "inference-accounting.mjs",
+      "bytes": 599,
+      "sha256": "eccfccf40d7ede51bf2d7878f2fb8cb2e4440b21c89c789ca0a54d704b6648d4",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "inference-capstone.mjs",
+      "bytes": 654,
+      "sha256": "bcc2f1d24e4cdc2ab6f2aa5acece39648220a864484d641a82bde1e40c549f2c",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "inference-model.mjs",
+      "bytes": 48,
+      "sha256": "bb2a85c5db3e4cfcd7556dd02334d2c7367e4a50a9915c756d218909eaac4947",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "inference-moe.mjs",
+      "bytes": 1603,
+      "sha256": "cf016313ff64a8f56fc06859e745b2255d6624b5dc0f971d18e164da432a48df",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "inference-quantisation.mjs",
+      "bytes": 1418,
+      "sha256": "e1968544fc6073d99bb93ae6adede0b2d4528b40fd30be404ce42ec657a1202c",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "inference-stage/capstone.mjs",
+      "bytes": 5340,
+      "sha256": "364ba37f164ac23bb33e22b746b34a0ce4f3afb32bfbe79464250bdec20101a6",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "inference-stage/chapters.mjs",
+      "bytes": 6601,
+      "sha256": "74f978a3f8e0463e5a9fd06e56ef6900d26148eb6d15c4ba157f89e9169a20b7",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "inference-stage/inference.mjs",
+      "bytes": 4438,
+      "sha256": "4d233c9250ce6f9800031ab60c0610a19229417f4a552669c2abefdee52fa662",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "inference-stage/moe.mjs",
+      "bytes": 7632,
+      "sha256": "490613e9f0474ce29d25ef9aaaba9480dcbf8381855eac47b1105c13c31b3f92",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "inference-stage/quantisation.mjs",
+      "bytes": 6401,
+      "sha256": "cae7ce93568417d9c81391b84ecaf328c21b7f5ac4e25e319ef7cb76097a9e54",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "jetson-capstone.mjs",
+      "bytes": 121,
+      "sha256": "0ed65a5cbd2df2b227bdaf9095f55610d085c6996bddd8aea37fe5b6b1797151",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "jetson-inference.mjs",
+      "bytes": 124,
+      "sha256": "c283a1718a601d38a5b8ac6352f6fd716013e091f12bca08c4a9c483078730bb",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "jetson-memory.mjs",
+      "bytes": 117,
+      "sha256": "89848482b343ff637ca433a06e943f6b66aa91d4f7cb0b7884256a6211b0c8d1",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "jetson-model.mjs",
+      "bytes": 45,
+      "sha256": "16afc17979621297c1ce6877348bcf33d7d13441c5cf83925b5a62573d1e7db5",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "jetson-power.mjs",
+      "bytes": 105,
+      "sha256": "79217b37957b6abb85d11dbd7e38fda21b872d76d704ff31a317ea53166bab6c",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "jetson-stage/capstone.mjs",
+      "bytes": 3950,
+      "sha256": "bc5fd1a1764f4669a1c095866802e82631efcb236add0b1f1d1e4d07db1c6d79",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "jetson-stage/chapters.mjs",
+      "bytes": 4760,
+      "sha256": "14bb7a9ab7ab562ccf5ce9e4f0b84b27a955569c6e7473b1400a184ef70dbafd",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "jetson-stage/inference.mjs",
+      "bytes": 3884,
+      "sha256": "a5fd81f28f88e6d7bbd331836e1548afb852a70d1db8aa4916cd56b4fc52e006",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "jetson-stage/memory.mjs",
+      "bytes": 3920,
+      "sha256": "2fff109a85f68e0dd7e74d47cd9e9a5b44d0f5b8076dc43520eda76837c67349",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "jetson-stage/numeric-answer.mjs",
+      "bytes": 1441,
+      "sha256": "9ba3817deedd9c3a27503c279ce283a652c15f3f6d6026442ad1b6751135cf11",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "jetson-stage/power.mjs",
+      "bytes": 3538,
+      "sha256": "53231d35a809d8c84c72eec9c16063ecbb37519b3ff4c24e558967f1f80c88bb",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "launch-observation.mjs",
+      "bytes": 2927,
+      "sha256": "8ab298c3a6f06f2f6fdd9031b3c70df4f80b5ef36433c7e86b14c63ed837d532",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "learner-work.mjs",
+      "bytes": 11687,
+      "sha256": "d099ae70dc8f4ef0d07ab0688ec5b250f62b7836cc5f6440637c3fb464bde529",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "lesson-resources.mjs",
+      "bytes": 9501,
+      "sha256": "836ee7c6fe3fcca07d615272fe510dfc94d00ead9f1ef17e06fbd9c10c04707e",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "mastery-advanced.mjs",
+      "bytes": 5140,
+      "sha256": "242bb426fdaa2d3ae2810c3098504eee5db926c2dfd79f18387fecb3a157c6a1",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "mastery-ai.mjs",
+      "bytes": 10409,
+      "sha256": "986a9cb9d0f0146b3bd21e27e4ce1fe54fc910dfc9bacef004748256a45394da",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "mastery-architecture.mjs",
+      "bytes": 3994,
+      "sha256": "8b91a16e8093d422a674270038e06f42cb36b589b0a045e89b061ea675e8598e",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "mastery-budget.mjs",
+      "bytes": 1199,
+      "sha256": "355ce919f27598300db4d28f3fc4b4e2f4ba819eca774ea7c0874b33697bdaa3",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "mastery-catalog.mjs",
+      "bytes": 212370,
+      "sha256": "0e6fa943e55cb0b121af4f3f561362cc4ce2ab2de74b1293b8d52aca53e4f6f0",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "mastery-cooperative.mjs",
+      "bytes": 15132,
+      "sha256": "8f377d9a2cf5c06422e3c9cba14228028de0eb402fb1517611f28199fbe0a4b2",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "mastery-distributed.mjs",
+      "bytes": 2572,
+      "sha256": "534d910064adbddf70c3dad91e2f95b1cf8ace91fd7fb4468105287173119ecc",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "mastery-extension.mjs",
+      "bytes": 22270,
+      "sha256": "7859cefb82913663ee56a9ca63305b5a184b18662ed32386a7d5caf8d8ab4151",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "mastery-inference.mjs",
+      "bytes": 4702,
+      "sha256": "e03103f123db13764975c138e2aba77ee7804bd23e4b73d0bcb2f71e4c925cf8",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "mastery-jetson.mjs",
+      "bytes": 2430,
+      "sha256": "0f46a3430423f881a75e8dcea2db7451c10a6454d2635dc0341569756be93a8d",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "mastery-performance.mjs",
+      "bytes": 5037,
+      "sha256": "9d555004c84168fbf6d34a66259ccbae3bb438b39100043c251fa9eae4669c12",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "mastery.mjs",
+      "bytes": 28823,
+      "sha256": "b03e189f28f2ecff94c60d3f8df95f9b2f50ace15ab14dca760658d346e49874",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "material-symbols.css",
+      "bytes": 173,
+      "sha256": "c76b26938ba013e3a42f5d113d01dd97b557cfde7f0e665ec411edf4eaf10f0c",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "material-symbols.mjs",
+      "bytes": 5958,
+      "sha256": "648107fb4fa9de65a4b9c5fb82ae0596cc7683909cddc0fe4a1306b8204d77d0",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "matmul-model.mjs",
+      "bytes": 2330,
+      "sha256": "632832d40565174ee2f14693dc0ad5a134fd732626570057d2f4b8d8e67bf635",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "matmul-trace.mjs",
+      "bytes": 18210,
+      "sha256": "ef4ca5e69d302dbf76547dca8b4bff17d46a4d4007256fffe556983cdeff74ce",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media-durations.mjs",
+      "bytes": 383,
+      "sha256": "3e6d5d4372823636ffa48f5b84e017c753ba4949e6ca514343cbb77431d05f85",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media-range.mjs",
+      "bytes": 1221,
+      "sha256": "29905c077b74d5d15e4e4945c4b4a94b8d17190ef46c49cf8bbde876336d7b9f",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/coalescing/captions.vtt",
+      "bytes": 1159,
+      "sha256": "bc813c3fbbaa1d732db5d06ddecef9ba48ad7528d5ca6b02e910c31c2caac5dc",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/coalescing/poster.webp",
+      "bytes": 16562,
+      "sha256": "007fc2f6a91917a9ac1c78487f6074bb3453945464ebfc275ac2c61000087c5a",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/coalescing/walkthrough.mp4",
+      "bytes": 2288846,
+      "sha256": "4ba8940c67744aa90e344ab093ca7a0873c139110dcd190b29205664a038182b",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/divergence/captions.vtt",
+      "bytes": 918,
+      "sha256": "65afe312be669142c19896ca419304ef23f9aea6ed5e105defe8e9cde0ca70aa",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/divergence/poster.webp",
+      "bytes": 18042,
+      "sha256": "c9db1de2175cfd37552cc7016e14fafc276bd836e1be66e2c571618efb85b9b1",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/divergence/walkthrough.mp4",
+      "bytes": 1749376,
+      "sha256": "28ee73c841d73c6dbdff82cdbd5271b6c09b3bac5b13de3a179aab01d3428b05",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/fusion/captions.vtt",
+      "bytes": 728,
+      "sha256": "7e1d07f1f9ab38f20fa1132b934287900fdaef02b5732bf03aebde1430850a40",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/fusion/poster.webp",
+      "bytes": 10080,
+      "sha256": "27b585f315c1d55c3c3e6e4fe17af4659549c91d49efc2fac28637cb0acc0620",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/fusion/walkthrough.mp4",
+      "bytes": 1236925,
+      "sha256": "835f043c98dc6f30c56170bb7d7f154b9aeda9b92aea2733907afae42acae286",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/gather/captions.vtt",
+      "bytes": 660,
+      "sha256": "f88d2102b03e1105314accde8d34c2af712c813f3b5de47c6429652dfb4cc28e",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/gather/poster.webp",
+      "bytes": 10904,
+      "sha256": "9fd836e99e9b284950d9b361edbb60e812abe4851096867ad58ac31604f3e8fd",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/gather/walkthrough.mp4",
+      "bytes": 1088769,
+      "sha256": "f51e0e4a3528c11a746bce46dfd827aefac1b9129381c28c047067d147c5bee0",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/histogram/captions.vtt",
+      "bytes": 785,
+      "sha256": "91f7b7a0c2ac18469886107950049f50e9cb0686519a11a900b9d1044e06e1be",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/histogram/poster.webp",
+      "bytes": 13652,
+      "sha256": "d8d671f336d2da3ed6f39a78fb1602ecf057159f24d477d3cced949473822a89",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/histogram/walkthrough.mp4",
+      "bytes": 1474055,
+      "sha256": "fd4b9f6bfd97266f3cc42ff1ab88a2a90ed975f02959921c008cca8225fc1a4c",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/matmul/captions.vtt",
+      "bytes": 713,
+      "sha256": "b90dd2d019774e009f0805d8cda85295e02fb65381ef04ff178e118b84b156a8",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/matmul/poster.webp",
+      "bytes": 12400,
+      "sha256": "db0f52fff3a635799579eeb9e66e03a36ac3fafa28e244909e3c347d2aed1807",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/matmul/walkthrough.mp4",
+      "bytes": 1220270,
+      "sha256": "25551fa5917c53d8dfe0f1c450de994049f818cf15c1af0cf52b5ef02a7cfcd2",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/precision/captions.vtt",
+      "bytes": 690,
+      "sha256": "7a18d8540504e58678803cb8bc8808da8d46c0a7220a76df5b06d63d4e9b12cb",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/precision/poster.webp",
+      "bytes": 10436,
+      "sha256": "c33d407bd9b514864d94e16b641e4c7d71b093404ccbcba7d014d7c5a1c27793",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/precision/walkthrough.mp4",
+      "bytes": 1140037,
+      "sha256": "e4e42830822636847a68b09604c7734355fdd8f3119a062a33cecc26309ae6da",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/reduction/captions.vtt",
+      "bytes": 886,
+      "sha256": "0ad582e1db938f755facec751693b67e24dce808aab9b181f2471fbe3f509dc5",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/reduction/poster.webp",
+      "bytes": 13796,
+      "sha256": "0fb7eef41a5dbf6906f11893f720487f602a20d6833968a08a194dcf2870b612",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/reduction/walkthrough.mp4",
+      "bytes": 1716773,
+      "sha256": "68096cb8335a4b7058b74376c9bd0ce52e746fdcbf7e864c8dba2022e839f572",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/scan/captions.vtt",
+      "bytes": 833,
+      "sha256": "bbf6fd70140885efa3d3ecfdafb51530ee3bc2fbc87a489dc4063756585c9843",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/scan/poster.webp",
+      "bytes": 13568,
+      "sha256": "fdd1415ab639e1b6163c3c4a7ad72a4b0a033da356dd3bf1a49cc128c5ab433b",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/scan/walkthrough.mp4",
+      "bytes": 1668611,
+      "sha256": "5d54cd389222f8f680acbff88b772a9fc81c91f486f8ba9ebd11a878a02695cd",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/softmax/captions.vtt",
+      "bytes": 598,
+      "sha256": "6f53b015dcab7a3d3189b0cde5fa4627d55d51feb052a898dd7f0a9ad430968e",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/softmax/poster.webp",
+      "bytes": 10356,
+      "sha256": "6807ee01dbc8fc23c1ddd4a40f15d147b2db45fa614b37f965f5703015d25c7e",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/softmax/walkthrough.mp4",
+      "bytes": 1156164,
+      "sha256": "8e737111388e0c3a9164c9ae92f24f2bbc86092c34aea49d9b3e545ef81ec02c",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/stencil/captions.vtt",
+      "bytes": 601,
+      "sha256": "0e4db719c2f2090957d549d1150f5c9568c1703b30dba223ecf559eea825afc8",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/stencil/poster.webp",
+      "bytes": 14608,
+      "sha256": "bdbfb0044d7aa3ae08cf123ca148dd7f43a5caf641e499084a739d9433a390f1",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/stencil/walkthrough.mp4",
+      "bytes": 1113799,
+      "sha256": "24be72c5e98eedf8338dae6e3483551c1f48d8d16621e00fb552c57c16eef691",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/sync-debug/captions.vtt",
+      "bytes": 621,
+      "sha256": "8fcd84bbdc909ed676b7262687188de446a36abd2f833e3b88bbd93435f4794e",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/sync-debug/poster.webp",
+      "bytes": 12710,
+      "sha256": "909ae8e3fdf7bb70ff55fe620c7c9d6420d289c13a81fef6c6f139bd334a1c86",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/sync-debug/walkthrough.mp4",
+      "bytes": 1156224,
+      "sha256": "4daaa445814d56f647d167ff9d9fb68f0fa209dd723e3fbb7e3a506e94692b35",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/tiled-transpose/captions.vtt",
+      "bytes": 549,
+      "sha256": "143dc961dacd6dc956c305d0c7dbb9814b571e955f4fa828a6a3bc70c5e03065",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/tiled-transpose/poster.webp",
+      "bytes": 11412,
+      "sha256": "01ec14c5959845e4ce4fd8ab31c02c73755a557feb12c1022e143ff4b403f1eb",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/tiled-transpose/walkthrough.mp4",
+      "bytes": 1079960,
+      "sha256": "dce7b6a2d85d7595937f238095ced49bd4b93abaea593425f03267090c87b246",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/transfers/captions.vtt",
+      "bytes": 900,
+      "sha256": "09852f988f4fe5959215fa555dd5ca419e92cedbbbd7caf7a214886352832260",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/transfers/poster.webp",
+      "bytes": 9660,
+      "sha256": "79b9dfa239fbdb9688ee8bc2ef52e4bda78bf372efed719238b45221477aa397",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "media/transfers/walkthrough.mp4",
+      "bytes": 1632440,
+      "sha256": "d9826958b866c259c44da007e050c0dc7e9c0ef2d6a8c07cc38069af8a8d4d66",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "mixed.mjs",
+      "bytes": 7159,
+      "sha256": "11d7d7baf5b1355c9145507d35d133904b16851f0a05b1897fb2e77ce9436a44",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "notebook-support.mjs",
+      "bytes": 13713,
+      "sha256": "ba70d3dd1b64cf5c6ffaab7a784a1c1bea623f6ebd5fe9f11657579f3fc5a80c",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "notebook.mjs",
+      "bytes": 26252,
+      "sha256": "4acede4ac86ae66e26f59707c0ad03d35a14a9dd74c79b12ceb9105b704c350e",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "offline.mjs",
+      "bytes": 36941,
+      "sha256": "106f0567a35b3a3ed51fdb172f0eb64fa7e49b0fc64e8a8b3e6fe65669e4b61b",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "performance-benchmark.mjs",
+      "bytes": 2161,
+      "sha256": "33cb47f6a962c277de4453205c612ae24f9775c5c13296ca8540df27a2f68d66",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "performance-model.mjs",
+      "bytes": 4699,
+      "sha256": "c0bee222f3083d64a508ba80e2d9f80bd856a978b231fcabdf3e960cca3c8b42",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "performance-primitives.mjs",
+      "bytes": 4072,
+      "sha256": "02d8cc9be6c891acceea485df053ba3798d81567330488a02bf023189a873941",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "performance-registers.mjs",
+      "bytes": 3241,
+      "sha256": "973b7d8be2ff9fde1cea6ba018dd59b119f108e2b75d9b2617d1da550a4527fe",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "performance-roofline.mjs",
+      "bytes": 3565,
+      "sha256": "a5e5944c97f9355e21da4eee1f84547b820e3c7b3bacf0b15cda5e135426c7bb",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "performance-streams.mjs",
+      "bytes": 3206,
+      "sha256": "d0f45c4582c963bdf95151f18e11079daf668b0343cdbc14afbbd7d6d2f0119f",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "precision-model.mjs",
+      "bytes": 1901,
+      "sha256": "4246af6cc5924480423338fab6a1289fd0e3934d59ba70a384a16d936bcae4f8",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "precision-trace.mjs",
+      "bytes": 9892,
+      "sha256": "c066ed9bc5884a7bc3beda8327fd2a49cee8839cec50460e38ac307b92c4132e",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "primitives.mjs",
+      "bytes": 6637,
+      "sha256": "59174f0100108e71a3d5148a2942c0f61cbef1ccaa257dc8fbc7dc68cd7be048",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "reduction-model.mjs",
+      "bytes": 2667,
+      "sha256": "cf5f1083030c4d5345861327a11a7487e27bfcee3868805e48725e0a1b7d0c7a",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "reduction-trace.mjs",
+      "bytes": 15342,
+      "sha256": "a182ab3e9cc0e622c6e7f39f94739ac12e13266010a9034157edc364d9ed0eef",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "registers.mjs",
+      "bytes": 5650,
+      "sha256": "0c5f5d678efd16db43b17894f1ef186f2d5f29efc264010feb52c7194dcceca9",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "release-contract.mjs",
+      "bytes": 1337,
+      "sha256": "62bbd0cb2f7cc50054a0f3260aab819e283b7a30a920aed6b7af56dbc4ba0e66",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "release-metadata.mjs",
+      "bytes": 1063,
+      "sha256": "ddd2eda127f445653752c5de27ead33b1a3e415e66a49d7f37a07a0f6ad05962",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "roofline.mjs",
+      "bytes": 4984,
+      "sha256": "9419be4dde62728719c28f217342c463c471583a75e942e9f7aec45ff0172c1f",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "run-worker.mjs",
+      "bytes": 2983,
+      "sha256": "9013c38c03a414921c6992aeb223d212c61b04a63d349055a3fd3b0ba79bd7ba",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "runner_host.py",
+      "bytes": 6178,
+      "sha256": "38e52edc5cf0d19cd606845933b58ac5e105e1c0c3fca8b230bf4fe8ee01e0bd",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "runtime-recovery.css",
+      "bytes": 1024,
+      "sha256": "b96ea3972c3a25a7f922aee074453ae111209f4e3b77af5a24056fa80f61ba3d",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "runtime-recovery.mjs",
+      "bytes": 3513,
+      "sha256": "a5babfec8c941b98d01e151fdbad54798687b22d5f14175b7d53140ce8833a55",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "runtime/gpgpu-sim-LICENSE.txt",
+      "bytes": 65526,
+      "sha256": "de84a84c23dbb764a4b62beed58100c0c7012356df05809ea7de9bc4fc097c36",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "runtime/gpgpu-sim.mjs",
+      "bytes": 163633,
+      "sha256": "a10b4269f9806f9f1d624ef542f76d3c7f89dea0117f83b5cf2ba4f893088e39",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "runtime/gpgpu-sim.wasm",
+      "bytes": 2984982,
+      "sha256": "59fa21ccd1a1f3b4e82e51a7436c925aad72e1b8f415eabee81fbac231708919",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "runtime/llvmlite.zip",
+      "bytes": 37999,
+      "sha256": "4e953b4562bd82546c855be3d9b3291305737d3ee3100d345811f9834c98eaf9",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "runtime/numba-0.68.1-cp312-cp312-pyodide_2024_0_wasm32.whl",
+      "bytes": 2694277,
+      "sha256": "918de23b33f1afffefe3ac47fd01eb91579709e6bec92c343a3f182710ecd893",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "runtime/numpy-2.0.2-cp312-cp312-pyodide_2024_0_wasm32.whl",
+      "bytes": 3061133,
+      "sha256": "ebb61241d962b98b21597d7ce43b67668a6d5bab3acec4fbe958657320d7cd08",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "runtime/nvptx.mjs",
+      "bytes": 70664,
+      "sha256": "683e8cd4b4d72cf3a6e35d181f488a19d0c51e258d0f23392a1d1fb526bbd64a",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "runtime/nvptx.wasm",
+      "bytes": 13330610,
+      "sha256": "b0f8b20f9c9500cade2afd7925235323232f12ed821de8e0c328407c2e4f2f00",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "runtime/pyodide-LICENSE.txt",
+      "bytes": 16725,
+      "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "runtime/pyodide-lock.json",
+      "bytes": 112205,
+      "sha256": "9c45b916001a750f4102fc287494f3eab215909c7535c626a20db80fd6333e2c",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "runtime/pyodide.asm.js",
+      "bytes": 1255688,
+      "sha256": "6b4c90de5b7172873f04f21884d0e9d2274e305fe32116558fe3e4fbe3618d51",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "runtime/pyodide.asm.wasm",
+      "bytes": 10105545,
+      "sha256": "a50dd1843f805a0b7c45b61037ee0d7b26dfe85efe0e18ef95a34ad24e401f5f",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "runtime/pyodide.mjs",
+      "bytes": 13887,
+      "sha256": "ff89fd2731cfbec695ec5daf1055478462059816b3d441395d7cd923234b6cfa",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "runtime/python_stdlib.zip",
+      "bytes": 2360737,
+      "sha256": "16611534726e5d8ac2bd8f926410b2dcb8d6f49aa24913463533b457a2115c16",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "saved-version.mjs",
+      "bytes": 4545,
+      "sha256": "7f50d46bd751cde3227e95bf0a13e3fd8dc62d48af0982315389b9c87e823df0",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "scan-model.mjs",
+      "bytes": 2438,
+      "sha256": "422b34adddfc3cad9cf921cd8b26486a20e56a9367584d2d633f64c83082b66d",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "scan-trace.mjs",
+      "bytes": 15443,
+      "sha256": "a6e5a6af3c34ac2d3ef498c6f3fb465bf4940decdf99ca878fc49e5b345004a7",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "softmax-model.mjs",
+      "bytes": 1841,
+      "sha256": "f5c0108f1d3060699de10d9e494407387e69d2ea4549d6141d5f02e88ddc26e2",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "softmax-trace.mjs",
+      "bytes": 17101,
+      "sha256": "430dc2e0005e3ca00df5b61839f215fb4253ea7119a0aab611da5a0d46ee72dd",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "source-migration.mjs",
+      "bytes": 734,
+      "sha256": "ba2c9d6a3dce061eee4663a6906f3b901e7412335b131b999cf51340ed491b1b",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "starters.json",
+      "bytes": 32929,
+      "sha256": "14cdee80439b7b51f0637daf4b8108595d46b2ae232b1e77db215166e103cb3e",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "stencil-model.mjs",
+      "bytes": 2361,
+      "sha256": "cdb89e16e44214a74ca2f464ed3c7cb2587ab90371ad0cb99130cbbcdbe9521f",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "stencil-trace.mjs",
+      "bytes": 16052,
+      "sha256": "9479f94152495ea14670c1bd10e75d850a9b13b477f6dc47b60899d59562d551",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "step-controller.mjs",
+      "bytes": 1632,
+      "sha256": "8a9ef2af0b76ab8dd6cae2f9c18307ada601ed67e16f113aedcf801f1be70ebd",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "streams.mjs",
+      "bytes": 8044,
+      "sha256": "950ea04eefc9036cbb71ec6c941419058e86accb056fc52f70448be304899c39",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "styles.css",
+      "bytes": 70584,
+      "sha256": "bb52df751307f1cc68f7e4d55d2c47259d1f27b3da63f04398352a8157418880",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "sync-debug-model.mjs",
+      "bytes": 2646,
+      "sha256": "a50f68c5b4115ab521971268866bf0817c9273498647d408ed9567f3736aff89",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "sync-debug-trace.mjs",
+      "bytes": 11869,
+      "sha256": "5ebbe19438403d6a89740069471473ad37db12f3cc7e30aa29f8dfd18674763e",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "thread-map-model.mjs",
+      "bytes": 4620,
+      "sha256": "d2cc1a61394c7d2b79d69ed011d72e74fdf2aed42489f8992b44350ad4fe361a",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "thread-mapper.mjs",
+      "bytes": 16156,
+      "sha256": "d90f97e2e1404ff33fc45f7d2fbf2c034903d781812b64c0b2226f25bb353137",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "tiled-transpose-model.mjs",
+      "bytes": 1395,
+      "sha256": "de8463865cb094f2a11347f46714e446744ac9f128aa2935af145c6e266eebf7",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "tiled-transpose.mjs",
+      "bytes": 21100,
+      "sha256": "2d3286333889748093d143724f7dd82f8a0147adf40be7584815e629bc1fe236",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "transfer-model.mjs",
+      "bytes": 3377,
+      "sha256": "9cd32368ceadfa85cef7d2c0138222b2e3ad53e8358677ffaddd81d072da7ae6",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "transfer-trace.mjs",
+      "bytes": 14724,
+      "sha256": "068ab8d38ed956301334b0a4d13f017c7d61b31b4c4a91f888dcd333d0fa45e3",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "visual-selection.mjs",
+      "bytes": 3307,
+      "sha256": "b6d8be1f0ff9d5317959af8612414d12d0930abaea34258630dc3e51fed004b3",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "walkthroughs.mjs",
+      "bytes": 24419,
+      "sha256": "6a732a62007d1c2f1025690f0bd782d6d66713ffad5bda93d3d5f9c2735fa089",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "warp.mjs",
+      "bytes": 4444,
+      "sha256": "98b77379eed8e126865fa0944d349decb458789c0604170925aa1dd84f6956ab",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "wasm-compiler.mjs",
+      "bytes": 4134,
+      "sha256": "7a47fdfaa759d3c52d8863ddfbb030ab284fba848c526e47d49f1acdbccbbcc2",
+      "immutable": true,
+      "root": true
+    },
+    {
+      "path": "wasm-numba.py",
+      "bytes": 6368,
+      "sha256": "de06b59d2fb78774383f124076cc77a97f7be3d83e437618f928df9c2a6801b6",
+      "immutable": true,
+      "root": true
+    }
+  ],
+  "priorAssets": [
+    {
+      "path": "advanced-atomic.mjs",
+      "bytes": 440,
+      "sha256": "4dfef9619ac5fe58a275e86aca66dc7c0e5de361c3a8218e17e3206cd0f72a92",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "advanced-graphs.mjs",
+      "bytes": 506,
+      "sha256": "723329309bc58c6d6bc657cb2d43136f7734da5b9c0d305dc431c8ff4235ef18",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "advanced-instructions.mjs",
+      "bytes": 1350,
+      "sha256": "906f25c2ecdf790a3c4315b7bc465a38d838e82cb2e5e407c28fbf1137b7f92a",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "advanced-lifetimes.mjs",
+      "bytes": 1268,
+      "sha256": "229ae3d8a90a6dd82084f855562ba21f9b23463b88cd4b0539d5b6abfe8d6712",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "advanced-model.mjs",
+      "bytes": 47,
+      "sha256": "95c056218af7dee923a3db8e4bf04df58b3038dfe2b47bd6e699b2122f51d074",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "advanced-stage/atomic-ordering.mjs",
+      "bytes": 3933,
+      "sha256": "7cbb319d998b7d2034f7461742c8a65a44c883c5fa0b6f8b051fdd43aea768d6",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "advanced-stage/chapters.mjs",
+      "bytes": 9064,
+      "sha256": "1528c48f4c4c24e014b3ba547688be540af7f590d9e591a5885d33f36562dbe3",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "advanced-stage/graphs.mjs",
+      "bytes": 4770,
+      "sha256": "2e9fbf7dd3442dec68a32478737405219be522419fcd72a6338cd883bf0ca7ff",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "advanced-stage/instructions.mjs",
+      "bytes": 5722,
+      "sha256": "7bb722c2ff2c5f7ee86a31eb924dcb67d3a45bc26f48c81dcd3dbafec0035b3f",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "advanced-stage/lifetimes.mjs",
+      "bytes": 8113,
+      "sha256": "6f6b308838969efcc48473d6f68e419ad1b66eadfad12b6b4c593fc3c62cbf09",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "ai-attention.mjs",
+      "bytes": 445,
+      "sha256": "f4716f1b76484fcd3e79dde0a73e79b282d7ed06c9a50e7c3b30bc194ea3513a",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "ai-gemm.mjs",
+      "bytes": 2137,
+      "sha256": "9fe0e7cea957daf76999a868bd3d348a72f27a4d329e1cbb63a866a765d14bd0",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "ai-kv-cache.mjs",
+      "bytes": 460,
+      "sha256": "9bd5456b8bae582b9684266b50a9495f247ee6af2e1ec6d61d583bf47e839198",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "ai-mma.mjs",
+      "bytes": 1768,
+      "sha256": "a284d1728828b170bab16df0d8e51ff679953d92b84d3d00e76e1c944637ce6d",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "ai-model.mjs",
+      "bytes": 41,
+      "sha256": "1fc0fd82b4b9b477abd6f0ff3ba5db4afc8de75697f7a8ecd8cb93e25defef73",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "ai-routing.mjs",
+      "bytes": 1922,
+      "sha256": "faa998ac670e216bba3d409f2d2b6e3d32cf0e1519f5304e50ef5895b05b2da8",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "ai-stage/attention.mjs",
+      "bytes": 8235,
+      "sha256": "d92cebf48cd905e636aec45f60bc575626efbe1c30b067f5067b92a6b04433db",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "ai-stage/chapters.mjs",
+      "bytes": 8416,
+      "sha256": "99e899e3491566017b9322da021cbf510bba295d5e857e667e9a63f4bcd941bf",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "ai-stage/common.mjs",
+      "bytes": 2685,
+      "sha256": "a09e14f5a06a5f81069c48dda80e9485d21dbb669760453fa8a563b783c01662",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "ai-stage/gemm.mjs",
+      "bytes": 4276,
+      "sha256": "8e11bc8f81f731006720e27cc6853ccc76add5da0e89a60083b7b3d75d9db9a9",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "ai-stage/kv-cache.mjs",
+      "bytes": 12130,
+      "sha256": "2dbf810adf8fab03ddd23239bd45da4e8f373cf770e62ffaedcc4bd17f58ab35",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "ai-stage/mma.mjs",
+      "bytes": 4180,
+      "sha256": "fe527921d5441531b601edfafc34420ace519f31c049d8db4a5a8901ba4dc97a",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "ai-stage/routing.mjs",
+      "bytes": 5555,
+      "sha256": "eb92384048787bdae5259d59e8f8458b57ca851bbb0815f950e5b0eef305bf99",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "app-status.css",
+      "bytes": 6324,
+      "sha256": "f7cb1f9dc5b33bda9f4cdb48464fb3d23921838cfe9a3f79a0f03b63d2925386",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "app.mjs",
+      "bytes": 74596,
+      "sha256": "33019832ba5f92cc29eeda0d0ca07556a32b7e3d7069ac196653bb36734e68ef",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "architecture-cache.mjs",
+      "bytes": 3061,
+      "sha256": "89b9134ed8f3ab919d7e822fe5256ba2d4f03d5ea472d3ac40956363fc950420",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "architecture-mixed.mjs",
+      "bytes": 3335,
+      "sha256": "fbbd92caf1a842cc6afc887bcd083610d864e3fbf5c3174b1f65348eca58d56b",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "architecture-model.mjs",
+      "bytes": 4209,
+      "sha256": "2ce4deae4bcd0531c5e554b90669c4756b420c0ebdde3ce8db83ddb53bd22770",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "architecture-warp.mjs",
+      "bytes": 3171,
+      "sha256": "40838545719eb21284d02287ff2771ed854ccc80eb3f8975e0831d37f555c337",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "benchmark.mjs",
+      "bytes": 4167,
+      "sha256": "b0336b842782b5bf724e9d56082d774a044c13b4766b7b96092e21b57e58159c",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "browser-runner.mjs",
+      "bytes": 4397,
+      "sha256": "bad474a06e655a963a7a0a72361e043c9ffdc910c573cd4c3d214aa9553b3b75",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "cache.mjs",
+      "bytes": 4651,
+      "sha256": "1c8c33566cbcd43c98f7b753455c045e7f6aea93f7a868f9b38959597f9cde0f",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "coalescing-model.mjs",
+      "bytes": 3431,
+      "sha256": "117adcde5f92ce93127782b1c190b4f470b4b27c715b05b41d7878a937f484f3",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "coalescing.mjs",
+      "bytes": 16896,
+      "sha256": "5d5ffebe228fc0847d61b3a44523b8a65651deda21b334c90f2c5ac6b3eb5b5e",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "code-runner-host.mjs",
+      "bytes": 12677,
+      "sha256": "b7ecd0da380e7ac4d5fc6b2b104c56ce1cb1cbf8cd8e3cf7ee8e32a601ce5747",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "code-runner-settings.mjs",
+      "bytes": 569,
+      "sha256": "78a5245ff6e31f4bce3cfa851bfaa9bcbd2d637432668eb29e1a925cdbbddebf",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "code-runner.css",
+      "bytes": 2122,
+      "sha256": "0ede553128771602a3d00de37cd5588073ba5cde5fab33163a226e3c382e8ef0",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "code-runner.mjs",
+      "bytes": 6922,
+      "sha256": "9e1b2059e4a8620579d443b046c57598ff0386f94e572b2d9b19beba1f63d1c2",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "compile_kernel.py",
+      "bytes": 8167,
+      "sha256": "b9d5904d85528c42b85c016fbd0775c203f5e0175f6221d51a2f2e816d9017ec",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "compiler-lab.mjs",
+      "bytes": 8005,
+      "sha256": "51e76cfe949315ba488e615e4c447de271890bcc172a5cef2cd42009d295bbd6",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "course-structure.mjs",
+      "bytes": 2483,
+      "sha256": "d46cad7556a546718829eafff8cf66675b1b69308fcd825a16b09c70c6387fb5",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "course.mjs",
+      "bytes": 43250,
+      "sha256": "90cc5e5f01ec26835eaef585cf61365771564e06a757ba7eacec3583c194978e",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "cuda-inspector.mjs",
+      "bytes": 12240,
+      "sha256": "602868a2b6e63d576d8105a6e7fec50602afaa2ebb6956de5081cb1ef7bbbd31",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "diagrams.mjs",
+      "bytes": 7335,
+      "sha256": "8a8fe6859586310309782c9b2ef62f19e9aeab9e65b208039391afa6d8ef6c55",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "distributed-collectives.mjs",
+      "bytes": 106,
+      "sha256": "cfa42cc6d5cc3fe00e0461869c2e775529d68129e12e230aac188a3fc3f0cbe4",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "distributed-model.mjs",
+      "bytes": 50,
+      "sha256": "1678eeb79a27b4d10c1c6f063fa793ffccbbb6a0e8fabd24b4610f4f72c6d8a6",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "distributed-partition.mjs",
+      "bytes": 101,
+      "sha256": "dbefa3398dc3cae1c3f97f3b2fe396037b1d2548cb2c86e7d5bb6b4d5ee02ba8",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "distributed-scaling.mjs",
+      "bytes": 107,
+      "sha256": "06c33a9d53c183319dd25c4066d001c3a874814ad919b7bc379a243ed5b182cc",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "distributed-stage/chapters.mjs",
+      "bytes": 8197,
+      "sha256": "5be8e4e6bfa1552c5a87d567b4e34a62a6b6303409a51c66968d9a967660a612",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "distributed-stage/collectives.mjs",
+      "bytes": 5551,
+      "sha256": "54671815900e9dd4ce277418ce58d55dee53c9f2e5e8ed5c83b5ae5f8293c74e",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "distributed-stage/numeric-answer.mjs",
+      "bytes": 1441,
+      "sha256": "9ba3817deedd9c3a27503c279ce283a652c15f3f6d6026442ad1b6751135cf11",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "distributed-stage/partition.mjs",
+      "bytes": 7857,
+      "sha256": "374d94e34cbd7ebf9110a33f0e5ebc002795c0e3e21e5c090f597b4a37c2da14",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "distributed-stage/scaling.mjs",
+      "bytes": 6708,
+      "sha256": "47957676a8533f4dce77eeba8f4b3b0dc132e05ba23e44030356cf21113d4d50",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "distributed-stage/topology.mjs",
+      "bytes": 3753,
+      "sha256": "b3849823fc666c13625e4cce0657e32918028778e36d692ca7a4ae830ef9cf83",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "distributed-topology.mjs",
+      "bytes": 113,
+      "sha256": "1e332634fc6f34e38cf09ba523516ae3fa5afbf2a821fa884d29de5d2f783892",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "divergence-model.mjs",
+      "bytes": 1679,
+      "sha256": "e4c15ab9200e57d3a031d2249b258cebbd4b7068e1914cc26e0071c6f942c544",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "divergence.mjs",
+      "bytes": 12530,
+      "sha256": "cf3ea84c6ec717dc18b189babf77ce003663d1871cf82cd6b0254f9e80a42b9b",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "editor.LICENSE.txt",
+      "bytes": 21760,
+      "sha256": "aecc7ebb8a5aa858dbebf68f31c5af1c4fae2cd489b4fd576beb29dfe227833d",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "editor.mjs",
+      "bytes": 469098,
+      "sha256": "80045db79f5fc946b5403505104d10efe5e549e0008ad8d5c15ae84f6ccdd4ce",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "execution-timeline.css",
+      "bytes": 763,
+      "sha256": "63f2fc4d03044420bf6d46d3c1fdce3702ce0bc35c385ad4689205beb72dc5a4",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "execution-timeline.mjs",
+      "bytes": 7275,
+      "sha256": "1a43f7fa0d437e283c00b21de3ca4a80e6054ba385108f852f19107c542035fc",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "execution-trace.mjs",
+      "bytes": 9450,
+      "sha256": "3288b9d6114b6d63eee5f94abf9848bb857d8b459cae0d80af32261ef739cac8",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "experiment-state.mjs",
+      "bytes": 3911,
+      "sha256": "da93f0e47e71e74127a305268e782d9c9ef2c5d7b7c8574526d77f30f8e8be77",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "first-value-model.mjs",
+      "bytes": 5381,
+      "sha256": "36f06ee649bad56068f691348648cdc2c8ab863f7076159d1dfde929c05f2db1",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "first-value-trace.mjs",
+      "bytes": 12907,
+      "sha256": "b2c49a3c9f5d21b486852db72fa28dbf64d55ccff25ad5073c5ce6ef336220f5",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "first-value.css",
+      "bytes": 8014,
+      "sha256": "5baa1fdc11018fac509546fbf8344da8ce3ac24114e0fb481af9cd6cc646d8aa",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "fonts/README.txt",
+      "bytes": 499,
+      "sha256": "d3f2897f9dc278db2a8f92d71948ff1e8f23eb54850b94a600a125215e0ebc11",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "fonts/ibmplexmono-OFL.txt",
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "fonts/ibmplexsans-OFL.txt",
+      "bytes": 4456,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "fonts/plex-mono-400.woff2",
+      "bytes": 14708,
+      "sha256": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "fonts/plex-mono-600.woff2",
+      "bytes": 15620,
+      "sha256": "0d1f0b8d0722224e32e9f28261bdc86c79115be73444ae5eceb73976a1bcdf83",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "fonts/plex-sans.woff2",
+      "bytes": 45712,
+      "sha256": "e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "fusion-trace.mjs",
+      "bytes": 5993,
+      "sha256": "e1ccf4e145e86677831687515755a4e51a98ea6b981f551e19e171f668676444",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "gather-model.mjs",
+      "bytes": 1365,
+      "sha256": "a7f3d83d2532d4f4a7b5c4d935c1ffb4a459a9178cb611546e29cd574a1d179b",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "gather-trace.mjs",
+      "bytes": 11524,
+      "sha256": "5b7259c76067a994c4bc1835fcb35a6b5a49a5458b87dfdc127247ee866e58d3",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "gpgpu-device.mjs",
+      "bytes": 8405,
+      "sha256": "c612bba544b0207c901e43b161496be3ea154139b23e609cf7fc799a07c3b2e3",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "gpu/cuda-python-investigations.zip",
+      "bytes": 13590,
+      "sha256": "69042d5051f404d7a9765a7fd35cafee53dbbdf5d808690b5c2b87b3f5ce66d3",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "gpu/native-gemm.py",
+      "bytes": 6095,
+      "sha256": "d48e2e02713f4e6f58272f8473c167839e0774e1b9b95c54823770c5667b4557",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "gpu/native-measure.py",
+      "bytes": 7098,
+      "sha256": "34566e5afe7aab1c96bd851434b282ed21284ad81bb6f1a1f13faee2904aa8c4",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "gpu/requirements.txt",
+      "bytes": 46,
+      "sha256": "1601021e173a8fc22033d1cb6ee53c25c3bfa5d19b73ac577cc0cd7d1b4095e1",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "grid-stride-map.mjs",
+      "bytes": 15223,
+      "sha256": "682aa95096aca6e5fe6eb98dba232500948976dac3f15fb59668ede6da1c5745",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "grid-stride-model.mjs",
+      "bytes": 5832,
+      "sha256": "df19edbd38bed25dcd6500d9c86370c91c6a471763b2de2c95bd1a6259b7ea95",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "guided-experiments.mjs",
+      "bytes": 40621,
+      "sha256": "fbcc026f0fb43de1a96a1afc349eae90fd18f95c7ed55b6f6d173ea5c0b966c5",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "guided-panel.mjs",
+      "bytes": 11223,
+      "sha256": "0c974bf5360cb4e59c08b54fa1086b4dcee26ce256dc8595222c78e8a8f625f6",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "header-controls.LICENSE.txt",
+      "bytes": 11357,
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "header-controls.mjs",
+      "bytes": 12367,
+      "sha256": "dc5ee90140da14e6fed3b02ed92b9d8ad43fb808732339f4a2c8a6959a034ead",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "histogram-model.mjs",
+      "bytes": 1834,
+      "sha256": "1c758845d21924c866bc4faa747d1081f416964fd5bb681c53ba348ad9eee32b",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "histogram.mjs",
+      "bytes": 14904,
+      "sha256": "3cad6c63442aa0d8f7ae3c614e1c25cb7dd433f72134ace1c0c1cef6c2f9a37a",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "home-architecture.css",
+      "bytes": 2082,
+      "sha256": "044690a8002a14364b91cf54c25ced477d9d62f18aacf49f39f9c107271c6fa0",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "home-architecture.mjs",
+      "bytes": 3208,
+      "sha256": "6d4a3d3dac424b8b5aaf40e75aa4be69db657b94438583fa7de4e1105901b60a",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "host-program.mjs",
+      "bytes": 2754,
+      "sha256": "192d9925ddab6548b716b2ed4b7f505097c7f10ead047f213a5975acf90c5217",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "icons/material/LICENSE.txt",
+      "bytes": 11357,
+      "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "icons/material/README.md",
+      "bytes": 214,
+      "sha256": "571178e31875f351a8a19c3a1fb223c29b64662b509473f1097bb189efe9eee7",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "icons/material/check.svg",
+      "bytes": 300,
+      "sha256": "b743edee1e451d4b5dd62cccddd8b2726d3eb8587806c2dcf341e527edf95607",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "icons/material/chevron_right.svg",
+      "bytes": 309,
+      "sha256": "186abebee7bef0b2bc9dc8598c057074d932b355bc37239c5a0ddb308fbf588f",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "icons/material/expand_more.svg",
+      "bytes": 313,
+      "sha256": "9802c62be8f937eee6f808e478a20a72e70ddb35793e5e0db422e23e83858678",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "icons/material/explore.svg",
+      "bytes": 608,
+      "sha256": "2a8433fe386c496e725ce39deb77b84840d71c5dad8948173452041108af2c7b",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "icons/material/memory.svg",
+      "bytes": 853,
+      "sha256": "f3347c10693aa75265d3dde22b02c244bb5093163b3078510da055ef3db6a10d",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "icons/material/menu_book.svg",
+      "bytes": 1138,
+      "sha256": "3327047961e6ec0a924c09c4beed9873642c1f4173638989d91cd14d3fc69e44",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "icons/material/play_circle.svg",
+      "bytes": 485,
+      "sha256": "19f3aeb5b6b74991d4bb1f4f3ecddff7109eaf61c4eb59ccc45dd3fa908ab936",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "icons/material/science.svg",
+      "bytes": 345,
+      "sha256": "8798e7d12cc1eac54595c2b4a28a9eabbdfe23f6735cb4cdf9f74ce3943949c2",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "icons/material/smart_display.svg",
+      "bytes": 346,
+      "sha256": "67842cb205e9f4d4aae3a626f1af282f3c33b6ea6a3a2587a77b029ea55e6e5c",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "icons/material/terminal.svg",
+      "bytes": 502,
+      "sha256": "ba924a0c39561794685040e624daa32ac86a130323eeec67093611518cf03560",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "index.html",
+      "bytes": 6676,
+      "sha256": "ba731b45f6f8d9c7475f8b79662bcff8c0538b9f4994c65648f3e72044e645d0",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "inference-accounting.mjs",
+      "bytes": 599,
+      "sha256": "eccfccf40d7ede51bf2d7878f2fb8cb2e4440b21c89c789ca0a54d704b6648d4",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "inference-capstone.mjs",
+      "bytes": 654,
+      "sha256": "bcc2f1d24e4cdc2ab6f2aa5acece39648220a864484d641a82bde1e40c549f2c",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "inference-model.mjs",
+      "bytes": 48,
+      "sha256": "bb2a85c5db3e4cfcd7556dd02334d2c7367e4a50a9915c756d218909eaac4947",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "inference-moe.mjs",
+      "bytes": 1603,
+      "sha256": "cf016313ff64a8f56fc06859e745b2255d6624b5dc0f971d18e164da432a48df",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "inference-quantisation.mjs",
+      "bytes": 1418,
+      "sha256": "e1968544fc6073d99bb93ae6adede0b2d4528b40fd30be404ce42ec657a1202c",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "inference-stage/capstone.mjs",
+      "bytes": 5340,
+      "sha256": "364ba37f164ac23bb33e22b746b34a0ce4f3afb32bfbe79464250bdec20101a6",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "inference-stage/chapters.mjs",
+      "bytes": 6601,
+      "sha256": "74f978a3f8e0463e5a9fd06e56ef6900d26148eb6d15c4ba157f89e9169a20b7",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "inference-stage/inference.mjs",
+      "bytes": 4438,
+      "sha256": "4d233c9250ce6f9800031ab60c0610a19229417f4a552669c2abefdee52fa662",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "inference-stage/moe.mjs",
+      "bytes": 7632,
+      "sha256": "490613e9f0474ce29d25ef9aaaba9480dcbf8381855eac47b1105c13c31b3f92",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "inference-stage/quantisation.mjs",
+      "bytes": 6401,
+      "sha256": "cae7ce93568417d9c81391b84ecaf328c21b7f5ac4e25e319ef7cb76097a9e54",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "jetson-capstone.mjs",
+      "bytes": 121,
+      "sha256": "0ed65a5cbd2df2b227bdaf9095f55610d085c6996bddd8aea37fe5b6b1797151",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "jetson-inference.mjs",
+      "bytes": 124,
+      "sha256": "c283a1718a601d38a5b8ac6352f6fd716013e091f12bca08c4a9c483078730bb",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "jetson-memory.mjs",
+      "bytes": 117,
+      "sha256": "89848482b343ff637ca433a06e943f6b66aa91d4f7cb0b7884256a6211b0c8d1",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "jetson-model.mjs",
+      "bytes": 45,
+      "sha256": "16afc17979621297c1ce6877348bcf33d7d13441c5cf83925b5a62573d1e7db5",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "jetson-power.mjs",
+      "bytes": 105,
+      "sha256": "79217b37957b6abb85d11dbd7e38fda21b872d76d704ff31a317ea53166bab6c",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "jetson-stage/capstone.mjs",
+      "bytes": 3950,
+      "sha256": "bc5fd1a1764f4669a1c095866802e82631efcb236add0b1f1d1e4d07db1c6d79",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "jetson-stage/chapters.mjs",
+      "bytes": 4760,
+      "sha256": "14bb7a9ab7ab562ccf5ce9e4f0b84b27a955569c6e7473b1400a184ef70dbafd",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "jetson-stage/inference.mjs",
+      "bytes": 3884,
+      "sha256": "a5fd81f28f88e6d7bbd331836e1548afb852a70d1db8aa4916cd56b4fc52e006",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "jetson-stage/memory.mjs",
+      "bytes": 3920,
+      "sha256": "2fff109a85f68e0dd7e74d47cd9e9a5b44d0f5b8076dc43520eda76837c67349",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "jetson-stage/numeric-answer.mjs",
+      "bytes": 1441,
+      "sha256": "9ba3817deedd9c3a27503c279ce283a652c15f3f6d6026442ad1b6751135cf11",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "jetson-stage/power.mjs",
+      "bytes": 3538,
+      "sha256": "53231d35a809d8c84c72eec9c16063ecbb37519b3ff4c24e558967f1f80c88bb",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "launch-observation.mjs",
+      "bytes": 2927,
+      "sha256": "8ab298c3a6f06f2f6fdd9031b3c70df4f80b5ef36433c7e86b14c63ed837d532",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "learner-work.mjs",
+      "bytes": 11687,
+      "sha256": "d099ae70dc8f4ef0d07ab0688ec5b250f62b7836cc5f6440637c3fb464bde529",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "lesson-resources.mjs",
+      "bytes": 9501,
+      "sha256": "836ee7c6fe3fcca07d615272fe510dfc94d00ead9f1ef17e06fbd9c10c04707e",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "mastery-advanced.mjs",
+      "bytes": 5140,
+      "sha256": "242bb426fdaa2d3ae2810c3098504eee5db926c2dfd79f18387fecb3a157c6a1",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "mastery-ai.mjs",
+      "bytes": 9378,
+      "sha256": "9d7c1013385c5e85f3ca234efc571c23fe807fd5c0a76ace836f39556b0cdb52",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "mastery-architecture.mjs",
+      "bytes": 3994,
+      "sha256": "8b91a16e8093d422a674270038e06f42cb36b589b0a045e89b061ea675e8598e",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "mastery-budget.mjs",
+      "bytes": 1199,
+      "sha256": "355ce919f27598300db4d28f3fc4b4e2f4ba819eca774ea7c0874b33697bdaa3",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "mastery-catalog.mjs",
+      "bytes": 191407,
+      "sha256": "378c6be719ecab968bb1194bc62c1ca296292d4cdad5606c10ffa7c2d1226dd3",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "mastery-cooperative.mjs",
+      "bytes": 15132,
+      "sha256": "8f377d9a2cf5c06422e3c9cba14228028de0eb402fb1517611f28199fbe0a4b2",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "mastery-distributed.mjs",
+      "bytes": 2572,
+      "sha256": "534d910064adbddf70c3dad91e2f95b1cf8ace91fd7fb4468105287173119ecc",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "mastery-extension.mjs",
+      "bytes": 22270,
+      "sha256": "7859cefb82913663ee56a9ca63305b5a184b18662ed32386a7d5caf8d8ab4151",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "mastery-inference.mjs",
+      "bytes": 4702,
+      "sha256": "e03103f123db13764975c138e2aba77ee7804bd23e4b73d0bcb2f71e4c925cf8",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "mastery-jetson.mjs",
+      "bytes": 2430,
+      "sha256": "0f46a3430423f881a75e8dcea2db7451c10a6454d2635dc0341569756be93a8d",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "mastery-performance.mjs",
+      "bytes": 5037,
+      "sha256": "9d555004c84168fbf6d34a66259ccbae3bb438b39100043c251fa9eae4669c12",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "mastery.mjs",
+      "bytes": 28823,
+      "sha256": "b03e189f28f2ecff94c60d3f8df95f9b2f50ace15ab14dca760658d346e49874",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "material-symbols.css",
+      "bytes": 173,
+      "sha256": "c76b26938ba013e3a42f5d113d01dd97b557cfde7f0e665ec411edf4eaf10f0c",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "material-symbols.mjs",
+      "bytes": 5958,
+      "sha256": "648107fb4fa9de65a4b9c5fb82ae0596cc7683909cddc0fe4a1306b8204d77d0",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "matmul-model.mjs",
+      "bytes": 2330,
+      "sha256": "632832d40565174ee2f14693dc0ad5a134fd732626570057d2f4b8d8e67bf635",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "matmul-trace.mjs",
+      "bytes": 18210,
+      "sha256": "ef4ca5e69d302dbf76547dca8b4bff17d46a4d4007256fffe556983cdeff74ce",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media-durations.mjs",
+      "bytes": 383,
+      "sha256": "3e6d5d4372823636ffa48f5b84e017c753ba4949e6ca514343cbb77431d05f85",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media-range.mjs",
+      "bytes": 1221,
+      "sha256": "29905c077b74d5d15e4e4945c4b4a94b8d17190ef46c49cf8bbde876336d7b9f",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/coalescing/captions.vtt",
+      "bytes": 1159,
+      "sha256": "bc813c3fbbaa1d732db5d06ddecef9ba48ad7528d5ca6b02e910c31c2caac5dc",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/coalescing/poster.webp",
+      "bytes": 16562,
+      "sha256": "007fc2f6a91917a9ac1c78487f6074bb3453945464ebfc275ac2c61000087c5a",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/coalescing/walkthrough.mp4",
+      "bytes": 2288846,
+      "sha256": "4ba8940c67744aa90e344ab093ca7a0873c139110dcd190b29205664a038182b",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/divergence/captions.vtt",
+      "bytes": 918,
+      "sha256": "65afe312be669142c19896ca419304ef23f9aea6ed5e105defe8e9cde0ca70aa",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/divergence/poster.webp",
+      "bytes": 18042,
+      "sha256": "c9db1de2175cfd37552cc7016e14fafc276bd836e1be66e2c571618efb85b9b1",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/divergence/walkthrough.mp4",
+      "bytes": 1749376,
+      "sha256": "28ee73c841d73c6dbdff82cdbd5271b6c09b3bac5b13de3a179aab01d3428b05",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/fusion/captions.vtt",
+      "bytes": 728,
+      "sha256": "7e1d07f1f9ab38f20fa1132b934287900fdaef02b5732bf03aebde1430850a40",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/fusion/poster.webp",
+      "bytes": 10080,
+      "sha256": "27b585f315c1d55c3c3e6e4fe17af4659549c91d49efc2fac28637cb0acc0620",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/fusion/walkthrough.mp4",
+      "bytes": 1236925,
+      "sha256": "835f043c98dc6f30c56170bb7d7f154b9aeda9b92aea2733907afae42acae286",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/gather/captions.vtt",
+      "bytes": 660,
+      "sha256": "f88d2102b03e1105314accde8d34c2af712c813f3b5de47c6429652dfb4cc28e",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/gather/poster.webp",
+      "bytes": 10904,
+      "sha256": "9fd836e99e9b284950d9b361edbb60e812abe4851096867ad58ac31604f3e8fd",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/gather/walkthrough.mp4",
+      "bytes": 1088769,
+      "sha256": "f51e0e4a3528c11a746bce46dfd827aefac1b9129381c28c047067d147c5bee0",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/histogram/captions.vtt",
+      "bytes": 785,
+      "sha256": "91f7b7a0c2ac18469886107950049f50e9cb0686519a11a900b9d1044e06e1be",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/histogram/poster.webp",
+      "bytes": 13652,
+      "sha256": "d8d671f336d2da3ed6f39a78fb1602ecf057159f24d477d3cced949473822a89",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/histogram/walkthrough.mp4",
+      "bytes": 1474055,
+      "sha256": "fd4b9f6bfd97266f3cc42ff1ab88a2a90ed975f02959921c008cca8225fc1a4c",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/matmul/captions.vtt",
+      "bytes": 713,
+      "sha256": "b90dd2d019774e009f0805d8cda85295e02fb65381ef04ff178e118b84b156a8",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/matmul/poster.webp",
+      "bytes": 12400,
+      "sha256": "db0f52fff3a635799579eeb9e66e03a36ac3fafa28e244909e3c347d2aed1807",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/matmul/walkthrough.mp4",
+      "bytes": 1220270,
+      "sha256": "25551fa5917c53d8dfe0f1c450de994049f818cf15c1af0cf52b5ef02a7cfcd2",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/precision/captions.vtt",
+      "bytes": 690,
+      "sha256": "7a18d8540504e58678803cb8bc8808da8d46c0a7220a76df5b06d63d4e9b12cb",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/precision/poster.webp",
+      "bytes": 10436,
+      "sha256": "c33d407bd9b514864d94e16b641e4c7d71b093404ccbcba7d014d7c5a1c27793",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/precision/walkthrough.mp4",
+      "bytes": 1140037,
+      "sha256": "e4e42830822636847a68b09604c7734355fdd8f3119a062a33cecc26309ae6da",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/reduction/captions.vtt",
+      "bytes": 886,
+      "sha256": "0ad582e1db938f755facec751693b67e24dce808aab9b181f2471fbe3f509dc5",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/reduction/poster.webp",
+      "bytes": 13796,
+      "sha256": "0fb7eef41a5dbf6906f11893f720487f602a20d6833968a08a194dcf2870b612",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/reduction/walkthrough.mp4",
+      "bytes": 1716773,
+      "sha256": "68096cb8335a4b7058b74376c9bd0ce52e746fdcbf7e864c8dba2022e839f572",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/scan/captions.vtt",
+      "bytes": 833,
+      "sha256": "bbf6fd70140885efa3d3ecfdafb51530ee3bc2fbc87a489dc4063756585c9843",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/scan/poster.webp",
+      "bytes": 13568,
+      "sha256": "fdd1415ab639e1b6163c3c4a7ad72a4b0a033da356dd3bf1a49cc128c5ab433b",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/scan/walkthrough.mp4",
+      "bytes": 1668611,
+      "sha256": "5d54cd389222f8f680acbff88b772a9fc81c91f486f8ba9ebd11a878a02695cd",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/softmax/captions.vtt",
+      "bytes": 598,
+      "sha256": "6f53b015dcab7a3d3189b0cde5fa4627d55d51feb052a898dd7f0a9ad430968e",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/softmax/poster.webp",
+      "bytes": 10356,
+      "sha256": "6807ee01dbc8fc23c1ddd4a40f15d147b2db45fa614b37f965f5703015d25c7e",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/softmax/walkthrough.mp4",
+      "bytes": 1156164,
+      "sha256": "8e737111388e0c3a9164c9ae92f24f2bbc86092c34aea49d9b3e545ef81ec02c",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/stencil/captions.vtt",
+      "bytes": 601,
+      "sha256": "0e4db719c2f2090957d549d1150f5c9568c1703b30dba223ecf559eea825afc8",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/stencil/poster.webp",
+      "bytes": 14608,
+      "sha256": "bdbfb0044d7aa3ae08cf123ca148dd7f43a5caf641e499084a739d9433a390f1",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/stencil/walkthrough.mp4",
+      "bytes": 1113799,
+      "sha256": "24be72c5e98eedf8338dae6e3483551c1f48d8d16621e00fb552c57c16eef691",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/sync-debug/captions.vtt",
+      "bytes": 621,
+      "sha256": "8fcd84bbdc909ed676b7262687188de446a36abd2f833e3b88bbd93435f4794e",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/sync-debug/poster.webp",
+      "bytes": 12710,
+      "sha256": "909ae8e3fdf7bb70ff55fe620c7c9d6420d289c13a81fef6c6f139bd334a1c86",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/sync-debug/walkthrough.mp4",
+      "bytes": 1156224,
+      "sha256": "4daaa445814d56f647d167ff9d9fb68f0fa209dd723e3fbb7e3a506e94692b35",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/tiled-transpose/captions.vtt",
+      "bytes": 549,
+      "sha256": "143dc961dacd6dc956c305d0c7dbb9814b571e955f4fa828a6a3bc70c5e03065",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/tiled-transpose/poster.webp",
+      "bytes": 11412,
+      "sha256": "01ec14c5959845e4ce4fd8ab31c02c73755a557feb12c1022e143ff4b403f1eb",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/tiled-transpose/walkthrough.mp4",
+      "bytes": 1079960,
+      "sha256": "dce7b6a2d85d7595937f238095ced49bd4b93abaea593425f03267090c87b246",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/transfers/captions.vtt",
+      "bytes": 900,
+      "sha256": "09852f988f4fe5959215fa555dd5ca419e92cedbbbd7caf7a214886352832260",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/transfers/poster.webp",
+      "bytes": 9660,
+      "sha256": "79b9dfa239fbdb9688ee8bc2ef52e4bda78bf372efed719238b45221477aa397",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "media/transfers/walkthrough.mp4",
+      "bytes": 1632440,
+      "sha256": "d9826958b866c259c44da007e050c0dc7e9c0ef2d6a8c07cc38069af8a8d4d66",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "mixed.mjs",
+      "bytes": 7159,
+      "sha256": "11d7d7baf5b1355c9145507d35d133904b16851f0a05b1897fb2e77ce9436a44",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "notebook-support.mjs",
+      "bytes": 13713,
+      "sha256": "ba70d3dd1b64cf5c6ffaab7a784a1c1bea623f6ebd5fe9f11657579f3fc5a80c",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "notebook.mjs",
+      "bytes": 26252,
+      "sha256": "4acede4ac86ae66e26f59707c0ad03d35a14a9dd74c79b12ceb9105b704c350e",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "offline.mjs",
+      "bytes": 36941,
+      "sha256": "106f0567a35b3a3ed51fdb172f0eb64fa7e49b0fc64e8a8b3e6fe65669e4b61b",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "performance-benchmark.mjs",
+      "bytes": 2161,
+      "sha256": "33cb47f6a962c277de4453205c612ae24f9775c5c13296ca8540df27a2f68d66",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "performance-model.mjs",
+      "bytes": 4699,
+      "sha256": "c0bee222f3083d64a508ba80e2d9f80bd856a978b231fcabdf3e960cca3c8b42",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "performance-primitives.mjs",
+      "bytes": 4072,
+      "sha256": "02d8cc9be6c891acceea485df053ba3798d81567330488a02bf023189a873941",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "performance-registers.mjs",
+      "bytes": 3241,
+      "sha256": "973b7d8be2ff9fde1cea6ba018dd59b119f108e2b75d9b2617d1da550a4527fe",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "performance-roofline.mjs",
+      "bytes": 3565,
+      "sha256": "a5e5944c97f9355e21da4eee1f84547b820e3c7b3bacf0b15cda5e135426c7bb",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "performance-streams.mjs",
+      "bytes": 3206,
+      "sha256": "d0f45c4582c963bdf95151f18e11079daf668b0343cdbc14afbbd7d6d2f0119f",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "precision-model.mjs",
+      "bytes": 1901,
+      "sha256": "4246af6cc5924480423338fab6a1289fd0e3934d59ba70a384a16d936bcae4f8",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "precision-trace.mjs",
+      "bytes": 9892,
+      "sha256": "c066ed9bc5884a7bc3beda8327fd2a49cee8839cec50460e38ac307b92c4132e",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "primitives.mjs",
+      "bytes": 6637,
+      "sha256": "59174f0100108e71a3d5148a2942c0f61cbef1ccaa257dc8fbc7dc68cd7be048",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "reduction-model.mjs",
+      "bytes": 2667,
+      "sha256": "cf5f1083030c4d5345861327a11a7487e27bfcee3868805e48725e0a1b7d0c7a",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "reduction-trace.mjs",
+      "bytes": 15342,
+      "sha256": "a182ab3e9cc0e622c6e7f39f94739ac12e13266010a9034157edc364d9ed0eef",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "registers.mjs",
+      "bytes": 5650,
+      "sha256": "0c5f5d678efd16db43b17894f1ef186f2d5f29efc264010feb52c7194dcceca9",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "release-contract.mjs",
+      "bytes": 1337,
+      "sha256": "62bbd0cb2f7cc50054a0f3260aab819e283b7a30a920aed6b7af56dbc4ba0e66",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "release-metadata.mjs",
+      "bytes": 1063,
+      "sha256": "ddd2eda127f445653752c5de27ead33b1a3e415e66a49d7f37a07a0f6ad05962",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "roofline.mjs",
+      "bytes": 4984,
+      "sha256": "9419be4dde62728719c28f217342c463c471583a75e942e9f7aec45ff0172c1f",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "run-worker.mjs",
+      "bytes": 2983,
+      "sha256": "9013c38c03a414921c6992aeb223d212c61b04a63d349055a3fd3b0ba79bd7ba",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "runner_host.py",
+      "bytes": 6178,
+      "sha256": "38e52edc5cf0d19cd606845933b58ac5e105e1c0c3fca8b230bf4fe8ee01e0bd",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "runtime-recovery.css",
+      "bytes": 1024,
+      "sha256": "b96ea3972c3a25a7f922aee074453ae111209f4e3b77af5a24056fa80f61ba3d",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "runtime-recovery.mjs",
+      "bytes": 3513,
+      "sha256": "a5babfec8c941b98d01e151fdbad54798687b22d5f14175b7d53140ce8833a55",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "runtime/gpgpu-sim-LICENSE.txt",
+      "bytes": 65526,
+      "sha256": "de84a84c23dbb764a4b62beed58100c0c7012356df05809ea7de9bc4fc097c36",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "runtime/gpgpu-sim.mjs",
+      "bytes": 163633,
+      "sha256": "a10b4269f9806f9f1d624ef542f76d3c7f89dea0117f83b5cf2ba4f893088e39",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "runtime/gpgpu-sim.wasm",
+      "bytes": 2984982,
+      "sha256": "59fa21ccd1a1f3b4e82e51a7436c925aad72e1b8f415eabee81fbac231708919",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "runtime/llvmlite.zip",
+      "bytes": 37999,
+      "sha256": "4e953b4562bd82546c855be3d9b3291305737d3ee3100d345811f9834c98eaf9",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "runtime/numba-0.68.1-cp312-cp312-pyodide_2024_0_wasm32.whl",
+      "bytes": 2694277,
+      "sha256": "918de23b33f1afffefe3ac47fd01eb91579709e6bec92c343a3f182710ecd893",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "runtime/numpy-2.0.2-cp312-cp312-pyodide_2024_0_wasm32.whl",
+      "bytes": 3061133,
+      "sha256": "ebb61241d962b98b21597d7ce43b67668a6d5bab3acec4fbe958657320d7cd08",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "runtime/nvptx.mjs",
+      "bytes": 70664,
+      "sha256": "683e8cd4b4d72cf3a6e35d181f488a19d0c51e258d0f23392a1d1fb526bbd64a",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "runtime/nvptx.wasm",
+      "bytes": 13330610,
+      "sha256": "b0f8b20f9c9500cade2afd7925235323232f12ed821de8e0c328407c2e4f2f00",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "runtime/pyodide-LICENSE.txt",
+      "bytes": 16725,
+      "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "runtime/pyodide-lock.json",
+      "bytes": 112205,
+      "sha256": "9c45b916001a750f4102fc287494f3eab215909c7535c626a20db80fd6333e2c",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "runtime/pyodide.asm.js",
+      "bytes": 1255688,
+      "sha256": "6b4c90de5b7172873f04f21884d0e9d2274e305fe32116558fe3e4fbe3618d51",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "runtime/pyodide.asm.wasm",
+      "bytes": 10105545,
+      "sha256": "a50dd1843f805a0b7c45b61037ee0d7b26dfe85efe0e18ef95a34ad24e401f5f",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "runtime/pyodide.mjs",
+      "bytes": 13887,
+      "sha256": "ff89fd2731cfbec695ec5daf1055478462059816b3d441395d7cd923234b6cfa",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "runtime/python_stdlib.zip",
+      "bytes": 2360737,
+      "sha256": "16611534726e5d8ac2bd8f926410b2dcb8d6f49aa24913463533b457a2115c16",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "saved-version.mjs",
+      "bytes": 4545,
+      "sha256": "7f50d46bd751cde3227e95bf0a13e3fd8dc62d48af0982315389b9c87e823df0",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "scan-model.mjs",
+      "bytes": 2438,
+      "sha256": "422b34adddfc3cad9cf921cd8b26486a20e56a9367584d2d633f64c83082b66d",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "scan-trace.mjs",
+      "bytes": 15443,
+      "sha256": "a6e5a6af3c34ac2d3ef498c6f3fb465bf4940decdf99ca878fc49e5b345004a7",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "softmax-model.mjs",
+      "bytes": 1841,
+      "sha256": "f5c0108f1d3060699de10d9e494407387e69d2ea4549d6141d5f02e88ddc26e2",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "softmax-trace.mjs",
+      "bytes": 17101,
+      "sha256": "430dc2e0005e3ca00df5b61839f215fb4253ea7119a0aab611da5a0d46ee72dd",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "source-migration.mjs",
+      "bytes": 734,
+      "sha256": "ba2c9d6a3dce061eee4663a6906f3b901e7412335b131b999cf51340ed491b1b",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "starters.json",
+      "bytes": 29140,
+      "sha256": "301e626c71377264844edde66ce267e83e3fba620154ba95518ab33ed9605418",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "stencil-model.mjs",
+      "bytes": 2361,
+      "sha256": "cdb89e16e44214a74ca2f464ed3c7cb2587ab90371ad0cb99130cbbcdbe9521f",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "stencil-trace.mjs",
+      "bytes": 16052,
+      "sha256": "9479f94152495ea14670c1bd10e75d850a9b13b477f6dc47b60899d59562d551",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "step-controller.mjs",
+      "bytes": 1632,
+      "sha256": "8a9ef2af0b76ab8dd6cae2f9c18307ada601ed67e16f113aedcf801f1be70ebd",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "streams.mjs",
+      "bytes": 8044,
+      "sha256": "950ea04eefc9036cbb71ec6c941419058e86accb056fc52f70448be304899c39",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "styles.css",
+      "bytes": 70584,
+      "sha256": "bb52df751307f1cc68f7e4d55d2c47259d1f27b3da63f04398352a8157418880",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "sync-debug-model.mjs",
+      "bytes": 2646,
+      "sha256": "a50f68c5b4115ab521971268866bf0817c9273498647d408ed9567f3736aff89",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "sync-debug-trace.mjs",
+      "bytes": 11869,
+      "sha256": "5ebbe19438403d6a89740069471473ad37db12f3cc7e30aa29f8dfd18674763e",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "thread-map-model.mjs",
+      "bytes": 4620,
+      "sha256": "d2cc1a61394c7d2b79d69ed011d72e74fdf2aed42489f8992b44350ad4fe361a",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "thread-mapper.mjs",
+      "bytes": 16156,
+      "sha256": "d90f97e2e1404ff33fc45f7d2fbf2c034903d781812b64c0b2226f25bb353137",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "tiled-transpose-model.mjs",
+      "bytes": 1395,
+      "sha256": "de8463865cb094f2a11347f46714e446744ac9f128aa2935af145c6e266eebf7",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "tiled-transpose.mjs",
+      "bytes": 21100,
+      "sha256": "2d3286333889748093d143724f7dd82f8a0147adf40be7584815e629bc1fe236",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "transfer-model.mjs",
+      "bytes": 3377,
+      "sha256": "9cd32368ceadfa85cef7d2c0138222b2e3ad53e8358677ffaddd81d072da7ae6",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "transfer-trace.mjs",
+      "bytes": 14724,
+      "sha256": "068ab8d38ed956301334b0a4d13f017c7d61b31b4c4a91f888dcd333d0fa45e3",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "visual-selection.mjs",
+      "bytes": 3307,
+      "sha256": "b6d8be1f0ff9d5317959af8612414d12d0930abaea34258630dc3e51fed004b3",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "walkthroughs.mjs",
+      "bytes": 24419,
+      "sha256": "6a732a62007d1c2f1025690f0bd782d6d66713ffad5bda93d3d5f9c2735fa089",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "warp.mjs",
+      "bytes": 4444,
+      "sha256": "98b77379eed8e126865fa0944d349decb458789c0604170925aa1dd84f6956ab",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "wasm-compiler.mjs",
+      "bytes": 4134,
+      "sha256": "7a47fdfaa759d3c52d8863ddfbb030ab284fba848c526e47d49f1acdbccbbcc2",
+      "immutable": true,
+      "root": false
+    },
+    {
+      "path": "wasm-numba.py",
+      "bytes": 6368,
+      "sha256": "de06b59d2fb78774383f124076cc77a97f7be3d83e437618f928df9c2a6801b6",
+      "immutable": true,
+      "root": false
+    }
+  ],
+  "candidateMatchingAssets": 249,
+  "candidateAssetDifferences": {
+    "index.html": {
+      "candidate": {
+        "path": "index.html",
+        "bytes": 6676,
+        "sha256": "84babbe083727f312a6aa42152ff5343a92e79e23df987bb87c24cb2122320d4"
+      },
+      "published": {
+        "path": "index.html",
+        "bytes": 6676,
+        "sha256": "18bc76d88b56dd219d0774cf0d3dd5229c62628d716aee1948e54ba7eca5a4f7"
+      }
+    }
+  },
+  "normalizedCandidateIndexEquivalent": true,
+  "priorRuntimeUnchanged": [
+    "compile_kernel.py",
+    "gpgpu-device.mjs",
+    "run-worker.mjs",
+    "runner_host.py",
+    "runtime/gpgpu-sim-LICENSE.txt",
+    "runtime/gpgpu-sim.mjs",
+    "runtime/gpgpu-sim.wasm",
+    "runtime/llvmlite.zip",
+    "runtime/numba-0.68.1-cp312-cp312-pyodide_2024_0_wasm32.whl",
+    "runtime/numpy-2.0.2-cp312-cp312-pyodide_2024_0_wasm32.whl",
+    "runtime/nvptx.mjs",
+    "runtime/nvptx.wasm",
+    "runtime/pyodide-LICENSE.txt",
+    "runtime/pyodide-lock.json",
+    "runtime/pyodide.asm.js",
+    "runtime/pyodide.asm.wasm",
+    "runtime/pyodide.mjs",
+    "runtime/python_stdlib.zip",
+    "wasm-compiler.mjs",
+    "wasm-numba.py"
+  ],
+  "workerSha256": "156cf83e2dda7a8e24190366c34493f480155df2b5f0fb5a7714e0456748409d",
+  "rootManifestStable": true
+}

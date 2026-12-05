@@ -1,0 +1,58 @@
+{
+  "label": "after-saved-edit",
+  "workStatus": "Learner work saved in this browser.",
+  "editorValue": "from numba_cuda_mlir import cuda\n\n\n\n\n@cuda.jit\ndef kernel(out):\n    out[0] = 73\n\n\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n\n    out_host = np.array([5], dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n\n    kernel[1, 1](out)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    print(out_host.tolist())\n    return result\n\n\n\n\nif __name__ == \"__main__\":\n    actual = main()\n\n",
+  "activeElement": "<button class=\"button\" id=\"download-notebook\" type=\"button\">Download notebook</button>",
+  "dialog": {
+    "open": false,
+    "modal": false
+  },
+  "mirror": "{\"drafts\":{\"first-value\":\"from numba_cuda_mlir import cuda\\n\\n\\n@cuda.jit\\ndef kernel(out):\\n    out[0] = 73\\n\"},\"programs\":{\"first-value\":{\"0\":\"from numba_cuda_mlir import cuda\\n\\n\\n@cuda.jit\\ndef kernel(out):\\n    out[0] = 73\\n\\n\\n# Host code\\ndef main():\\n    import numpy as np\\n    from numba_cuda_mlir import cuda\\n\\n    out_host = np.array([5], dtype=np.float32)\\n    out = cuda.to_device(out_host)\\n\\n    kernel[1, 1](out)\\n    result = out.copy_to_host()\\n    print(\\\"out =\\\", result.tolist())\\n    print(out_host.tolist())\\n    return result\\n\\n\\nif __name__ == \\\"__main__\\\":\\n    actual = main()\\n\"}},\"restoredDrafts\":{},\"restoredPrograms\":{},\"results\":{},\"predictions\":{},\"caseAnswers\":{},\"preparations\":{},\"completed\":{},\"cases\":{},\"recoveryCopies\":[],\"workRevision\":1}\n",
+  "checkpoint": {
+    "drafts": {
+      "first-value": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(out):\n    out[0] = 73\n"
+    },
+    "programs": {
+      "first-value": {
+        "0": "from numba_cuda_mlir import cuda\n\n\n@cuda.jit\ndef kernel(out):\n    out[0] = 73\n\n\n# Host code\ndef main():\n    import numpy as np\n    from numba_cuda_mlir import cuda\n\n    out_host = np.array([5], dtype=np.float32)\n    out = cuda.to_device(out_host)\n\n    kernel[1, 1](out)\n    result = out.copy_to_host()\n    print(\"out =\", result.tolist())\n    print(out_host.tolist())\n    return result\n\n\nif __name__ == \"__main__\":\n    actual = main()\n"
+      }
+    },
+    "restoredDrafts": {},
+    "restoredPrograms": {},
+    "results": {},
+    "predictions": {},
+    "caseAnswers": {},
+    "preparations": {},
+    "completed": {},
+    "cases": {},
+    "recoveryCopies": [],
+    "workRevision": 1
+  },
+  "focusTrace": [
+    {
+      "event": "focusin",
+      "time": 5055.10000000149,
+      "element": "app-status-open",
+      "active": "app-status-open"
+    },
+    {
+      "event": "close-handled",
+      "time": 5065,
+      "element": "app-status-dialog",
+      "active": "app-status-open"
+    },
+    {
+      "event": "focusin",
+      "time": 5067.900000002235,
+      "element": "Python program source",
+      "active": "Python program source"
+    },
+    {
+      "event": "focusin",
+      "time": 5285.300000000745,
+      "element": "download-notebook",
+      "active": "download-notebook"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,30 @@
+--- /workspace/152-publication/attempt-20261205T004848Z-23331/warm-replay.mjs	2026-12-05 00:48:48.419818464 +0000
++++ warm-replay.mjs	2026-12-05 00:52:40.545411102 +0000
+@@ -13,6 +13,15 @@
+  await context.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
+  const page=await context.newPage(),loc=n=>page.locator('#'+n),errors=[],badRequests=[];
+  page.on('pageerror',e=>errors.push([page.url(),e.message]));page.on('request',r=>{if(!r.url().startsWith(base)&&!r.url().startsWith('blob:')&&!r.url().startsWith('data:'))badRequests.push([r.method(),r.url()]);});
++ // The retained application's asynchronous dialog 'close' handler restores
++ // focus to the status trigger. Hidden alone can precede that handler.
++ // Observe its actual event completion before proceeding with the next user action.
++ const closeStatus=async()=>{
++   await page.evaluate(()=>{window.__publicationCloseDone=false;document.querySelector('#app-status-dialog').addEventListener('close',()=>{window.__publicationCloseDone=true;},{once:true});});
++   await loc('app-status-close').click();
++   await loc('app-status-dialog').waitFor({state:'hidden'});
++   await page.waitForFunction(()=>window.__publicationCloseDone&&document.activeElement?.id==='app-status-open');
++ };
+  const evidence=out+'warm';await mkdir(evidence,{recursive:true});
+  const capture=name=>page.screenshot({path:join(evidence,name+'.jpg'),type:'jpeg',quality:78});
+  const noteSlug='mastery-inference-accounting';
+@@ -24,9 +33,9 @@
+  const oldDraft=all[masterySlug].cases.find(f=>f.id==='held-out-129').program.replace('WIDTH = 64','WIDTH = 32');
+  try{
+   await page.goto(base+'?download=1#lesson/first-value');await editor(page).waitFor();await waitRelease(page,priorId);
+-  await loc('app-status-dialog').waitFor({state:'visible'});await loc('app-status-close').click();
++  await loc('app-status-dialog').waitFor({state:'visible'});await closeStatus();
+   await loc('app-status-open').click();await loc('download-update').filter({hasText:'Save offline copy'}).click();
+-  await loc('version-status').filter({hasText:'Downloaded and ready to use offline'}).waitFor({timeout:90000});await loc('app-status-close').click();
++  await loc('version-status').filter({hasText:'Downloaded and ready to use offline'}).waitFor({timeout:90000});await closeStatus();
+   // First-value source, revised #119 notebook, prediction and completion
+   // must remain byte-identical through this #152 upgrade.
+   await replaceSource(page,editedSource);await loc('prediction').fill(firstNote);await saved(page);
