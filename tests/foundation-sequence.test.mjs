@@ -78,6 +78,7 @@ test('canonical foundation order, local source/explanation pairs and diagrams fi
   }
   const page=await browser.newPage();
   await page.goto(base+'#course');
+  await page.locator('#section-0 ol li a').first().waitFor();
   const links=await page.locator('#section-0 ol li a').evaluateAll(a=>a.map(e=>e.hash));
   assert.deepEqual(links,sequence.map(s=>'#lesson/'+s));
   await page.goto(view(base,'first-launch'));

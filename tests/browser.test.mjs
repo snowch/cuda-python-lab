@@ -6,7 +6,7 @@ import { lessons, modules } from "../src/course.mjs";
 import { standaloneProgram } from "../src/host-program.mjs";
 import { walkthroughs } from "../src/walkthroughs.mjs";
 
-import { launchChromium, reviewPreparation, serveBuild, reviewStrideConfiguration } from "./browser-support.mjs";
+import { launchChromium, reviewPreparation, serveBuild, reviewStrideConfiguration, selectMemoryCase, memorySlugs } from "./browser-support.mjs";
 
 async function runBrowser(t, viewport, exercise) {
   const url = await serveBuild(t);
@@ -111,15 +111,11 @@ test("every case exports a CUDA notebook containing its complete program", async
       const kernel = await readFile(new URL(`../src/kernels/${slug}.py`, import.meta.url), "utf8");
       const starter = standaloneProgram(kernel, lesson.cases.find(c=>c.id===lesson.defaultCaseId)??lesson.cases[0]);
       const excerpts = await page.locator(".lesson-excerpt code, .rel-source-pair pre code").allTextContents();
-      if (["first-value","vector-add","grid-stride"].includes(slug)) assert.ok(excerpts.length>0,slug);
-      else if (["divergence","reduction","histogram","scan","tiled-transpose","matmul","softmax"].includes(slug)) {
+      if (["first-value","vector-add","grid-stride",...memorySlugs].includes(slug)) assert.ok(excerpts.length>0,slug);
+      else if (["reduction","histogram","scan","tiled-transpose","matmul","softmax"].includes(slug)) {
         assert.equal(await page.locator(`#${slug}-code`).textContent(),kernel.trimEnd()+"\n\n# Host launch\n"+starter.split("\n").find(line=>line.trim().startsWith("kernel[")).trim());
       }
-      else if (slug === "transfers") assert.equal(await page.locator("#transfer-code").textContent(),starter.trimEnd());
-      else if (slug === "coalescing") {
-        const code = await page.locator("#sector-code").textContent();
-        assert.ok(starter.includes(code.split("\n").map(line=>"    "+line).join("\n")),slug);
-      } else if (["gather","stencil","precision","sync-debug","fusion"].includes(slug)) {
+      else if (["gather","stencil","precision","sync-debug","fusion"].includes(slug)) {
         assert.equal(await page.locator(`#${slug}-code`).textContent(), kernel.trimEnd());
       } else assert.ok(excerpts.length > 0, slug);
       for (const excerpt of excerpts) {
@@ -131,7 +127,8 @@ test("every case exports a CUDA notebook containing its complete program", async
       }
       if(slug==="grid-stride")await reviewStrideConfiguration(page);
       for (const [index, fixture] of lesson.cases.entries()) {
-        if (lesson.cases.length > 1) await page.getByRole("combobox", { name: "Starter case", exact: true }).selectOption(String(index));
+        if (memorySlugs.includes(slug)) await selectMemoryCase(page,index);
+        else if (lesson.cases.length > 1) await page.getByRole("combobox", { name: "Starter case", exact: true }).selectOption(String(index));
         if (["reduction","histogram","scan","tiled-transpose","matmul","softmax"].includes(slug)) {
           const program = standaloneProgram(kernel, fixture);
           const launch = program.split("\n").find(line => line.trim().startsWith("kernel[")).trim();
@@ -143,10 +140,10 @@ test("every case exports a CUDA notebook containing its complete program", async
         const notebook = JSON.parse(file.contents);
         assert.equal(file.name, `${slug}.ipynb`);
         assert.equal(notebook.metadata.accelerator, "GPU");
-        assert.ok(notebook.cells[0].source.includes(fixture.label), slug);
+        assert.ok(notebook.cells[memorySlugs.includes(slug)?3:0].source.includes(fixture.label), slug);
         const program = notebook.cells.find(cell => cell.metadata.cuda_lab?.task === "exported");
         assert.equal(program.source, `%%experiment ${slug} ${fixture.id} exported\n` + standaloneProgram(kernel, fixture), slug);
-        for (const other of lesson.cases) {
+        for (const other of memorySlugs.includes(slug)?[]:lesson.cases) {
           assert.ok(notebook.cells.some(cell => cell.metadata.cuda_lab?.case === other.id &&
             cell.metadata.cuda_lab.task !== "exported" && cell.source.slice(cell.source.indexOf("\n")+1) === standaloneProgram(kernel,other)), other.id);
         }
@@ -280,6 +277,7 @@ test("architecture walkthroughs play with captions and expose transcripts by key
     await page.locator("html[data-theme=dark]").waitFor();
     for (const [slug, walkthrough] of Object.entries(walkthroughs)) {
       await openLesson(page, slug);
+      if(memorySlugs.includes(slug)) {await page.evaluate(slug=>location.hash="investigate/"+slug,slug);await page.locator(".memory-investigation-return").waitFor();}
       await page.locator(".walkthrough > summary").press("Space");
       const video = page.locator(".walkthrough video");
       assert.equal(await video.getAttribute("aria-label"), walkthrough.title);

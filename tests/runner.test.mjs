@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { lessons } from "../src/course.mjs";
 import { standaloneProgram } from "../src/host-program.mjs";
-import { launchChromium, serveBuild, reviewStrideConfiguration } from "./browser-support.mjs";
+import { launchChromium, serveBuild, reviewStrideConfiguration, selectMemoryCase, memorySlugs } from "./browser-support.mjs";
 
 const displayedRun = /Ran in GPGPU-Sim|Execution stopped|Code runner files|too long|Could not|without a CUDA launch/;
 
@@ -50,7 +50,8 @@ test("Numba compiles the edited kernel and the browser runs the program in GPGPU
     }
     if(slug==='grid-stride')await reviewStrideConfiguration(page);
     for (const [index, fixture] of lesson.cases.entries()) {
-      if (lesson.cases.length > 1) await page.getByRole("combobox", { name: "Starter case", exact:true }).selectOption(String(index));
+      if(memorySlugs.includes(slug))await selectMemoryCase(page,index);
+      else if (lesson.cases.length > 1) await page.getByRole("combobox", { name: "Starter case", exact:true }).selectOption(String(index));
       const { status, output } = await runProgram(page);
       assert.equal(status, "Ran in GPGPU-Sim.", `${slug} / ${fixture.label}\n${output}`);
       const line = output.split("\n").find((row) => row.startsWith(fixture.output + " = "));

@@ -1,13 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {readFile} from 'node:fs/promises';
 import {lessons} from '../src/course.mjs';
 import {laneMasks,checkDivergence,ptxEvidence} from '../src/divergence-model.mjs';
-import {standaloneProgram} from '../src/host-program.mjs';
-import {variant} from '../src/guided-experiments.mjs';
-import {launchChromium,serveBuild,reviewPreparation} from './browser-support.mjs';
 const [alternating,grouped]=lessons.divergence.cases;
-const kernel=await readFile(new URL('../src/kernels/divergence.py',import.meta.url),'utf8');
 const independent=caseId=>Array.from({length:64},(_,i)=>caseId==='alternating'?(i%2?i+1:-i-1):i<32?-(2*i+1):2*(i-31));
 const expected=x=>x<0?x/4:x;
 test('equal signed multisets, all lane memberships, full warps, masks and output values',()=>{
@@ -23,54 +18,4 @@ test('equal signed multisets, all lane memberships, full warps, masks and output
   }
   assert.deepEqual(ptxEvidence('setp.lt.f32 %p1, %f1, 0f00000000;\n @%p1 bra $BB0;\n mul.f32 %f2, %f1, 0f3E800000;'),['setp.lt.f32 %p1, %f1, 0f00000000;','@%p1 bra $BB0;']);
 });
-test('direct lane selection, source identity, preparation and exact run evidence at tablet width',async t=>{
-  const url=await serveBuild(t),browser=await launchChromium(t),page=await browser.newPage({viewport:{width:820,height:1180},hasTouch:true,reducedMotion:'reduce'});
-  await page.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));await page.goto(url+'#lesson/divergence');const id=x=>page.locator('#'+x),tile=i=>id('divergence-warps').locator(`button[data-index="${i}"]`),editor=page.getByRole('textbox',{name:'Python program source'});
-  const saved=()=>id('work-status').filter({hasText:'Learner work saved'}).waitFor();const source=async()=>{await id('editor-tools').evaluate(el=>el.open=true);const d=page.waitForEvent('download');await id('download-source').click();return readFile(await(await d).path(),'utf8');};
-  await page.locator('.divergence-map select').waitFor({state:'attached'});
-  assert.equal(await page.locator('.divergence-map select').count(),1);assert.equal(await id('divergence-model').locator('button[data-index]').count(),64);assert.equal(await id('divergence-model').locator('[data-prev],[data-next],select').count(),0);
-  const check=id('divergence-check'), reveal=check.locator('summary'), total=id('divergence-total');
-  assert.match(await id('divergence-predict').innerText(),/How many lanes take the negative path in each block/);
-  assert.ok(await id('divergence-predict').evaluate(el=>el.nextElementSibling.id==='divergence-check'));
-  assert.equal(await total.isVisible(),false);
-  assert.equal(await page.getByRole('heading',{name:/warp 0 · (mixed|uniform)/}).count(),0);
-  assert.equal(await id('divergence-warps').getByRole('button').count(),64);
-  for(const i of [7,22,31,32,63]){await tile(i).scrollIntoViewIfNeeded();const y=await page.evaluate(()=>scrollY);await tile(i).tap();assert.equal(await page.evaluate(()=>scrollY),y);assert.equal(await tile(i).getAttribute('aria-pressed'),'true');assert.equal(await id('divergence-warps').locator('[data-related="true"]').count(),16);assert.match(await id('divergence-lane').innerText(),new RegExp(`i = ${i}.*x = ${independent('alternating')[i]}`));}
-  await tile(63).press('ArrowLeft');assert.equal(await tile(62).getAttribute('aria-pressed'),'true');assert.equal(await tile(62).evaluate(e=>e===document.activeElement),true);
-  await reveal.press('Enter');
-  assert.ok(await total.isVisible());
-  assert.match(await total.innerText(),/2 of 2/);
-  assert.equal(await page.getByRole('heading',{name:/warp 0 · mixed/}).count(),2);
-  assert.match(await id('divergence-counts').innerText(),/10101010 10101010 10101010 10101010/);
-  assert.ok(await id('run').evaluate(el=>el.closest('.workbench-controls').previousElementSibling.matches('.prediction')));
-  assert.match(await id('prediction-prompt').innerText(),/first two values.*count edit.*negative outputs/);
-  assert.doesNotMatch(await id('prediction-prompt').innerText(),/mixed|mask/);
-  const practical=await id('divergence-experiment').innerText();
-  assert.match(practical,/Multiplying by positive 0.25 keeps negative inputs negative/);
-  assert.match(practical,/counting negative outputs therefore counts the lanes that took the negative path/);
-  await id('prediction').fill('-0.25, 2 and 16 16');await saved();
-  const run=async(f,counted)=>{await id('run').click();await id('run-status').filter({hasText:'Ran in GPGPU-Sim.'}).waitFor({timeout:90000});assert.ok(checkDivergence(await id('run-output').innerText(),independent(f.id),counted));assert.ok(await id('divergence-observed').isVisible());assert.ok(await id('divergence-ptx').isVisible());};
-  await run(alternating,false);
-  assert.match(await id('divergence-observed').innerText(),/First two values: -0.25, 2.*starter prints the output array.*lane model above/);
-  assert.doesNotMatch(await id('divergence-observed').innerText(),/2 of 2|The printed counts are/);
-  await id('divergence-count').click();await saved();await id('divergence-observed').waitFor({state:'hidden'});await run(alternating,true);assert.match(await id('divergence-observed').innerText(),/printed counts are 16 and 16 for Blocks 0 and 1/);assert.equal(await source(),variant(standaloneProgram(kernel,alternating),['counts']));
-  await id('case').selectOption('1');await saved();
-  assert.equal(await total.isVisible(),false);
-  assert.equal(await id('prediction').inputValue(),'');
-  await tile(32).tap();assert.equal(await id('divergence-warps').locator('[data-related="true"]').count(),32);assert.match(await id('divergence-lane').innerText(),/i = 32.*x = 2/);await reveal.tap();
-  assert.ok(await total.isVisible());
-  assert.match(await total.innerText(),/0 of 2/);
-  assert.equal(await page.getByRole('heading',{name:/warp 0 · uniform/}).count(),2);
-  assert.match(await id('divergence-counts').innerText(),/11111111 11111111 11111111 11111111/);
-  await id('prediction').fill('-0.25, -0.75 and 32 0');await saved();
-  await run(grouped,false);await id('divergence-count').click();await saved();await run(grouped,true);
-  assert.match(await id('divergence-observed').innerText(),/printed counts are 32 and 0 for Blocks 0 and 1/);
-  await id('case').selectOption('0');await saved();
-  assert.equal(await total.isVisible(),false);
-  assert.equal(await id('prediction').inputValue(),'-0.25, 2 and 16 16');
-  await id('case').selectOption('1');await saved();
-  assert.equal(await id('prediction').inputValue(),'-0.25, -0.75 and 32 0');
-  const custom=standaloneProgram(kernel,grouped).replace('x * 0.25','x * 0.5');await editor.press('Control+a');await page.keyboard.insertText(custom);await saved();await id('divergence-model').waitFor({state:'hidden'});await id('divergence-observed').waitFor({state:'hidden'});assert.match(await id('run-status').innerText(),/Previous run/);assert.equal(await source(),custom);
-  await id('divergence-prepare').click();await saved();assert.equal(await source(),standaloneProgram(kernel,grouped));assert.ok(await id('divergence-model').isVisible());await reviewPreparation(page);await id('undo-prepare').click();await saved();assert.equal(await source(),custom);await id('divergence-model').waitFor({state:'hidden'});
-  await id('case').selectOption('0');assert.equal(await id('prediction').inputValue(),'-0.25, 2 and 16 16');
-});
+// Replaced dashboard UI: see memory-execution-review.test.mjs and lesson-batch-one.test.mjs for canonical layout, actual runs and recovery.
