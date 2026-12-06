@@ -112,22 +112,22 @@ test('eight advanced and inference lessons teach visible notation, units and set
       await choices.waitFor();
       await choices.getByRole('button',{name:c.scenarios[0].label,exact:true}).tap();
       const prep=model.locator('.advanced-assumptions');
-      assert.ok(await prep.isVisible()&&await prep.getByRole('heading',{name:'Model assumptions and vocabulary'}).isVisible());
+      assert.ok(await prep.isVisible()&&await prep.getByRole('heading',{name:'Assumptions and units'}).isVisible());
       assert.ok((await prep.innerText()).includes(c.intro),route+' introduction');
       assert.ok((await prep.innerText()).includes(c.domain),route+' assumptions');
       assert.equal(await prep.locator('details').count(),0);
       const geometry=await model.evaluate((root,question)=>{
         const setup=root.querySelector('.advanced-assumptions'),cases=root.querySelector('[aria-label="Model case"]');
-        const questionElement=[...root.children].find(e=>e.textContent===question);
+        const questionElement=root.querySelector('.practice-question');
         if(!questionElement)throw Error('No first question matching the actual scenario');
-        const steps=root.querySelector('[aria-label="Model steps"]'),rect=e=>{const r=e.getBoundingClientRect();return {top:r.top,bottom:r.bottom,width:r.width,height:r.height};};
+        const steps=root.querySelector('[data-model-summary]'),rect=e=>{const r=e.getBoundingClientRect();return {top:r.top,bottom:r.bottom,width:r.width,height:r.height};};
         return {width:innerWidth,scrollWidth:document.documentElement.scrollWidth,readsBeforeChoice:!!(setup.compareDocumentPosition(cases)&Node.DOCUMENT_POSITION_FOLLOWING),readsBeforeQuestion:!!(setup.compareDocumentPosition(questionElement)&Node.DOCUMENT_POSITION_FOLLOWING),readsBeforeSteps:!!(setup.compareDocumentPosition(steps)&Node.DOCUMENT_POSITION_FOLLOWING),setup:rect(setup),question:rect(questionElement),cases:rect(cases),targets:[...cases.querySelectorAll('button')].map(el=>({name:el.textContent,...rect(el)}))};
       },c.scenarios[0].question);
       assert.equal(geometry.width,width);assert.equal(geometry.scrollWidth,width);
       assert.ok(geometry.readsBeforeChoice&&geometry.readsBeforeQuestion&&geometry.readsBeforeSteps,route);
       assert.ok(geometry.setup.bottom<=geometry.cases.top&&geometry.cases.bottom<=geometry.question.top,route);
       assert.ok(geometry.targets.every(b=>b.width>=44&&b.height>=44),route);
-      assert.match(await model.locator('[data-model-summary]').innerText(),/No row revealed yet/);
+      assert.ok(await model.locator('[data-model-summary]').isVisible());
       // Preserve the meaningful capability split: four real scalar workbenches,
       // four calculated-only routes with no artificial Run or Console.
       if(catalog[route].conceptual){
@@ -147,23 +147,16 @@ test('eight advanced and inference lessons teach visible notation, units and set
         const independent=c.scenarios.find(s=>s.check);assert.ok(independent);
         await choices.getByRole('button',{name:independent.label,exact:true}).focus();
         await page.keyboard.press('Enter');
-        const input=model.locator('input[type="text"]'),scope=model.locator('#advanced-answer-scope,#inference-answer-scope');
+        const input=model.locator('input[type="text"]'),scope=model.locator('#model-answer-scope');
         assert.ok(await scope.isVisible());assert.equal(await input.getAttribute('aria-describedby'),await scope.getAttribute('id'));
-        assert.match(await scope.innerText(),/Model answers reset when you change model cases or reload/);
-        const check=model.getByRole('button',{name:'Check answer',exact:true}),next=model.getByRole('button',{name:'Next',exact:true});
+        assert.match(await scope.innerText(),/checked answer resets when you change calculation cases or reload/);
+        const check=model.getByRole('button',{name:'Check answer',exact:true}),result=model.locator('[data-model-summary]');
         const [choice,correct]=independentAnswers[route];
         if(choice)await model.getByRole('group',{name:'Choose eligible instruction'}).getByRole('button',{name:choice,exact:true}).tap();
-        assert.ok(await next.isDisabled());
-        await input.fill('wrong');await check.tap();
-        assert.ok(await next.isDisabled());
-        assert.match(await model.locator('[data-model-summary]').innerText(),/No row revealed yet/);
-        await input.fill(correct);await check.tap();
-        assert.equal(await next.isDisabled(),false);
-        await next.focus();await next.press('Enter');
-        assert.match(await model.locator(':scope > p[role="status"]').innerText(),/^Step 1 of /);
-        assert.equal(await next.evaluate(el=>document.activeElement===el),true);
-        await input.fill('Transient draft');
-        assert.ok(await next.isDisabled());
+        assert.ok(await result.isHidden());
+        await input.fill('wrong');await check.tap();assert.ok(await result.isHidden());
+        await input.fill(correct);await check.tap();assert.ok(await result.isVisible());
+        await input.fill('Transient draft');assert.ok(await result.isHidden());
         record.independentWrongAndCorrectGate=true;
         const note='Persisted explanation or program prediction '+route;
         const conceptual=catalog[route].conceptual;

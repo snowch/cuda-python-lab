@@ -1,4 +1,5 @@
-import {chapters,routes,mountModel} from './distributed-model.mjs';
+import {mountReviewModel} from './practice-review-model.mjs';
+import {chapters,routes} from './distributed-model.mjs';
 import partition from './distributed-partition.mjs';
 import topology from './distributed-topology.mjs';
 import collectives from './distributed-collectives.mjs';
@@ -22,20 +23,6 @@ export function buildDistributedCatalog(){
   }));
 }
 export function mountDistributedModel(slug,root){
-  mountModel(root,distributedContent[slug].lab);
-  const [title,prereqs,intro,heading,provenance,assumptions,domain]=[...root.children];
-  title.remove();prereqs.remove();heading.remove();
-  assumptions.textContent='Assumptions and units';
-  provenance.textContent='Hypothetical inputs; calculated / CPU reference only, not device measurements.';
-  for(const b of root.querySelectorAll('button'))b.classList.add('button');
-  root.querySelector('[aria-label="Model case"]').classList.add('architecture-model-choices');
-  root.querySelector('[aria-label="Model steps"]').classList.add('architecture-model-steps');
-  const answer=root.querySelector('input[type="text"]');
-  const scope=root.ownerDocument.createElement("p");
-  scope.id="distributed-answer-scope";scope.className="editor-note";
-  scope.textContent="Model answers reset when you change cases or reload. Save your explanation in the notes below.";
-  answer.setAttribute("aria-describedby",scope.id);answer.closest("label").after(scope);
-  const choices=root.querySelector('[aria-label="Model case"]');
-  root.insertBefore(choices,assumptions);
-  root.classList.add('jetson-model','distributed-model');
+  const lab=distributedContent[slug].lab;
+  mountReviewModel(root,chapters[lab],{slug});
 }

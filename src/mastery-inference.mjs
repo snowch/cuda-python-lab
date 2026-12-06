@@ -1,4 +1,5 @@
-import {chapters,routes,cases,executionSource,executionExpected,admit,mountModel} from './inference-model.mjs';
+import {mountReviewModel} from './practice-review-model.mjs';
+import {chapters,routes,cases,executionSource,executionExpected,admit} from './inference-model.mjs';
 import quantisation from './inference-quantisation.mjs';
 import inference from './inference-accounting.mjs';
 import moe from './inference-moe.mjs';
@@ -28,38 +29,6 @@ export function compareInference(fields,oracle){
  return same(fields.out,oracle.out)?'':'Output values differ from the CPU reference.';
 }
 export function mountInferenceModel(slug,root){
- const s=inferenceContent[slug];mountModel(root,s.lab);
- const [h,prereqs,intro,heading,provenance,assumptionsHeading,domain]=[...root.children];
- h.remove();prereqs.remove();
- const assumptions=root.ownerDocument.createElement('section');
- assumptions.className='advanced-assumptions';
- assumptionsHeading.textContent='Model assumptions and vocabulary';
- assumptions.append(assumptionsHeading,intro,domain);
- const choices=root.querySelector('[aria-label="Model case"]');
- // Read the model's notation, units and rules before choosing or answering a case.
- root.insertBefore(assumptions,choices);
- const code=root.querySelector('pre[data-scalar-source]')?.parentElement;
- if(code){
-  code.querySelector('h3').textContent='Complete scalar source (reference)';
-  // Full source is kept visible after the local prediction/step trace. The
-  // question supplies the necessary values; the editable program is below.
-  root.append(code);
- }
- heading.textContent='Calculated model — not a GPU trace';
- provenance.textContent=s.kernel?'The model is calculated. The exact scalar program in the workbench below produces separate actual output and emitted PTX.':'Calculated / CPU reference only; no Run or hardware measurement.';
- for(const b of root.querySelectorAll('button'))b.classList.add('button');
- choices.classList.add('architecture-model-choices');
- root.querySelector('[aria-label="Model steps"]').classList.add('architecture-model-steps');
- const answer=root.querySelector('input[type="text"]');
- const scope=root.ownerDocument.createElement('p');
- scope.id='inference-answer-scope';scope.className='editor-note';
- scope.textContent='Model answers reset when you change model cases or reload. '+(s.kernel?'The separate Python experiment prediction is saved for its selected starter case.':'Save your explanation in the notes below.');
- answer.setAttribute('aria-describedby',scope.id);answer.closest('label').after(scope);
- const buttons=[...choices.querySelectorAll('button')];
- return fixture=>{
-  if(s.kernel&&fixture.id!=='held-out'){
-   const i=chapters[s.lab].scenarios.findIndex(sc=>sc.scalarFixture===fixture.id);
-   if(i>=0)buttons[i].click();
-  }
- };
+  const lab=inferenceContent[slug].lab;
+  mountReviewModel(root,chapters[lab],{slug,source:sc=>{const f=cases.find(f=>f.lab===lab&&f.id===sc.scalarFixture);return f&&sc.check?executionSource({...f,blank:!!sc.check}):null;}});
 }

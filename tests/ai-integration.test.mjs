@@ -107,7 +107,7 @@ test('Integrated real executable AI journeys, exact source, full output and laun
        await save('runs.json',records);
      };
      if(f.challenge){
-       assert.ok(await id('mastery-recipe-body').isHidden());assert.ok(await id('mastery-hint').isHidden());assert.ok(await id('architecture-model').isHidden());
+       assert.ok(await id('mastery-recipe-body').isHidden());assert.ok(await id('mastery-hint').isHidden());assert.ok(await id('architecture-model').isVisible());
        await run('blank',f.program,blankExpected(f),false);
        const wrong=program({...f,counterexample:true});await edit(wrong);await run('wrong',wrong,expected({...f,counterexample:true}).observed,false);await shot(page,slug+'-wrong');
        const correct=distinctAI(f);await edit(correct);assert.ok(await id('mastery-result-table').isHidden());await run('distinct-correct',correct,f.oracle,true);await shot(page,slug+'-correct');

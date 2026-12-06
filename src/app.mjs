@@ -1,3 +1,4 @@
+import {practiceRelationship} from './practice-relationships.mjs';
 import {syncDebugMarkup,syncDebugPractical,syncDebugConsole,mountSyncDebug} from './sync-debug-trace.mjs';
 import {timelineMarkup,mountTimeline} from "./execution-timeline.mjs";
 import {observedLaunchMarkup} from './cuda-inspector.mjs';
@@ -463,12 +464,12 @@ function showCalculatedLesson(slug) {
   const lesson=lessons[slug],ai=isAICalculated(slug),jetson=isJetson(slug),distributed=isDistributed(slug),modelOnly=ai||jetson||distributed,spec=distributed?distributedContent[slug]:jetson?jetsonContent[slug]:ai?aiContent[slug]:performanceContent[slug],scenarios=distributed?distributedScenarios(slug):jetson?jetsonScenarios(slug):ai?aiScenarios(slug):benchmarkScenarios,index=order.indexOf(slug);
   main.innerHTML=`<article>
     <header class="lesson-heading"><h1>${escape(lesson.title)}</h1><p class="lead">${escape(lesson.summary)}</p>
-      <button type="button" class="trace-link mastery-task-jump" id="mastery-task-jump" aria-controls="guided-title">Jump to current analysis task</button>
+
       ${lesson.intro.map(p=>'<p>'+escape(p)+'</p>').join('')}</header>
     <section class="value-trace" aria-labelledby="guided-title">
       <h2 id="guided-title" tabindex="-1">${escape(spec.heading)}</h2>
       <p>Prerequisites: ${spec.prereqs.map(([route,label])=>'<a href="#lesson/'+route+'">'+escape(label)+'</a>').join(' · ')}.</p>
-      ${modelOnly?'<div id="architecture-model"></div>':spec.model}
+      ${practiceRelationship(slug)}${modelOnly?'<div id="architecture-model"></div>':spec.model}
     </section>
     <section class="reading"><h2>Interpret your evidence</h2>
       <p>${modelOnly?escape(spec.explain):"Which boundary did you compare? Explain how the ranges and outliers affect your confidence. Reject a comparison if work or boundaries do not match."}</p>
@@ -490,7 +491,7 @@ function showCalculatedLesson(slug) {
   if(distributed)mountDistributedModel(slug,root);else if(jetson)mountJetsonModel(slug,root);else if(ai)mountAIModel(slug,root);else mountPerformanceModel(slug,root);
   const notes=document.createElement('section');notes.className='prediction benchmark-prediction';
   notes.innerHTML='<label for="prediction" id="prediction-label">Your prediction</label><textarea id="prediction" rows="2" placeholder="Record your prediction or interpretation."></textarea><p class="editor-note">Saved for this case; model rows are calculations.</p><span id="benchmark-review" hidden></span>';
-  if(jetson||distributed)root.append(notes);else root.insertBefore(notes,root.querySelector('[aria-label="Model steps"]'));
+  root.querySelector('.practice-model-boundary')?.append(notes);if(!notes.isConnected)root.append(notes);
   const exportButton=document.createElement('button');exportButton.type='button';exportButton.id='benchmark-export-work';exportButton.className='button';exportButton.textContent='Export learner work';root.append(exportButton);
   const prediction=find('prediction'),buttons=[...root.querySelectorAll('[aria-label="Model case"] button')];
   let current=0,initializing=true;
@@ -508,7 +509,6 @@ function showCalculatedLesson(slug) {
     apply(version){work.refresh(['caseAnswers']);if(work.dirty||work.saving||work.error)return;prediction.value=version.savedAnswer;prediction.focus();latestReview.reset();updateSaveStatus();}
   };
   find('benchmark-export-work').onclick=exportLearnerWork;
-  find('mastery-task-jump').onclick=()=>{const h=find('guided-title');h.focus({preventScroll:true});h.scrollIntoView({block:'start'});};
   find('complete').onchange=()=>{work.change(['completed',slug],find('complete').checked);updateNav(slug);};
 }
 
@@ -546,7 +546,7 @@ function showLesson(slug, diagnostics=false) {
   const mapped = vectorAdd || gridStride;
   const foundation = firstValue || mapped;
   const relationships = foundation && !diagnostics;
-  const compactWork = (foundation && !diagnostics) || memoryReview;
+  const compactWork = (foundation && !diagnostics) || memoryReview || mastery;
   const modeled = firstValue || mapped || transfers || coalescing || localPrediction || softmax || gather || stencil || precision || syncDebug;
   const retiredTranscript = gridStride && diagnostics ? gridStrideTranscript : undefined;
   // Add the smaller starter without renumbering earlier cases or writing work
@@ -578,7 +578,7 @@ function showLesson(slug, diagnostics=false) {
       <h1>${escape(diagnostics?(vectorAdd?"Debug vector addition":gridStride?"Investigate grid-stride coverage":investigationInfo[slug][0]):lesson.title)}</h1>
       <p class="lead">${escape(diagnostics?(vectorAdd?"Diagnose missing writes, inspect launch records and compare execution traces.":gridStride?"Investigate overlapping visits with a counter and compare larger launch configurations.":investigationInfo[slug][1]):lesson.summary)}</p>
       ${memoryInvestigationMode?`<p>This investigation uses your saved Python and notes from <a href="${lessonURL(slug)}">${escape(lesson.title)}</a>. The worked comparison is fixed.</p>`:diagnostics ? `<p>This optional lab uses the same saved Python and notes as <a href="${lessonURL(slug)}">${escape(lesson.title)}</a>. Program, notes and completion are shared. Use Editor tools to restore the starter if needed.</p>` : ""}
-      ${cooperative?'<button type="button" class="trace-link mastery-task-jump" id="mastery-task-jump" aria-controls="guided-title">Jump to current practice task</button>':''}
+
       <div class="reading lesson-context">
         ${firstValue ? `<p>The CPU (host) runs Python. A <strong>kernel</strong> is a function launched on the GPU (device); each thread runs one instance of that function.</p><p>Here GPGPU-Sim models GPU execution on your CPU, not on a physical GPU.</p>` : `
           ${memoryReview || coalescing || vectorAdd || gridStride ? "" : formatLessonIntro(mastery ? lesson.intro : lesson.intro.slice(0,1), defaultProgram)}
@@ -593,21 +593,23 @@ function showLesson(slug, diagnostics=false) {
     <section class="reading experiment guided" aria-labelledby="guided-title">
       <h2 id="guided-title" ${cooperative||memoryReview?'tabindex="-1"':''}>${firstValue ? "Try it yourself" : "Run the experiment"}</h2>
       ${firstValue ? firstValueExercises.replace("walkthrough’s", "worked example’s") : ""}
+      ${mastery?'<p>Complete the worked case, then the guided change and an independent case. Compare the output with the CPU reference in Console.</p>':''}
       <div class="experiment-choices">
-        ${vectorAdd ? '<input type="hidden" id="case" value="0">' : `<label class="case-control" for="case" ${lesson.cases.length === 1 ? "hidden" : ""}>Starter case
+        ${vectorAdd ? '<input type="hidden" id="case" value="0">' : `<label class="case-control" for="case" ${lesson.cases.length === 1 ? "hidden" : ""}>${mastery?'Practice problem':'Starter case'}
             <select id="case" ${lesson.cases.length > 1 ? 'aria-describedby="case-note"' : ""}>${lesson.cases.map(({label,scalars,blocks,threads}, i) => ({i,label:gridStride ? `${scalars.n} elements · starts with ${blocks[0]*threads[0]} threads` : label})).map(({i,label})=>`<option value="${i}">${escape(label)}</option>`).join("")}</select>
         </label>`}
         ${firstValue || mapped || transfers || coalescing || localPrediction ? "" : '<label for="guided-task">Guided task<select id="guided-task"></select></label>'}
       </div>
+      ${mastery?'<p id="case-note" class="editor-note">Each problem opens its own Python program and saved prediction.</p>':''}
       ${memoryReview?'<div class="memory-case" id="memory-case" hidden><p id="memory-case-label"></p><button type="button" class="button" id="memory-starter">Open the worked-example case</button></div>':''}
-      ${designReview?designPractical(slug,diagnostics):reuseReview?reusePractical(slug,diagnostics):parallelReview?parallelPractical(slug,diagnostics):memoryReview ? (memoryInvestigationMode?investigationPractical(slug,defaultProgram):memoryPractical(slug)) : vectorAdd ? mapperPractical(diagnostics) : gridStride ? stridePractical(diagnostics) : reduction ? reductionPractical : histogram ? histogramPractical : scan ? scanPractical : tiled ? tiledPractical : matmul ? matmulPractical : softmax ? softmaxPractical : gather ? gatherPractical : stencil ? stencilPractical : precision ? precisionPractical : syncDebug ? syncDebugPractical : fusion ? fusionPractical : mastery && !cooperative ? masteryPractical(slug) : ""}
+      ${designReview?designPractical(slug,diagnostics):reuseReview?reusePractical(slug,diagnostics):parallelReview?parallelPractical(slug,diagnostics):memoryReview ? (memoryInvestigationMode?investigationPractical(slug,defaultProgram):memoryPractical(slug)) : vectorAdd ? mapperPractical(diagnostics) : gridStride ? stridePractical(diagnostics) : reduction ? reductionPractical : histogram ? histogramPractical : scan ? scanPractical : tiled ? tiledPractical : matmul ? matmulPractical : softmax ? softmaxPractical : gather ? gatherPractical : stencil ? stencilPractical : precision ? precisionPractical : syncDebug ? syncDebugPractical : fusion ? fusionPractical : ""}
       ${guidedMarkup(memoryReview || vectorAdd || firstValue || (gridStride&&!diagnostics) ? '<input type="hidden" id="guided-task" value="explore">' :
         localPrediction ? '<label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' :
-        mapped || transfers || coalescing ? '<p id="case-note">Cases share kernel edits and keep separate host code and predictions.</p><label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' : "", compactExperiment)}
-      ${cooperative?masteryPractical(slug):''}
-      ${compactExperiment ? '<button class="trace-link" id="continue-to-prediction" type="button" aria-controls="prediction">Continue to prediction and Python source</button>' : ""}
+        mapped || transfers || coalescing ? '<p id="case-note">Cases share kernel edits and keep separate host code and predictions.</p><label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' : "", compactExperiment, mastery)}
+      ${mastery?masteryPractical(slug):''}
+      ${compactExperiment && !mastery ? '<button class="trace-link" id="continue-to-prediction" type="button" aria-controls="prediction">Continue to prediction and Python source</button>' : ""}
     </section>
-    ${(localPrediction && !compactExperiment) || mapped || firstValue ? '' : predictionMarkup}
+    ${(localPrediction && !compactExperiment) || mapped || firstValue || mastery ? '' : predictionMarkup}
 
     <section class="workbench" aria-labelledby="workbench-title">
       <div class="workbench-card">
@@ -633,7 +635,7 @@ function showLesson(slug, diagnostics=false) {
         <div id="source" class="codebox"></div>
         <button type="button" class="button" id="editor-review" hidden>Review saved program</button>
 
-        ${(localPrediction && !compactExperiment) || mapped || firstValue ? predictionMarkup : ''}
+        ${(localPrediction && !compactExperiment) || mapped || firstValue || mastery ? predictionMarkup : ''}
         ${compactWork?'<div id="urgent-work-home" hidden></div>':""}
         <div class="workbench-controls">
           <div class="actions">
@@ -662,7 +664,7 @@ function showLesson(slug, diagnostics=false) {
           ${mapped || transfers || coalescing || localPrediction ? "" : '<button type="button" class="trace-link" id="change-task" aria-controls="guided-task">Task · <span id="brief-title"></span></button>'}
 
         </div>`}
-        ${(!compactWork||(memoryInvestigationMode&&divergence)) ? '<details id="ptx-panel" hidden><summary>Inspect compiled PTX</summary><pre id="ptx-output" tabindex="0" role="region" aria-label="Compiled PTX instructions"></pre></details>' : ""}
+        ${(!compactWork||['mastery-warp-eligibility','mastery-registers','mastery-roofline','mastery-instruction-dependencies'].includes(slug)||(memoryInvestigationMode&&divergence)) ? '<details id="ptx-panel" hidden><summary>Inspect compiled PTX</summary><pre id="ptx-output" tabindex="0" role="region" aria-label="Compiled PTX instructions"></pre></details>' : ""}
       </section>
     </section>
 
@@ -747,7 +749,7 @@ ${memoryReview&&!diagnostics?"":`<details id="native-investigation" class="nativ
   const rememberedMemoryCase = memoryReview && !memoryHasWork(defaultCaseIndex) ?
     lesson.cases.findIndex((_,i)=>memoryHasWork(i)) : -1;
   const selectedCase = readingCase ?? state.cases[slug] ?? (rememberedMemoryCase>=0?rememberedMemoryCase:undefined);
-  if(!memoryReview&&!cooperative&&(localPrediction || softmax || gather || stencil || precision || syncDebug)) find(slug+'-choice').append(input.closest('label'));
+  if(!mastery&&!memoryReview&&!cooperative&&(localPrediction || softmax || gather || stencil || precision || syncDebug)) find(slug+'-choice').append(input.closest('label'));
   if(memoryReview)input.closest("label").hidden=true;
   input.value = lesson.cases[selectedCase] ? selectedCase : defaultCaseIndex;
   let caseIndex = Number(input.value);
@@ -953,13 +955,11 @@ ${memoryReview&&!diagnostics?"":`<details id="native-investigation" class="nativ
     reveal:line=>{if(!editor.reveal(line)) {find('editor-tools').open=true;showLine(line);}},
     inline:firstValue, undoOnly:memoryReview || vectorAdd || firstValue || (gridStride&&!diagnostics),
     choicesLabel:gridStride ? 'Other cases and guided tasks' : mapped || transfers || coalescing || localPrediction ? 'Other guided tasks' : undefined,
-    compactExperiment,
+    compactExperiment, practice:mastery,
     readingTask:savedReadingState()?.controls.find(([id])=>id==='guided-task')?.[1] ?? (mastery ? undefined : mapped || transfers || coalescing || localPrediction ? 'explore' : undefined),
   });
 
-  if(cooperative)find('mastery-task-jump').onclick=()=>{
-    const heading=find('guided-title');heading.focus({preventScroll:true});heading.scrollIntoView({block:'start'});
-  };
+
   find('change-task')?.addEventListener('click',()=>find('guided-task').focus());
   // Keep the question and its evidence in view if a soft keyboard shrinks the viewport.
   function alignPrediction() {
@@ -981,7 +981,7 @@ ${memoryReview&&!diagnostics?"":`<details id="native-investigation" class="nativ
     prediction.addEventListener('blur',releasePrediction);
     window.addEventListener('cuda-python-lab:lesson-changed',releasePrediction,{once:true});
     if(find('compare-prediction'))find('compare-prediction').onclick=focusPrediction;
-    if (compactExperiment) find('continue-to-prediction').onclick=focusPrediction;
+    if (compactExperiment && !mastery) find('continue-to-prediction').onclick=focusPrediction;
   }
   find('work-recovery-link').onclick=()=>control('work-status').focus();
   if (firstValue) {

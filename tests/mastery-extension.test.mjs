@@ -111,62 +111,15 @@ test('Accepted hypothetical budget: independent enumeration, all cap ties, finit
   for(const c of [{width:0,sharedBytes:0,blocks:1},{width:32,sharedBytes:-1,blocks:1},{width:32,sharedBytes:0,blocks:0},{width:32.5,sharedBytes:0,blocks:1}])assert.throws(()=>budget(c));
 });
 function assertFlow(g,width){
-  assert.equal(g.scrollWidth,width);assert.ok(g.task.bottom<=g.continuation.top&&g.continuation.bottom<=g.prompt.top);
-  assert.ok(g.prompt.bottom<=g.prediction.top&&g.prediction.bottom<=g.source.top);
-  assert.ok(g.editorToRun>=0&&g.editorToRun<=44,JSON.stringify(g));assert.ok(g.run.bottom<=g.console.top);
+  assert.equal(g.scrollWidth,width);assert.equal(g.continuation,null);assert.ok(g.task.bottom<=g.source.top&&g.source.bottom<=g.prompt.top);
+  assert.ok(g.prompt.bottom<=g.prediction.top&&g.prediction.bottom<=g.run.top);
+  assert.ok(g.run.top-g.prediction.bottom<=220,JSON.stringify(g));assert.ok(g.run.bottom<=g.console.top);
 }
 async function capture(page,name,element){
   if(!evidence)return;await mkdir(evidence,{recursive:true});await page.locator(element).evaluate(el=>el.scrollIntoView({block:'center'}));await page.screenshot({path:join(evidence,name+'.jpg'),type:'jpeg',quality:72});
 }
-test('New practice models and compact task flow at all widths in both themes', {timeout:180000},async t=>{
-  const base=await serveBuild(t),browser=await launchChromium(t),records=[];
-  for(const width of widths)for(const theme of themes){
-    const page=await browser.newPage({viewport:{width,height:900},hasTouch:true,colorScheme:theme,reducedMotion:'reduce'});
-    const errors=[];page.on('pageerror',e=>errors.push(e.message));
-    if(width===390||width===820){
-      await page.goto(base+'#lesson/first-value');await page.locator('#source .cm-content').waitFor();
-      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
-      await capture(page,`${width}-${theme}-first-value`,'#run');
-    }
-    for(const slug of routes){
-      await page.goto(base+'#lesson/'+slug);await page.locator('#source .cm-content').waitFor();
-      const id=n=>page.locator('#'+n),g=await measureCompactFlow(page);assertFlow(g,width);records.push({slug,width,theme,...g});
-      if(slug===volume){
-        const wording=await id('mastery-supported').innerText();assert.match(wording,/divides each dimension by 2 for threads \(2, 2, 2\)/);assert.match(wording,/explicit covering block triples unless the unchanged formula still covers every axis/);
-        await capture(page,`${width}-${theme}-volume-patterns`,'#mastery-supported');
-        await id('mastery-slice').selectOption('2');const cells=id('mastery-coordinates').locator('button');await cells.first().tap();await cells.first().press('End');
-        assert.match(await id('mastery-coordinate').textContent(),/flat offset 29/);
-        assert.equal(await cells.last().getAttribute('aria-pressed'),'true');
-      }else if(slug===scatter){
-        const cells=id('mastery-coordinates').locator('button');await cells.nth(1).tap();
-        assert.match(await id('mastery-coordinate').textContent(),/input\[0\] = 5, input\[1\] = -2, input\[3\] = 7/);
-        await cells.nth(1).press('End');assert.match(await id('mastery-coordinate').textContent(),/no contributions/);
-      }else{
-        const optionLabels=await id('case').locator('option').allTextContents();
-        assert.deepEqual(optionLabels,choiceOrder.map(caseId=>masteryLessons[choice].cases.find(f=>f.id===caseId).label));
-        assert.deepEqual(await id('guided-task').locator('option').evaluateAll(es=>es.map(e=>e.value)),['explore','worked','compare','omit','held']);
-        records.at(-1).optionLabels=optionLabels;
-        const editorSource=await id('source').innerText(),runStatus=await id('run-status').textContent();
-        for(const [value,shared,blocks,message] of [[64,512,5,/capacity 4; finite-grid bound 4; minimum toy groups 2/],[33,0,5,/capacity 4/],[32,1025,5,/capacity 0/]]){
-          await id('budget-width').fill(String(value));await id('budget-shared').fill(String(shared));await id('budget-blocks').fill(String(blocks));
-          assert.match(await id('budget-summary').textContent(),message);
-        }
-        assert.match(await id('budget-status').textContent(),/Impossible/);
-        await capture(page,`${width}-${theme}-budget-impossible`,'#budget-results');
-        await id('budget-width').fill('0');assert.ok(await id('budget-results').isHidden());
-        assert.match(await id('budget-status').textContent(),/No program was run/);
-        assert.equal(await id('source').innerText(),editorSource);assert.equal(await id('run-status').textContent(),runStatus);
-        await id('budget-width').fill('32');await id('budget-shared').fill('256');await id('budget-blocks').fill('3');
-        await capture(page,`${width}-${theme}-budget-worked`,'#budget-results');
-      }
-      await capture(page,`${width}-${theme}-${slug}-model`,'#mastery-model');
-      await id('continue-to-prediction').tap();assert.equal(await page.locator(':focus').getAttribute('id'),'prediction');
-      await capture(page,`${width}-${theme}-${slug}-flow`,'#run');
-    }
-    assert.deepEqual(errors,[]);await page.close();
-  }
-  await save('geometry.json',records);
-});
+// The canonical responsive lesson journey is covered in practice-review.test.mjs.
+
 test('All prescribed integrated cases plus blank, wrong and independent correct real simulator submissions', {timeout:600000},async t=>{
   const base=await serveBuild(t),browser=await launchChromium(t),records=[],ids=new Set(),freshGeometry=[];
   for(const slug of routes){
@@ -224,7 +177,7 @@ test('All prescribed integrated cases plus blank, wrong and independent correct 
         }
       };
       if(f.challenge){
-        assert.ok(await id('mastery-model').isHidden());assert.ok(await id('mastery-hint').isHidden());
+        assert.ok(await page.locator('.practice-relationship').isVisible());assert.ok(await id('mastery-hint').isHidden());
         await id('complete').check();await saved();assert.doesNotMatch(await id('mastery-verdict').textContent(),/passed/);
         await capture(page,slug+'--'+f.id+'--blank','#source');
         await run('blank',f.program,blankFields(slug,f),false);assert.ok(await id('mastery-hint').isVisible());

@@ -44,46 +44,26 @@ test('Bounded admission, exact run identity and all mismatch fields',()=>{
 });
 function assertFlow(g,width){
   assert.equal(g.scrollWidth,width);
-  assert.ok(g.task.bottom<=g.continuation.top&&g.continuation.bottom<=g.prompt.top);
-  assert.ok(g.prompt.bottom<=g.prediction.top&&g.prediction.bottom<=g.source.top);
-  assert.ok(g.editorToRun>=0&&g.editorToRun<=44,JSON.stringify(g));
+  assert.equal(g.continuation,null);assert.ok(g.task.bottom<=g.source.top&&g.source.bottom<=g.prompt.top);
+  assert.ok(g.prompt.bottom<=g.prediction.top&&g.prediction.bottom<=g.run.top);
+  assert.ok(g.run.top-g.prediction.bottom<=220,JSON.stringify(g));
   assert.ok(g.run.bottom<=g.console.top);
 }
-test('Practice layout, coordinate selection, keyboard and touch at all viewports', {timeout:180000},async t=>{
-  const base=await serveBuild(t),browser=await launchChromium(t),records=[];
-  if(evidence)await mkdir(evidence,{recursive:true});
-  for(const width of widths)for(const theme of themes){
-    const page=await browser.newPage({viewport:{width,height:900},hasTouch:true,colorScheme:theme,reducedMotion:'reduce'});
-    const errors=[];page.on('pageerror',e=>errors.push(e.message));
-    for(const slug of (width===390||width===820?['first-value',matrix,vector]:[matrix,vector])){
-      await page.goto(base+'#lesson/'+slug);await page.locator('#source .cm-content').waitFor();
-      if(slug==='first-value'){assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);}
-      else{
-        const g=await measureCompactFlow(page);assertFlow(g,width);records.push({slug,width,theme,...g});
-        if(slug===matrix){
-          const cell=page.locator('#mastery-coordinates button').first();
-          await cell.tap();await cell.press('End');
-          assert.match(await page.locator('#mastery-coordinate').textContent(),/outside an axis/);
-          assert.equal(await page.locator('#mastery-coordinates button').last().getAttribute('aria-pressed'),'true');
-        }
-        await page.locator('#continue-to-prediction').tap();
-        assert.equal(await page.locator(':focus').getAttribute('id'),'prediction');
-      }
-      if(evidence&&slug===matrix){await page.locator('#mastery-model').evaluate(e=>e.scrollIntoView({block:'center'}));await page.screenshot({path:join(evidence,`${width}-${theme}-rectangular-model.jpg`),type:'jpeg',quality:68});}
-      if(evidence){await mkdir(evidence,{recursive:true});await page.locator('#run').evaluate(e=>e.scrollIntoView({block:'center'}));await page.screenshot({path:join(evidence,`${width}-${theme}-${slug}-flow.jpg`),type:'jpeg',quality:68});}
-    }
-    assert.deepEqual(errors,[]);await page.close();
-  }
-  await save('geometry.json',records);
-});
+// The canonical responsive lesson journey is covered in practice-review.test.mjs.
+
 test('Actual Chromium practice runs, independent edits, restore and export', {timeout:600000},async t=>{
   const base=await serveBuild(t),browser=await launchChromium(t),records=[],ids=new Set(),freshGeometry=[];
   for(const [slug,l] of Object.entries(masteryLessons).filter(([slug])=>[matrix,vector].includes(slug))){
     const page=await browser.newPage({viewport:{width:390,height:900},hasTouch:true,reducedMotion:'reduce'});
     await page.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
-    await page.goto(base+'#lesson/'+slug);
+    await page.goto(base+'?download=1#lesson/'+slug);
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     const id=n=>page.locator('#'+n),editor=page.getByRole('textbox',{name:'Python program source'});
+    // The offline run later reloads the page before cutting the network.
+    // Verify a saved release rather than relying on an incidental HTTP cache.
+    await id('app-status-dialog').waitFor({state:'visible'});await id('app-status-close').click();
+    await id('app-status-open').click();await id('download-update').filter({hasText:'Save offline copy'}).click();
+    await id('version-status').filter({hasText:'Downloaded and ready to use offline'}).waitFor({timeout:90000});await id('app-status-close').click();
     const saved=()=>id('work-status').filter({hasText:'Learner work saved'}).waitFor();
     async function edit(text){await editor.press('Control+a');await page.keyboard.insertText(text);await saved();}
     async function download(n){const [f]=await Promise.all([page.waitForEvent('download'),id(n).click()]);return readFile(await f.path(),'utf8');}
@@ -104,7 +84,7 @@ test('Actual Chromium practice runs, independent edits, restore and export', {ti
         return response;
       };
       if(f.challenge){
-        assert.ok(await id('mastery-model').isHidden());assert.ok(await id('mastery-hint').isHidden());
+        assert.ok(await page.locator('.practice-relationship').isVisible());assert.ok(await id('mastery-hint').isHidden());
         await id('complete').check();await saved();assert.doesNotMatch(await id('mastery-verdict').textContent(),/passed/);
         await id('editor-tools').evaluate(e=>e.open=true);assert.equal(await download('download-source'),f.program);await id('editor-tools').evaluate(e=>e.open=false);
         const blank={...f.oracle,out:f.oracle.out.map(v=>Array.isArray(v)?v.map(()=>-9999):0)};

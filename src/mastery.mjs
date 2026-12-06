@@ -1,18 +1,17 @@
+import {practiceRelationship} from './practice-relationships.mjs';
 import {isDistributed} from './mastery-distributed.mjs';
 import {isJetson} from './mastery-jetson.mjs';
 import {isInference} from './mastery-inference.mjs';
 import {isAdvanced} from './mastery-advanced.mjs';
 import {aiContent,isAI,isAICalculated,aiArrays,aiMatrix,admitAI,compareAI,mountAIModel} from './mastery-ai.mjs';
-import {visualSelection} from './visual-selection.mjs';
 import {isPerformance,performanceContent,admitPerformance,mountPerformanceModel} from './mastery-performance.mjs';
 import {isArchitecture,architectureContent,admitArchitecture,mountArchitectureModel} from './mastery-architecture.mjs';
-import {isCooperative,admitCooperative,cooperativeArrays,shapeKey,dtypeKey,cooperativeContent,mountCooperativeModel} from './mastery-cooperative.mjs';
-import {isExtension,admitExtension,extensionFeedback,extensionContent,mountExtensionModel,budgetMarkup,mountBudget} from './mastery-extension.mjs';
+import {isCooperative,admitCooperative,cooperativeArrays,shapeKey,dtypeKey,cooperativeContent} from './mastery-cooperative.mjs';
+import {isExtension,admitExtension,extensionFeedback,extensionContent,budgetMarkup,mountBudget} from './mastery-extension.mjs';
 
 const practiceContent={...extensionContent,...cooperativeContent,...architectureContent,...performanceContent,...aiContent};
 const calculated=slug=>isArchitecture(slug)||isPerformance(slug)||isAI(slug);
 const taskFirst=slug=>isCooperative(slug)||calculated(slug);
-const hasCustomContent=slug=>isExtension(slug)||taskFirst(slug);
 const rectangular=slug=>slug==='mastery-rectangular';
 const adversarial=slug=>slug==='mastery-adversarial';
 const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -179,32 +178,18 @@ export function evaluateMastery(slug,fixture,source,result){
   return {passed,message:lines.filter(Boolean).join(' '),fields,oracle:admitted.oracle,launches};
 }
 
-const prereqs=slug=>hasCustomContent(slug)?practiceContent[slug].prereqs.map(([route,label])=>`<a href="#lesson/${route}">${label}</a>`).join(' · '):rectangular(slug)?
-  '<a href="#lesson/vector-add">One thread, one element</a> · <a href="#lesson/grid-stride">Grid stride</a> · <a href="#lesson/coalescing">Coalescing</a>':
-  '<a href="#lesson/vector-add">Vector addition</a> · <a href="#lesson/grid-stride">Grid stride</a> · <a href="#lesson/histogram">Histogram</a>';
 export const masteryMarkup=slug=>`<section class="value-trace" aria-labelledby="mastery-title">
   <h2 id="mastery-title">${practiceContent[slug]?.heading??(rectangular(slug)?'Map a thread to an output cell':'Compare output values and visits')}</h2>
-  <p>Prerequisites: ${prereqs(slug)}. <a href="#course">Course outline</a>.</p>
-  ${taskFirst(slug)?'':`<div id="${slug}-choice"></div><p id="case-note" class="editor-note">Each case keeps its own complete program and prediction.</p>`}
-  <p id="mastery-identity"></p>
-  <div id="mastery-model" hidden>
-    ${practiceContent[slug]?.model??(rectangular(slug)?'<p id="mastery-launch-model"></p><p>Choose a global thread coordinate (x, y). The row is y and the column is x. The model describes the selected source and its logical launch.</p><div id="mastery-coordinates" role="group" aria-label="Select a global thread coordinate"></div><p id="mastery-coordinate" role="status"></p>':'<p>Follow the two launches in the source. The first writes values; the second independently increments visit counters. The diagnostic cannot establish the first kernel’s actual visits.</p>')}
-  </div>
-  ${taskFirst(slug)?'':`<div id="mastery-challenge" hidden>
-    <h3>Independent submission</h3>
-    <p>${practiceContent[slug]?.challenge??(rectangular(slug)?'Implement out[row, col] = values[row, col] + 10 × row + col. Use cuda.grid(2) to choose column and row.':'Implement a guarded doubling kernel and a separate atomic visit-count kernel. Each valid output has one writer. Count each index once using a grid-stride loop.')}</p>
-    <p>Keep the supplied signatures and input; make only the permitted launch edits for this case. The starter has blank kernel bodies. Use the allowed patterns below. The reproducible case is visible in this client-side exercise; its checks are not hidden or tamper-proof.</p>
-  </div>`}
-  ${taskFirst(slug)?'':`<details id="mastery-supported" open><summary>Supported practice code and input limits</summary>
-    <p>${practiceContent[slug]?.domain??'Use nonempty arrays, at most 16 entries on each axis, with integer values between −100 and 100. You may change the INPUT literal in worked and guided cases. Independent inputs are fixed. Keep the supplied Python imports, signatures and host apart from the exact guided launch/initialization edits.'}</p>
-    <p>${practiceContent[slug]?.pattern??(rectangular(slug)?'Use two distinct variable names for cuda.grid(2), followed by one if testing both upper bounds with and. Inside that guard write the output cell indexed in row, column order. The right side may use the matching input cell, coordinate variables and integer arithmetic (use +, - and *; no powers).':'Use cuda.grid(1) with a named index, one if testing the upper bound, and one indexed output assignment inside that guard. The diagnostic accepts either a bounded range loop using grid or block width as stride, or a direct guarded atomic increment. The right side of the output assignment may use matching input, index and integer arithmetic (+, - and *; no powers).')}</p>
-    <p>Use ordinary four-space indentation, with another four spaces inside the guard or loop. Blank bodies may use pass. These narrow exercise checks prevent the prescribed unsafe input/launch patterns; they are not a general CUDA safety verifier.</p>
-  </details>`}
+
+
+  ${practiceRelationship(slug)}
+  ${calculated(slug)?'<p class="editor-note">Calculation cases are independent of the Python program below.</p>':''}
+  ${calculated(slug)?'<div id="mastery-model">'+(practiceContent[slug].model??'<div id="architecture-model"></div>')+'</div>':''}
 </section>`;
 const cooperativeChallenge=slug=>`<div id="mastery-challenge" hidden>
     <h3>Independent submission</h3>
     <p>${practiceContent[slug].challenge}</p>
-    <p>Start from blank kernel bodies. Follow the visible constraints; exact code recipes are optional. These client-side checks are reproducible, not hidden or tamper-proof.</p>
+    <p>Start from blank kernel bodies. Follow the visible constraints; exact code recipes are optional.</p>
   </div>`;
 export const masteryReference=slug=>taskFirst(slug)?`<section class="reading mastery-reference" aria-label="Optional practice reference">
   <details id="mastery-supported"><summary>Exact code recipes (optional help)</summary>
@@ -212,22 +197,27 @@ export const masteryReference=slug=>taskFirst(slug)?`<section class="reading mas
       ${practiceContent[slug].patterns.map(p=>`<p>${p}</p>`).join("")}</div>
   </details>
 </section>`:'';
-export const masteryPractical=slug=>`${taskFirst(slug)?'<p>Try worked → guided → independent. Compare the full result with the CPU reference below Console. An independent attempt unlocks a hint and teach-back; reading completion is separate from passing the case.</p>':`<ol class="mastery-instructions">
-  <li>Run the worked case. Predict first, then compare the full output to the CPU reference below the Console.</li>
-  <li>${practiceContent[slug]?.guided??(rectangular(slug)?'Choose Guided · floor division. Make the named launch edit and predict the missing column. The remaining sentinel values show the uncovered cells.':'Choose each guided case in turn: under-launch with zeros, under-launch with a sentinel, then repeated atomic visits. Try a different signed INPUT in the masked case to expose a missing write without the sentinel.')}</li>
-  <li>Choose an Independent case. Start with blank kernels, make your own submission and run it. After an attempt, a hint and teach-back question become available. Reading completion is separate from passing a case.</li>
-</ol>`}
-  ${taskFirst(slug)?`<p id="case-note" class="editor-note">Each case keeps its own complete program and prediction.</p>${cooperativeChallenge(slug)}
+export const masteryPractical=slug=>`${taskFirst(slug)?'':`<div id="mastery-challenge" hidden>
+    <h3>Independent submission</h3>
+    <p>${practiceContent[slug]?.challenge??(rectangular(slug)?'Implement out[row, col] = values[row, col] + 10 × row + col. Use cuda.grid(2) to choose column and row.':'Implement a guarded doubling kernel and a separate atomic visit-count kernel. Each valid output has one writer. Count each index once using a grid-stride loop.')}</p>
+    <p>Keep the supplied signatures and input; make only the permitted launch edits for this case. The starter has blank kernel bodies. Use the allowed patterns below. The checker uses the supplied input.</p>
+  </div>`}
+  ${taskFirst(slug)?'':`<details id="mastery-supported"><summary>Supported practice code and input limits</summary>
+    <p>${practiceContent[slug]?.domain??'Use nonempty arrays, at most 16 entries on each axis, with integer values between −100 and 100. You may change the INPUT literal in worked and guided cases. Independent inputs are fixed. Keep the supplied Python imports, signatures and host apart from the exact guided launch/initialization edits.'}</p>
+    <p>${practiceContent[slug]?.pattern??(rectangular(slug)?'Use two distinct variable names for cuda.grid(2), followed by one if testing both upper bounds with and. Inside that guard write the output cell indexed in row, column order. The right side may use the matching input cell, coordinate variables and integer arithmetic (use +, - and *; no powers).':'Use cuda.grid(1) with a named index, one if testing the upper bound, and one indexed output assignment inside that guard. The diagnostic accepts either a bounded range loop using grid or block width as stride, or a direct guarded atomic increment. The right side of the output assignment may use matching input, index and integer arithmetic (+, - and *; no powers).')}</p>
+    <p>Use ordinary four-space indentation, with another four spaces inside the guard or loop. Blank bodies may use pass. These narrow exercise checks prevent the prescribed unsafe input/launch patterns; they are not a general CUDA safety verifier.</p>
+  </details>`}
+  ${taskFirst(slug)?`${cooperativeChallenge(slug)}
     <div id="mastery-constraints"><h3>Required practice constraints</h3>
       <p>${practiceContent[slug].domain}</p>
       <p>${practiceContent[slug].constraints} ${(isAdvanced(slug)||isInference(slug))?'Use the exact variable names and four-space indentation in the recipe.':'Use consistent local names and four-space indentation.'} Blank bodies may use pass. These narrow checks bound this exercise; they are not a general CUDA safety verifier.</p>
-      <button type="button" id="mastery-open-recipes" class="trace-link" aria-controls="mastery-supported">Open exact code recipes (optional)</button>
+      <button type="button" id="mastery-open-recipes" class="trace-link" aria-controls="mastery-supported">Show accepted code patterns</button>
     </div>`:''}`;
 export const masteryConsole=slug=>`<section id="mastery-feedback" aria-labelledby="mastery-feedback-title">
   <h3 id="mastery-feedback-title">Practice feedback</h3>
   <p id="mastery-verdict" role="status">Run the current program to compare its result.</p>
   <button type="button" id="mastery-review-patterns" class="button" hidden>Review supported practice patterns</button>
-  <div id="mastery-observed" hidden><h4>Observed launches · GPGPU-Sim</h4><ol id="mastery-launches"></ol></div>
+  <details id="mastery-observed" hidden ${['mastery-rectangular','mastery-volume','mastery-block-choice','mastery-hierarchical-reduction','mastery-stable-compaction','mastery-adversarial'].includes(slug)?'open':''}><summary>Observed launches · GPGPU-Sim</summary><ol id="mastery-launches"></ol></details>
   <div id="mastery-result-table" class="table-scroll ${isCooperative(slug)?'cooperative-results':''}" tabindex="0" role="region" aria-label="Expected and observed practice results" hidden><table><thead><tr><th scope="col">Index</th><th scope="col">Expected value</th><th scope="col">Actual value</th><th scope="col" id="mastery-expected-visits">Expected visits</th><th scope="col" id="mastery-actual-visits">Actual visits</th></tr></thead><tbody id="mastery-result-rows"></tbody></table></div>
   <details id="mastery-hint" hidden><summary>Hint and teach-back</summary><p>${practiceContent[slug]?.hint??(rectangular(slug)?'Use cuda.grid(2) to obtain two coordinates. Guard both axes before reading or writing. Explain why floor division can leave a column untouched even when the guard is correct.':'Guard each global index before the output write. Use the total launched thread count as the diagnostic stride. Explain why a matching output with zeros can hide missing writes, and why the separate diagnostic cannot prove race freedom.')}</p></details>
   ${slug==='mastery-block-choice'?budgetMarkup:''}
@@ -235,48 +225,21 @@ export const masteryConsole=slug=>`<section id="mastery-feedback" aria-labelledb
 export function mountMastery({find,slug,fixture,source,runState}){
   const matrix=rectangular(slug);
   let lastSource,lastFixture,admitted;
-  const coords=matrix?find('mastery-coordinates'):null;
-  const extension=isCooperative(slug)?mountCooperativeModel({slug,find}):isExtension(slug)?mountExtensionModel({slug,find}):null;
   if(slug==='mastery-block-choice')mountBudget(find);
   if(isArchitecture(slug))mountArchitectureModel(slug,find('architecture-model'));
   if(isPerformance(slug))mountPerformanceModel(slug,find('architecture-model'));
-  const syncAI=isAI(slug)?mountAIModel(slug,find('architecture-model')):null;
+  if(isAI(slug))mountAIModel(slug,find('architecture-model'));
   const openRecipes=()=>{const d=find('mastery-supported');d.open=true;d.querySelector('summary').focus({preventScroll:true});d.scrollIntoView({block:taskFirst(slug)?'start':'center'});};
   find('mastery-review-patterns').onclick=openRecipes;
   if(taskFirst(slug))find('mastery-open-recipes').onclick=openRecipes;
-  const selection=coords&&visualSelection(coords,i=>drawCoordinate(i));
-  function drawCoordinate(i){
-    const [gx,gy]=admitted.launches[0].grid,[bx,by]=admitted.launches[0].block;
-    const width=gx*bx,x=i%width,y=Math.floor(i/width);
-    selection.refresh([i]);
-    const valid=y<admitted.input.length&&x<admitted.input[0].length;
-    find('mastery-coordinate').textContent=valid?
-      `Global (x=${x}, y=${y}) owns cell [row ${y}, column ${x}]. Model input ${admitted.input[y][x]}, reference output ${admitted.oracle.out[y][x]}.`:
-      `Global (x=${x}, y=${y}) is outside an axis. The bounds guard skips the cell.`;
-  }
   function update(){
     const f=fixture(),py=source();
     if(lastSource!==py||lastFixture!==f){
       if(taskFirst(slug)&&lastFixture!==f)find('mastery-supported').open=false;
-      const changedCase=lastFixture!==f; const oldModelCase=admitted?.modelCase;
       lastSource=py;lastFixture=f;admitted=admitMastery(slug,f,py);
-      if(syncAI&&(changedCase||oldModelCase!==admitted.modelCase))syncAI({...f,id:admitted.modelCase??f.id});
-      find('mastery-identity').textContent=f.label+' · '+(calculated(slug)?'Calculated model is independent of the submitted source.':admitted.error?'Unsupported edit; review the supported patterns.':admitted.known?'Authored source model.':'Current custom source; model unavailable.');
-      find('mastery-model').hidden=isAI(slug)?f.challenge:!calculated(slug)&&!admitted.known;
       find('mastery-challenge').hidden=!f.challenge;
       find('prediction-prompt').textContent=f.challenge?'Predict the result of your own submission before Run.':practiceContent[slug]?.question??(matrix?'Which row/column cells should be written, and which remain untouched?':'Which output values and diagnostic counts do you expect?');
-      if(extension&&admitted.known)extension(admitted,f);
-      if(coords&&admitted.known){
-        const [gx,gy]=admitted.launches[0].grid;
-        const width=gx*2,height=gy*2;
-        find('mastery-launch-model').textContent=`Conceptual launch: grid (${gx}, ${gy}), blocks of (2, 2), giving ${width} × ${height} logical threads. ${width<admitted.input[0].length?'No thread is launched for final column '+width+'.':'The ceiling covers every row and column.'}`;
-        coords.style.gridTemplateColumns=`repeat(${width}, minmax(0, 1fr))`;
-        coords.replaceChildren(...Array.from({length:width*height},(_,i)=>{
-          const x=i%width,y=Math.floor(i/width),b=document.createElement('button');
-          b.type='button';b.dataset.index=i;b.textContent=`${x},${y}`;b.setAttribute('aria-label',`Global column ${x}, row ${y}`);return b;
-        }));
-        drawCoordinate(0);
-      }
+
     }
     const state=runState(),result=state.result;
     const current=result?.source===py&&result.caseId===f.id;
