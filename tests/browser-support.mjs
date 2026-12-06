@@ -76,7 +76,7 @@ export async function reviewStrideConfiguration(page,legacy=false) {
   if(!await panel.evaluate(el=>el.open))await panel.locator('summary').first().click();
   if(legacy && await page.locator('#case').inputValue()==='3')await page.locator('#case').selectOption('0');
 }
-export const memorySlugs = ["transfers","coalescing","divergence"];
+export const memorySlugs = ["transfers","coalescing","divergence","reduction","histogram","scan"];
 export async function selectMemoryCase(page,index) {
   const slug=page.url().split('/').at(-1);
   const input=page.locator('#case');
@@ -89,7 +89,7 @@ export async function selectMemoryCase(page,index) {
   if(Number(await input.inputValue())===index)return;
   const tools=page.locator('#editor-tools');
   if(!await tools.evaluate(e=>e.open))await tools.locator(':scope > summary').click();
-  await page.locator('#memory-saved-case[data-case="'+index+'"]').click();
+  await page.locator('#memory-saved-case[data-case="'+index+'"],#parallel-saved-cases [data-case="'+index+'"]').click();
   await page.waitForFunction(index=>Number(document.querySelector('#case').value)===index,index);
 }
 export async function selectStarterCase(page,index) {

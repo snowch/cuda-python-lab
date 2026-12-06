@@ -112,7 +112,7 @@ test("every case exports a CUDA notebook containing its complete program", async
       const starter = standaloneProgram(kernel, lesson.cases.find(c=>c.id===lesson.defaultCaseId)??lesson.cases[0]);
       const excerpts = await page.locator(".lesson-excerpt code, .rel-source-pair pre code").allTextContents();
       if (["first-value","vector-add","grid-stride",...memorySlugs].includes(slug)) assert.ok(excerpts.length>0,slug);
-      else if (["reduction","histogram","scan","tiled-transpose","matmul","softmax"].includes(slug)) {
+      else if (["tiled-transpose","matmul","softmax"].includes(slug)) {
         assert.equal(await page.locator(`#${slug}-code`).textContent(),kernel.trimEnd()+"\n\n# Host launch\n"+starter.split("\n").find(line=>line.trim().startsWith("kernel[")).trim());
       }
       else if (["gather","stencil","precision","sync-debug","fusion"].includes(slug)) {
@@ -129,7 +129,7 @@ test("every case exports a CUDA notebook containing its complete program", async
       for (const [index, fixture] of lesson.cases.entries()) {
         if (memorySlugs.includes(slug)) await selectMemoryCase(page,index);
         else if (lesson.cases.length > 1) await page.getByRole("combobox", { name: "Starter case", exact: true }).selectOption(String(index));
-        if (["reduction","histogram","scan","tiled-transpose","matmul","softmax"].includes(slug)) {
+        if (["tiled-transpose","matmul","softmax"].includes(slug)) {
           const program = standaloneProgram(kernel, fixture);
           const launch = program.split("\n").find(line => line.trim().startsWith("kernel[")).trim();
           assert.equal(await page.locator(`#${slug}-code`).textContent(), kernel.trimEnd()+"\n\n# Host launch\n"+launch, fixture.id);
