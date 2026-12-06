@@ -161,3 +161,12 @@ lesson-batch checks still exercise held-out edits and real simulator evidence.
 Native checks: notebook validation (9 tests), 17 PTX kernels plus native tile,
 fusion, debugging kernels and optional compiler lesson passed. No native GPU
 execution is claimed.
+
+Canonical browser checks: 28 of 29 targeted checks passed initially, including
+all five memory chapter tests, every authored notebook export, recordings and
+the responsive matrix. The older batch test timed out waiting for its first
+grid-stride result after navigating indirectly to the investigation; it now
+opens the investigation directly and checks the selected case before running.
+The complete batch actual-run test passed on retry across all four topics,
+including offline transfer trace export and held-out edits. The all-fixture
+browser runner also passed. Full-course CI is the remaining release check.

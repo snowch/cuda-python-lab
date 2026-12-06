@@ -52,7 +52,7 @@ test('Lessons 3–6: actual diagnosis and correction runs, source-linked exports
     const id=name=>page.locator('#'+name),editor=page.getByRole('textbox',{name:'Python program source'});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
-    await page.goto(url+(memorySlugs.includes(slug)?'#investigate/':'#lesson/')+slug);
+    await page.goto(url+'#investigate/'+slug);
     if(memorySlugs.includes(slug))await selectMemoryCase(page,0);
     if(slug==='grid-stride')await reviewStrideConfiguration(page,true);
     const kernel=await readFile(new URL('../src/kernels/'+slug+'.py',import.meta.url),'utf8');
@@ -86,6 +86,7 @@ test('Lessons 3–6: actual diagnosis and correction runs, source-linked exports
     }
     async function run(label,expected,extra,exported=false){
       const py=await source();
+      assert.equal(await id('case').inputValue(),String(index),slug+' / '+label);
       await id('run').click();
       await page.waitForFunction(({slug,index,py,previousId})=>{
         const r=JSON.parse(localStorage.getItem('cuda-python-lab-v1'))?.results?.[slug]?.[index];
