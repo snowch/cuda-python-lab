@@ -112,9 +112,6 @@ test("every case exports a CUDA notebook containing its complete program", async
       const starter = standaloneProgram(kernel, lesson.cases.find(c=>c.id===lesson.defaultCaseId)??lesson.cases[0]);
       const excerpts = await page.locator(".lesson-excerpt code, .rel-source-pair pre code").allTextContents();
       if (["first-value","vector-add","grid-stride",...memorySlugs].includes(slug)) assert.ok(excerpts.length>0,slug);
-      else if (["tiled-transpose","matmul","softmax"].includes(slug)) {
-        assert.equal(await page.locator(`#${slug}-code`).textContent(),kernel.trimEnd()+"\n\n# Host launch\n"+starter.split("\n").find(line=>line.trim().startsWith("kernel[")).trim());
-      }
       else if (["gather","stencil","precision","sync-debug","fusion"].includes(slug)) {
         assert.equal(await page.locator(`#${slug}-code`).textContent(), kernel.trimEnd());
       } else assert.ok(excerpts.length > 0, slug);
@@ -129,11 +126,7 @@ test("every case exports a CUDA notebook containing its complete program", async
       for (const [index, fixture] of lesson.cases.entries()) {
         if (memorySlugs.includes(slug)) await selectMemoryCase(page,index);
         else if (lesson.cases.length > 1) await page.getByRole("combobox", { name: "Starter case", exact: true }).selectOption(String(index));
-        if (["tiled-transpose","matmul","softmax"].includes(slug)) {
-          const program = standaloneProgram(kernel, fixture);
-          const launch = program.split("\n").find(line => line.trim().startsWith("kernel[")).trim();
-          assert.equal(await page.locator(`#${slug}-code`).textContent(), kernel.trimEnd()+"\n\n# Host launch\n"+launch, fixture.id);
-        } else if (["gather","stencil","precision","sync-debug","fusion"].includes(slug)) {
+        if (["gather","stencil","precision","sync-debug","fusion"].includes(slug)) {
           assert.equal(await page.locator(`#${slug}-code`).textContent(), kernel.trimEnd(), fixture.id);
         }
         const file = await downloadFile(page, page.getByRole("button", { name: "Download notebook" }));
@@ -185,8 +178,7 @@ test("notebook and whole-work backup preserve independent and shared programs", 
     const edited=first.replaceAll(" - row_max)", ")").replace("    return result", "    print(result.shape)\n    return result");
     await replaceSource(page,editor,edited);
     await page.locator("#work-status").filter({hasText:"Learner work saved"}).waitFor();
-    await reviewPreparation(page);
-    await page.locator("#guided-task").selectOption("lane");
+    await selectMemoryCase(page,1);
     const independent=(await readSource(editor)).replace("# Host code","# Separate complete program").replaceAll("from numba_cuda_mlir import cuda","from numba import cuda");
     await replaceSource(page,editor,independent);
     await page.locator("#work-status").filter({hasText:"Learner work saved"}).waitFor();
@@ -194,11 +186,11 @@ test("notebook and whole-work backup preserve independent and shared programs", 
     const book=JSON.parse(file.contents);
     const exported=book.cells.find(c=>c.metadata.cuda_lab?.task==="exported");
     assert.equal(exported.source,"%%experiment softmax wide-37 exported\n"+independent.replaceAll("from numba import cuda","from numba_cuda_mlir import cuda"));
-    const wide=book.cells.find(c=>c.metadata.cuda_lab?.task==="lane");
+    const wide=book.cells.find(c=>c.metadata.cuda_lab?.task==="starter");
     assert.ok(wide.source.includes(" - row_max)"));
     assert.ok(wide.source.includes("# Host code"));
     await editorTools(page).click();
-    const backup=JSON.parse((await downloadFile(page,page.locator("#backup-work"))).contents);
+    const backup=JSON.parse((await downloadFile(page,page.locator("#export-work"))).contents);
     assert.equal(backup.openLesson.program,independent);
     assert.equal(backup.durable.programs.softmax[0],edited);
     assert.equal(backup.durable.programs.softmax[1],independent);

@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {lessons} from '../src/course.mjs';
 import {standaloneProgram} from '../src/host-program.mjs';
 import {guides,variant} from '../src/guided-experiments.mjs';
-import {serveBuild,launchChromium,reviewPreparation} from './browser-support.mjs';
+import {serveBuild,launchChromium,reviewPreparation,selectMemoryCase,memorySlugs} from './browser-support.mjs';
 import {measureCompactFlow,freshRun} from './compact-experiment-support.mjs';
 
 const directory=process.env.CUDA127_EVIDENCE;
@@ -36,7 +36,7 @@ test('Lessons 11–14 keep the named task and compact experiment usable across l
         if(directory){await page.locator('#run').evaluate(el=>el.scrollIntoView({block:'center'}));await page.screenshot({path:join(directory,`${width}-${theme}-context-${slug}.jpg`),type:'jpeg',quality:70});}
       }
     }
-    for(const [slug,task] of Object.entries(tasks)){
+    for(const [slug,task] of Object.entries(tasks).filter(([s])=>!memorySlugs.includes(s))){
       await page.goto(base+'#lesson/'+slug);
       const id=n=>page.locator('#'+n);
       await id('source').locator('.cm-content').waitFor();
@@ -119,8 +119,9 @@ test('Lessons 11–14 actual CUDA experiments, held-out inputs, downloadable sou
     async function edit(py){
       await editor.press('Control+a');await page.keyboard.insertText(py);await saved();
     }
-    async function choose(i){await id('case').selectOption(String(i));index=i;await saved();}
+    async function choose(i){if(memorySlugs.includes(slug))await selectMemoryCase(page,i);else await id('case').selectOption(String(i));index=i;await saved();}
     async function task(name){
+      if(memorySlugs.includes(slug)){if(['reuse','lane'].includes(name))await choose(1);return;}
       await reviewPreparation(page);await id('guided-task').selectOption(name);
       index=Number(await id('case').inputValue());await saved();
       await id('program-options').locator('summary').click();
@@ -130,7 +131,7 @@ test('Lessons 11–14 actual CUDA experiments, held-out inputs, downloadable sou
     async function captureFresh(label,runId){
       for(const width of widths)for(const theme of themes){
         await page.setViewportSize({width,height:900});await page.emulateMedia({colorScheme:theme});
-        const g=await measureCompactFlow(page);assertFlow(g,width);assert.ok(g.output);
+        const g=memorySlugs.includes(slug)?await page.evaluate(()=>({scrollWidth:document.documentElement.scrollWidth,output:!document.querySelector('#run-output').hidden})):await measureCompactFlow(page);if(memorySlugs.includes(slug))assert.equal(g.scrollWidth,width);else assertFlow(g,width);assert.ok(g.output);
         geometry.push({slug,width,theme,label,runId,...g});
         if(directory&&(width===390||width===1440)){
           await id('run').evaluate(el=>el.scrollIntoView({block:'center'}));
@@ -177,12 +178,9 @@ test('Lessons 11–14 actual CUDA experiments, held-out inputs, downloadable sou
         const awaitedTask=await id('guided-task').inputValue();
         const raw=await download('download-notebook'),book=JSON.parse(raw);
         assert.equal(book.cells[4].source.split('\n').slice(1).join('\n'),py);
-        assert.match(book.cells[0].source,exported);
+        if(memorySlugs.includes(slug))assert.ok(book.cells[3].source.includes(fixture().label));else assert.match(book.cells[0].source,exported);
         assert.equal(book.cells[4].metadata.cuda_lab.case,fixture().id);
-        const selected=guides[slug].find(g=>g.id===awaitedTask);
-        assert.ok(selected&&selected.fixture===fixture().id);
-        assert.ok(book.cells[3].source.includes('Selected task at export: **'+selected.title+'**'));
-        if(py!==starter())assert.match(book.cells[0].source,/Starter case \(reference only\)/);
+        if(!memorySlugs.includes(slug)){const selected=guides[slug].find(g=>g.id===awaitedTask);assert.ok(selected&&selected.fixture===fixture().id);assert.ok(book.cells[3].source.includes('Selected task at export: **'+selected.title+'**'));if(py!==starter())assert.match(book.cells[0].source,/Starter case \(reference only\)/);}
         if(directory){await writeFile(join(directory,slug+'-'+label+'.ipynb'),raw);await writeFile(join(directory,slug+'-'+label+'.py'),py);}
       }
       if(informationalProbe){
@@ -199,7 +197,7 @@ test('Lessons 11–14 actual CUDA experiments, held-out inputs, downloadable sou
       return record;
     }
     const note='I will predict from the inputs before comparing the Console.';
-    await id('continue-to-prediction').tap();await id('prediction').fill(note);await saved();
+    if(!memorySlugs.includes(slug))await id('continue-to-prediction').tap();await id('prediction').fill(note);await saved();
     const input=()=>fixture().buffers.values.values;
     if(slug==='matmul'){
       const expected=()=>{
