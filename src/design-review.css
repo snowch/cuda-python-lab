@@ -1,0 +1,36 @@
+/* Chapter 5 worked relationships; all states are visible and fixed. */
+.des-figure {background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:clamp(.5rem,2vw,1rem);min-width:0}
+.des-figure h3 {font-size:1.06rem;margin:0 0 .6rem}
+.des-figure h4 {font-size:.9rem;margin:0 0 .5rem}
+.des-figure p {margin:.5rem 0}
+.des-label {font-size:.83rem;color:var(--muted);font-weight:600;margin:.5rem 0 .2rem!important}
+.des-row {display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:3px;text-align:center}
+.des-row > span {min-width:0;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:.35rem .06rem;font:600 clamp(.7rem,2.1vw,.94rem)/1.4 var(--mono);align-content:center}
+.des-row .des-active {background:var(--accent-soft);color:var(--accent);border:2px solid var(--accent)}
+.des-flow {display:grid;gap:.15rem;margin:.4rem 0}
+.des-flow > div {display:flex;align-items:center;justify-content:space-between;gap:.5rem;border:1px solid var(--line);border-radius:5px;background:var(--soft);padding:.35rem .6rem;min-width:0}
+.des-flow small {font-size:.84rem;color:var(--muted)}
+.des-flow strong {font:600 1rem/1.25 var(--mono);color:var(--accent)}
+.des-arrow {text-align:center;color:var(--accent);font-size:1.1rem;line-height:1.1}
+.des-tile-pair,.des-compare {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;align-items:stretch}
+.des-tile-pair > div,.des-compare > div {border:1px solid var(--line);border-radius:6px;background:var(--soft);padding:.5rem;min-width:0}
+.des-tile-pair small,.des-compare small {font-size:.81rem;font-weight:600}
+.des-compare > div > strong {display:block;color:var(--accent);font-size:1rem}
+.des-compare .des-flow > div {display:grid;justify-content:center;text-align:center;padding:.3rem .1rem;background:var(--paper)}
+.des-compare .des-flow small {font-size:.76rem}
+.des-compare p {font-size:.87rem;line-height:1.4}
+.des-case {margin:.5rem 0;padding:.5rem 0;border-top:1px solid var(--line)}
+.des-numberline {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;align-items:stretch;text-align:center}
+.des-numberline > div {display:grid;align-content:end;min-width:0}
+.des-numberline small {font-size:clamp(.67rem,2vw,.86rem);color:var(--muted);margin-bottom:.35rem}
+.des-numberline strong {font:600 clamp(.65rem,2.35vw,.95rem)/1.3 var(--mono);white-space:nowrap}
+.des-numberline span {display:block;color:var(--accent);border-bottom:2px solid var(--line);font-size:1.15rem;line-height:1.25}
+.des-mid strong,.des-mid span {color:var(--muted)}
+.des-result,.des-barrier {border:1px solid var(--accent);border-radius:5px;background:var(--accent-soft);color:var(--accent);text-align:center;padding:.5rem;font-weight:650;line-height:1.4}
+.des-barrier {margin:.6rem 0;font-size:.86rem}
+.des-table {border-collapse:collapse;table-layout:fixed;width:100%;font-size:.88rem}
+.des-table th,.des-table td {text-align:center;border:1px solid var(--line);padding:.45rem .2rem;overflow-wrap:anywhere}
+.des-table th {background:var(--soft);font-weight:600}
+.des-table td {font:600 .94rem/1.4 var(--mono);color:var(--accent)}
+@media(max-width:380px){.des-tile-pair > div,.des-compare > div{padding:.35rem}.des-row>span{font-size:.67rem}.des-flow small{font-size:.78rem}.des-table{font-size:.76rem}}
+.des-table th,.des-table td {white-space:normal}

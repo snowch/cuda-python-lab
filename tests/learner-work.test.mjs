@@ -533,11 +533,10 @@ test('case answers remain separate and an ambiguous legacy answer stays availabl
   },workKey);
   await a.goto(url+'#lesson/softmax');await editor(a).waitFor();
   const b=await open(context,url,'softmax');
-  await reviewPreparation(b);
-  await b.locator('#guided-task').selectOption('lane');
+  await selectStarterCase(b,1);
   assert.equal(await b.locator('#case').inputValue(),'1');
-  assert.match(await b.locator('#prediction-prompt').innerText(),/37 columns/);
-  assert.match(await a.locator('#prediction-prompt').innerText(),/1000/);
+  assert.match(await b.locator('#prediction-prompt').innerText(),/finite/);
+  assert.match(await a.locator('#prediction-prompt').innerText(),/probabilities/);
   assert.equal(await answer(b).inputValue(),'');
   await a.locator('#earlier-prediction summary').click();
   assert.equal(await a.locator('#legacy-answer').inputValue(),'My original row question');
@@ -549,13 +548,11 @@ test('case answers remain separate and an ambiguous legacy answer stays availabl
   assert.deepEqual(r.caseAnswers.softmax,{extreme:'Columns 0 and 2 tie','wide-37':'Columns 0 and 32'});
   assert.deepEqual(r.recoveryCopies,[]);
   for(const id of ['sums','lane','sums']){
-    await reviewPreparation(b);
-    await b.locator('#guided-task').selectOption(id);
+    await selectStarterCase(b,id==='lane'?1:0);
     assert.equal(await answer(b).inputValue(),id==='lane'?'Columns 0 and 32':'Columns 0 and 2 tie');
   }
   await b.goto(url+'#lesson/gather');
-  await reviewPreparation(b);
-  await b.locator('#guided-task').selectOption('spaced');
+  await selectStarterCase(b,1);
   await b.goto(url+'#lesson/softmax');await b.reload();await editor(b).waitFor();
   assert.equal(await answer(b).inputValue(),'Columns 0 and 2 tie');
   assert.equal((await durable(b)).predictions.softmax,'My original row question');
@@ -565,18 +562,17 @@ test('case answers remain separate and an ambiguous legacy answer stays availabl
 
 test('undo restores the independent complete program and the displaced shared kernel as one transaction', async t => {
   const url=await serveBuild(t),browser=await launchChromium(t),context=await browser.newContext();
-  const a=await open(context,url,'softmax'),other=await open(context,url,'softmax');
-  const softmaxKernel=await readFile(new URL('../src/kernels/softmax.py',import.meta.url),'utf8');
-  const [extreme,wide]=lessons.softmax.cases.map(f=>standaloneProgram(softmaxKernel,f));
-  const unstable=extreme.replaceAll(' - row_max)',' )');
+  const a=await open(context,url,'grid-stride'),other=await open(context,url,'grid-stride');
+  await selectStarterCase(a,1);await selectStarterCase(other,1);
+  const extreme=original(1),wide=original(0);
+  const unstable=extreme.replace('values[i] * 2','values[i] * 3');
   const hiddenShared=unstable.split('\n# Host code\n')[0].trimEnd()+'\n';
   const custom=wide.replace('# Host code','# Independent full program');
   await replace(a,unstable);await saved(a);
-  await reviewPreparation(a);
-  await a.locator('#guided-task').selectOption('lane');await replace(a,custom);await saved(a);
+  await selectStarterCase(a,0);await reviewPreparation(a);await a.locator('#guided-task').selectOption('visits');await replace(a,custom);await saved(a);
   const originalRecord=await durable(a);
-  assert.equal(originalRecord.drafts.softmax,hiddenShared);
-  assert.equal(originalRecord.programs.softmax[1],custom);
+  assert.equal(originalRecord.drafts["grid-stride"],hiddenShared);
+  assert.equal(originalRecord.programs["grid-stride"][0],custom);
   await reviewPreparation(a);
   assert.match(await a.locator('#setup-status').innerText(),/shared kernel.*this case’s program/);
   async function prepare(){
@@ -585,14 +581,14 @@ test('undo restores the independent complete program and the displaced shared ke
     assert.equal(await source(a),wide);
   }
   async function twoExports(expectedCaseZero){
-    const fresh=await open(context,url,'softmax');
-    await selectStarterCase(fresh,'1');assert.equal(await source(fresh),custom);
-    await selectStarterCase(fresh,'0');assert.equal(await source(fresh),expectedCaseZero);
+    const fresh=await open(context,url,'grid-stride');
+    await selectStarterCase(fresh,0);assert.equal(await source(fresh),custom);
+    await selectStarterCase(fresh,1);assert.equal(await source(fresh),expectedCaseZero);
     await fresh.close();
   }
   await prepare(); const prepared=await durable(a);
-  assert.equal(prepared.preparations.softmax['wide-37'].sharedKernel,hiddenShared);
-  assert.equal(prepared.preparations.softmax['wide-37'].caseProgram,custom);
+  assert.equal(prepared.preparations["grid-stride"]['stride-16'].sharedKernel,hiddenShared);
+  assert.equal(prepared.preparations["grid-stride"]['stride-16'].caseProgram,custom);
   await a.reload();await editor(a).waitFor();
   await reviewPreparation(a);
   assert.match(await a.locator('#setup-status').innerText(),/Undo restores the shared kernel.*case’s program/);
@@ -601,8 +597,8 @@ test('undo restores the independent complete program and the displaced shared ke
   await a.locator('#undo-prepare').click();await status(a).filter({hasText:'could not be saved'}).waitFor();
   assert.equal(await source(a),custom);
   const backup=JSON.parse(await download(a,a.locator('#export-work')));
-  assert.equal(backup.tab.drafts.softmax,hiddenShared);
-  assert.equal(backup.tab.programs.softmax[1],custom);
+  assert.equal(backup.tab.drafts["grid-stride"],hiddenShared);
+  assert.equal(backup.tab.programs["grid-stride"][0],custom);
   assert.deepEqual(backup.durable.drafts,prepared.drafts);
   assert.deepEqual(backup.durable.programs,prepared.programs);
   await a.evaluate(()=>window.enableWrites());await a.locator('#retry-save').click();await saved(a);
@@ -629,8 +625,8 @@ test('undo restores the independent complete program and the displaced shared ke
   await twoExports(unstable);
   const after=await durable(a);
   const laterKernel=changed.split('\n# Host code\n')[0].trimEnd()+'\n';
-  assert.ok(after.recoveryCopies.some(copy=>JSON.stringify(copy.path)==='["drafts","softmax"]' && copy.value===laterKernel));
-  assert.equal(after.preparations.softmax['wide-37'].sharedKernel,laterKernel);
+  assert.ok(after.recoveryCopies.some(copy=>JSON.stringify(copy.path)==='["drafts","grid-stride"]' && copy.value===laterKernel));
+  assert.equal(after.preparations["grid-stride"]['stride-16'].sharedKernel,laterKernel);
   t.diagnostic('A stale Undo was blocked. After explicit review/load, Undo disclosed its cross-case scope, restored both original effective sources and retained the exact newer kernel in the recovery archive and swap slot.');
   await context.close();
 });

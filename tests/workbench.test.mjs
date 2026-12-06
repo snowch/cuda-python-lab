@@ -84,38 +84,27 @@ test('portrait lessons keep one task and prediction with the full-width editor',
   for(const slug of ['first-value','vector-add','grid-stride','softmax']){
     await page.goto(url+'#lesson/'+slug);
     await page.locator('.cm-content').waitFor();
-    const task=page.locator(slug==='first-value'?'.first-value-exercises li:first-child':slug==='vector-add'?'.map-exercises li:first-child':slug==='grid-stride'?'.stride-exercises li:first-child':'#task-action'),question=page.locator('#prediction-prompt');
-    assert.equal(await page.getByText(await task.innerText(),{exact:true}).count(),1);
+    const task=page.locator(slug==='first-value'?'.first-value-exercises li:first-child':slug==='vector-add'?'.map-exercises li:first-child':slug==='grid-stride'?'.stride-exercises li:first-child':'.memory-exercises li:first-child'),question=page.locator('#prediction-prompt');
+    assert.equal(await task.count(),1);assert.ok(await task.isVisible());
     assert.equal(await page.getByText(await question.innerText(),{exact:true}).count(),1);
     const flow=await page.evaluate(()=>{
       const pos=id=>document.querySelector(id).getBoundingClientRect().top;
       return {
         model:document.querySelector('.value-trace, .first-value-walkthrough')?pos('.value-trace, .first-value-walkthrough'):null,
-        task:pos(document.querySelector('.first-value-exercises')?'.first-value-exercises li:first-child':document.querySelector('#map-inputs')?'.map-exercises li:first-child':document.querySelector('.stride-exercises')?'.stride-exercises li:first-child':'#task-action'),prediction:pos('#prediction'),code:pos('#source'),console:pos('#console-title'),
+        task:pos(document.querySelector('.first-value-exercises')?'.first-value-exercises li:first-child':document.querySelector('#map-inputs')?'.map-exercises li:first-child':document.querySelector('.stride-exercises')?'.stride-exercises li:first-child':'.memory-exercises li:first-child'),prediction:pos('#prediction'),code:pos('#source'),console:pos('#console-title'),
         codeWidth:document.querySelector('.cm-scroller').clientWidth,
         lessonWidth:document.querySelector('.lab-layout').clientWidth
       };
     });
     if(slug!=='softmax')assert.ok(flow.model<flow.task);
-    if(slug==='first-value'||slug==='vector-add'||slug==='grid-stride')assert.ok(flow.task<flow.code && flow.code<flow.prediction && flow.prediction<flow.console);
-    else assert.ok(flow.task<flow.prediction && flow.prediction<flow.code && flow.code<flow.console);
+    assert.ok(flow.task<flow.code && flow.code<flow.prediction && flow.prediction<flow.console);
     assert.ok(flow.codeWidth>=flow.lessonWidth*.95);
-    if (slug==='first-value'||slug==='vector-add'||slug==='grid-stride') await page.locator('#prediction').focus();
-    else await page.locator('#compare-prediction').press('Enter');
+    await page.locator('#prediction').focus();
     assert.equal(await page.locator(':focus').getAttribute('id'),'prediction');
     const notes=page.locator('#prediction');
     await notes.fill('For the original inputs I expect the two largest probabilities to tie. After changing the exponentials I expect the finiteness check to fail. I will compare both rows and their sums.');
     assert.ok(await notes.evaluate(e=>e.scrollHeight<=e.clientHeight+1),'A short paragraph should remain readable in the answer field.');
     assert.equal(await page.locator('#program-options').evaluate(el=>el.open),false);
-    if (slug==='first-value'||slug==='vector-add'||slug==='grid-stride') continue;
-    await page.setViewportSize({width:320,height:340});
-    await page.locator('#compare-prediction').press('Enter');
-    const visible=await page.evaluate(()=>{
-      const q=document.querySelector('#prediction-prompt').getBoundingClientRect();
-      const evidence=document.querySelector('#prediction-evidence')?.getBoundingClientRect() ?? q;
-      return q.top>=visualViewport.offsetTop && evidence.bottom<=visualViewport.offsetTop+visualViewport.height;
-    });
-    assert.ok(visible,'Returning from Console keeps the question and current evidence on screen.');
     await page.setViewportSize({width:820,height:1180});
   }
 });

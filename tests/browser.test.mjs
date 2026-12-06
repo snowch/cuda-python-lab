@@ -112,9 +112,7 @@ test("every case exports a CUDA notebook containing its complete program", async
       const starter = standaloneProgram(kernel, lesson.cases.find(c=>c.id===lesson.defaultCaseId)??lesson.cases[0]);
       const excerpts = await page.locator(".lesson-excerpt code, .rel-source-pair pre code").allTextContents();
       if (["first-value","vector-add","grid-stride",...memorySlugs].includes(slug)) assert.ok(excerpts.length>0,slug);
-      else if (["gather","stencil","precision","sync-debug","fusion"].includes(slug)) {
-        assert.equal(await page.locator(`#${slug}-code`).textContent(), kernel.trimEnd());
-      } else assert.ok(excerpts.length > 0, slug);
+      else assert.ok(excerpts.length > 0, slug);
       for (const excerpt of excerpts) {
         const lines = excerpt.split("\n");
         const firstLine = starter.split("\n").find((line) => line.trimStart() === lines[0]);
@@ -126,9 +124,6 @@ test("every case exports a CUDA notebook containing its complete program", async
       for (const [index, fixture] of lesson.cases.entries()) {
         if (memorySlugs.includes(slug)) await selectMemoryCase(page,index);
         else if (lesson.cases.length > 1) await page.getByRole("combobox", { name: "Starter case", exact: true }).selectOption(String(index));
-        if (["gather","stencil","precision","sync-debug","fusion"].includes(slug)) {
-          assert.equal(await page.locator(`#${slug}-code`).textContent(), kernel.trimEnd(), fixture.id);
-        }
         const file = await downloadFile(page, page.getByRole("button", { name: "Download notebook" }));
         const notebook = JSON.parse(file.contents);
         assert.equal(file.name, `${slug}.ipynb`);

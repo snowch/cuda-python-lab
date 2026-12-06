@@ -36,32 +36,11 @@ test('Lessons 11–14 keep the named task and compact experiment usable across l
         if(directory){await page.locator('#run').evaluate(el=>el.scrollIntoView({block:'center'}));await page.screenshot({path:join(directory,`${width}-${theme}-context-${slug}.jpg`),type:'jpeg',quality:70});}
       }
     }
-    for(const [slug,task] of Object.entries(tasks).filter(([s])=>!memorySlugs.includes(s))){
-      await page.goto(base+'#lesson/'+slug);
-      const id=n=>page.locator('#'+n);
-      await id('source').locator('.cm-content').waitFor();
-      const measure=async state=>{
-        const g=await measureCompactFlow(page);assertFlow(g,width);
-        records.push({slug,width,theme,state,...g});return g;
-      };
-      assert.equal((await measure('initial')).disclosure,false);
-      await id('program-options').locator('summary').click();await id('guided-task').selectOption(task);
-      await id('work-status').filter({hasText:'Learner work saved'}).waitFor();
-      const opened=await measure('selected-open');
-      assert.equal(opened.selectedTask,task);
-      await id('program-options').locator('summary').click();
-      const closed=await measure('selected-closed');
-      assert.equal(closed.disclosure,false);
-      assert.equal(closed.taskText,opened.taskText);
-      assert.equal(await id('task-action').isVisible(),true);
-      if(directory&&(width===390||width===820)){
-        await id('task-action').evaluate(el=>el.scrollIntoView({block:'start'}));
-        await page.screenshot({path:join(directory,`${width}-${theme}-${slug}-task.jpg`),type:'jpeg',quality:72});
-      }
-      if(width<820)await id('continue-to-prediction').tap();else await id('continue-to-prediction').press('Enter');
-      assert.equal(await page.locator(':focus').getAttribute('id'),'prediction');
-      const q=await id('prediction-prompt').boundingBox();
-      assert.ok(q.y>=0&&q.y+q.height<=900);
+    for(const slug of Object.keys(tasks)){
+      await page.goto(base+'#lesson/'+slug);await page.locator('#source .cm-content').waitFor();
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+      assert.equal(await page.locator('.memory-worked button,.memory-worked select').count(),0);
+      assert.equal(await page.locator('#prediction').evaluate(e=>e.closest('.workbench-card')===document.querySelector('#run').closest('.workbench-card')),true);
     }
     assert.deepEqual(errors,[]);
     await page.close();
@@ -111,6 +90,7 @@ test('Lessons 11–14 actual CUDA experiments, held-out inputs, downloadable sou
     const id=n=>page.locator('#'+n),editor=page.getByRole('textbox',{name:'Python program source'});
     const saved=()=>id('work-status').filter({hasText:'Learner work saved'}).waitFor();
     let index=0;
+    if(['gather','stencil'].includes(slug))await selectMemoryCase(page,0);
     const fixture=()=>lesson.cases[index],starter=()=>standaloneProgram(kernel,fixture());
     async function download(n){
       const [file]=await Promise.all([page.waitForEvent('download'),id(n).click()]);
@@ -121,7 +101,7 @@ test('Lessons 11–14 actual CUDA experiments, held-out inputs, downloadable sou
     }
     async function choose(i){if(memorySlugs.includes(slug))await selectMemoryCase(page,i);else await id('case').selectOption(String(i));index=i;await saved();}
     async function task(name){
-      if(memorySlugs.includes(slug)){if(['reuse','lane'].includes(name))await choose(1);return;}
+      if(memorySlugs.includes(slug)){const choices={reuse:1,lane:1,spaced:1,compare:1,tail:2};if(name in choices)await choose(choices[name]);return;}
       await reviewPreparation(page);await id('guided-task').selectOption(name);
       index=Number(await id('case').inputValue());await saved();
       await id('program-options').locator('summary').click();
@@ -238,7 +218,7 @@ test('Lessons 11–14 actual CUDA experiments, held-out inputs, downloadable sou
       const indices=[3,9,3,9,3,9,3,9];
       const repeated=starter().replace('    indices = cuda.to_device','    indices_host[:] = ['+indices.join(', ')+']\n    indices = cuda.to_device');
       await edit(repeated);
-      await id('gather-model').waitFor({state:'hidden'});
+      assert.equal(await id('memory-observed').isVisible(),false);
       await run('repeated-index',repeated,indices.map(i=>input()[i]),{exported:/edited program print/});
     }else{
       await run('direct',starter(),stencil(input()));
@@ -253,7 +233,7 @@ test('Lessons 11–14 actual CUDA experiments, held-out inputs, downloadable sou
       await run('changed-boundary',changed,stencil([...input().slice(0,-1),20]),{exported:/edited program print/});
       await restore();
       await id('editor-tools').evaluate(e=>e.open=true);await id('undo-restore').click();await saved();
-      await id('stencil-model').waitFor({state:'hidden'});
+      assert.equal(await id('memory-observed').isVisible(),false);
       await restore();
       await page.context().setOffline(true);
       try{

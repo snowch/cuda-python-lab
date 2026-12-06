@@ -76,7 +76,7 @@ export async function reviewStrideConfiguration(page,legacy=false) {
   if(!await panel.evaluate(el=>el.open))await panel.locator('summary').first().click();
   if(legacy && await page.locator('#case').inputValue()==='3')await page.locator('#case').selectOption('0');
 }
-export const memorySlugs = ["transfers","coalescing","divergence","reduction","histogram","scan","tiled-transpose","matmul","softmax"];
+export const memorySlugs = ["transfers","coalescing","divergence","reduction","histogram","scan","tiled-transpose","matmul","softmax","gather","stencil","precision","sync-debug","fusion"];
 export async function selectMemoryCase(page,index) {
   const slug=page.url().split('/').at(-1);
   const input=page.locator('#case');
