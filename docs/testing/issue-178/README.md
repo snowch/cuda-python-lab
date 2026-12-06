@@ -92,3 +92,9 @@ Next lesson link by keyboard in all four. The foundation responsive regression
 checks the takeaway, lack of duplicate diagram/forward detour, optional
 resources and previous/next destinations at all four widths and both themes.
 No runner, program, prediction, notebook or diagram geometry is changed.
+
+## Subsequent wording review
+
+The [Lesson 2 sentence-by-sentence review](lesson-2-wording-review.md) records
+new findings on the merged pilot, actual comparison outputs and proposed
+corrections. The proposed changes are not part of the earlier implementation.

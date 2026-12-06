@@ -153,23 +153,77 @@ Example from CUDA C++ Lab; the Python version uses its own launch syntax:
 
 ## Headings and clear wording
 
-Review every heading, instruction, label, example and feedback sentence from the
-learner's stated prerequisites.
+Follow the instructions and learner-facing content **sentence by sentence as a
+learner**, including headings, instructions, labels, examples, notebook cells,
+diagram captions, feedback and empty/error states. Judge clarity from the
+learner's stated prerequisites, not the author's knowledge.
 
-- Give each sentence a clear purpose: context, explanation, learner action,
-  automatic behaviour or result interpretation. Separate prepared setup from
-  changes the learner must make.
-- Name the control, editable location, exact change and evidence to inspect.
-  For comparisons, name the cases, output fields, units and question to answer.
-- Define necessary terms before using them in prose, code captions or diagrams.
-  Explain only the helpers and implementation details needed for the current task.
-- Replace vague references such as this, it or the result when the reader must
-  guess the array, action, quantity or decision. When something matters or is
-  better, state the goal and conditions that make the distinction useful.
-- Match claims to the example. Distinguish observations, illustrative models,
-  assumptions and conclusions requiring measurements or further evidence.
+### Clear wording
+
+- Make each sentence's purpose clear: context, explanation, learner action,
+  automatic behaviour or result interpretation.
+- Distinguish what the page prepares or changes automatically from what the
+  learner must do.
+- Give concrete instructions: identify the control or editable location, the
+  exact change, when to run it and what evidence to inspect.
+- Verify that every requested action is possible through the rendered interface.
+  Never ask learners to edit read-only setup or a worked excerpt. Identify
+  the actual editable program or notebook cell; if an optional control must be
+  revealed, name the disclosure.
+- Explain the purpose of each comparison. Name the cases, relevant output
+  fields, units where applicable and question the learner should answer.
+  Make clear what changes, what stays fixed and what result would distinguish
+  the explanations.
+- Define necessary terms and API arguments before relying on them in prose,
+  code captions or diagrams. Explain only the helpers and implementation
+  details relevant to the current task.
+- Match claims to what the example demonstrates. Distinguish actual
+  observations, illustrative models, assumptions, production claims and
+  conclusions that require measurement or further evidence.
 - Use consistent stage names and specific question headings. Remove repetition,
-  filler and empty labels while preserving the context needed to act and explain.
+  filler and meaningless labels while preserving useful context.
+- Flag sentences that make the reader guess what a word refers to or what an
+  action applies to. Check vague references such as “this”, “it” and “the result”,
+  as well as missing details such as what to decide, which results to compare,
+  or what to check. Name the missing detail wherever it is not clear from the
+  immediate context.
+- Check what makes a statement relevant. When something “matters”, “helps” or
+  “is better”, ask for what goal, under what conditions, and how that would
+  change the learner's choice. Flag any answer the reader must infer. If a
+  scene-setting phrase only hints at a condition, state that condition directly.
+  Use the surrounding text and add only the missing detail.
+
+### Uncluttered UI
+
+Review the actual learner journey, not just the sentences in isolation:
+
+- Keep the learning question, editable code, experiment controls, prediction,
+  Run and result together. Measure and inspect the intervening scroll in phone
+  and tablet layouts, including repeated comparisons; a page that has no
+  horizontal overflow may still require unnecessary backtracking.
+- Use the smallest meaningful experiment, direct selection of depicted objects
+  and meaningful control names. Avoid labels or feedback that unnecessarily
+  give away an answer before prediction.
+- Keep the currently selected case, relevant code and current result clear.
+  If an action only prepares Python, say it does not run the program; identify
+  previous results and make the preparation reversible.
+- Remove duplicated explanations, diagrams, output, counts and controls when
+  the remaining information teaches the same concept. Keep a concise takeaway
+  and a clear next lesson in prerequisite order. Put supplementary evidence,
+  advanced tooling and independent exploration behind relevant optional
+  disclosures without hiding required actions.
+- Apply the same wording and UI principles to notebook exports, error/recovery
+  messages and optional resources. Preserve the complete editable program,
+  keyboard/touch access and saved learner work.
+
+Use the [audit register](course-audit/review-index.md) to locate previous reviews
+and evidence. In a new review, record the exact wording or control, learner
+consequence, proposed correction, next action and verification status; pin the
+reviewed revision. Reuse relevant accepted evidence without treating an old
+audit as verification of a changed page. The
+[adoption and verification](#adoption-and-verification), [direct manipulation
+gate](#lesson-1-reference-gate-direct-manipulation) and
+[concept dependency gate](#concept-dependencies-and-cuda-inspector) still apply.
 
 ## Header and course row
 

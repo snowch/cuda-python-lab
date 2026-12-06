@@ -9,7 +9,7 @@ with local program results or physical GPU availability.
 
 ## Read the course as a learner
 
-Assume the learner can read Python functions, loops, and array indices. Teach CUDA and GPU architecture through the lessons. Review the course outline, the preceding lesson, the changed lesson, and the next lesson in the built site. Include headings, editor source and labels, cases, instructions, diagrams, feedback, and optional GPU materials in the review.
+Assume the learner can read Python functions, loops, and array indices. Teach CUDA and GPU architecture through the lessons. Review the course outline, the preceding lesson, the changed lesson, and the next lesson in the built site. Include headings, editor source and labels, cases, instructions, diagrams, feedback, and optional GPU materials in the review. Apply the canonical [sentence-by-sentence wording and uncluttered UI criteria](docs/course-design-guide.md#headings-and-clear-wording), including exported notebooks. Consult the [audit register](docs/course-audit/review-index.md) before reviewing a page; record new findings and their evidence without relabelling historical checks as current.
 
 - Identify what each sentence does. Keep context, explanations, automatic setup, learner actions, and result interpretation clear. Remove filler and repeated information.
 - Define technical terms at their first use. Include vocabulary in headings, notebook cells, diagram labels, and errors in this check. Introduce the minimum needed to run and interpret the current experiment. For example, start with one thread and one output value, introduce blocks when learners need to locate a thread, and introduce warps when learners compare groups of memory accesses.

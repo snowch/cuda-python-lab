@@ -41,7 +41,9 @@ The build pins Pyodide 0.27.7, Numba 0.68.1, llvmlite IR 0.50.0, and the [CUDA C
 
 Use the [shared course design guide](docs/course-design-guide.md) for preferred
 layout and interaction patterns across courses. It compares the CUDA C++ and
-Python treatments and records remaining adoption work.
+Python treatments and records remaining adoption work. The
+[course improvement audit register](docs/course-audit/review-index.md) links
+prior audits, current review findings and their verification evidence.
 
 Use Node.js 22 or later.
 
