@@ -7,7 +7,7 @@ import {lessons} from '../src/course.mjs';
 import {standaloneProgram} from '../src/host-program.mjs';
 import {variant} from '../src/guided-experiments.mjs';
 import {makeNotebook} from '../src/notebook.mjs';
-import {serveBuild,launchChromium,reviewPreparation} from './browser-support.mjs';
+import {serveBuild,launchChromium,reviewPreparation,selectMemoryCase,memorySlugs} from './browser-support.mjs';
 import {measureCompactFlow,compactTasks,freshRun} from './compact-experiment-support.mjs';
 
 const dir=process.env.CUDA124_EVIDENCE_DIR;
@@ -54,8 +54,8 @@ test('Lessons 7–10 actual full arrays, safe diagnosis and correction, exact so
     async function download(n){const [d]=await Promise.all([page.waitForEvent('download'),id(n).click()]);return readFile(await d.path(),'utf8');}
     async function source(){await id('editor-tools').evaluate(e=>e.open=true);const py=await download('download-source');await id('editor-tools').evaluate(e=>e.open=false);return py;}
     async function edit(py){await editor.press('Control+a');await page.keyboard.insertText(py);await saved();}
-    async function choose(n){await id('case').selectOption(String(n));index=n;fixture=lesson.cases[n];await saved();
-      if(slug==='scan'&&n===1)assert.match(await id('prediction-prompt').innerText(),/out\[12\]/);
+    async function choose(n){if(memorySlugs.includes(slug))await selectMemoryCase(page,n);else await id('case').selectOption(String(n));index=n;fixture=lesson.cases[n];await saved();
+      if(slug==='scan'&&n===1)assert.match(await id('prediction-prompt').innerText(),/prefixes change/);
       if(slug==='tiled-transpose'&&n===0)assert.doesNotMatch(await id('prediction-prompt').innerText(),/out\[12, 10\]/);
     }
     async function restore(){await id('editor-tools').evaluate(e=>e.open=true);await id('restore').click();await saved();}
@@ -73,7 +73,7 @@ test('Lessons 7–10 actual full arrays, safe diagnosis and correction, exact so
       if(exported){
         const raw=await download('download-notebook'),book=JSON.parse(raw);
         assert.equal(book.cells[4].source.split('\n').slice(1).join('\n'),py);
-        if(slug==='histogram')assert.match(book.cells[0].source,label==='plain'?/no single result is guaranteed/:/four atomic counts/);
+        if(slug==='histogram')assert.match(book.cells[0].source,/atomic increment/);
         if(slug==='tiled-transpose')assert.match(book.cells[0].source,label==='unpad'?/PADDING = 0.*additional printed/s:/PADDING = 1.*additional printed/s);
         if(dir){await writeFile(join(dir,slug+'-'+label+'.ipynb'),raw);await writeFile(join(dir,slug+'-'+label+'.py'),py);}
       }
@@ -84,7 +84,7 @@ test('Lessons 7–10 actual full arrays, safe diagnosis and correction, exact so
     if(slug==='reduction'){
       await run('starter',[36,100]);await choose(1);await run('tail',[36,100,54]);
       await edit(starter().replace('else 0.0','else 1.0'));
-      await id('reduction-model').waitFor({state:'hidden'});
+      assert.ok(await page.locator('.parallel-worked').isVisible());assert.equal(await id('memory-observed').isVisible(),false);
       await run('wrong-neutral',[36,100,59],[],true);
       await page.reload();assert.match(await source(),/else 1.0/);
       await restore();await run('corrected',[36,100,54]);
@@ -95,12 +95,12 @@ test('Lessons 7–10 actual full arrays, safe diagnosis and correction, exact so
       await restore();await run('restored',[0,0,32,0],[],true);
       const tokens=[2,0,2,3,0,2];
       await edit(standaloneProgram(kernel,{...fixture,scalars:{n:6},buffers:{...fixture.buffers,tokens:{...fixture.buffers.tokens,values:tokens,shape:[6]}}}));
-      await id('histogram-map').waitFor({state:'hidden'});await run('held-out',[2,0,3,1]);
+      assert.ok(await page.locator('.parallel-worked').isVisible());assert.equal(await id('memory-observed').isVisible(),false);await run('held-out',[2,0,3,1]);
     }else if(slug==='scan'){
       await run('flags',[1,1,2,3,3,3,4]);
       const flags=fixture.buffers.values.values;
       await edit(starter().replace('distance *= 2','distance *= 4'));
-      await id('scan-model').waitFor({state:'hidden'});
+      assert.ok(await page.locator('.parallel-worked').isVisible());assert.equal(await id('memory-observed').isVisible(),false);
       await run('skipped-distance',flags.map((_,i)=>[i,i-1,i-4,i-5].reduce((s,j)=>s+(flags[j]??0),0)),[],true);
       await restore();await run('corrected',[1,1,2,3,3,3,4]);
       await page.context().setOffline(true);
@@ -135,7 +135,7 @@ test('Lessons 7–10 responsive model and task inspection', {timeout:180000},asy
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     for(const slug of ['first-value',...slugs]){
       await page.goto(url+'#lesson/'+slug);
-      const id=n=>page.locator('#'+n),target=id(refs[slug]??'trace-title');
+      const id=n=>page.locator('#'+n),target=memorySlugs.includes(slug)?page.locator('.parallel-worked'):id(refs[slug]??'trace-title');
       await target.waitFor();
       assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),theme);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
@@ -143,6 +143,7 @@ test('Lessons 7–10 responsive model and task inspection', {timeout:180000},asy
       if(dir)await page.screenshot({path:join(dir,width+'-'+theme+'-'+slug+'.jpg'),type:'jpeg',quality:72});
       if(slug==='tiled-transpose')await id('tile-owner-check').locator('summary').click();
       if(slug==='first-value'){assert.equal(await page.locator('.relationship-example button').count(),0);records.push({width,theme,slug,visibleText:await target.innerText()});continue;}
+      if(memorySlugs.includes(slug)){assert.equal(await target.locator('button,select,summary').count(),0);records.push({width,theme,slug,visibleText:await target.innerText()});continue;}
       const control=
         id({reduction:'reduction-blocks',histogram:'histogram-tokens',scan:'scan-lanes','tiled-transpose':'tile-input'}[slug]).locator('[data-index="1"]');
       await control.scrollIntoViewIfNeeded();await control.tap();await control.focus();
@@ -176,7 +177,7 @@ test('Compact task to Run layout at all widths, both themes and disclosure state
   for(const width of [320,390,820,1440])for(const theme of ['light','dark']){
     const page=await browser.newPage({viewport:{width,height:900},colorScheme:theme,hasTouch:true,reducedMotion:'reduce'});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
-    for(const [slug,task] of Object.entries(compactTasks)){
+    for(const [slug,task] of Object.entries(compactTasks).filter(([slug])=>!memorySlugs.includes(slug))){
       await page.goto(url+'#lesson/'+slug);await page.locator('#source .cm-content').waitFor();
       const measure=async state=>{
         const g=await measureCompactFlow(page);compactAssertions(g,width);
@@ -214,7 +215,7 @@ test('Compact task to Run layout at all widths, both themes and disclosure state
 
 test('Compact named task journeys and fresh selected-case result after revisit, restore and offline', {timeout:180000},async t=>{
   const url=await serveBuild(t),browser=await launchChromium(t),records=[],geometry=[];
-  for(const [slug,task] of Object.entries(compactTasks)){
+  for(const [slug,task] of Object.entries(compactTasks).filter(([slug])=>!memorySlugs.includes(slug))){
     const lesson=lessons[slug],kernel=await kernelOf(slug);
     const page=await browser.newPage({viewport:{width:390,height:900},hasTouch:true,reducedMotion:'reduce',colorScheme:'light'});
     const id=n=>page.locator('#'+n),editor=page.getByRole('textbox',{name:'Python program source'});

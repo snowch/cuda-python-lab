@@ -17,6 +17,8 @@ import {firstValueExercises, firstValueRunNote} from './first-value-trace.mjs';
 import {hostDevice,vectorRelationships,strideRelationships} from './foundation-relationships.mjs';
 import {memoryReviewSlugs,memoryDefault,memoryTakeaway,memoryWorked,memoryPractical,memoryReviewMount,memoryNotebook} from './memory-execution-review.mjs';
 import {investigationDefault,investigationTitle,investigationTakeaway,investigationWorked,investigationPractical,investigationConsole,mountMemoryInvestigation,investigationNotebookPlan} from './memory-investigations.mjs';
+import {parallelSlugs,parallelInvestigationTitle,parallelWorked,parallelPractical,parallelTakeaway,mountParallel,parallelNotebookPlan} from './parallel-patterns-review.mjs';
+const investigationInfo={...investigationTitle,...parallelInvestigationTitle};
 import {firstValuePrograms} from './first-value-model.mjs';
 import {mountGuide, guidedMarkup} from './guided-panel.mjs';
 import {caseQuestion} from './guided-experiments.mjs';
@@ -281,7 +283,7 @@ function updateCourseProgress(){
 function updateNav(page) {
   const part=parts.find(p=>p.lessons.includes(page));
   const topic=part?.topics.find(t=>t.lessons.includes(page));
-  const current=location.hash==='#investigate/vector-add'?'Vector debugging lab':location.hash==='#investigate/grid-stride'?'Grid-stride investigation':location.hash==='#investigate/'+page&&investigationTitle[page]?investigationTitle[page][0]:lessons[page]?.title ?? {course:'Course outline',gpu:'Appendix A',compiler:'Compiler lab'}[page];
+  const current=location.hash==='#investigate/vector-add'?'Vector debugging lab':location.hash==='#investigate/grid-stride'?'Grid-stride investigation':location.hash==='#investigate/'+page&&investigationInfo[page]?investigationInfo[page][0]:lessons[page]?.title ?? {course:'Course outline',gpu:'Appendix A',compiler:'Compiler lab'}[page];
   document.querySelector('#course-location').innerHTML=`<ol>
     ${part?`<li><a href="${outlineURL(part.id)}">${partLabel(part)}</a></li><li><span aria-hidden="true">/</span><a href="${outlineURL(topic.sectionId)}">${escape(topic.title)}</a></li>`:''}
     <li><span aria-hidden="true">/</span><span aria-current="page">${escape(current)}</span></li>
@@ -337,7 +339,7 @@ function showCourse(){
     <details class="course-context"><summary>How a CPU launches GPU work — optional overview</summary>${homeArchitecture('python')}</details>
     <p class="credit"><a href="#gpu">Appendix A · Native notebook setup, debugging and profiling</a></p>
     <p class="credit"><a href="#compiler">Optional extended compiler investigation</a></p>
-    <p class="credit">Optional investigations (after CUDA foundations): <a href="#investigate/vector-add">Debug vector addition</a> · <a href="#investigate/grid-stride">Investigate grid-stride coverage</a> · <a href="#investigate/transfers">Repeated transfers</a> · <a href="#investigate/coalescing">Sector boundaries</a> · <a href="#investigate/divergence">Warp paths</a></p>
+    <p class="credit">Optional investigations (after CUDA foundations): <a href="#investigate/vector-add">Debug vector addition</a> · <a href="#investigate/grid-stride">Investigate grid-stride coverage</a> · <a href="#investigate/transfers">Repeated transfers</a> · <a href="#investigate/coalescing">Sector boundaries</a> · <a href="#investigate/divergence">Warp paths</a> · <a href="#investigate/reduction">Incomplete reduction</a> · <a href="#investigate/histogram">Lost counter updates</a> · <a href="#investigate/scan">Weighted scan</a></p>
     <p class="credit">Inspired by the predict, run, and explain activities in <a href="https://snowch.github.io/cuda-cpp-lab/v2/">CUDA C++ Lab</a>.</p>
   </div>`;
   updateCourseProgress();
@@ -531,8 +533,9 @@ function showLesson(slug, diagnostics=false) {
   const fusion = slug === 'fusion';
   const mastery = Boolean(practiceLessons[slug]);
   const cooperative = slug==='mastery-hierarchical-reduction'||slug==='mastery-stable-compaction'||Boolean(architectureLessons[slug]||performanceLessons[slug]||aiLessons[slug]||advancedLessons[slug]||inferenceLessons[slug]);
-  const compactExperiment = mastery || reduction || histogram || scan || tiled || matmul || softmax || gather || stencil || precision || syncDebug || fusion;
-  const memoryReview=memoryReviewSlugs.includes(slug);
+  const parallelReview=parallelSlugs.includes(slug);
+  const compactExperiment = !parallelReview && (mastery || reduction || histogram || scan || tiled || matmul || softmax || gather || stencil || precision || syncDebug || fusion);
+  const memoryReview=memoryReviewSlugs.includes(slug)||parallelReview;
   const memoryInvestigationMode=memoryReview && diagnostics;
   const localPrediction = memoryReview || divergence || compactExperiment;
   const mapped = vectorAdd || gridStride;
@@ -552,7 +555,7 @@ function showLesson(slug, diagnostics=false) {
     state.drafts[slug]!==undefined||state.predictions[slug]!==undefined||
     Object.keys(state.caseAnswers?.[slug]??{}).some(key=>key!=='nine-4')||
     Object.keys(state.preparations?.[slug]??{}).length>0);
-  const defaultCaseIndex=memoryReview?(memoryInvestigationMode?investigationDefault[slug]:memoryDefault[slug]):gridStride&&(smallStrideWork||!legacyStrideWork)?smallStrideIndex:0;
+  const defaultCaseIndex=parallelReview?(diagnostics?1:0):memoryReview?(memoryInvestigationMode?investigationDefault[slug]:memoryDefault[slug]):gridStride&&(smallStrideWork||!legacyStrideWork)?smallStrideIndex:0;
   const defaultProgram = standaloneProgram(starters[slug], lesson.cases[defaultCaseIndex]);
   const predictionMarkup = `<section class="prediction">
       <label for="prediction" id="prediction-label">Predict before you run</label>
@@ -567,8 +570,8 @@ function showLesson(slug, diagnostics=false) {
     </section>`;
   main.innerHTML = `<article${firstValue ? ' class="foundation-lesson first-value-lesson"' : mapped || memoryReview ? ' class="foundation-lesson mapped-foundation"' : ''}>
     <header class="lesson-heading">
-      <h1>${escape(diagnostics?(vectorAdd?"Debug vector addition":gridStride?"Investigate grid-stride coverage":investigationTitle[slug][0]):lesson.title)}</h1>
-      <p class="lead">${escape(diagnostics?(vectorAdd?"Diagnose missing writes, inspect launch records and compare execution traces.":gridStride?"Investigate overlapping visits with a counter and compare larger launch configurations.":investigationTitle[slug][1]):lesson.summary)}</p>
+      <h1>${escape(diagnostics?(vectorAdd?"Debug vector addition":gridStride?"Investigate grid-stride coverage":investigationInfo[slug][0]):lesson.title)}</h1>
+      <p class="lead">${escape(diagnostics?(vectorAdd?"Diagnose missing writes, inspect launch records and compare execution traces.":gridStride?"Investigate overlapping visits with a counter and compare larger launch configurations.":investigationInfo[slug][1]):lesson.summary)}</p>
       ${memoryInvestigationMode?`<p>This investigation uses your saved Python and notes from <a href="${lessonURL(slug)}">${escape(lesson.title)}</a>. The worked comparison is fixed.</p>`:diagnostics ? `<p>This optional lab uses the same saved Python and notes as <a href="${lessonURL(slug)}">${escape(lesson.title)}</a>. Program, notes and completion are shared. Use Editor tools to restore the starter if needed.</p>` : ""}
       ${cooperative?'<button type="button" class="trace-link mastery-task-jump" id="mastery-task-jump" aria-controls="guided-title">Jump to current practice task</button>':''}
       <div class="reading lesson-context">
@@ -580,7 +583,7 @@ function showLesson(slug, diagnostics=false) {
       </div>
     </header>
 
-    ${memoryReview?(memoryInvestigationMode?investigationWorked(slug,defaultProgram):memoryWorked(slug,defaultProgram)):firstValue?hostDevice(defaultProgram):vectorAdd?(relationships?vectorRelationships(defaultProgram):mapperMarkup(diagnostics)):gridStride?(relationships?strideRelationships(standaloneProgram(starters[slug],lesson.cases.find(c=>c.id==='nine-4'))):strideMarkup(diagnostics)):reduction?reductionMarkup:histogram?histogramMarkup:scan?scanMarkup:tiled?tiledMarkup:matmul?matmulMarkup:softmax?softmaxMarkup:gather?gatherMarkup:stencil?stencilMarkup:precision?precisionMarkup:syncDebug?syncDebugMarkup:fusion?fusionMarkup:mastery?masteryMarkup(slug):''}
+    ${parallelReview?parallelWorked(slug,defaultProgram,diagnostics):memoryReview?(memoryInvestigationMode?investigationWorked(slug,defaultProgram):memoryWorked(slug,defaultProgram)):firstValue?hostDevice(defaultProgram):vectorAdd?(relationships?vectorRelationships(defaultProgram):mapperMarkup(diagnostics)):gridStride?(relationships?strideRelationships(standaloneProgram(starters[slug],lesson.cases.find(c=>c.id==='nine-4'))):strideMarkup(diagnostics)):reduction?reductionMarkup:histogram?histogramMarkup:scan?scanMarkup:tiled?tiledMarkup:matmul?matmulMarkup:softmax?softmaxMarkup:gather?gatherMarkup:stencil?stencilMarkup:precision?precisionMarkup:syncDebug?syncDebugMarkup:fusion?fusionMarkup:mastery?masteryMarkup(slug):''}
     <div class="lab-layout${mapped?' foundation-experiment':''}">
     <section class="reading experiment guided" aria-labelledby="guided-title">
       <h2 id="guided-title" ${cooperative||memoryReview?'tabindex="-1"':''}>${firstValue ? "Try it yourself" : "Run the experiment"}</h2>
@@ -592,7 +595,7 @@ function showLesson(slug, diagnostics=false) {
         ${firstValue || mapped || transfers || coalescing || localPrediction ? "" : '<label for="guided-task">Guided task<select id="guided-task"></select></label>'}
       </div>
       ${memoryReview?'<div class="memory-case" id="memory-case" hidden><p id="memory-case-label"></p><button type="button" class="button" id="memory-starter">Open the worked-example case</button></div>':''}
-      ${memoryReview ? (memoryInvestigationMode?investigationPractical(slug,defaultProgram):memoryPractical(slug)) : vectorAdd ? mapperPractical(diagnostics) : gridStride ? stridePractical(diagnostics) : reduction ? reductionPractical : histogram ? histogramPractical : scan ? scanPractical : tiled ? tiledPractical : matmul ? matmulPractical : softmax ? softmaxPractical : gather ? gatherPractical : stencil ? stencilPractical : precision ? precisionPractical : syncDebug ? syncDebugPractical : fusion ? fusionPractical : mastery && !cooperative ? masteryPractical(slug) : ""}
+      ${parallelReview?parallelPractical(slug,diagnostics):memoryReview ? (memoryInvestigationMode?investigationPractical(slug,defaultProgram):memoryPractical(slug)) : vectorAdd ? mapperPractical(diagnostics) : gridStride ? stridePractical(diagnostics) : reduction ? reductionPractical : histogram ? histogramPractical : scan ? scanPractical : tiled ? tiledPractical : matmul ? matmulPractical : softmax ? softmaxPractical : gather ? gatherPractical : stencil ? stencilPractical : precision ? precisionPractical : syncDebug ? syncDebugPractical : fusion ? fusionPractical : mastery && !cooperative ? masteryPractical(slug) : ""}
       ${guidedMarkup(memoryReview || vectorAdd || firstValue || (gridStride&&!diagnostics) ? '<input type="hidden" id="guided-task" value="explore">' :
         localPrediction ? '<label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' :
         mapped || transfers || coalescing ? '<p id="case-note">Cases share kernel edits and keep separate host code and predictions.</p><label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' : "", compactExperiment)}
@@ -617,7 +620,7 @@ function showLesson(slug, diagnostics=false) {
             </div>
             <a href="#gpu">GPU setup instructions</a>
             <p class="editor-note" id="target-note" role="status" hidden></p>
-            ${memoryReview?'<button type="button" class="button" id="memory-saved-case" hidden></button>':""}
+            ${parallelReview?'<div id="parallel-saved-cases" class="pp-case-buttons"></div>':memoryReview?'<button type="button" class="button" id="memory-saved-case" hidden></button>':""}
             ${compactWork?'<div id="editor-work-home"></div>':""}
           </details>
         </div>
@@ -645,7 +648,7 @@ function showLesson(slug, diagnostics=false) {
         ${compactWork ? '<p id="console-empty" class="editor-note">Program output appears here after Run.</p>' : ""}
         <p class="editor-note" id="runtime-previous-note" hidden>Previous program output is shown. The current program has not run.</p>
         <pre id="run-output" tabindex="0" aria-label="Program output" hidden></pre>
-        ${memoryReview ? '<p id="memory-observed" role="status" hidden></p>'+(memoryInvestigationMode?investigationConsole(slug):'') : firstValue ? '<p id="first-run-interpretation" role="status" hidden></p>' : vectorAdd ? debugConsole(diagnostics) : gridStride ? '<p id="stride-observed" role="status" hidden></p>' : reduction ? reductionConsole : histogram ? histogramConsole : scan ? scanConsole : tiled ? tiledConsole : matmul ? matmulConsole : softmax ? softmaxConsole : gather ? gatherConsole : stencil ? stencilConsole : precision ? precisionConsole : syncDebug ? syncDebugConsole : fusion ? fusionConsole : mastery ? masteryConsole(slug) : ""}
+        ${memoryReview ? '<p id="memory-observed" role="status" hidden></p>'+(memoryInvestigationMode&&!parallelReview?investigationConsole(slug):'') : firstValue ? '<p id="first-run-interpretation" role="status" hidden></p>' : vectorAdd ? debugConsole(diagnostics) : gridStride ? '<p id="stride-observed" role="status" hidden></p>' : reduction ? reductionConsole : histogram ? histogramConsole : scan ? scanConsole : tiled ? tiledConsole : matmul ? matmulConsole : softmax ? softmaxConsole : gather ? gatherConsole : stencil ? stencilConsole : precision ? precisionConsole : syncDebug ? syncDebugConsole : fusion ? fusionConsole : mastery ? masteryConsole(slug) : ""}
         ${vectorAdd && diagnostics ? observedLaunchMarkup : ""}
         ${(vectorAdd && diagnostics) ? timelineMarkup(slug) : ""}
         <div id="runtime-recovery" hidden><p class="editor-note" id="runtime-recovery-note">Choose Reload lesson while online to load the current runner files. The page saves your code and prediction first. After the lesson reloads, click Run.</p><button class="button primary" id="reload-runner-files" type="button">Reload lesson</button><details id="runtime-error-details"><summary>File download details</summary><pre id="runtime-error" tabindex="0" role="region" aria-label="Runner file error"></pre></details></div>
@@ -659,7 +662,7 @@ function showLesson(slug, diagnostics=false) {
     </section>
 
     </div>
-    ${memoryReview ? `<section class="reading lesson-explanation"><h2>Key takeaway</h2><p>${escape((memoryInvestigationMode?investigationTakeaway:memoryTakeaway)[slug])}</p></section>` : firstValue ? `<section class="reading lesson-explanation">
+    ${memoryReview ? `<section class="reading lesson-explanation"><h2>Key takeaway</h2><p>${escape(parallelReview?parallelTakeaway(slug,diagnostics):(memoryInvestigationMode?investigationTakeaway:memoryTakeaway)[slug])}</p></section>` : firstValue ? `<section class="reading lesson-explanation">
         <h2>Key takeaway</h2>
         <p>The kernel updates the device array, not the original CPU array. Copying back creates a separate CPU result.</p>
       </section>` : vectorAdd ? `<section class="reading lesson-explanation">
@@ -682,7 +685,7 @@ function showLesson(slug, diagnostics=false) {
         <div id="walkthrough-transcript" class="resource-body">${retiredTranscript.stages.map(({title,narration})=>`<h3>${escape(title)}</h3><p>${escape(narration)}</p>`).join('')}</div>
       </details>` : ''}
       ${walkthrough && (!memoryReview||memoryInvestigationMode) ? `<details id="walkthrough" class="walkthrough resource-details resource-row">
-        ${resourceSummary("smart_display",walkthrough.title,`${durationLabel(mediaDurations[slug])} · ${(memoryInvestigationMode||divergence)?"Earlier fixture walkthrough, captions and transcript":reduction?"First add in an eight-thread block, captions and transcript":histogram?"Hot-bin example, captions and transcript":scan?"Seven keep flags, captions and transcript":tiled?"One value in the 8 × 8 tile, captions and transcript":matmul?"Second-pass padding, captions and transcript":softmax?"Maximum shift in one extreme row, captions and transcript":"Starter walkthrough, captions and transcript"}`)}<div class="resource-body">
+        ${resourceSummary("smart_display",walkthrough.title,`${durationLabel(mediaDurations[slug])} · ${(memoryInvestigationMode&&!parallelReview||divergence)?"Earlier fixture walkthrough, captions and transcript":reduction?"First add in an eight-thread block, captions and transcript":histogram?"Hot-bin example, captions and transcript":scan?"Seven keep flags, captions and transcript":tiled?"One value in the 8 × 8 tile, captions and transcript":matmul?"Second-pass padding, captions and transcript":softmax?"Maximum shift in one extreme row, captions and transcript":"Starter walkthrough, captions and transcript"}`)}<div class="resource-body">
         ${memoryInvestigationMode&&transfers?'<p>Recorded with the earlier 33-element example. The copy relationships are the same; payload scales with array length.</p>':memoryInvestigationMode&&coalescing?'<p>Recorded with the aligned 8 × 32 example from the main lesson. This investigation uses the 5 × 13 edge case.</p>':divergence?'<p>Recorded with the earlier grouped fixture (−1 through −32, then 33 through 64). The current experiment instead reorders the identical signed values used in Alternating signs; the lane counts and mask concept are unchanged.</p>':syncDebug?'<p>Recorded with the seven-output starter and fallback −1. An early return omits the shared write and leaves a missing producer even if the barrier releases. Exiting alone does not establish an invalid barrier. A still-live lane bypassing a common barrier is a separate hazard.</p>':""}
         <video data-walkthrough="${slug}" controls playsinline preload="none" width="960" height="540" aria-label="${escape(walkthrough.title)}" poster="${new URL(`./media/${slug}/poster.webp`,import.meta.url).href}">
           <source src="${new URL(`./media/${slug}/walkthrough.mp4`,import.meta.url).href}" type="video/mp4">
@@ -692,7 +695,7 @@ function showLesson(slug, diagnostics=false) {
           ${walkthrough.stages.map(({ title, narration }) => `<h3>${escape(title)}</h3><p>${escape(narration)}</p>`).join("")}
         </details></div>
       </details>` : ""}
-      ${memoryReview&&!diagnostics ? resourceLink("science",investigationTitle[slug][0],"Optional · "+investigationTitle[slug][1],"#investigate/"+slug) : ""}
+      ${memoryReview&&!diagnostics ? resourceLink("science",investigationInfo[slug][0],"Optional · "+investigationInfo[slug][1],"#investigate/"+slug) : ""}
       ${lessonReferences(slug)}
 
 ${memoryReview&&!diagnostics?"":`<details id="native-investigation" class="native-card resource-row">
@@ -748,6 +751,16 @@ ${memoryReview&&!diagnostics?"":`<details id="native-investigation" class="nativ
     if(!memoryReview)return;
     find("memory-case").hidden=caseIndex===defaultCaseIndex;
     find("memory-case-label").textContent="The "+fixture.label+" case is open. The diagram and instructions use "+lesson.cases[defaultCaseIndex].label+". Switching preserves your current case separately.";
+    if(parallelReview){
+      const home=find("parallel-saved-cases");home.replaceChildren();
+      lesson.cases.forEach((c,i)=>{
+        if(i===caseIndex||(!memoryHasWork(i)&&!diagnostics))return;
+        const button=document.createElement("button");button.type="button";button.className="button";button.dataset.case=String(i);button.textContent="Open "+(memoryHasWork(i)?"saved ":"")+c.label+" case";
+        button.onclick=()=>{find("editor-tools").open=false;selectCase(i,"explore");find("editor-tools").querySelector("summary").focus({preventScroll:true});};
+        home.append(button);
+      });
+      return;
+    }
     const other=lesson.cases.findIndex((_,i)=>i!==caseIndex&&(memoryHasWork(i)||memoryInvestigationMode));
     const savedButton=find("memory-saved-case");
     savedButton.hidden=other<0;
@@ -982,7 +995,7 @@ ${memoryReview&&!diagnostics?"":`<details id="native-investigation" class="nativ
     };
     updateFirstValue();
   } else if (memoryReview) {
-    viewTrace=(memoryInvestigationMode?mountMemoryInvestigation:memoryReviewMount)({slug,find,source:()=>editor.source,starter:()=>starter,fixture:()=>fixture,runState:runner.read});view.trace=viewTrace;
+    viewTrace=(parallelReview?mountParallel:memoryInvestigationMode?mountMemoryInvestigation:memoryReviewMount)({slug,find,source:()=>editor.source,starter:()=>starter,fixture:()=>fixture,runState:runner.read,investigation:diagnostics});view.trace=viewTrace;
   } else if (reduction) {
     viewTrace=mountReduction({find,lesson,starter:()=>starter,fixture:()=>fixture,source:()=>editor.source,runState:runner.read});
     view.trace=viewTrace;
@@ -1038,7 +1051,7 @@ ${memoryReview&&!diagnostics?"":`<details id="native-investigation" class="nativ
   find("download-notebook").addEventListener("click", () => {
     const source = editor.source;
     const notebook = mastery ? masteryNotebook({lesson,source,fixture,runtime:notebookRuntime}) : makeNotebook({slug, lesson, kernel:starters[slug], source, fixture, selectedTask:vectorAdd || firstValue ? undefined : find("guided-task").value, runtime:notebookRuntime});
-    if(memoryReview)memoryNotebook(notebook,{slug,lesson,fixture,source,starter:defaultProgram,defaultFixture:lesson.cases[defaultCaseIndex],plan:memoryInvestigationMode?investigationNotebookPlan(slug,defaultProgram,lesson):undefined});
+    if(memoryReview)memoryNotebook(notebook,{slug,lesson,fixture,source,starter:defaultProgram,defaultFixture:lesson.cases[defaultCaseIndex],plan:parallelReview?parallelNotebookPlan(slug,lesson,diagnostics):memoryInvestigationMode?investigationNotebookPlan(slug,defaultProgram,lesson):undefined});
     download(`${slug}.ipynb`, JSON.stringify(notebook, null, 2), "application/json");
   });
   if(find("backup-work"))find("backup-work").onclick = exportLearnerWork;
@@ -1067,7 +1080,7 @@ function download(name, content, type) {
 function route(moveFocus = false) {
   if (location.hash === "#main") return;
   const requested = location.hash.slice(1);
-  const diagnostics = ['investigate/vector-add','investigate/grid-stride',...memoryReviewSlugs.map(slug=>'investigate/'+slug)].includes(requested);
+  const diagnostics = ['investigate/vector-add','investigate/grid-stride',...memoryReviewSlugs.map(slug=>'investigate/'+slug),...parallelSlugs.map(slug=>'investigate/'+slug)].includes(requested);
   const slug = diagnostics ? requested.slice(12) : requested.startsWith("lesson/") ? requested.slice(7) : requested;
   const section = requested.startsWith("course/") ? requested.slice(7) : null;
   const page = section!==null || requested==='' ? "course" : slug === "course" || slug === "gpu" || slug === "compiler" || order.includes(slug) ? slug : order[0];
