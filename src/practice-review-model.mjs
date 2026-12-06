@@ -111,8 +111,8 @@ export function mountReviewModel(root,chapter,{slug='',source,extraLink}={}){
     render();
   });
   const feedback=el('p','',form);feedback.setAttribute('role','status');
-  const reveal=button('Compare calculation',region,()=>{revealed=true;render();});
-  const result=el('div',undefined,region);result.dataset.modelSummary='';result.className='practice-calculation';
+  const reveal=button('Compare calculation',region,()=>{revealed=true;render();result.focus({preventScroll:true});});
+  const result=el('div',undefined,region);result.dataset.modelSummary='';result.className='practice-calculation';result.tabIndex=-1;result.setAttribute('role','region');result.setAttribute('aria-label','Complete calculation');
   const teach=el('p','',region);
   const code=source?el('details',undefined,region):null;
   if(code)el('summary','Reference Python (not run here; native correctness unverified)',code);
@@ -132,15 +132,15 @@ export function mountReviewModel(root,chapter,{slug='',source,extraLink}={}){
   function render(){
     const s=chapter.scenarios[selected],held=Boolean(s.check);
     buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)));
-    question.textContent=s.question??'';
+    question.textContent=s.question??'';question.hidden=!question.textContent;
     form.hidden=!held;form.inert=!held;answer.disabled=!held;check.disabled=!held;
     options.hidden=!s.choices;options.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.choice===picked)));
     labelText.textContent=s.answerLabel??'Independent answer';answer.inputMode=s.inputMode??'text';
     reveal.hidden=held||revealed;
     result.hidden=!revealed||held&&!checked;
-    if(result.hidden){result.replaceChildren();delete result.dataset.rows;teach.textContent='';return;}
+    if(result.hidden){result.replaceChildren();delete result.dataset.rows;teach.textContent='';teach.hidden=true;return;}
     renderCalculation(result,s.rows());result.dataset.rows=JSON.stringify(calculationRows(s.rows()));
-    teach.textContent=s.teachBack??'';
+    teach.textContent=s.teachBack??'';teach.hidden=!teach.textContent;
   }
   reset();
   return ()=>root.replaceChildren();
