@@ -56,9 +56,14 @@ test('Actual Chromium practice runs, independent edits, restore and export', {ti
   for(const [slug,l] of Object.entries(masteryLessons).filter(([slug])=>[matrix,vector].includes(slug))){
     const page=await browser.newPage({viewport:{width:390,height:900},hasTouch:true,reducedMotion:'reduce'});
     await page.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
-    await page.goto(base+'#lesson/'+slug);
+    await page.goto(base+'?download=1#lesson/'+slug);
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     const id=n=>page.locator('#'+n),editor=page.getByRole('textbox',{name:'Python program source'});
+    // The offline run later reloads the page before cutting the network.
+    // Verify a saved release rather than relying on an incidental HTTP cache.
+    await id('app-status-dialog').waitFor({state:'visible'});await id('app-status-close').click();
+    await id('app-status-open').click();await id('download-update').filter({hasText:'Save offline copy'}).click();
+    await id('version-status').filter({hasText:'Downloaded and ready to use offline'}).waitFor({timeout:90000});await id('app-status-close').click();
     const saved=()=>id('work-status').filter({hasText:'Learner work saved'}).waitFor();
     async function edit(text){await editor.press('Control+a');await page.keyboard.insertText(text);await saved();}
     async function download(n){const [f]=await Promise.all([page.waitForEvent('download'),id(n).click()]);return readFile(await f.path(),'utf8');}
