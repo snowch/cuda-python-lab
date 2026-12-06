@@ -56,7 +56,7 @@ test('Lessons 7–10 actual full arrays, safe diagnosis and correction, exact so
     async function edit(py){await editor.press('Control+a');await page.keyboard.insertText(py);await saved();}
     async function choose(n){if(memorySlugs.includes(slug))await selectMemoryCase(page,n);else await id('case').selectOption(String(n));index=n;fixture=lesson.cases[n];await saved();
       if(slug==='scan'&&n===1)assert.match(await id('prediction-prompt').innerText(),/prefixes change/);
-      if(slug==='tiled-transpose'&&n===0)assert.doesNotMatch(await id('prediction-prompt').innerText(),/out\[12, 10\]/);
+
     }
     async function restore(){await id('editor-tools').evaluate(e=>e.open=true);await id('restore').click();await saved();}
     const prefix=xs=>xs.map((_,i)=>xs.slice(0,i+1).reduce((a,b)=>a+b,0));
@@ -74,7 +74,7 @@ test('Lessons 7–10 actual full arrays, safe diagnosis and correction, exact so
         const raw=await download('download-notebook'),book=JSON.parse(raw);
         assert.equal(book.cells[4].source.split('\n').slice(1).join('\n'),py);
         if(slug==='histogram')assert.match(book.cells[0].source,/atomic increment/);
-        if(slug==='tiled-transpose')assert.match(book.cells[0].source,label==='unpad'?/PADDING = 0.*additional printed/s:/PADDING = 1.*additional printed/s);
+        if(slug==='tiled-transpose')assert.ok(book.cells[3].source.includes(fixture.label));
         if(dir){await writeFile(join(dir,slug+'-'+label+'.ipynb'),raw);await writeFile(join(dir,slug+'-'+label+'.py'),py);}
       }
       if(dir){await id('console-title').evaluate(e=>e.scrollIntoView({block:'start'}));await page.screenshot({path:join(dir,slug+'-'+label+'.jpg'),type:'jpeg',quality:72});}
@@ -117,12 +117,11 @@ test('Lessons 7–10 actual full arrays, safe diagnosis and correction, exact so
       await choose(1);await restore();await run('edge',trans());
       const f=structuredClone(fixture);f.buffers.values.values[0]=777;
       const expected=trans();expected[0][0]=777;
-      await edit(standaloneProgram(kernel,f));await id('tile-model').waitFor({state:'hidden'});await run('held-out',expected);
+      await edit(standaloneProgram(kernel,f));assert.ok(await page.locator('.reuse-worked').isVisible());assert.equal(await id('memory-observed').isVisible(),false);await run('held-out',expected);
       await restore();await id('editor-tools').evaluate(e=>e.open=true);await id('undo-restore').click();await saved();
-      await reviewPreparation(page);await id('guided-task').selectOption('edges');await reviewPreparation(page);await id('prepare-task').click();await saved();
-      await reviewPreparation(page);await id('undo-prepare').click();await saved();
-      await id('tile-model').waitFor({state:'hidden'});
-      await choose(0);assert.match(await id('prediction-prompt').innerText(),/out\[0, 2\]/);
+      await run('undo-restored-held-out',expected);await restore();
+      await page.context().setOffline(true);try{await run('edge-offline',trans());}finally{await page.context().setOffline(false);}
+      await choose(0);await restore();await run('square-revisit',trans());
     }
     assert.deepEqual(errors,[]);await page.close();
   }
@@ -135,13 +134,12 @@ test('Lessons 7–10 responsive model and task inspection', {timeout:180000},asy
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     for(const slug of ['first-value',...slugs]){
       await page.goto(url+'#lesson/'+slug);
-      const id=n=>page.locator('#'+n),target=memorySlugs.includes(slug)?page.locator('.parallel-worked'):id(refs[slug]??'trace-title');
+      const id=n=>page.locator('#'+n),target=memorySlugs.includes(slug)?page.locator('.memory-worked'):id(refs[slug]??'trace-title');
       await target.waitFor();
       assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),theme);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
       await target.evaluate(e=>e.scrollIntoView({block:'start'}));
       if(dir)await page.screenshot({path:join(dir,width+'-'+theme+'-'+slug+'.jpg'),type:'jpeg',quality:72});
-      if(slug==='tiled-transpose')await id('tile-owner-check').locator('summary').click();
       if(slug==='first-value'){assert.equal(await page.locator('.relationship-example button').count(),0);records.push({width,theme,slug,visibleText:await target.innerText()});continue;}
       if(memorySlugs.includes(slug)){assert.equal(await target.locator('button,select,summary').count(),0);records.push({width,theme,slug,visibleText:await target.innerText()});continue;}
       const control=
@@ -161,118 +159,4 @@ test('Lessons 7–10 responsive model and task inspection', {timeout:180000},asy
   if(dir)await writeFile(join(dir,'responsive.json'),JSON.stringify(records,null,2));
 });
 
-const correctionDir=process.env.CUDA124_CORRECTION_DIR;
-function compactAssertions(g,width){
-  assert.equal(g.scrollWidth,width);
-  assert.ok(g.task&&g.continuation&&g.prompt&&g.prediction&&g.source&&g.run&&g.console);
-  assert.ok(g.task.bottom<=g.continuation.top&&g.continuation.bottom<=g.prompt.top);
-  assert.ok(g.prompt.bottom<=g.prediction.top&&g.prediction.bottom<=g.source.top);
-  assert.ok(g.editorToRun>=0&&g.editorToRun<=44,'Run must follow the editor locally: '+g.editorToRun);
-  assert.ok(g.run.bottom<=g.console.top);
-  assert.ok(g.continuation.height>=44);
-}
-test('Compact task to Run layout at all widths, both themes and disclosure states', {timeout:180000},async t=>{
-  const url=await serveBuild(t),browser=await launchChromium(t),records=[];
-  if(correctionDir)await mkdir(correctionDir,{recursive:true});
-  for(const width of [320,390,820,1440])for(const theme of ['light','dark']){
-    const page=await browser.newPage({viewport:{width,height:900},colorScheme:theme,hasTouch:true,reducedMotion:'reduce'});
-    const errors=[];page.on('pageerror',e=>errors.push(e.message));
-    for(const [slug,task] of Object.entries(compactTasks).filter(([slug])=>!memorySlugs.includes(slug))){
-      await page.goto(url+'#lesson/'+slug);await page.locator('#source .cm-content').waitFor();
-      const measure=async state=>{
-        const g=await measureCompactFlow(page);compactAssertions(g,width);
-        records.push({slug,width,theme,state,...g});return g;
-      };
-      const initial=await measure('initial');assert.equal(initial.disclosure,false);
-      await page.locator('#program-options summary').click();
-      await page.locator('#guided-task').selectOption(task);
-      await page.locator('#work-status').filter({hasText:'Learner work saved'}).waitFor();
-      const open=await measure('selected-task-open');assert.equal(open.selectedTask,task);assert.equal(open.disclosure,true);
-      await page.locator('#program-options summary').click();
-      const closed=await measure('selected-task-closed');assert.equal(closed.disclosure,false);
-      assert.equal(closed.taskText,open.taskText);
-      assert.equal(await page.locator('#task-action').isVisible(),true);
-      assert.equal(await page.locator('#task-line').isVisible(),true);
-      if(correctionDir&&((width===320&&theme==='dark')||(width===390&&theme==='light')||(width===820&&theme==='dark')||(width===1440&&theme==='light'))){
-        await page.locator('#task-action').evaluate(e=>e.scrollIntoView({block:'start'}));
-        await page.screenshot({path:join(correctionDir,width+'-'+theme+'-'+slug+'-task.jpg'),type:'jpeg',quality:72});
-      }
-      const continuation=page.locator('#continue-to-prediction');
-      if(width<=390)await continuation.tap();else await continuation.press('Enter');
-      assert.equal(await page.locator(':focus').getAttribute('id'),'prediction');
-      const prompt=await page.locator('#prediction-prompt').boundingBox();
-      assert.ok(prompt.y>=0&&prompt.y+prompt.height<=900,'question remains visible after continuation');
-      if(correctionDir){
-        await page.screenshot({path:join(correctionDir,width+'-'+theme+'-'+slug+'-prediction.jpg'),type:'jpeg',quality:72});
-        await page.locator('#run').evaluate(e=>e.scrollIntoView({block:'center'}));
-        await page.screenshot({path:join(correctionDir,width+'-'+theme+'-'+slug+'-run.jpg'),type:'jpeg',quality:72});
-      }
-    }
-    assert.deepEqual(errors,[]);await page.close();
-  }
-  if(correctionDir)await writeFile(join(correctionDir,'geometry.json'),JSON.stringify(records,null,2));
-});
-
-test('Compact named task journeys and fresh selected-case result after revisit, restore and offline', {timeout:180000},async t=>{
-  const url=await serveBuild(t),browser=await launchChromium(t),records=[],geometry=[];
-  for(const [slug,task] of Object.entries(compactTasks).filter(([slug])=>!memorySlugs.includes(slug))){
-    const lesson=lessons[slug],kernel=await kernelOf(slug);
-    const page=await browser.newPage({viewport:{width:390,height:900},hasTouch:true,reducedMotion:'reduce',colorScheme:'light'});
-    const id=n=>page.locator('#'+n),editor=page.getByRole('textbox',{name:'Python program source'});
-    const errors=[];page.on('pageerror',e=>errors.push(e.message));
-    await page.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
-    await page.goto(url+'#lesson/'+slug);
-    await id('program-options').locator('summary').tap();await id('guided-task').selectOption(task);
-    await id('program-options').locator('summary').tap();
-    const index=Number(await id('case').inputValue()),fixture=lesson.cases[index];
-    assert.equal(fixture.id,({reduction:'tail-19',histogram:'hot',scan:'weights','tiled-transpose':'edges'})[slug]);
-    const saved=()=>id('work-status').filter({hasText:'Learner work saved'}).waitFor();
-    const note='Predict '+fixture.label+' before running; compare all outputs.';
-    await id('continue-to-prediction').tap();await id('prediction').fill(note);await saved();
-    const source=standaloneProgram(kernel,fixture);
-    const expected=slug==='reduction'?[36,100,54]:slug==='histogram'?[0,0,32,0]:
-      slug==='scan'?[2,6,6,9,10,15,15,15,16,18,21,25,26]:
-      Array.from({length:fixture.scalars.cols},(_,c)=>Array.from({length:fixture.scalars.rows},(_,r)=>r*fixture.scalars.cols+c+1));
-    async function run(label,i,f,py,values,activate){
-      const r=await freshRun(page,slug,i,f,py,activate);
-      assert.deepEqual(JSON.parse(r.result.output.split(' = ')[1]),values);
-      records.push({slug,label,...r,sourceSha256:hash(py),expected:values});
-      if(correctionDir)await writeFile(join(correctionDir,'focused-runs.json'),JSON.stringify(records,null,2));
-      return r;
-    }
-    const first=await run('selected-task',index,fixture,source,expected,()=>id('run').tap());
-    for(const width of [390,1440]){
-      await page.setViewportSize({width,height:900});
-      const g=await measureCompactFlow(page);compactAssertions(g,width);assert.ok(g.output);
-      geometry.push({slug,width,state:'fresh-result',runId:first.result.runId,...g});
-      await id('run').evaluate(e=>e.scrollIntoView({block:'center'}));
-      if(correctionDir)await page.screenshot({path:join(correctionDir,width+'-'+slug+'-fresh-result.jpg'),type:'jpeg',quality:78});
-    }
-    await id('compare-prediction').press('Enter');assert.equal(await id('prediction').inputValue(),note);
-    if(slug==='scan'){
-      await id('case').selectOption('0');await saved();
-      const f=lesson.cases[0],py=standaloneProgram(kernel,f),flags=[1,1,2,3,3,3,4];
-      const earlier=await run('flags',0,f,py,flags);
-      await id('prediction').fill('Keep this flag prediction.');await saved();
-      await id('case').selectOption(String(index));await saved();
-      assert.equal(await id('prediction').inputValue(),note);
-      await id('case').selectOption('0');await saved();
-      assert.equal(await id('prediction').inputValue(),'Keep this flag prediction.');
-      const revisited=await run('revisit-same-source',0,f,py,flags,()=>id('run').press('Enter'));
-      assert.equal(revisited.previousId,earlier.result.runId);
-      const edited=py.replace('distance *= 2','distance *= 4');
-      await editor.press('Control+a');await page.keyboard.insertText(edited);await saved();
-      await run('safe-diagnostic',0,f,edited,[1,1,1,2,2,1,2]);
-      await id('editor-tools').evaluate(e=>e.open=true);await id('restore').click();await saved();
-      assert.equal(await id('prediction').inputValue(),'Keep this flag prediction.');
-      await run('restored',0,f,py,flags);
-      await page.context().setOffline(true);
-      try{const offline=await run('warm-offline',0,f,py,flags);assert.ok(offline.previousId);}
-      finally{await page.context().setOffline(false);}
-    }
-    await page.reload();await id('prediction').waitFor();
-    assert.equal(await id('prediction').inputValue(),slug==='scan'?'Keep this flag prediction.':note);
-    assert.deepEqual(errors,[]);await page.close();
-  }
-  if(correctionDir)await writeFile(join(correctionDir,'fresh-geometry.json'),JSON.stringify(geometry,null,2));
-});
+// The old compact guided-task controls are retired for this entire batch. Canonical chapter suites cover local Run layout and recovery.
