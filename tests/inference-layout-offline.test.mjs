@@ -25,12 +25,12 @@ test('32 production inference model journeys with prediction gating, exact sourc
   const page=await browser.newPage({viewport:{width,height:900},hasTouch:true,colorScheme:theme,reducedMotion:'reduce'}),id=n=>page.locator('#'+n),errors=[];
   page.on('pageerror',e=>errors.push(e.message));await page.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
   await page.goto(base+'#course');await id('part-advanced-ai-outline-jump').tap();await page.goto(base+'#lesson/first-value');await page.getByRole('textbox',{name:'Python program source'}).waitFor();
-  if([390,820].includes(width)){await id('walkthrough').scrollIntoViewIfNeeded();await shot(page,`${width}-${theme}-lesson1`);}
+  if([390,820].includes(width)){await page.locator('.relationship-example').scrollIntoViewIfNeeded();await shot(page,`${width}-${theme}-lesson1`);}
   for(const [i,slug] of inferenceModule.lessons.entries()){
    await page.goto(base+'#lesson/first-value');await page.getByRole('textbox',{name:'Python program source'}).waitFor();
    await page.locator('#course-nav > summary').tap();await id('part-advanced-ai-contents-jump').waitFor({state:'visible'});
    await id('part-advanced-ai-contents-jump').focus();await page.keyboard.press('Enter');await page.waitForFunction(()=>document.activeElement?.id==='contents-part-advanced-ai-title');
-   assert.equal(await id('lesson-nav').locator('.lesson-link').count(),53);
+   assert.equal(await id('lesson-nav').locator('.lesson-link').count(),54);
    await id('contents-inference').locator('a[href="#lesson/'+slug+'"]').tap();await ready(page,slug);
    const model=id('architecture-model'),next=model.getByRole('button',{name:'Next',exact:true}),reset=model.getByRole('button',{name:'Reset',exact:true}),status=model.locator(':scope > p[role="status"]'),summary=model.locator('[data-model-summary]'),input=model.locator('input[type="text"]'),scalar=model.locator('[data-scalar-source]'),lab=keys[i],l=inferenceLessons[slug],scenarios=[];let held=0;
    assert.match(await model.innerText(),/Calculated model — not a GPU trace/);assert.doesNotMatch(await model.innerText(),/execution pending|acceptance pending|pending WASM acceptance/);
@@ -67,7 +67,7 @@ test('32 production inference model journeys with prediction gating, exact sourc
  }
  assert.equal(records.length,32);
 });
-test('45 routes and inference notes offline, two real supported runs',{timeout:180000},async t=>{
+test('46 routes and inference notes offline, two real supported runs',{timeout:180000},async t=>{
  const base=await serveBuild(t),browser=await launchChromium(t),context=await browser.newContext({viewport:{width:390,height:900},hasTouch:true});
  await context.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
  const page=await context.newPage(),id=n=>page.locator('#'+n);await page.goto(base+'?download=1#lesson/first-value');await page.getByRole('textbox',{name:'Python program source'}).waitFor();
@@ -79,6 +79,6 @@ test('45 routes and inference notes offline, two real supported runs',{timeout:1
   await page.reload();await ready(page,slug);assert.equal(await id('prediction').inputValue(),'Saved conceptual note '+slug);assert.ok(await id('complete').isChecked());await gate(page);
  }
  await context.setOffline(true);const all={...core,...masteryLessons,...architectureLessons,...performanceLessons,...aiLessons,...advancedLessons,...inferenceLessons},records=[];
- try{for(const [slug,l] of Object.entries(all)){await page.goto(base+'#lesson/'+slug);await page.getByRole('heading',{name:l.title,exact:true}).waitFor();assert.equal(await page.locator('meta[name="gpu-release"]').getAttribute('content'),release);if(l.conceptual)await gate(page);else await page.getByRole('textbox',{name:'Python program source'}).waitFor();if(inferenceLessons[slug]?.conceptual){assert.equal(await id('prediction').inputValue(),'Saved conceptual note '+slug);assert.ok(await id('complete').isChecked());}else if(inferenceLessons[slug]){const f=l.cases[0],r=await freshRun(page,slug,0,f,f.program);assert.deepEqual(evaluateMastery(slug,f,f.program,r.result).fields,f.oracle);records.push({slug,release,...r});}}}finally{await context.setOffline(false);}
- assert.equal(Object.keys(all).length,45);assert.equal(records.length,2);await save('offline.json',{release,routes:Object.keys(all),runs:records});
+ try{for(const [slug,l] of Object.entries(all)){await page.goto(base+'#lesson/'+slug);await page.getByRole('heading',{name:l.title,exact:true}).waitFor();assert.equal(await page.locator('meta[name="gpu-release"]').getAttribute('content'),release);if(slug==='first-launch')await page.locator('#run').waitFor();else if(l.conceptual)await gate(page);else await page.getByRole('textbox',{name:'Python program source'}).waitFor();if(inferenceLessons[slug]?.conceptual){assert.equal(await id('prediction').inputValue(),'Saved conceptual note '+slug);assert.ok(await id('complete').isChecked());}else if(inferenceLessons[slug]){const f=l.cases[0],r=await freshRun(page,slug,0,f,f.program);assert.deepEqual(evaluateMastery(slug,f,f.program,r.result).fields,f.oracle);records.push({slug,release,...r});}}}finally{await context.setOffline(false);}
+ assert.equal(Object.keys(all).length,46);assert.equal(records.length,2);await save('offline.json',{release,routes:Object.keys(all),runs:records});
 });

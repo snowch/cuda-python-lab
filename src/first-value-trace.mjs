@@ -7,10 +7,10 @@ export const coreStages = [
   {...firstValueStages[3], state:3, title:'Create the CPU array'},
   {...firstValueStages[4], state:4, title:'Copy data to GPU'},
   {...firstValueStages[5], state:5, title:'Compile the kernel',
-    what:'On the first launch for these argument types, the compiler translates the Python kernel into PTX, an intermediate GPU instruction format. GPGPU-Sim executes PTX in the browser.',
+    what:'Numba compiles the kernel for the type of array passed to it. It produces PTX, a format describing GPU instructions. GPGPU-Sim executes these instructions on the CPU.',
     why:'The GPU needs executable instructions, not Python source.'},
   {...firstValueStages[6], state:6, title:'Load compiled code',
-    what:'The runtime makes the compiled kernel available to the device. The diagram represents this logical code transfer.',
+    what:'The runtime (the software that manages execution) prepares the compiled instructions for use. This diagram models loading code, not a recorded transfer.',
     why:'The GPU needs both code and data. A later launch can reuse the prepared kernel.'},
   {...firstValueStages[7], state:7, title:'Launch one thread'},
   {...firstValueStages[8], state:8, title:'Write the device value'},
@@ -23,7 +23,7 @@ const sourceText = text => text.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>'
 
 export const traceMarkup = `<section class="first-value-walkthrough" id="walkthrough" aria-labelledby="trace-title">
   <h2 id="trace-title">Follow the program</h2>
-  <p>Python defines the kernel and host function before running <code>main()</code>. The <code>@cuda.jit</code> decorator marks the kernel for compilation. Follow the highlighted line through each stage.</p>
+  <p>This walkthrough shows the fixed starter that writes 42. <code>@cuda.jit</code> marks the kernel for compilation; Python runs <code>main()</code> on the host. Use Next and Previous to follow the highlighted lines. Edit the separate Python source below.</p>
   <div class="worked-example">
     <pre class="worked-source" tabindex="0" aria-label="Complete worked Python program"><code id="worked-python"></code></pre>
     <div class="worked-toolbar">
@@ -43,44 +43,19 @@ export const traceMarkup = `<section class="first-value-walkthrough" id="walkthr
       </div>
       <figure class="worked-architecture">
         <div id="worked-architecture"></div>
-        <figcaption>Simplified discrete-GPU model. The arrays are separate allocations even on a GPU that shares physical memory with the CPU.</figcaption>
+        <figcaption>Conceptual host/device model; the browser simulates it on the CPU. These are separate arrays even if a GPU shares physical memory.</figcaption>
       </figure>
       <p id="worked-expected"></p>
     </div>
     <p id="worked-announcement" class="worked-sr" role="status" aria-atomic="true"></p>
   </div>
-  <p class="foundation-followup"><a href="#compiler">Explore first-launch compilation</a> · Browser and native GPU paths</p>
 </section>`;
 
 export const firstValueExercises = `<ol class="first-value-exercises">
-  <li><strong>Run the starter program.</strong> Find <code>cuda.to_device(out_host)</code>. Run and check the Console for <code>out = [42.0]</code>.</li>
-  <li><strong>Change the value written by the GPU.</strong> Replace <code>out[0] = 42</code> with <code>out[0] = 73</code>. Predict and run again.</li>
-  <li><strong>Check the original CPU array.</strong> Keep 73. In <code>main()</code>, add <code>print(out_host.tolist())</code> immediately before <code>return result</code>, with the same indent. Predict both outputs, then run.</li>
+  <li><strong>Run the starter program.</strong> In Python source, find <code>cuda.to_device(out_host)</code>. Which array does CUDA create? Select <strong>Run</strong> to reproduce the walkthrough’s result.</li>
+  <li><strong>Change the value written by the GPU.</strong> Replace <code>out[0] = 42</code> with <code>out[0] = 73</code>. Predict the new printed value, then select <strong>Run</strong> again.</li>
+  <li><strong>Check the original CPU array.</strong> Keep 73. In <code>main()</code>, add <code>print(out_host.tolist())</code> immediately before <code>return result</code>, with the same indent. Predict both printed values, then select <strong>Run</strong>. Explain why the two arrays contain different values.</li>
 </ol>`;
-
-export const firstValueInterpretation = `<section class="first-value-interpretation" aria-labelledby="first-interpret">
-  <h2 id="first-interpret">Understand your result</h2>
-  <p id="first-run-interpretation" hidden></p>
-  <p>The third experiment starts the host array at zero, stores 73 on the GPU and prints both CPU arrays.</p>
-  <h3 id="expected-third-experiment">Expected values for the third experiment</h3>
-  <dl class="first-value-compare" aria-labelledby="expected-third-experiment">
-    <div><dt>Copied CPU array</dt><dd><code>out = [73.0]</code></dd></div>
-    <div><dt>Original CPU array</dt><dd><code>[0.0]</code></dd></div>
-  </dl>
-  <p>The first line reads <code>result</code>, the CPU copy. The second reads <code>out_host</code>, which still holds its starting value. The diagram models the intermediate contents of <code>out</code> on the GPU. Neither print reads directly from device memory.</p>
-  <details>
-    <summary>Optional experiment · Start the host array at 5</summary>
-    <p>Keep the store of 73 and both prints. Replace <code>np.zeros(1, dtype=np.float32)</code> with <code>np.array([5], dtype=np.float32)</code>. Predict which printed value will change, then run again.</p>
-  </details>
-  <fieldset class="first-value-check">
-    <legend>Check your understanding <span>(optional)</span></legend>
-    <p>In the third experiment, why does the original CPU array still contain zero after the GPU writes 73?</p>
-    <label><input type="radio" name="first-value-check" value="host"> The kernel writes to the original CPU array.</label>
-    <label><input type="radio" name="first-value-check" value="device"> The kernel writes to the separate device array.</label>
-    <label><input type="radio" name="first-value-check" value="copy"> Copying the result resets the original CPU array.</label>
-    <p id="first-check-feedback" role="status"></p>
-  </fieldset>
-</section>`;
 
 const box = (x,y,width,height,kind='frame',object='')=>`<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="5" class="${kind}"${object ? ' data-diagram-object="'+object+'"' : ''}/>`;
 const label = (x,y,value,kind='label')=>`<text x="${x}" y="${y}" class="${kind}" text-anchor="middle">${value}</text>`;
@@ -206,15 +181,6 @@ export function mountFirstValueTrace(root, starter) {
   render();
 }
 
-export function mountFirstValueInterpretation(root) {
-  const feedback = root.querySelector('#first-check-feedback');
-  root.querySelector('.first-value-check').onchange = ({target}) => {
-    feedback.textContent = target.value === 'device'
-      ? 'Correct. The kernel receives out. The copy back creates a new CPU array called result.'
-      : 'Look at the argument to kernel[1, 1]. Which allocation does out refer to?';
-  };
-}
-
 export function firstValueRunNote(program, result) {
   if (result.error || result.status !== 'Ran in GPGPU-Sim.') return '';
   if (!program) return 'For your edited program, read the Console in the order of your print statements.';
@@ -226,6 +192,6 @@ export function firstValueRunNote(program, result) {
     return 'The output differs from the walkthrough’s prediction for this source. Check the lines printed in the Console.';
   }
   return program.printed
-    ? `The copied CPU array contains ${Number(copied)}. The original CPU array still contains ${Number(host)}.`
+    ? `The first line is the CPU copy (result); the second is the original CPU array (out_host), still ${Number(host)}. Both prints read CPU arrays.`
     : `This run printed ${Number(copied)} from the copied CPU array. Add a print of out_host to observe the original.`;
 }

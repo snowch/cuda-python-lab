@@ -9,14 +9,15 @@ const manager = window.cudaPythonCodeRunner;
 export function attachRunner(root, { getSource, getCase, filename, getResult=()=>null, saveResult=()=>{}, onDisplay=()=>{}, captureTrace=false, validate=()=>null }) {
   const run=root.querySelector('#run'), stop=root.querySelector('#stop');
   const output=root.querySelector('#run-output'), status=root.querySelector('#run-status');
-  const ptx=root.querySelector('#ptx-output'), ptxPanel=root.querySelector('#ptx-panel');
+  const ptx=root.querySelector('#ptx-output'), ptxPanel=root.querySelector('#ptx-panel'), empty=root.querySelector('#console-empty');
   const recovery=root.querySelector('#runtime-recovery'),reload=root.querySelector('#reload-runner-files');
   const client={};let busy=false,result=getResult(),loadFailure,cancelled,attempt,validationFailure;
   function display() {
     const saved=getResult();result=loadFailure??saved;
     const previous=loadFailure?saved:result;
     output.textContent=previous?.output??'';output.hidden=!output.textContent;
-    ptx.textContent=previous?.ptx??'';ptxPanel.hidden=!ptx.textContent;
+    if(empty)empty.hidden=Boolean(result||busy||cancelled||validationFailure);
+    if(ptx&&ptxPanel){ptx.textContent=previous?.ptx??'';ptxPanel.hidden=!ptx.textContent;}
     status.classList.toggle('error',Boolean(result?.error||validationFailure));
     status.textContent=validationFailure?'Program not run. '+validationFailure+(previous?.output?' Previous output belongs to an earlier run.':''):loadFailure?loadFailure.status:result ? result.source===getSource() && (!result.caseId || result.caseId===getCase()) ? result.status : 'Previous run shown. Run the edited program to update the result.' : '';
     recovery.hidden=!loadFailure;run.classList.toggle('primary',!loadFailure);
@@ -37,7 +38,7 @@ export function attachRunner(root, { getSource, getCase, filename, getResult=()=
     const source=getSource(), caseId=getCase();
     validationFailure=validate(source);
     if(validationFailure){display();return;}
-    const runId=newRunId();cancelled=null;attempt=null;loadFailure=null;recovery.hidden=true;run.classList.add('primary');setBusy(true);status.classList.remove('error');status.textContent='Starting…';onDisplay();
+    const runId=newRunId();cancelled=null;attempt=null;loadFailure=null;recovery.hidden=true;run.classList.add('primary');setBusy(true);if(empty)empty.hidden=true;status.classList.remove('error');status.textContent='Starting…';onDisplay();
     const recorder=captureTrace?windowTrace(runId,caseId):null;
     manager.execute(client,'',{source,filename,runId,...(recorder?{traceOriginUs:recorder.originUs}:{})},reply=>{
       if(reply.traceEvent||reply.traceOverflow){recorder?.receive(reply);return;}

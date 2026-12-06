@@ -134,7 +134,7 @@ The four launched threads have indices 0–3; the three array positions have ind
 
 This is the fixed 2 × 2 starter example, not a description of your exported program if you changed its launch, inputs or kernel. Predict using the actual source and case below.
 
-**Debug a missing write.** Reproduce the problem, state the intended output, find the first difference, inspect the launch, logical thread, condition and values, change one thing, then rerun. Independently add the input pairs on the CPU; compare each result with the printed GPU array. The number of launched threads is not proof that the answer is correct. The browser highlights worked source lines and modeled values, not live debugger captures.
+Compare the printed GPU array with the three input sums. If a position is still at its initial value, use the launch dimensions to check whether it has a thread.
 
 
 ` : "";
@@ -225,10 +225,19 @@ This is the fixed 2 × 2 starter example, not a description of your exported pro
   ];
   const covered = new Set();
   for (const task of phases) {
+    if(slug==="grid-stride" && task.id==="visits")cells.push(markdown("## Optional larger launches and overlap investigation\n\nAfter the nine-element experiment, compare strides and coverage in larger examples."));
     const f = lesson.cases.find(c => c.id === task.fixture);
     const start = variant(catalog.cases[f.id].starter,task.before);
     const prior = task.before.length ? "This copy includes the prerequisite edit." : "Start with the supplied case program.";
-    const taskPrediction = slug === "vector-add"
+    const taskPrediction = slug === "first-value"
+      ? "**Predict for this task.** " + (task.id === "copy" ? "Which line creates the device copy of out_host?"
+        : task.id === "host" ? "After adding the second print, what are the copied result and the original CPU array?"
+        : task.id === "write" ? "After changing the store to 73, what does the Console print and what stays unchanged?"
+        : "What does the supplied program print after copying back?")
+      : slug === "grid-stride"
+      ? "**Predict for this task.** " + (task.id === "overlap" ? "With 8 launched threads and stride 4, what is the first shared index of global threads 3 and 7?"
+        : stridePrediction(stridePrograms(catalog.cases[f.id].starter,f).get(variant(start,task.after))).question)
+      : slug === "vector-add"
       ? "**Predict " + (task.after.length ? "after the edit" : "the starter") + ".** " +
         mapPrediction(vectorPrograms(catalog.cases[f.id].starter,f).get(variant(start,task.after))).question
       : slug === "histogram" && task.id === "race"
@@ -261,13 +270,16 @@ This is the fixed 2 × 2 starter example, not a description of your exported pro
   }
   const extensions = {
     "vector-add":"Try a new fault: duplicate the starter cell, change kernel[2, 2] to kernel[1, 1], predict the missing positions, run and compare the output with the independent input sums. Change only the launch back to kernel[2, 2] and rerun. Optional: duplicate the “Launch too few threads” cell after applying kernel[1, 2]. Before b = cuda.to_device(b_host), insert b_host[-1] = -a_host[-1] so the last sum should be zero. Run with the original zero initialization, then replace np.zeros(3, dtype=np.float32) with np.full(3, -1, dtype=np.float32). Compare out[2]. Finally change the launch to kernel[2, 2] and rerun. Which run actually writes the last sum? These custom edits are not an authored numerical objective; compare their printed arrays. On a supported NVIDIA GPU, CUDA-GDB can inspect logical thread coordinates and Nsight Compute can report launch dimensions. The browser’s source model does not measure physical placement or GPU performance.",
-    "first-value":"Duplicate the completed “Inspect the original host array” cell. Replace np.zeros(1, dtype=np.float32) in main() with np.array([5], dtype=np.float32). Which of the two printed arrays changes?",
+    "first-value":"",
     scan:"Duplicate the flags program. Immediately before return result in main(), add print(result[[0, 2, 3, 6]] - 1). Explain why the four printed positions are 0, 1, 2 and 3.",
     precision:"In a separate Python cell, run import numpy as np and print(np.float64(16777216) + 1 - 16777216). Compare the value with the first output of the original float32 grouping.",
   };
   const extension = extensions[slug] ?? lesson.native;
   const materials = extension.includes("Appendix A") ? "\n\nThe optional Appendix A investigation uses the [native investigation files](https://snowch.github.io/cuda-python-lab/gpu/cuda-python-investigations.zip) and the tools named in their instructions." : "";
-  cells.push(markdown(`## Explain the authored examples\n\n${lesson.explain}\n\n### Optional native investigation\n\n${extension}${materials}`));
+  const foundationTakeaway = slug === "grid-stride" ? "A grid stride equals the total launched thread count. Starting at each global index and advancing by that stride covers every valid element once."
+    : slug === "vector-add" ? "Each thread uses its global index to find its element; too few threads leave elements unwritten, and extra threads must skip invalid indices."
+    : slug === "first-value" ? "The kernel updates the device array; copying back creates a separate CPU result." : null;
+  cells.push(markdown(`## ${foundationTakeaway ? "Key takeaway" : "Explain the authored examples"}\n\n${foundationTakeaway ?? lesson.explain}${extension ? `\n\n### Optional native investigation\n\n${extension}${materials}` : ""}`));
   return {nbformat:4, nbformat_minor:5, metadata:{kernelspec:{display_name:"Python 3",language:"python",name:"python3"},
     language_info:{name:"python"},accelerator:"GPU"},cells:cells.map((cell,i) => ({...cell,id:slug+"-"+(i+1)}))};
 }

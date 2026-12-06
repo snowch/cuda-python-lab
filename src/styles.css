@@ -264,8 +264,9 @@ button,summary,select,.button{min-height:44px}.codebox .cm-editor{font-size:16px
 .course-module{scroll-margin-top:150px}
 .lesson-resources{margin-top:32px;border-top:1px solid var(--line)}
 .resource-row,.lesson-resources .native-card{margin:0;border:0;border-bottom:1px solid var(--line);background:transparent}
-.resource-row>summary{display:grid;grid-template-columns:24px minmax(0,1fr) 20px;align-items:center;gap:18px;padding:20px 10px;min-height:90px;list-style:none;color:var(--ink)}
+.resource-row>summary,.resource-row>a,.resource-row>.resource-download{display:grid;grid-template-columns:24px minmax(0,1fr) 20px;align-items:center;gap:18px;padding:20px 10px;min-height:90px;list-style:none;color:var(--ink)}
 .resource-row>summary::-webkit-details-marker{display:none}
+.resource-row>.resource-download{width:100%;border:0;background:transparent;font:inherit;text-align:left;cursor:pointer}.resource-row>.resource-download:hover .resource-copy>strong{text-decoration:underline}.resource-row>a{text-decoration:none}.resource-row>a:hover .resource-copy>strong{text-decoration:underline}
 .resource-copy{min-width:0}.resource-copy>strong{display:block;font-size:18px;font-weight:600;line-height:1.4}
 .resource-copy>span{display:block;color:var(--muted);font-size:15px;font-weight:400;line-height:1.5;margin-top:4px}
 .resource-icon,.resource-chevron{color:var(--muted)}.resource-row[open]>summary .resource-chevron{transform:rotate(90deg)}
@@ -286,7 +287,7 @@ button,summary,select,.button{min-height:44px}.codebox .cm-editor{font-size:16px
 .locator-system .locator-link{color:var(--accent);font-size:13px;text-align:center}.locator-chip{padding:10px;margin:8px 0;border:1px solid var(--line);border-radius:5px}
 .locator-device>div:last-child{padding:8px;border:1px solid var(--line);border-radius:5px;font-size:14px}.locator-system .is-focus{background:var(--accent-soft);color:var(--accent)}
 .hardware-locator>p{font-size:14px;color:var(--muted);margin:12px 0 0}
-@media(max-width:600px){.lesson-footer{grid-template-columns:minmax(0,1fr);gap:12px}.lesson-card{min-height:100px;padding:18px 20px}.resource-row>summary{padding:18px 4px;gap:12px}.resource-body{padding:0 2px 20px}.resource-copy>strong{font-size:17px}.resource-copy>span{font-size:14px}.locator-system{grid-template-columns:minmax(0,1fr)}.locator-system .locator-link{display:none}.lesson-intro h1,h1{font-size:38px}.layout{padding-top:24px}}
+@media(max-width:600px){.lesson-footer{grid-template-columns:minmax(0,1fr);gap:12px}.lesson-card{min-height:100px;padding:18px 20px}.resource-row>summary,.resource-row>a,.resource-row>.resource-download{padding:18px 4px;gap:12px}.resource-body{padding:0 2px 20px}.resource-copy>strong{font-size:17px}.resource-copy>span{font-size:14px}.locator-system{grid-template-columns:minmax(0,1fr)}.locator-system .locator-link{display:none}.lesson-intro h1,h1{font-size:38px}.layout{padding-top:24px}}
 @media(max-width:500px){#lesson-nav{grid-template-columns:minmax(0,1fr)}}
 
 html{scroll-padding-top:calc(var(--course-header-height,120px) + 16px)}.course-module{scroll-margin-top:0}.lesson-done{display:inline-flex;vertical-align:middle}.course-module .lesson-done{margin-left:8px}
@@ -997,7 +998,7 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
 
 .first-value-walkthrough .worked-source { max-height: min(21rem, 46vh); overflow:auto; }
 
-/* The three foundation lessons share one reading measure, one spacing rhythm
+/* The foundation lessons share one reading measure, one spacing rhythm
    and one treatment for code, explanation, exploration and execution. */
 .foundation-lesson {
   --foundation-inset: clamp(.85rem,2vw,1.3rem);
@@ -1077,9 +1078,10 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
 .foundation-lesson .experiment-actions .button { min-height:60px; padding:.75rem; font-size:.95rem; line-height:1.3; text-align:left; }
 .foundation-lesson .experiment-actions .button[aria-pressed="true"] { outline:1px solid var(--accent); outline-offset:-1px; }
 .foundation-lesson .experiment-actions .button small { font-size:.82rem; }
-.foundation-lesson .first-value-exercises { padding-inline-start:1.45rem; margin:.75rem 0; }
-.foundation-lesson .first-value-exercises li { padding-left:.2rem; margin:.65rem 0; }
-.foundation-lesson .first-value-exercises li::marker { color:var(--accent); font-weight:650; }
+.foundation-lesson :is(.first-value-exercises,.map-exercises,.stride-exercises) { padding-inline-start:1.45rem; margin:.75rem 0; }
+.foundation-lesson :is(.first-value-exercises,.map-exercises,.stride-exercises) li { padding-left:.2rem; margin:.65rem 0; }
+.foundation-lesson :is(.first-value-exercises,.map-exercises,.stride-exercises) li::marker { color:var(--accent); font-weight:650; }
+.foundation-lesson :is(.map-exercises,.stride-exercises) li > strong:first-child { display:block; }
 .foundation-lesson .workbench { border:1px solid var(--line); border-radius:10px; background:var(--paper); margin:1rem 0; }
 .foundation-lesson .editor-top { padding:.75rem var(--foundation-inset); align-items:center; }
 .foundation-lesson .workbench-card h2 { font-size:1.05rem; letter-spacing:-.01em; margin:0; }
@@ -1098,7 +1100,7 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
 .foundation-lesson .debug-comparison h3 { font-size:1rem; margin-bottom:.35rem; }
 .foundation-lesson .workbench-card #draft-note,.foundation-lesson .workbench-card #work-recovery-link,.foundation-lesson .workbench-card #editor-review { margin:.6rem var(--foundation-inset); }
 .foundation-lesson .work-save { margin:.55rem 0; font-size:.85rem; }
-.foundation-lesson .lesson-explanation,.foundation-lesson .first-value-interpretation { max-width:none; margin-block:1.65rem; padding-top:1.1rem; border-top:1px solid var(--line); }
+.foundation-lesson .lesson-explanation { max-width:none; margin-block:1.65rem; padding-top:1.1rem; border-top:1px solid var(--line); }
 @media(max-width:520px) {
   .foundation-lesson { font-size:1rem; }
   .foundation-lesson .explanation-row { grid-template-columns:2.75rem minmax(0,1fr); gap:.45rem; }
@@ -1288,3 +1290,65 @@ main:has(> .foundation-lesson):focus-visible .lesson-heading h1 { box-shadow:-3p
 .compiler-launch-comparison li[data-operation="compile"],.compiler-launch-comparison li[data-operation="load"] { border-left:3px solid #8d71c1; }
 .compiler-launch-comparison li[data-operation="compileReuse"],.compiler-launch-comparison li[data-operation="launch"] { border-left:3px solid var(--accent); }
 @media(max-width:520px) { .compiler-launch-comparison { grid-template-columns:minmax(0,1fr); } .compiler-experiment-heading,.compiler-experiment-controls,.compiler-experiment-result { padding:.75rem; } }
+
+/* Keep the current experiment below the complete source and above prediction. */
+.foundation-lesson .local-foundation-experiment {
+  padding: .85rem var(--foundation-inset);
+  border-top: 1px solid var(--line);
+  margin: 0;
+  max-width: none;
+}
+.foundation-lesson .local-foundation-experiment h2 { margin-bottom: .65rem; }
+.foundation-lesson .launch-choices {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: .4rem;
+}
+.foundation-lesson .launch-choices .button {
+  min-width:0;
+  min-height: 58px;
+  padding: .45rem;
+  text-align: center;
+  overflow-wrap:anywhere;
+}
+.foundation-lesson .launch-choices .button[aria-pressed="true"] { box-shadow:inset 0 0 0 1px var(--accent); border-color:var(--accent); }
+.foundation-lesson .launch-choices .button strong { display:block; font-size:1rem; }
+.foundation-lesson .launch-choices .button small { display:block; font-size:.76rem; }
+.foundation-lesson #map-inspection p { margin:.25rem 0; }
+.foundation-lesson #map-inspection #map-selected-work { font-weight:650; }
+.foundation-lesson .inspector-placement:has(> :only-child) { grid-template-columns:1fr; }
+.foundation-lesson #stride-owners { overflow-wrap:anywhere; }
+.foundation-lesson .local-foundation-experiment #program-options { margin:.35rem 0; }
+.foundation-lesson .inspector-placement .inspector-sm { min-height:0; }
+.foundation-lesson .local-foundation-experiment { overflow-anchor:none; }
+
+/* Read the complete ownership paths without selecting tiles or stepping. */
+.stride-path-table { width:100%; border-collapse:collapse; table-layout:fixed; margin:0 0 .8rem; font:inherit; }
+.stride-path-table :is(th,td) { text-align:left; padding:.55rem .5rem; border-bottom:1px solid var(--line); vertical-align:middle; }
+.stride-path-table thead th { font-size:.82rem; font-weight:600; color:var(--muted); }
+.stride-path-table th:first-child { width:40%; }
+.stride-path-table tbody th { font-size:.9rem; font-weight:600; }
+.stride-path { display:flex; flex-wrap:wrap; align-items:center; gap:.3rem; }
+.stride-path-index { font:600 .95rem/1.4 var(--mono); }
+.stride-path-arrow { color:var(--accent); font-weight:600; }
+
+/* Routine administration lives in Editor tools; only an unresolved issue
+   interrupts the prediction/run path. The compact status remains readable. */
+#quiet-work-status { color:var(--muted); font-size:.78rem; line-height:1.4; }
+#quiet-work-status #work-status { margin:.2rem 0 0; }
+#quiet-work-status:has(#work-status:empty) { display:none; }
+#editor-work-home .work-save { margin:.5rem 0 0; }
+#editor-work-home #work-copies { margin:.35rem 0 0; }
+#urgent-work-home .work-save { margin:.55rem var(--foundation-inset); }
+.foundation-lesson .workbench-card > p.editor-shortcuts { padding:0 var(--foundation-inset); margin:0 0 .45rem; }
+.foundation-lesson #editor-tools .work-save :is(select,textarea) { min-width:0; }
+
+/* Fixed worked-example cells are data, not buttons or selection controls. */
+.fixed-thread { min-width:0; text-align:center; padding:.5rem .2rem; color:var(--thread-ink); background:var(--thread-fill); border:1px solid var(--thread-border); border-radius:4px; display:flex; flex-direction:column; gap:.15rem; font-size:.85rem; }
+.fixed-thread small { font-family:inherit; font-size:.75rem; }
+.fixed-thread[data-guard="skip"] { border-style:dashed; color:var(--muted); background:var(--paper); }
+.fixed-addition-table { table-layout:fixed; width:100%; margin:.75rem 0; font:inherit; }
+.fixed-addition-table th:first-child { width:43%; }
+.fixed-addition-table :is(td,th) { white-space:normal; padding:.4rem .35rem; vertical-align:middle; font-size:.9rem; }
+.fixed-addition-table :is(td,th):not(:first-child) { text-align:center; }
+.fixed-addition-result td { background:var(--accent-soft); font-weight:650; }

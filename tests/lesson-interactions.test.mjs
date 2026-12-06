@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {launchChromium,serveBuild,reviewMapperConfiguration,reviewStrideConfiguration} from './browser-support.mjs';
+import {launchChromium,serveBuild,reviewMapperConfiguration,reviewStrideConfiguration,chooseMapperLaunch} from "./browser-support.mjs";
 
 test('direct tablet exploration highlights actual relationships without menu or page jumps',async t=>{
   const url=await serveBuild(t),browser=await launchChromium(t),page=await browser.newPage({viewport:{width:820,height:1180},hasTouch:true,reducedMotion:'reduce'});
@@ -11,7 +11,7 @@ test('direct tablet exploration highlights actual relationships without menu or 
     const before=await page.evaluate(()=>scrollY);await button.tap();
     assert.equal(await page.evaluate(()=>scrollY),before);
   }
-  await page.goto(url+'#lesson/vector-add');await id('map-body').waitFor();
+  await page.goto(url+'#investigate/vector-add');await id('map-body').waitFor();
   assert.equal(await id('map-body').locator('select').count(),0);
   assert.equal(await id('map-body').locator('[data-prev],[data-next]').count(),0);
   for(const i of [0,1,2,3]){
@@ -25,13 +25,14 @@ test('direct tablet exploration highlights actual relationships without menu or 
   assert.equal(await id('map-array').locator('button[tabindex="0"]').count(),1);
   assert.equal(await id('map-inputs').isVisible(),true);
   await reviewMapperConfiguration(page);
-  await id('map-small-launch').getByRole('button',{name:'1 × 2',exact:true}).click();await id('map-diagnostic').locator('summary').click();await id('map-pair').selectOption('cancel');await id('map-initial').selectOption('-1');await id('map-apply').click();
+  await chooseMapperLaunch(page,'1 × 2');await id('map-diagnostic').locator('summary').click();await id('map-pair').selectOption('cancel');await id('map-initial').selectOption('-1');await id('map-apply').click();
   await id('prediction-prompt').filter({hasText:'1 block × 2'}).waitFor();
+  await id('work-status').filter({hasText:'Learner work saved'}).waitFor();
   await tap('map-array',2);assert.deepEqual(await selected('map-blocks'),[]);
   assert.match(await id('map-selected-work').innerText(),/stays -1/);
   assert.equal(await id('map-code').locator('.current-line').textContent(),'kernel[1, 2](a, b, out, 3)');
 
-  await page.goto(url+'#lesson/grid-stride');await id('stride-body').waitFor();await reviewStrideConfiguration(page,true);
+  await page.goto(url+'#investigate/grid-stride');await id('stride-body').waitFor();await reviewStrideConfiguration(page,true);
   assert.equal(await id('stride-body').locator('select').count(),0);
   assert.equal(await id('stride-body').locator('[data-prev],[data-next]').count(),2);
   for(const i of [2,5,12]){

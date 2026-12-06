@@ -21,10 +21,10 @@ test('Jetson catalog and offline manifest retain accepted source and calculated-
  for(const name of ['chapters','memory','power','inference','capstone','numeric-answer'])assert.ok(release.files.some(f=>f.path==='jetson-stage/'+name+'.mjs'));
 });
 
-test('53 routes offline with per-case Jetson and distributed notes, completion and export',{timeout:180000},async t=>{
+test('54 routes offline with per-case Jetson and distributed notes, completion and export',{timeout:180000},async t=>{
  const base=await serveBuild(t),browser=await launchChromium(t),context=await browser.newContext({viewport:{width:390,height:900},hasTouch:true});
  const page=await context.newPage(),id=n=>page.locator('#'+n);
- const ready=async(slug,l)=>{await page.getByRole('heading',{name:l.title,exact:true}).waitFor();if(l.conceptual)await id('architecture-model').waitFor();else await page.getByRole('textbox',{name:'Python program source'}).waitFor();};
+ const ready=async(slug,l)=>{await page.getByRole('heading',{name:l.title,exact:true}).waitFor();if(slug==='first-launch')await id('run').waitFor();else if(l.conceptual)await id('architecture-model').waitFor();else await page.getByRole('textbox',{name:'Python program source'}).waitFor();};
  await page.goto(base+'?download=1#lesson/first-value');await ready('first-value',core['first-value']);
  await id('app-status-dialog').waitFor({state:'visible'});await id('app-status-close').click();await id('app-status-open').click();
  await id('download-update').filter({hasText:'Save offline copy'}).click();
@@ -47,7 +47,7 @@ test('53 routes offline with per-case Jetson and distributed notes, completion a
  }
  await context.setOffline(true);
  const all={...core,...masteryLessons,...architectureLessons,...performanceLessons,...aiLessons,...advancedLessons,...inferenceLessons,...jetsonLessons,...distributedLessons};
- assert.equal(Object.keys(all).length,53);
+ assert.equal(Object.keys(all).length,54);
  try{for(const [slug,l] of Object.entries(all)){
   await page.goto(base+'#lesson/'+slug);await ready(slug,l);
   assert.equal(await page.locator('meta[name="gpu-release"]').getAttribute('content'),release);

@@ -10,9 +10,11 @@ This is the recommended standard for new courses and revisions. The comparison
 below records the starting point and the preferred patterns. Implementation and
 verification are recorded near the end of this guide.
 
-The canonical guide lives in CUDA Python Lab. Other courses should link to this
-document rather than maintain separate copies. Course-specific authoring,
-runtime and offline contracts supply the implementation details.
+The [canonical generic course and lab quality guide](https://github.com/snowch/course-and-lab-shared/blob/main/docs/course-design-guide.md)
+now lives in the shared repository. Apply its learning, wording, navigation,
+sequencing and visual-review criteria to this course. This document retains
+the CUDA-specific implementation contracts, historic examples and verification
+evidence; do not use it to weaken or supersede the shared standard.
 
 
 ## Teach the concept as simply as possible
@@ -98,7 +100,7 @@ only what helps the learner understand, practise or check the current concept.
 
 Use the page-by-page review checklist in issue #178 to classify existing
 items as keep, simplify, combine, make optional or remove, with a concrete
-rationale and preservation map. Lessons 1–3 and the first-launch compiler lab
+rationale and preservation map. The four CUDA foundations lessons and the extended compiler investigation
 are the initial pilot; the rest of the course remains in scope for subsequent
 review rather than receiving unrelated changes.
 
@@ -540,9 +542,10 @@ arrows, in light and dark at 320, 390, 820 and 1440 CSS pixels.
 
 Include deterministic geometry checks for new or revised connector diagrams in
 `npm test` and in the PR evidence. The [Lesson 1 test](../tests/first-value-connectors.test.mjs)
-checks rendered CSS-pixel geometry after stroke widths and marker footprints
-are accounted for, with explicit endpoint allowances. It exercises both
-layouts and all stages, and rejects the prior crowded tablet route.
+checks rendered CSS-pixel connector geometry and explicit endpoint allowances.
+The [foundation sequence test](../tests/foundation-sequence.test.mjs) also
+checks the host/device links and compiler pipeline arrows, local source pairs
+and navigation across themes and layouts.
 Reuse [the geometry helper](../tests/diagram-geometry.mjs) for orthogonal
 untransformed paths and triangular markers. Extend the measurement for other
 route shapes before adopting them. For this test alone, run
@@ -730,12 +733,32 @@ Changing location must not start a runner or discard a shared guest. Test real
 chapter and part boundaries, Back/Forward, filters, saved work, keyboard focus,
 both themes and narrow layouts; retain separate real-runtime and offline tests.
 
-## Lesson 1 reference gate: direct manipulation
-The accepted Lesson 1 reference is the actual merged `src/first-value-trace.mjs` and `src/first-value.css` (#55/#56): complete worked code context, one local Previous/Next title and step count immediately below the code, What/Why, and a stable spatial diagram that reveals state progressively. A local worked-code scroll region may be used for longer programs; show the active statement without moving the page. The full editable Python and practical experiment remain visible in the normal lesson flow.
+## Lesson 1 reference gate: relationship-first visuals
 
-If an object is represented visually, prefer direct manipulation of that object for exploration; use dropdowns for configuration or a justified accessible alternative. Avoid parallel controls that make learners mentally map a menu selection back to the diagram. Use local, stable feedback and one navigation scheme. Select any represented thread or array element directly; show all owners for reverse relationships, rather than silently selecting one. Use readable native touch targets and a single selection model with efficient keyboard focus. Keep essential teachings and experiments visible; disclosures may contain optional details or learner-work recovery, not required experiments. Independent address/ownership exploration needs no artificial chronological sequence; explain the deviation.
+The earlier Lesson 1 reference (#55/#56) used a local eight-step walkthrough.
+The current foundation sequence supersedes that interaction: the
+host/device diagram in `src/foundation-relationships.mjs` shows components,
+memory and transfers in a fixed picture. Compact local source excerpts
+explain each unfamiliar construct; the full editable program follows.
+The next lesson teaches preparation and reuse of kernel code with observed
+repeated-launch evidence, independently of the host/device memory lesson.
 
-Acceptance for every new or changed lesson: compare actual rendered interaction with Lesson 1 side by side at 390 and 820 CSS px in both themes, plus established responsive checks. Follow the whole learner journey; verify direct touch and keyboard selection, stable local scroll/focus, one local step pair/count where a temporal sequence teaches something, no redundant exploration dropdowns, visible required work and evidence-matched feedback. Record justified deviations and inspect screenshots. Retain connector painted-stroke and label clearance tests where applicable. Zero root overflow, axe, and unit success alone are insufficient.
+Apply the shared guide's static-first, relationship-first, visible-source
+and interactive containment criteria. Prefer a fixed visual if it communicates
+the relationship as clearly as a stepper or selection model. If exploration
+adds learning value, select represented objects directly and keep the
+control and effect within the same visible boundary. Preserve keyboard and
+touch operation, local feedback, accessible names, stable scroll, and
+independence from editable work. Do not force an artificial sequence or
+parallel selection menu.
+
+For new or revised lessons, compare with the actual rendered foundation
+examples at 390 and 820 CSS px in both themes plus established responsive
+checks. Inspect the full learning path, including opened resources, editor
+tools, results and completion. Verify code and explanation adjacency,
+connector geometry and role, and when interactions are justified, their
+local action and effect. Record deviations and remaining verification limits;
+zero root overflow, axe and unit success alone are insufficient.
 
 ## Concept dependencies and CUDA inspector
 
@@ -745,8 +768,8 @@ first use. Review the continuous novice path in the built DOM including hidden
 states, actual source, tasks, results and notebook. If a visual replaces an
 intro, record where each required explanation remains visible. One entity →
 small real example → larger optional case; define before asking the learner to
-calculate. Use the Lesson 1 worked-code and What/Why pattern; do not force
-navigation or reproduce a professional debugger dashboard. Passing geometry and
+calculate. Use the foundation worked source excerpts and relationship-first
+visuals; do not force navigation or reproduce a professional debugger dashboard. Passing geometry and
 CI checks alone are not evidence that a novice understands the explanation.
 
 The reusable inspector starts with source-derived, recognized 1D launch metadata

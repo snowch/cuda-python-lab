@@ -110,8 +110,8 @@ const fusion = (n, useTemp) => {
 export const modules = [
   {
     title: "CUDA foundations",
-    description: "Run your first GPU function and work out how its threads cover an array.",
-    lessons: ["first-value", "vector-add", "grid-stride"],
+    description: "Write a GPU value, understand how a kernel is prepared, then map threads to arrays.",
+    lessons: ["first-value", "first-launch", "vector-add", "grid-stride"],
   },
   {
     title: "Memory and execution",
@@ -157,8 +157,14 @@ export const lessons = {
       "Change out[0] = 42 to out[0] = 73 and rerun the program. Then add print(out_host.tolist()) just before return result and rerun. Compare the original CPU array with the result copied from the GPU.",
     ],
     explain: "The GPU thread writes to a separate device array. The original CPU array still holds zero. copy_to_host() waits for the GPU result and returns a new CPU array, which main() prints.",
-    native: "Keep both prints. In main(), replace np.zeros(1, dtype=np.float32) with np.array([5], dtype=np.float32). Check which of the two printed arrays changes.",
+    native: "Run your completed two-print program on an NVIDIA GPU using the native setup in Appendix A. Compare both printed CPU arrays with your browser result.",
     cases: [caseOf("one", "One element", fixture({ out: zeros([1]) }, "out", ["out"], {}, [1], [1], [42]))],
+  },
+  "first-launch": {
+    title: "What happens at the first launch?",
+    summary: "Compare kernel preparation and repeated execution in the browser and on a native GPU.",
+    prerequisites: ["first-value"],
+    cases: [], // Specialised repeated-launch experiment reuses the first-value kernel.
   },
   "vector-add": {
     sourceTarget: "if i < n:",
@@ -172,12 +178,12 @@ export const lessons = {
       "Change kernel[1, 4] to kernel[1, 2]. Predict and run. Which element still holds its initial value?",
     ],
     explain: "For three elements, four launched threads cover indices 0, 1, 2 and 3. Only the first three have valid destinations. With two launched threads, index 2 has no owner, so its initial value remains. The same global index accesses the same element regardless of block placement on the GPU.",
-    native: "The optional real-GPU tools note below the inspector relates logical thread coordinates to CUDA-GDB and launch dimensions to Nsight Compute. Run the same exported program first; the browser does not measure physical placement or GPU performance.",
+    native: "Run your exported addition program on an NVIDIA GPU. Compare the printed array for 2 × 2 and 1 × 2 with your browser results.",
     cases: [caseOf("three", "Three elements · 2 blocks of 2", fixture({a:buffer([1,2,3]),b:buffer([10,20,30]),out:zeros([3])},"out",["a","b","out","n"],{n:3},[2],[2],[11,22,33]))],
   },
   "grid-stride": {
     sourceTarget: "cuda.gridDim.x * cuda.blockDim.x",
-    title: "Let each thread do more work",
+    title: "Grid-stride loops",
     summary: "Use a loop so each thread can visit more than one array index.",
     intro: [
       "A grid is the collection of blocks in a launch. For a one-dimensional grid and block, cuda.gridDim.x counts blocks and cuda.blockDim.x counts threads per block.",
@@ -192,7 +198,7 @@ export const lessons = {
       "For the eight-thread launch, calculate the indices Thread 3 would visit in each block if the stride were only four. Which index appears in both lists?",
     ],
     explain: "In the 35-element examples, Block 0, Thread 3 visits 3 and 19 with stride 16, or 3, 11, 19, and 27 with stride 8. With stride 4, both inspected threads visit index 7. In the 7-element example with 16 launched threads, global threads 0–6 each visit one element; threads 7–15 visit none.",
-    native: "In the GPU notebook, add if cuda.threadIdx.x == 3: below the kernel loop’s assignment and indent print(cuda.blockIdx.x, i) under the condition. CUDA may print lines from different threads in different orders.",
+    native: "In the original four-thread, nine-element multiplication cell of the GPU notebook, add if first == 3: immediately after the loop’s assignment, and indent print(i) beneath it. Predict which indices global thread 3 prints, then run on an NVIDIA GPU. Prints from different threads may appear in different orders.",
     cases: [caseOf("stride-16", "35 elements · 16 threads total", stride(35, 8)), caseOf("stride-8", "35 elements · 8 threads total", stride(35, 4)), caseOf("short-7", "7 elements · 16 threads total", stride(7, 8)), caseOf("nine-4", "9 elements · 4 threads total", stride(9, 2))],
   },
   transfers: {

@@ -28,7 +28,7 @@ test(`A170 production: four staged journeys at ${width}/${theme}`,{timeout:30000
     await page.goto(url+"#lesson/first-value");await page.getByRole("textbox",{name:"Python program source"}).waitFor();
     await page.locator("#course-nav > summary").tap();const jump=page.locator("#part-distributed-contents-jump");await jump.waitFor({state:"visible"});await jump.focus();assert.equal(await jump.evaluate(e=>document.activeElement===e),true);await jump.press("Enter");
     await page.waitForFunction(()=>document.activeElement?.id==="contents-part-distributed-title");
-    assert.equal(await page.locator("#lesson-nav .lesson-link").count(),53);
+    assert.equal(await page.locator("#lesson-nav .lesson-link").count(),54);
     await page.locator('#contents-distributed a[href="#lesson/'+routes[lab]+'"]').tap();
     await page.getByRole("heading",{name:c.title,exact:true}).waitFor();
     const model=page.locator("#architecture-model");await model.waitFor();assert.match(await model.innerText(),/Hypothetical inputs/);

@@ -16,15 +16,16 @@ import {coalescingMarkup,coalescingPractical,mountCoalescing} from './coalescing
 import {transferTrace,transferPractical,mountTransferTrace} from './transfer-trace.mjs';
 import {strideMarkup,stridePractical,mountGridStride} from './grid-stride-map.mjs';
 import {mapperMarkup,mapperPractical,debugConsole,mountThreadMapper} from './thread-mapper.mjs';
-import {traceMarkup, firstValueExercises, firstValueInterpretation, firstValueRunNote, mountFirstValueTrace, mountFirstValueInterpretation} from './first-value-trace.mjs';
-import {firstValuePrograms, firstValuePrediction} from './first-value-model.mjs';
+import {firstValueExercises, firstValueRunNote} from './first-value-trace.mjs';
+import {hostDevice,vectorRelationships,strideRelationships} from './foundation-relationships.mjs';
+import {firstValuePrograms} from './first-value-model.mjs';
 import {mountGuide, guidedMarkup} from './guided-panel.mjs';
 import {caseQuestion} from './guided-experiments.mjs';
 import {materialSymbol} from "./material-symbols.mjs";
 import {homeArchitecture} from "./home-architecture.mjs";
-import {resourceSummary,lessonReferences,hardwareLocation,durationLabel} from "./lesson-resources.mjs";
+import {resourceSummary,resourceLink,lessonReferences,hardwareLocation,durationLabel} from "./lesson-resources.mjs";
 import {mediaDurations} from "./media-durations.mjs";
-import { browserCompilerProgram, compilerLabHTML, compilerNotebook, renderCompilerObservation } from "./compiler-lab.mjs";
+import { browserCompilerProgram, compilerLabHTML, compilerNotebook, renderCompilerObservation, firstLaunchLessonHTML, firstLaunchNotebook } from "./compiler-lab.mjs";
 import { migrateCudaImports } from "./source-migration.mjs";
 import {mountSavedReview} from "./saved-version.mjs";
 import {openLearnerWork, workKey} from "./learner-work.mjs";
@@ -101,7 +102,8 @@ workPanel.innerHTML = `<p id="work-status" tabindex="-1"></p>
   <label>Copy contents <textarea id="work-copy-text" aria-describedby="work-copy-help" readonly rows="5"></textarea></label>
   <button type="button" class="button" id="remove-copy">Remove this recovery copy</button></details>
   <span class="work-announcement" role="status"></span>`;
-const control = id => workPanel.querySelector('#'+id);
+const workStatus = workPanel.querySelector('#work-status');
+const control = id => id==='work-status' ? workStatus : workPanel.querySelector('#'+id);
 const versions = control('work-version');
 const latestReview = mountSavedReview(workPanel, work, () => lessonView);
 function versionLabel(copy) {
@@ -140,27 +142,59 @@ function updateSaveStatus() {
   const conflict = work.copies.length > 0;
   const focused = document.activeElement;
   const stale = latestReview.update();
+  const quietHome = document.getElementById('quiet-work-status');
+  const toolsHome = document.getElementById('editor-work-home');
+  const urgentHome = document.getElementById('urgent-work-home');
+  const compactWork=Boolean(quietHome && toolsHome && urgentHome);
+  const urgent=failed || Boolean(stale);
+  if(compactWork){
+    // A single panel changes location only when work needs immediate attention.
+    // Do not open a disclosure or steal focus merely because a copy was saved.
+    const home=urgent?urgentHome:toolsHome;
+    const hadPanelFocus=workPanel.contains(focused);
+    const moved=workPanel.parentElement!==home;
+    if(moved){
+      // A previously opened copy review must not expand itself into the main
+      // learning path when a new, unrelated save issue occurs.
+      if(urgent&&!hadPanelFocus)control('work-copies').open=false;
+      home.append(workPanel);
+    }
+    if(urgent && workStatus.parentElement!==workPanel)workPanel.prepend(workStatus);
+    if(!urgent && workStatus.parentElement!==quietHome)quietHome.append(workStatus);
+    urgentHome.hidden=!urgent;
+    quietHome.hidden=urgent;
+    const summary=document.querySelector('#editor-tools > summary');
+    const summaryText=!urgent && conflict?'Editor tools · Recovery copies':'Editor tools';
+    if(summary.textContent!==summaryText)summary.textContent=summaryText;
+    if(lessonView?.editorNotice)lessonView.editorNotice.hidden=true;
+    if(moved && hadPanelFocus){
+      if(focused.getClientRects().length)focused.focus({preventScroll:true});
+      else summary.focus({preventScroll:true});
+    }
+  } else if(workStatus.parentElement!==workPanel)workPanel.prepend(workStatus);
   const failure = work.error.startsWith('Recovery copies are full') ? work.error
     : 'Learner work could not be saved. ' + work.error + ' Keep this tab open. Export your work or retry.';
   const message = failed ? failure : work.saving ? 'Saving learner work…'
-    : stale ? stale : conflict ? 'Learner work saved. Recovery copies are available for overlapping edits.'
-    : work.saved ? 'Learner work saved in this browser.' : 'No edits to save yet.';
-  control('work-status').textContent = message;
+    : stale ? stale : conflict && !compactWork ? 'Learner work saved. Recovery copies are available for overlapping edits.'
+    : work.saved || conflict ? 'Learner work saved in this browser.' : compactWork ? '' : 'No edits to save yet.';
+  if(workStatus.textContent!==message)workStatus.textContent=message;
   const announcement = workPanel.querySelector('.work-announcement');
+  announcement.setAttribute('aria-hidden',String(compactWork));
+  if(compactWork)workStatus.setAttribute('role','status');else workStatus.removeAttribute('role');
   const warning = failed ? failure : stale || (conflict ? 'Recovery copies are available.' : '');
   if (warning && announcement.textContent !== warning) announcement.textContent = warning;
   else if (!warning && announcement.textContent && announcement.textContent !== 'Learner work saved.' && !work.saving) announcement.textContent = 'Learner work saved.';
-  control('work-actions').hidden = !failed && !conflict && !stale;
+  control('work-actions').hidden = !compactWork && !failed && !conflict && !stale;
   control('retry-save').hidden = !failed;
   const alertLink=document.getElementById('work-recovery-link');
   if(alertLink) {
-    alertLink.hidden = !failed && !stale && !conflict;
+    alertLink.hidden = compactWork || (!failed && !stale && !conflict);
     alertLink.textContent = failed ? 'Unsaved changes · Review save options'
       : stale ? 'Saved version changed · Review your work' : 'Recovery copies available · Review your work';
   }
   control('work-copies').hidden = !conflict;
   if (workPanel.contains(focused) && focused.closest('[hidden]')) control('work-status').focus({preventScroll:true});
-  workPanel.classList.toggle('needs-attention',failed || conflict || Boolean(stale));
+  workPanel.classList.toggle('needs-attention',urgent || (!compactWork&&conflict));
   if (versions.dataset.ids !== work.copies.map(c=>c.id).join()) {
     const selected = versions.value;
     versions.replaceChildren(...work.copies.map(c=>new Option(versionLabel(c),c.id)));
@@ -248,7 +282,7 @@ function updateCourseProgress(){
 function updateNav(page) {
   const part=parts.find(p=>p.lessons.includes(page));
   const topic=part?.topics.find(t=>t.lessons.includes(page));
-  const current=lessons[page]?.title ?? {course:'Course outline',gpu:'Appendix A',compiler:'Compiler lab'}[page];
+  const current=location.hash==='#investigate/vector-add'?'Vector debugging lab':location.hash==='#investigate/grid-stride'?'Grid-stride investigation':lessons[page]?.title ?? {course:'Course outline',gpu:'Appendix A',compiler:'Compiler lab'}[page];
   document.querySelector('#course-location').innerHTML=`<ol>
     ${part?`<li><a href="${outlineURL(part.id)}">${partLabel(part)}</a></li><li><span aria-hidden="true">/</span><a href="${outlineURL(topic.sectionId)}">${escape(topic.title)}</a></li>`:''}
     <li><span aria-hidden="true">/</span><span aria-current="page">${escape(current)}</span></li>
@@ -303,7 +337,8 @@ function showCourse(){
     </div>
     <details class="course-context"><summary>How a CPU launches GPU work — optional overview</summary>${homeArchitecture('python')}</details>
     <p class="credit"><a href="#gpu">Appendix A · Native notebook setup, debugging and profiling</a></p>
-    <p class="credit"><a href="#compiler">Optional compiler lab · What happens at the first launch?</a></p>
+    <p class="credit"><a href="#compiler">Optional extended compiler investigation</a></p>
+    <p class="credit">Optional investigations (after CUDA foundations): <a href="#investigate/vector-add">Debug vector addition</a> · <a href="#investigate/grid-stride">Investigate grid-stride coverage</a></p>
     <p class="credit">Inspired by the predict, run, and explain activities in <a href="https://snowch.github.io/cuda-cpp-lab/v2/">CUDA C++ Lab</a>.</p>
   </div>`;
   updateCourseProgress();
@@ -315,7 +350,7 @@ function showGpu() {
     <p class="lead">Use an NVIDIA GPU on your computer or through a hosted notebook service. Start with the lab notebook, then use the investigations to measure and debug GPU work.</p>
     <section class="reading">
       <h2>Run with GPGPU-Sim in the browser</h2>
-      <p><strong>Run</strong> executes your full Python program in the browser. The browser’s compatibility compiler translates the kernel to GPU instructions (PTX), then GPGPU-Sim runs them. The downloaded notebook uses Numba-CUDA-MLIR on an NVIDIA GPU. Use <strong>Inspect compiled PTX</strong> to see the instructions.</p>
+      <p><strong>Run</strong> executes your full Python program in the browser. The browser’s compatibility compiler translates the kernel to GPU instructions (PTX), then GPGPU-Sim runs them. The downloaded notebook uses Numba-CUDA-MLIR on an NVIDIA GPU. Use the <a href="#compiler">compiler lab</a> to inspect PTX. The <a href="#investigate/vector-add">vector debugging lab</a> teaches launch observations, execution traces and missing writes; the <a href="#investigate/grid-stride">grid-stride investigation</a> compares overlapping visits.</p>
       <p>Use <code>print()</code> in <code>main()</code> to show values in the Console. Use the GPU notebook for print calls inside kernels and for hardware timing.</p>
       <p><a href="${new URL("./runtime/gpgpu-sim-LICENSE.txt",import.meta.url).href}">GPGPU-Sim and LLVM licences</a> · <a href="${new URL("./runtime/pyodide-LICENSE.txt",import.meta.url).href}">Pyodide licence</a></p>
     </section>
@@ -474,7 +509,7 @@ function showCalculatedLesson(slug) {
   find('complete').onchange=()=>{work.change(['completed',slug],find('complete').checked);updateNav(slug);};
 }
 
-function showLesson(slug) {
+function showLesson(slug, diagnostics=false) {
   const lesson = lessons[slug];
   const index = order.indexOf(slug);
   const walkthrough = walkthroughs[slug];
@@ -500,8 +535,11 @@ function showLesson(slug) {
   const compactExperiment = mastery || reduction || histogram || scan || tiled || matmul || softmax || gather || stencil || precision || syncDebug || fusion;
   const localPrediction = divergence || compactExperiment;
   const mapped = vectorAdd || gridStride;
+  const foundation = firstValue || mapped;
+  const relationships = foundation && !diagnostics;
+  const compactWork = foundation && !diagnostics;
   const modeled = firstValue || mapped || transfers || coalescing || localPrediction || softmax || gather || stencil || precision || syncDebug;
-  const retiredTranscript = gridStride ? gridStrideTranscript : undefined;
+  const retiredTranscript = gridStride && diagnostics ? gridStrideTranscript : undefined;
   // Add the smaller starter without renumbering earlier cases or writing work
   // just because a lesson was opened. Existing case-specific work follows its
   // original case; fresh learners begin with the nine-element example.
@@ -520,7 +558,7 @@ function showLesson(slug) {
       <p id="prediction-prompt"></p>
       ${mapped ? '<p id="prediction-evidence"></p>' : ''}
       <textarea id="prediction" rows="3" aria-describedby="prediction-prompt${mapped ? ' prediction-evidence notes-scope' : (firstValue || localPrediction || gather || stencil || precision || syncDebug) ? ' notes-scope' : ''}"></textarea>
-      ${modeled ? `<p id="notes-scope">${firstValue ? 'Your prediction is saved here, including after edits.' : vectorAdd ? 'Notes stay with this experiment and may include earlier runs.' : 'Notes stay with this case and may include earlier runs.'}</p>` : ''}
+      ${modeled ? `<p id="notes-scope">${firstValue ? 'Your prediction is saved here, including after edits.' : vectorAdd ? 'Notes stay when you change the launch.' : 'Notes stay with this case and may include earlier runs.'}</p>` : ''}
       <details id="earlier-prediction" hidden><summary>Earlier lesson prediction</summary>
         <p>This answer was saved for the whole lesson. Copy any part you want to use for this case.</p>
         <label>Earlier answer<textarea id="legacy-answer" readonly rows="2"></textarea></label>
@@ -528,12 +566,12 @@ function showLesson(slug) {
     </section>`;
   main.innerHTML = `<article${firstValue ? ' class="foundation-lesson first-value-lesson"' : mapped ? ' class="foundation-lesson mapped-foundation"' : ''}>
     <header class="lesson-heading">
-      <h1>${escape(lesson.title)}</h1>
-      <p class="lead">${escape(lesson.summary)}</p>
+      <h1>${escape(diagnostics?(vectorAdd?"Debug vector addition":"Investigate grid-stride coverage"):lesson.title)}</h1>
+      <p class="lead">${escape(diagnostics?(vectorAdd?"Diagnose missing writes, inspect launch records and compare execution traces.":"Investigate overlapping visits with a counter and compare larger launch configurations."):lesson.summary)}</p>
+      ${diagnostics ? `<p>This optional lab uses the same saved Python and notes as <a href="${lessonURL(slug)}">${escape(lesson.title)}</a>. Program, notes and completion are shared. Use Editor tools to restore the starter if needed.</p>` : ""}
       ${cooperative?'<button type="button" class="trace-link mastery-task-jump" id="mastery-task-jump" aria-controls="guided-title">Jump to current practice task</button>':''}
       <div class="reading lesson-context">
-        ${firstValue ? `<p>The CPU runs Python. We call it the <strong>host</strong>. The GPU is the <strong>device</strong>. A function the host launches on the GPU is called a <strong>kernel</strong>. Each thread runs one instance of that function. Here you can follow a single thread from launch to result.</p>
-          <p>NumPy makes the arrays. Numba compiles the kernel. GPGPU-Sim, a GPU simulator, executes it in your browser.</p>` : `
+        ${firstValue ? `<p>The CPU (host) runs Python. A <strong>kernel</strong> is a function launched on the GPU (device); each thread runs one instance of that function.</p><p>Here GPGPU-Sim models GPU execution on your CPU, not on a physical GPU.</p>` : `
           ${coalescing || vectorAdd || gridStride ? "" : formatLessonIntro(mastery ? lesson.intro : lesson.intro.slice(0,1), defaultProgram)}
 
           ${mastery || mapped || transfers || coalescing || localPrediction || softmax || gather || stencil || precision || syncDebug ? '' : `<details id="starter-notes"><summary>Read the starter program</summary>
@@ -541,30 +579,30 @@ function showLesson(slug) {
       </div>
     </header>
 
-    ${firstValue?traceMarkup:vectorAdd?mapperMarkup:gridStride?strideMarkup:transfers?transferTrace:coalescing?coalescingMarkup:divergence?divergenceMarkup:reduction?reductionMarkup:histogram?histogramMarkup:scan?scanMarkup:tiled?tiledMarkup:matmul?matmulMarkup:softmax?softmaxMarkup:gather?gatherMarkup:stencil?stencilMarkup:precision?precisionMarkup:syncDebug?syncDebugMarkup:fusion?fusionMarkup:mastery?masteryMarkup(slug):''}
+    ${firstValue?hostDevice(defaultProgram):vectorAdd?(relationships?vectorRelationships(defaultProgram):mapperMarkup(diagnostics)):gridStride?(relationships?strideRelationships(standaloneProgram(starters[slug],lesson.cases.find(c=>c.id==='nine-4'))):strideMarkup(diagnostics)):transfers?transferTrace:coalescing?coalescingMarkup:divergence?divergenceMarkup:reduction?reductionMarkup:histogram?histogramMarkup:scan?scanMarkup:tiled?tiledMarkup:matmul?matmulMarkup:softmax?softmaxMarkup:gather?gatherMarkup:stencil?stencilMarkup:precision?precisionMarkup:syncDebug?syncDebugMarkup:fusion?fusionMarkup:mastery?masteryMarkup(slug):''}
     <div class="lab-layout${mapped?' foundation-experiment':''}">
     <section class="reading experiment guided" aria-labelledby="guided-title">
       <h2 id="guided-title" ${cooperative?'tabindex="-1"':''}>${firstValue ? "Try it yourself" : "Run the experiment"}</h2>
-      ${firstValue ? firstValueExercises : ""}
+      ${firstValue ? firstValueExercises.replace("walkthrough’s", "worked example’s") : ""}
       <div class="experiment-choices">
         ${vectorAdd ? '<input type="hidden" id="case" value="0">' : `<label class="case-control" for="case" ${lesson.cases.length === 1 ? "hidden" : ""}>Starter case
             <select id="case" ${lesson.cases.length > 1 ? 'aria-describedby="case-note"' : ""}>${lesson.cases.map(({label,scalars,blocks,threads}, i) => ({i,label:gridStride ? `${scalars.n} elements · starts with ${blocks[0]*threads[0]} threads` : label})).map(({i,label})=>`<option value="${i}">${escape(label)}</option>`).join("")}</select>
         </label>`}
         ${firstValue || mapped || transfers || coalescing || localPrediction ? "" : '<label for="guided-task">Guided task<select id="guided-task"></select></label>'}
       </div>
-      ${vectorAdd ? mapperPractical : gridStride ? stridePractical : transfers ? transferPractical : coalescing ? coalescingPractical : divergence ? divergencePractical : reduction ? reductionPractical : histogram ? histogramPractical : scan ? scanPractical : tiled ? tiledPractical : matmul ? matmulPractical : softmax ? softmaxPractical : gather ? gatherPractical : stencil ? stencilPractical : precision ? precisionPractical : syncDebug ? syncDebugPractical : fusion ? fusionPractical : mastery && !cooperative ? masteryPractical(slug) : ""}
-      ${guidedMarkup(vectorAdd ? '<input type="hidden" id="guided-task" value="explore">' : firstValue ? '<label for="guided-task">Starting point<select id="guided-task"></select></label>' :
+      ${vectorAdd ? mapperPractical(diagnostics) : gridStride ? stridePractical(diagnostics) : transfers ? transferPractical : coalescing ? coalescingPractical : divergence ? divergencePractical : reduction ? reductionPractical : histogram ? histogramPractical : scan ? scanPractical : tiled ? tiledPractical : matmul ? matmulPractical : softmax ? softmaxPractical : gather ? gatherPractical : stencil ? stencilPractical : precision ? precisionPractical : syncDebug ? syncDebugPractical : fusion ? fusionPractical : mastery && !cooperative ? masteryPractical(slug) : ""}
+      ${guidedMarkup(vectorAdd || firstValue || (gridStride&&!diagnostics) ? '<input type="hidden" id="guided-task" value="explore">' :
         localPrediction ? '<label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' :
         mapped || transfers || coalescing ? '<p id="case-note">Cases share kernel edits and keep separate host code and predictions.</p><label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' : "", compactExperiment)}
       ${cooperative?masteryPractical(slug):''}
       ${compactExperiment ? '<button class="trace-link" id="continue-to-prediction" type="button" aria-controls="prediction">Continue to prediction and Python source</button>' : ""}
     </section>
-    ${(localPrediction && !compactExperiment) || mapped ? '' : predictionMarkup}
+    ${(localPrediction && !compactExperiment) || mapped || firstValue ? '' : predictionMarkup}
 
     <section class="workbench" aria-labelledby="workbench-title">
       <div class="workbench-card">
         <div class="editor-top">
-          <div><h2 id="workbench-title">Python source</h2><span class="editor-title">${slug}.py</span></div>
+          <div><h2 id="workbench-title">Python source</h2><span class="editor-title">${slug}.py</span>${compactWork?'<div id="quiet-work-status"></div>':""}</div>
           <details id="editor-tools"><summary>Editor tools</summary>
             <div class="actions">
               <button class="button" id="show-target" type="button">Show target line</button>
@@ -573,66 +611,71 @@ function showLesson(slug) {
               <button class="button" id="undo-restore" type="button" hidden>Undo restore</button>
               <button class="button" id="update-imports" type="button" hidden>Update CUDA imports</button>
               <button class="button" id="download-source" type="button">Export .py</button>
-              <button class="button" id="backup-work" type="button">Export all learner work</button>
+              ${compactWork?"":'<button class="button" id="backup-work" type="button">Export all learner work</button>'}
             </div>
             <a href="#gpu">GPU setup instructions</a>
             <p class="editor-note" id="target-note" role="status" hidden></p>
+            ${compactWork?'<div id="editor-work-home"></div>':""}
           </details>
         </div>
+        ${compactWork?'<p class="editor-shortcuts" id="editor-shortcuts">Ctrl/⌘ + Enter to run · Esc then Tab to leave the editor</p><p class="editor-note" id="draft-note" role="status" hidden></p>':""}
         <div id="source" class="codebox"></div>
         <button type="button" class="button" id="editor-review" hidden>Review saved program</button>
 
-        ${(localPrediction && !compactExperiment) || mapped ? predictionMarkup : ''}
+        ${(localPrediction && !compactExperiment) || mapped || firstValue ? predictionMarkup : ''}
+        ${compactWork?'<div id="urgent-work-home" hidden></div>':""}
         <div class="workbench-controls">
           <div class="actions">
             <button class="button primary" id="run" type="button">Run</button>
             <button class="button" id="stop" type="button" hidden>Stop</button>
-            <button class="button" id="download-notebook" type="button">Download notebook</button>
+            ${compactWork?"":'<button class="button" id="download-notebook" type="button">Download notebook</button>'}
           </div>
-          <span class="editor-shortcuts" id="editor-shortcuts">Ctrl/⌘ + Enter to run · Esc then Tab to leave the editor</span>
+          ${compactWork?"":'<span class="editor-shortcuts" id="editor-shortcuts">Ctrl/⌘ + Enter to run · Esc then Tab to leave the editor</span>'}
         </div>
         <button type="button" class="button" id="work-recovery-link" hidden>Review save and recovery options</button>
 
-        <p class="editor-note" id="draft-note" role="status" hidden></p>
+        ${compactWork?"":'<p class="editor-note" id="draft-note" role="status" hidden></p>'}
       </div>
       <section class="workbench-card run-console" aria-labelledby="console-title">
         <h2 id="console-title" tabindex="-1">Console <span>GPGPU-Sim</span></h2>
         <p class="editor-note" id="run-status" role="status"></p>
-        ${firstValue ? '<p id="first-run-empty" class="editor-note">Run your program to see what it prints here.</p>' : ""}
+        ${foundation && !diagnostics ? '<p id="console-empty" class="editor-note">Program output appears here after Run.</p>' : ""}
         <p class="editor-note" id="runtime-previous-note" hidden>Previous program output is shown. The current program has not run.</p>
         <pre id="run-output" tabindex="0" aria-label="Program output" hidden></pre>
-        ${vectorAdd ? debugConsole + '<p id="map-observed" role="status" hidden></p>' : gridStride ? '<p id="stride-observed" role="status" hidden></p>' : transfers ? '<p id="transfer-observed" role="status" hidden></p>' : coalescing ? '<p id="coalescing-observed" role="status" hidden></p>' : divergence ? divergenceConsole : reduction ? reductionConsole : histogram ? histogramConsole : scan ? scanConsole : tiled ? tiledConsole : matmul ? matmulConsole : softmax ? softmaxConsole : gather ? gatherConsole : stencil ? stencilConsole : precision ? precisionConsole : syncDebug ? syncDebugConsole : fusion ? fusionConsole : mastery ? masteryConsole(slug) : ""}
-        ${vectorAdd ? observedLaunchMarkup : ""}
-        ${vectorAdd || transfers ? timelineMarkup(slug) : ""}
+        ${firstValue ? '<p id="first-run-interpretation" role="status" hidden></p>' : vectorAdd ? debugConsole(diagnostics) : gridStride ? '<p id="stride-observed" role="status" hidden></p>' : transfers ? '<p id="transfer-observed" role="status" hidden></p>' : coalescing ? '<p id="coalescing-observed" role="status" hidden></p>' : divergence ? divergenceConsole : reduction ? reductionConsole : histogram ? histogramConsole : scan ? scanConsole : tiled ? tiledConsole : matmul ? matmulConsole : softmax ? softmaxConsole : gather ? gatherConsole : stencil ? stencilConsole : precision ? precisionConsole : syncDebug ? syncDebugConsole : fusion ? fusionConsole : mastery ? masteryConsole(slug) : ""}
+        ${vectorAdd && diagnostics ? observedLaunchMarkup : ""}
+        ${(vectorAdd && diagnostics) || transfers ? timelineMarkup(slug) : ""}
         <div id="runtime-recovery" hidden><p class="editor-note" id="runtime-recovery-note">Choose Reload lesson while online to load the current runner files. The page saves your code and prediction first. After the lesson reloads, click Run.</p><button class="button primary" id="reload-runner-files" type="button">Reload lesson</button><details id="runtime-error-details"><summary>File download details</summary><pre id="runtime-error" tabindex="0" role="region" aria-label="Runner file error"></pre></details></div>
-        ${firstValue ? "" : `<div class="result-links" role="group" aria-label="Experiment context">
+        ${foundation && !diagnostics ? "" : `<div class="result-links" role="group" aria-label="Experiment context">
           <button type="button" class="trace-link" id="compare-prediction" aria-controls="prediction">Review prediction</button>
           ${mapped || transfers || coalescing || localPrediction ? "" : '<button type="button" class="trace-link" id="change-task" aria-controls="guided-task">Task · <span id="brief-title"></span></button>'}
 
         </div>`}
-        <details id="ptx-panel" hidden><summary>Inspect compiled PTX</summary><pre id="ptx-output" tabindex="0" role="region" aria-label="Compiled PTX instructions"></pre></details>
+        ${!foundation || diagnostics ? '<details id="ptx-panel" hidden><summary>Inspect compiled PTX</summary><pre id="ptx-output" tabindex="0" role="region" aria-label="Compiled PTX instructions"></pre></details>' : ""}
       </section>
     </section>
 
     </div>
-    ${firstValue ? `${firstValueInterpretation}
-      <section class="reading lesson-explanation">
-        <h2>What you have learnt</h2>
-        <p>The host prepares data, launches the kernel and retrieves the result. The device runs the kernel using its own array. Compiling and loading make the instructions available. The launch submits the work. In the next lesson, several threads will share the work by writing to different elements.</p>
+    ${firstValue ? `<section class="reading lesson-explanation">
+        <h2>Key takeaway</h2>
+        <p>The kernel updates the device array, not the original CPU array. Copying back creates a separate CPU result.</p>
       </section>` : vectorAdd ? `<section class="reading lesson-explanation">
         <h2>Key takeaway</h2>
         <p>In this kernel, each thread uses its global index to identify its array element. Too few threads leave elements unwritten; extra threads must skip invalid indices.</p>
+      </section>` : gridStride ? `<section class="reading lesson-explanation">
+        <h2>Key takeaway</h2><p>With a grid stride, each thread advances by the total number of launched threads. This covers every valid index once, even when there are more elements than threads.</p>
+        ${diagnostics ? `<details class="inspector-supplement"><summary>Check the larger examples</summary><p>${escape(lesson.explain)}</p></details>` : ""}
       </section>` : `<section class="reading lesson-explanation">
         ${transfers ? '<h2>When does a result need to come back?</h2><p>If another kernel will use out, it can read the same device buffer. Copy out back when Python needs to read it.</p>'
-          : gridStride ? '<h2>Why the stride works</h2><p>In the nine-element starter, the four threads begin at indices 0, 1, 2, and 3. Adding four keeps their visits separate: thread 0 visits 0, 4, and 8. Each array position is visited once. The number of elements need not be a multiple of the number of threads.</p><details class="inspector-supplement"><summary>Compare the larger cases</summary><p>'+escape(lesson.explain)+'</p></details>'
           : coalescing ? '<h2>Why layout matters</h2><p>Coalescing is about how lanes group memory accesses, not the values they calculate. A different kernel can improve the modeled grouping while preserving the transpose. Compare real hardware traffic in the optional GPU investigation.</p>' : `<h2>${divergence ? "Why mixed paths matter" : reduction ? "From partials to one sum" : histogram ? "What counts as evidence of a race?" : scan ? "From a running total to a destination" : tiled ? "What padding changes" : matmul ? "What the tiles reuse" : softmax ? "What the maximum shift preserves" : stencil ? "How each block supplies its own neighbors" : precision ? "Why addition order matters" : syncDebug ? "Separate missing values from barrier participation" : "Explain the authored examples"}</h2><p>${escape(lesson.explain)}</p>`}
         ${diagrams[slug] && !gridStride && !transfers && !coalescing && !localPrediction && !softmax && !gather && !stencil && !precision && !syncDebug ? '<p class="editor-note">Illustration of the starter program.</p>' + diagrams[slug] : ""}
         ${hardwareLocation(slug)}
       </section>`}
     ${cooperative?masteryReference(slug):''}
     <section class="lesson-resources" aria-label="Optional lesson resources">
+      ${compactWork ? `<div class="resource-row"><button id="download-notebook" class="resource-download" type="button" aria-label="Download notebook">${materialSymbol("menu_book","resource-icon")}<span class="resource-copy"><strong>Download notebook</strong><span>Run your Python on an NVIDIA GPU</span></span><span class="resource-chevron" aria-hidden="true">↓</span></button></div>` : ""}
       ${retiredTranscript ? `<details id="walkthrough" class="resource-details resource-row">
-        ${resourceSummary("menu_book",retiredTranscript.title,"Read the original walkthrough")}
+        ${resourceSummary("menu_book",retiredTranscript.title,"Optional · 35 elements, 16 threads")}
         <div id="walkthrough-transcript" class="resource-body">${retiredTranscript.stages.map(({title,narration})=>`<h3>${escape(title)}</h3><p>${escape(narration)}</p>`).join('')}</div>
       </details>` : ''}
       ${walkthrough ? `<details id="walkthrough" class="walkthrough resource-details resource-row">
@@ -656,7 +699,8 @@ function showLesson(slug) {
     </div></details>
     </section>
     <section class="lesson-completion" aria-label="Lesson completion"><label class="completion-label"><input type="checkbox" id="complete" aria-describedby="completion-note" ${state.completed[slug]?"checked":""}> ${mastery ? "Mark reading complete" : "Mark lesson complete"}</label><p id="completion-note" role="status"></p></section>
-    <nav class="lesson-footer" aria-label="Lesson sequence">
+    ${diagnostics ? `<p><a href="${lessonURL(slug)}">Return to ${escape(lesson.title)}</a> · <a href="#course">Course outline</a></p>` : ""}
+    <nav class="lesson-footer" aria-label="Lesson sequence" ${diagnostics?"hidden":""}>
       <a class="lesson-card" href="${index>0?lessonURL(order[index-1]):'#course'}"><span class="lesson-direction">${index>0?'← Previous lesson':'Course overview'}</span><strong>${index>0?escape(lessons[order[index-1]].title):'Choose a lesson'}</strong></a>
       <a class="lesson-card lesson-next" href="${index<order.length-1?lessonURL(order[index+1]):'#course'}"><span class="lesson-direction">${index<order.length-1?'Next lesson →':'Course overview'}</span><strong>${index<order.length-1?escape(lessons[order[index+1]].title):'Choose a lesson'}</strong></a>
     </nav>
@@ -666,7 +710,19 @@ function showLesson(slug) {
     if (!currentTarget.open) currentTarget.querySelector("video")?.pause();
   });
   const input = find("case");
-  if(gridStride) find('stride-more-config').querySelector('summary').after(input.closest('label'));
+  if(mapped) {
+    const experiment=find('guided-title').closest('section');
+    if(diagnostics){
+      experiment.classList.add('local-foundation-experiment');
+      find('prediction').closest('.prediction').before(experiment);
+    }
+    if(gridStride) {
+      if(diagnostics){find('program-options').querySelector('summary').after(find('stride-more-config'));find('stride-more-config').querySelector('summary').after(input.closest('label'));}
+      else {input.closest('label').hidden=true;}
+      if(diagnostics)main.querySelector('.lesson-explanation').append(find('stride-transfer-check'));
+    }
+  }
+
   const draftNote = find("draft-note");
   const targetNote = find("target-note");
 
@@ -676,6 +732,12 @@ function showLesson(slug) {
   input.value = lesson.cases[selectedCase] ? selectedCase : defaultCaseIndex;
   let caseIndex = Number(input.value);
   let fixture = lesson.cases[caseIndex];
+  if(gridStride&&!diagnostics){
+    const switcher=document.createElement('button');switcher.type='button';switcher.className='button';switcher.id='stride-nine';switcher.textContent='Return to nine elements';
+    switcher.hidden=caseIndex===smallStrideIndex;find('stride-proposal').prepend(switcher);
+    switcher.onclick=()=>selectCase(smallStrideIndex,'explore');
+    input.addEventListener('change',()=>{switcher.hidden=Number(input.value)===smallStrideIndex;});
+  }
   let starter = standaloneProgram(starters[slug], fixture);
 
   function caseSource(record = state) {
@@ -700,6 +762,7 @@ function showLesson(slug) {
     if(legacy)message='This saved program uses an older CUDA import. In Editor tools, choose Update CUDA imports to adapt it. Your other edits are kept.';
     find("restore").disabled = isStarter;
     find("undo-restore").hidden = !isStarter || restoredSource() === undefined;
+    if(compactWork && message==="A saved edit is open.")message="";
     draftNote.textContent = message;
     draftNote.hidden = !message;
     targetNote.hidden = true;
@@ -722,7 +785,7 @@ function showLesson(slug) {
   const editor = mountProgramEditor(find("source"), caseSource(), () => saveEditor(), () => runner.start(), {wrap:firstValue||mapped});
   const runner = attachRunner(main, {
     onDisplay: () => { viewTrace?.update(); updateFirstValue?.(); timeline?.update(); },
-    captureTrace:vectorAdd || transfers,
+    captureTrace:(vectorAdd && diagnostics) || transfers,
     validate: mastery ? source=>admitMastery(slug,fixture,source).error : undefined,
     getSource: () => editor.source,
     getCase: () => fixture.id,
@@ -730,7 +793,7 @@ function showLesson(slug) {
     getResult: () => state.results[slug]?.[caseIndex],
     saveResult: result => work.change(["results",slug,String(lesson.cases.findIndex(c=>c.id===result.caseId))],result),
   });
-  if(vectorAdd || transfers)timeline=mountTimeline(find("execution-timeline"),{runState:runner.read,source:()=>editor.source,caseId:()=>fixture.id});
+  if((vectorAdd && diagnostics) || transfers)timeline=mountTimeline(find("execution-timeline"),{runState:runner.read,source:()=>editor.source,caseId:()=>fixture.id});
   activeRunner = runner;
   activeEditor = editor;
   updateRestore(editor.source === starter ? "" : "A saved edit is open.");
@@ -820,6 +883,7 @@ function showLesson(slug) {
     caseIndex = Number(input.value);
     work.refresh(['drafts','programs','restoredDrafts','restoredPrograms','results','caseAnswers','predictions','preparations']);
     fixture = lesson.cases[caseIndex];
+    if(find('stride-nine'))find('stride-nine').hidden=caseIndex===smallStrideIndex;
     starter = standaloneProgram(starters[slug], fixture);
     work.change(['cases',slug],caseIndex);
     shownSource = caseSource();
@@ -846,8 +910,8 @@ function showLesson(slug) {
       runner.reset();
     },
     reveal:line=>{if(!editor.reveal(line)) {find('editor-tools').open=true;showLine(line);}},
-    inline:firstValue, undoOnly:vectorAdd,
-    choicesLabel:mapped || transfers || coalescing || localPrediction ? 'Other guided tasks' : undefined,
+    inline:firstValue, undoOnly:vectorAdd || firstValue || (gridStride&&!diagnostics),
+    choicesLabel:gridStride ? 'Other cases and guided tasks' : mapped || transfers || coalescing || localPrediction ? 'Other guided tasks' : undefined,
     compactExperiment,
     readingTask:savedReadingState()?.controls.find(([id])=>id==='guided-task')?.[1] ?? (mastery ? undefined : mapped || transfers || coalescing || localPrediction ? 'explore' : undefined),
   });
@@ -875,23 +939,20 @@ function showLesson(slug) {
   if (!firstValue) {
     prediction.addEventListener('blur',releasePrediction);
     window.addEventListener('cuda-python-lab:lesson-changed',releasePrediction,{once:true});
-    find('compare-prediction').onclick=focusPrediction;
+    if(find('compare-prediction'))find('compare-prediction').onclick=focusPrediction;
     if (compactExperiment) find('continue-to-prediction').onclick=focusPrediction;
   }
   find('work-recovery-link').onclick=()=>control('work-status').focus();
   if (firstValue) {
-    mountFirstValueTrace(find('walkthrough'),defaultProgram);
-    mountFirstValueInterpretation(main);
     const knownPrograms = firstValuePrograms(defaultProgram);
     const prompt = find('prediction-prompt');
     const interpretation = find('first-run-interpretation');
     updateFirstValue = () => {
       const program = knownPrograms.get(editor.source);
-      const question = firstValuePrediction(program);
+      const question = "What will your open program print? After adding the second print, predict the original CPU array too.";
       if (prompt.textContent !== question) prompt.textContent = question;
-      const {busy, failure, result} = runner.read();
-      find('first-run-empty').hidden = busy || failure || Boolean(result);
-      const current = !busy && !failure && result?.source === editor.source && result.caseId === fixture.id;
+      const {busy, failure, cancelled, result} = runner.read();
+      const current = !busy && !failure && !cancelled && result?.source === editor.source && result.caseId === fixture.id;
       const note = current ? firstValueRunNote(program,result) : '';
       interpretation.hidden = !note;
       if (interpretation.textContent !== note) interpretation.textContent = note;
@@ -962,10 +1023,10 @@ function showLesson(slug) {
   }
   find("download-notebook").addEventListener("click", () => {
     const source = editor.source;
-    const notebook = mastery ? masteryNotebook({lesson,source,fixture,runtime:notebookRuntime}) : makeNotebook({slug, lesson, kernel:starters[slug], source, fixture, selectedTask:vectorAdd ? undefined : find("guided-task").value, runtime:notebookRuntime});
+    const notebook = mastery ? masteryNotebook({lesson,source,fixture,runtime:notebookRuntime}) : makeNotebook({slug, lesson, kernel:starters[slug], source, fixture, selectedTask:vectorAdd || firstValue ? undefined : find("guided-task").value, runtime:notebookRuntime});
     download(`${slug}.ipynb`, JSON.stringify(notebook, null, 2), "application/json");
   });
-  find("backup-work").onclick = exportLearnerWork;
+  if(find("backup-work"))find("backup-work").onclick = exportLearnerWork;
   find("download-source").addEventListener("click", () => {
     download(`${slug}.py`, mastery ? editor.source : migrateCudaImports(editor.source), "text/x-python");
   });
@@ -991,7 +1052,8 @@ function download(name, content, type) {
 function route(moveFocus = false) {
   if (location.hash === "#main") return;
   const requested = location.hash.slice(1);
-  const slug = requested.startsWith("lesson/") ? requested.slice(7) : requested;
+  const diagnostics = ['investigate/vector-add','investigate/grid-stride'].includes(requested);
+  const slug = diagnostics ? requested.slice(12) : requested.startsWith("lesson/") ? requested.slice(7) : requested;
   const section = requested.startsWith("course/") ? requested.slice(7) : null;
   const page = section!==null || requested==='' ? "course" : slug === "course" || slug === "gpu" || slug === "compiler" || order.includes(slug) ? slug : order[0];
   for (const video of main.querySelectorAll("video")) video.pause();
@@ -1007,22 +1069,26 @@ function route(moveFocus = false) {
   updateNav(page);
   if (page === "course") showCourse();
   else if (page === "gpu") showGpu();
-  else if (page === "compiler") {
+  else if (page === "compiler" || page === 'first-launch') {
     const program=browserCompilerProgram(standaloneProgram(starters['first-value'],lessons['first-value'].cases[0]));
-    main.innerHTML=compilerLabHTML(program);
+    const sequential=page==='first-launch';
+    main.innerHTML=sequential?firstLaunchLessonHTML(program,Boolean(state.completed[page])):compilerLabHTML(program);
     const caseId='compiler-browser', compilerRoot=main.querySelector('.compiler-browser-experiment');
     let result=null, runner, timeline;
     const display=()=>{if(runner&&compilerRoot.isConnected){renderCompilerObservation(compilerRoot,runner.read(),program,caseId);timeline?.update();}};
     runner=attachRunner(compilerRoot,{getSource:()=>program,getCase:()=>caseId,filename:'first-launch.py',
       getResult:()=>result,saveResult:value=>{result=value;},captureTrace:true,onDisplay:display});
-    timeline=mountTimeline(compilerRoot.querySelector('#execution-timeline'),{runState:runner.read,source:()=>program,caseId:()=>caseId});
+    if(!sequential)timeline=mountTimeline(compilerRoot.querySelector('#execution-timeline'),{runState:runner.read,source:()=>program,caseId:()=>caseId});
     activeRunner=runner;
     display();
-    document.querySelector("#download-compiler-notebook").addEventListener("click",()=>download("first-launch-mlir.ipynb",JSON.stringify(compilerNotebook(notebookRuntime),null,2),"application/json"));
+    document.querySelector("#download-compiler-notebook").addEventListener("click",()=>download("first-launch-mlir.ipynb",JSON.stringify(sequential?firstLaunchNotebook(notebookRuntime):compilerNotebook(notebookRuntime),null,2),"application/json"));
+    if(sequential)document.querySelector('#complete').onchange=event=>{work.change(['completed',page],event.target.checked);updateNav(page);};
   }
   else if(page===benchmarkRoute||isAICalculated(page)||isJetson(page)||isDistributed(page)) showCalculatedLesson(page);
-  else showLesson(page);
-  (main.querySelector('.first-value-lesson .workbench-controls')?.parentElement ?? main.querySelector('.prediction') ?? main).append(workPanel);
+  else showLesson(page,diagnostics);
+  // The status may have been placed outside the panel on a foundation page.
+  if(workStatus.parentElement!==workPanel)workPanel.prepend(workStatus);
+  (main.querySelector('#editor-work-home') ?? main.querySelector('.first-value-lesson .workbench-controls')?.parentElement ?? main.querySelector('.prediction') ?? main).append(workPanel);
   updateSaveStatus();
   document.title = page === "course" ? "CUDA Python Lab" : `${lessons[page]?.title ?? (page === "compiler" ? "First-launch compiler lab" : "Appendix A")} · CUDA Python Lab`;
   if (moveFocus) {

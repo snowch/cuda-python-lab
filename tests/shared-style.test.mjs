@@ -18,7 +18,17 @@ test('all lesson topic references and shared ending components are present',asyn
  const base=await serveBuild(t),browser=await launchChromium(t),page=await browser.newPage({viewport:{width:1440,height:1000}});
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  for(const slug of [...modules,masteryModule,architectureModule,performanceModule,aiModule,advancedModule,inferenceModule].flatMap(m=>m.lessons)){
-  await page.goto(base+'#lesson/'+slug);await page.waitForFunction(title=>document.querySelector('h1')?.textContent===title,allLessons[slug].title);if(allLessons[slug].conceptual)await page.locator("#architecture-model").waitFor();else await editor(page).waitFor();
+  await page.goto(base+'#lesson/'+slug);await page.waitForFunction(title=>document.querySelector('h1')?.textContent===title,allLessons[slug].title);
+  if(slug==='first-launch'){
+    await page.locator('#run').waitFor();
+    assert.equal(await page.locator('#source').count(),0);
+    assert.ok(await page.locator('.first-launch-resources #download-compiler-notebook').isVisible());
+    assert.ok(await page.locator('.first-launch-resources a[href="#compiler"]').isVisible());
+    assert.equal(await page.locator('.lesson-footer .lesson-card').count(),2);
+    assert.ok(await page.getByRole('checkbox',{name:'Mark lesson complete'}).isVisible());
+    continue;
+  }
+  if(allLessons[slug].conceptual)await page.locator("#architecture-model").waitFor();else await editor(page).waitFor();
   const references=page.locator('#lesson-references');await references.locator('summary').click();
   assert.equal(await page.locator('#course-nav > summary').innerText(),'Course lessons');
   assert.ok(await references.locator('.topic-references li').count()>=2,slug);

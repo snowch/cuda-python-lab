@@ -1,6 +1,6 @@
 # CUDA Python Lab
 
-Learn to write and debug CUDA Python kernels, reason about GPU performance, and design AI, embedded and multi-GPU workloads across 53 lessons. The course combines supported complete programs running in GPGPU-Sim in the browser with clearly labelled calculated models. Optional native investigations require compatible NVIDIA hardware. Start with Python functions, loops and array indexing. The course follows the predict, run, and explain format of [CUDA C++ Lab](https://snowch.github.io/cuda-cpp-lab/v2/).
+Learn to write and debug CUDA Python kernels, reason about GPU performance, and design AI, embedded and multi-GPU workloads across 54 lessons. The course combines supported complete programs running in GPGPU-Sim in the browser with clearly labelled calculated models. Optional native investigations require compatible NVIDIA hardware. Start with Python functions, loops and array indexing. The course follows the predict, run, and explain format of [CUDA C++ Lab](https://snowch.github.io/cuda-cpp-lab/v2/).
 
 ## Take the course
 
@@ -13,13 +13,13 @@ Choose **Export .py** in **Editor tools** to run the complete program directly w
 
 | Learning part | Lessons | Topics |
 | --- | --- | --- |
-| 1. CUDA programming | 1–24 (24) | CUDA foundations, memory and execution, parallel patterns, reuse and probabilities, design/debug/tune, mastery labs |
-| 2. GPU architecture and performance | 25–32 (8) | Architecture foundations, performance foundations |
-| 3. Advanced GPU and AI engineering | 33–45 (13) | AI kernel foundations, advanced performance engineering, AI inference engineering |
-| 4. Embedded GPU computing | 46–49 (4) | Jetson: integrated memory, power and sustained throughput, edge inference and embedded engineering capstone |
-| 5. Distributed GPU computing | 50–53 (4) | Partition ownership, directed topology, collectives and distributed performance |
+| 1. CUDA programming | 1–25 (25) | CUDA foundations, memory and execution, parallel patterns, reuse and probabilities, design/debug/tune, mastery labs |
+| 2. GPU architecture and performance | 26–33 (8) | Architecture foundations, performance foundations |
+| 3. Advanced GPU and AI engineering | 34–46 (13) | AI kernel foundations, advanced performance engineering, AI inference engineering |
+| 4. Embedded GPU computing | 47–50 (4) | Jetson: integrated memory, power and sustained throughput, edge inference and embedded engineering capstone |
+| 5. Distributed GPU computing | 51–54 (4) | Partition ownership, directed topology, collectives and distributed performance |
 
-The [course outline](https://snowch.github.io/cuda-python-lab/#course) offers **Start learning**, **Continue learning** at the first lesson not marked complete, or **Review contents** after all lessons are marked complete. Completion records reading/progress, not assessment success. The learning-part numbers describe the 53-lesson sequence, not the earlier native hardware roadmap phases.
+The [course outline](https://snowch.github.io/cuda-python-lab/#course) offers **Start learning**, **Continue learning** at the first lesson not marked complete, or **Review contents** after all lessons are marked complete. Completion records reading/progress, not assessment success. The learning-part numbers describe the 54-lesson sequence, not the earlier native hardware roadmap phases.
 
 The attention and KV lessons use independently checked calculations and a qualified bounded scalar CUDA experiment. The supplied host passes a float32 scale divisor because the pinned simulator incorrectly converts 64-bit integers to floating-point; generic conversion remains unsupported. Their shifted exponent arguments use float32 rather than unavailable double-precision libdevice. Only the supplied browser fixtures are qualified, not arbitrary kernels or native hardware. See the [#152 investigation](https://github.com/snowch/cuda-python-lab/issues/152).
 
@@ -27,11 +27,11 @@ The four Jetson lessons use hypothetical inputs and independent numerical challe
 
 The four distributed lessons also use calculated models, not native multi-GPU execution, measured communication or performance.
 
-The first lesson has a self-paced host/device trace and text walkthrough. In vector addition, select a thread or element, edit the launch and use a sentinel to identify a missing write. Diagrams and the remaining captioned walkthroughs show how the programs use threads, blocks, warps, and GPU memory. Appendix A includes an occupancy worksheet and [GPU investigations](src/gpu/INVESTIGATIONS.md) with Compute Sanitizer, profiling, and a fusion capstone.
+The four foundations lessons teach the host/device memory relationship, first-launch compilation and loading, global thread indices, and grid-stride loops. The fixed worked diagrams and short source excerpts precede the editable exercises. The separate vector debugging and grid-stride investigations retain interactive thread selection, launch configurations, sentinel checks and visit counters. Diagrams and the remaining captioned walkthroughs show how the programs use threads, blocks, warps, and GPU memory. Appendix A includes an occupancy worksheet and [GPU investigations](src/gpu/INVESTIGATIONS.md) with Compute Sanitizer, profiling, and a fusion capstone.
 
 ## Run in the browser
 
-Open a supported executable lesson and choose **Run**. Python and NumPy execute the edited `main()`. The browser compatibility compiler uses a bundled Numba frontend to lower the CUDA kernel to LLVM IR, LLVM generates PTX, and GPGPU-Sim runs it. The entire run takes place in the browser. The Console shows what `main()` prints, and **Inspect compiled PTX** shows the generated instructions.
+Open a supported executable lesson and choose **Run**. Python and NumPy execute the edited `main()`. The browser compatibility compiler uses a bundled Numba frontend to lower the CUDA kernel to LLVM IR, LLVM generates PTX, and GPGPU-Sim runs it. The entire run takes place in the browser. The Console shows what `main()` prints. The first-launch lesson and extended compiler/debugging investigations expose generated PTX and recorded operations where relevant.
 
 The first run loads the WebAssembly toolchain. The browser runner supports the kernels, numeric arrays, and small launches used in the course. Use the GPU notebook for kernel-side `print()`, hardware timing, and NVIDIA library functions. Browser softmax uses the GPU's approximate single-precision exponential.
 
@@ -105,6 +105,6 @@ See [runner design](docs/code-runner-design.md) and [offline/update design](docs
 
 ## Numba-CUDA-MLIR
 
-Kernels and GPU notebooks use `from numba_cuda_mlir import cuda` and Numba-CUDA-MLIR 0.6.0. The lessons teach the necessary CUDA API; previous Numba knowledge is not required. The optional **What happens at the first launch?** GPU lab connects compilation to GPU execution, compares first/warm launch times and investigates compiled-function reuse.
+Kernels and GPU notebooks use `from numba_cuda_mlir import cuda` and Numba-CUDA-MLIR 0.6.0. The lessons teach the necessary CUDA API; previous Numba knowledge is not required. Lesson 2, **What happens at the first launch?**, connects compilation to GPU execution and observes first/repeated launches in the browser. Its optional GPU notebook compares first/warm launch intervals; the extended compiler investigation also explores compiled-function reuse.
 
 The browser uses a documented compatibility compiler, not a native MLIR/WASM build. Saved legacy imports still run; exports adapt recognized CUDA imports without changing stored code. See [migration scope and limitations](docs/numba-cuda-mlir-migration.md). Check actual MLIR PTX compilation without a GPU using `python scripts/check_native.py --ptx --cpu-only` after installing `src/gpu/requirements.txt`; install IPython and use the script without flags on an NVIDIA GPU to execute the native notebooks. [Native notebook verification and platform requirements](docs/native-notebooks.md)

@@ -1,7 +1,7 @@
 # Course improvement audit register
 
-The [shared course design guide](../course-design-guide.md) is the canonical
-standard for the course. Its [clear wording and uncluttered UI criteria](../course-design-guide.md#headings-and-clear-wording)
+The [shared course design guide](https://github.com/snowch/course-and-lab-shared/blob/main/docs/course-design-guide.md) is the canonical
+generic standard. The [CUDA-specific guide](../course-design-guide.md) adds course implementation contracts. Its [clear wording and uncluttered UI criteria](../course-design-guide.md#headings-and-clear-wording)
 apply to every learner-facing page and notebook. [AGENTS.md](../../AGENTS.md)
 adds the repository's operational review and verification requirements.
 
@@ -22,6 +22,8 @@ has no remaining learning-design defects.
 | Teach as simply as possible (#178) | Reduce navigation/configuration overhead; visually teach the smallest useful example, preserve real code, predict/run/observe/explain, prevent premature forward detours. | [Foundation pilot and follow-up evidence](../testing/issue-178/README.md), [PR #179](https://github.com/snowch/cuda-python-lab/pull/179) (Lessons 1–3 and compiler lab), [PR #180](https://github.com/snowch/cuda-python-lab/pull/180) (Lesson 2 ending). Both PRs merged. [#178](https://github.com/snowch/cuda-python-lab/issues/178) remains open for a page-by-page review of the current course. |
 | Lesson 2 wording and uncluttered UI follow-up (6 Dec 2026) | Sentence-level wording, local experiment controls, duplicated feedback, hardware explanation, optional investigations and notebook wording; actual simulator comparisons. | [Findings and observations](../testing/issue-178/lesson-2-wording-review.md). Targeted review recorded; proposed changes still open under #178 (no implementation in this review). |
 | Chapter 1 content-quality follow-up (6 Dec 2026) | Continuous foundations journey, Lessons 1–3, linked compiler lab, first-use register, exact wording and UI issues, diagram opportunities, actual browser runs and exported notebook review. | [Chapter 1 findings and evidence](../testing/issue-178/chapter-1-content-review.md). Pending corrections under #178; reuses Lesson 2 review above. |
+| Shared-guide re-review · Lessons 1–3 (6 Dec 2026) | Simplification, mental-model cost, specialist tools relocated, core and advanced experiment preservation, visual and functional checks | [Uncommitted preview review and preservation map](../testing/issue-178/chapter-1-refinement-preview.md#shared-guide-re-review--specialist-information-and-navigation). |
+| Four-lesson foundation sequence (6 Dec 2026) | Relationship-first diagrams, visible source, standalone first-launch compiler lesson, canonical sequence and complete rendered layout review | [Implementation and verification](../testing/issue-178/chapter-1-refinement-preview.md#promoted-four-lesson-sequence). Uncommitted local implementation; no native hardware timing. |
 
 The [interface review](../review.md) separately preserves the shared header
 and status-control design history. Other lesson-specific verification, model

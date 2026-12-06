@@ -1,7 +1,7 @@
+import {workKey} from '../src/learner-work.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {launchChromium,serveBuild} from './browser-support.mjs';
-import {inspectConnectors} from './diagram-geometry.mjs';
 import {readFile} from 'node:fs/promises';
 import {lessons} from '../src/course.mjs';
 import {standaloneProgram} from '../src/host-program.mjs';
@@ -15,8 +15,9 @@ async function checkLaunchArchitecture(page,blocks,width){
   assert.match(await id(page,'inspector-total').innerText(),new RegExp('= '+total+' thread'));
   const groups=id(page,'map-blocks').locator('.logical-block');
   assert.equal(await groups.count(),blocks);
-  for(const group of await groups.all())assert.equal(await group.locator('button[data-index]').count(),width);
-  assert.equal(await id(page,'map-blocks').locator('button[data-guard="skip"]').count(),Math.max(0,total-3));
+  for(const group of await groups.all())assert.equal(await group.locator('[data-index]').count(),width);
+  assert.equal(await id(page,'map-blocks').locator('[data-guard="skip"]').count(),Math.max(0,total-3));
+  assert.equal(await id(page,'inspector-placement').locator('.inspector-gpu').count(),blocks>1?2:1);
   for(const placement of await id(page,'inspector-placement').locator('.inspector-gpu').all()){
     assert.deepEqual((await placement.locator('[data-physical-block]').evaluateAll(els=>els.map(e=>Number(e.dataset.physicalBlock)))).sort((a,b)=>a-b),Array.from({length:blocks},(_,i)=>i));
     assert.equal(await placement.locator('.inspector-sm').count(),2);
@@ -47,93 +48,53 @@ const run=async page=>{
 const prepare=async(page,selector,context)=>{
   const button=page.locator(selector);
   await button.scrollIntoViewIfNeeded();
-  const before=await page.evaluate(()=>scrollY);
+  const before=(await button.boundingBox()).y;
   await button.click();
   await id(page,'prediction-prompt').filter({hasText:context}).waitFor();
-  assert.equal(await page.evaluate(()=>scrollY),before,'preparation keeps the viewport');
+  await page.waitForFunction(s=>document.querySelector(s)?.getAttribute('aria-pressed')==='true',selector);
+  await id(page,'work-status').filter({hasText:'Learner work saved'}).waitFor();
+  assert.ok(Math.abs((await button.boundingBox()).y-before)<3,'preparation keeps the selected control in view');
   assert.equal(await button.getAttribute('aria-pressed'),'true');
 };
-test('simplified foundation path is readable, stable and retains compilation and loading in eight stages',async t=>{
+test('simplified foundation path keeps fixed maps, direct tasks and secondary resources',async t=>{
   const url=await serveBuild(t),browser=await launchChromium(t);
   for(const width of [320,390,820,1440])for(const theme of ['light','dark']){
     const page=await browser.newPage({viewport:{width,height:900},colorScheme:theme,hasTouch:true});
     for(const slug of routes){
       await page.goto(url+'#lesson/'+slug);
       await page.getByRole('textbox',{name:'Python program source'}).waitFor();
-      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width,slug+' '+width+' '+theme);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+      assert.equal(await page.locator('.relationship-example button,.relationship-example select,[data-prepare-launch]').count(),0);
+      assert.equal(await id(page,'program-options').isVisible(),false);
+      assert.equal(await page.locator('#observed-launch-panel,#execution-timeline,#ptx-panel,#map-more-config,#stride-more-config,#stride-diagnose').count(),0);
       if(slug==='first-value'){
-        assert.equal(await id(page,'worked-count').innerText(),'1 / 8');
-        const next=page.getByRole('button',{name:'Next walkthrough step'});
-        await next.scrollIntoViewIfNeeded();
-        const before=await page.evaluate(()=>scrollY);
-        const endpoints=[{data:[null,'out_host']},{data:['out_host','out']},{code:[null,'Compiled kernel']},{code:['Compiled kernel','Loaded kernel']},{launch:[null,null]},{code:['Loaded kernel',null],data:[null,'out']},{data:['out','result']},{data:['result',null]}];
-        for(let i=0;i<8;i++){
-          const geometry=await inspectConnectors(page.locator('#worked-architecture svg:visible'),endpoints[i]);
-          assert.equal(geometry.connectors,i===5?2:1);
-          assert.deepEqual(geometry.issues,[],slug+' '+width+' '+theme+' step '+i);
-          if(i===2)assert.match(await id(page,'worked-stage').innerText(),/Compile/);
-          if(i===3)assert.match(await id(page,'worked-stage').innerText(),/Load compiled code/);
-          if(i<7)await next.press('Enter');
+        assert.deepEqual(await page.locator('.first-value-exercises li:first-child strong').evaluateAll(els=>els.map(el=>getComputedStyle(el).display)),['block','inline']);
+        assert.equal(await page.locator('.first-value-compare,.first-value-check').count(),0);
+        assert.equal(await page.locator('.lesson-next').getAttribute('href'),'#lesson/first-launch');
+        for(const name of ['lesson-references','native-investigation','editor-tools']){
+          const disclosure=id(page,name);
+          await disclosure.locator(':scope > summary').click();
+          assert.equal(await disclosure.evaluate(el=>el.open),true);
+          assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
         }
-        assert.equal(await id(page,'worked-count').innerText(),'8 / 8');
-        assert.equal(await page.evaluate(()=>scrollY),before);
-        assert.equal(await id(page,'worked-expected').innerText(),'Expected from the starter · out = [42.0]');
       }else if(slug==='vector-add'){
-        assert.equal(await id(page,'map-more-config').evaluate(e=>e.open),false);
-        assert.equal(await id(page,'inspector-placement').isVisible(),true);
-        await checkLaunchArchitecture(page,2,2);
-        const lanes=id(page,'map-array').locator('button[data-index]');
-        assert.equal(await lanes.count(),3);
-        for(let i=0;i<3;i++){
-          const lane=lanes.nth(i);
-          assert.match(await lane.innerText(),new RegExp('Thread '+i));
-          assert.deepEqual(await lane.locator('.addition-value code:last-child').allTextContents(),[String(i+1),String(10*(i+1)),'0']);
-        }
-        const second=lanes.nth(1);
-        await second.scrollIntoViewIfNeeded();
-        const y=await page.evaluate(()=>scrollY);
-        await second.tap();
-        assert.equal(await page.evaluate(()=>scrollY),y);
-        assert.match(await id(page,'map-selected-work').innerText(),/2 \+ 20 = 22/);
-        assert.equal(await id(page,'map-blocks').locator('[data-index="1"]').getAttribute('aria-pressed'),'true');
-        await second.press('ArrowRight');assert.match(await id(page,'map-selected-work').innerText(),/3 \+ 30 = 33/);
-        const skip=id(page,'map-blocks').locator('[data-index="3"]');
-        await skip.tap();assert.match(await id(page,'map-guard').innerText(),/false/);
-        assert.match(await id(page,'map-selected-work').innerText(),/No fourth array element/);
-        assert.equal(await id(page,'map-array').locator('[aria-pressed="true"]').count(),0);
-        assert.match(await id(page,'map-architecture-focus').innerText(),/Thread 3.*skips/);
-        const ending=page.locator('.lesson-explanation');
-        assert.equal(await ending.getByRole('heading').innerText(),'Key takeaway');
-        assert.match(await ending.innerText(),/Too few threads leave elements unwritten; extra threads must skip invalid indices/);
-        assert.equal(await page.locator('article .hardware-locator').count(),0);
-        assert.equal(await page.locator('article a[href="#lesson/sync-debug"]').count(),0);
+        assert.equal(await page.locator('.map-exercises li').count(),3);
+        assert.equal(await page.locator('.rel-placement').isVisible(),true);
+        assert.deepEqual(await page.locator('.rel-global-row th').allTextContents(),['Global index','0','1','2','3']);
+        assert.deepEqual(await page.locator('.rel-output-row td').allTextContents(),['11','22','33']);
+        assert.equal(await page.locator('article .hardware-locator,article a[href="#lesson/sync-debug"]').count(),0);
         assert.equal(await page.locator('.lesson-footer .lesson-next').getAttribute('href'),'#lesson/grid-stride');
-        assert.equal(await page.locator('.lesson-footer .lesson-card').first().getAttribute('href'),'#lesson/first-value');
-        assert.equal(await page.locator('.lesson-resources').isVisible(),true);
-        assert.equal(await id(page,'complete').isVisible(),true);
-
+        assert.equal(await page.locator('.lesson-footer .lesson-card').first().getAttribute('href'),'#lesson/first-launch');
       }else{
-        assert.equal(await id(page,'stride-more-config').evaluate(e=>e.open),false);
-        assert.match(await id(page,'stride-context').innerText(),/9 elements · 2 blocks × 2 threads · stride 4/);
-        assert.equal(await id(page,'stride-array').locator('button').count(),9);
-        // A wrapped code line must not lose its leading characters on phones.
-        const clipped=await id(page,'stride-code').evaluate(code=>{
-          const pre=code.parentElement, bounds=pre.getBoundingClientRect();
-          return [...code.querySelectorAll('.worked-line')].some(line=>{
-            const walker=document.createTreeWalker(line,NodeFilter.SHOW_TEXT);
-            let node; while((node=walker.nextNode())){
-              const offset=node.textContent.search(/\S/);
-              if(offset<0)continue;
-              const range=document.createRange();range.setStart(node,offset);range.setEnd(node,offset+1);
-              return range.getBoundingClientRect().left<bounds.left;
-            }return false;
-          });
-        });
-        assert.equal(clipped,false,'stride code starts inside its panel');
-
-        const thread=id(page,'stride-blocks').locator('[data-index="0"]');await thread.tap();
-        assert.match(await id(page,'stride-owners').innerText(),/0, 4, 8/);
+        assert.equal(await id(page,'stride-array').count(),0);
+        assert.equal(await id(page,'stride-blocks').count(),0);
+        assert.equal(await id(page,'stride-guided-main').count(),0);
+        assert.deepEqual(await page.locator('.rel-stride td:not(.rel-stop)').evaluateAll(els=>els.map(e=>Number(e.dataset.index))),[0,1,2,3,4,5,6,7,8]);
+        assert.deepEqual(await page.locator('.rel-stride td.rel-stop').evaluateAll(els=>els.map(e=>Number(e.dataset.index))),[9,10,11]);
       }
+      assert.equal(await page.locator('.lesson-explanation').getByRole('heading').innerText(),'Key takeaway');
+      assert.equal(await page.locator('.lesson-resources').isVisible(),true);
+      assert.equal(await id(page,'complete').isVisible(),true);
     }
     await page.close();
   }
@@ -146,17 +107,39 @@ test('guided launch and stride actions run real CUDA programs and retain the nin
   assert.equal(await run(page),'out = [42.0]');
   await page.goto(url+'#lesson/vector-add');
   assert.equal(await run(page),'out = [11.0, 22.0, 33.0]');
-  await prepare(page,'[data-prepare-launch="1 × 2"]','1 block × 2');
-  await checkLaunchArchitecture(page,1,2);
+  const vectorStarter=standaloneProgram(await readFile(new URL('../src/kernels/vector-add.py',import.meta.url),'utf8'),lessons['vector-add'].cases[0]);
+  const vectorEditor=page.getByRole('textbox',{name:'Python program source'});
+  const vectorExample=await page.locator('.relationship-example').innerHTML();
+  const vectorPrompt=await id(page,'prediction-prompt').innerText();
+  const editVector=async launch=>{
+    const code=vectorStarter.replace('kernel[2, 2]',launch);
+    await vectorEditor.press('Control+a');await page.keyboard.insertText(code);
+    await id(page,'work-status').filter({hasText:'Learner work saved'}).waitFor();
+    assert.equal(await id(page,'program-options').isVisible(),false,'manual edits do not add a preparation workflow');
+    assert.equal(await id(page,'debug-status').isVisible(),false,'do not interpret stale output as current');
+    assert.equal(await page.locator('.relationship-example').innerHTML(),vectorExample,'editing source does not change the fixed example above');
+    assert.equal(await id(page,'prediction-prompt').innerText(),vectorPrompt);
+  };
+  await editVector('kernel[1, 2]');
+  assert.equal(await page.locator('.rel-global-row th').count(),5);
   assert.equal(await run(page),'out = [11.0, 22.0, 0.0]');
-  await id(page,'map-array').locator('[data-index="2"]').click();
-  assert.match(await id(page,'map-selected-work').innerText(),/out\[2\].*stays 0/);
-  assert.match(await id(page,'map-array').locator('[data-index="2"]').innerText(),/No thread/);
-  await prepare(page,'[data-prepare-launch="2 × 2"]','2 blocks × 2');
-  await checkLaunchArchitecture(page,2,2);
+  assert.match(await id(page,'debug-status').innerText(),/out\[2\].*0.*33/);
+  await editVector('kernel[2, 2]');
+  assert.equal(await page.locator('.rel-global-row th').count(),5);
   assert.equal(await run(page),'out = [11.0, 22.0, 33.0]');
   await page.goto(url+'#lesson/grid-stride');
   assert.equal(await run(page),'out = [2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0, 18.0]');
+  const strideStarter=standaloneProgram(await readFile(new URL('../src/kernels/grid-stride.py',import.meta.url),'utf8'),lessons['grid-stride'].cases[3]);
+  const strideEditor=page.getByRole('textbox',{name:'Python program source'});
+  const strideExample=await page.locator('.relationship-example').innerHTML();
+  const stridePrompt=await id(page,'prediction-prompt').innerText();
+  await strideEditor.press('Control+a');await page.keyboard.insertText(strideStarter.replace('kernel[2, 2]','kernel[2, 1]'));
+  await id(page,'work-status').filter({hasText:'Learner work saved'}).waitFor();
+  assert.equal(await page.locator('.relationship-example').innerHTML(),strideExample);
+  assert.equal(await id(page,'prediction-prompt').innerText(),stridePrompt);
+  assert.equal(await run(page),'out = [2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0, 18.0]');
+  assert.match(await id(page,'stride-observed').innerText(),/All 9 printed values.*stride 2.*1, 3, 5, 7/);
+  await page.goto(url+'#investigate/grid-stride');
   await id(page,'stride-diagnose').locator('summary').click();
   await prepare(page,'[data-stride-prepare="count-block"]','stride 2');
   assert.equal(await run(page),'out = [1, 1, 2, 2, 2, 2, 2, 2, 2]');
@@ -195,17 +178,17 @@ test('compiler lab distinguishes Wasm tooling from PTX and its browser exercise 
   await run(page);
   await id(page,'compiler-runtime-observation').filter({hasText:'reused the already loaded toolchain'}).waitFor();
   assert.deepEqual(await id(page,'compiler-first-operations').locator('li').evaluateAll(els=>els.map(e=>e.dataset.operation)),['compile','load','launch']);
-  await page.locator('.compiler-lesson a[href="#lesson/first-value"]').click();
-  assert.equal(await run(page),'out = [42.0]');
   await id(page,'ptx-panel').locator('summary').click();
   const ptx=await id(page,'ptx-output').innerText();
   assert.match(ptx,/\.entry/);
+  await page.goto(url+'#lesson/first-value');
+  assert.equal(await run(page),'out = [42.0]');
+  assert.equal(await id(page,'ptx-panel').count(),0);
   const starter=standaloneProgram(await readFile(new URL('../src/kernels/first-value.py',import.meta.url),'utf8'),lessons['first-value'].cases[0]);
   const editor=page.getByRole('textbox',{name:'Python program source'});
   await editor.press('Control+a');await page.keyboard.insertText(starter.replace('out[0] = 42','out[0] = 73'));
   assert.equal(await run(page),'out = [73.0]');
-  const newPtx=await id(page,'ptx-output').textContent();
-  assert.match(newPtx,/\.entry/);assert.notEqual(newPtx,ptx);
+  assert.equal(await id(page,'ptx-panel').count(),0);
 });
 
 
@@ -214,7 +197,7 @@ test('logical and illustrative physical launch diagrams track every supported gr
   const starter=standaloneProgram(await readFile(new URL('../src/kernels/vector-add.py',import.meta.url),'utf8'),lessons['vector-add'].cases[0]);
   for(const viewportWidth of [320,390,820,1440])for(const theme of ['light','dark']){
     const page=await browser.newPage({viewport:{width:viewportWidth,height:900},colorScheme:theme});
-    await page.goto(url+'#lesson/vector-add');
+    await page.goto(url+'#investigate/vector-add');
     const editor=page.getByRole('textbox',{name:'Python program source'});
     await editor.waitFor();
     for(const [blocks,width] of [[2,2],[1,4],[1,2],[1,1]]){
@@ -225,4 +208,53 @@ test('logical and illustrative physical launch diagrams track every supported gr
     }
     await page.close();
   }
+});
+
+test('routine recovery stays in editor tools; genuine save failures and stale versions remain actionable',async t=>{
+  const url=await serveBuild(t),browser=await launchChromium(t),context=await browser.newContext({viewport:{width:390,height:900}});
+  const history=[{path:['caseAnswers','first-value','one'],id:'previous-answer',value:'Earlier prediction',savedAt:'2026-12-05T10:00:00Z'}];
+  await context.addInitScript(({key,history})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({recoveryCopies:history}));},{key:workKey,history});
+  const page=await context.newPage(),get=name=>id(page,name);
+  for(const slug of routes){
+    await page.goto(url+'#lesson/'+slug);
+    await get('work-status').filter({hasText:'Learner work saved'}).waitFor();
+    assert.equal(await page.locator('#editor-tools > summary').innerText(),'Editor tools · Recovery copies');
+    assert.equal(await page.locator('#editor-work-home .work-save').count(),1);
+    assert.equal(await get('export-work').isVisible(),false);
+    assert.equal(await get('urgent-work-home').isVisible(),false);
+    assert.equal(await get('work-recovery-link').isVisible(),false);
+    assert.equal(await page.locator('.workbench-controls button:visible').count(),1);
+    assert.equal(await page.locator('.lesson-resources #download-notebook').count(),1);
+  }
+  await page.locator('#editor-tools > summary').press('Enter');
+  await get('work-copies').locator('summary').press('Enter');
+  assert.equal(await get('work-copy-text').inputValue(),'Earlier prediction');
+  const backup=async()=>{const [d]=await Promise.all([page.waitForEvent('download'),get('export-work').click()]);return JSON.parse(await readFile(await d.path(),'utf8'));};
+  assert.equal((await backup()).recoveryCopies[0].value,'Earlier prediction');
+  await page.locator('#editor-tools > summary').click();
+  await page.evaluate(key=>{const set=Storage.prototype.setItem;Storage.prototype.setItem=function(item,value){if(item===key)throw new DOMException('Injected failure','QuotaExceededError');return set.call(this,item,value);};window.enableWrites=()=>Storage.prototype.setItem=set;},workKey);
+  await get('prediction').fill('Do not lose this prediction');
+  await get('work-status').filter({hasText:'could not be saved'}).waitFor();
+  assert.equal(await page.locator('#urgent-work-home .work-save').count(),1);
+  assert.equal(await get('work-copies').evaluate(el=>el.open),false);
+  assert.equal(await get('retry-save').isVisible(),true);
+  assert.equal((await backup()).openLesson.prediction,'Do not lose this prediction');
+  await page.evaluate(()=>window.enableWrites());
+  await get('retry-save').click();
+  await get('work-status').filter({hasText:'Learner work saved'}).waitFor();
+  assert.equal(await get('urgent-work-home').isVisible(),false);
+  assert.equal(await get('export-work').isVisible(),false);
+  assert.equal(await get('prediction').inputValue(),'Do not lose this prediction');
+  const other=await context.newPage();await other.goto(url+'#lesson/grid-stride');
+  await id(other,'prediction').fill('Different saved prediction');
+  await id(other,'work-status').filter({hasText:'Learner work saved'}).waitFor();
+  await get('work-status').filter({hasText:'The open prediction differs'}).waitFor();
+  assert.equal(await get('latest-version').isVisible(),true);
+  await get('latest-version').locator('summary').click();
+  assert.equal(await get('latest-version').locator('[data-answer]').inputValue(),'Different saved prediction');
+  await get('latest-version').locator('[data-load]').click();
+  await get('work-status').filter({hasText:'Learner work saved'}).waitFor();
+  assert.equal(await get('prediction').inputValue(),'Different saved prediction');
+  assert.equal(await get('urgent-work-home').isVisible(),false);
+  await context.close();
 });

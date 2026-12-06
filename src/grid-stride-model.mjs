@@ -46,7 +46,7 @@ export function stridePrograms(starter, fixture) {
   const n = fixture.scalars.n;
   const originalKernel = splitProgram(starter).kernel;
   const multiply = {grid:originalKernel, block:originalKernel.replace('    stride = '+gridStep,'    stride = '+blockStep)};
-  const widths = n===35 ? [8,4] : [fixture.threads[0]];
+  const widths = n===35 ? [8,4] : n===9 ? [2,1] : [fixture.threads[0]];
   for (const width of widths) for (const rule of ['grid','block']) {
     const blocks = fixture.blocks[0], stride = (rule==='grid'?blocks:1)*width;
     const expression = rule==='grid' ? gridStep : blockStep;
@@ -76,8 +76,8 @@ export function stridePrediction(p) {
     evidence:'',
   };
   if (p.n===9) return {
-    question:`${context}, which indices does global thread 3 visit? What will it write?`,
-    evidence:p.rule==='block'?'Several threads can reach the same position. Use the separate counter to investigate repeated visits.':'Add the stride until the index reaches or exceeds the array length. Compare the predicted values with the Console.',
+    question:`${context}, which indices does global thread 1 visit? What will it write?`,
+    evidence:p.rule==='block'?'Several threads can reach the same position. Use the separate counter to investigate repeated visits.':'Inputs are [1, 2, 3, 4, 5, 6, 7, 8, 9]. Add the stride until the index reaches 9 or more. Compare the predicted positions in the Console.',
   };
   if (p.n===7) return {
     question:`${context}, how many threads enter the loop? What happens to global thread 7?`,

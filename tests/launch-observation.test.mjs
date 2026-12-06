@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {normalizeDimensions,launchRecord,snapshotLaunches,validateLaunchReport,bindLaunchReport,observationState} from '../src/launch-observation.mjs';
 import {openDevice} from '../dist/gpgpu-device.mjs';
-import {launchChromium,serveBuild,reviewMapperConfiguration} from './browser-support.mjs';
+import {launchChromium,serveBuild,reviewMapperConfiguration,chooseMapperLaunch} from "./browser-support.mjs";
 import {readFile} from 'node:fs/promises';
 
 test('dimensions, schema, safe counts, identity, snapshots and terminal states',()=>{
@@ -55,7 +55,7 @@ test('real tiny functional runs and exact source/case/run identity, including cu
   const url=await serveBuild(t),browser=await launchChromium(t);
   const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true});
   await page.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
-  await page.goto(url+'#lesson/vector-add');
+  await page.goto(url+'#investigate/vector-add');
   const get=id=>page.locator('#'+id),editor=page.getByRole('textbox',{name:'Python program source'});
   await get('map-foundations').waitFor();const panel=get('observed-launch-panel');
   await panel.locator('summary').press('Enter');
@@ -77,10 +77,10 @@ test('real tiny functional runs and exact source/case/run identity, including cu
   assert.match(await get('observed-launch-comparison').innerText(),/Matches the source prediction/);
   assert.match(await get('debug-status').innerText(),/All printed values match/);
   assert.equal(await get('debug-expected').innerText(),'[11,22,33]');
-  assert.equal(await get('debug-actual').innerText(),'[11,22,33]');
+  assert.equal(await get('run-output').innerText(),'out = [11.0, 22.0, 33.0]');
   for(const [label,block,stdout] of [['1 × 4',4,'out = [11.0, 22.0, 33.0]'],['1 × 2',2,'out = [11.0, 22.0, 0.0]']]){
     await reviewMapperConfiguration(page);
-    await get('map-small-launch').getByRole('button',{name:label,exact:true}).tap();await get('map-apply').click();
+    await chooseMapperLaunch(page,label);
     await get('observed-launch-status').filter({hasText:'different Python'}).waitFor();
     assert.equal(await get('observed-launch-list').isVisible(),false);
     assert.match(await get('debug-status').innerText(),/Previous output belongs to different Python/);
@@ -90,9 +90,9 @@ test('real tiny functional runs and exact source/case/run identity, including cu
   assert.match(await get('debug-status').innerText(),/First disagreement: out\[2\] = 0, expected 33/);
   await get('map-array').locator('[data-index="2"]').tap();
   assert.match(await get('map-code').locator('.current-line').innerText(),/kernel\[1, 2\]/);
-  assert.match(await get('debug-coverage').innerText(),/no launched owner for out\[2\]/);
+  assert.match(await get('debug-coverage').innerText(),/No thread was launched for out\[2\]/);
   await reviewMapperConfiguration(page);
-  await get('map-small-launch').getByRole('button',{name:'2 × 2',exact:true}).click();await get('map-apply').click();
+  await chooseMapperLaunch(page,'2 × 2');
   await execute([launchRecord(1,'kernel',2,2)],'out = [11.0, 22.0, 33.0]',starter);
   assert.match(await get('debug-status').innerText(),/All printed values match/);
   await get('prediction').fill('1 × 1: only index zero gets a writer.');
@@ -110,23 +110,25 @@ test('real tiny functional runs and exact source/case/run identity, including cu
   assert.match(await get('debug-status').innerText(),/All printed values match/);
   assert.equal(await get('prediction').inputValue(),'1 × 1: only index zero gets a writer.');
   await reviewMapperConfiguration(page);
-  await get('map-small-launch').getByRole('button',{name:'1 × 2',exact:true}).click();await get('map-apply').click();
+  await chooseMapperLaunch(page,'1 × 2');
   // Same sum of zero can hide a missing write. The marker exposes it.
   await get('map-diagnostic').locator('summary').click();
   await get('map-pair').selectOption('cancel');
   await get('map-apply').click();
   const missingZero=starter.replace('kernel[2, 2]','kernel[1, 2]').replace('    b = cuda.to_device(b_host)','    b_host[-1] = -a_host[-1]\n    b = cuda.to_device(b_host)');
   await execute([launchRecord(1,'kernel',1,2)],'out = [11.0, 22.0, 0.0]',missingZero);
+  await get('map-array').locator('[data-index="2"]').click();
+  await get('map-result-detail').locator('summary').click();
   assert.match(await get('map-observed').innerText(),/comparing this element alone would pass/);
   assert.match(await get('debug-status').innerText(),/All printed values match/);
-  assert.match(await get('debug-coverage').innerText(),/no launched owner.*matching value alone/);
+  assert.match(await get('debug-coverage').innerText(),/No thread was launched.*matching value alone/);
   await get('map-initial').selectOption('-1');await get('map-apply').click();
   const marker=missingZero.replace('np.zeros(3, dtype=np.float32)','np.full(3, -1, dtype=np.float32)');
   await execute([launchRecord(1,'kernel',1,2)],'out = [11.0, 22.0, -1.0]',marker);
   assert.match(await get('map-observed').innerText(),/unchanged initial value differs/);
   assert.match(await get('debug-status').innerText(),/First disagreement: out\[2\] = -1, expected 0/);
   await reviewMapperConfiguration(page);
-  await get('map-small-launch').getByRole('button',{name:'2 × 2',exact:true}).click();await get('map-apply').click();
+  await chooseMapperLaunch(page,'2 × 2');
   await execute([launchRecord(1,'kernel',2,2)],'out = [11.0, 22.0, 0.0]',marker.replace('kernel[1, 2]','kernel[2, 2]'));
   const custom=starter.replaceAll(/\bkernel\b/g,'add_values').replace(/(    add_values\[2, 2\][^\n]*)/,'$1\n'+starter.match(/    kernel\[2, 2\][^\n]*/)[0].replace('kernel[2, 2]','add_values[1, 4]'));
   await edit(custom);await get('map-unavailable').waitFor();await execute([launchRecord(1,'add_values',2,2),launchRecord(2,'add_values',1,4)],'out = [11.0, 22.0, 33.0]',custom);

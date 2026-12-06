@@ -83,7 +83,7 @@ test('Actual 53-route published release upgrades to five learning parts without 
      if(!navigated.length)await capture('upgrade-applied-mastery-contents');
      assert.equal(await id('contents-architecture').locator('.lesson-link').count(),3);
      assert.equal(await id('contents-performance').locator('.lesson-link').count(),5);
-     assert.equal(await id('contents-ai').locator('.lesson-link').count(),5);assert.equal(await id('contents-advanced').locator('.lesson-link').count(),4);assert.equal(await id('contents-inference').locator('.lesson-link').count(),4);assert.equal(await id('contents-jetson').locator('.lesson-link').count(),4);assert.equal(await id('lesson-nav .lesson-link').count(),53);assert.equal(await id('contents-distributed').locator('.lesson-link').count(),4);
+     assert.equal(await id('contents-ai').locator('.lesson-link').count(),5);assert.equal(await id('contents-advanced').locator('.lesson-link').count(),4);assert.equal(await id('contents-inference').locator('.lesson-link').count(),4);assert.equal(await id('contents-jetson').locator('.lesson-link').count(),4);assert.equal(await id('lesson-nav .lesson-link').count(),54);assert.equal(await id('contents-distributed').locator('.lesson-link').count(),4);
      await id('contents-'+group).locator('a[href="#lesson/'+slug+'"]').tap();
      await page.getByRole('heading',{name:(masteryLessons[slug]||architectureLessons[slug]||performanceLessons[slug]||aiLessons[slug]||advancedLessons[slug]||inferenceLessons[slug]||jetsonLessons[slug]||distributedLessons[slug]).title,exact:true}).waitFor();if(performanceLessons[slug]?.conceptual||aiLessons[slug]?.conceptual||advancedLessons[slug]?.conceptual||inferenceLessons[slug]?.conceptual||jetsonLessons[slug]?.conceptual||distributedLessons[slug]?.conceptual)await id('architecture-model').waitFor();else await editor.waitFor();
      assert.equal(await page.locator('meta[name="gpu-release"]').getAttribute('content'),updated.id);
@@ -91,11 +91,11 @@ test('Actual 53-route published release upgrades to five learning parts without 
    }
    for(const [slug,lesson] of Object.entries(coreLessons)){
      await page.goto(base+'#lesson/'+slug);
-     await page.getByRole('heading',{name:lesson.title,exact:true}).waitFor();await editor.waitFor();
+     await page.getByRole('heading',{name:lesson.title,exact:true}).waitFor();if(slug==='first-launch')await id('run').waitFor();else await editor.waitFor();
      assert.equal(await page.locator('meta[name="gpu-release"]').getAttribute('content'),updated.id);
      navigated.push(slug);
    }
-   assert.equal(new Set(navigated).size,53);
+   assert.equal(new Set(navigated).size,54);
  }finally{await context.setOffline(false);}
  if(evidence)await writeFile(join(evidence,'published-to-candidate-upgrade.json'),JSON.stringify({original:{id:original.id,commit:original.commit},updated:{id:updated.id,commit:updated.commit},oldLinks,navigated,oldDraft,masteryPrediction:'Mastery draft before updating',corePrediction:'Prediction saved on prior published release',oldOfflineBefore:true,updatedOfflineAfter:true,notebookExact:true,jetsonNotePreserved:true,jetsonCasePreserved:true,completionPreserved:true},null,2));
 });

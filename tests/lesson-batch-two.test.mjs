@@ -142,7 +142,8 @@ test('Lessons 7–10 responsive model and task inspection', {timeout:180000},asy
       await target.evaluate(e=>e.scrollIntoView({block:'start'}));
       if(dir)await page.screenshot({path:join(dir,width+'-'+theme+'-'+slug+'.jpg'),type:'jpeg',quality:72});
       if(slug==='tiled-transpose')await id('tile-owner-check').locator('summary').click();
-      const control=slug==='first-value'?page.getByRole('button',{name:'Next walkthrough step',exact:true}):
+      if(slug==='first-value'){assert.equal(await page.locator('.relationship-example button').count(),0);records.push({width,theme,slug,visibleText:await target.innerText()});continue;}
+      const control=
         id({reduction:'reduction-blocks',histogram:'histogram-tokens',scan:'scan-lanes','tiled-transpose':'tile-input'}[slug]).locator('[data-index="1"]');
       await control.scrollIntoViewIfNeeded();await control.tap();await control.focus();
       const before=await page.evaluate(()=>scrollY);

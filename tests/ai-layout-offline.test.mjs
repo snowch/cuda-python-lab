@@ -28,14 +28,14 @@ test('AI five-chapter actual integrated responsive journeys, model checks and ga
   await page.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
   await page.goto(base+'#course');await id('part-advanced-ai-outline-jump').waitFor();await id('part-advanced-ai-outline-jump').tap();
   assert.equal(await page.locator('.course-module').filter({has:page.getByRole('heading',{name:aiModule.title,exact:true})}).locator('[data-progress-lesson]').count(),5);
-  if([390,820].includes(width)){await page.goto(base+'#lesson/first-value');await page.locator('#walkthrough').waitFor();await shot(page,width+'-'+theme+'-lesson1','#walkthrough');}
+  if([390,820].includes(width)){await page.goto(base+'#lesson/first-value');await page.locator('.relationship-example').waitFor();await shot(page,width+'-'+theme+'-lesson1','.relationship-example');}
   for(const slug of aiModule.lessons){
    // Direct contents navigation using keyboard and touch; each lesson uses same page.
    await page.goto(base+'#lesson/first-value');await page.getByRole('textbox',{name:'Python program source'}).waitFor();
    await page.locator('#course-nav > summary').tap();await id('part-advanced-ai-contents-jump').waitFor({state:'visible'});
    await id('part-advanced-ai-contents-jump').focus();await page.keyboard.press('Enter');
    await page.waitForFunction(()=>document.activeElement?.id==='contents-part-advanced-ai-title');
-   assert.equal(await id('lesson-nav').locator('.lesson-link').count(),53);
+   assert.equal(await id('lesson-nav').locator('.lesson-link').count(),54);
    assert.equal(await id('contents-ai').locator('.lesson-link').count(),5);
    await id('contents-ai').locator('a[href="#lesson/'+slug+'"]').tap();await ready(page,slug);
    const name=width+'-'+theme+'-'+slug;
@@ -112,7 +112,7 @@ test('AI notes survive reload, other gated routes remain non-executable offline,
    const all={...core,...masteryLessons,...architectureLessons,...performanceLessons,...aiLessons,...advancedLessons,...inferenceLessons};
    for(const [slug,l] of Object.entries(all)){
      await page.goto(base+'#lesson/'+slug);await page.getByRole('heading',{name:l.title,exact:true}).waitFor();
-     if(l.conceptual)await gate(page);else await page.getByRole('textbox',{name:'Python program source'}).waitFor();
+     if(slug==='first-launch')await page.locator('#run').waitFor();else if(l.conceptual)await gate(page);else await page.getByRole('textbox',{name:'Python program source'}).waitFor();
      assert.equal(await page.locator('meta[name="gpu-release"]').getAttribute('content'),release);
      if(aiLessons[slug]?.conceptual){await gate(page);}
      else if(aiLessons[slug]){

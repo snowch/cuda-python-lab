@@ -42,7 +42,7 @@ export async function launchChromium(t) {
 
 export async function reviewPreparation(page) {
   const panel=page.locator('#program-options');
-  if (!await panel.evaluate(element=>element.open)) await panel.locator('summary').click();
+  if (!await panel.evaluate(element=>element.open)) await panel.locator(':scope > summary').click();
 }
 
 // Deliberately keep a write transaction open until the test releases it.
@@ -69,15 +69,28 @@ export async function holdTransaction(page) {
 // Foundation configuration is optional in the teaching path. Tests that
 // exercise the unchanged advanced fixtures explicitly reveal their controls.
 export async function reviewStrideConfiguration(page,legacy=false) {
+  if(!await page.locator('#stride-more-config').count()){await page.evaluate(()=>location.hash='investigate/grid-stride');await page.locator('#stride-more-config').waitFor({state:'attached'});}
   const panel=page.locator('#stride-more-config');
+  const parent=page.locator('#program-options');
+  if(await panel.evaluate(el=>el.closest('#program-options')!==null)&&!await parent.evaluate(el=>el.open))await parent.locator(':scope > summary').click();
   if(!await panel.evaluate(el=>el.open))await panel.locator('summary').first().click();
   if(legacy && await page.locator('#case').inputValue()==='3')await page.locator('#case').selectOption('0');
 }
 export async function selectStarterCase(page,index) {
-  if(await page.locator('#stride-more-config').count())await reviewStrideConfiguration(page);
+  if(/(?:lesson|investigate)\/grid-stride$/.test(page.url()))await reviewStrideConfiguration(page);
   await page.locator('#case').selectOption(String(index));
 }
 export async function reviewMapperConfiguration(page) {
+  if(!await page.locator('#map-more-config').count()){await page.evaluate(()=>location.hash='investigate/vector-add');await page.locator('#map-more-config').waitFor({state:'attached'});}
   const panel=page.locator('#map-more-config');
   if(!await panel.evaluate(el=>el.open))await panel.locator('summary').first().click();
+}
+
+// The foundation launch buttons now prepare directly; optional input edits still use Apply.
+export async function chooseMapperLaunch(page,label) {
+  const button=page.locator('[data-prepare-launch="'+label+'"]');
+  await button.click();
+  await page.waitForFunction(label=>document.querySelector('[data-prepare-launch="'+label+'"]')?.getAttribute('aria-pressed')==='true',label);
+  // Wait for the transactional preparation to settle before making another edit.
+  await page.locator('#work-status').filter({hasText:'Learner work saved'}).waitFor();
 }
