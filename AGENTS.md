@@ -20,7 +20,7 @@ Assume the learner can read Python functions, loops, and array indices. Teach CU
 
 ## Decide when to use a diagram
 
-Look for inputs flowing through a process, dependent steps or branches, thresholds that change an outcome, and summaries that combine individual results. Name the question the visual helps the learner answer. In the review, quote the original passage, specify parts, connections, concrete values, units or thresholds, and name where the visual belongs and what sentences it can replace. Keep essential assumptions and caveats visible. Use a short wording change when it answers the question cleanly.
+Apply the canonical [concept diagram review criteria](docs/course-design-guide.md#concept-diagrams). Look for inputs flowing through a process, dependent steps or branches, thresholds that change an outcome, and summaries that combine individual results. Name the question the visual helps the learner answer. In the review, quote the original passage, specify parts, connections, concrete values, units or thresholds, and name where the visual belongs and what sentences it can replace. Keep essential assumptions and caveats visible. Use a short wording change when it answers the question cleanly.
 
 For every new or revised instructional diagram with connectors, verify rendered
 stroke and arrowhead clearance, crossings, label and object clearances, and

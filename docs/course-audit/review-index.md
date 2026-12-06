@@ -35,6 +35,7 @@ limitations.
 | Cognitive load, repetition, lesson ending and prerequisite order | [Teach each concept as simply as possible](../course-design-guide.md#teach-the-concept-as-simply-as-possible) |
 | Sentence purpose, exact actions and comparisons, completeness of referents, conditions and feedback | [Clear wording and uncluttered UI](../course-design-guide.md#headings-and-clear-wording) |
 | Small runnable cases, local questions, prediction, editable code, results and reversible preparation | [Experiments and editors](../course-design-guide.md#experiments-and-editors) |
+| Identify prose that needs a visual explanation; specify its question, relationships, values, placement and replacement text | [Concept diagrams](../course-design-guide.md#concept-diagrams) |
 | Code/diagram correspondence, connector clearance, visual presentation and recordings | [Diagrams and recordings](../course-design-guide.md#diagrams-and-recordings) |
 | Optional resources and next lesson | [Optional resources and lesson ending](../course-design-guide.md#optional-resources-and-lesson-ending) |
 | Touch/keyboard, stable focus/scroll and direct exploration | [Lesson 1 reference gate](../course-design-guide.md#lesson-1-reference-gate-direct-manipulation) |

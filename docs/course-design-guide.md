@@ -455,19 +455,36 @@ source, and do not imply that new source has already run.
 
 ## Diagrams and recordings
 
-Choose a diagram when the learner must understand a flow, dependency, boundary,
-branch or relationship between quantities. Name the question it answers. Show
-the relevant parts, connections, values, units and assumptions beside the
-explanation. Replace prose that merely describes the same relationships.
-When proposing a new diagram, quote the passage, name the question the visual
-answers, and specify its parts, connections, placement and sentences it replaces.
-Keep essential assumptions visible.
+### Concept diagrams
+
+Flag passages where the learner has to build a mental picture from prose. Look
+for inputs feeding a process, steps or branches that depend on one another,
+thresholds that change how outcomes are classified, and shifts from one result
+to a summary of many results.
+
+Name the question the learner could answer more easily by seeing the
+relationship. Use the learner's stated prerequisites and the surrounding text.
+If a short wording change resolves the difficulty, recommend that edit instead
+of a diagram.
+
+For each recommended diagram, record:
+
+- Quote the original passage and name the learning question the visual should
+  answer.
+- What the visual should show: the parts, how they connect, and any concrete
+  example values, units or thresholds needed to follow the explanation.
+- Where it belongs in the learning sequence, and which sentences it could
+  replace rather than repeat.
+- The essential assumptions and caveats that must remain visible, including
+  whether the visual represents a calculated model, an illustrative
+  arrangement or an actual observation.
 
 For architecture courses, distinguish the operation from where it happens.
-Use a small overview diagram to highlight where the operation happens, and a
-focused local diagram for the operation itself. Add architectural detail as it
-becomes necessary; avoid repeating a full glossary or every component on each
-page. Other subjects can use a comparable overview of their process or system.
+Use a small overview diagram when the learner needs missing system context,
+and a focused local diagram for the operation itself. Add architectural
+detail as it becomes necessary; do not repeat an overview that the lesson
+already teaches effectively. Other subjects can use a comparable overview
+of their process or system.
 
 ### Connector verification
 
