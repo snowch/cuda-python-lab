@@ -1,0 +1,47 @@
+[
+  {
+    "label": "L1 starter",
+    "status": "Ran in GPGPU-Sim.",
+    "output": "out = [42.0]"
+  },
+  {
+    "label": "L1 change store to 73",
+    "status": "Ran in GPGPU-Sim.",
+    "output": "out = [73.0]"
+  },
+  {
+    "label": "L1 print both arrays",
+    "status": "Ran in GPGPU-Sim.",
+    "output": "out = [73.0]\n[0.0]"
+  },
+  {
+    "label": "L1 initial host value 5",
+    "status": "Ran in GPGPU-Sim.",
+    "output": "out = [73.0]\n[5.0]"
+  },
+  {
+    "label": "L3 multiply",
+    "status": "Ran in GPGPU-Sim.",
+    "output": "out = [2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0, 18.0]"
+  },
+  {
+    "label": "L3 overlapping visits",
+    "status": "Ran in GPGPU-Sim.",
+    "output": "out = [1, 1, 2, 2, 2, 2, 2, 2, 2]"
+  },
+  {
+    "label": "L3 repaired visits",
+    "status": "Ran in GPGPU-Sim.",
+    "output": "out = [1, 1, 1, 1, 1, 1, 1, 1, 1]"
+  },
+  {
+    "label": "Compiler two launches",
+    "status": "Ran in GPGPU-Sim.",
+    "output": "out = [42.0]"
+  },
+  {
+    "label": "Compiler two launches repeat run",
+    "status": "Ran in GPGPU-Sim.",
+    "output": "out = [42.0]"
+  }
+]

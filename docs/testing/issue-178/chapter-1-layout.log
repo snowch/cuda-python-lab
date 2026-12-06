@@ -1,0 +1,13 @@
+Browser: 156.0.8078.79
+390 light first-value {".first-value-exercises":[2106,297],".prediction":[2487,241],"#source":[2827,338],"#run":[3177,44],".first-value-interpretation":[3430,756]} overflow 0
+390 light grid-stride {"#stride-body":[795,1074],"#stride-guided-main":[2028,66],"#source":[2395,338],"#prediction":[2934,72],"#run":[3118,44],".run-console":[3218,102]} overflow 0
+390 light compiler {".browser-compiler-pipeline":[783,611],".compiler-browser-experiment":[1576,744],"#run":[2079,44],".native-compiler-pipeline":[2962,509]} overflow 0
+390 dark first-value {".first-value-exercises":[2106,297],".prediction":[2487,241],"#source":[2827,338],"#run":[3177,44],".first-value-interpretation":[3430,756]} overflow 0
+390 dark grid-stride {"#stride-body":[795,1074],"#stride-guided-main":[2028,66],"#source":[2395,338],"#prediction":[2934,72],"#run":[3118,44],".run-console":[3218,102]} overflow 0
+390 dark compiler {".browser-compiler-pipeline":[783,611],".compiler-browser-experiment":[1576,744],"#run":[2079,44],".native-compiler-pipeline":[2962,509]} overflow 0
+820 light first-value {".first-value-exercises":[1535,198],".prediction":[1818,191],"#source":[2108,338],"#run":[2458,44],".first-value-interpretation":[2665,659]} overflow 0
+820 light grid-stride {"#stride-body":[470,643],"#stride-guided-main":[1248,66],"#source":[1594,338],"#prediction":[2067,72],"#run":[2231,44],".run-console":[2286,108]} overflow 0
+820 light compiler {".browser-compiler-pipeline":[485,496],".compiler-browser-experiment":[1107,697],"#run":[1587,44],".native-compiler-pipeline":[2221,496]} overflow 0
+820 dark first-value {".first-value-exercises":[1535,198],".prediction":[1818,191],"#source":[2108,338],"#run":[2458,44],".first-value-interpretation":[2665,659]} overflow 0
+820 dark grid-stride {"#stride-body":[470,643],"#stride-guided-main":[1248,66],"#source":[1594,338],"#prediction":[2067,72],"#run":[2231,44],".run-console":[2286,108]} overflow 0
+820 dark compiler {".browser-compiler-pipeline":[485,496],".compiler-browser-experiment":[1107,697],"#run":[1587,44],".native-compiler-pipeline":[2221,496]} overflow 0

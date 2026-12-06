@@ -54,10 +54,53 @@ learner understand the concept, or merely make them operate the course?
   when useful, and offer clearly optional, relevant references without making
   them necessary detours.
 
+### Simplification audit
+
+Do not merely improve the wording or move an existing panel. Investigate
+whether a substantially simpler design can teach the same learning objectives
+and preserve useful capabilities. The default beginner path should contain
+only what helps the learner understand, practise or check the current concept.
+
+- Start with the required learning outcomes and the smallest meaningful
+  runnable task. Examine the entire rendered journey, including optional
+  activities, results, references, empty/error/stale states and recovery, not
+  just the section that prompted the review.
+- For every heading, explanation, diagram, statistic, label, control and
+  disclosure, identify the *unique* learning or functional value it adds.
+  Ask what would be lost if it were removed, merged, shortened or moved to
+  relevant optional detail. If it adds no distinct value, remove it.
+- Compare alternative arrangements rather than accepting existing components
+  as constraints. Combine overlapping visual explanations, questions,
+  controls and result interpretations; avoid a second workflow for the same
+  task. Prefer one readily identifiable entry point per action or purpose.
+  Progressive disclosure should reduce cognitive load, not create a maze of
+  nested choices or repeat the entry point outside it.
+- Distinguish essential teaching, useful optional exploration, and
+  operational safeguards. Preserve the full editable program, correct
+  conceptual explanations and caveats, actual run evidence, learner control,
+  accessibility, saved work, undo and recovery. Retain safeguards even if
+  their presentation can be simplified; do not expose their implementation
+  details as routine learning steps.
+- Record a before/after preservation map: for each removed or merged item,
+  name the retained concept, capability or safety/accuracy requirement and
+  its new visible location or relevant optional path. If nothing useful is
+  lost, state why. If a capability or learning outcome really would be lost,
+  retain it or explicitly justify a replacement. Do not treat hiding
+  necessary content or sacrificing technical correctness as simplification.
+- Walk the proposed main and optional paths. Check the number of competing
+  headings, duplicated labels/actions, mandatory configuration steps,
+  scroll/backtracking and proximity of question, control, prediction, Run
+  and evidence before and after. Use these observations to establish a
+  simpler journey, not arbitrary targets for word count or click count.
+  Verify the preserved experiments, recovery and accessibility in the
+  rendered implementation. Functional checks are not proof of learning
+  effectiveness.
+
 Use the page-by-page review checklist in issue #178 to classify existing
-interactions as keep, simplify or remove. Lessons 1–3 and the first-launch
-compiler lab are the initial pilot; the rest of the course remains in scope for
-subsequent review rather than receiving unrelated changes.
+items as keep, simplify, combine, make optional or remove, with a concrete
+rationale and preservation map. Lessons 1–3 and the first-launch compiler lab
+are the initial pilot; the rest of the course remains in scope for subsequent
+review rather than receiving unrelated changes.
 
 ## Comparison that established the standard
 
@@ -153,23 +196,77 @@ Example from CUDA C++ Lab; the Python version uses its own launch syntax:
 
 ## Headings and clear wording
 
-Review every heading, instruction, label, example and feedback sentence from the
-learner's stated prerequisites.
+Follow the instructions and learner-facing content **sentence by sentence as a
+learner**, including headings, instructions, labels, examples, notebook cells,
+diagram captions, feedback and empty/error states. Judge clarity from the
+learner's stated prerequisites, not the author's knowledge.
 
-- Give each sentence a clear purpose: context, explanation, learner action,
-  automatic behaviour or result interpretation. Separate prepared setup from
-  changes the learner must make.
-- Name the control, editable location, exact change and evidence to inspect.
-  For comparisons, name the cases, output fields, units and question to answer.
-- Define necessary terms before using them in prose, code captions or diagrams.
-  Explain only the helpers and implementation details needed for the current task.
-- Replace vague references such as this, it or the result when the reader must
-  guess the array, action, quantity or decision. When something matters or is
-  better, state the goal and conditions that make the distinction useful.
-- Match claims to the example. Distinguish observations, illustrative models,
-  assumptions and conclusions requiring measurements or further evidence.
+### Clear wording
+
+- Make each sentence's purpose clear: context, explanation, learner action,
+  automatic behaviour or result interpretation.
+- Distinguish what the page prepares or changes automatically from what the
+  learner must do.
+- Give concrete instructions: identify the control or editable location, the
+  exact change, when to run it and what evidence to inspect.
+- Verify that every requested action is possible through the rendered interface.
+  Never ask learners to edit read-only setup or a worked excerpt. Identify
+  the actual editable program or notebook cell; if an optional control must be
+  revealed, name the disclosure.
+- Explain the purpose of each comparison. Name the cases, relevant output
+  fields, units where applicable and question the learner should answer.
+  Make clear what changes, what stays fixed and what result would distinguish
+  the explanations.
+- Define necessary terms and API arguments before relying on them in prose,
+  code captions or diagrams. Explain only the helpers and implementation
+  details relevant to the current task.
+- Match claims to what the example demonstrates. Distinguish actual
+  observations, illustrative models, assumptions, production claims and
+  conclusions that require measurement or further evidence.
 - Use consistent stage names and specific question headings. Remove repetition,
-  filler and empty labels while preserving the context needed to act and explain.
+  filler and meaningless labels while preserving useful context.
+- Flag sentences that make the reader guess what a word refers to or what an
+  action applies to. Check vague references such as “this”, “it” and “the result”,
+  as well as missing details such as what to decide, which results to compare,
+  or what to check. Name the missing detail wherever it is not clear from the
+  immediate context.
+- Check what makes a statement relevant. When something “matters”, “helps” or
+  “is better”, ask for what goal, under what conditions, and how that would
+  change the learner's choice. Flag any answer the reader must infer. If a
+  scene-setting phrase only hints at a condition, state that condition directly.
+  Use the surrounding text and add only the missing detail.
+
+### Uncluttered UI
+
+Review the actual learner journey, not just the sentences in isolation:
+
+- Keep the learning question, editable code, experiment controls, prediction,
+  Run and result together. Measure and inspect the intervening scroll in phone
+  and tablet layouts, including repeated comparisons; a page that has no
+  horizontal overflow may still require unnecessary backtracking.
+- Use the smallest meaningful experiment, direct selection of depicted objects
+  and meaningful control names. Avoid labels or feedback that unnecessarily
+  give away an answer before prediction.
+- Keep the currently selected case, relevant code and current result clear.
+  If an action only prepares Python, say it does not run the program; identify
+  previous results and make the preparation reversible.
+- Remove duplicated explanations, diagrams, output, counts and controls when
+  the remaining information teaches the same concept. Keep a concise takeaway
+  and a clear next lesson in prerequisite order. Put supplementary evidence,
+  advanced tooling and independent exploration behind relevant optional
+  disclosures without hiding required actions.
+- Apply the same wording and UI principles to notebook exports, error/recovery
+  messages and optional resources. Preserve the complete editable program,
+  keyboard/touch access and saved learner work.
+
+Use the [audit register](course-audit/review-index.md) to locate previous reviews
+and evidence. In a new review, record the exact wording or control, learner
+consequence, proposed correction, next action and verification status; pin the
+reviewed revision. Reuse relevant accepted evidence without treating an old
+audit as verification of a changed page. The
+[adoption and verification](#adoption-and-verification), [direct manipulation
+gate](#lesson-1-reference-gate-direct-manipulation) and
+[concept dependency gate](#concept-dependencies-and-cuda-inspector) still apply.
 
 ## Header and course row
 
@@ -401,19 +498,36 @@ source, and do not imply that new source has already run.
 
 ## Diagrams and recordings
 
-Choose a diagram when the learner must understand a flow, dependency, boundary,
-branch or relationship between quantities. Name the question it answers. Show
-the relevant parts, connections, values, units and assumptions beside the
-explanation. Replace prose that merely describes the same relationships.
-When proposing a new diagram, quote the passage, name the question the visual
-answers, and specify its parts, connections, placement and sentences it replaces.
-Keep essential assumptions visible.
+### Concept diagrams
+
+Flag passages where the learner has to build a mental picture from prose. Look
+for inputs feeding a process, steps or branches that depend on one another,
+thresholds that change how outcomes are classified, and shifts from one result
+to a summary of many results.
+
+Name the question the learner could answer more easily by seeing the
+relationship. Use the learner's stated prerequisites and the surrounding text.
+If a short wording change resolves the difficulty, recommend that edit instead
+of a diagram.
+
+For each recommended diagram, record:
+
+- Quote the original passage and name the learning question the visual should
+  answer.
+- What the visual should show: the parts, how they connect, and any concrete
+  example values, units or thresholds needed to follow the explanation.
+- Where it belongs in the learning sequence, and which sentences it could
+  replace rather than repeat.
+- The essential assumptions and caveats that must remain visible, including
+  whether the visual represents a calculated model, an illustrative
+  arrangement or an actual observation.
 
 For architecture courses, distinguish the operation from where it happens.
-Use a small overview diagram to highlight where the operation happens, and a
-focused local diagram for the operation itself. Add architectural detail as it
-becomes necessary; avoid repeating a full glossary or every component on each
-page. Other subjects can use a comparable overview of their process or system.
+Use a small overview diagram when the learner needs missing system context,
+and a focused local diagram for the operation itself. Add architectural
+detail as it becomes necessary; do not repeat an overview that the lesson
+already teaches effectively. Other subjects can use a comparable overview
+of their process or system.
 
 ### Connector verification
 

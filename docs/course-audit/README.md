@@ -1,5 +1,9 @@
 # Independent audit of CUDA Python Lab
 
+For subsequent audits, current review criteria and follow-up evidence, see the
+[course improvement audit register](review-index.md). The following report
+retains its original findings and baseline.
+
 **Fix experiment state before expanding the course.** All 38 starters produced the right shapes and values in the real browser simulator. Following the exercises in order exposed a different problem. After removing a stencil halo load, switching to the next case produced 19 where the starter gives 27. In softmax, the next case inherited the unstable formula and produced NaNs. Restoring the starter fixed both. In a separate two-tab experiment, saving a prediction in another lesson made earlier work disappear from the durable course state.
 
 The course already gives a Python reader something substantial to learn from: a complete editable host program and kernel, local compilation, inspectable PTX, offline execution, captioned examples and a path to native profiling. Its strongest teaching sequence asks for a prediction that distinguishes two mechanisms, then makes a small edit with an observable consequence. Its weakest asks the learner to infer hardware behavior from two identical output arrays without a way to examine the difference. Preserve the workbench. Make the state, question and evidence of each experiment explicit.

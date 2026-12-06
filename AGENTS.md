@@ -9,7 +9,7 @@ with local program results or physical GPU availability.
 
 ## Read the course as a learner
 
-Assume the learner can read Python functions, loops, and array indices. Teach CUDA and GPU architecture through the lessons. Review the course outline, the preceding lesson, the changed lesson, and the next lesson in the built site. Include headings, editor source and labels, cases, instructions, diagrams, feedback, and optional GPU materials in the review.
+Assume the learner can read Python functions, loops, and array indices. Teach CUDA and GPU architecture through the lessons. Review the course outline, the preceding lesson, the changed lesson, and the next lesson in the built site. Include headings, editor source and labels, cases, instructions, diagrams, feedback, and optional GPU materials in the review. Apply the canonical [sentence-by-sentence wording and uncluttered UI criteria](docs/course-design-guide.md#headings-and-clear-wording), including exported notebooks. Consult the [audit register](docs/course-audit/review-index.md) before reviewing a page; record new findings and their evidence without relabelling historical checks as current.
 
 - Identify what each sentence does. Keep context, explanations, automatic setup, learner actions, and result interpretation clear. Remove filler and repeated information.
 - Define technical terms at their first use. Include vocabulary in headings, notebook cells, diagram labels, and errors in this check. Introduce the minimum needed to run and interpret the current experiment. For example, start with one thread and one output value, introduce blocks when learners need to locate a thread, and introduce warps when learners compare groups of memory accesses.
@@ -18,9 +18,18 @@ Assume the learner can read Python functions, loops, and array indices. Teach CU
 - Use the simulator Console or the GPU notebook's program output for learner results. Teach hardware through the actual CUDA code, notebook output, and clearly labeled calculations or diagrams.
 - Separate a Python execution error from a starter-reference comparison and a question about understanding. Treat an intentional output change as a valid result. State the assumptions of analytical counts and which conclusions need hardware measurements.
 
+## Simplify without losing the learning
+
+Apply the [simplification audit](docs/course-design-guide.md#simplification-audit) to
+the whole learner path. Challenge whether each element adds unique value and
+compare simpler alternatives. Record what would be lost, how retained concepts
+and useful capabilities are preserved, and the actual before/after flow. Remove
+duplicates rather than just rewording or relocating them; keep technical
+accuracy, optional exploration, accessible operation and recovery intact.
+
 ## Decide when to use a diagram
 
-Look for inputs flowing through a process, dependent steps or branches, thresholds that change an outcome, and summaries that combine individual results. Name the question the visual helps the learner answer. In the review, quote the original passage, specify parts, connections, concrete values, units or thresholds, and name where the visual belongs and what sentences it can replace. Keep essential assumptions and caveats visible. Use a short wording change when it answers the question cleanly.
+Apply the canonical [concept diagram review criteria](docs/course-design-guide.md#concept-diagrams). Look for inputs flowing through a process, dependent steps or branches, thresholds that change an outcome, and summaries that combine individual results. Name the question the visual helps the learner answer. In the review, quote the original passage, specify parts, connections, concrete values, units or thresholds, and name where the visual belongs and what sentences it can replace. Keep essential assumptions and caveats visible. Use a short wording change when it answers the question cleanly.
 
 For every new or revised instructional diagram with connectors, verify rendered
 stroke and arrowhead clearance, crossings, label and object clearances, and
