@@ -19,7 +19,8 @@ import {memoryReviewSlugs,memoryDefault,memoryTakeaway,memoryWorked,memoryPracti
 import {investigationDefault,investigationTitle,investigationTakeaway,investigationWorked,investigationPractical,investigationConsole,mountMemoryInvestigation,investigationNotebookPlan} from './memory-investigations.mjs';
 import {parallelSlugs,parallelInvestigationTitle,parallelWorked,parallelPractical,parallelTakeaway,mountParallel,parallelNotebookPlan} from './parallel-patterns-review.mjs';
 import {reuseSlugs,reuseInvestigationTitle,reuseWorked,reusePractical,reuseTakeaway,mountReuse,reuseNotebookPlan} from './reuse-review.mjs';
-const investigationInfo={...investigationTitle,...parallelInvestigationTitle,...reuseInvestigationTitle};
+import {designSlugs,designDefault,designInvestigationDefault,designInvestigationTitle,designWorked,designPractical,designTakeaway,mountDesign,designNotebookPlan} from './design-review.mjs';
+const investigationInfo={...investigationTitle,...parallelInvestigationTitle,...reuseInvestigationTitle,...designInvestigationTitle};
 import {firstValuePrograms} from './first-value-model.mjs';
 import {mountGuide, guidedMarkup} from './guided-panel.mjs';
 import {caseQuestion} from './guided-experiments.mjs';
@@ -340,7 +341,7 @@ function showCourse(){
     <details class="course-context"><summary>How a CPU launches GPU work — optional overview</summary>${homeArchitecture('python')}</details>
     <p class="credit"><a href="#gpu">Appendix A · Native notebook setup, debugging and profiling</a></p>
     <p class="credit"><a href="#compiler">Optional extended compiler investigation</a></p>
-    <p class="credit">Optional investigations (after CUDA foundations): <a href="#investigate/vector-add">Debug vector addition</a> · <a href="#investigate/grid-stride">Investigate grid-stride coverage</a> · <a href="#investigate/transfers">Repeated transfers</a> · <a href="#investigate/coalescing">Sector boundaries</a> · <a href="#investigate/divergence">Warp paths</a> · <a href="#investigate/reduction">Incomplete reduction</a> · <a href="#investigate/histogram">Lost counter updates</a> · <a href="#investigate/scan">Weighted scan</a> · <a href="#investigate/tiled-transpose">Padded tiles</a> · <a href="#investigate/matmul">Change a reused value</a> · <a href="#investigate/softmax">Wider softmax rows</a></p>
+    <p class="credit">Optional investigations (after CUDA foundations): <a href="#investigate/vector-add">Debug vector addition</a> · <a href="#investigate/grid-stride">Investigate grid-stride coverage</a> · <a href="#investigate/transfers">Repeated transfers</a> · <a href="#investigate/coalescing">Sector boundaries</a> · <a href="#investigate/divergence">Warp paths</a> · <a href="#investigate/reduction">Incomplete reduction</a> · <a href="#investigate/histogram">Lost counter updates</a> · <a href="#investigate/scan">Weighted scan</a> · <a href="#investigate/tiled-transpose">Padded tiles</a> · <a href="#investigate/matmul">Change a reused value</a> · <a href="#investigate/softmax">Wider softmax rows</a> · <a href="#investigate/gather">Gather sectors</a> · <a href="#investigate/stencil">Missing halo</a> · <a href="#investigate/precision">Smaller integers</a> · <a href="#investigate/sync-debug">Synchronization hazards</a> · <a href="#investigate/fusion">Partial-block access counts</a></p>
     <p class="credit">Inspired by the predict, run, and explain activities in <a href="https://snowch.github.io/cuda-cpp-lab/v2/">CUDA C++ Lab</a>.</p>
   </div>`;
   updateCourseProgress();
@@ -536,7 +537,8 @@ function showLesson(slug, diagnostics=false) {
   const cooperative = slug==='mastery-hierarchical-reduction'||slug==='mastery-stable-compaction'||Boolean(architectureLessons[slug]||performanceLessons[slug]||aiLessons[slug]||advancedLessons[slug]||inferenceLessons[slug]);
   const parallelReview=parallelSlugs.includes(slug);
   const reuseReview=reuseSlugs.includes(slug);
-  const newerReview=parallelReview||reuseReview;
+  const designReview=designSlugs.includes(slug);
+  const newerReview=parallelReview||reuseReview||designReview;
   const compactExperiment = !newerReview && (mastery || reduction || histogram || scan || tiled || matmul || softmax || gather || stencil || precision || syncDebug || fusion);
   const memoryReview=memoryReviewSlugs.includes(slug)||newerReview;
   const memoryInvestigationMode=memoryReview && diagnostics;
@@ -558,7 +560,7 @@ function showLesson(slug, diagnostics=false) {
     state.drafts[slug]!==undefined||state.predictions[slug]!==undefined||
     Object.keys(state.caseAnswers?.[slug]??{}).some(key=>key!=='nine-4')||
     Object.keys(state.preparations?.[slug]??{}).length>0);
-  const defaultCaseIndex=newerReview?(diagnostics?1:0):memoryReview?(memoryInvestigationMode?investigationDefault[slug]:memoryDefault[slug]):gridStride&&(smallStrideWork||!legacyStrideWork)?smallStrideIndex:0;
+  const defaultCaseIndex=designReview?(diagnostics?designInvestigationDefault[slug]:designDefault[slug]):newerReview?(diagnostics?1:0):memoryReview?(memoryInvestigationMode?investigationDefault[slug]:memoryDefault[slug]):gridStride&&(smallStrideWork||!legacyStrideWork)?smallStrideIndex:0;
   const defaultProgram = standaloneProgram(starters[slug], lesson.cases[defaultCaseIndex]);
   const predictionMarkup = `<section class="prediction">
       <label for="prediction" id="prediction-label">Predict before you run</label>
@@ -586,7 +588,7 @@ function showLesson(slug, diagnostics=false) {
       </div>
     </header>
 
-    ${reuseReview?reuseWorked(slug,defaultProgram,diagnostics):parallelReview?parallelWorked(slug,defaultProgram,diagnostics):memoryReview?(memoryInvestigationMode?investigationWorked(slug,defaultProgram):memoryWorked(slug,defaultProgram)):firstValue?hostDevice(defaultProgram):vectorAdd?(relationships?vectorRelationships(defaultProgram):mapperMarkup(diagnostics)):gridStride?(relationships?strideRelationships(standaloneProgram(starters[slug],lesson.cases.find(c=>c.id==='nine-4'))):strideMarkup(diagnostics)):reduction?reductionMarkup:histogram?histogramMarkup:scan?scanMarkup:tiled?tiledMarkup:matmul?matmulMarkup:softmax?softmaxMarkup:gather?gatherMarkup:stencil?stencilMarkup:precision?precisionMarkup:syncDebug?syncDebugMarkup:fusion?fusionMarkup:mastery?masteryMarkup(slug):''}
+    ${designReview?designWorked(slug,defaultProgram,diagnostics):reuseReview?reuseWorked(slug,defaultProgram,diagnostics):parallelReview?parallelWorked(slug,defaultProgram,diagnostics):memoryReview?(memoryInvestigationMode?investigationWorked(slug,defaultProgram):memoryWorked(slug,defaultProgram)):firstValue?hostDevice(defaultProgram):vectorAdd?(relationships?vectorRelationships(defaultProgram):mapperMarkup(diagnostics)):gridStride?(relationships?strideRelationships(standaloneProgram(starters[slug],lesson.cases.find(c=>c.id==='nine-4'))):strideMarkup(diagnostics)):reduction?reductionMarkup:histogram?histogramMarkup:scan?scanMarkup:tiled?tiledMarkup:matmul?matmulMarkup:softmax?softmaxMarkup:gather?gatherMarkup:stencil?stencilMarkup:precision?precisionMarkup:syncDebug?syncDebugMarkup:fusion?fusionMarkup:mastery?masteryMarkup(slug):''}
     <div class="lab-layout${mapped?' foundation-experiment':''}">
     <section class="reading experiment guided" aria-labelledby="guided-title">
       <h2 id="guided-title" ${cooperative||memoryReview?'tabindex="-1"':''}>${firstValue ? "Try it yourself" : "Run the experiment"}</h2>
@@ -598,7 +600,7 @@ function showLesson(slug, diagnostics=false) {
         ${firstValue || mapped || transfers || coalescing || localPrediction ? "" : '<label for="guided-task">Guided task<select id="guided-task"></select></label>'}
       </div>
       ${memoryReview?'<div class="memory-case" id="memory-case" hidden><p id="memory-case-label"></p><button type="button" class="button" id="memory-starter">Open the worked-example case</button></div>':''}
-      ${reuseReview?reusePractical(slug,diagnostics):parallelReview?parallelPractical(slug,diagnostics):memoryReview ? (memoryInvestigationMode?investigationPractical(slug,defaultProgram):memoryPractical(slug)) : vectorAdd ? mapperPractical(diagnostics) : gridStride ? stridePractical(diagnostics) : reduction ? reductionPractical : histogram ? histogramPractical : scan ? scanPractical : tiled ? tiledPractical : matmul ? matmulPractical : softmax ? softmaxPractical : gather ? gatherPractical : stencil ? stencilPractical : precision ? precisionPractical : syncDebug ? syncDebugPractical : fusion ? fusionPractical : mastery && !cooperative ? masteryPractical(slug) : ""}
+      ${designReview?designPractical(slug,diagnostics):reuseReview?reusePractical(slug,diagnostics):parallelReview?parallelPractical(slug,diagnostics):memoryReview ? (memoryInvestigationMode?investigationPractical(slug,defaultProgram):memoryPractical(slug)) : vectorAdd ? mapperPractical(diagnostics) : gridStride ? stridePractical(diagnostics) : reduction ? reductionPractical : histogram ? histogramPractical : scan ? scanPractical : tiled ? tiledPractical : matmul ? matmulPractical : softmax ? softmaxPractical : gather ? gatherPractical : stencil ? stencilPractical : precision ? precisionPractical : syncDebug ? syncDebugPractical : fusion ? fusionPractical : mastery && !cooperative ? masteryPractical(slug) : ""}
       ${guidedMarkup(memoryReview || vectorAdd || firstValue || (gridStride&&!diagnostics) ? '<input type="hidden" id="guided-task" value="explore">' :
         localPrediction ? '<label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' :
         mapped || transfers || coalescing ? '<p id="case-note">Cases share kernel edits and keep separate host code and predictions.</p><label for="guided-task">Other guided tasks<select id="guided-task"></select></label>' : "", compactExperiment)}
@@ -665,7 +667,7 @@ function showLesson(slug, diagnostics=false) {
     </section>
 
     </div>
-    ${memoryReview ? `<section class="reading lesson-explanation"><h2>Key takeaway</h2><p>${escape(reuseReview?reuseTakeaway(slug,diagnostics):parallelReview?parallelTakeaway(slug,diagnostics):(memoryInvestigationMode?investigationTakeaway:memoryTakeaway)[slug])}</p></section>` : firstValue ? `<section class="reading lesson-explanation">
+    ${memoryReview ? `<section class="reading lesson-explanation"><h2>Key takeaway</h2><p>${escape(designReview?designTakeaway(slug,diagnostics):reuseReview?reuseTakeaway(slug,diagnostics):parallelReview?parallelTakeaway(slug,diagnostics):(memoryInvestigationMode?investigationTakeaway:memoryTakeaway)[slug])}</p></section>` : firstValue ? `<section class="reading lesson-explanation">
         <h2>Key takeaway</h2>
         <p>The kernel updates the device array, not the original CPU array. Copying back creates a separate CPU result.</p>
       </section>` : vectorAdd ? `<section class="reading lesson-explanation">
@@ -998,7 +1000,7 @@ ${memoryReview&&!diagnostics?"":`<details id="native-investigation" class="nativ
     };
     updateFirstValue();
   } else if (memoryReview) {
-    viewTrace=(reuseReview?mountReuse:parallelReview?mountParallel:memoryInvestigationMode?mountMemoryInvestigation:memoryReviewMount)({slug,find,source:()=>editor.source,starter:()=>starter,fixture:()=>fixture,runState:runner.read,investigation:diagnostics});view.trace=viewTrace;
+    viewTrace=(designReview?mountDesign:reuseReview?mountReuse:parallelReview?mountParallel:memoryInvestigationMode?mountMemoryInvestigation:memoryReviewMount)({slug,find,source:()=>editor.source,starter:()=>starter,fixture:()=>fixture,runState:runner.read,investigation:diagnostics});view.trace=viewTrace;
   } else if (reduction) {
     viewTrace=mountReduction({find,lesson,starter:()=>starter,fixture:()=>fixture,source:()=>editor.source,runState:runner.read});
     view.trace=viewTrace;
@@ -1054,7 +1056,7 @@ ${memoryReview&&!diagnostics?"":`<details id="native-investigation" class="nativ
   find("download-notebook").addEventListener("click", () => {
     const source = editor.source;
     const notebook = mastery ? masteryNotebook({lesson,source,fixture,runtime:notebookRuntime}) : makeNotebook({slug, lesson, kernel:starters[slug], source, fixture, selectedTask:vectorAdd || firstValue ? undefined : find("guided-task").value, runtime:notebookRuntime});
-    if(memoryReview)memoryNotebook(notebook,{slug,lesson,fixture,source,starter:defaultProgram,defaultFixture:lesson.cases[defaultCaseIndex],plan:reuseReview?reuseNotebookPlan(slug,lesson,diagnostics):parallelReview?parallelNotebookPlan(slug,lesson,diagnostics):memoryInvestigationMode?investigationNotebookPlan(slug,defaultProgram,lesson):undefined});
+    if(memoryReview)memoryNotebook(notebook,{slug,lesson,fixture,source,starter:defaultProgram,defaultFixture:lesson.cases[defaultCaseIndex],plan:designReview?designNotebookPlan(slug,lesson,diagnostics):reuseReview?reuseNotebookPlan(slug,lesson,diagnostics):parallelReview?parallelNotebookPlan(slug,lesson,diagnostics):memoryInvestigationMode?investigationNotebookPlan(slug,defaultProgram,lesson):undefined});
     download(`${slug}.ipynb`, JSON.stringify(notebook, null, 2), "application/json");
   });
   if(find("backup-work"))find("backup-work").onclick = exportLearnerWork;
@@ -1083,7 +1085,7 @@ function download(name, content, type) {
 function route(moveFocus = false) {
   if (location.hash === "#main") return;
   const requested = location.hash.slice(1);
-  const diagnostics = ['investigate/vector-add','investigate/grid-stride',...memoryReviewSlugs.map(slug=>'investigate/'+slug),...parallelSlugs.map(slug=>'investigate/'+slug),...reuseSlugs.map(slug=>'investigate/'+slug)].includes(requested);
+  const diagnostics = ['investigate/vector-add','investigate/grid-stride',...memoryReviewSlugs.map(slug=>'investigate/'+slug),...parallelSlugs.map(slug=>'investigate/'+slug),...reuseSlugs.map(slug=>'investigate/'+slug),...designSlugs.map(slug=>'investigate/'+slug)].includes(requested);
   const slug = diagnostics ? requested.slice(12) : requested.startsWith("lesson/") ? requested.slice(7) : requested;
   const section = requested.startsWith("course/") ? requested.slice(7) : null;
   const page = section!==null || requested==='' ? "course" : slug === "course" || slug === "gpu" || slug === "compiler" || order.includes(slug) ? slug : order[0];

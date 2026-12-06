@@ -388,6 +388,7 @@ export const lessons = {
     ],
   },
   gather: {
+    defaultCaseId: "spaced",
     sourceTarget: "indices[i]",
     title: "Read values through an index array",
     summary: "Trace a gather, where each output selects an input using a separate index array.",
@@ -403,6 +404,7 @@ export const lessons = {
     cases: [caseOf("consecutive", "Consecutive positions", gather(range(8))), caseOf("spaced", "Spaced positions", gather(range(8).map((i) => i * 8)))],
   },
   stencil: {
+    defaultCaseId: "shared",
     sourceTarget: "tile[0] = values[i - 1] if i > 0 else 0.0",
     title: "Share neighboring values across threads",
     summary: "Sum each element and its neighbors while reusing inputs in shared memory.",
