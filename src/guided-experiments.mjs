@@ -176,13 +176,13 @@ export const guides = {
     phase(3,'independent','held-out','Write both kernels','Compare values and the separate diagnostic.',{instruction:'Both kernels are blank. Write your guarded doubling and atomic counting code for seven inputs; keep the supplied host.'}),
   ],
   'mastery-volume':[
-    phase(1,'worked','worked','Predict the flat volume','Compare logical shape and flat output.',{instruction:'Select a voxel, predict its flat offset and value, then run.'}),
+    phase(1,'worked','worked','Predict the flat volume','Compare logical shape and flat output.',{instruction:'For coordinate (z=1, y=1, x=2), predict its flat offset and value, then run.'}),
     phase(2,'slice','skip-last-slice','Omit the final slice','Find its first sentinel in the flat buffer.',{instruction:'Change z < depth to z < depth - 1. Predict the first untouched offset and run.',after:['masterySlice'],anchor:'z < depth'}),
     phase(3,'noncubic','held-out-noncubic','Write an independent volume kernel','Check each value and both shapes.',{instruction:'Fill the blank kernel for the noncubic volume. Select covering grid/block triples; keep the supplied shape and input.'}),
     phase(3,'single','held-out-single-depth','Test a volume of depth one','Explain why extra z threads cannot write.',{instruction:'Write your own guarded flat mapping for the single-depth volume. Predict and run.'}),
   ],
   'mastery-scatter':[
-    phase(1,'worked','worked','Predict each bin','Compare bin values and total.',{instruction:'Select a bin to identify each contributor. Predict every sum including unused bins; run.'}),
+    phase(1,'worked','worked','Predict each bin','Compare bin values and total.',{instruction:'Use the destination array to find the contributors to bin 1. Predict every sum, including unused bins; run.'}),
     phase(2,'skip','skip-one-contribution','Omit a signed input','Check the first incorrect bin and total.',{instruction:'Change if i < n: to if i < n and i != 1:. Predict the affected bin and total.',after:['masterySkip'],anchor:'if i < n'}),
     phase(3,'mixed','held-out-mixed','Sum mixed signed inputs','Compare each bin, not just the total.',{instruction:'Fill the blank kernel using guarded atomic additions. Predict and run the mixed-sign case.'}),
     phase(3,'distinct','held-out-distinct','Check distinct destinations','Explain why unused bins remain zero.',{instruction:'Write the guarded atomic addition for the distinct destination case. Predict and run.'}),
@@ -194,13 +194,13 @@ export const guides = {
     phase(3,'held','held-out-129','Choose a width and write the map','Check the exact independent output and launch.',{instruction:'Choose WIDTH 32 or 64 for N=129, predict the covering grid and fill the blank map kernel.'}),
   ],
   'mastery-hierarchical-reduction':[
-    phase(1,'worked','worked','Predict both partials and the total','Check partials and out in Console.',{instruction:'Select a block, predict its partial and the total, then run the worked program.'}),
+    phase(1,'worked','worked','Predict both partials and the total','Check partials and out in Console.',{instruction:'Predict both block partials and their total, then run the worked program.'}),
     phase(2,'partial','first-partial-only','Combine only the first partial','The partials are unchanged; the total is incomplete.',{instruction:'In combine, change range(count) to range(1). Predict the final value, then run.',after:['masteryCombine'],anchor:'for j in range(count)'}),
     phase(3,'three','held-out-three-blocks','Write two kernels for three blocks','Check all three partials and the final value.',{instruction:'Fill block_sum and combine for nine values. Predict the partial block and sum before Run.'}),
     phase(3,'one','held-out-one','Write two kernels for one value','Explain why padding still permits every barrier.',{instruction:'Fill both kernels for the one-value input. Predict the three padding slots and final value.'}),
   ],
   'mastery-stable-compaction':[
-    phase(1,'worked','worked','Predict local and global ranks','Check local, totals, prefix and out.',{instruction:'Select a block and predict its local ranks, preceding total and kept positions; run.'}),
+    phase(1,'worked','worked','Predict local and global ranks','Check local, totals, prefix and out.',{instruction:'Predict the local ranks, preceding total and kept positions for the second block; run.'}),
     phase(2,'fixup','skip-later-blocks','Omit later-block fixup','Find the poisoned ranks and missing kept values.',{instruction:'In fixup only, change if i < n: to if i < n and block == 0:. Predict and run.',after:['masteryFixup'],anchor:'offset = 0'}),
     phase(3,'empty','held-out-empty-middle-block','Write stable compaction for an empty middle block','Check that later ranks include preceding totals.',{instruction:'Fill all three kernels. Predict the zero middle total, later prefix and retained input order.'}),
     phase(3,'discard','held-out-all-discarded','Write stable compaction when nothing is kept','Check all ranks and the untouched capacity buffer.',{instruction:'Fill all three kernels for all-zero flags. Predict the local ranks, totals, prefix and capacity buffer.'}),

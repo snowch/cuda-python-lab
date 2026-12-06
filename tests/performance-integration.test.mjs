@@ -197,14 +197,14 @@ test('Roofline prediction follows the open recurrence through guided add-zero an
  };
  await id('case').selectOption({label:f.label});await saved();
  assert.equal(await downloadSource(),f.program);
- await id('continue-to-prediction').tap();assert.equal(await page.locator(':focus').getAttribute('id'),'prediction');
+ await id('prediction').focus();assert.equal(await page.locator(':focus').getAttribute('id'),'prediction');
  await assertPrompt('original-prompt');
  await id('prediction').fill('With +1.0: [-17,15,31,63]');await saved();
  const originalId=await run('original-run',f.program,[-17,15,31,63],true);
  await id('task-line').tap();await edit(f.guided);
  assert.ok(await id('mastery-result-table').isHidden());assert.ok(await id('mastery-observed').isHidden());
  assert.equal(await downloadSource(),f.guided);
- await id('continue-to-prediction').tap();
+ await id('prediction').focus();
  await id('prediction').fill('With +0.0: [-32,0,16,48]');await saved();
  await assertPrompt('guided-prediction');
  const guidedId=await run('guided-run',f.guided,[-32,0,16,48],false);assert.notEqual(guidedId,originalId);
@@ -212,14 +212,14 @@ test('Roofline prediction follows the open recurrence through guided add-zero an
  assert.equal(await downloadSource(),f.program);
  assert.ok(await id('mastery-result-table').isHidden());assert.ok(await id('mastery-observed').isHidden());
  assert.equal(await id('prediction').inputValue(),'With +0.0: [-32,0,16,48]');
- await id('continue-to-prediction').tap();await assertPrompt('restored-prompt');
+ await id('prediction').focus();await assertPrompt('restored-prompt');
  await id('prediction').fill('Restored +1.0: [-17,15,31,63]');await saved();
  const restoredId=await run('restored-run',f.program,[-17,15,31,63],true);assert.notEqual(restoredId,guidedId);assert.notEqual(restoredId,originalId);
  await page.reload();await editor.waitFor();assert.equal(await id('prediction').inputValue(),'Restored +1.0: [-17,15,31,63]');
  assert.equal(await downloadSource(),f.program);
  for(const width of [320,390,820,1440])for(const theme of ['light','dark']){
   await page.setViewportSize({width,height:900});await page.emulateMedia({colorScheme:theme});
-  await id('continue-to-prediction').tap();await assertPrompt('restored-'+width+'-'+theme);
+  await id('prediction').focus();await assertPrompt('restored-'+width+'-'+theme);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  }
  const heldIndex=lesson.cases.findIndex(f=>f.challenge),held=lesson.cases[heldIndex];

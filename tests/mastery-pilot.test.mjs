@@ -44,38 +44,13 @@ test('Bounded admission, exact run identity and all mismatch fields',()=>{
 });
 function assertFlow(g,width){
   assert.equal(g.scrollWidth,width);
-  assert.ok(g.task.bottom<=g.continuation.top&&g.continuation.bottom<=g.prompt.top);
-  assert.ok(g.prompt.bottom<=g.prediction.top&&g.prediction.bottom<=g.source.top);
-  assert.ok(g.editorToRun>=0&&g.editorToRun<=44,JSON.stringify(g));
+  assert.equal(g.continuation,null);assert.ok(g.task.bottom<=g.source.top&&g.source.bottom<=g.prompt.top);
+  assert.ok(g.prompt.bottom<=g.prediction.top&&g.prediction.bottom<=g.run.top);
+  assert.ok(g.run.top-g.prediction.bottom<=220,JSON.stringify(g));
   assert.ok(g.run.bottom<=g.console.top);
 }
-test('Practice layout, coordinate selection, keyboard and touch at all viewports', {timeout:180000},async t=>{
-  const base=await serveBuild(t),browser=await launchChromium(t),records=[];
-  if(evidence)await mkdir(evidence,{recursive:true});
-  for(const width of widths)for(const theme of themes){
-    const page=await browser.newPage({viewport:{width,height:900},hasTouch:true,colorScheme:theme,reducedMotion:'reduce'});
-    const errors=[];page.on('pageerror',e=>errors.push(e.message));
-    for(const slug of (width===390||width===820?['first-value',matrix,vector]:[matrix,vector])){
-      await page.goto(base+'#lesson/'+slug);await page.locator('#source .cm-content').waitFor();
-      if(slug==='first-value'){assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);}
-      else{
-        const g=await measureCompactFlow(page);assertFlow(g,width);records.push({slug,width,theme,...g});
-        if(slug===matrix){
-          const cell=page.locator('#mastery-coordinates button').first();
-          await cell.tap();await cell.press('End');
-          assert.match(await page.locator('#mastery-coordinate').textContent(),/outside an axis/);
-          assert.equal(await page.locator('#mastery-coordinates button').last().getAttribute('aria-pressed'),'true');
-        }
-        await page.locator('#continue-to-prediction').tap();
-        assert.equal(await page.locator(':focus').getAttribute('id'),'prediction');
-      }
-      if(evidence&&slug===matrix){await page.locator('#mastery-model').evaluate(e=>e.scrollIntoView({block:'center'}));await page.screenshot({path:join(evidence,`${width}-${theme}-rectangular-model.jpg`),type:'jpeg',quality:68});}
-      if(evidence){await mkdir(evidence,{recursive:true});await page.locator('#run').evaluate(e=>e.scrollIntoView({block:'center'}));await page.screenshot({path:join(evidence,`${width}-${theme}-${slug}-flow.jpg`),type:'jpeg',quality:68});}
-    }
-    assert.deepEqual(errors,[]);await page.close();
-  }
-  await save('geometry.json',records);
-});
+// The canonical responsive lesson journey is covered in practice-review.test.mjs.
+
 test('Actual Chromium practice runs, independent edits, restore and export', {timeout:600000},async t=>{
   const base=await serveBuild(t),browser=await launchChromium(t),records=[],ids=new Set(),freshGeometry=[];
   for(const [slug,l] of Object.entries(masteryLessons).filter(([slug])=>[matrix,vector].includes(slug))){
@@ -104,7 +79,7 @@ test('Actual Chromium practice runs, independent edits, restore and export', {ti
         return response;
       };
       if(f.challenge){
-        assert.ok(await id('mastery-model').isHidden());assert.ok(await id('mastery-hint').isHidden());
+        assert.ok(await page.locator('.practice-relationship').isVisible());assert.ok(await id('mastery-hint').isHidden());
         await id('complete').check();await saved();assert.doesNotMatch(await id('mastery-verdict').textContent(),/passed/);
         await id('editor-tools').evaluate(e=>e.open=true);assert.equal(await download('download-source'),f.program);await id('editor-tools').evaluate(e=>e.open=false);
         const blank={...f.oracle,out:f.oracle.out.map(v=>Array.isArray(v)?v.map(()=>-9999):0)};

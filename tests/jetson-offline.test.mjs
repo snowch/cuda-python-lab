@@ -56,8 +56,8 @@ test('54 routes offline with per-case Jetson and distributed notes, completion a
    assert.equal(await id('prediction').inputValue(),'Independent note '+slug);assert.ok(await id('complete').isChecked());
    await id('architecture-model').getByRole('group',{name:'Model case'}).getByRole('button').first().tap();
    assert.equal(await id('prediction').inputValue(),'Worked note '+slug);
-   const model=id('architecture-model');await model.locator('input[type=text]').fill('My prediction');await model.getByRole('button',{name:'Next',exact:true}).tap();
-   assert.match(await model.locator(':scope > p[role="status"]').innerText(),/^Step 1 of /);
+   const model=id('architecture-model');assert.ok(await model.locator('[data-model-summary]').isVisible());
+   assert.ok(await model.locator('[data-model-summary]').isVisible());
   }
  }}finally{await context.setOffline(false);}
 });
@@ -71,8 +71,8 @@ test('Jetson and distributed reflow at 200% zoom-equivalent 720 CSS px, both the
    // CSS zoom applies a 200% scale and reflows layout; this is not native OS magnification.
    await page.evaluate(()=>document.documentElement.style.zoom='2');
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth));
-   const m=page.locator('#architecture-model');await m.locator('input[type=text]').fill('prediction');await m.getByRole('button',{name:'Next',exact:true}).click();
-   assert.match(await m.locator(':scope > p[role="status"]').innerText(),/^Step 1 of /);
+   const m=page.locator('#architecture-model');assert.ok(await m.locator('[data-model-summary]').isVisible());
+   assert.ok(await m.locator('[data-model-summary]').isVisible());
    await page.evaluate(()=>document.documentElement.style.zoom='');
   }
   await page.close();

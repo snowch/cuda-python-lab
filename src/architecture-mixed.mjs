@@ -9,7 +9,7 @@ export default {
   ],
   heading:'Predict input rounding and running totals',
   prereqs:[['precision','Floating-point addition'],['vector-add','One output per thread']],
-  model:'<p>Near one: predict 1 + 2⁻¹¹ added to −1 before and after rounding. Near 2048: predict 2049 − 2048. Try Odd halfway (2051), Running total and Small term; predict each addition before Next. All model values are calculated, not device FP16 execution.</p><div id="architecture-model"></div>',
+  model:'<p>Near one: predict 1 + 2⁻¹¹ added to −1 before and after rounding. Near 2048: predict 2049 − 2048. Try Odd halfway (2051), Running total and Small term; compare each addition in the complete calculation. All model values are calculated, not device FP16 execution.</p><div id="architecture-model"></div>',
   labels:{original:'Worked · original FP32','cpu-rounded':'Compare · CPU-rounded input',subtract:'Guided · subtract rounded pair','held-out':'Independent · five rounded pairs'},
   question:'Predict every FP32 sum after the supplied host rounding mode. Which input differences survive?',
   explain:'The actual kernel adds one FP32 pair per thread, not a multi-term reduction. On the CPU, FP16 conversion rounds inputs and widening makes FP32 arrays before transfer. The separate browser capability probe stopped at cuda.to_device: this runner rejects FP16 device arrays. No FP16 device storage, arithmetic or tensor-core operation is demonstrated. Exact binary fixture values allow exact comparisons; general numerical experiments need a justified tolerance and higher-precision reference.',

@@ -9,7 +9,7 @@ export default {
   ],
   heading:'Predict eligible and unused issue slots',
   prereqs:[['vector-add','Threads and blocks'],['grid-stride','Indexing'],['divergence','Warps and branches']],
-  model:'<p>One warp: predict unused slots before Next. Compare two warps and then the four-slot wait. Two warps do twice the work; compare unused issue opportunities, not equal-work runtime.</p><div id="architecture-model"></div>',
+  model:'<p>One warp: count unused issue slots. Compare two warps and then the four-slot wait. Two warps do twice the work; compare unused issue opportunities, not equal-work runtime.</p><div id="architecture-model"></div>',
   labels:{chain:'Worked · chain','tree':'Compare · tree',subtract:'Guided · subtract final term','held-out':'Independent · five outputs'},
   question:'Predict every output for these four groups of signed terms. Which additions depend on an earlier sum?',
   explain:'A chain has serial dependencies; a tree has two independent first sums. The compiler may reassociate expressions; inspect compiled PTX before claiming different instructions. The correct sum does not establish warp scheduling, memory latency or hardware speed.',

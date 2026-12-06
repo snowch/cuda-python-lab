@@ -1,6 +1,7 @@
+import {mountReviewModel} from './practice-review-model.mjs';
 // The staged calculations and fixture generators are read-only. Production adds
 // a fixed-host, bounded kernel grammar; it is not a general CUDA safety verifier.
-import {chapters,program,blankProgram,mountModel} from './architecture-model.mjs';
+import {chapters,program,blankProgram} from './architecture-model.mjs';
 
 import warp from './architecture-warp.mjs';
 import cache from './architecture-cache.mjs';
@@ -49,10 +50,6 @@ export function buildArchitectureCatalog(){
   return result;
 }
 export function mountArchitectureModel(slug,root){
-  mountModel(root,architectureContent[slug].lab);
-  // The accepted model owns its step controls; tag groups for the existing
-  // course style without replacing the model or its state/logic.
-  for(const button of root.querySelectorAll('button'))button.classList.add('button');
-  root.querySelector('[aria-label="Model case"]').classList.add('architecture-model-choices');
-  root.querySelector('[aria-label="Model steps"]').classList.add('architecture-model-steps');
+  const lab=architectureContent[slug].lab;
+  mountReviewModel(root,chapters[lab],{slug});
 }

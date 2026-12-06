@@ -149,59 +149,16 @@ test('Cooperative admission bounds, intermediate arrays, named diagnostic and ex
  await save('admission-rejections.json',rejected);
 });
 function assertFlow(g,width){
- assert.equal(g.scrollWidth,width);assert.ok(g.task.bottom<=g.continuation.top&&g.continuation.bottom<=g.prompt.top);
- assert.ok(g.prompt.bottom<=g.prediction.top&&g.prediction.bottom<=g.source.top);
- assert.ok(g.editorToRun>=0&&g.editorToRun<=44,JSON.stringify(g));assert.ok(g.run.bottom<=g.console.top);
+ assert.equal(g.scrollWidth,width);assert.equal(g.continuation,null);assert.ok(g.task.bottom<=g.source.top&&g.source.bottom<=g.prompt.top);
+ assert.ok(g.prompt.bottom<=g.prediction.top&&g.prediction.bottom<=g.run.top);
+ assert.ok(g.run.top-g.prediction.bottom<=220,JSON.stringify(g));assert.ok(g.run.bottom<=g.console.top);
 }
 const ready=page=>page.getByRole('textbox',{name:'Python program source'}).waitFor();
 const firstLesson=async(page,base)=>{await page.goto(base+'#lesson/first-value');await page.getByRole('heading',{name:'Write your first GPU value',exact:true}).waitFor();await ready(page);};
 const saved=page=>page.locator('#work-status').filter({hasText:'Learner work saved'}).waitFor();
 async function choose(page,slug){const f=masteryLessons[slug];await page.locator('#course-nav > summary').click();const link=page.locator('#part-programming-contents-jump');await link.waitFor({state:'visible'});await link.focus();await page.keyboard.press('Enter');await page.waitForFunction(()=>document.activeElement?.id==='contents-part-programming-title');await page.locator('#contents-mastery a[href="#lesson/'+slug+'"]').click();await page.getByRole('heading',{name:f.title,exact:true}).waitFor();await ready(page);}
 
-test('Contents gives direct touch and keyboard access to all seven active labs, and models retain compact flow', {timeout:180000}, async t=>{
- const base=await serveBuild(t),browser=await launchChromium(t),geometry=[],nav=[];
- for(const width of widths)for(const theme of themes){
-   const page=await browser.newPage({viewport:{width,height:900},hasTouch:true,colorScheme:theme,reducedMotion:'reduce'}),id=n=>page.locator('#'+n),errors=[];
-   page.on('pageerror',e=>errors.push(e.message));
-   await page.goto(base+'#course');await id('part-programming-outline-jump').waitFor();
-   await capture(page,`${width}-${theme}-outline-jump`,'#part-programming-outline-jump');
-   await id('part-programming-outline-jump').tap();
-   assert.equal(await page.locator('.course-module').filter({has:page.getByRole('heading',{name:'Mastery labs',exact:true})}).locator('[data-progress-lesson]').count(),7);
-   await capture(page,`${width}-${theme}-outline-mastery`,'.course-module:has(h3:text-is("Mastery labs")) h3');
-   await firstLesson(page,base);
-   if([390,820].includes(width))await capture(page,`${width}-${theme}-first-value`,'#run');
-   for(const slug of masteryModule.lessons){
-     await firstLesson(page,base);
-     await page.locator('#course-nav > summary').tap();
-     const jump=id('part-programming-contents-jump');
-     await jump.waitFor({state:'visible'});
-     assert.match(await jump.innerText(),/25 lessons/);
-     await jump.focus();await page.keyboard.press('Enter');
-     await page.waitForFunction(()=>document.activeElement?.id==='contents-part-programming-title');
-     assert.equal(await id('contents-mastery').locator('.lesson-link').count(),7);
-     if(slug===masteryModule.lessons[0])await capture(page,`${width}-${theme}-contents-mastery`,'#contents-mastery-title');
-     const link=id('contents-mastery').locator('a[href="#lesson/'+slug+'"]');
-     await link.tap();await ready(page);
-     await page.getByRole('heading',{name:masteryLessons[slug].title,exact:true}).waitFor();
-     assert.equal(await id('course-contents').isHidden(),true);
-     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
-     nav.push({width,theme,slug,release:await page.locator('meta[name="gpu-release"]').getAttribute('content')});
-     if(!routes.includes(slug))continue;
-     assert.match(await page.locator('.lesson-context').innerText(),/Ordinary block barriers|ordinary block barrier/);
-     const g=await measureCompactFlow(page);assertFlow(g,width);geometry.push({slug,width,theme,...g});
-     const cells=id('mastery-coordinates').locator('button'),before=await id('source').innerText();
-     await cells.first().tap();await cells.first().press('End');
-     assert.equal(await cells.last().getAttribute('aria-pressed'),'true');
-     assert.equal(await id('source').innerText(),before);
-     assert.match(await id('mastery-coordinate').innerText(),slug===reduction?/padding zero.*writes 6/:/preceding total 2.*global prefix \[3, 4, 4\]/);
-     await capture(page,`${width}-${theme}-${slug}-model`,'#mastery-model');
-     await id('continue-to-prediction').tap();assert.equal(await page.locator(':focus').getAttribute('id'),'prediction');
-     await capture(page,`${width}-${theme}-${slug}-flow`,'#run');
-   }
-   assert.deepEqual(errors,[]);await page.close();
- }
- await save('geometry.json',geometry);await save('navigation.json',nav);
-});
+// The canonical responsive lesson journey is covered in practice-review.test.mjs.
 
 test('Every accepted cooperative case and independent blank, wrong and correct source executes in GPGPU-Sim', {timeout:180000},async t=>{
  const base=await serveBuild(t),browser=await launchChromium(t),records=[],freshGeometry=[],ids=new Set();
@@ -234,7 +191,7 @@ test('Every accepted cooperative case and independent blank, wrong and correct s
        }catch(e){await save('first-failure.json',{slug,case:f.id,label,source,error:String(e),stored:await page.evaluate(()=>localStorage.getItem('cuda-python-lab-v1')).catch(()=>null),output:await id('run-output').innerText().catch(()=>null)});await capture(page,'first-failure','#run-output').catch(()=>{});throw e;}
      };
      if(f.challenge){
-       assert.equal(await id('mastery-model').isHidden(),true);assert.equal(await id('mastery-hint').isHidden(),true);
+       assert.ok(await page.locator('.practice-relationship').isVisible());assert.equal(await id('mastery-hint').isHidden(),true);
        await id('complete').check();await saved(page);assert.doesNotMatch(await id('mastery-verdict').innerText(),/passed/);
        await capture(page,slug+'--'+f.id+'--blank','#source');
        await run('blank',f.program,blankFields(slug,f),false);

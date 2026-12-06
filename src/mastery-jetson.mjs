@@ -1,4 +1,5 @@
-import {chapters,routes,mountModel} from './jetson-model.mjs';
+import {mountReviewModel} from './practice-review-model.mjs';
+import {chapters,routes} from './jetson-model.mjs';
 import memory from './jetson-memory.mjs';
 import power from './jetson-power.mjs';
 import inference from './jetson-inference.mjs';
@@ -22,20 +23,6 @@ export function buildJetsonCatalog(){
   }));
 }
 export function mountJetsonModel(slug,root){
-  mountModel(root,jetsonContent[slug].lab);
-  const [title,prereqs,intro,heading,provenance,assumptions,domain]=[...root.children];
-  title.remove();prereqs.remove();heading.remove();
-  assumptions.textContent='Assumptions and units';
-  provenance.textContent='Hypothetical inputs; calculated / CPU reference only, not device measurements.';
-  for(const b of root.querySelectorAll('button'))b.classList.add('button');
-  root.querySelector('[aria-label="Model case"]').classList.add('architecture-model-choices');
-  root.querySelector('[aria-label="Model steps"]').classList.add('architecture-model-steps');
-  const answer=root.querySelector('input[type="text"]');
-  const scope=root.ownerDocument.createElement("p");
-  scope.id="jetson-answer-scope";scope.className="editor-note";
-  scope.textContent="Model answers reset when you change cases or reload. Save your explanation in the notes below.";
-  answer.setAttribute("aria-describedby",scope.id);answer.closest("label").after(scope);
-  const choices=root.querySelector('[aria-label="Model case"]');
-  root.insertBefore(choices,assumptions);
-  root.classList.add('jetson-model');
+  const lab=jetsonContent[slug].lab;
+  mountReviewModel(root,chapters[lab],{slug,extraLink:["Native Jetson verification kit (not executed)","https://github.com/snowch/cuda-python-lab/tree/ba8c2e081fd2790e606d885daef8c1a0cb65bcde/docs/research/jetson-toolkit"]});
 }

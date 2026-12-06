@@ -1,7 +1,7 @@
 import {guides, variant} from './guided-experiments.mjs';
 import {splitProgram} from './host-program.mjs';
 
-export const guidedMarkup = (optionalChoices = "", compactExperiment = false) => {
+export const guidedMarkup = (optionalChoices = "", compactExperiment = false, practice = false) => {
   const task = `
   <p id="task-action"></p><p id="task-evidence"></p>
   <div class="actions">
@@ -9,7 +9,7 @@ export const guidedMarkup = (optionalChoices = "", compactExperiment = false) =>
     ${optionalChoices ? "" : '<a href="#console-title" id="task-console">Go to Console</a>'}
   </div>
   `;
-  return `${optionalChoices ? "" : task}
+  return `${optionalChoices ? (practice && compactExperiment ? task : "") : task}
   <details class="work-help" id="program-options"><summary id="program-options-title">About the starting program</summary>
     ${optionalChoices || '<p id="case-note">Choosing a task opens its case and saved Python. Cases share kernel edits and keep separate host code and predictions.</p>'}
     ${optionalChoices && !compactExperiment ? task : ""}
@@ -20,7 +20,7 @@ export const guidedMarkup = (optionalChoices = "", compactExperiment = false) =>
     </div>
   </details>
   <p id="setup-feedback" role="status" hidden></p>
-  ${compactExperiment ? task : ""}`;
+  ${compactExperiment && !practice ? task : ""}`;
 };
 
 // Older undo slots contained only the visible text. A markerless legacy slot
@@ -56,7 +56,7 @@ function matches(view, target) {
   return view.source === target.program && sameOwnership(view,target);
 }
 
-export function mountGuide({slug, lesson, work, find, snapshot, selectCase, replace, reveal, active, readingTask, inline = false, choicesLabel, undoOnly = false, compactExperiment = false}) {
+export function mountGuide({slug, lesson, work, find, snapshot, selectCase, replace, reveal, active, readingTask, inline = false, choicesLabel, undoOnly = false, compactExperiment = false, practice = false}) {
   const tasks = undoOnly ? [] : guides[slug], select = find('guided-task');
   if(!undoOnly)select.add(new Option('Free exploration','explore'));
   for (const t of tasks) {
@@ -76,7 +76,7 @@ export function mountGuide({slug, lesson, work, find, snapshot, selectCase, repl
     start = task && variant(view.starter,task.before);
     end = task && (task.returnsStarter ? view.starter : variant(start,task.after));
     find('task-action').hidden=undoOnly;
-    find('task-line').hidden=undoOnly || (compactExperiment && !task);
+    find('task-line').hidden=undoOnly || (compactExperiment && !task) || (practice && !task?.anchor);
     find('task-action').textContent = undoOnly ? '' : task ? task.instruction ?? lesson.exercise[task.step - 1]
       : compactExperiment ? 'Follow the experiment above for the selected case. Predict, edit if requested, then run.'
       : 'Edit and run freely. Switching cases keeps your kernel and opens that case’s host draft.';
@@ -93,6 +93,7 @@ export function mountGuide({slug, lesson, work, find, snapshot, selectCase, repl
   }
   function forCase(preferred) {
     const {fixture} = snapshot();
+    if(practice)for(const option of select.options)option.hidden=option.value!=='explore'&&!tasks.some(t=>t.id===option.value&&t.fixture===fixture.id);
     const first = tasks.find(t=>t.fixture === fixture.id);
     selectTask(preferred === 'explore' || tasks.some(t=>t.id===preferred && t.fixture===fixture.id) ? preferred : first?.id);
   }
@@ -118,6 +119,7 @@ export function mountGuide({slug, lesson, work, find, snapshot, selectCase, repl
     undo.hidden = !savedUndo || matches(v,savedUndo);
     undo.disabled = blocked;
     if(undoOnly)find('program-options').hidden=undo.hidden;
+    else if(practice)find('program-options').hidden=prepare.hidden&&undo.hidden&&tasks.filter(t=>t.fixture===v.fixture.id).length<=1;
     find('program-options-title').textContent = !prepare.hidden && !undo.hidden ? 'Prepare starting program or undo'
       : !prepare.hidden ? 'Prepare starting program' : !undo.hidden ? 'Review undo preparation'
       : (undoOnly ? 'Review undo preparation' : choicesLabel) ?? (inline ? 'Starting program options' : 'About the starting program');

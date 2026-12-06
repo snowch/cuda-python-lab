@@ -1,6 +1,7 @@
+import {mountReviewModel} from './practice-review-model.mjs';
 import {inferenceContent,isInference,isInferenceCalculated,inferenceScenarios,admitInference,compareInference,mountInferenceModel} from './mastery-inference.mjs';
 import {advancedContent,isAdvanced,isAdvancedCalculated,advancedScenarios,admitAdvanced,compareAdvanced,mountAdvancedModel} from './mastery-advanced.mjs';
-import {chapters,cases,capability,program,blankProgram,expected,mountModel,close} from './ai-model.mjs';
+import {chapters,cases,capability,program,blankProgram,expected,close} from './ai-model.mjs';
 import mma from './ai-mma.mjs';
 import gemm from './ai-gemm.mjs';
 import attention from './ai-attention.mjs';
@@ -87,56 +88,9 @@ export function buildAICatalog(){
  }));
 }
 export function aiScenarios(slug){return isInference(slug)?inferenceScenarios(slug):isAdvanced(slug)?advancedScenarios(slug):chapters[aiContent[slug].lab].scenarios;}
-function decorate(root){
- for(const b of root.querySelectorAll('button'))b.classList.add('button');
- root.querySelector('[aria-label="Model case"]').classList.add('architecture-model-choices');
- root.querySelector('[aria-label="Model steps"]').classList.add('architecture-model-steps');
-}
-// Render nested KV output arrays as explicitly labelled matrices using original
-// scenario data, not parsing flattened strings or altering staged calculations.
-function labelKV(root,slug){
- const table=root.querySelector('table[data-model-summary]'),body=table.tBodies[0];
- const render=()=>{
-  const i=[...root.querySelectorAll('[aria-label="Model case"] button')].findIndex(b=>b.getAttribute('aria-pressed')==='true');
-  const step=Number(root.querySelector(':scope > p[role="status"]').textContent.match(/^Step (\d+)/)?.[1]);
-  if(i<0||!step)return;
-  const data=aiScenarios(slug)[i].rows()[step-1],groups=data['KV head per query'];
-  for(const tr of body.rows){
-   const name=tr.cells[0].textContent,values=data[name];
-   if(!['Calculated output (Q-head order)','Independent causal recomputation'].includes(name)||!Array.isArray(values)||!Array.isArray(values[0]))continue;
-   const doc=root.ownerDocument,td=tr.cells[1],inner=doc.createElement('div');
-   inner.className='ai-head-table';inner.setAttribute('role','group');inner.setAttribute('aria-label',name+' by query head');
-   values.forEach((row,h)=>{
-     const r=doc.createElement('div');r.className='ai-head-row';r.dataset.qHead=String(h);
-     const label=doc.createElement('strong');const f=chapters['kv-cache'].fixtures[i];const group=name==='Independent causal recomputation'?Math.floor(h/(f.qHeads/f.kvHeads)):groups[h];label.textContent='Q'+h+' / KV'+group;r.append(label);
-     const components=doc.createElement('div');components.className='ai-components';
-     row.forEach((v,j)=>{const c=doc.createElement('span');c.textContent='C'+j+': '+String(Number(v.toFixed(6)));c.dataset.component=String(j);c.title=String(v);components.append(c);});
-     r.append(components);inner.append(r);
-   });
-   const heading=doc.createElement('strong');heading.className='ai-matrix-heading';heading.textContent=name;
-   td.colSpan=2;td.replaceChildren(heading,inner);tr.cells[0].remove();tr.classList.add('ai-matrix-row');
-  }
- };
- const observer=new MutationObserver(render);observer.observe(body,{childList:true});
- render();
-}
 export function mountAIModel(slug,root){
  if(isInference(slug))return mountInferenceModel(slug,root);
  if(isAdvanced(slug))return mountAdvancedModel(slug,root);
- const s=aiContent[slug];mountModel(root,s.lab);decorate(root);
- if(slug==='mastery-kv-cache')labelKV(root,slug);
- if(['mastery-attention','mastery-kv-cache'].includes(slug)){
-   const input=root.querySelector('input[type="text"]'),scope=root.ownerDocument.createElement('p');
-   scope.id='ai-model-answer-scope';
-   scope.textContent='This calculated model answer resets on case selection or reload. Your separate program prediction is saved with its starter case.';
-   input.setAttribute('aria-describedby',scope.id);input.parentElement.after(scope);
- }
- const buttons=[...root.querySelectorAll('[aria-label="Model case"] button')];
- if(!isAICalculated(slug)){
-   for(const b of buttons)if(b.textContent==='Held out'){b.hidden=true;b.inert=true;b.disabled=true;}
- }
- return fixture=>{
-   const wanted=s.modelCase?.[fixture.id];
-   if(wanted)buttons.find(b=>b.textContent===wanted)?.click();
- };
+ const s=aiContent[slug],c=chapters[s.lab];
+ mountReviewModel(root,isAICalculated(slug)?c:{...c,scenarios:c.scenarios.filter(sc=>sc.label!=='Held out')},{slug,source:isAICalculated(slug)?(_scenario,i)=>i===0?program({...c.fixtures[0],lab:s.lab}):i===c.scenarios.length-1?blankProgram({...c.fixtures.at(-1),lab:s.lab}):null:undefined});
 }

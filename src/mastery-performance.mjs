@@ -1,4 +1,5 @@
-import {chapters,program,blankProgram,mountModel} from './performance-model.mjs';
+import {mountReviewModel} from './practice-review-model.mjs';
+import {chapters,program,blankProgram} from './performance-model.mjs';
 import registers from './performance-registers.mjs';
 import primitives from './performance-primitives.mjs';
 import streams from './performance-streams.mjs';
@@ -63,8 +64,6 @@ export function buildPerformanceCatalog(){
  return result;
 }
 export function mountPerformanceModel(slug,root){
- mountModel(root,performanceContent[slug].lab);
- for(const b of root.querySelectorAll('button'))b.classList.add('button');
- root.querySelector('[aria-label="Model case"]').classList.add('architecture-model-choices');
- root.querySelector('[aria-label="Model steps"]').classList.add('architecture-model-steps');
+  const lab=performanceContent[slug].lab;
+  mountReviewModel(root,chapters[lab],{slug});
 }
