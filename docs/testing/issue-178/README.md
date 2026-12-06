@@ -98,3 +98,7 @@ No runner, program, prediction, notebook or diagram geometry is changed.
 The [Lesson 2 sentence-by-sentence review](lesson-2-wording-review.md) records
 new findings on the merged pilot, actual comparison outputs and proposed
 corrections. The proposed changes are not part of the earlier implementation.
+
+The [Chapter 1 content-quality review](chapter-1-content-review.md) extends
+that audit to Lessons 1–3 and the optional compiler lab; it records actual
+results and prioritised proposed corrections without implementing them.
