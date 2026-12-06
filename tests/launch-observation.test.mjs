@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {normalizeDimensions,launchRecord,snapshotLaunches,validateLaunchReport,bindLaunchReport,observationState} from '../src/launch-observation.mjs';
 import {openDevice} from '../dist/gpgpu-device.mjs';
-import {launchChromium,serveBuild} from './browser-support.mjs';
+import {launchChromium,serveBuild,reviewMapperConfiguration} from './browser-support.mjs';
 import {readFile} from 'node:fs/promises';
 
 test('dimensions, schema, safe counts, identity, snapshots and terminal states',()=>{
@@ -79,6 +79,7 @@ test('real tiny functional runs and exact source/case/run identity, including cu
   assert.equal(await get('debug-expected').innerText(),'[11,22,33]');
   assert.equal(await get('debug-actual').innerText(),'[11,22,33]');
   for(const [label,block,stdout] of [['1 × 4',4,'out = [11.0, 22.0, 33.0]'],['1 × 2',2,'out = [11.0, 22.0, 0.0]']]){
+    await reviewMapperConfiguration(page);
     await get('map-small-launch').getByRole('button',{name:label,exact:true}).tap();await get('map-apply').click();
     await get('observed-launch-status').filter({hasText:'different Python'}).waitFor();
     assert.equal(await get('observed-launch-list').isVisible(),false);
@@ -90,6 +91,7 @@ test('real tiny functional runs and exact source/case/run identity, including cu
   await get('map-array').locator('[data-index="2"]').tap();
   assert.match(await get('map-code').locator('.current-line').innerText(),/kernel\[1, 2\]/);
   assert.match(await get('debug-coverage').innerText(),/no launched owner for out\[2\]/);
+  await reviewMapperConfiguration(page);
   await get('map-small-launch').getByRole('button',{name:'2 × 2',exact:true}).click();await get('map-apply').click();
   await execute([launchRecord(1,'kernel',2,2)],'out = [11.0, 22.0, 33.0]',starter);
   assert.match(await get('debug-status').innerText(),/All printed values match/);
@@ -107,6 +109,7 @@ test('real tiny functional runs and exact source/case/run identity, including cu
   await edit(starter);await execute([launchRecord(1,'kernel',2,2)],'out = [11.0, 22.0, 33.0]',starter);
   assert.match(await get('debug-status').innerText(),/All printed values match/);
   assert.equal(await get('prediction').inputValue(),'1 × 1: only index zero gets a writer.');
+  await reviewMapperConfiguration(page);
   await get('map-small-launch').getByRole('button',{name:'1 × 2',exact:true}).click();await get('map-apply').click();
   // Same sum of zero can hide a missing write. The marker exposes it.
   await get('map-diagnostic').locator('summary').click();
@@ -122,6 +125,7 @@ test('real tiny functional runs and exact source/case/run identity, including cu
   await execute([launchRecord(1,'kernel',1,2)],'out = [11.0, 22.0, -1.0]',marker);
   assert.match(await get('map-observed').innerText(),/unchanged initial value differs/);
   assert.match(await get('debug-status').innerText(),/First disagreement: out\[2\] = -1, expected 0/);
+  await reviewMapperConfiguration(page);
   await get('map-small-launch').getByRole('button',{name:'2 × 2',exact:true}).click();await get('map-apply').click();
   await execute([launchRecord(1,'kernel',2,2)],'out = [11.0, 22.0, 0.0]',marker.replace('kernel[1, 2]','kernel[2, 2]'));
   const custom=starter.replaceAll(/\bkernel\b/g,'add_values').replace(/(    add_values\[2, 2\][^\n]*)/,'$1\n'+starter.match(/    kernel\[2, 2\][^\n]*/)[0].replace('kernel[2, 2]','add_values[1, 4]'));

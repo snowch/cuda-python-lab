@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFile} from 'node:fs/promises';
 import {firstValuePrograms,firstValueStep,firstValueStages} from '../src/first-value-model.mjs';
+import {coreStages} from '../src/first-value-trace.mjs';
 import {lessons} from '../src/course.mjs';
 import {standaloneProgram} from '../src/host-program.mjs';
 import {launchChromium,reviewPreparation,serveBuild} from './browser-support.mjs';
@@ -45,13 +46,13 @@ test('the phone walkthrough follows the complete starter without jumping or alte
     el.nextElementSibling?.classList.contains('worked-body')),true);
   assert.equal(await source.textContent(),starter.trimEnd());
   assert.ok(await source.locator('.tok-keyword').count()>0);
-  assert.equal(await source.locator('.current-line').count(),0);
-  assert.equal(await page.locator('#worked-architecture .value:visible').count(),0);
+  assert.equal(await source.locator('.current-line').count(),1);
+  assert.equal(await page.locator('#worked-architecture .value:visible').count(),1);
   const phone = page.locator('.diagram-phone');
   const wide = page.locator('.diagram-wide');
   assert.equal(await phone.isVisible(),true);
   assert.equal(await wide.isVisible(),false);
-  assert.equal(await phone.locator('.activity, .instructions').count(),0);
+  assert.equal(await phone.locator('.activity, .instructions').count(),1);
   assert.match(await page.locator('.lesson-explanation').innerText(),/Compiling and loading make the instructions available\. The launch submits the work\./);
   assert.equal(await page.locator('.first-value-compare').getAttribute('aria-labelledby'),'expected-third-experiment');
   assert.match(await page.locator('.first-value-check').innerText(),/In the third experiment/);
@@ -63,16 +64,16 @@ test('the phone walkthrough follows the complete starter without jumping or alte
   const y=await page.evaluate(()=>scrollY);
   const geometry=async()=>page.locator('#worked-architecture').evaluate(e=>e.getBoundingClientRect().top+scrollY);
   const diagramTop=await geometry();
-  for(let step=1;step<firstValueStages.length;step++){
+  for(let step=1;step<coreStages.length;step++){
     await next.press('Enter');
     assert.equal(await page.evaluate(()=>scrollY),y);
     assert.ok(Math.abs(await geometry()-diagramTop)<=1);
-    assert.equal(await page.locator('#worked-stage').textContent(),firstValueStages[step].title);
-    assert.deepEqual(new Set(await source.locator('.current-line').allTextContents()),new Set(firstValueStages[step].lines));
-    assert.match(await page.locator('#worked-announcement').textContent(),new RegExp('Step '+(step+1)+' / 11'));
+    assert.equal(await page.locator('#worked-stage').textContent(),coreStages[step].title);
+    assert.deepEqual(new Set(await source.locator('.current-line').allTextContents()),new Set(coreStages[step].lines));
+    assert.match(await page.locator('#worked-announcement').textContent(),new RegExp('Step '+(step+1)+' / 8'));
     const explanation = page.locator('.worked-explanation[aria-hidden=false]');
     assert.equal(await explanation.count(),1);
-    if(step===7) {
+    if(step===4) {
       const text = await explanation.textContent();
       assert.match(text,/first 1 gives the number of blocks.*second 1 gives the number of threads per block.*out, the device array/s);
     }
@@ -117,26 +118,27 @@ test('the phone walkthrough follows the complete starter without jumping or alte
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
 });
 
-test('portrait lessons present one task and prediction before the full-width editor',async t=>{
+test('portrait lessons keep one task and prediction with the full-width editor',async t=>{
   const url=await serveBuild(t),browser=await launchChromium(t);
   const page=await browser.newPage({viewport:{width:820,height:1180}});
   for(const slug of ['first-value','vector-add','softmax']){
     await page.goto(url+'#lesson/'+slug);
     await page.locator('.cm-content').waitFor();
-    const task=page.locator(slug==='first-value'?'.first-value-exercises li:first-child':slug==='vector-add'?'#map-inputs ol:not([hidden]) li:first-child':'#task-action'),question=page.locator('#prediction-prompt');
+    const task=page.locator(slug==='first-value'?'.first-value-exercises li:first-child':slug==='vector-add'?'#map-inputs > p:first-of-type':'#task-action'),question=page.locator('#prediction-prompt');
     assert.equal(await page.getByText(await task.innerText(),{exact:true}).count(),1);
     assert.equal(await page.getByText(await question.innerText(),{exact:true}).count(),1);
     const flow=await page.evaluate(()=>{
       const pos=id=>document.querySelector(id).getBoundingClientRect().top;
       return {
         model:document.querySelector('.value-trace, #worked-python')?pos('.value-trace, #worked-python'):null,
-        task:pos(document.querySelector('#map-inputs')?'#map-inputs ol:not([hidden]) li:first-child':'#task-action'),prediction:pos('#prediction'),code:pos('#source'),console:pos('#console-title'),
+        task:pos(document.querySelector('#map-inputs')?'#map-inputs > p:first-of-type':'#task-action'),prediction:pos('#prediction'),code:pos('#source'),console:pos('#console-title'),
         codeWidth:document.querySelector('.cm-scroller').clientWidth,
         lessonWidth:document.querySelector('.lab-layout').clientWidth
       };
     });
     if(slug!=='softmax')assert.ok(flow.model<flow.task);
-    assert.ok(flow.task<flow.prediction && flow.prediction<flow.code && flow.code<flow.console);
+    if(slug==='vector-add')assert.ok(flow.task<flow.code && flow.code<flow.prediction && flow.prediction<flow.console);
+    else assert.ok(flow.task<flow.prediction && flow.prediction<flow.code && flow.code<flow.console);
     assert.ok(flow.codeWidth>=flow.lessonWidth*.95);
     if (slug==='first-value') await page.locator('#prediction').focus();
     else await page.locator('#compare-prediction').press('Enter');

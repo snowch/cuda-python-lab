@@ -7,7 +7,7 @@ import {lessons} from '../src/course.mjs';
 import {makeNotebook} from '../src/notebook.mjs';
 import {splitProgram, standaloneProgram} from '../src/host-program.mjs';
 import {strideObservation, stridePrograms, visitsForLaunch} from '../src/grid-stride-model.mjs';
-import {launchChromium,reviewPreparation,serveBuild} from './browser-support.mjs';
+import {launchChromium,reviewPreparation,serveBuild,reviewStrideConfiguration} from './browser-support.mjs';
 
 const kernel=await readFile(new URL('../src/kernels/grid-stride.py',import.meta.url),'utf8');
 const fixtures=lessons['grid-stride'].cases;
@@ -30,7 +30,7 @@ function assertNotebookExport(book, f, source, metadata) {
   const prediction=intro.split('**Predict the output of your exported program.** ')[1].split('\n\n')[0];
   if(metadata){
     assert.ok(prediction.startsWith(`With ${metadata.n} elements, ${metadata.blocks} blocks × ${metadata.width} threads and stride ${metadata.stride}`));
-    assert.ok(prediction.includes(`out[${metadata.n===7?6:7}]`));
+    assert.ok(prediction.includes(`out[${metadata.n===7?6:metadata.n===9?3:7}]`));
     if(metadata.launch.startsWith('count_visits')){
       assert.match(prediction,/visit counter print.*Which threads reach/);
       assert.match(intro,/output starts at zero.*cuda\.atomic\.add.*separate run of the counting kernel/);
@@ -128,13 +128,14 @@ test('a simulator array comparison cannot hide a repeated visit or certify anoth
 
 test('the visit map, preview, shared kernel, prediction and undo agree with the open editor',async t=>{
   const url=await serveBuild(t),browser=await launchChromium(t),page=await browser.newPage({viewport:{width:320,height:844}});
-  await page.goto(url+'#lesson/grid-stride');
+  await page.goto(url+'#lesson/grid-stride');await reviewStrideConfiguration(page,true);
   const id=name=>page.locator('#'+name), editor=page.getByRole('textbox',{name:'Python program source'});
   await id('stride-context').filter({hasText:/16 threads|2 blocks × 8/}).waitFor();
   const note='With the original launch, thread 3 visits indices 3 and 19.';
   await id('prediction').fill(note);
   const saved=()=>id('work-status').filter({hasText:'Learner work saved'}).waitFor();
   await saved();
+  await id('stride-blocks').locator('[data-index="3"]').press('Enter');
   await page.getByRole('button',{name:'Next visit'}).press('Enter');
   await page.getByRole('button',{name:'Next visit'}).press('Enter');
   assert.match(await id('stride-guard').innerText(),/19 < 35 is true.*40/);
@@ -186,10 +187,12 @@ test('the visit map, preview, shared kernel, prediction and undo agree with the 
   await id('prediction-prompt').filter({hasText:'visit counter'}).waitFor();
   assert.equal(await id('guided-task').inputValue(),'explore');
   assert.equal(await id('prediction-label').textContent(),'Your prediction');
-  assert.match(await id('stride-counter-note').textContent(),/starts at zero.*atomic increment counts every addition/);
+  assert.match(await id('stride-counter-note').textContent(),/zero-filled counters.*atomic increment.*without losing additions/);
+  if(!await id('stride-diagnose').evaluate(el=>el.open))await id('stride-diagnose').locator('summary').click();
   assert.equal(await id('stride-counter-note').isVisible(),true);
   assert.match(await id('stride-code').innerText(),/cuda.atomic.add\(out, i, 1\)/);
   assert.doesNotMatch(await id('stride-code').innerText(),/out\[i\] = values/);
+  await id('stride-blocks').locator('[data-index="3"]').press('Enter');
   assert.match(await id('stride-code').locator('.current-line').first().innerText(),/first = cuda.grid/);
 
   await saved();
@@ -202,6 +205,7 @@ test('the visit map, preview, shared kernel, prediction and undo agree with the 
   await id('case').selectOption('2');
   await id('stride-context').filter({hasText:/7 elements/}).waitFor();
   assert.match(await id('stride-counts').textContent(),/7 enter the loop · 9 skip it/);
+  await id('stride-blocks').locator('[data-index="7"]').press('Enter');
   assert.match(await id('stride-guard').textContent(),/7 < 7 is false/);
   assert.equal(await id('prediction').inputValue(),'');
   await id('prediction').fill('Nine threads skip the loop.');
@@ -214,7 +218,7 @@ test('the visit map, preview, shared kernel, prediction and undo agree with the 
   await page.keyboard.insertText(starter+'# A custom edit\n');
   await id('stride-unavailable').waitFor();
   await saved();
-  await page.reload();
+  await page.reload();await reviewStrideConfiguration(page);
   await id('stride-unavailable').waitFor();
   assert.equal(await id('prediction').inputValue(),note);
   assert.equal(await id('stride-body').isVisible(),false);
@@ -302,7 +306,7 @@ test('actual grid-stride notebook downloads follow the applied program and its s
       });
       await shot(label,id('console-title'));
     }
-    await page.goto(url+'#lesson/grid-stride');
+    await page.goto(url+'#lesson/grid-stride');await reviewStrideConfiguration(page,true);
     await id('stride-context').filter({hasText:'stride 16.'}).waitFor();
     assert.equal(await id('case').inputValue(),'0');
     const note='Predict the output at index 7 before running.';
@@ -358,7 +362,7 @@ test('short grid-stride task predicts an in-range visit, persists case switching
   const evidence=process.env.CUDA118_SHORT_EVIDENCE;
   if(evidence)await mkdir(evidence,{recursive:true});
   await page.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
-  await page.goto(url+'#lesson/grid-stride');
+  await page.goto(url+'#lesson/grid-stride');await reviewStrideConfiguration(page,true);
   const saved=()=>id('work-status').filter({hasText:'Learner work saved'}).waitFor();
   async function shot(name,loc){
     if(!evidence)return;
@@ -366,15 +370,16 @@ test('short grid-stride task predicts an in-range visit, persists case switching
     await page.screenshot({path:join(evidence,name+'.jpg'),type:'jpeg',quality:82});
   }
   async function task(short){
+    if(!await id('stride-diagnose').evaluate(el=>el.open))await id('stride-diagnose').locator('summary').click();
     const yes=short?'short':'full',no=short?'full':'short';
     assert.equal(await id('stride-'+yes+'-comparison').isVisible(),true);
     assert.equal(await id('stride-'+yes+'-counter-task').isVisible(),true);
     assert.equal(await id('stride-'+no+'-comparison').isVisible(),false);
     assert.equal(await id('stride-'+no+'-counter-task').isVisible(),false);
-    assert.match(await id('stride-counter-note').innerText(),/separate kernel.*not a trace of multiplication/);
+    assert.match(await id('stride-counter-note').innerText(),/separate kernel.*not the original multiplication/);
     assert.doesNotMatch(await id('stride-counter-note').innerText(),/index 7|out\[7\]/);
     const text=await id('stride-'+yes+'-counter-task').innerText();
-    assert.match(text,short?/index 6.*out\[6\].*global thread 7/:/out\[7\]/);
+    assert.match(text,short?/out\[6\]/:/out\[7\]/);
     if(short)assert.doesNotMatch(await id('stride-proposal').innerText(),/index 7|out\[7\]/);
   }
   await id('stride-context').filter({hasText:'35 elements'}).waitFor();await task(false);
@@ -405,7 +410,7 @@ test('short grid-stride task predicts an in-range visit, persists case switching
   await shot('short-result',id('console-title'));
   await id('case').selectOption('0');await id('stride-context').filter({hasText:'35 elements'}).waitFor();await saved();await task(false);
   await id('case').selectOption('2');await id('prediction-prompt').filter({hasText:'out[6]'}).waitFor();await saved();await task(true);
-  await page.reload();await id('prediction-prompt').filter({hasText:'out[6]'}).waitFor();assert.equal(await id('case').inputValue(),'2');await task(true);
+  await page.reload();await reviewStrideConfiguration(page);await id('prediction-prompt').filter({hasText:'out[6]'}).waitFor();assert.equal(await id('case').inputValue(),'2');await task(true);
   await id('editor-tools').evaluate(el=>el.open=true);await id('restore').click();
   await id('stride-context').filter({hasText:'Multiplication.'}).waitFor();await saved();await task(true);
   await shot('short-restored',id('stride-proposal'));

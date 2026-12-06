@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {standaloneProgram} from '../src/host-program.mjs';
 import {lessons} from '../src/course.mjs';
 import {debugComparison,coverage,describeCellObservation,locateThread,vectorPrograms} from '../src/thread-map-model.mjs';
-import {launchChromium,serveBuild} from './browser-support.mjs';
+import {launchChromium,serveBuild,reviewMapperConfiguration} from './browser-support.mjs';
 
 const slug='vector-add', fixtures=lessons[slug].cases;
 const kernel=await readFile(new URL('../src/kernels/vector-add.py',import.meta.url),'utf8');
@@ -87,6 +87,7 @@ test('the mapper protects source identity, host-only ownership and scoped predic
   assert.ok(await id('map-inputs').isVisible());
   assert.equal(await id('map-body').locator('select').count(),0);
   await id('prediction').fill('2 × 2, normal inputs, zero initial: last 33');
+  await reviewMapperConfiguration(page);
   await id('map-small-launch').getByRole('button',{name:'1 × 2',exact:true}).click();await id('map-diagnostic').locator('summary').click();
   await id('map-initial').selectOption('-1');await id('map-pair').selectOption('cancel');
   assert.match(await id('prediction-prompt').innerText(),/2 blocks × 2/);
@@ -98,7 +99,7 @@ test('the mapper protects source identity, host-only ownership and scoped predic
   assert.match(await id('prediction').inputValue(),/last 33/);
   assert.match(await id('notes-scope').innerText(),/earlier runs/);
   await id('map-array').locator('[data-index="2"]').press('Enter');assert.match(await id('map-equation').innerText(),/no launched owner/);
-  assert.equal(await id('map-blocks').locator('[aria-pressed="true"]').count(),0);assert.match(await id('map-cells').innerText(),/stays -1/);
+  assert.equal(await id('map-blocks').locator('[aria-pressed="true"]').count(),0);assert.match(await id('map-selected-work').innerText(),/stays -1/);
   await id('map-undo').press('Enter');assert.equal(await page.locator(':focus').getAttribute('id'),'undo-prepare');
   await id('undo-prepare').press('Enter');await id('prediction-prompt').filter({hasText:'2 blocks × 2'}).waitFor();
   assert.ok((await id('prediction').inputValue()).includes('last 33'));
@@ -121,8 +122,8 @@ test('the retired player leaves the first lesson, its complete worked program an
   const url=await serveBuild(t), browser=await launchChromium(t), page=await browser.newPage();
   await page.goto(url+'#lesson/first-value');await page.locator('#worked-architecture').waitFor();
   assert.equal(await page.locator('video').count(),0);
-  assert.equal(await page.locator('#worked-architecture .value:visible').count(),0);
-  for (let i=0;i<10;i++) await page.locator('#walkthrough [data-next]').press('Enter');
+  assert.equal(await page.locator('#worked-architecture .value:visible').count(),1);
+  for (let i=0;i<7;i++) await page.locator('#walkthrough [data-next]').press('Enter');
   assert.deepEqual(await page.locator('#worked-architecture .value:visible').allTextContents(),['out_host [0]','out [42]','result [42]']);
   await page.goto(url+'#lesson/vector-add');
   assert.equal(await page.locator('#walkthrough').count(),0);

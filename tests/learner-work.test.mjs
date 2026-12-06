@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {mkdir, readFile} from 'node:fs/promises';
 import test from 'node:test';
-import {holdTransaction, launchChromium, reviewPreparation, serveBuild} from './browser-support.mjs';
+import {holdTransaction, launchChromium, reviewPreparation, serveBuild, reviewStrideConfiguration, selectStarterCase} from './browser-support.mjs';
 import {lessons} from '../src/course.mjs';
 import {standaloneProgram} from '../src/host-program.mjs';
 import {workKey} from '../src/learner-work.mjs';
@@ -13,10 +13,11 @@ const editor = page => page.getByRole('textbox', {name:'Python program source'})
 const status = page => page.locator('#work-status');
 const durable = page => page.evaluate(key => JSON.parse(localStorage.getItem(key)), workKey);
 
-async function open(context, url, slug = 'grid-stride') {
+async function open(context, url, slug = 'grid-stride', legacy = true) {
   const page = await context.newPage();
   await page.goto(url + '#lesson/' + slug);
   await editor(page).waitFor();
+  if(slug==='grid-stride'&&legacy)await reviewStrideConfiguration(page,true);
   return page;
 }
 
@@ -82,7 +83,7 @@ test('contending kernel, host, prediction, completion and case writes merge and 
   const url = await serveBuild(t), browser = await launchChromium(t), context = await browser.newContext();
   await context.addInitScript(() => localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
   const a = await open(context, url), b = await open(context, url), c = await open(context, url);
-  await c.locator('#case').selectOption('1');
+  await selectStarterCase(c,'1');
   await saved(c);
   await holdTransaction(a);
   const editedKernel = program => ('# shared kernel\n' + program).replace('values[i] * 2', 'values[i] * -1');
@@ -108,7 +109,7 @@ test('contending kernel, host, prediction, completion and case writes merge and 
   const fresh = await open(context, url);
   assert.equal(await fresh.locator('#case').inputValue(), '1');
   assert.equal(await source(fresh), editedKernel(original(1)) + host1);
-  await fresh.locator('#case').selectOption('0');
+  await selectStarterCase(fresh,'0');
   assert.equal(await source(fresh), editedKernel(original(0)) + host0);
   assert.equal(await answer(fresh).inputValue(), 'A concurrent prediction');
   assert.equal(await fresh.locator('#complete').isChecked(), true);
@@ -208,7 +209,7 @@ test('same draft and prediction retain both versions, including a keyboard-acces
 test('quota and denied writes retain in-memory work, allow export, warn before unload and retry', async t => {
   const url = await serveBuild(t), browser = await launchChromium(t);
   for (const name of ['QuotaExceededError','SecurityError']) {
-    const context = await browser.newContext(), page = await open(context, url);
+    const context = await browser.newContext(), page = await open(context, url, 'grid-stride', false);
     if (name === 'SecurityError') {
       await page.addInitScript(key => {
         const get = Storage.prototype.getItem;
@@ -221,7 +222,7 @@ test('quota and denied writes retain in-memory work, allow export, warn before u
       await status(page).filter({hasText:'could not be saved'}).waitFor();
     }
     await failWrites(page, name);
-    const value = 'Keep this ' + name + ' prediction', marked = '# ' + name + '\n' + original(0);
+    const value = 'Keep this ' + name + ' prediction', marked = '# ' + name + '\n' + original(3);
     await replace(page, marked); await answer(page).fill(value);
     await status(page).filter({hasText:'could not be saved'}).waitFor();
     await page.goto(url + '#lesson/stencil'); await editor(page).waitFor();
@@ -234,12 +235,12 @@ test('quota and denied writes retain in-memory work, allow export, warn before u
     await page.keyboard.press('Tab');
     assert.equal(await page.locator(':focus').getAttribute('id'), 'export-work');
     const backup = JSON.parse(await download(page, page.locator('#export-work')));
-    assert.equal(backup.tab.caseAnswers['grid-stride']['stride-16'], value);
-    assert.equal(backup.tab.programs['grid-stride'][0], marked);
+    assert.equal(backup.tab.caseAnswers['grid-stride']['nine-4'], value);
+    assert.equal(backup.tab.programs['grid-stride'][3], marked);
     if (name === 'QuotaExceededError') await screenshots(page, 'failed');
-    const fresh = await open(context, url);
+    const fresh = await open(context, url, 'grid-stride', false);
     assert.equal(await answer(fresh).inputValue(), '');
-    assert.equal(await source(fresh), original(0));
+    assert.equal(await source(fresh), original(3));
     if (name === 'SecurityError') {
       await page.evaluate(() => { window.allowRead = true; });
       await page.locator('#retry-save').click();
@@ -272,7 +273,7 @@ test('legacy v1 work and stale per-window handoff import once without replacing 
     localStorage.setItem(key,JSON.stringify(current));
     sessionStorage.setItem(oldKey,JSON.stringify(legacy));
   }, {key:workKey,oldKey,current,legacy});
-  await page.goto(url + '#lesson/grid-stride'); await editor(page).waitFor(); await saved(page);
+  await page.goto(url + '#lesson/grid-stride'); await editor(page).waitFor(); await reviewStrideConfiguration(page,true); await saved(page);
   assert.equal(await page.locator('#case').inputValue(), '1');
   assert.equal(await source(page), '# current\n' + original(1));
   assert.equal(await answer(page).inputValue(), '');
@@ -327,7 +328,7 @@ test('a stale tab preserves actual GPGPU-Sim outputs for both cases', async t =>
   const url = await serveBuild(t), browser = await launchChromium(t), context = await browser.newContext();
   await context.addInitScript(() => localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
   const a = await open(context,url), b = await open(context,url);
-  await b.locator('#case').selectOption('2');
+  await selectStarterCase(b,'2');
   const outputs = [];
   for (const [index, page] of [[0,a],[2,b]]) {
     await page.locator('#run').click();
@@ -341,7 +342,7 @@ test('a stale tab preserves actual GPGPU-Sim outputs for both cases', async t =>
   await answer(a).fill('Stale tab writes after both runs'); await saved(a);
   const fresh = await open(context,url);
   for (const [index,output] of outputs) {
-    await fresh.locator('#case').selectOption(String(index));
+    await selectStarterCase(fresh,String(index));
     assert.equal(await fresh.locator('#run-output').textContent(), output);
     assert.equal((await durable(fresh)).results['grid-stride'][index].source, original(index));
   }
@@ -397,7 +398,7 @@ test('review tracks the effective case and prediction, leaves focus intact and v
   const url = await serveBuild(t), browser = await launchChromium(t), context = await browser.newContext();
   const a = await open(context,url), b = await open(context,url), other = await open(context,url,'stencil');
   const latest = b.locator('#latest-version'), load = latest.locator('[data-load]');
-  await b.locator('#case').selectOption('1');
+  await selectStarterCase(b,'1');
   const own = original(1) + '# case one host\n';
   await replace(b,own); await saved(b);
   await answer(other).fill('Different lesson'); await saved(other);
@@ -414,7 +415,7 @@ test('review tracks the effective case and prediction, leaves focus intact and v
   assert.deepEqual(await selection(),before);
   await answer(a).fill('Only case zero'); await saved(a);
   assert.match(await status(b).innerText(), /open program differs/);
-  await a.locator('#case').selectOption('1'); await saved(a);
+  await selectStarterCase(a,'1'); await saved(a);
   await answer(a).fill('Latest prediction'); await saved(a);
   await status(b).filter({hasText:'The open program and prediction differ'}).waitFor();
   assert.deepEqual(await selection(),before);
@@ -583,8 +584,8 @@ test('undo restores the independent complete program and the displaced shared ke
   }
   async function twoExports(expectedCaseZero){
     const fresh=await open(context,url,'softmax');
-    await fresh.locator('#case').selectOption('1');assert.equal(await source(fresh),custom);
-    await fresh.locator('#case').selectOption('0');assert.equal(await source(fresh),expectedCaseZero);
+    await selectStarterCase(fresh,'1');assert.equal(await source(fresh),custom);
+    await selectStarterCase(fresh,'0');assert.equal(await source(fresh),expectedCaseZero);
     await fresh.close();
   }
   await prepare(); const prepared=await durable(a);
@@ -678,7 +679,7 @@ test('undo of an older split program discloses and archives a different current 
   const record=await durable(p);
   assert.ok(record.recoveryCopies.some(copy=>copy.path.join('/')==='drafts/grid-stride' && copy.value===later));
   assert.equal(record.preparations['grid-stride']['stride-8'].sharedKernel,later);
-  await p.locator('#case').selectOption('0');
+  await selectStarterCase(p,'0');
   assert.equal(await source(p),'# my earlier kernel\n'+original(0));
   t.diagnostic('The older split slot identified its unknown installation history, restored the earlier kernel across cases and archived the exact displaced kernel.');
   await context.close();

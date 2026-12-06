@@ -8,7 +8,7 @@ import {standaloneProgram} from '../src/host-program.mjs';
 import {variant} from '../src/guided-experiments.mjs';
 import {makeNotebook} from '../src/notebook.mjs';
 import {supportedTransfers} from '../src/transfer-model.mjs';
-import {serveBuild,launchChromium,reviewPreparation} from './browser-support.mjs';
+import {serveBuild,launchChromium,reviewPreparation,reviewStrideConfiguration} from './browser-support.mjs';
 
 const outDir=process.env.CUDA118_EVIDENCE_DIR;
 const hash=s=>createHash('sha256').update(s).digest('hex');
@@ -53,6 +53,7 @@ test('Lessons 3–6: actual diagnosis and correction runs, source-linked exports
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
     await page.goto(url+'#lesson/'+slug);
+    if(slug==='grid-stride')await reviewStrideConfiguration(page,true);
     const kernel=await readFile(new URL('../src/kernels/'+slug+'.py',import.meta.url),'utf8');
     let index=0, fixture=lessons[slug].cases[0], previousId;
     const starter=()=>standaloneProgram(kernel,fixture);

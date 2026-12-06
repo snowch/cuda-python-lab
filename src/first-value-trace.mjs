@@ -1,9 +1,29 @@
 import {firstValueStages, firstValueStep} from './first-value-model.mjs';
 import {renderPythonLines} from './editor.mjs';
 
+// Keep the execution lifecycle intact. Program definitions and imports are
+// explained once, rather than requiring three preparatory clicks.
+export const coreStages = [
+  {...firstValueStages[3], state:3, title:'Create the CPU array'},
+  {...firstValueStages[4], state:4, title:'Copy data to GPU'},
+  {...firstValueStages[5], state:5, title:'Compile the kernel',
+    what:'On the first launch for these argument types, the compiler translates the Python kernel into PTX, an intermediate GPU instruction format. GPGPU-Sim executes PTX in the browser.',
+    why:'The GPU needs executable instructions, not Python source.'},
+  {...firstValueStages[6], state:6, title:'Load compiled code',
+    what:'The runtime makes the compiled kernel available to the device. The diagram represents this logical code transfer.',
+    why:'The GPU needs both code and data. A later launch can reuse the prepared kernel.'},
+  {...firstValueStages[7], state:7, title:'Launch one thread'},
+  {...firstValueStages[8], state:8, title:'Write the device value'},
+  {...firstValueStages[9], state:9, title:'Copy the result back'},
+  {...firstValueStages[10], state:10, title:'Read the result'},
+];
+
+const sourceText = text => text.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))
+  .replace(/(?<!\w)(?:kernel\[1, 1\]\(out\)|out\[0\]|out_host|float32|copy_to_host\(\)|main\(\)|result\.tolist\(\)|out|@cuda\.jit)(?!\w)/g,word=>'<code>'+word+'</code>');
+
 export const traceMarkup = `<section class="first-value-walkthrough" id="walkthrough" aria-labelledby="trace-title">
   <h2 id="trace-title">Follow the program</h2>
-  <p>Step through the starter. The highlight shows the Python line or group of lines for each step.</p>
+  <p>Python defines the kernel and host function before running <code>main()</code>. The <code>@cuda.jit</code> decorator marks the kernel for compilation. Follow the highlighted line through each stage.</p>
   <div class="worked-example">
     <pre class="worked-source" tabindex="0" aria-label="Complete worked Python program"><code id="worked-python"></code></pre>
     <div class="worked-toolbar">
@@ -15,26 +35,27 @@ export const traceMarkup = `<section class="first-value-walkthrough" id="walkthr
       </div>
     </div>
     <div class="worked-body">
-      <div class="worked-explanations">${firstValueStages.map(({what,why})=>`
+      <div class="worked-explanations">${coreStages.map(({what,why})=>`
         <div class="worked-explanation" aria-hidden="true">
-          <p><strong>What happens?</strong> ${what}</p>
-          <p><strong>Why?</strong> ${why}</p>
+          <div class="explanation-row"><strong>What</strong><p>${sourceText(what)}</p></div>
+          <div class="explanation-row"><strong>Why</strong><p>${sourceText(why)}</p></div>
         </div>`).join('')}
       </div>
       <figure class="worked-architecture">
         <div id="worked-architecture"></div>
-        <figcaption>Simplified discrete-GPU model. It shows where work and data belong. On a GPU that shares physical memory with the CPU, these arrays are still separate allocations.</figcaption>
+        <figcaption>Simplified discrete-GPU model. The arrays are separate allocations even on a GPU that shares physical memory with the CPU.</figcaption>
       </figure>
       <p id="worked-expected"></p>
     </div>
     <p id="worked-announcement" class="worked-sr" role="status" aria-atomic="true"></p>
   </div>
+  <p class="foundation-followup"><a href="#compiler">Explore first-launch compilation</a> · Browser and native GPU paths</p>
 </section>`;
 
 export const firstValueExercises = `<ol class="first-value-exercises">
-  <li><strong>Run the starter program.</strong> Find <code>cuda.to_device(out_host)</code>, then click Run and look for <code>out = [42.0]</code>. If a saved edit is open, use Prepare starting program below to run the starter.</li>
-  <li><strong>Change the value written by the GPU.</strong> Predict what will change. Replace <code>out[0] = 42</code> with <code>out[0] = 73</code>, then run again.</li>
-  <li><strong>Check the original CPU array.</strong> Keep the store of 73. Predict the two printed values. Add <code>print(out_host.tolist())</code> just above <code>return result</code>, with the same indent. Run again.</li>
+  <li><strong>Run the starter program.</strong> Find <code>cuda.to_device(out_host)</code>. Run and check the Console for <code>out = [42.0]</code>.</li>
+  <li><strong>Change the value written by the GPU.</strong> Replace <code>out[0] = 42</code> with <code>out[0] = 73</code>. Predict and run again.</li>
+  <li><strong>Check the original CPU array.</strong> Keep 73. In <code>main()</code>, add <code>print(out_host.tolist())</code> immediately before <code>return result</code>, with the same indent. Predict both outputs, then run.</li>
 </ol>`;
 
 export const firstValueInterpretation = `<section class="first-value-interpretation" aria-labelledby="first-interpret">
@@ -114,7 +135,7 @@ function phoneArchitecture(step,index,arrow) {
   const activity = hostActivity(index);
   const descriptions = {'Define program':'Define','Compile kernel':'Compile','Print result':'Print'};
   const instructions = (y,action) => box(17,y,100,47,'instructions',action+' kernel')+
-    label(67,y+18,action,'instruction-label')+label(67,y+39,'kernel','instruction-label');
+    label(67,y+20,action,'instruction-label')+label(67,y+39,'kernel','instruction-label');
   const components =
     box(2,2,284,148)+box(2,237,284,151)+label(144,22,'CPU / Host','heading')+label(144,257,'GPU / Device','heading')+
     box(16,31,101,52,activity?'active':'frame')+box(16,266,101,52,step.thread?'active':'frame')+
@@ -153,28 +174,35 @@ export function mountFirstValueTrace(root, starter) {
   const previous = root.querySelector('[data-prev]');
   const next = root.querySelector('[data-next]');
   let index = 0;
+  const stages=coreStages;
 
   function render(announce=false) {
-    const stage = firstValueStages[index];
-    const state = firstValueStep({host:0, store:42},index);
-    const count = `${index+1} / ${firstValueStages.length}`;
+    const stage = stages[index];
+    const state = firstValueStep({host:0, store:42},stage.state);
+    const count = `${index+1} / ${stages.length}`;
     const display = find('worked-architecture');
     const arrays = [['Original CPU array',state.host],['Device array',state.device],['Copied CPU array',state.result]]
       .filter(([,value])=>value!==null).map(([name,value])=>`${name} [${value}].`).join(' ');
     find('worked-stage').textContent = stage.title;
     find('worked-count').textContent = count;
     for (const [i,line] of lines.entries()) line.classList.toggle('current-line',stage.lines.includes(lineText[i]));
+    const panel=find('worked-python').parentElement;
+    const active=lines.filter(line=>line.classList.contains('current-line'));
+    if(active.length){
+      const line=active[0], box=line.getBoundingClientRect(), frame=panel.getBoundingClientRect();
+      if(box.top<frame.top || box.bottom>frame.bottom) panel.scrollTop+=box.top-frame.top-12;
+    } else panel.scrollTop=0;
     explanations.forEach((el,i)=>el.setAttribute('aria-hidden',String(i!==index)));
-    display.innerHTML = architecture(state,index);
+    display.innerHTML = architecture(state,stage.state);
     display.setAttribute('role','img');
     display.setAttribute('aria-label',`CPU cores and host memory. GPU compute and device memory. ${stage.what} ${arrays}`.trim());
-    find('worked-expected').textContent = index===firstValueStages.length-1?'Expected from the starter · out = [42.0]':'';
+    find('worked-expected').textContent = index===stages.length-1?'Expected from the starter · out = [42.0]':'';
     previous.setAttribute('aria-disabled',String(index===0));
-    next.setAttribute('aria-disabled',String(index===firstValueStages.length-1));
+    next.setAttribute('aria-disabled',String(index===stages.length-1));
     if (announce) find('worked-announcement').textContent = `Step ${count}. ${stage.title}. ${stage.what} ${stage.why}`;
   }
   previous.onclick = ()=>{ if (index>0) { index--; render(true); } };
-  next.onclick = ()=>{ if (index<firstValueStages.length-1) { index++; render(true); } };
+  next.onclick = ()=>{ if (index<stages.length-1) { index++; render(true); } };
   render();
 }
 

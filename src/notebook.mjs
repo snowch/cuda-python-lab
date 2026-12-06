@@ -1,6 +1,6 @@
 import {mapPrediction,vectorPrograms} from "./thread-map-model.mjs";
 import {firstValuePrograms,firstValuePrediction} from "./first-value-model.mjs";
-import {stridePrediction, stridePrograms} from "./grid-stride-model.mjs";
+import {strideEvidenceIndex, stridePrediction, stridePrograms} from "./grid-stride-model.mjs";
 import {supportedTransfers} from "./transfer-model.mjs";
 import {transposePrediction} from "./coalescing-model.mjs";
 import {caseQuestion, histogramProgramQuestion, tiledProgramQuestion, edits, fusionQuestion, fusionVariant, gatherQuestion, gatherVariant, guides, matmulQuestion, matmulVariant, precisionQuestion, precisionVariant, softmaxQuestion, softmaxVariant, stencilQuestion, stencilVariant, syncDebugQuestion, syncDebugVariant, variant} from "./guided-experiments.mjs";
@@ -74,7 +74,7 @@ function gridStrideExport(program, fixture) {
     ? "The output starts at zero. Each visit uses `cuda.atomic.add` to add one and preserve increments from different threads. The printed counts describe this separate run of the counting kernel."
     : "Each visit writes twice the input at that index." +
       (model.repeated ? " Repeated writes of the same value can hide overlapping visits in the printed array." : "");
-  const outputQuestion = kind === "multiply" ? ` What value will the program print at out[${n === 7 ? 6 : 7}]?` : "";
+  const outputQuestion = kind === "multiply" ? ` What value will the program print at out[${strideEvidenceIndex(n)}]?` : "";
   return {identity, introduction: `${loop} ${operation}\n\n`, prediction: question + outputQuestion};
 }
 
@@ -126,7 +126,7 @@ export function makeNotebook({slug, lesson, kernel, source, fixture, selectedTas
   const exportIdentity = vectorExportIdentity ?? strideExport?.identity ?? transferIdentity ?? editedIdentity;
   const vectorFoundations = slug === "vector-add" ? `## From Lesson 1 to three additions (fixed worked example)
 
-In Lesson 1, one GPU thread ran the kernel. For three additions, use input arrays a = [1, 2, 3] and b = [10, 20, 30], output out initially [0, 0, 0], and array length n = 3. A block groups threads; the grid is all blocks in a launch. The first launch bracket counts blocks and the second counts threads per block: \`kernel[2, 2](a, b, out, 3)\` launches 2 blocks of 2 threads. The CPU launches the grid on the GPU. Streaming multiprocessors (SMs) execute blocks; more than one block can be resident on one SM if resources permit. Blocks may execute at different times. Placement does not determine logical indices.
+In Lesson 1, one GPU thread ran the kernel. For three additions, use input arrays a = [1, 2, 3] and b = [10, 20, 30], output out initially [0, 0, 0], and array length n = 3. A block groups threads; the grid is all blocks in a launch. The first launch bracket counts blocks and the second counts threads per block: \`kernel[2, 2](a, b, out, 3)\` launches 2 blocks of 2 threads. The CPU launches the grid on the GPU. Logical indices do not depend on physical block placement.
 
 Block numbers start at zero; local thread numbers restart at zero in each block. Local thread 0 occurs twice, so using just its local number duplicates work on position 0. In this one-dimensional example (x direction), \`cuda.blockIdx.x\` is the block number, \`cuda.blockDim.x\` the threads per block, and \`cuda.threadIdx.x\` the local thread number. Count earlier threads and add the local number: \`i = cuda.blockIdx.x * cuda.blockDim.x + cuda.threadIdx.x\`. Block 1, local thread 0, gives 1 × 2 + 0 = 2. \`cuda.grid(1)\` calculates this index; 1 means one-dimensional indexing, not one thread or block.
 
@@ -134,7 +134,7 @@ The four launched threads have indices 0–3; the three array positions have ind
 
 This is the fixed 2 × 2 starter example, not a description of your exported program if you changed its launch, inputs or kernel. Predict using the actual source and case below.
 
-**Debug a missing write.** Reproduce the problem, state the intended output, find the first difference, inspect the launch, logical thread, condition and values, change one thing, then rerun. Independently add the input pairs on the CPU; compare each result with the printed GPU array. The number of launched threads is not proof that the answer is correct. A breakpoint pauses a real debugger at a chosen location, stepping advances from that pause, and thread focus chooses a GPU thread. A local variable such as i belongs to that thread; a watch displays a chosen variable or expression such as i < n. The browser highlights worked source lines and modeled values, not live debugger captures.
+**Debug a missing write.** Reproduce the problem, state the intended output, find the first difference, inspect the launch, logical thread, condition and values, change one thing, then rerun. Independently add the input pairs on the CPU; compare each result with the printed GPU array. The number of launched threads is not proof that the answer is correct. The browser highlights worked source lines and modeled values, not live debugger captures.
 
 
 ` : "";
@@ -240,7 +240,8 @@ This is the fixed 2 × 2 starter example, not a description of your exported pro
       : slug === "coalescing"  && task.kind === "reason"
       ? "**Predict from addresses.** Calculate sectors from the supplied word offsets, not the program output."
       : predict(f);
-    const heading = `## ${task.step}. ${task.title}\n\n**Starter case** · ${f.label}\n\n${taskPrediction}\n\n`;
+    const number=slug==="first-value"||slug==="grid-stride"?phases.indexOf(task)+1:task.step;
+    const heading = `## ${number}. ${task.title}\n\n**Starter case** · ${f.label}\n\n${taskPrediction}\n\n`;
     const action = nativeText(task.instruction ?? lesson.exercise[task.step - 1]) +
       (slug === "coalescing" && task.kind === "run"
         ? (task.after.includes("column") ? " Before rerunning the edit, predict what the additional slice prints." : " Calculate the sectors on paper; the printed matrix checks the transpose values, not sectors.")

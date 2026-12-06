@@ -25,9 +25,9 @@ test('first-value connectors clear one another, arrowheads, labels and unrelated
     const next=page.locator('#walkthrough [data-next]');
     await diagram.waitFor();
     assert.equal(await diagram.getAttribute('class'),width<=520?'diagram-phone':'diagram-wide');
-    for(let stage=1;stage<=11;stage++){
+    for(let stage=4;stage<=11;stage++){
       const result=await inspectConnectors(diagram,endpointObjects[stage] ?? {});
-      assert.equal(result.connectors,stage<4?0:stage===9?2:1);
+      assert.equal(result.connectors,stage===9?2:1);
       assert.deepEqual(result.issues,[],width+' '+theme+', stage '+stage+' '+JSON.stringify(result));
       if(stage===9){
         t.diagnostic(width+' '+theme+' '+JSON.stringify(result.clearances));

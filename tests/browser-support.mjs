@@ -65,3 +65,19 @@ export async function holdTransaction(page) {
     };
   }));
 }
+
+// Foundation configuration is optional in the teaching path. Tests that
+// exercise the unchanged advanced fixtures explicitly reveal their controls.
+export async function reviewStrideConfiguration(page,legacy=false) {
+  const panel=page.locator('#stride-more-config');
+  if(!await panel.evaluate(el=>el.open))await panel.locator('summary').first().click();
+  if(legacy && await page.locator('#case').inputValue()==='3')await page.locator('#case').selectOption('0');
+}
+export async function selectStarterCase(page,index) {
+  if(await page.locator('#stride-more-config').count())await reviewStrideConfiguration(page);
+  await page.locator('#case').selectOption(String(index));
+}
+export async function reviewMapperConfiguration(page) {
+  const panel=page.locator('#map-more-config');
+  if(!await panel.evaluate(el=>el.open))await panel.locator('summary').first().click();
+}

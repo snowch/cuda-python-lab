@@ -1,0 +1,21 @@
+{
+  "runs": [
+    {
+      "case": "correct multiplication",
+      "sourceSha256": "9883f5bcb063674ff9a5338dd82b6f183265ecc3876870bfcee25c4ddb2305ad",
+      "status": "Ran in GPGPU-Sim.",
+      "output": "out = [2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0, 18.0]"
+    },
+    {
+      "case": "count-block",
+      "status": "Ran in GPGPU-Sim.",
+      "output": "out = [1, 1, 2, 2, 2, 2, 2, 2, 2]"
+    },
+    {
+      "case": "count-grid",
+      "status": "Ran in GPGPU-Sim.",
+      "output": "out = [1, 1, 1, 1, 1, 1, 1, 1, 1]"
+    }
+  ],
+  "compiler": "Observed operations\n\nThe browser reused the already loaded toolchain.\n\nFirst launch\nCompile kernel\n63.700 ms\nLoad PTX\n2182.000 ms\nExecute in GPGPU-Sim\n0.500 ms\nSecond identical launch\nReuse compiled kernel\nAlready compiled\nExecute in GPGPU-Sim\n0.200 ms\n\nThe first launch included compilation and PTX loading. The second reused the prepared code. The displayed times are browser operation durations, not physical GPU time or simulated GPU cycles."
+}

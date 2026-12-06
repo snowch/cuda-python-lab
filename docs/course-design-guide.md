@@ -14,6 +14,41 @@ The canonical guide lives in CUDA Python Lab. Other courses should link to this
 document rather than maintain separate copies. Course-specific authoring,
 runtime and offline contracts supply the implementation details.
 
+
+## Teach the concept as simply as possible
+
+**Teach each concept as simply as possible, without sacrificing technical
+accuracy.** Spend the learner's cognitive effort on understanding CUDA, not
+operating the application.
+
+For every instruction, diagram, control and interaction ask: does it help the
+learner understand the concept, or merely make them operate the course?
+
+- Start with one concept and the smallest meaningful runnable example. Define
+  dependencies at their first use; increase complexity only when it teaches
+  something new. Do not remove required execution stages merely to reduce clicks.
+- Build a mental picture before introducing terminology. Use aligned arrays,
+  nested logical structures and labelled hardware schematics when they make a
+  relationship visible. Distinguish models, actual observed results and physical
+  GPU measurements.
+- Prefer a clear learning experiment over multiple configuration menus. Prepare
+  meaningful named cases; keep preparation explicit and reversible, preserve
+  learner-owned code and notes, and expose independent exploration as optional.
+- Place the question, relevant code, controls, prediction, run action and
+  evidence together. Keep direct manipulation and local feedback stable across
+  touch, keyboard and screen sizes.
+- Change one variable at a time when practical. Sequence **predict → run →
+  observe → explain**, progressing from worked examples to guided experiments
+  and independent practice.
+- Keep essential teaching and actions visible; reserve disclosures for additional
+  detail and recovery. Retain the complete editable CUDA program, authentic
+  simulator output, and accurate native-toolchain context.
+
+Use the page-by-page review checklist in issue #178 to classify existing
+interactions as keep, simplify or remove. Lessons 1–3 and the first-launch
+compiler lab are the initial pilot; the rest of the course remains in scope for
+subsequent review rather than receiving unrelated changes.
+
 ## Comparison that established the standard
 
 | Area | CUDA C++ Lab | CUDA Python Lab | Preferred treatment |

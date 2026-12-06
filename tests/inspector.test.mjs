@@ -7,7 +7,7 @@ import {makeNotebook} from '../src/notebook.mjs';
 import {launchStatistics} from '../src/cuda-inspector.mjs';
 import {coverage,locateThread,mapPrediction,vectorPrograms} from '../src/thread-map-model.mjs';
 import {standaloneProgram} from '../src/host-program.mjs';
-import {launchChromium,serveBuild,reviewPreparation} from './browser-support.mjs';
+import {launchChromium,serveBuild,reviewPreparation,reviewMapperConfiguration} from './browser-support.mjs';
 const lesson=lessons['vector-add'],fixture=lesson.cases.find(c=>c.id==='three');
 const kernel=await readFile(new URL('../src/kernels/vector-add.py',import.meta.url),'utf8');
 const starter=standaloneProgram(kernel,fixture);
@@ -61,7 +61,7 @@ test('tiny notebook prerequisite order and single actual-source prediction cover
     const first=book.cells[0].source,question=mapPrediction(v);
     const prediction=first.indexOf('**Predict the output of your exported program.**');
     assert.ok(prediction>0);
-    for(const definition of ['A block groups threads','the grid is all blocks','Streaming multiprocessors (SMs)','local thread numbers restart','cuda.blockIdx.x','cuda.blockDim.x','cuda.threadIdx.x','cuda.grid(1)','The bounds guard','no launched owner','fixed 2 × 2 starter example, not a description of your exported program']){
+    for(const definition of ['A block groups threads','the grid is all blocks','local thread numbers restart','cuda.blockIdx.x','cuda.blockDim.x','cuda.threadIdx.x','cuda.grid(1)','The bounds guard','no launched owner','fixed 2 × 2 starter example, not a description of your exported program']){
       const at=first.indexOf(definition);assert.ok(at>=0&&at<prediction,definition);
     }
     assert.equal(first.match(/\*\*Predict the output of your exported program\.\*\*/g).length,1);
@@ -79,39 +79,61 @@ test('tiny notebook prerequisite order and single actual-source prediction cover
   }
 });
 
+test('the foundation introduction shares the worked-example frame on every screen',async t=>{
+  const url=await serveBuild(t),browser=await launchChromium(t);
+  for(const width of [320,390,820,1440]) for(const theme of ['light','dark']){
+    const page=await browser.newPage({viewport:{width,height:1000},colorScheme:theme});
+    await page.goto(url+'#lesson/vector-add');
+    const intro=page.locator('#map-foundations');await intro.waitFor();
+    const layout=await intro.evaluate(el=>{
+      const outer=el.parentElement,css=getComputedStyle(el),frame=getComputedStyle(outer);
+      return {outerBorder:frame.borderTopWidth,innerBorder:[css.borderTopWidth,css.borderLeftWidth,css.borderRightWidth],
+        topGap:el.getBoundingClientRect().top-outer.getBoundingClientRect().top,
+        overflow:document.documentElement.scrollWidth>innerWidth};
+    });
+    assert.deepEqual(layout,{outerBorder:'1px',innerBorder:['0px','0px','0px'],topGap:1,overflow:false},`${width}px ${theme}`);
+    await page.close();
+  }
+});
+
 test('fresh tiny lesson teaches before inspection; changing launch, notes and source gate remain exact',async t=>{
   const url=await serveBuild(t),browser=await launchChromium(t),page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,reducedMotion:'reduce'});
   await page.goto(url+'#lesson/vector-add');const get=id=>page.locator('#'+id);
   const editor=page.getByRole('textbox',{name:'Python program source'});await editor.waitFor();await get('map-foundations').waitFor();
   assert.equal(await get('case').inputValue(),'0');assert.equal(await get('map-blocks').locator('button').count(),4);
-  assert.match(await get('map-foundations').innerText(),/block.*group of threads[\s\S]*grid.*all the blocks[\s\S]*local thread numbers[\s\S]*SMs[\s\S]*cuda\.blockIdx\.x[\s\S]*cuda\.grid\(1\)[\s\S]*bounds guard/);
+  assert.match(await get('map-foundations').innerText(),/block.*groups threads[\s\S]*grid.*all the blocks[\s\S]*local numbers restart[\s\S]*cuda\.grid\(1\)[\s\S]*cuda\.blockIdx\.x[\s\S]*bounds guard/);
   assert.equal(await get('map-foundations').locator('details').count(),0);
   assert.equal(await get('map-diagnostic').evaluate(el=>el.open),false);
   await get('map-blocks').locator('[data-index="2"]').tap();assert.match(await get('map-equation').innerText(),/1 × 2 \+ 0 = 2/);
-  assert.match(await get('map-cells').innerText(),/a\[2\] = 3.*b\[2\] = 30.*out\[2\] ← 33/s);
+  assert.match(await get('map-selected-work').innerText(),/3 \+ 30 = 33 → out\[2\]/);
+  assert.match(await get('map-cells').textContent(),/a\[2\] = 3.*b\[2\] = 30.*out\[2\] ← 33/s);
   await get('map-blocks').locator('[data-index="2"]').press('ArrowRight');assert.match(await get('map-guard').innerText(),/false.*skips both reads/);
   assert.equal(await get('map-array').locator('[aria-pressed="true"]').count(),0);
-  assert.match(await get('inspector-focus-title').innerText(),/Selected logical thread/);
+  assert.match(await get('inspector-focus-title').textContent(),/Selected logical thread/);
   assert.deepEqual(await get('inspector-values').locator('dd').allTextContents(),['1','2','1','3','3','false']);
   assert.equal(await get('inspector-no-owner').isVisible(),false);
   await get('prediction').fill('Three sums; fourth thread skips.');
   const source=async()=>{await get('editor-tools').evaluate(el=>el.open=true);const [d]=await Promise.all([page.waitForEvent('download'),get('download-source').click()]);const actual=await readFile(await d.path(),'utf8');await get('editor-tools').evaluate(el=>el.open=false);return actual;};
-  const task=await get('map-small-tasks').locator('li').allInnerTexts();
-  for(const [i,launch] of [[1,'1 × 4'],[2,'1 × 2']])assert.ok(task[i].includes(`Choose ${launch}, select Apply edits to Python, predict the output, then select Run.`));
+  assert.match(await get('map-guided-launch').innerText(),/Prepare correct launch[\s\S]*Prepare missing write/);
+  assert.equal(await get('map-more-config').evaluate(el=>el.open),false);
   const original=await source();assert.equal(original,starter);
+  await reviewMapperConfiguration(page);
   await get('map-small-launch').getByRole('button',{name:'1 × 4',exact:true}).click();
   assert.match(await get('map-preview').innerText(),/kernel\[1, 4\]/);assert.equal(await source(),original);
   assert.match(await get('inspector-launch').innerText(),/kernel\[2, 2\]/);
   await get('map-apply').click();await get('prediction-prompt').filter({hasText:'1 block × 4'}).waitFor();
   const regrouped=await source();assert.equal(regrouped,starter.replace('kernel[2, 2]','kernel[1, 4]'));
+  await reviewMapperConfiguration(page);
   await get('map-small-launch').getByRole('button',{name:'1 × 2',exact:true}).click();
   assert.match(await get('map-preview').innerText(),/kernel\[1, 2\]/);assert.equal(await source(),regrouped);
   await get('map-apply').click();await get('prediction-prompt').filter({hasText:'1 block × 2'}).waitFor();
   const insufficient=starter.replace('kernel[2, 2]','kernel[1, 2]');assert.equal(await source(),insufficient);
-  await get('map-array').locator('[data-index="2"]').tap();assert.match(await get('map-equation').innerText(),/no launched owner/);assert.match(await get('map-cells').innerText(),/stays 0/);
-  assert.equal(await get('inspector-focus-title').innerText(),'Selected output 2 · no launched owner');
+  await get('map-array').locator('[data-index="2"]').tap();assert.match(await get('map-equation').innerText(),/no launched owner/);assert.match(await get('map-selected-work').innerText(),/stays 0/);
+  assert.equal(await get('inspector-focus-title').textContent(),'Selected output 2 · no launched owner');
   assert.equal(await get('inspector-values').isVisible(),false);assert.equal(await get('inspector-values').locator('dd').count(),0);
-  assert.match(await get('inspector-no-owner').innerText(),/No thread-local coordinates or guard were evaluated/);
+  assert.match(await get('inspector-no-owner').textContent(),/No thread-local coordinates or guard were evaluated/);
+  await page.locator('.foundation-extra').locator('summary').first().click();
+  await page.locator('.foundation-extra > .inspector-supplement').first().locator('summary').first().click();
   await get('inspector-statistics').locator('summary').click();assert.match(await get('inspector-launch-values').innerText(),/Threads per block\s*2/);
   await reviewPreparation(page);await get('undo-prepare').click();await get('prediction-prompt').filter({hasText:'1 block × 4'}).waitFor();assert.equal(await source(),regrouped);
   await get('editor-tools').evaluate(el=>el.open=true);await get('restore').click();await get('prediction-prompt').filter({hasText:'2 blocks × 2'}).waitFor();assert.equal(await source(),starter);
@@ -155,11 +177,13 @@ test('vector notebook downloads follow the current launch through edit, undo, re
   const insufficient=starter.replace('kernel[2, 2]','kernel[1, 2]');
   await notebook('starter-2x2',starter,'2 blocks × 2 threads');
   // Also check that a preview has not changed the notebook's exported source.
+  await reviewMapperConfiguration(page);
   await get('map-small-launch').getByRole('button',{name:'1 × 4',exact:true}).click();
   assert.match(await get('map-preview').innerText(),/kernel\[1, 4\]/);
   await notebook('preview-1x4-still-2x2',starter,'2 blocks × 2 threads');
   await get('map-apply').click();await get('prediction-prompt').filter({hasText:'1 block × 4'}).waitFor();
   await notebook('regrouped-1x4',regrouped,'1 block × 4 threads');
+  await reviewMapperConfiguration(page);
   await get('map-small-launch').getByRole('button',{name:'1 × 2',exact:true}).click();
   assert.match(await get('map-preview').innerText(),/kernel\[1, 2\]/);
   await notebook('preview-1x2-still-1x4',regrouped,'1 block × 4 threads');
