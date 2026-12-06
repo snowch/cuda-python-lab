@@ -1,13 +1,14 @@
 import {renderPythonLines} from './editor.mjs';
 import {splitProgram} from './host-program.mjs';
-import {strideObservation, stridePrediction, stridePrograms} from './grid-stride-model.mjs';
+import {strideEvidenceIndex, strideObservation, stridePrediction, stridePrograms} from './grid-stride-model.mjs';
 import {visualSelection,drawThreads} from './visual-selection.mjs';
 import {mountSteps,workedToolbar} from './step-controller.mjs';
 
 export const strideMarkup = `<section class="value-trace stride-map" aria-labelledby="trace-title">
   <header>
     <h2 id="trace-title" tabindex="-1">Follow a thread through the loop</h2>
-    <p>In Lesson 2, cuda.grid(1) gave each thread its own global index. Here each thread starts at that index, then visits more positions. cuda.gridDim.x counts blocks and cuda.blockDim.x counts threads per block. Their product is the total launched threads. The stride is the distance between successive indices; adding the total thread count keeps the threads on separate positions.</p>
+    <p>Lesson 2 gave each thread one element. Now each thread starts at <code>cuda.grid(1)</code> and repeats the loop, adding the <strong>stride</strong> (distance to the next index).</p>
+    <p>The grid stride is blocks × threads per block: <code>cuda.gridDim.x * cuda.blockDim.x</code>.</p>
   </header>
   <p id="stride-context"></p>
   <p class="editor-note">Visits are calculated from the open Python. The map gives no timing or order between threads.</p>
@@ -17,16 +18,16 @@ export const strideMarkup = `<section class="value-trace stride-map" aria-labell
       <pre class="worked-source" tabindex="0" aria-label="Loop in the open Python"><code id="stride-code"></code></pre>
       ${workedToolbar('stride','Previous visit','Next visit')}
       <div class="worked-body">
-        <div aria-live="polite" aria-atomic="true">
-          <p><strong>What happens?</strong> <span id="stride-equation"></span></p>
-          <p><strong>Why?</strong> <span id="stride-guard"></span></p>
+        <div class="foundation-explanation" aria-live="polite" aria-atomic="true">
+          <div class="explanation-row"><strong>What</strong><p id="stride-equation"></p></div>
+          <div class="explanation-row"><strong>Why</strong><p id="stride-guard"></p></div>
         </div>
         <p id="stride-trail"></p>
-        <p>Tap a thread to follow its loop, or tap an array index to see every visiting thread. Use arrow keys between tiles.</p>
-        <div class="logical-map-pair"><div id="stride-blocks" role="group" aria-label="Launch grid by block"></div>
+        <p class="foundation-hint">Select a thread to follow its loop, or an array index to see all its visitors. Arrow keys move between tiles.</p>
+        <div class="logical-map-pair"><div><h3>Threads</h3><div id="stride-blocks" role="group" aria-label="Launch grid by block"></div></div>
         <div><h3>Visits per array index</h3>
-        <p id="stride-counts"></p>
-        <p class="editor-note">Outlined tiles show the selected relationships; an underline marks the current visit. ×0 means no visit; ×2 or more means overlapping visits.</p>
+        <p id="stride-counts" class="foundation-stat"></p>
+        <p class="editor-note">Outline = selected · underline = current visit · ×2 = overlapping visits</p>
         <div id="stride-array" class="stride-array logical-tiles" role="group" aria-label="Inspect modeled visits by array index"></div>
         <p id="stride-owners" aria-live="polite" aria-atomic="true"></p>
         <ul id="stride-owner-paths"></ul></div></div>
@@ -36,11 +37,28 @@ export const strideMarkup = `<section class="value-trace stride-map" aria-labell
 </section>`;
 
 export const stridePractical = `<div id="stride-proposal">
-      <p id="stride-full-comparison">Use 35 elements and <strong>4 threads per block</strong>. Predict and run <strong>Multiply by two</strong> with <strong>All launched threads</strong>. Record <code>out[7]</code>. A block-width stride can give one index multiple owners. Unordered writes to that index are a race, even if they write the same value. Diagnose this with the counter, not a racing multiplication.</p>
-      <p id="stride-short-comparison" hidden>Use 7 elements, <strong>8 threads per block</strong> (16 launched threads), and <strong>All launched threads</strong>. Predict which threads enter the loop. Apply and run <strong>Multiply by two</strong> to see the seven results.</p>
-      <p id="stride-counter-note"><strong>Count visits</strong> uses a separate kernel. Each counter starts at zero. An atomic increment counts every addition when several threads reach the same index. This launches <code>count_visits</code>, not a trace of multiplication.</p>
-      <p id="stride-full-counter-task">Select <strong>Threads per block</strong> as the stride rule and <strong>Count visits</strong>. Predict the counter at <code>out[7]</code>, apply and run. Correct the stride to <strong>All launched threads</strong> and rerun: every index should be visited once.</p>
-      <p id="stride-short-counter-task" hidden>Keep <strong>8 threads per block</strong> and <strong>All launched threads</strong>. Select <strong>Count visits</strong>. Predict which thread visits index 6 and what <code>out[6]</code> will print. What happens to global thread 7? Apply and run; compare all seven counters.</p>
+      <p id="stride-core-task">Predict a thread’s visited indices and output. Run multiplication and compare.</p>
+      <div class="experiment-actions" id="stride-guided-main">
+        <button type="button" class="button" data-stride-prepare="multiply-grid"><strong>Prepare correct loop</strong><small id="stride-correct-label">Use the total launched thread count as the stride</small></button>
+      </div>
+      <p class="editor-note">Preparation changes Python, not the result. Predict, then run.</p>
+      <p id="stride-guided-scope" class="editor-note" role="status" hidden></p>
+      <button type="button" class="trace-link" id="stride-undo" hidden>Review undo preparation</button>
+      <details class="inspector-supplement" id="stride-diagnose">
+        <summary>Investigate · what if threads overlap?</summary>
+        <p id="stride-overlap-note">Using the block width instead of the total thread count can give two threads the same index. Unordered writes to the same index are a <strong>race</strong>, even if the values agree.</p>
+        <p id="stride-counter-note">Count visits uses a separate kernel and zero-filled counters. An <strong>atomic increment</strong> adds one without losing additions made by other threads. This measures visits, not the original multiplication.</p>
+        <div class="experiment-actions">
+          <button type="button" class="button" data-stride-prepare="count-block"><strong>Prepare overlapping visits</strong><small>Use only threads per block as the stride</small></button>
+          <button type="button" class="button" data-stride-prepare="count-grid"><strong>Prepare repaired visits</strong><small>Use all launched threads as the stride</small></button>
+        </div>
+        <p>Predict the count at <code id="stride-counter-index"></code>, run, compare, then prepare the repaired version and run again.</p>
+      </details>
+      <details class="inspector-supplement" id="stride-more-config"><summary>Optional · explore other configurations</summary>
+      <p id="stride-full-comparison" hidden>For 35 elements, compare 4 and 8 threads per block. Does the multiplication result change?</p>
+      <p id="stride-short-comparison" hidden>For 7 elements, which launched threads enter the loop?</p>
+      <p id="stride-full-counter-task" hidden>Compare the counter at out[7] for both stride rules.</p>
+      <p id="stride-short-counter-task" hidden>Compare the counter at out[6] for both stride rules.</p>
       <div class="map-selectors">
         <label>Threads per block<select id="stride-width"></select></label>
         <label>Stride rule<select id="stride-rule"><option value="grid">All launched threads</option><option value="block">Threads per block</option></select></label>
@@ -50,14 +68,14 @@ export const stridePractical = `<div id="stride-proposal">
       <p id="stride-scope" role="status" tabindex="-1"></p>
       <button type="button" class="button" id="stride-apply">Apply changes to Python</button>
       <p>Check the preview before applying a change. Write your prediction, then use <strong>Run</strong> below.</p>
-      <p class="editor-note">The counter measures visits in its own functional run; the map calculates ownership. Neither measures elapsed GPU time or thread scheduling.</p>
       <details><summary>Try a new launch on paper</summary>
         <p>With 3 blocks of 4 threads and 17 elements, what does global thread 5 visit with the correct stride? If the stride were 4, which other thread could also reach index 5?</p>
         <details><summary>Check your reasoning</summary><p>The correct stride is 12; thread 5 visits only 5 because 17 is outside the array. With stride 4, thread 1 also visits 5. Restoring the total launched thread count separates the visits.</p></details>
       </details>
+      </details>
     </div>`;
 
-export function mountGridStride({root,practical,observation,starter,fixture,source,runState,canApply,apply,onApplied,reveal,onPredictionContext}) {
+export function mountGridStride({root,practical,observation,starter,fixture,source,runState,canApply,apply,onApplied,reveal,onPredictionContext,undoControl,reviewUndo}) {
   const find=id=>root.querySelector('#'+id) ?? practical.querySelector('#'+id);
   const widthMenu=find('stride-width'), ruleMenu=find('stride-rule'), kindMenu=find('stride-kind');
   const applyButton=find('stride-apply');
@@ -125,7 +143,7 @@ export function mountGridStride({root,practical,observation,starter,fixture,sour
       const match=/^out = (\[[^\n]*\])$/.exec(result.output);
       let values;
       try { if(match) values=JSON.parse(match[1]); } catch { /* The Console retains the output. */ }
-      const index=current.n===7 ? 6 : 7;
+      const index=strideEvidenceIndex(current.n);
       message=Array.isArray(values) && values.length===current.n && values.every(Number.isFinite)
         ? strideObservation(current,values,index)
         : 'The output differs from the array format this visit model expects.';
@@ -158,6 +176,15 @@ export function mountGridStride({root,practical,observation,starter,fixture,sour
     const scope=changed ? hostOnly(lastSource,next)?'This replaces only the open case’s program.': 'This replaces the open program and can change the shared kernel used by the starter cases.' : '';
     find('stride-scope').textContent=changed ? scope+(canApply()?' Undo preparation reopens the previous program.':' Wait for a confirmed save or use the recovery controls.') : '';
     applyButton.disabled=!changed || !canApply();
+    find('stride-undo').hidden=undoControl.hidden;
+    const sharedEdit=!current||current.sharedRule==='block';
+    find('stride-guided-scope').hidden=!sharedEdit;
+    find('stride-guided-scope').textContent=sharedEdit?'Preparing a supplied program can replace the shared kernel across cases. Undo preparation restores the previous program.':'';
+    for(const button of practical.querySelectorAll('[data-stride-prepare]')){
+      const [kind,rule]=button.dataset.stridePrepare.split('-');
+      const active=current?.kind===kind&&current?.rule===rule&&current?.width===fixture().threads[0];
+      button.setAttribute('aria-pressed',String(Boolean(active)));button.disabled=!canApply()&&!active;
+    }
   }
 
   applyButton.onclick=async()=>{
@@ -169,7 +196,15 @@ export function mountGridStride({root,practical,observation,starter,fixture,sour
     }
   };
 
-  function draw(p) {
+  find('stride-undo').onclick=reviewUndo;
+  for(const button of practical.querySelectorAll('[data-stride-prepare]'))button.onclick=async()=>{
+    const [kind,rule]=button.dataset.stridePrepare.split('-');
+    const candidates=[...programs.values()].filter(p=>p.kind===kind&&p.rule===rule&&p.width===fixture().threads[0]);
+    const next=candidates.find(p=>hostOnly(lastSource,p))??candidates[0];
+    if(!next||next.source===lastSource||lastSource!==source()||!canApply())return;
+    if(await apply(next.source,hostOnly(lastSource,next))&&root.isConnected){onApplied();button.focus({preventScroll:true});}
+  };
+  function draw(p,preserveSelection=false) {
     drawThreads(find('stride-blocks'),p.blocks,p.width,i=>i<p.n);
     const code=find('stride-code');
     code.replaceChildren();
@@ -184,12 +219,15 @@ export function mountGridStride({root,practical,observation,starter,fixture,sour
     find('stride-array').replaceChildren(...cells);
     const m=p.model;
     find('stride-counts').textContent=`${m.launched} launched · ${m.active} enter the loop · ${m.launched-m.active} skip it. ${m.missed} indices unvisited, ${m.once} visited once, ${m.repeated} visited more than once. ${m.total} modeled visits in total.`;
-    chooseThread(p.n===7?7:3);
+    if(preserveSelection&&selection?.kind==='thread'&&selection.index<p.model.threads.length)chooseThread(selection.index);
+    else if(preserveSelection&&selection?.kind==='element'&&selection.index<p.n)showCell(selection.index);
+    else chooseThread(p.n===9?0:p.n===7?7:3);
   }
 
   function update() {
     const text=source(), f=fixture();
-    if (caseId!==f.id) programs=stridePrograms(starter(),f);
+    const sameCase=caseId===f.id;
+    if (!sameCase) programs=stridePrograms(starter(),f);
     if (caseId!==f.id || text!==lastSource) {
       caseId=f.id; lastSource=text; current=programs.get(text);
       find('stride-body').hidden=!current;
@@ -198,12 +236,19 @@ export function mountGridStride({root,practical,observation,starter,fixture,sour
         ? `Open Python · ${current.n} elements · ${current.blocks} blocks × ${current.width} threads · stride ${current.stride}. ${current.kind==='count'?'Visit counter':'Multiplication'}.`
         : `Starter case · ${f.label} · custom Python`;
       onPredictionContext(stridePrediction(current));
-      if (current) draw(current);
+      if (current) draw(current,sameCase);
       const widths=[...new Set([...programs.values()].map(v=>v.width))];
       widthMenu.replaceChildren(...widths.map(width=>new Option(width,width)));
       widthMenu.value=String(current?.width ?? f.threads[0]);
       ruleMenu.value=current?.rule ?? 'grid';
       kindMenu.value=current?.kind ?? 'multiply';
+      const short=f.scalars.n===7;
+      const overlap=find('stride-overlap-note');
+      overlap.textContent=short?'In this short array, even the block-width stride is larger than the last index, so no two threads visit the same position. Compare both counters.':'Using the block width instead of the total thread count can give two threads the same index. Unordered writes to the same index are a race, even if the values agree.';
+      practical.querySelector('[data-stride-prepare="count-block"] strong').textContent=short?'Prepare block-width counter':'Prepare overlapping visits';
+      practical.querySelector('[data-stride-prepare="count-grid"] strong').textContent=short?'Prepare grid-width counter':'Prepare repaired visits';
+      find('stride-counter-index').textContent='out['+strideEvidenceIndex(f.scalars.n)+']';
+      find('stride-correct-label').textContent=f.scalars.n+' elements · '+f.blocks[0]+' blocks × '+f.threads[0]+' threads';
       find('stride-full-comparison').hidden=f.scalars.n!==35;
       find('stride-short-comparison').hidden=f.scalars.n!==7;
       find('stride-full-counter-task').hidden=f.scalars.n!==35;

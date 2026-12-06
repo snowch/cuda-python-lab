@@ -217,6 +217,7 @@ export const guides = {
     phase(3,'tiny-missing','three','Launch too few threads','Check which output retains its initial value.',{before:['tinyFour'],after:['tinyTwo'],anchor:'kernel[1, 4]',instruction:'Change kernel[1, 4] to kernel[1, 2]. Predict and run. Which position has no launched owner?'}),
   ],
   'grid-stride': [
+    phase(1,'small-loop','nine-4','Follow four threads across nine elements','Check the values printed at indices 3 and 7.',{instruction:'Run the nine-element program with two blocks of two threads. Predict the indices visited by global thread 3, then compare those output values.'}),
     phase(1,'visits','stride-16','Trace the sixteen-thread launch','Compare the listed indices with the printed array.'),
     phase(2,'eight','stride-16','Halve the block width','The starter launches 16 threads in total. Your edit launches 8. Compare the full array and the spacing between visits.',{after:['launch8'],anchor:'kernel[2, 8]'}),
     phase(3,'overlap','stride-16','Reason about an incorrect stride','On paper, list the visits of global threads 3 and 7 using a stride of four.',{...read,before:['launch8'],instruction:'Keep the eight-thread launch. For Thread 3 in each block, list the indices below 35 it would visit if the stride were four. What is their first shared index?'}),
@@ -302,7 +303,7 @@ export const guides = {
 
 const questions = {
   'vector-add': {'three':'For the three-element starter, what will out print? Which launched thread has no valid element?'},
-  'grid-stride': {'stride-8':'With eight threads and 35 elements, which indices does global thread 3 visit?', 'short-7':'With seven elements and sixteen launched threads, how many threads enter the loop?'},
+  'grid-stride': {'nine-4':'With four threads and nine elements, which indices does global thread 3 visit? What values does it write?', 'stride-8':'With eight threads and 35 elements, which indices does global thread 3 visit?', 'short-7':'With seven elements and sixteen launched threads, how many threads enter the loop?'},
   transfers:{'affine-33':'With 33 float32 values per array, how many logical bytes do the two input copies and one output copy request?', 'affine-8':'For eight float32 elements in each of x, y and out, how many bytes cross between host and device in total?'},
   coalescing:{narrow:transposePrediction(5,13)},
   scan:{weights:'What final running total will the program print at out[12]? Check it by adding the thirteen input weights.'},

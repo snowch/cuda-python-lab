@@ -2,7 +2,7 @@ import {debugComparison,coverage,describeCellObservation,locateThread,mapPredict
 import {renderPythonLines} from './editor.mjs';
 import {splitProgram} from './host-program.mjs';
 import {visualSelection,drawThreads} from './visual-selection.mjs';
-import {inspectorIntroduction,inspectorFields,renderInspector,renderObservedLaunches} from './cuda-inspector.mjs';
+import {inspectorIntroduction,inspectorPlacementDetails,inspectorFields,renderInspector,renderObservedLaunches} from './cuda-inspector.mjs';
 
 import {observationState} from './launch-observation.mjs';
 
@@ -12,7 +12,22 @@ export const mapperMarkup=`<section class="value-trace thread-map" aria-labelled
   <p id="map-identity"></p><p id="map-unavailable" hidden>The open Python is outside this map. You can still edit, predict and run it, or prepare a supported comparison below.</p>
   <div id="map-body" class="worked-example">
     ${inspectorIntroduction}
-    <section class="debug-vocabulary" aria-labelledby="debug-vocabulary-title">
+    <pre class="worked-source map-code" tabindex="0" aria-label="Kernel and launch of the open Python"><code id="map-code"></code></pre>
+    <div class="worked-body">
+      <div class="foundation-explanation" aria-live="polite">
+        <div class="explanation-row"><strong>What</strong><p id="map-equation"></p></div>
+        <div class="explanation-row"><strong>Why</strong><p id="map-guard"></p></div>
+      </div>
+      <p class="foundation-hint">The highlighted source line explains the thread or array position selected above. Arrow keys move between tiles.</p>
+      ${inspectorPlacementDetails}
+      <details class="foundation-extra"><summary>Further detail · thread coordinates and debugging</summary>
+      <details class="inspector-supplement"><summary>Inspect selected values, thread coordinates and launch statistics</summary>
+        <table id="map-cells"><caption>Selected element · source-level model</caption>
+          <thead><tr><th scope="col">Input a</th><th scope="col">Input b</th><th scope="col">Output</th></tr></thead>
+          <tbody><tr><td></td><td></td><td></td></tr></tbody></table>
+
+      ${inspectorFields}</details>
+    <details class="debug-vocabulary inspector-supplement"><summary>Optional · how a debugger helps</summary>
       <h3 id="debug-vocabulary-title">How a debugger helps</h3>
       <dl class="inspector-definitions">
         <div><dt>Breakpoint</dt><dd>Pauses a program in a real debugger at a chosen location.</dd></div>
@@ -21,50 +36,38 @@ export const mapperMarkup=`<section class="value-trace thread-map" aria-labelled
         <div><dt>Local variable and watch</dt><dd>A local variable such as <code>i</code> has a value for that thread. A watch displays a chosen variable or expression, such as <code>i &lt; n</code>.</dd></div>
       </dl>
       <p>Here, select a tile to examine a worked source line and calculated values. This is not a paused program or live stepping.</p>
-    </section>
-    <pre class="worked-source map-code" tabindex="0" aria-label="Kernel and launch of the open Python"><code id="map-code"></code></pre>
-    <div class="worked-body">
-      <p><strong>What happens?</strong> <span id="map-equation"></span></p>
-      <p><strong>Why?</strong> <span id="map-guard"></span></p>
-      <p>Tap a thread or an output element to inspect its relationship. Use arrow keys between tiles. Thread tiles show the local number and global index i; dashed borders indicate threads that skip the write.</p>
-      <div class="logical-map-pair">
-      <div><div id="map-blocks" role="group" aria-label="Launch grid by block"></div><p id="map-counts"></p></div>
-      <div><h3>Output elements</h3><p>Each tile shows its index and whether a thread covers it.</p>
-      <div id="map-array" class="logical-tiles" role="group" aria-label="Inspect output elements"></div>
-      <div id="map-inspection" aria-live="polite" aria-atomic="true">
-        <table id="map-cells"><caption>Selected element · source-level model</caption>
-          <thead><tr><th scope="col">Input a</th><th scope="col">Input b</th><th scope="col">Output</th></tr></thead>
-          <tbody><tr><td></td><td></td><td></td></tr></tbody></table>
-      </div></div></div>
-      ${inspectorFields}
+    </details>
+      </details>
     </div>
   </div>
 </section>`;
 
 export const mapperPractical=`<div id="map-inputs">
-  <h3>Debug · diagnose a missing write</h3>
-  <p>A bug is a difference between what you intend and what the program does. Use the same method each time: reproduce the problem, state the expected result, find the first difference, inspect the cause, change one thing, then rerun against an independent reference.</p>
-  <ol id="map-small-tasks">
-    <li><strong>Establish a reference.</strong> Predict the three sums, then Run the three-element starter. In the Console, check the CPU-style addition reference against the printed array. If you have edited Python, prepare 2 × 2 with starter inputs and zero initialization first.</li>
-    <li>Choose <strong>1 × 4</strong>, select <strong>Apply edits to Python</strong>, predict the output, then select <strong>Run</strong>. The same four global indices are grouped differently. Does the printed array change? Select thread i = 3 above and inspect its false bounds guard.</li>
-    <li>Choose <strong>1 × 2</strong>, select <strong>Apply edits to Python</strong>, predict the output, then select <strong>Run</strong>. Which output still has its initial value because it has no launched owner? Find the first difference in the Console, then select that output tile above. Check the highlighted launch, logical owner, guard and values. Unlike thread i = 3, the missing thread never evaluates a guard.</li>
-    <li>After each run, open <strong>Launches observed by the functional runner</strong> in the Console. Compare its grid and block dimensions with the source prediction. Which two launches have the same number of logical threads but different groups?</li>
-    <li><strong>Fix and verify.</strong> Change only the launch back to 2 × 2, apply and Run. Check that all three printed sums match the independent reference and every output has an owner.</li>
-  </ol>
+  <p class="foundation-question">Does every element have a thread?</p>
+  <p>Predict and run the correct launch. Then prepare the missing write, compare the output, and restore the correct launch.</p>
+  <div id="map-guided-launch" class="experiment-actions" role="group" aria-label="Prepare an experiment">
+    <button type="button" class="button" data-prepare-launch="2 × 2"><strong>Prepare correct launch</strong><small>2 blocks × 2 threads · cover all three positions</small></button>
+    <button type="button" class="button" data-prepare-launch="1 × 2"><strong>Prepare missing write</strong><small>1 block × 2 threads · which position is missing?</small></button>
+  </div>
+  <p class="editor-note">Preparation changes Python, not the result. Predict, then run.</p>
+  <p id="map-guided-scope" class="editor-note" role="status" hidden></p>
+  <details class="inspector-supplement" id="map-more-config"><summary>Optional · compare other launch settings</summary>
+    <p>Compare 2 × 2 and 1 × 4: the same number of threads in different block groups. Open Launches observed by the functional runner after a run to compare dimensions.</p>
   <div id="map-small-launch" class="inspector-launch-options" role="group" aria-label="Choose a launch to prepare"></div>
   <div class="map-selectors">
     <details id="map-diagnostic"><summary>Optional · can zero hide a missing write?</summary><p id="map-diagnostic-note">Zero can be a correct sum or an unchanged initial value. Choose 1 × 2 and make the last input pair sum to zero. Apply those edits. Run with output starting at zero, then use −1 as a marker (sentinel). Compare with a launch that covers all three positions.</p><label>Last input pair<select id="map-pair"><option value="starter">Starter values</option><option value="cancel">Opposite values (sum zero)</option></select></label>
     <label>Initial output per element<select id="map-initial"><option value="0">0</option><option value="-1">−1 (sentinel)</option></select></label></details></div>
   <p id="map-preview" tabindex="-1"></p><button class="button" type="button" id="map-apply">Apply edits to Python</button>
   <p>Choosing a launch previews the proposed edit; Python is unchanged until you select Apply edits to Python. Undo preparation can reopen your previous program.</p>
-  <button type="button" class="trace-link" id="map-undo" hidden>Review undo scope</button>
-  <h4>Try a new faulty launch</h4>
-  <p>With the starter inputs and zero initialization, edit <code>kernel[2, 2]</code> in <code>main()</code> to <code>kernel[1, 1]</code> below. Predict which elements will have no owner and what the output will be. Run, locate the first difference, inspect the corresponding tile, then change back to <code>kernel[2, 2]</code> and rerun. Use the Console comparison to check your prediction and repair. Your prediction is optional and saved.</p>
+  <details class="inspector-supplement"><summary>Try a new faulty launch</summary>
+  <p>With the starter inputs and zero initialization, edit <code>kernel[2, 2]</code> in <code>main()</code> to <code>kernel[1, 1]</code> below. Predict which elements will have no owner and what the output will be. Run, locate the first difference, inspect the corresponding tile, then change back to <code>kernel[2, 2]</code> and rerun. Use the Console comparison to check your prediction and repair. Your prediction is optional and saved.</p></details>
+  </details>
+  <button type="button" class="trace-link" id="map-undo" hidden>Undo preparation</button>
 </div>`;
 
 export const debugConsole = `<section id="debug-comparison" class="debug-comparison" aria-labelledby="debug-comparison-title">
-  <h3 id="debug-comparison-title">Check the result against an independent reference</h3>
-  <p>For the recognized vector program, the reference adds each input pair on the CPU without using the launch. Compare it with the array printed by the current GPGPU-Sim run.</p>
+  <h3 id="debug-comparison-title">Compare with the expected sums</h3>
+  <p>The CPU reference adds each input pair independently of the GPU launch.</p>
   <p id="debug-status" role="status"></p>
   <dl id="debug-values" class="inspector-values" hidden>
     <div><dt>Expected sums (CPU-style calculation)</dt><dd id="debug-expected"></dd></div>
@@ -88,13 +91,26 @@ export function mountThreadMapper({root,practical,observation,debugPanel,launchP
     chosenLaunch=p.blocks+' × '+p.width;pair.value=p.cancel?'cancel':'starter';initial.value=String(p.initial);
     if(!current)return;
     drawThreads(el('map-blocks'),p.blocks,p.width,i=>i<n);
+    for(const tile of el('map-blocks').querySelectorAll('button[data-index]')){
+      const global=Number(tile.dataset.index);
+      tile.querySelector('strong').textContent='Thread '+global;
+      tile.querySelector('small').textContent='local '+global%p.width+(global>=n?' · skip':'');
+    }
     const grid=el('map-array');grid.replaceChildren();
     for(let i=0;i<n;i++){
-      const button=document.createElement('button'),label=document.createElement('strong'),state=document.createElement('small');
-      button.type='button';button.dataset.index=i;button.dataset.guard=i<p.blocks*p.width?'active':'skip';
-      label.textContent=i;state.textContent=i<p.blocks*p.width?'covered':'uncovered';
-      button.setAttribute('aria-label',`${i} ${state.textContent} · Output index`);
-      button.append(label," ",state);grid.append(button);
+      const button=document.createElement('button'),label=document.createElement('span'),owner=document.createElement('strong');
+      const covered=i<p.blocks*p.width;
+      button.type='button';button.dataset.index=i;button.dataset.guard=covered?'active':'skip';
+      label.className='addition-index';label.textContent='Index '+i;
+      owner.className='addition-owner';owner.textContent=covered?'Thread '+i:'No thread';
+      button.setAttribute('aria-label',`Index ${i}, ${covered?'thread '+i:'no launched owner'}, a ${p.a[i]}, b ${p.b[i]}, initial out ${p.initial}`);
+      const values=document.createElement('span');values.className='addition-values';
+      for(const [name,value] of [['a',p.a[i]],['b',p.b[i]],['out',p.initial]]){
+        const row=document.createElement('span'),key=document.createElement('code'),number=document.createElement('code');
+        row.className='addition-value';row.dataset.array=name;key.textContent=name;number.textContent=String(value);
+        row.append(key,number);values.append(row);
+      }
+      button.append(label,owner,values);grid.append(button);
     }
     const code=el('map-code');code.replaceChildren();
     lines=renderPythonLines(splitProgram(p.source).kernel.trimEnd()+'\n\n# Host launch\n'+p.launch,code);
@@ -129,6 +145,13 @@ export function mountThreadMapper({root,practical,observation,debugPanel,launchP
     const p=current,c=coverage(p),cell=locateThread(p,selection,index),b=cell.block,t=cell.local;
     renderInspector(root,p,cell);
     threads.refresh(b===null?[]:[index]);array.refresh(cell.element===null?[]:[index]);
+    el('map-selected-owner').textContent=cell.element===null?'Thread '+index+' · no array position':b===null?'Index '+index+' · no launched thread':'Thread '+index+' · index '+index;
+    el('map-selected-work').textContent=cell.element===null?'No fourth array element: the thread skips both reads and the write.':
+      b===null?`No thread writes out[${index}], so it stays ${p.initial}.`:
+      `${cell.a} + ${cell.b} = ${cell.expected} → out[${index}]`;
+    el('map-inspection').dataset.state=cell.guard?'write':b===null?'missing':'skip';
+    el('map-architecture-focus').textContent=cell.element===null?`Thread ${index} has no array position and skips the write.`:
+      b===null?`Index ${index} has no launched thread.`:`Thread ${index} (block ${b}, local ${t}) → array index ${index}.`;
     const eq=b===null?'Element '+index+' has no launched owner. The largest launched index is '+(c.launched-1)+'.':
       `cuda.grid(1) = ${b} × ${p.width} + ${t} = ${index}. Block ${b}, local thread ${t}.`;
     el('map-equation').textContent=eq;
@@ -151,6 +174,12 @@ export function mountThreadMapper({root,practical,observation,debugPanel,launchP
     const shared=next&&splitProgram(lastText)?.kernel!==splitProgram(next.source)?.kernel;
     el('map-preview').textContent=changed?(changes.join('\n')+(shared?'\nThis replaces the open program, including any kernel edits.':'\nThis replaces the host code; the kernel is unchanged.')+(!canApply()?'\nWait for a confirmed save or review save and recovery options.':'')):'Controls match the open Python.';
     el('map-apply').disabled=!changed||!canApply();el('map-undo').hidden=undoControl.hidden;
+    el('map-guided-scope').hidden=Boolean(current);
+    el('map-guided-scope').textContent=current?'':'Preparing a supplied launch replaces the custom Python. Undo preparation restores the previous program.';
+    for(const button of el('map-guided-launch').querySelectorAll('button')){
+      const active=current&&current.blocks+' × '+current.width===button.dataset.prepareLaunch&&!current.cancel&&current.initial===0;
+      button.setAttribute('aria-pressed',String(Boolean(active)));button.disabled=!canApply()&&!active;
+    }
   }
   for(const control of [pair,initial])control.oninput=preview;
   el('map-apply').onclick=async()=>{
@@ -158,6 +187,13 @@ export function mountThreadMapper({root,practical,observation,debugPanel,launchP
     if(await apply(next.source,splitProgram(lastText)?.kernel===splitProgram(next.source)?.kernel)&&root.isConnected){
       onApplied();
       if([document.body,el('map-apply')].includes(document.activeElement))el('map-preview').focus({preventScroll:true});
+    }
+  };
+  for(const button of el('map-guided-launch').querySelectorAll('button'))button.onclick=async()=>{
+    const next=[...programs.values()].find(v=>v.blocks+' × '+v.width===button.dataset.prepareLaunch&&!v.cancel&&v.initial===0);
+    if(!next||next.source===lastText||lastText!==source()||!canApply())return;
+    if(await apply(next.source,splitProgram(lastText)?.kernel===splitProgram(next.source)?.kernel)&&root.isConnected){
+      onApplied();button.focus({preventScroll:true});
     }
   };
   el('map-undo').onclick=reviewUndo;
@@ -169,7 +205,11 @@ export function mountThreadMapper({root,practical,observation,debugPanel,launchP
       el('map-body').hidden=!current;el('map-unavailable').hidden=Boolean(current);
       el('map-identity').textContent=current?'Three-element program · source-level model':'Three-element program · Custom Python';
       onPredictionContext(mapPrediction(current));
-      setChoices(f,changed);if(current){index=0;selection='element';render();}
+      setChoices(f,changed);if(current){
+        const limit=selection==='thread'?current.blocks*current.width:current.n;
+        if(changed||index>=limit){index=0;selection='element';}
+        render();
+      }
     }
     preview();observe();
   }

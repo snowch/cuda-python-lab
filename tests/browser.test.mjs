@@ -6,7 +6,7 @@ import { lessons, modules } from "../src/course.mjs";
 import { standaloneProgram } from "../src/host-program.mjs";
 import { walkthroughs } from "../src/walkthroughs.mjs";
 
-import { launchChromium, reviewPreparation, serveBuild } from "./browser-support.mjs";
+import { launchChromium, reviewPreparation, serveBuild, reviewStrideConfiguration } from "./browser-support.mjs";
 
 async function runBrowser(t, viewport, exercise) {
   const url = await serveBuild(t);
@@ -26,6 +26,7 @@ async function openLesson(page, slug) {
   await page.locator("#course-nav > summary").click();
   await page.locator(`#lesson-nav a[href="#lesson/${slug}"]`).click();
   await page.getByRole("heading", { name: lessons[slug].title, exact: true }).waitFor();
+  if(slug==='grid-stride')await reviewStrideConfiguration(page);
 }
 
 async function readSource(editor) {

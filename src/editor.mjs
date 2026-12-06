@@ -7,7 +7,7 @@ import { oneDark } from "@codemirror/theme-one-dark";
 import { EditorView, keymap } from "@codemirror/view";
 import { basicSetup } from "codemirror";
 
-export function mountProgramEditor(parent, source, onEdit, onRun) {
+export function mountProgramEditor(parent, source, onEdit, onRun, {wrap=false}={}) {
   const extensions = [
     keymap.of([{ key: "Mod-Enter", run: () => { onRun(); return true; } }, indentWithTab]),
     EditorView.domEventObservers({
@@ -17,6 +17,7 @@ export function mountProgramEditor(parent, source, onEdit, onRun) {
       },
     }),
     basicSetup,
+    ...(wrap?[EditorView.lineWrapping]:[]),
     python(),
     oneDark,
     indentUnit.of("    "),

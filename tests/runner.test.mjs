@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { lessons } from "../src/course.mjs";
 import { standaloneProgram } from "../src/host-program.mjs";
-import { launchChromium, serveBuild } from "./browser-support.mjs";
+import { launchChromium, serveBuild, reviewStrideConfiguration } from "./browser-support.mjs";
 
 const displayedRun = /Ran in GPGPU-Sim|Execution stopped|Code runner files|too long|Could not|without a CUDA launch/;
 
@@ -41,6 +41,7 @@ test("Numba compiles the edited kernel and the browser runs the program in GPGPU
     if(page.url().startsWith(url))await page.evaluate(slug => {location.hash=`lesson/${slug}`;},slug);
     else await page.goto(`${url}#lesson/${slug}`);
     await page.getByRole("heading", { name: lesson.title, exact: true }).waitFor();
+    if(slug==='grid-stride')await reviewStrideConfiguration(page);
     for (const [index, fixture] of lesson.cases.entries()) {
       if (lesson.cases.length > 1) await page.getByRole("combobox", { name: "Starter case", exact:true }).selectOption(String(index));
       const { status, output } = await runProgram(page);

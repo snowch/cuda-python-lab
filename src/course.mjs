@@ -193,7 +193,7 @@ export const lessons = {
     ],
     explain: "In the 35-element examples, Block 0, Thread 3 visits 3 and 19 with stride 16, or 3, 11, 19, and 27 with stride 8. With stride 4, both inspected threads visit index 7. In the 7-element example with 16 launched threads, global threads 0–6 each visit one element; threads 7–15 visit none.",
     native: "In the GPU notebook, add if cuda.threadIdx.x == 3: below the kernel loop’s assignment and indent print(cuda.blockIdx.x, i) under the condition. CUDA may print lines from different threads in different orders.",
-    cases: [caseOf("stride-16", "35 elements · 16 threads total", stride(35, 8)), caseOf("stride-8", "35 elements · 8 threads total", stride(35, 4)), caseOf("short-7", "7 elements · 16 threads total", stride(7, 8))],
+    cases: [caseOf("stride-16", "35 elements · 16 threads total", stride(35, 8)), caseOf("stride-8", "35 elements · 8 threads total", stride(35, 4)), caseOf("short-7", "7 elements · 16 threads total", stride(7, 8)), caseOf("nine-4", "9 elements · 4 threads total", stride(9, 2))],
   },
   transfers: {
     sourceTarget: "out[i] = alpha * x[i] + y[i]",

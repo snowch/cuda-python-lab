@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {windowTrace,workerTrace,traceLimit,validateExecutionTrace,traceState,chromeTrace} from '../src/execution-trace.mjs';
-import {serveBuild,launchChromium} from './browser-support.mjs';
+import {serveBuild,launchChromium,reviewMapperConfiguration} from './browser-support.mjs';
 
 test('bounded, ordered traces have actual measured intervals, identities and terminal status',async()=>{
   let time=1000000;const now=()=>time,main=windowTrace('one','three',now);
@@ -88,6 +88,7 @@ test('real Lesson 2 timeline: cold/warm, launch edit, requests, cache reuse, fai
     await button.scrollIntoViewIfNeeded();await button.tap();assert.equal(await button.getAttribute('aria-expanded'),'true');assert.match(await get('timeline-events').locator('.timeline-detail:visible').innerText(),/staged.*not a physical DMA/);
     await button.press('Enter');assert.equal(await button.getAttribute('aria-expanded'),'false');assert.equal(await button.evaluate(el=>el===document.activeElement),true);
     await run('warm',starter,/^out = \[11.0, 22.0, 33.0\]$/,'runtimeReuse');
+    await reviewMapperConfiguration(page);
     await get('map-small-launch').getByRole('button',{name:'1 × 2',exact:true}).tap();await get('map-apply').click();
     await get('timeline-status').filter({hasText:'program changed'}).waitFor();assert.equal(await get('timeline-export').isVisible(),false);
     const small=starter.replace('kernel[2, 2]','kernel[1, 2]');

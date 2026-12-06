@@ -33,8 +33,10 @@ retired = [row for row in archived if row["slug"] == "vector-add"]
 assert {record_key(row) for row in retired} == {
     ("vector-add", case, "pristine") for case in ("partial-32", "partial-16", "exact-32")
 } | {("vector-add", "partial-32", task) for task in ("launch", "owner", "narrow")}
-LEDGER = [row for row in archived if row["slug"] != "vector-add"] + TINY
-assert len(LEDGER) == 94
+PILOT = [json.loads(line) for line in (ROOT / "docs/testing/issue-178/nine-runs.jsonl").read_text().splitlines()]
+assert len(PILOT) == 2 and {record_key(row) for row in PILOT} == {("grid-stride", "nine-4", task) for task in ("pristine", "small-loop")}
+LEDGER = [row for row in archived if row["slug"] != "vector-add"] + TINY + PILOT
+assert len(LEDGER) == 96
 
 
 def setup(book):
@@ -87,7 +89,7 @@ class NotebookTests(unittest.TestCase):
                         self.assertEqual(body, ns["lab_start"](case, key))
                         compile(body, "<notebook-test>", "exec")
                     self.assertIn(f["label"], book["cells"][0]["source"])
-        print("36/36 exports validated with nbformat; each exact selected program and every authored start compiled as Python.")
+        print("37/37 exports validated with nbformat; each exact selected program and every authored start compiled as Python.")
 
     def test_mastery_pilot_preserves_current_standalone_source(self):
         # The optional pilot notebook is intentionally plain Python, not a
@@ -153,8 +155,8 @@ process.stdout.write(JSON.stringify(rows));
                     actual, lines = observed_array(ns, case, sample)
                     verdict, log = check(ns, case, key, body, actual, lines)
                     self.assertEqual(verdict, "observation" if key == "race" else "pass", log)
-        self.assertEqual(totals, {"pristine":36, "run":47, "reason":11})
-        print("CPU checker consumed 36 pristine and 47 authored target results from the archived GPGPU-Sim ledger; 11 tasks are source reasoning.")
+        self.assertEqual(totals, {"pristine":37, "run":48, "reason":11})
+        print("CPU checker consumed 37 pristine and 48 authored target results from the archived GPGPU-Sim ledger; 11 tasks are source reasoning.")
 
     def test_all_starting_sources_against_simulator_observations(self):
         observations = {}
@@ -186,7 +188,7 @@ process.stdout.write(JSON.stringify(rows));
                         actual, lines = observed_array(ns, case, sample)
                         verdict, report = check(ns, case, key, body, actual, lines)
                         self.assertEqual(verdict, expected, report)
-        self.assertEqual((len(starts), phases, runnable, edited), (42, 59, 48, 21))
+        self.assertEqual((len(starts), phases, runnable, edited), (43, 60, 49, 21))
         print(f"{len(starts)} distinct starting sources matched archived simulator runs across {phases} phases. "
               f"Checked all {runnable} runnable starts, including {edited} with a different target.")
 

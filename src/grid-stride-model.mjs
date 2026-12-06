@@ -46,7 +46,7 @@ export function stridePrograms(starter, fixture) {
   const n = fixture.scalars.n;
   const originalKernel = splitProgram(starter).kernel;
   const multiply = {grid:originalKernel, block:originalKernel.replace('    stride = '+gridStep,'    stride = '+blockStep)};
-  const widths = n===35 ? [8,4] : [8];
+  const widths = n===35 ? [8,4] : [fixture.threads[0]];
   for (const width of widths) for (const rule of ['grid','block']) {
     const blocks = fixture.blocks[0], stride = (rule==='grid'?blocks:1)*width;
     const expression = rule==='grid' ? gridStep : blockStep;
@@ -62,16 +62,22 @@ export function stridePrograms(starter, fixture) {
   return programs;
 }
 
+export const strideEvidenceIndex=n=>n===7?6:n===9?3:7;
+
 export function stridePrediction(p) {
   if (!p) return {
     question:'What do you expect your edited program to print?',
     evidence:'The visit model covers the supplied programs. Read the open Python and compare your prediction with its output.',
   };
   const context = `With ${p.n} elements, ${p.blocks} blocks × ${p.width} threads and stride ${p.stride}`;
-  const counterIndex = p.n===7 ? 6 : 7;
+  const counterIndex = strideEvidenceIndex(p.n);
   if (p.kind==='count') return {
     question:`${context}, what will the visit counter print at out[${counterIndex}]? Which threads reach that element?`,
     evidence:'',
+  };
+  if (p.n===9) return {
+    question:`${context}, which indices does global thread 3 visit? What will it write?`,
+    evidence:p.rule==='block'?'Several threads can reach the same position. Use the separate counter to investigate repeated visits.':'Add the stride until the index reaches or exceeds the array length. Compare the predicted values with the Console.',
   };
   if (p.n===7) return {
     question:`${context}, how many threads enter the loop? What happens to global thread 7?`,

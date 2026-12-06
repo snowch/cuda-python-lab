@@ -24,7 +24,7 @@ import {materialSymbol} from "./material-symbols.mjs";
 import {homeArchitecture} from "./home-architecture.mjs";
 import {resourceSummary,lessonReferences,hardwareLocation,durationLabel} from "./lesson-resources.mjs";
 import {mediaDurations} from "./media-durations.mjs";
-import { compilerLabHTML, compilerNotebook } from "./compiler-lab.mjs";
+import { browserCompilerProgram, compilerLabHTML, compilerNotebook, renderCompilerObservation } from "./compiler-lab.mjs";
 import { migrateCudaImports } from "./source-migration.mjs";
 import {mountSavedReview} from "./saved-version.mjs";
 import {openLearnerWork, workKey} from "./learner-work.mjs";
@@ -303,7 +303,7 @@ function showCourse(){
     </div>
     <details class="course-context"><summary>How a CPU launches GPU work — optional overview</summary>${homeArchitecture('python')}</details>
     <p class="credit"><a href="#gpu">Appendix A · Native notebook setup, debugging and profiling</a></p>
-    <p class="credit"><a href="#compiler">Optional GPU lab · What happens at the first launch?</a></p>
+    <p class="credit"><a href="#compiler">Optional compiler lab · What happens at the first launch?</a></p>
     <p class="credit">Inspired by the predict, run, and explain activities in <a href="https://snowch.github.io/cuda-cpp-lab/v2/">CUDA C++ Lab</a>.</p>
   </div>`;
   updateCourseProgress();
@@ -321,7 +321,7 @@ function showGpu() {
     </section>
     <section class="reading">
       <h2>Open and run a lab notebook</h2>
-      <p>The notebooks use Numba-CUDA-MLIR, NVIDIA’s successor to Numba-CUDA. This course teaches its CUDA API; you do not need a separate Numba course. <a href="#compiler">Explore first-launch compilation in an optional GPU lab.</a></p>
+      <p>The notebooks use Numba-CUDA-MLIR, NVIDIA’s successor to Numba-CUDA. This course teaches its CUDA API; you do not need a separate Numba course. <a href="#compiler">Explore the browser and native GPU toolchains in the optional compiler lab.</a></p>
       <ol>
         <li>In a lesson, choose <strong>Download notebook</strong>. It includes your open program, every starter case in this lesson and a separate cell for each runnable task.</li>
         <li>Open the file in Jupyter on a machine with an NVIDIA GPU, or upload it to <a href="https://colab.research.google.com/">Google Colab</a>. In Colab, choose <strong>Runtime → Change runtime type</strong>, select a GPU, and save.</li>
@@ -502,7 +502,18 @@ function showLesson(slug) {
   const mapped = vectorAdd || gridStride;
   const modeled = firstValue || mapped || transfers || coalescing || localPrediction || softmax || gather || stencil || precision || syncDebug;
   const retiredTranscript = gridStride ? gridStrideTranscript : undefined;
-  const defaultCaseIndex = 0;
+  // Add the smaller starter without renumbering earlier cases or writing work
+  // just because a lesson was opened. Existing case-specific work follows its
+  // original case; fresh learners begin with the nine-element example.
+  const smallStrideIndex=gridStride?lesson.cases.findIndex(c=>c.id==='nine-4'):-1;
+  const caseRecords=[state.programs[slug],state.results[slug],state.restoredPrograms[slug]];
+  const smallStrideWork=gridStride&&(caseRecords.some(record=>record?.[smallStrideIndex]!==undefined)||
+    state.caseAnswers?.[slug]?.['nine-4']!==undefined);
+  const legacyStrideWork=gridStride&&(caseRecords.some(record=>Object.keys(record??{}).some(key=>Number(key)!==smallStrideIndex))||
+    state.drafts[slug]!==undefined||state.predictions[slug]!==undefined||
+    Object.keys(state.caseAnswers?.[slug]??{}).some(key=>key!=='nine-4')||
+    Object.keys(state.preparations?.[slug]??{}).length>0);
+  const defaultCaseIndex=gridStride&&(smallStrideWork||!legacyStrideWork)?smallStrideIndex:0;
   const defaultProgram = standaloneProgram(starters[slug], lesson.cases[defaultCaseIndex]);
   const predictionMarkup = `<section class="prediction">
       <label for="prediction" id="prediction-label">Predict before you run</label>
@@ -515,14 +526,14 @@ function showLesson(slug) {
         <label>Earlier answer<textarea id="legacy-answer" readonly rows="2"></textarea></label>
       </details>
     </section>`;
-  main.innerHTML = `<article${firstValue ? ' class="first-value-lesson"' : ''}>
+  main.innerHTML = `<article${firstValue ? ' class="foundation-lesson first-value-lesson"' : mapped ? ' class="foundation-lesson mapped-foundation"' : ''}>
     <header class="lesson-heading">
       <h1>${escape(lesson.title)}</h1>
       <p class="lead">${escape(lesson.summary)}</p>
       ${cooperative?'<button type="button" class="trace-link mastery-task-jump" id="mastery-task-jump" aria-controls="guided-title">Jump to current practice task</button>':''}
       <div class="reading lesson-context">
         ${firstValue ? `<p>The CPU runs Python. We call it the <strong>host</strong>. The GPU is the <strong>device</strong>. A function the host launches on the GPU is called a <strong>kernel</strong>. Each thread runs one instance of that function. Here you can follow a single thread from launch to result.</p>
-          <p>NumPy creates the arrays. Numba defines and compiles the kernel. The course runs the compiled instructions in GPGPU-Sim, a GPU simulator in your browser.</p>` : `
+          <p>NumPy makes the arrays. Numba compiles the kernel. GPGPU-Sim, a GPU simulator, executes it in your browser.</p>` : `
           ${coalescing || vectorAdd || gridStride ? "" : formatLessonIntro(mastery ? lesson.intro : lesson.intro.slice(0,1), defaultProgram)}
 
           ${mastery || mapped || transfers || coalescing || localPrediction || softmax || gather || stencil || precision || syncDebug ? '' : `<details id="starter-notes"><summary>Read the starter program</summary>
@@ -531,7 +542,7 @@ function showLesson(slug) {
     </header>
 
     ${firstValue?traceMarkup:vectorAdd?mapperMarkup:gridStride?strideMarkup:transfers?transferTrace:coalescing?coalescingMarkup:divergence?divergenceMarkup:reduction?reductionMarkup:histogram?histogramMarkup:scan?scanMarkup:tiled?tiledMarkup:matmul?matmulMarkup:softmax?softmaxMarkup:gather?gatherMarkup:stencil?stencilMarkup:precision?precisionMarkup:syncDebug?syncDebugMarkup:fusion?fusionMarkup:mastery?masteryMarkup(slug):''}
-    <div class="lab-layout">
+    <div class="lab-layout${mapped?' foundation-experiment':''}">
     <section class="reading experiment guided" aria-labelledby="guided-title">
       <h2 id="guided-title" ${cooperative?'tabindex="-1"':''}>${firstValue ? "Try it yourself" : "Run the experiment"}</h2>
       ${firstValue ? firstValueExercises : ""}
@@ -548,7 +559,7 @@ function showLesson(slug) {
       ${cooperative?masteryPractical(slug):''}
       ${compactExperiment ? '<button class="trace-link" id="continue-to-prediction" type="button" aria-controls="prediction">Continue to prediction and Python source</button>' : ""}
     </section>
-    ${localPrediction && !compactExperiment ? '' : predictionMarkup}
+    ${(localPrediction && !compactExperiment) || mapped ? '' : predictionMarkup}
 
     <section class="workbench" aria-labelledby="workbench-title">
       <div class="workbench-card">
@@ -571,7 +582,7 @@ function showLesson(slug) {
         <div id="source" class="codebox"></div>
         <button type="button" class="button" id="editor-review" hidden>Review saved program</button>
 
-        ${localPrediction && !compactExperiment ? predictionMarkup : ''}
+        ${(localPrediction && !compactExperiment) || mapped ? predictionMarkup : ''}
         <div class="workbench-controls">
           <div class="actions">
             <button class="button primary" id="run" type="button">Run</button>
@@ -610,6 +621,7 @@ function showLesson(slug) {
         <p>The host prepares data, launches the kernel and retrieves the result. The device runs the kernel using its own array. Compiling and loading make the instructions available. The launch submits the work. In the next lesson, several threads will share the work by writing to different elements.</p>
       </section>` : `<section class="reading lesson-explanation">
         ${transfers ? '<h2>When does a result need to come back?</h2><p>If another kernel will use out, it can read the same device buffer. Copy out back when Python needs to read it.</p>'
+          : gridStride ? '<h2>Why the stride works</h2><p>In the nine-element starter, the four threads begin at indices 0, 1, 2, and 3. Adding four keeps their visits separate: thread 0 visits 0, 4, and 8. Each array position is visited once. The number of elements need not be a multiple of the number of threads.</p><details class="inspector-supplement"><summary>Compare the larger cases</summary><p>'+escape(lesson.explain)+'</p></details>'
           : coalescing ? '<h2>Why layout matters</h2><p>Coalescing is about how lanes group memory accesses, not the values they calculate. A different kernel can improve the modeled grouping while preserving the transpose. Compare real hardware traffic in the optional GPU investigation.</p>' : `<h2>${divergence ? "Why mixed paths matter" : reduction ? "From partials to one sum" : histogram ? "What counts as evidence of a race?" : scan ? "From a running total to a destination" : tiled ? "What padding changes" : matmul ? "What the tiles reuse" : softmax ? "What the maximum shift preserves" : stencil ? "How each block supplies its own neighbors" : precision ? "Why addition order matters" : syncDebug ? "Separate missing values from barrier participation" : "Explain the authored examples"}</h2><p>${escape(lesson.explain)}</p>`}
         ${diagrams[slug] && !gridStride && !transfers && !coalescing && !localPrediction && !softmax && !gather && !stencil && !precision && !syncDebug ? '<p class="editor-note">Illustration of the starter program.</p>' + diagrams[slug] : ""}
         ${vectorAdd ? '<p>Next debugging challenge: <a href="#lesson/sync-debug">inspect a missing shared value and block synchronization</a> after you have learnt how threads cooperate.</p>' : ""}
@@ -652,6 +664,7 @@ function showLesson(slug) {
     if (!currentTarget.open) currentTarget.querySelector("video")?.pause();
   });
   const input = find("case");
+  if(gridStride) find('stride-more-config').querySelector('summary').after(input.closest('label'));
   const draftNote = find("draft-note");
   const targetNote = find("target-note");
 
@@ -704,7 +717,7 @@ function showLesson(slug) {
 
   let viewTrace, timeline;
   let updateFirstValue;
-  const editor = mountProgramEditor(find("source"), caseSource(), () => saveEditor(), () => runner.start());
+  const editor = mountProgramEditor(find("source"), caseSource(), () => saveEditor(), () => runner.start(), {wrap:firstValue||mapped});
   const runner = attachRunner(main, {
     onDisplay: () => { viewTrace?.update(); updateFirstValue?.(); timeline?.update(); },
     captureTrace:vectorAdd || transfers,
@@ -993,7 +1006,16 @@ function route(moveFocus = false) {
   if (page === "course") showCourse();
   else if (page === "gpu") showGpu();
   else if (page === "compiler") {
-    main.innerHTML=compilerLabHTML();
+    const program=browserCompilerProgram(standaloneProgram(starters['first-value'],lessons['first-value'].cases[0]));
+    main.innerHTML=compilerLabHTML(program);
+    const caseId='compiler-browser', compilerRoot=main.querySelector('.compiler-browser-experiment');
+    let result=null, runner, timeline;
+    const display=()=>{if(runner&&compilerRoot.isConnected){renderCompilerObservation(compilerRoot,runner.read(),program,caseId);timeline?.update();}};
+    runner=attachRunner(compilerRoot,{getSource:()=>program,getCase:()=>caseId,filename:'first-launch.py',
+      getResult:()=>result,saveResult:value=>{result=value;},captureTrace:true,onDisplay:display});
+    timeline=mountTimeline(compilerRoot.querySelector('#execution-timeline'),{runState:runner.read,source:()=>program,caseId:()=>caseId});
+    activeRunner=runner;
+    display();
     document.querySelector("#download-compiler-notebook").addEventListener("click",()=>download("first-launch-mlir.ipynb",JSON.stringify(compilerNotebook(notebookRuntime),null,2),"application/json"));
   }
   else if(page===benchmarkRoute||isAICalculated(page)||isJetson(page)||isDistributed(page)) showCalculatedLesson(page);
