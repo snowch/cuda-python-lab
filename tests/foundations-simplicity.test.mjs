@@ -102,6 +102,16 @@ test('simplified foundation path is readable, stable and retains compilation and
         assert.match(await id(page,'map-selected-work').innerText(),/No fourth array element/);
         assert.equal(await id(page,'map-array').locator('[aria-pressed="true"]').count(),0);
         assert.match(await id(page,'map-architecture-focus').innerText(),/Thread 3.*skips/);
+        const ending=page.locator('.lesson-explanation');
+        assert.equal(await ending.getByRole('heading').innerText(),'Key takeaway');
+        assert.match(await ending.innerText(),/Too few threads leave elements unwritten; extra threads must skip invalid indices/);
+        assert.equal(await page.locator('article .hardware-locator').count(),0);
+        assert.equal(await page.locator('article a[href="#lesson/sync-debug"]').count(),0);
+        assert.equal(await page.locator('.lesson-footer .lesson-next').getAttribute('href'),'#lesson/grid-stride');
+        assert.equal(await page.locator('.lesson-footer .lesson-card').first().getAttribute('href'),'#lesson/first-value');
+        assert.equal(await page.locator('.lesson-resources').isVisible(),true);
+        assert.equal(await id(page,'complete').isVisible(),true);
+
       }else{
         assert.equal(await id(page,'stride-more-config').evaluate(e=>e.open),false);
         assert.match(await id(page,'stride-context').innerText(),/9 elements · 2 blocks × 2 threads · stride 4/);

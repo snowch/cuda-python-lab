@@ -44,6 +44,16 @@ learner understand the concept, or merely make them operate the course?
   detail and recovery. Retain the complete editable CUDA program, authentic
   simulator output, and accurate native-toolchain context.
 
+- Do not repeat in prose or a second diagram what a worked example has already
+  taught effectively. End with one short key takeaway, if it helps consolidate
+  the learning, rather than a second explanation of the same example.
+- Keep the recommended learning path in prerequisite order. Do not invite the
+  learner to jump forward to a later challenge that depends on untaught
+  concepts. Use the next-lesson link for progression. Keep the course outline
+  freely navigable for experienced readers; link back to prerequisites only
+  when useful, and offer clearly optional, relevant references without making
+  them necessary detours.
+
 Use the page-by-page review checklist in issue #178 to classify existing
 interactions as keep, simplify or remove. Lessons 1–3 and the first-launch
 compiler lab are the initial pilot; the rest of the course remains in scope for
