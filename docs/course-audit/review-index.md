@@ -34,6 +34,7 @@ limitations.
 | Check | Canonical criterion |
 | --- | --- |
 | Cognitive load, repetition, lesson ending and prerequisite order | [Teach each concept as simply as possible](../course-design-guide.md#teach-the-concept-as-simply-as-possible) |
+| Necessity of every item, simpler alternatives, preservation map and full before/after learner flow | [Simplification audit](../course-design-guide.md#simplification-audit) |
 | Sentence purpose, exact actions and comparisons, completeness of referents, conditions and feedback | [Clear wording and uncluttered UI](../course-design-guide.md#headings-and-clear-wording) |
 | Small runnable cases, local questions, prediction, editable code, results and reversible preparation | [Experiments and editors](../course-design-guide.md#experiments-and-editors) |
 | Identify prose that needs a visual explanation; specify its question, relationships, values, placement and replacement text | [Concept diagrams](../course-design-guide.md#concept-diagrams) |
@@ -51,7 +52,8 @@ objective and prerequisite concepts, smallest runnable example, and the
 continuous learning path through instructions, diagram, controls, editor,
 Console, notebook and next lesson. List exact wording or UI states, what the
 learner must infer, learner consequences, specific proposed corrections, and
-priorities. Link to existing defects rather than creating duplicates. Separate
+priorities. Investigate simpler alternatives and record the preservation map
+for required learning, optional capabilities, accuracy and recovery. Link to existing defects rather than creating duplicates. Separate
 accepted fixes, new findings, candidates and untested scope. Store reproducible
 steps, observations and screenshots, link the implementation PR and tests when
 available, and explicitly note any remaining real-device, native hardware or

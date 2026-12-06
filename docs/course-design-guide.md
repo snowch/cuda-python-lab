@@ -54,10 +54,53 @@ learner understand the concept, or merely make them operate the course?
   when useful, and offer clearly optional, relevant references without making
   them necessary detours.
 
+### Simplification audit
+
+Do not merely improve the wording or move an existing panel. Investigate
+whether a substantially simpler design can teach the same learning objectives
+and preserve useful capabilities. The default beginner path should contain
+only what helps the learner understand, practise or check the current concept.
+
+- Start with the required learning outcomes and the smallest meaningful
+  runnable task. Examine the entire rendered journey, including optional
+  activities, results, references, empty/error/stale states and recovery, not
+  just the section that prompted the review.
+- For every heading, explanation, diagram, statistic, label, control and
+  disclosure, identify the *unique* learning or functional value it adds.
+  Ask what would be lost if it were removed, merged, shortened or moved to
+  relevant optional detail. If it adds no distinct value, remove it.
+- Compare alternative arrangements rather than accepting existing components
+  as constraints. Combine overlapping visual explanations, questions,
+  controls and result interpretations; avoid a second workflow for the same
+  task. Prefer one readily identifiable entry point per action or purpose.
+  Progressive disclosure should reduce cognitive load, not create a maze of
+  nested choices or repeat the entry point outside it.
+- Distinguish essential teaching, useful optional exploration, and
+  operational safeguards. Preserve the full editable program, correct
+  conceptual explanations and caveats, actual run evidence, learner control,
+  accessibility, saved work, undo and recovery. Retain safeguards even if
+  their presentation can be simplified; do not expose their implementation
+  details as routine learning steps.
+- Record a before/after preservation map: for each removed or merged item,
+  name the retained concept, capability or safety/accuracy requirement and
+  its new visible location or relevant optional path. If nothing useful is
+  lost, state why. If a capability or learning outcome really would be lost,
+  retain it or explicitly justify a replacement. Do not treat hiding
+  necessary content or sacrificing technical correctness as simplification.
+- Walk the proposed main and optional paths. Check the number of competing
+  headings, duplicated labels/actions, mandatory configuration steps,
+  scroll/backtracking and proximity of question, control, prediction, Run
+  and evidence before and after. Use these observations to establish a
+  simpler journey, not arbitrary targets for word count or click count.
+  Verify the preserved experiments, recovery and accessibility in the
+  rendered implementation. Functional checks are not proof of learning
+  effectiveness.
+
 Use the page-by-page review checklist in issue #178 to classify existing
-interactions as keep, simplify or remove. Lessons 1–3 and the first-launch
-compiler lab are the initial pilot; the rest of the course remains in scope for
-subsequent review rather than receiving unrelated changes.
+items as keep, simplify, combine, make optional or remove, with a concrete
+rationale and preservation map. Lessons 1–3 and the first-launch compiler lab
+are the initial pilot; the rest of the course remains in scope for subsequent
+review rather than receiving unrelated changes.
 
 ## Comparison that established the standard
 

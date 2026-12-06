@@ -91,3 +91,70 @@ captured in [launch controls](screens/lesson2-wording-390-controls.jpg) and
 proposed here is not yet tested; verify current source, direct touch/keyboard
 selection and scroll stability, all listed runs, optional diagnosis, notebook
 exports, saved work and 320/390/820/1440px in both themes when implementing.
+
+## Follow-up: simplification and preservation map
+
+The [simplification audit](../../course-design-guide.md#simplification-audit)
+asks more than whether a sentence is clear or a control could be moved.
+Investigate a simpler whole-page design that preserves the learning and useful
+capabilities. In the learner's quoted excerpt the important material competes
+with repeated descriptions, multiple preparation paths, technical statistics
+and repeated recovery affordances.
+
+The core outcomes are: (1) understand that blocks group threads in a launch;
+(2) use a global thread index to assign an element and skip invalid indices;
+(3) predict and compare complete versus missing output. Distinguish logical
+work from physical placement (the architecture explanation explicitly requested
+for Lesson 2). The optional investigations genuinely teach different things:
+grouping invariance, zero hiding a missing write, another faulty launch and
+professional debugging/tooling techniques. Preserve these without requiring
+them on the beginner path.
+
+| Existing content or capability | Disposition / simpler alternative | What remains, where and why |
+| --- | --- | --- |
+| Skip to main content, header, breadcrumbs, chapter navigation | Keep functional chrome; do not count a keyboard-only skip link or breadcrumb as redundant lesson prose. | Accessible navigation, runner/offline/theme status and lesson location remain. |
+| Title, subtitle, “Give each addition a thread”, “Three-element program · source-level model”, “One addition per array position” | Combine. One action-oriented worked-example heading and one sentence connecting Lesson 1 to three additions. No standalone model label. | Learning objective, context and model provenance directly where the calculated result is shown. |
+| Three input/output columns and selected addition | Keep, shorten prose. Combine work and index explanation in one selected-thread result. | Values a, b and initial out, direct column selection, readable calculated arithmetic such as 2 + 20 = 22. |
+| CPU launch, logical grid, local/global thread labels, selected thread and guard | Keep one integrated logical explanation. Link selected thread to array column and source line in the same visual; explain labels once before use. | Launch brackets, blocks, threads, unique global index, valid/skip or missing position. No separate duplicated selected-thread paragraphs. |
+| “4 launched · 3 in bounds · 1 skip the store · 3 elements covered · 0 uncovered” | Shorten to the counts relevant to the current question: 4 launched, 3 write, 1 skips; or 2 launched, 1 element unwritten. | All coverage reasoning remains in the map; exact launch statistics optional if needed, no misleading actual-trace claim. |
+| Expanded coordinate equation and separate What/Why code feedback | Main path teaches `cuda.grid(1)`, array length and `i < n`. Keep one short source excerpt/selected condition next to the calculated work. Defer expanded API equation unless the lesson needs it now. | Full editable program below; optional exact formula, coordinate definitions, debugger fields and source-vs-run distinctions. |
+| Physical GPU alternatives | Preserve the meaningful hardware picture the learner requested. One compact comparison with a single explanation of logical versus physical; when a one-block example only changes an arbitrary SM label, show one placement. | Assignments are illustrative, SM capacity may permit multiple blocks, execution need not be simultaneous, global index does not depend on placement. Two distinct alternatives available where they teach this. |
+| Required launch buttons and optional duplicate launch configuration choices | Investigate **one launch selector** beside prediction/Run. Use 2 blocks × 2 and 1 block × 2 as the beginner comparison; expose 1 × 4 for same-total grouping only when exploring it. State exactly what selecting/preparing does. | All supported launches, source changes, current selected launch, no automatic execution, precise prediction and compare. A two-step preview/apply is warranted when edits are custom or destructive, not repeated just because another menu exists. Preserve safeguards for dirty/saved work. |
+| Optional zero/marker experiment and other faulty launch | One clearly named optional investigation per distinct question. Make inputs/initialisation editable in a relevant advanced disclosure; use the same launch selection and Run rather than a parallel workflow. | Original input-pair cancellation, marker 0/−1, full/missing launch, manual 1 × 1 fault and repair still possible; concrete named actions and evidence. |
+| Undo preparation / Review undo preparation / Undo preparation | Consolidate into one obvious recovery entry, with inline or accessible confirmation/review when needed. Do not bypass scope or conflicts. | Same previous source, review of affected program, confirmation, transactional undo/recovery and preservation of learner edits; not three competing labels. |
+| Python source, editor tools, notebook, prediction | Keep complete editable source. Put chosen launch and question below it, next to the existing prediction and Run; use one note label that explains persistence. | Code editing, syntax, reveal/restore/export, full notebook/native path and learner-owned prediction. |
+| Console output, expected/actual arrays, coverage, selected observations | Actual Console output once; expected sums once, concise missing-index reason beside result. More detailed evidence only where useful, not repeat every value. | Actual GPGPU-Sim result, independent arithmetic reference, correct-vs-error/stale distinctions, missing write diagnosis, optional launch observations, PTX and execution timeline. |
+| Key takeaway, References, Further GPU investigation, completion/footer | Existing revised ending is largely appropriate. Simplify resource cross-references; keep optional tools closed and next lesson clear. | Concise retained learning, relevant further reading/native investigation, explicit completion and prerequisite-ordered next lesson. |
+
+### Candidate primary reading path
+
+1. One worked example: **Three additions with four threads.** Show arrays,
+   CPU launch/grid and selected index/guard together. One calculated
+   arithmetic line answers "which element does this thread write?"
+2. One compact physical placement explanation to establish what the GPU
+   hardware does (not a second duplicate logical map).
+3. Full editable Python. **Try two launches:** 2 blocks × 2, then 1 block × 2.
+   The selected launch updates the prepared source and map. Predict, Run,
+   compare `out[2]`; restore four threads and rerun. Keep the control,
+   prediction, Console and short comparison local.
+4. One short takeaway, optional questions/tools with distinct purposes,
+   completion and next lesson.
+
+This is a proposed simplification, not an implemented layout or measured
+improvement. The earlier 390px measurement placed launch controls about
+1070 CSS pixels above Run. An additional live fresh/prepared check confirmed
+that after preparing 1 × 2 the page exposes “Undo preparation” and “Review
+undo preparation” simultaneously; activating the former opens the latter,
+which contains “Undo restores the earlier program” and another “Undo
+preparation” button. Review and confirmation have genuine protective value;
+the duplicate entry points do not. The earlier audit and actual simulator
+outputs cover the remainder of the page; no new execution or undo test is
+claimed for this follow-up.
+
+When implementing, compare visible headings/controls, distinct entry points,
+mandatory selections, prediction-to-Run/result and repeated launch-to-Run
+scroll distances before and after. Verify actual arrays, alternative groupings,
+zero marker and faulty launch, current output identity, editable source and
+notebook, undo and concurrent/dirty work recovery, keyboard/touch and all
+responsive states. Preserve the useful capabilities in the table. Do not
+claim educational effectiveness from fewer labels alone.

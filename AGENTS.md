@@ -18,6 +18,15 @@ Assume the learner can read Python functions, loops, and array indices. Teach CU
 - Use the simulator Console or the GPU notebook's program output for learner results. Teach hardware through the actual CUDA code, notebook output, and clearly labeled calculations or diagrams.
 - Separate a Python execution error from a starter-reference comparison and a question about understanding. Treat an intentional output change as a valid result. State the assumptions of analytical counts and which conclusions need hardware measurements.
 
+## Simplify without losing the learning
+
+Apply the [simplification audit](docs/course-design-guide.md#simplification-audit) to
+the whole learner path. Challenge whether each element adds unique value and
+compare simpler alternatives. Record what would be lost, how retained concepts
+and useful capabilities are preserved, and the actual before/after flow. Remove
+duplicates rather than just rewording or relocating them; keep technical
+accuracy, optional exploration, accessible operation and recovery intact.
+
 ## Decide when to use a diagram
 
 Apply the canonical [concept diagram review criteria](docs/course-design-guide.md#concept-diagrams). Look for inputs flowing through a process, dependent steps or branches, thresholds that change an outcome, and summaries that combine individual results. Name the question the visual helps the learner answer. In the review, quote the original passage, specify parts, connections, concrete values, units or thresholds, and name where the visual belongs and what sentences it can replace. Keep essential assumptions and caveats visible. Use a short wording change when it answers the question cleanly.
