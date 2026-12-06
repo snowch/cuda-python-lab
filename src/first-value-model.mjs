@@ -15,7 +15,7 @@ export function firstValuePrograms(starter) {
 export function firstValuePrediction(program) {
   if (!program) return 'What do you expect your program to print? Follow your own print statements.';
   if (program.store === 42 && !program.printed && program.host === 0) {
-    return 'In the starter, the host starts at 0 and the kernel stores 42. What will each array contain after copy-back: out_host, out and result? What would change if the kernel stored 73?';
+    return 'Before changing 42 to 73, predict which arrays (out_host, out and result) will change and what the Console will print.';
   }
   return `In the open program, the host starts at ${program.host} and the kernel stores ${program.store}. What will out_host, out and result contain after copy-back? ${program.printed?'Predict both printed arrays in order: the copied result, then the original host array.':'Predict the printed result.'}`;
 }
@@ -39,8 +39,8 @@ export const firstValueStages = [
   },
   {
     title:'Create the host array', lines:['    out_host = np.zeros(1, dtype=np.float32)'],
-    what:'The CPU creates out_host with one zero. float32 stores each number in 32 bits.',
-    why:'The kernel needs output storage. Here we start with a CPU array to give the GPU array an initial value. We could also allocate directly on the device.',
+    what:'The CPU creates out_host = [0.0]. float32 is a 32-bit floating-point number type.',
+    why:'We start with a CPU array so we can compare the original and the device copy.',
   },
   {
     title:'Create the device array', lines:['    out = cuda.to_device(out_host)'],
@@ -65,7 +65,7 @@ export const firstValueStages = [
   {
     title:'Execute the kernel', lines:['    out[0] = 42'],
     what:'The GPU thread writes 42 to element zero of out. The original CPU array still holds zero.',
-    why:'The argument points to the device allocation. This assignment changes that allocation.',
+    why:'The kernel receives out, not out_host. Only out changes.',
   },
   {
     title:'Retrieve the result', lines:['    result = out.copy_to_host()'],

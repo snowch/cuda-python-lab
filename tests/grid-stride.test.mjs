@@ -80,7 +80,7 @@ test('grid and block-width stride agree with independent modular arithmetic for 
   for(const f of fixtures){
     const clean=standaloneProgram(kernel,f), sources=stridePrograms(clean,f);
     assert.ok(sources.has(clean));
-    assert.equal(sources.size,f.scalars.n===35?12:6);
+    assert.equal(sources.size,[35,9].includes(f.scalars.n)?12:6);
     for(const p of sources.values()){
       const {n,blocks,width,stride,model}=p, total=blocks*width;
       const ids=Array.from({length:total},(_,index)=>index);
@@ -145,7 +145,7 @@ test('the visit map, preview, shared kernel, prediction and undo agree with the 
   assert.equal(await id('stride-body').locator('select').count(),0);
 
   assert.equal(await id('stride-apply').isVisible(),true);
-  assert.equal(await id('program-options').evaluate(el=>el.open),false);
+  assert.equal(await id('program-options').evaluate(el=>el.open),true);
   await id('stride-width').selectOption('4');
   await id('stride-rule').selectOption('block');
   assert.match(await id('stride-preview').textContent(),/kernel\[2, 4\].*stride = cuda.blockDim.x/s);
@@ -154,7 +154,7 @@ test('the visit map, preview, shared kernel, prediction and undo agree with the 
   await id('stride-apply').click();
   await id('prediction-prompt').filter({hasText:'stride 4'}).waitFor();
   await saved();
-  assert.match(await id('stride-counts').textContent(),/4 visited once, 31 visited more than once.*66 modeled visits/);
+  assert.match(await id('stride-counts').textContent(),/4 indices visited once.*31 overlap/);
   await page.getByRole('button',{name:'7 ×2 · Index 7, 2 modeled visits',exact:true}).press('Enter');
   assert.match(await id('stride-owners').textContent(),/first index shared by these threads is 7/);
   assert.deepEqual(await id('stride-owner-paths').locator('li').allTextContents(),[
@@ -204,7 +204,7 @@ test('the visit map, preview, shared kernel, prediction and undo agree with the 
 
   await id('case').selectOption('2');
   await id('stride-context').filter({hasText:/7 elements/}).waitFor();
-  assert.match(await id('stride-counts').textContent(),/7 enter the loop · 9 skip it/);
+  assert.match(await id('stride-counts').textContent(),/7 indices visited once.*9 threads skip/);
   await id('stride-blocks').locator('[data-index="7"]').press('Enter');
   assert.match(await id('stride-guard').textContent(),/7 < 7 is false/);
   assert.equal(await id('prediction').inputValue(),'');

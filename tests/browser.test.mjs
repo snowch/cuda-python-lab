@@ -26,7 +26,6 @@ async function openLesson(page, slug) {
   await page.locator("#course-nav > summary").click();
   await page.locator(`#lesson-nav a[href="#lesson/${slug}"]`).click();
   await page.getByRole("heading", { name: lessons[slug].title, exact: true }).waitFor();
-  if(slug==='grid-stride')await reviewStrideConfiguration(page);
 }
 
 async function readSource(editor) {
@@ -69,7 +68,7 @@ test("course location shares the outline row across routes, sizes and themes", a
         await contents.waitFor({ state: "visible" });
         assert.equal(await contents.locator(".nav-group").count(), 5);
         assert.equal(await contents.locator(".nav-topic").count(), 13);
-        assert.equal(await contents.locator(".lesson-link").count(), 53);
+        assert.equal(await contents.locator(".lesson-link").count(), 54);
         const row = await page.locator(".course-row").boundingBox();
         const panel = await contents.boundingBox();
         const heading = await page.locator("main h1").boundingBox();
@@ -102,24 +101,24 @@ test("every case exports a CUDA notebook containing its complete program", async
   await runBrowser(t, { width: 1200, height: 900 }, async (page) => {
     for (const [slug, lesson] of Object.entries(lessons)) {
       await openLesson(page, slug);
+      if(!lesson.cases.length){
+        assert.equal(slug,"first-launch");
+        const file = await downloadFile(page,page.locator("#download-compiler-notebook"));
+        assert.ok(JSON.parse(file.contents).cells.some(c=>c.cell_type==="code"&&c.source.includes("first_launch_ms")));
+        continue;
+      }
       assert.ok(await page.getByRole("button", { name: "Run", exact: true }).isVisible());
       const kernel = await readFile(new URL(`../src/kernels/${slug}.py`, import.meta.url), "utf8");
       const starter = standaloneProgram(kernel, lesson.cases.find(c=>c.id===lesson.defaultCaseId)??lesson.cases[0]);
-      const excerpts = await page.locator(".lesson-excerpt code").allTextContents();
-      if (slug === "first-value") assert.equal(await page.locator("#worked-python").textContent(),starter.trimEnd());
+      const excerpts = await page.locator(".lesson-excerpt code, .rel-source-pair pre code").allTextContents();
+      if (["first-value","vector-add","grid-stride"].includes(slug)) assert.ok(excerpts.length>0,slug);
       else if (["divergence","reduction","histogram","scan","tiled-transpose","matmul","softmax"].includes(slug)) {
         assert.equal(await page.locator(`#${slug}-code`).textContent(),kernel.trimEnd()+"\n\n# Host launch\n"+starter.split("\n").find(line=>line.trim().startsWith("kernel[")).trim());
-      } else if (slug === "vector-add") {
-        const code=await page.locator("#map-code").textContent();
-        assert.equal(code,kernel.trimEnd()+"\n\n# Host launch\n"+starter.split("\n").find(line=>line.trim().startsWith("kernel[")).trim());
       }
       else if (slug === "transfers") assert.equal(await page.locator("#transfer-code").textContent(),starter.trimEnd());
       else if (slug === "coalescing") {
         const code = await page.locator("#sector-code").textContent();
         assert.ok(starter.includes(code.split("\n").map(line=>"    "+line).join("\n")),slug);
-      } else if (slug === "grid-stride") {
-        const loop=await page.locator("#stride-code").textContent();
-        assert.ok(starter.includes(loop.split("\n").map(line=>"    "+line).join("\n")),slug);
       } else if (["gather","stencil","precision","sync-debug","fusion"].includes(slug)) {
         assert.equal(await page.locator(`#${slug}-code`).textContent(), kernel.trimEnd());
       } else assert.ok(excerpts.length > 0, slug);
@@ -130,6 +129,7 @@ test("every case exports a CUDA notebook containing its complete program", async
         const indent = firstLine.match(/^ */)[0];
         assert.ok(starter.includes(lines.map((line) => line && indent + line).join("\n")), slug);
       }
+      if(slug==="grid-stride")await reviewStrideConfiguration(page);
       for (const [index, fixture] of lesson.cases.entries()) {
         if (lesson.cases.length > 1) await page.getByRole("combobox", { name: "Starter case", exact: true }).selectOption(String(index));
         if (["reduction","histogram","scan","tiled-transpose","matmul","softmax"].includes(slug)) {
@@ -167,10 +167,10 @@ test("the full first program is keyboard accessible and edits reach both exports
     const edited = starter.replace("out[0] = 42", "out[0] = 73")
       .replace("    return result", "    print(out_host.tolist())\n    return result");
     await replaceSource(page, editor, edited);
-    assert.match(await page.locator("#worked-python").textContent(), /out\[0\] = 42/);
+    assert.match(await page.locator(".rel-source").innerText(), /out\[0\] = 42/);
     await editor.press("Escape");
     await page.keyboard.press("Tab");
-    assert.equal(await page.locator("#run").evaluate((button) => button === document.activeElement), true);
+    assert.equal(await page.locator("#prediction").evaluate((field) => field === document.activeElement), true);
     const file = await downloadFile(page, page.getByRole("button", { name: "Download notebook" }));
     assert.ok(JSON.parse(file.contents).cells.some((cell) => cell.source === "%%experiment first-value one exported\n" + edited));
     await editorTools(page).click();
@@ -211,7 +211,7 @@ test("notebook and whole-work backup preserve independent and shared programs", 
 
 test("case changes preserve the shared kernel and the host draft for each case", async (t) => {
   await runBrowser(t, { width: 390, height: 850 }, async (page) => {
-    await openLesson(page, "grid-stride");
+    await openLesson(page, "grid-stride");await reviewStrideConfiguration(page);
     const input = page.getByRole("combobox", { name: "Starter case", exact: true });
     await input.selectOption("0");
     const editor = sourceEditor(page);

@@ -246,8 +246,10 @@ test('Worked models retain one local sequence and keyboard focus or a direct lan
       await page.goto(base+'#lesson/'+slug);
       let root,control,description;
       if(slug==='first-value'){
-        root=id('walkthrough');await root.waitFor();
-        control=root.locator('[data-next]');description=id('worked-stage');
+        root=page.locator('.relationship-example');await root.waitFor();
+        assert.equal(await root.locator('button,select').count(),0);
+        assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+        records.push({slug,width,dpr,theme,description:await root.innerText()});continue;
       }else if(slug==='precision'){
         root=id('precision-reveal');await root.waitFor();await root.locator('summary').press('Enter');
         assert.match(await id('precision-model').innerText(),/11 rounds to 12/);

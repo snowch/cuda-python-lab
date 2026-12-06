@@ -1,52 +1,45 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {launchChromium,serveBuild} from './browser-support.mjs';
-import {inspectConnectors} from './diagram-geometry.mjs';
 
-// Diagram frames group the teaching objects. Connectors may cross frame edges
-// when entering or leaving a component. Only these endpoint segments may touch
-// individual object cards. Labels and independent connectors have no exceptions.
-const endpointObjects = {
-  4:{data:[null,'out_host']},
-  5:{data:['out_host','out']},
-  6:{code:[null,'Compiled kernel']},
-  7:{code:['Compiled kernel','Loaded kernel']},
-  9:{code:['Loaded kernel',null],data:[null,'out']},
-  10:{data:['out','result']},
-  11:{data:['result',null]},
-};
-
-test('first-value connectors clear one another, arrowheads, labels and unrelated objects at every stage',async t=>{
+// The static architecture has three horizontal connections, each with a CSS
+// triangular arrowhead, and a separate vertical write operation. Endpoints
+// are specific component/array rows, not arbitrary labels in a table.
+test('first-value connectors clear unrelated objects, labels and arrowheads at all sizes',async t=>{
   const url=await serveBuild(t),browser=await launchChromium(t);
-  for(const width of [320,390,820,1440]) for(const theme of ['light','dark']){
+  for(const width of [320,390,820,1440])for(const theme of ['light','dark']){
     const page=await browser.newPage({viewport:{width,height:1000},colorScheme:theme});
     await page.goto(url+'#lesson/first-value');
-    const diagram=page.locator('#worked-architecture svg:visible');
-    const next=page.locator('#walkthrough [data-next]');
+    const diagram=page.locator('.rel-host-device');
     await diagram.waitFor();
-    assert.equal(await diagram.getAttribute('class'),width<=520?'diagram-phone':'diagram-wide');
-    for(let stage=4;stage<=11;stage++){
-      const result=await inspectConnectors(diagram,endpointObjects[stage] ?? {});
-      assert.equal(result.connectors,stage===9?2:1);
-      assert.deepEqual(result.issues,[],width+' '+theme+', stage '+stage+' '+JSON.stringify(result));
-      if(stage===9){
-        t.diagnostic(width+' '+theme+' '+JSON.stringify(result.clearances));
-        if(width===820 && theme==='light'){
-          // These are the deployed paths reported crowding each other on the
-          // owner's tablet. The widened spacing assertion must reject them.
-          const code=diagram.locator('path.flow.code'), data=diagram.locator('path.flow.data');
-          const correct=await Promise.all([code.getAttribute('d'),data.getAttribute('d')]);
-          await code.evaluate(el=>el.setAttribute('d','M491 116 H501 V76 H493'));
-          await data.evaluate(el=>el.setAttribute('d','M490 83 H503 V192 H492'));
-          const old=await inspectConnectors(diagram,endpointObjects[stage]);
-          assert.ok(old.issues.some(message=>message.startsWith('code/data connector clearance')),JSON.stringify(old));
-          t.diagnostic('Prior wide route '+JSON.stringify(old.clearances));
-          await code.evaluate((el,d)=>el.setAttribute('d',d),correct[0]);
-          await data.evaluate((el,d)=>el.setAttribute('d',d),correct[1]);
+    const issues=await diagram.evaluate(root=>{
+      const errs=[],box=e=>e.getBoundingClientRect(),bounds=box(root),items=[...root.querySelectorAll('.rel-entity,.rel-array')];
+      const links=[...root.querySelectorAll('.rel-link')],paths=[];
+      for(const link of links){
+        const row=link.style.gridRow,host=items.find(e=>e.style.gridRow===row&&e.classList.contains('host')),
+          device=items.find(e=>e.style.gridRow===row&&e.classList.contains('device'));
+        const shaft=box(link.querySelector('.rel-shaft')),label=box(link.querySelector('span'));
+        const left=box(host),right=box(device),y=shaft.top+shaft.height/2;
+        const head={left:link.classList.contains('left')?shaft.left-1:shaft.right-6,
+          right:link.classList.contains('left')?shaft.left+6:shaft.right+1,top:y-5,bottom:y+5};
+        paths.push({top:head.top,bottom:head.bottom});
+        if(label.bottom>head.top-1)errs.push('Label collides with arrow: '+link.textContent);
+        if(head.left<bounds.left||head.right>bounds.right||head.top<bounds.top||head.bottom>bounds.bottom)errs.push('Clipped arrowhead');
+        if(y<left.top||y>left.bottom||y<right.top||y>right.bottom)errs.push('Connector misses row');
+        if(Math.abs(shaft.left-left.right)>5||Math.abs(shaft.right-right.left)>5)errs.push('Connector misses horizontal endpoint: '+link.textContent);
+        for(const el of items)if(el!==host&&el!==device){
+          const b=box(el);
+          if(b.left<shaft.right&&b.right>shaft.left&&b.top<head.bottom&&b.bottom>head.top)errs.push('Connector crosses unrelated object');
         }
       }
-      if(stage<11) await next.press('Enter');
-    }
+      for(let i=1;i<paths.length;i++)if(paths[i-1].bottom>paths[i].top)errs.push('Connectors overlap');
+      const write=box(root.querySelector('.rel-write')),thread=box(root.querySelector('.rel-entity.device')),mem=box(root.querySelector('.rel-memory.device'));
+      if(write.top<thread.bottom||write.bottom>mem.top+1)errs.push('Write overlaps thread or device-memory boundary');
+      return {errs,links:links.map(l=>({label:l.innerText,direction:l.classList.contains('left')?'left':'right'}))};
+    });
+    assert.deepEqual(issues.errs,[],width+' '+theme);
+    assert.deepEqual(issues.links,[{label:'Launch',direction:'right'},{label:'Copy data',direction:'right'},{label:'Copy back',direction:'left'}]);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
     await page.close();
   }
 });

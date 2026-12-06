@@ -195,7 +195,8 @@ test('Lesson 1 interaction reference and Lessons 3–6: responsive task, model a
     const page=await browser.newPage({viewport:{width,height:900},colorScheme:theme,hasTouch:true,reducedMotion:'reduce'});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     for(const [i,slug] of ['first-value',...slugs].entries()){
-      await page.goto(url+'#lesson/'+slug);
+      await page.goto(url+(slug==='grid-stride'?'#investigate/':'#lesson/')+slug);
+      if(slug==='grid-stride')await reviewStrideConfiguration(page,true);
       const id=n=>page.locator('#'+n);
       const target=i===0?id('trace-title'):id(labels[i-1]);
       await target.waitFor();
@@ -204,7 +205,7 @@ test('Lesson 1 interaction reference and Lessons 3–6: responsive task, model a
       await target.evaluate(el=>el.scrollIntoView({block:'start'}));
       if(outDir)await page.screenshot({path:join(outDir,`${width}-${theme}-${slug}.jpg`),type:'jpeg',quality:78});
       let control;
-      if(slug==='first-value')control=page.getByRole('button',{name:'Next walkthrough step',exact:true});
+      if(slug==='first-value'){assert.equal(await page.locator('.relationship-example button').count(),0);records.push({width,theme,slug,heading:await page.locator('h1').innerText(),visibleText:await target.innerText()});continue;}
       if(slug==='grid-stride')control=id('stride-array').locator('[data-index="7"]');
       if(slug==='transfers')control=page.getByRole('button',{name:'Next transfer step'});
       if(slug==='coalescing')control=id('sector-lanes').locator('[data-index="7"]');

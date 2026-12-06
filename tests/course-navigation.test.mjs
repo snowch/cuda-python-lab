@@ -8,20 +8,20 @@ import {serveBuild,launchChromium} from "./browser-support.mjs";
 const groups=["mastery","architecture","performance","ai","advanced","inference","jetson","distributed"];
 const all={...lessons,...Object.assign({},...groups.map(g=>catalog[g+"Lessons"]))};
 const {parts,order}=courseStructure([...modules,...groups.map(g=>catalog[g+"Module"])],all);
-const expected=`first-value vector-add grid-stride transfers coalescing divergence reduction histogram scan tiled-transpose matmul softmax gather stencil precision sync-debug fusion mastery-rectangular mastery-adversarial mastery-volume mastery-scatter mastery-block-choice mastery-hierarchical-reduction mastery-stable-compaction
+const expected=`first-value first-launch vector-add grid-stride transfers coalescing divergence reduction histogram scan tiled-transpose matmul softmax gather stencil precision sync-debug fusion mastery-rectangular mastery-adversarial mastery-volume mastery-scatter mastery-block-choice mastery-hierarchical-reduction mastery-stable-compaction
 mastery-warp-eligibility mastery-cache-reuse mastery-mixed-precision mastery-registers mastery-primitives mastery-streams mastery-benchmark mastery-roofline
 mastery-mma mastery-gemm mastery-attention mastery-kv-cache mastery-routing mastery-instruction-dependencies mastery-atomic-ordering mastery-buffer-lifetimes mastery-graph-replay mastery-quantisation mastery-inference-accounting mastery-moe-execution mastery-inference-capstone
 jetson-memory jetson-power jetson-edge-inference jetson-capstone
 distributed-partition distributed-topology distributed-collectives distributed-scaling`.trim().split(/\s+/);
-test("canonical part hierarchy retains all 53 identities and backward prerequisites",async()=>{
+test("canonical part hierarchy retains all 54 identities and backward prerequisites",async()=>{
  assert.deepEqual(order,expected);
- assert.deepEqual(parts.map(p=>p.lessons.length),[24,8,13,4,4]);
- assert.equal(order.reduce((n,s)=>n+(all[s].prerequisites?.length??0),0),108);
+ assert.deepEqual(parts.map(p=>p.lessons.length),[25,8,13,4,4]);
+ assert.equal(order.reduce((n,s)=>n+(all[s].prerequisites?.length??0),0),109);
  const manifest=JSON.parse(await readFile(new URL("../dist/release.json",import.meta.url)));
  assert.ok(manifest.files.some(f=>f.path==="course-structure.mjs"));
  assert.deepEqual(courseProgress(order,{}),{count:0,next:order[0],label:"Start learning"});
  assert.deepEqual(courseProgress(order,{[order[0]]:true,[order[2]]:true}),{count:2,next:order[1],label:"Continue learning"});
- assert.deepEqual(courseProgress(order,Object.fromEntries(order.map(x=>[x,true]))),{count:53,next:undefined,label:"Review contents"});
+ assert.deepEqual(courseProgress(order,Object.fromEntries(order.map(x=>[x,true]))),{count:54,next:undefined,label:"Review contents"});
 });
 const evidence=process.env.CUDA172_EVIDENCE;
 test("five-part outline and drawer: all routes, focus, touch, responsive layout and progression", {timeout:240000},async t=>{
@@ -36,7 +36,7 @@ test("five-part outline and drawer: all routes, focus, touch, responsive layout 
   assert.equal(await links.count(),5);
   assert.ok(await links.evaluateAll(nodes=>nodes.every(a=>Boolean(document.getElementById(a.hash.slice("#course/".length))))));
   assert.deepEqual(await page.locator(".course-module a[data-progress-lesson]").evaluateAll(a=>a.map(x=>x.dataset.progressLesson)),expected);
-  assert.deepEqual(await page.locator(".course-part h2 .section-count").allTextContents(),["24 lessons","8 lessons","13 lessons","4 lessons","4 lessons"]);
+  assert.deepEqual(await page.locator(".course-part h2 .section-count").allTextContents(),["25 lessons","8 lessons","13 lessons","4 lessons","4 lessons"]);
   assert.equal(await page.locator(".course-module h3").count(),13);
   assert.ok(await page.evaluate(()=>{const ids=[...document.querySelectorAll("[id]")].map(e=>e.id);return ids.length===new Set(ids).size;}));
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -63,13 +63,13 @@ test("five-part outline and drawer: all routes, focus, touch, responsive layout 
  await page.locator("#completion-note").filter({hasText:"Progress saved in this browser."}).waitFor();
  await page.goto(base+"#course");await page.locator("#course-start-action").waitFor();
  assert.equal(await page.locator("#course-start-action").innerText(),"Continue learning");
- assert.equal(await page.locator("#course-start-action").getAttribute("href"),"#lesson/vector-add");
- for(const index of [23,31,44,48,52]){
+ assert.equal(await page.locator("#course-start-action").getAttribute("href"),"#lesson/first-launch");
+ for(const index of [24,32,45,49,53]){
   await page.goto(base+"#lesson/"+order[index]);
   await page.waitForFunction(title=>document.querySelector("h1")?.textContent===title,all[order[index]].title);
-  assert.equal(await page.locator(".lesson-next").getAttribute("href"),index===52?"#course":"#lesson/"+order[index+1]);
+  assert.equal(await page.locator(".lesson-next").getAttribute("href"),index===53?"#course":"#lesson/"+order[index+1]);
   await page.locator(".lesson-next").click();
-  if(index<52){await page.waitForFunction(title=>document.querySelector("h1")?.textContent===title,all[order[index+1]].title);assert.equal(await page.locator(".lesson-card").first().getAttribute("href"),"#lesson/"+order[index]);}
+  if(index<53){await page.waitForFunction(title=>document.querySelector("h1")?.textContent===title,all[order[index+1]].title);assert.equal(await page.locator(".lesson-card").first().getAttribute("href"),"#lesson/"+order[index]);}
   else await page.locator(".course-modules").waitFor();
   await page.goBack();await page.waitForFunction(title=>document.querySelector("h1")?.textContent===title,all[order[index]].title);
  }
@@ -85,7 +85,7 @@ test("five-part outline and drawer: all routes, focus, touch, responsive layout 
  },expected);
  await page.goto(base+"#course");await page.reload();await page.locator("#course-start-action").waitFor();
  assert.equal(await page.locator("#course-start-action").innerText(),"Review contents");
- assert.match(await page.locator("#course-start-progress").innerText(),/53 of 53/);
+ assert.match(await page.locator("#course-start-progress").innerText(),/54 of 54/);
  await page.locator("#course-start-action").click();await page.waitForFunction(()=>document.activeElement?.id==="course-lessons-title");
  await page.close();
 });

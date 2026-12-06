@@ -41,6 +41,13 @@ test("Numba compiles the edited kernel and the browser runs the program in GPGPU
     if(page.url().startsWith(url))await page.evaluate(slug => {location.hash=`lesson/${slug}`;},slug);
     else await page.goto(`${url}#lesson/${slug}`);
     await page.getByRole("heading", { name: lesson.title, exact: true }).waitFor();
+    if(!lesson.cases.length){
+      assert.equal(slug,"first-launch");
+      await page.locator("#run").click();
+      await page.locator("#compiler-observed").waitFor({timeout:50000});
+      assert.equal(await page.locator("#run-output").innerText(),"out = [42.0]");
+      continue;
+    }
     if(slug==='grid-stride')await reviewStrideConfiguration(page);
     for (const [index, fixture] of lesson.cases.entries()) {
       if (lesson.cases.length > 1) await page.getByRole("combobox", { name: "Starter case", exact:true }).selectOption(String(index));
@@ -66,7 +73,7 @@ test("Numba compiles the edited kernel and the browser runs the program in GPGPU
   await replaceProgram(page, edited);
   const result = await runProgram(page);
   assert.deepEqual(result, { status: "Ran in GPGPU-Sim.", output: "out = [73.0]\nThis stays in the browser [0.0]" });
-  const ptx = await page.locator("#ptx-output").textContent();
+  const ptx = await page.waitForFunction(source=>{const saved=JSON.parse(localStorage.getItem("cuda-python-lab-v1")||"{}").results?.["first-value"]?.[0];return saved?.source===source&&saved.ptx;},edited).then(h=>h.jsonValue());
   assert.match(ptx, /\.entry/);
   assert.match(ptx, /\bst\.b32\s+\[%rd\d+\],\s*1116864512;/);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);

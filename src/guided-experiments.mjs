@@ -209,7 +209,7 @@ export const guides = {
     phase(1,'copy','one','Find the device copy','Read the argument to cuda.to_device in main().',{...read,anchor:'cuda.to_device(out_host)'}),
     phase(2,'run','one','Run the starter','Read the value printed by main() in the Console.'),
     phase(3,'write','one','Change the device value','Compare the two Console runs.',{after:['write73'],instruction:'Change out[0] = 42 to out[0] = 73. Run and read the copied result.'}),
-    phase(3,'host','one','Inspect the original host array','Compare the copied result with the original host array in the same run.',{before:['write73'],after:['originalHost'],anchor:'return result',instruction:'Keep the kernel that writes 73. Add print(out_host.tolist()) immediately before return result in main(). Run again.'}),
+    phase(4,'host','one','Inspect the original host array','Compare the copied result with the original host array in the same run.',{before:['write73'],after:['originalHost'],anchor:'return result',instruction:'Keep the kernel that writes 73. Add print(out_host.tolist()) immediately before return result in main(). Predict both printed values, run again, and explain why the arrays contain different values.'}),
   ],
   'vector-add': [
     phase(1,'tiny-run','three','Run three additions','Read the three printed sums.',{instruction:'Run Three elements · 2 blocks of 2. Compare the three printed sums with your prediction.'}),
@@ -217,10 +217,10 @@ export const guides = {
     phase(3,'tiny-missing','three','Launch too few threads','Check which output retains its initial value.',{before:['tinyFour'],after:['tinyTwo'],anchor:'kernel[1, 4]',instruction:'Change kernel[1, 4] to kernel[1, 2]. Predict and run. Which position has no launched owner?'}),
   ],
   'grid-stride': [
-    phase(1,'small-loop','nine-4','Follow four threads across nine elements','Check the values printed at indices 3 and 7.',{instruction:'Run the nine-element program with two blocks of two threads. Predict the indices visited by global thread 3, then compare those output values.'}),
-    phase(1,'visits','stride-16','Trace the sixteen-thread launch','Compare the listed indices with the printed array.'),
-    phase(2,'eight','stride-16','Halve the block width','The starter launches 16 threads in total. Your edit launches 8. Compare the full array and the spacing between visits.',{after:['launch8'],anchor:'kernel[2, 8]'}),
-    phase(3,'overlap','stride-16','Reason about an incorrect stride','On paper, list the visits of global threads 3 and 7 using a stride of four.',{...read,before:['launch8'],instruction:'Keep the eight-thread launch. For Thread 3 in each block, list the indices below 35 it would visit if the stride were four. What is their first shared index?'}),
+    phase(1,'small-loop','nine-4','Follow four threads across nine elements','Check the values printed at indices 1 and 5.',{instruction:'With two blocks of two threads and nine elements, predict global thread 1’s indices and doubled values. Run and compare out[1] and out[5]. Then change kernel[2, 2] to kernel[2, 1] in main(), predict the new stride and rerun. Does the printed array change?'}),
+    phase(2,'visits','stride-16','Trace the sixteen-thread launch','Compare the listed indices with the printed array.'),
+    phase(3,'eight','stride-16','Halve the block width','The starter launches 16 threads in total. Your edit launches 8. Compare the full array and the spacing between visits.',{after:['launch8'],anchor:'kernel[2, 8]'}),
+    phase(4,'overlap','stride-16','Reason about an incorrect stride','On paper, list the visits of global threads 3 and 7 using a stride of four.',{...read,before:['launch8'],instruction:'Keep the eight-thread launch. For Thread 3 in each block, list the indices below 35 it would visit if the stride were four. What is their first shared index?'}),
   ],
   transfers: [
     phase(1,'bytes','affine-33','Measure the three array sizes','Run before and after inserting the print. Sum the three printed byte counts.',{after:['bytes'],anchor:'return result'}),
@@ -303,7 +303,7 @@ export const guides = {
 
 const questions = {
   'vector-add': {'three':'For the three-element starter, what will out print? Which launched thread has no valid element?'},
-  'grid-stride': {'nine-4':'With four threads and nine elements, which indices does global thread 3 visit? What values does it write?', 'stride-8':'With eight threads and 35 elements, which indices does global thread 3 visit?', 'short-7':'With seven elements and sixteen launched threads, how many threads enter the loop?'},
+  'grid-stride': {'nine-4':'With four threads and nine elements, which indices does global thread 1 visit? What values does it write?', 'stride-8':'With eight threads and 35 elements, which indices does global thread 3 visit?', 'short-7':'With seven elements and sixteen launched threads, how many threads enter the loop?'},
   transfers:{'affine-33':'With 33 float32 values per array, how many logical bytes do the two input copies and one output copy request?', 'affine-8':'For eight float32 elements in each of x, y and out, how many bytes cross between host and device in total?'},
   coalescing:{narrow:transposePrediction(5,13)},
   scan:{weights:'What final running total will the program print at out[12]? Check it by adding the thirteen input weights.'},

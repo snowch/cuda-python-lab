@@ -175,7 +175,7 @@ test('Contents gives direct touch and keyboard access to all seven active labs, 
      await page.locator('#course-nav > summary').tap();
      const jump=id('part-programming-contents-jump');
      await jump.waitFor({state:'visible'});
-     assert.match(await jump.innerText(),/24 lessons/);
+     assert.match(await jump.innerText(),/25 lessons/);
      await jump.focus();await page.keyboard.press('Enter');
      await page.waitForFunction(()=>document.activeElement?.id==='contents-part-programming-title');
      assert.equal(await id('contents-mastery').locator('.lesson-link').count(),7);

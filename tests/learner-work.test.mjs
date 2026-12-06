@@ -273,7 +273,9 @@ test('legacy v1 work and stale per-window handoff import once without replacing 
     localStorage.setItem(key,JSON.stringify(current));
     sessionStorage.setItem(oldKey,JSON.stringify(legacy));
   }, {key:workKey,oldKey,current,legacy});
-  await page.goto(url + '#lesson/grid-stride'); await editor(page).waitFor(); await reviewStrideConfiguration(page,true); await saved(page);
+  // The saved reading handoff targets the canonical lesson hash. Do not
+  // switch to the diagnosis route before observing its restored case.
+  await page.goto(url + '#lesson/grid-stride'); await editor(page).waitFor(); await saved(page);
   assert.equal(await page.locator('#case').inputValue(), '1');
   assert.equal(await source(page), '# current\n' + original(1));
   assert.equal(await answer(page).inputValue(), '');

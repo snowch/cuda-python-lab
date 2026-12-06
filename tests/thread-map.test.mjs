@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 import {standaloneProgram} from '../src/host-program.mjs';
 import {lessons} from '../src/course.mjs';
 import {debugComparison,coverage,describeCellObservation,locateThread,vectorPrograms} from '../src/thread-map-model.mjs';
-import {launchChromium,serveBuild,reviewMapperConfiguration} from './browser-support.mjs';
+import {launchChromium,serveBuild,reviewMapperConfiguration,chooseMapperLaunch} from "./browser-support.mjs";
 
 const slug='vector-add', fixtures=lessons[slug].cases;
 const kernel=await readFile(new URL('../src/kernels/vector-add.py',import.meta.url),'utf8');
@@ -72,7 +72,7 @@ test('a selected observation cannot certify another cell or conceal a disagreeme
 test('the mapper protects source identity, host-only ownership and scoped predictions',async t=>{
   const url=await serveBuild(t), browser=await launchChromium(t), page=await browser.newPage();
   const starter=standaloneProgram(kernel,fixtures[0]);
-  await page.goto(url+'#lesson/vector-add');
+  await page.goto(url+'#investigate/vector-add');
   const id=s=>page.locator('#'+s), editor=page.getByRole('textbox',{name:'Python program source'});
   const thread=page.getByRole('button',{name:'1 i 1 · Block 0, thread 1, global 1, active',exact:true});
   await thread.press('Enter');
@@ -88,20 +88,20 @@ test('the mapper protects source identity, host-only ownership and scoped predic
   assert.equal(await id('map-body').locator('select').count(),0);
   await id('prediction').fill('2 × 2, normal inputs, zero initial: last 33');
   await reviewMapperConfiguration(page);
-  await id('map-small-launch').getByRole('button',{name:'1 × 2',exact:true}).click();await id('map-diagnostic').locator('summary').click();
+  await chooseMapperLaunch(page,'1 × 2');await id('map-diagnostic').locator('summary').click();
   await id('map-initial').selectOption('-1');await id('map-pair').selectOption('cancel');
-  assert.match(await id('prediction-prompt').innerText(),/2 blocks × 2/);
-  assert.match(await id('map-preview').innerText(),/kernel\[1, 2\].*b_host\[-1\].*np.full/s);
-  await id('map-apply').press('Enter');await id('prediction-prompt').filter({hasText:'1 block × 2'}).waitFor();
+  assert.match(await id('prediction-prompt').innerText(),/1 block × 2/);
+  assert.match(await id('map-preview').innerText(),/b_host\[-1\].*np.full/s);
+  await id('map-apply').press('Enter');await id('prediction-evidence').filter({hasText:'starts at -1'}).waitFor();
   assert.match(await id('prediction-evidence').innerText(),/\[1, 2, 3\] and \[10, 20, -3\].*starts at -1/);
   await id('compare-prediction').press('Enter');
   assert.equal(await page.locator(':focus').getAttribute('id'),'prediction');
   assert.match(await id('prediction').inputValue(),/last 33/);
-  assert.match(await id('notes-scope').innerText(),/earlier runs/);
+  assert.match(await id('notes-scope').innerText(),/Notes stay when you change the launch/);
   await id('map-array').locator('[data-index="2"]').press('Enter');assert.match(await id('map-equation').innerText(),/no launched owner/);
   assert.equal(await id('map-blocks').locator('[aria-pressed="true"]').count(),0);assert.match(await id('map-selected-work').innerText(),/stays -1/);
-  await id('map-undo').press('Enter');assert.equal(await page.locator(':focus').getAttribute('id'),'undo-prepare');
-  await id('undo-prepare').press('Enter');await id('prediction-prompt').filter({hasText:'2 blocks × 2'}).waitFor();
+  await page.locator('#program-options > summary').press('Enter');await id('undo-prepare').focus();
+  await id('undo-prepare').press('Enter');await id('prediction-evidence').filter({hasText:'[10, 20, 30]'}).waitFor();
   assert.ok((await id('prediction').inputValue()).includes('last 33'));
   await editor.press('Control+a');await page.keyboard.insertText(starter+'# my exact source\n');
   await id('map-unavailable').waitFor();assert.match(await id('prediction-prompt').innerText(),/edited vector program/);
@@ -112,23 +112,22 @@ test('the mapper protects source identity, host-only ownership and scoped predic
   assert.equal(await readFile(await file.path(),'utf8'),starter+'# my exact source\n');
 });
 
-test('the retired player leaves the first lesson, its complete worked program and every other recording available',async t=>{
+test('the first lesson keeps its fixed worked example and all remaining recordings available',async t=>{
   const release=JSON.parse(await readFile(new URL('../dist/release.json',import.meta.url),'utf8'));
-  for (const retired of ['first-value','vector-add','grid-stride'])
+  for (const retired of ['first-value','first-launch','vector-add','grid-stride'])
     assert.equal(release.files.filter(f=>f.path.startsWith('media/'+retired+'/')).length,0);
 
-  for(const lesson of Object.keys(lessons).filter(s=>!['first-value','vector-add','grid-stride'].includes(s)))
+  for(const lesson of Object.keys(lessons).filter(s=>!['first-value','first-launch','vector-add','grid-stride'].includes(s)))
     for(const name of ['walkthrough.mp4','poster.webp','captions.vtt'])assert.ok(release.files.some(f=>f.path==='media/'+lesson+'/'+name));
   const url=await serveBuild(t), browser=await launchChromium(t), page=await browser.newPage();
-  await page.goto(url+'#lesson/first-value');await page.locator('#worked-architecture').waitFor();
+  await page.goto(url+'#lesson/first-value');await page.locator('.rel-host-device').waitFor();
   assert.equal(await page.locator('video').count(),0);
-  assert.equal(await page.locator('#worked-architecture .value:visible').count(),1);
-  for (let i=0;i<7;i++) await page.locator('#walkthrough [data-next]').press('Enter');
-  assert.deepEqual(await page.locator('#worked-architecture .value:visible').allTextContents(),['out_host [0]','out [42]','result [42]']);
+  assert.deepEqual(await page.locator('.rel-host-device .rel-array strong').allTextContents(),['[0.0]','[0.0]','[42.0]','[42.0]']);
+  assert.equal(await page.locator('.relationship-example button').count(),0);
   await page.goto(url+'#lesson/vector-add');
   assert.equal(await page.locator('#walkthrough').count(),0);
   assert.equal(await page.locator('video').count(),0);
-  await page.goto(url+'#lesson/grid-stride');
+  await page.goto(url+'#investigate/grid-stride');
   await page.locator('#walkthrough > summary').press('Enter');
   assert.equal(await page.locator('video').count(),0);
   assert.equal(await page.locator('#walkthrough-transcript h3:visible').count(),4);

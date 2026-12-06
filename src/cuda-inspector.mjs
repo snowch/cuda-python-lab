@@ -5,18 +5,10 @@ export function launchStatistics({blocks,width,n}) {
     launched:blocks*width,inBounds:Math.min(n,blocks*width),skips:Math.max(0,blocks*width-n)};
 }
 
-export const inspectorIntroduction=`<div id="map-foundations" class="inspector-foundations">
-  <h3>One addition per array position</h3>
-  <p>Think of the arrays as three rows, lined up by index. A thread works down one column: read <code>a[i]</code> and <code>b[i]</code>, then write their sum to <code>out[i]</code>.</p>
-  <p class="addition-caption">Select a column to follow its addition. The output values here are the initial values, before the kernel runs.</p>
-  <div id="map-array" class="logical-tiles addition-lanes" role="group" aria-label="Array positions and their owning threads"></div>
-  <div id="map-inspection" class="addition-result" aria-live="polite" aria-atomic="true">
-    <span id="map-selected-owner"></span>
-    <p id="map-selected-work"></p>
-    <small>Calculated from the source · not a simulator result</small>
-  </div>
-  <h3>From a CPU launch to a GPU grid</h3>
-  <p>A <strong>block</strong> groups threads. The <strong>grid</strong> contains all the blocks in one launch. The first launch number counts blocks; the second counts threads per block.</p>
+export const inspectorIntroduction=(diagnostics=false)=>`<div id="map-foundations" class="inspector-foundations">
+  <p>Lesson 1 wrote one value. Here each thread adds <code>a[i] + b[i]</code> and writes the sum to <code>out[i]</code>.</p>
+  ${diagnostics?"":'<p class="editor-note">Fixed worked example · 2 blocks of 2 threads. Editing Python below does not change this diagram.</p>'}
+  <p>A <strong>block</strong> groups threads; the <strong>grid</strong> is all blocks in a launch. In <code>kernel[2, 2]</code>, the first number counts blocks, the second counts threads per block. Each thread has a local number within its block and a unique global index across the grid.</p>
   <figure class="launch-architecture" aria-label="Logical CUDA launch hierarchy">
     <div class="launch-host">
       <h4>CPU <span>Host</span></h4>
@@ -33,30 +25,42 @@ export const inspectorIntroduction=`<div id="map-foundations" class="inspector-f
         <div class="launch-grid-heading"><strong>Grid</strong><span id="inspector-total"></span></div>
         <div id="map-blocks" class="addition-blocks" role="group" aria-label="Launch grid by block"></div>
         <p id="map-counts" class="foundation-stat"></p>
-        <p id="map-architecture-focus" class="launch-focus"></p>
       </div>
     </div>
-    <figcaption>Choose a thread to highlight its matching array column. Its global index is unique; local numbers restart at zero in each block. This is the logical launch, not a picture of physical GPU cores.</figcaption>
+    <figcaption>${diagnostics?"Select a thread or array column to follow its work. Arrow keys move between tiles. ":""}The grid shows logical work, not physical GPU cores.</figcaption>
   </figure>
-  <p><code>cuda.grid(1)</code> gives each thread a unique index in the one-dimensional grid. Count the threads in earlier blocks and add the local number:</p>
-  <pre class="inspector-launch"><code>i = cuda.blockIdx.x * cuda.blockDim.x + cuda.threadIdx.x</code></pre>
-  <p>In the starter, block 1, thread 0 gives <code class="inline-equation">1 × 2 + 0 = 2</code>.</p>
-  <p><code>n</code> is the array length. <span id="inspector-coverage"></span> The bounds guard <code>if i &lt; n</code> prevents access outside the array.</p>
+  ${diagnostics ? `<div id="map-array" class="logical-tiles addition-lanes" role="group" aria-label="Array positions and their owning threads"></div>` : `<table id="map-array" class="fixed-addition-table" aria-label="Thread-to-array mapping in the fixed example">
+    <thead><tr><th scope="col">Array index</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th></tr></thead>
+    <tbody><tr><th scope="row">Global thread</th><td>0</td><td>1</td><td>2</td></tr>
+    <tr><th scope="row"><code>a</code></th><td>1</td><td>2</td><td>3</td></tr>
+    <tr><th scope="row"><code>b</code></th><td>10</td><td>20</td><td>30</td></tr>
+    <tr><th scope="row"><code>out</code> before</th><td>0</td><td>0</td><td>0</td></tr>
+    <tr class="fixed-addition-result"><th scope="row"><code>out</code> after</th><td>11</td><td>22</td><td>33</td></tr></tbody></table>`}
+  <p><code>cuda.grid(1)</code> gives the global index by one-dimensional indexing: block number × threads per block + local thread number. <code>n</code> is the array length. <code>if i &lt; n</code> skips indices outside it.</p>
+  ${diagnostics ? `<div id="map-inspection" class="addition-result" aria-live="polite" aria-atomic="true">
+    <span id="map-architecture-focus"></span>
+    <p id="map-equation"></p>
+    <p id="map-guard"></p>
+    <p id="map-selected-work"></p>
+    <small>Calculated from the open Python, not a simulator result.</small>
+  </div>` : `<p>For block 1, local thread 0, <code>i = 1 * 2 + 0 = 2</code>. Global thread 3 has <code>i = 3</code>; <code>3 &lt; 3</code> is false, so it skips the addition.</p>`}
 </div>`;
 
-export const inspectorPlacementDetails=`<section class="physical-architecture" aria-labelledby="physical-placement-title">
+export const inspectorPlacementDetails=(diagnostics=false)=>`<section class="physical-architecture" aria-labelledby="physical-placement-title">
   <h3 id="physical-placement-title">How blocks map to GPU hardware</h3>
-  <p>The GPU assigns each block to one <strong>streaming multiprocessor (SM)</strong>, a hardware unit that executes threads. More than one block may fit on an SM when resources allow.</p>
-  <figure class="placement-architecture" aria-label="Two illustrative physical placements of the logical grid">
+  <p>The GPU assigns each block to a <strong>streaming multiprocessor (SM)</strong>, a hardware unit that executes threads. An SM can execute multiple blocks if it has capacity. The thread’s global index does not depend on the SM.</p>
+  <figure class="placement-architecture" aria-label="Illustrative physical placements of the logical grid">
     <div class="placement-source"><span>Logical blocks from the launch above</span><div id="inspector-placement-blocks"></div></div>
     <div class="architecture-flow" aria-label="GPU scheduling assigns blocks to streaming multiprocessors"><span aria-hidden="true" class="architecture-arrow">↓</span><span>GPU assigns blocks to SMs</span></div>
-    <div id="inspector-placement" class="inspector-placement" aria-label="Illustrative alternative placements of the open launch"></div>
-    <figcaption>Two possible placements, not observed scheduling or SM numbers. Blocks may run at different times. SMs contain execution units such as CUDA cores; a logical thread is not a dedicated physical core.</figcaption>
+    <div id="inspector-placement" class="inspector-placement" aria-label="Illustrative alternative placements of the ${diagnostics?"open launch":"fixed launch"}"></div>
+    <figcaption>Illustrative placement, not measured scheduling. Blocks may run at different times; SMs contain CUDA cores. A thread is not a dedicated physical core.</figcaption>
   </figure>
 </section>`;
 
 export const inspectorFields=`<div id="inspector-fields">
-  <h3 id="inspector-focus-title">Selected logical thread · source-level model</h3>
+  <h3 id="inspector-focus-title">Selected thread</h3>
+  <p>In one dimension, <code>cuda.blockIdx.x</code> is the block number, <code>cuda.blockDim.x</code> is threads per block, and <code>cuda.threadIdx.x</code> is the local thread number.</p>
+  <p><code>i = cuda.blockIdx.x * cuda.blockDim.x + cuda.threadIdx.x</code></p>
   <dl id="inspector-values" class="inspector-values inspector-local" aria-labelledby="inspector-focus-title"></dl>
   <p id="inspector-no-owner" hidden></p>
   <p class="editor-note">Source model, not captured debugger state. The highlighted line explains the source, not instruction stepping.</p>
@@ -94,8 +98,9 @@ export function renderInspector(root,p,cell){
   get('inspector-total').textContent=`${p.blocks} × ${p.width} = ${stats.launched} thread${stats.launched===1?'':'s'} total`;
   get('map-blocks').style.setProperty('--launch-blocks',p.blocks);
   get('inspector-placement-blocks').innerHTML=Array.from({length:p.blocks},(_,i)=>`<span data-source-block="${i}">Block ${i}</span>`).join('');
-  get('inspector-placement').innerHTML=placement(p,true)+placement(p,false);
-  get('inspector-coverage').textContent=stats.launched>p.n?`Thread ${stats.launched-1} has no matching array column.`:stats.launched<p.n?`Only ${stats.launched} ${stats.launched===1?'thread launches':'threads launch'}. Output ${p.n-stats.launched===1?'index':'indices'} ${Array.from({length:p.n-stats.launched},(_,i)=>i+stats.launched).join(', ')} ${p.n-stats.launched===1?'has':'have'} no launched owner; unlike a thread whose guard is false, no thread even reaches the guard for those positions.`:`Every launched thread has a valid destination.`;
+  get('inspector-placement').innerHTML=placement(p,true)+(p.blocks>1?placement(p,false):'');
+
+  if(!get('inspector-launch-values'))return;
   fields(get('inspector-launch-values'),[['Kernel',stats.kernel],['Grid dimensions',`(${stats.grid.join(', ')})`],['Block dimensions',`(${stats.block.join(', ')})`],['Threads per block',stats.threadsPerBlock],['Total launched threads',stats.launched],['In bounds',stats.inBounds],['Skip access',stats.skips]]);
   if (!cell) return;
   const owner=cell.block!==null;
