@@ -26,7 +26,11 @@ test('direct tablet exploration highlights actual relationships without menu or 
   assert.equal(await id('map-inputs').isVisible(),true);
   await reviewMapperConfiguration(page);
   await chooseMapperLaunch(page,'1 × 2');await id('map-diagnostic').locator('summary').click();await id('map-pair').selectOption('cancel');await id('map-initial').selectOption('-1');await id('map-apply').click();
-  await id('prediction-prompt').filter({hasText:'1 block × 2'}).waitFor();
+  // The launch is unchanged by this input edit, so its prediction and the
+  // previous saved status may already match before the asynchronous
+  // preparation replaces the tiles. Wait for the newly applied model first.
+  await tiles('map-array',2).and(page.locator('[aria-label$="initial out -1"]')).waitFor();
+  await id('map-preview').filter({hasText:'Controls match the open Python.'}).waitFor();
   await id('work-status').filter({hasText:'Learner work saved'}).waitFor();
   await tap('map-array',2);assert.deepEqual(await selected('map-blocks'),[]);
   assert.match(await id('map-selected-work').innerText(),/stays -1/);
