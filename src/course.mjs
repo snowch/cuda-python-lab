@@ -203,8 +203,9 @@ export const lessons = {
   },
   transfers: {
     sourceTarget: "out[i] = alpha * x[i] + y[i]",
-    title: "Count bytes moved between host and GPU",
-    summary: "Separate the kernel’s array accesses from the copies that get data to and from a GPU.",
+    title: "Count bytes copied between CPU and GPU",
+    defaultCaseId: "affine-8",
+    summary: "Distinguish copying array data from reading and writing arrays already on the GPU.",
     intro: [
       "In main(), cuda.to_device copies x and y to the GPU.",
       { label: "Allocate, launch, and copy back in the 33-element case", from: "out = cuda.device_array(33, dtype=np.float32)",
@@ -225,8 +226,8 @@ export const lessons = {
   },
   coalescing: {
     sourceTarget: "out[col, row] = values[row, col]",
-    title: "See how threads group memory accesses",
-    summary: "Use a matrix transpose to see why neighboring threads can read nearby addresses and write far apart.",
+    title: "Group nearby memory accesses",
+    summary: "See how transposing a matrix changes the grouping of memory addresses.",
     intro: [
       "A streaming multiprocessor (SM) executes the threads of a block in groups called warps. Each warp has 32 positions called lanes. A partial warp leaves some lanes unused. In a two-dimensional block, lanes are numbered across x before moving to the next y. The kernel uses x for the column and y for the row.",
       { label: "Read one matrix element and swap its coordinates", from: "col, row = cuda.grid(2)",
@@ -247,7 +248,7 @@ export const lessons = {
   divergence: {
     sourceTarget: "if x < 0:",
     title: "When threads take different branches",
-    summary: "Reorder the same 64 signed values and compare which lanes take each path.",
+    summary: "See how rearranging the same values changes which warps take different paths.",
     intro: [
       "A warp is a group of 32 CUDA threads on NVIDIA GPUs. A lane is a thread’s position within its warp. Each 32-thread block in this example contains one warp. A branch chooses a path through code. Warp divergence occurs when lanes in the same warp choose different paths.",
       { label: "Choose a path for each input", from: "x = values[i]", through: "out[i] = x" },

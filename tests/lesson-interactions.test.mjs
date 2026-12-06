@@ -64,33 +64,4 @@ test('direct tablet exploration highlights actual relationships without menu or 
   assert.ok(geometry.tile>=geometry.toolbar,'keyboard focus is not concealed by the sticky toolbar');
 });
 
-test('transfer allocations stay in fixed positions and local active statement is fully shown',async t=>{
-  const url=await serveBuild(t),browser=await launchChromium(t),page=await browser.newPage({viewport:{width:320,height:844},hasTouch:true,reducedMotion:'reduce'});
-  const id=n=>page.locator('#'+n);
-  await page.goto(url+'#lesson/transfers');await id('transfer-code').waitFor();
-  assert.equal(await page.locator('.transfer-trace select').count(),0);
-  assert.equal(await page.locator('.transfer-trace [data-prev],.transfer-trace [data-next]').count(),2);
-  const next=page.getByRole('button',{name:'Next transfer step'});
-  const rects=()=>page.locator('.transfer-slot').evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect(),container=e.closest('.transfer-memory').getBoundingClientRect();return [r.x-container.x,r.y-container.y,r.width,r.height];}));
-  for(const width of [320,390,820,1024,1440]){
-    await page.setViewportSize({width,height:844});
-    for(const fixture of ['0','1']){
-      await id('case').selectOption(fixture);
-      // Reset the visual trace through a real case switch even if its value was already selected.
-      await id('case').selectOption(fixture==='0'?'1':'0');await id('case').selectOption(fixture);
-      const start=await rects();
-      for(let i=0;i<10;i++){
-        const panel=await id('transfer-code-panel').boundingBox();
-        const lines=await id('transfer-code').locator('.current-line').evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect();return{top:r.top,bottom:r.bottom,left:r.left,right:r.right};}));
-        assert.ok(lines.length);assert.ok(lines[0].top>=panel.y-2&&lines.at(-1).bottom<=panel.y+panel.height+2,`active statement clipped at ${width}, fixture ${fixture}, step ${i+1}`);
-        assert.equal(await id('transfer-code-panel').evaluate(e=>e.scrollWidth),await id('transfer-code-panel').evaluate(e=>e.clientWidth));
-        assert.deepEqual(await rects(),start,'allocation slots remain fixed');
-        assert.equal(await id('transfer-count').innerText(),`${i+1} / 10`);
-        if(i===1)assert.deepEqual(await page.locator('.transfer-slot[data-active="true"]').evaluateAll(els=>els.map(e=>e.dataset.buffer)),['x_host','x']);
-        if(i===8)assert.deepEqual(await page.locator('.transfer-slot[data-active="true"]').evaluateAll(els=>els.map(e=>e.dataset.buffer)),['result','out']);
-        if(i<9){await next.scrollIntoViewIfNeeded();const y=await page.evaluate(()=>scrollY);const r=await next.boundingBox();await page.touchscreen.tap(r.x+r.width/2,r.y+r.height/2);assert.equal(await page.evaluate(()=>scrollY),y,`step scroll changed at width ${width}, case ${fixture}, step ${i+1}`);}
-      }
-      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
-    }
-  }
-});
+// Replaced dashboard UI: see memory-execution-review.test.mjs and lesson-batch-one.test.mjs for canonical layout, actual runs and recovery.

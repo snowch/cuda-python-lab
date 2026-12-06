@@ -8,12 +8,12 @@ import {standaloneProgram} from '../src/host-program.mjs';
 import {variant} from '../src/guided-experiments.mjs';
 import {makeNotebook} from '../src/notebook.mjs';
 import {supportedTransfers} from '../src/transfer-model.mjs';
-import {serveBuild,launchChromium,reviewPreparation,reviewStrideConfiguration} from './browser-support.mjs';
+import {serveBuild,launchChromium,reviewPreparation,reviewStrideConfiguration,selectMemoryCase,memorySlugs} from './browser-support.mjs';
 
 const outDir=process.env.CUDA118_EVIDENCE_DIR;
 const hash=s=>createHash('sha256').update(s).digest('hex');
 const slugs=['grid-stride','transfers','coalescing','divergence'];
-const labels=['stride-proposal','transfer-practical','sector-read-count','divergence-experiment'];
+
 
 test('current notebook questions name the exact transfer policy and divergence print',async()=>{
   for(const slug of ['transfers','divergence']){
@@ -52,7 +52,8 @@ test('Lessons 3–6: actual diagnosis and correction runs, source-linked exports
     const id=name=>page.locator('#'+name),editor=page.getByRole('textbox',{name:'Python program source'});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
-    await page.goto(url+'#lesson/'+slug);
+    await page.goto(url+'#investigate/'+slug);
+    if(memorySlugs.includes(slug))await selectMemoryCase(page,0);
     if(slug==='grid-stride')await reviewStrideConfiguration(page,true);
     const kernel=await readFile(new URL('../src/kernels/'+slug+'.py',import.meta.url),'utf8');
     let index=0, fixture=lessons[slug].cases[0], previousId;
@@ -71,7 +72,7 @@ test('Lessons 3–6: actual diagnosis and correction runs, source-linked exports
     async function edit(code){
       await editor.press('Control+a');await page.keyboard.insertText(code);await saved();
     }
-    async function choose(n){await id('case').selectOption(String(n));index=n;fixture=lessons[slug].cases[n];previousId=undefined;await saved();}
+    async function choose(n){if(memorySlugs.includes(slug))await selectMemoryCase(page,n);else await id('case').selectOption(String(n));index=n;fixture=lessons[slug].cases[n];previousId=undefined;await saved();}
     function expectValues(multiplier){
       if(slug==='grid-stride')return Array.from({length:fixture.scalars.n},(_,i)=>(i+1)*(multiplier??2));
       if(slug==='transfers')return Array.from({length:fixture.scalars.n},(_,i)=>1+(multiplier??1.5)*i/2);
@@ -85,6 +86,7 @@ test('Lessons 3–6: actual diagnosis and correction runs, source-linked exports
     }
     async function run(label,expected,extra,exported=false){
       const py=await source();
+      assert.equal(await id('case').inputValue(),String(index),slug+' / '+label);
       await id('run').click();
       await page.waitForFunction(({slug,index,py,previousId})=>{
         const r=JSON.parse(localStorage.getItem('cuda-python-lab-v1'))?.results?.[slug]?.[index];
@@ -100,8 +102,7 @@ test('Lessons 3–6: actual diagnosis and correction runs, source-linked exports
         const raw=await download('download-notebook'),book=JSON.parse(raw);
         assert.equal(book.cells[4].source.split('\n').slice(1).join('\n'),py);
         if(outDir){await writeFile(join(outDir,slug+'-'+label+'.ipynb'),raw);await writeFile(join(outDir,slug+'-'+label+'.py'),py);}
-        if(slug==='transfers')assert.match(book.cells[0].source,/Current exported program.*(?:2 launches|3 launches)/);
-        if(slug==='divergence')assert.match(book.cells[0].source,/printed negative counts for Blocks 0 and 1/);
+        if(memorySlugs.includes(slug))assert.ok(book.cells[3].source.includes(fixture.label));
       }
       records.push({slug,label,sourceSha256:hash(py),result,expected,extra});
       if(outDir)await writeFile(join(outDir,'runs.json'),JSON.stringify(records,null,2));
@@ -129,43 +130,31 @@ test('Lessons 3–6: actual diagnosis and correction runs, source-linked exports
     }else if(slug==='transfers'){
       await edit(variant(starter(),['bytes']));
       await run('sizes',expectValues(),['132 132 132']);
-      await id('execution-timeline').locator('summary').click();
       for(const [policy,copies] of [['every',2],['resident',1]]){
-        await id('transfer-policy').selectOption(policy);await id('transfer-apply').click();
-        await id('prediction-prompt').filter({hasText:'2 launches'}).waitFor();await saved();
-        await id('timeline-status').filter({hasText:/program changed/i}).waitFor();
+        const prepared=[...supportedTransfers(starter(),fixture).values()].find(p=>p.launches===2&&p.policy===policy);
+        await edit(prepared.source);
         const r=await run(policy,expectValues(),['logical bytes = '+264*copies+' '+132*copies],true);
         const trace=r.executionTrace;assert.equal(trace.complete,true);
         const events=trace.events;assert.equal(events.filter(e=>e.kind==='launch').length,2);
         assert.equal(events.filter(e=>['toDevice','uploadRequest'].includes(e.kind)).reduce((n,e)=>n+e.bytes,0),264*copies);
         assert.equal(events.filter(e=>e.kind==='readRequest').reduce((n,e)=>n+e.bytes,0),132*copies);
-        const file=JSON.parse(await download('timeline-export'));
+        const file=JSON.parse(await download('copy-trace-export'));
         assert.equal(file.metadata.sourceSha256,hash(r.source));assert.equal(file.metadata.runId,r.runId);assert.equal(file.metadata.caseId,fixture.id);
         if(outDir)await writeFile(join(outDir,'transfers-'+policy+'-trace.json'),JSON.stringify(file,null,2));
       }
-      const request=id('timeline-events').getByRole('button',{name:/Copy-to-device request/}).first();
-      await request.tap();
-      assert.equal(await request.getAttribute('aria-expanded'),'true');
-      assert.match(await id('timeline-events').locator('.timeline-detail:visible').innerText(),/not a physical DMA/);
-      if(outDir)await page.screenshot({path:join(outDir,'transfers-request-detail.jpg'),type:'jpeg',quality:80});
-      await request.press('Enter');
-      assert.equal(await request.getAttribute('aria-expanded'),'false');
-      assert.equal(await request.evaluate(el=>el===document.activeElement),true);
       await page.context().setOffline(true);
       try{
         const offline=await run('resident-offline',expectValues(),['logical bytes = 264 132'],true);
         assert.equal(offline.executionTrace.events[0].kind,'runtimeReuse');
-        assert.equal(JSON.parse(await download('timeline-export')).metadata.runId,offline.runId);
+        assert.equal(JSON.parse(await download('copy-trace-export')).metadata.runId,offline.runId);
       }finally{await page.context().setOffline(false);}
-      await page.reload();await id('execution-timeline').evaluate(el=>el.open=true);
-      assert.match(await id('timeline-status').innerText(),/Run finished/);
-      await reviewPreparation(page);await id('undo-prepare').click();await saved();
-      await id('timeline-status').filter({hasText:/program changed/i}).waitFor();
+      await page.reload();await id('copy-observation').waitFor();
+      await edit(starter());assert.equal(await id('copy-observation').isVisible(),false);
       assert.equal(await id('prediction').inputValue(),'Predict first, then compare with the full output.');
       await choose(1);await edit(variant(starter(),['bytes']));await run('short-sizes',expectValues(),['32 32 32']);
       await edit(starter().replace('np.float32(2.5)','np.float32(3.0)')+'\nprint(actual.shape, actual.dtype)\n');
       await run('held-out',expectValues(2),['(8,) float32']);
-      assert.equal(await id('transfer-observed').isVisible(),false);
+      assert.equal(await id('memory-observed').isVisible(),false);
     }else if(slug==='coalescing'){
       await edit(variant(starter(),['column']));
       await run('slice',expectValues(),['[1. 2. 3. 4. 5. 6. 7. 8.]'],true);
@@ -174,14 +163,14 @@ test('Lessons 3–6: actual diagnosis and correction runs, source-linked exports
       // A different sufficient launch is held out from the authored model.
       assert.match(await source(),/kernel\[\(3, 3\), \(5, 2\)\]/);
       await run('held-out',expectValues(),['(13, 5) float32']);
-      assert.match(await id('sector-case').innerText(),/Fixed starter model/);
+      assert.ok(await page.locator('.memory-worked').isVisible());assert.equal(await id('memory-observed').isVisible(),false);
     }else{
-      await id('divergence-count').click();await saved();await run('alternating-count',expectValues(),['16 16'],true);
+      await edit(variant(starter(),['counts']));await run('alternating-count',expectValues(),['16 16'],true);
       await choose(1);await run('grouped',expectValues(),[]);
-      await id('divergence-count').click();await saved();await run('grouped-count',expectValues(),['32 0'],true);
+      await edit(variant(starter(),['counts']));await run('grouped-count',expectValues(),['32 0'],true);
       await edit(starter().replace('x * 0.25','x * 0.5')+'\nprint(actual.shape, actual.dtype)\n');
       await run('held-out',expectValues(0.5),['(64,) float32']);
-      assert.equal(await id('divergence-model').isVisible(),false);
+      assert.ok(await page.locator('.memory-worked').isVisible());assert.equal(await id('memory-observed').isVisible(),false);
     }
     assert.deepEqual(errors,[]);await page.close();
   }
@@ -198,7 +187,7 @@ test('Lesson 1 interaction reference and Lessons 3–6: responsive task, model a
       await page.goto(url+(slug==='grid-stride'?'#investigate/':'#lesson/')+slug);
       if(slug==='grid-stride')await reviewStrideConfiguration(page,true);
       const id=n=>page.locator('#'+n);
-      const target=i===0?id('trace-title'):id(labels[i-1]);
+      const target=i===0?id('trace-title'):memorySlugs.includes(slug)?page.locator('.memory-worked'):id('stride-proposal');
       await target.waitFor();
       assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),theme);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
@@ -206,17 +195,12 @@ test('Lesson 1 interaction reference and Lessons 3–6: responsive task, model a
       if(outDir)await page.screenshot({path:join(outDir,`${width}-${theme}-${slug}.jpg`),type:'jpeg',quality:78});
       let control;
       if(slug==='first-value'){assert.equal(await page.locator('.relationship-example button').count(),0);records.push({width,theme,slug,heading:await page.locator('h1').innerText(),visibleText:await target.innerText()});continue;}
+      if(memorySlugs.includes(slug)){assert.equal(await target.locator('button,select,summary').count(),0);records.push({width,theme,slug,heading:await page.locator('h1').innerText(),visibleText:await target.innerText()});continue;}
       if(slug==='grid-stride')control=id('stride-array').locator('[data-index="7"]');
-      if(slug==='transfers')control=page.getByRole('button',{name:'Next transfer step'});
-      if(slug==='coalescing')control=id('sector-lanes').locator('[data-index="7"]');
-      if(slug==='divergence')control=id('divergence-warps').locator('[data-index="7"]');
       await control.scrollIntoViewIfNeeded();await control.tap();await control.focus();
       const before=await page.evaluate(()=>scrollY);
-      if(slug==='first-value'||slug==='transfers')await control.press('Enter');
-      else{
-        await control.press('Enter');
-        assert.equal(await control.getAttribute('aria-pressed'),'true');
-      }
+      await control.press('Enter');
+      assert.equal(await control.getAttribute('aria-pressed'),'true');
       assert.equal(await control.evaluate(el=>el===document.activeElement),true);
       assert.equal(await page.evaluate(()=>scrollY),before);
       if(outDir)await page.screenshot({path:join(outDir,`${width}-${theme}-${slug}-model.jpg`),type:'jpeg',quality:78});
