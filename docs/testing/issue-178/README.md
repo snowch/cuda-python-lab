@@ -65,3 +65,30 @@ physical GPU latency or simulated cycles.
 Native CPU notebook checks and PTX cross-compilation passed; no physical GPU
 execution or learner-effectiveness study was performed. Course-wide review
 and learner feedback are still outstanding.
+
+## Follow-up: Lesson 2 ending and prerequisite order
+
+Reapplied Frontend Design (remove redundant visual structure and preserve
+typographic hierarchy) and Instructional Design (consolidate learning and
+sequence prerequisites). The three former ending elements are replaced as follows:
+
+- “Explain the authored examples”: the aligned array arithmetic, selected thread,
+  skipped thread, missing-write experiment and Console already supply the
+  explanation and evidence. The new two-sentence takeaway reinforces the rule.
+- “Where the operation happens”: the CPU launch, logical GPU grid, possible SM
+  placements and earlier host/device walkthrough already establish the mental
+  picture. The repeated overview adds no new relationship.
+- “Next debugging challenge”: the shared-memory and block-barrier challenge
+  depends on later concepts. The next link instead leads to the grid-stride
+  lesson, which builds directly on the global index. The outline is unchanged
+  and relevant references remain optional.
+
+The revised ending uses the existing heading, resource rows, completion and
+navigation cards. Inspected the [390px light](screens/lesson2-ending-390-light.jpg),
+[390px dark](screens/lesson2-ending-390-dark.jpg),
+[820px light](screens/lesson2-ending-820-light.jpg) and
+[820px dark](screens/lesson2-ending-820-dark.jpg) views and followed the regular
+Next lesson link by keyboard in all four. The foundation responsive regression
+checks the takeaway, lack of duplicate diagram/forward detour, optional
+resources and previous/next destinations at all four widths and both themes.
+No runner, program, prediction, notebook or diagram geometry is changed.

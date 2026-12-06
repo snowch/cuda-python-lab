@@ -619,12 +619,14 @@ function showLesson(slug) {
       <section class="reading lesson-explanation">
         <h2>What you have learnt</h2>
         <p>The host prepares data, launches the kernel and retrieves the result. The device runs the kernel using its own array. Compiling and loading make the instructions available. The launch submits the work. In the next lesson, several threads will share the work by writing to different elements.</p>
+      </section>` : vectorAdd ? `<section class="reading lesson-explanation">
+        <h2>Key takeaway</h2>
+        <p>In this kernel, each thread uses its global index to identify its array element. Too few threads leave elements unwritten; extra threads must skip invalid indices.</p>
       </section>` : `<section class="reading lesson-explanation">
         ${transfers ? '<h2>When does a result need to come back?</h2><p>If another kernel will use out, it can read the same device buffer. Copy out back when Python needs to read it.</p>'
           : gridStride ? '<h2>Why the stride works</h2><p>In the nine-element starter, the four threads begin at indices 0, 1, 2, and 3. Adding four keeps their visits separate: thread 0 visits 0, 4, and 8. Each array position is visited once. The number of elements need not be a multiple of the number of threads.</p><details class="inspector-supplement"><summary>Compare the larger cases</summary><p>'+escape(lesson.explain)+'</p></details>'
           : coalescing ? '<h2>Why layout matters</h2><p>Coalescing is about how lanes group memory accesses, not the values they calculate. A different kernel can improve the modeled grouping while preserving the transpose. Compare real hardware traffic in the optional GPU investigation.</p>' : `<h2>${divergence ? "Why mixed paths matter" : reduction ? "From partials to one sum" : histogram ? "What counts as evidence of a race?" : scan ? "From a running total to a destination" : tiled ? "What padding changes" : matmul ? "What the tiles reuse" : softmax ? "What the maximum shift preserves" : stencil ? "How each block supplies its own neighbors" : precision ? "Why addition order matters" : syncDebug ? "Separate missing values from barrier participation" : "Explain the authored examples"}</h2><p>${escape(lesson.explain)}</p>`}
         ${diagrams[slug] && !gridStride && !transfers && !coalescing && !localPrediction && !softmax && !gather && !stencil && !precision && !syncDebug ? '<p class="editor-note">Illustration of the starter program.</p>' + diagrams[slug] : ""}
-        ${vectorAdd ? '<p>Next debugging challenge: <a href="#lesson/sync-debug">inspect a missing shared value and block synchronization</a> after you have learnt how threads cooperate.</p>' : ""}
         ${hardwareLocation(slug)}
       </section>`}
     ${cooperative?masteryReference(slug):''}
