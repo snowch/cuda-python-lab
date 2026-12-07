@@ -1,3 +1,4 @@
+import {modelLessonHash} from './browser-support.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {serveBuild,launchChromium} from './browser-support.mjs';
@@ -33,7 +34,7 @@ test('Every remaining canonical route has a fixed relationship and a local learn
  for(const width of [320,390,820,1440])for(const theme of ['light','dark']){
   const page=await browser.newPage({viewport:{width,height:900},colorScheme:theme,hasTouch:true});const errors=[];page.on('pageerror',e=>errors.push(e.message));
   for(const slug of practiceSlugs){
-   const l=lessons[slug];assert.ok(l,slug);await page.goto(base+'#lesson/'+slug);
+   const l=lessons[slug];assert.ok(l,slug);await page.goto(base+modelLessonHash(slug));
    const figure=page.locator('.practice-relationship');await figure.waitFor();const text=await figure.innerText();
    // Arrow glyphs live in the explicit gaps between boxes; never overlap a destination.
    assert.ok(await figure.evaluate(el=>{const nodes=[...el.querySelectorAll('ol li')];return nodes.slice(1).every((e,i)=>{const a=nodes[i].getBoundingClientRect(),b=e.getBoundingClientRect();return innerWidth<=850?b.top-a.bottom>=12:b.left-a.right>=12;});}),slug);

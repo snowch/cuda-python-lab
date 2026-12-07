@@ -1,3 +1,4 @@
+import {calculationExperiments,isCalculationExperiment} from './calculation-experiments.mjs';
 import {practiceRelationship} from './practice-relationships.mjs';
 import {syncDebugMarkup,syncDebugPractical,syncDebugConsole,mountSyncDebug} from './sync-debug-trace.mjs';
 import {timelineMarkup,mountTimeline} from "./execution-timeline.mjs";
@@ -321,7 +322,7 @@ function showCourse(){
       <p class="course-eyebrow">${order.length} lessons · 5 parts</p>
       <h1>CUDA Python Lab</h1>
       <p class="lead">Write and debug CUDA Python kernels, explain GPU performance, and design AI, embedded and multi-GPU workloads.</p>
-      <p>Prerequisites: Python functions, loops and array indexing. Supported programs run in GPGPU-Sim in your browser; calculated models are labelled. Optional native work needs compatible NVIDIA hardware.</p>
+      <p>Prerequisites: Python functions, loops and array indexing. CUDA programs run in GPGPU-Sim in your browser; Python reference calculations and hypothetical models are labelled. Optional native work needs compatible NVIDIA hardware.</p>
       <div class="course-entry"><a id="course-start-action" class="button primary" href="#course"></a>
         <div><p id="course-start-progress"></p><p id="course-start-next"></p></div></div>
     </header>
@@ -460,11 +461,127 @@ function formatLessonIntro(intro, program) {
   }).join("");
 }
 
+// Editor experiments keep their own source/result/notes case. The earlier
+// calculation scenarios remain unchanged on the investigation route.
+function showCalculationExperiment(slug) {
+  const lesson=lessons[slug],spec=calculationExperiments[slug],cpu=spec.mode==='python';
+  const index=lesson.editorExperiment.index,fixture=lesson.cases[index],position=order.indexOf(slug);
+  const starter=fixture.program;
+  main.innerHTML=`<article class="calculation-editor-lesson">
+    <header class="lesson-heading"><h1>${escape(lesson.title)}</h1><p class="lead">${escape(lesson.summary)}</p><p>${escape(spec.intro)}</p></header>
+    <section class="value-trace" aria-labelledby="worked-title">
+      <h2 id="worked-title">${escape(spec.title)}</h2>
+      ${practiceRelationship(slug)}
+      <p>${escape(spec.assumptions)}</p>
+    </section>
+    <section class="reading experiment" aria-labelledby="guided-title">
+      <h2 id="guided-title">Try it yourself</h2>
+      <ol class="mastery-instructions">${spec.steps.map(step=>'<li>'+step.split('`').map((part,i)=>i%2?'<code>'+escape(part)+'</code>':escape(part)).join('')+'</li>').join('')}</ol>
+    </section>
+    <section class="workbench" aria-labelledby="workbench-title">
+      <div class="workbench-card">
+        <div class="editor-top">
+          <div><h2 id="workbench-title">Python source</h2><span class="editor-title">${slug}.py</span><div id="quiet-work-status"></div></div>
+          <details id="editor-tools"><summary>Editor tools</summary><div class="actions">
+            <button class="button" id="restore" type="button">Restore starter</button>
+            <button class="button" id="undo-restore" type="button" hidden>Undo restore</button>
+            <button class="button" id="download-source" type="button">Export .py</button>
+          </div><div id="editor-work-home"></div></details>
+        </div>
+        <p class="editor-shortcuts" id="editor-shortcuts">Ctrl/⌘ + Enter to run · Esc then Tab to leave the editor</p>
+        <p id="draft-note" class="editor-note" role="status" hidden></p>
+        <div id="source" class="codebox"></div>
+        <button type="button" class="button" id="editor-review" hidden>Review saved program</button>
+        <section class="prediction"><label for="prediction">Your prediction</label><p id="prediction-prompt">${escape(spec.question)}</p>
+          <textarea id="prediction" rows="3" aria-describedby="prediction-prompt"></textarea>
+        </section>
+        <div id="urgent-work-home" hidden></div>
+        <div class="workbench-controls"><div class="actions">
+          <button class="button primary" id="run" type="button">Run</button><button class="button" id="stop" type="button" hidden>Stop</button>
+        </div></div>
+      </div>
+      <section class="workbench-card run-console" aria-labelledby="console-title">
+        <h2 id="console-title">Console <span>${cpu?'Python · CPU':'GPGPU-Sim · single device'}</span></h2>
+        <p class="editor-note" id="run-status" role="status"></p>
+        <p id="console-empty" class="editor-note">Program output appears here after Run.</p>
+        <p id="runtime-previous-note" class="editor-note" hidden>Previous program output is shown. The current program has not run.</p>
+        <pre id="run-output" tabindex="0" aria-label="Program output" hidden></pre>
+        <div id="runtime-recovery" hidden><p class="editor-note">Choose Reload lesson while online to load current runner files. Your code and prediction are saved first.</p><button class="button primary" id="reload-runner-files" type="button">Reload lesson</button><details id="runtime-error-details"><summary>File download details</summary><pre id="runtime-error" tabindex="0" role="region" aria-label="Runner file error"></pre></details></div>
+      </section>
+    </section>
+    <section class="reading lesson-explanation"><h2>Key takeaway</h2><p>${escape(spec.takeaway)}</p></section>
+    <section class="lesson-resources" aria-label="Lesson resources">
+      <div class="resource-row"><button id="download-notebook" class="resource-download" type="button">${materialSymbol("menu_book","resource-icon")}<span class="resource-copy"><strong>Download notebook</strong><span>${cpu?'Run the same calculation in Python':'Run the scalar reference on a compatible NVIDIA GPU'}</span></span><span class="resource-chevron" aria-hidden="true">↓</span></button></div>
+      <p><a href="#investigate/${slug}">Further calculation practice and saved case notes</a> · Includes the original independent problems.</p>
+      ${isJetson(slug)||isDistributed(slug)?"":lessonReferences(slug)}
+    </section>
+    <section class="lesson-completion" aria-label="Lesson completion"><label class="completion-label"><input type="checkbox" id="complete" aria-describedby="completion-note" ${state.completed[slug]?'checked':''}> Mark lesson complete</label><p id="completion-note" role="status"></p></section>
+    <nav class="lesson-footer" aria-label="Lesson sequence">
+      <a class="lesson-card" href="${lessonURL(order[position-1])}"><span class="lesson-direction">← Previous lesson</span><strong>${escape(lessons[order[position-1]].title)}</strong></a>
+      <a class="lesson-card lesson-next" href="${order[position+1]?lessonURL(order[position+1]):'#course'}"><span class="lesson-direction">Next lesson →</span><strong>${order[position+1]?escape(lessons[order[position+1]].title):'Course outline'}</strong></a>
+    </nav></article>`;
+  const find=id=>main.querySelector('#'+id);
+  const program=(record=state)=>record.programs[slug]?.[index]??starter;
+  const answer=(record=state)=>record.caseAnswers?.[slug]?.[fixture.id]??'';
+  const prediction=find('prediction');prediction.value=answer();
+  let shownSource=program(),runner;
+  const editor=mountProgramEditor(find('source'),shownSource,()=>saveEditor(),()=>runner.start(),{wrap:true});
+  function restoreStatus(message=''){
+    const isStarter=editor.source===starter;
+    find('restore').disabled=isStarter;
+    find('undo-restore').hidden=!isStarter||state.restoredPrograms[slug]?.[index]===undefined;
+    find('draft-note').textContent=message;find('draft-note').hidden=!message;
+  }
+  function saveEditor(message=''){
+    work.change(['programs',slug,String(index)],editor.source,{displayed:shownSource,hostChanged:true,exactProgram:true});
+    shownSource=editor.source;restoreStatus(message);runner.reset();
+  }
+  runner=attachRunner(main,{
+    mode:spec.mode,getSource:()=>editor.source,getCase:()=>fixture.id,filename:slug+'.py',
+    getResult:()=>state.results[slug]?.[index],
+    saveResult:result=>work.change(['results',slug,String(index)],result),
+  });
+  activeEditor=editor;activeRunner=runner;restoreStatus();
+  prediction.oninput=()=>work.change(['caseAnswers',slug,fixture.id],prediction.value);
+  lessonView={
+    editorNotice:find('editor-review'),
+    snapshot:()=>({slug,index,caseId:fixture.id,context:lesson.title+' · '+fixture.label,
+      program:editor.source,savedProgram:program(work.confirmed),answer:prediction.value,savedAnswer:answer(work.confirmed)}),
+    apply(version){
+      work.refresh(['programs','caseAnswers','restoredPrograms','results']);
+      if(work.dirty||work.saving||work.error)return;
+      prediction.value=version.savedAnswer;shownSource=version.savedProgram;
+      editor.reset(shownSource);restoreStatus('The reviewed program is open.');runner.reset();latestReview.reset();updateSaveStatus();
+    }
+  };
+  find('editor-review').onclick=latestReview.open;
+  find('restore').onclick=()=>{
+    work.change(['restoredPrograms',slug,String(index)],editor.source);
+    find('editor-tools').open=false;editor.reset(starter);saveEditor('The starter is open. Undo restore in Editor tools recovers your edit.');
+  };
+  find('undo-restore').onclick=()=>{
+    const source=state.restoredPrograms[slug]?.[index];if(source===undefined)return;
+    work.change(['restoredPrograms',slug,String(index)],undefined);
+    find('editor-tools').open=false;editor.reset(source);saveEditor('Your previous edit is open.');
+  };
+  find('download-source').onclick=()=>download(slug+'.py',editor.source,'text/x-python');
+  find('download-notebook').onclick=()=>{
+    const notebook=cpu?{nbformat:4,nbformat_minor:2,metadata:{kernelspec:{display_name:'Python 3',language:'python',name:'python3'},language_info:{name:'python'},cuda_lab:{case:fixture.id,execution:'cpu-reference'}},cells:[
+      {cell_type:'markdown',metadata:{},source:'# '+lesson.title+'\n\n'+spec.assumptions+'\n\n'+spec.steps.join('\n\n')},
+      {cell_type:'code',execution_count:null,metadata:{},outputs:[],source:editor.source}
+    ]}:masteryNotebook({lesson,source:editor.source,fixture,runtime:notebookRuntime});
+    if(!cpu)notebook.cells[0].source+='\n\n'+spec.assumptions+'\n\n'+spec.steps.join('\n\n');
+    download(slug+'.ipynb',JSON.stringify(notebook,null,2),'application/json');
+  };
+  find('complete').onchange=()=>{work.change(['completed',slug],find('complete').checked);updateNav(slug);};
+}
+
 function showCalculatedLesson(slug) {
   const lesson=lessons[slug],ai=isAICalculated(slug),jetson=isJetson(slug),distributed=isDistributed(slug),modelOnly=ai||jetson||distributed,spec=distributed?distributedContent[slug]:jetson?jetsonContent[slug]:ai?aiContent[slug]:performanceContent[slug],scenarios=distributed?distributedScenarios(slug):jetson?jetsonScenarios(slug):ai?aiScenarios(slug):benchmarkScenarios,index=order.indexOf(slug);
   main.innerHTML=`<article>
     <header class="lesson-heading"><h1>${escape(lesson.title)}</h1><p class="lead">${escape(lesson.summary)}</p>
 
+      ${isCalculationExperiment(slug)?'<p><a href="#lesson/'+slug+'">Return to the editable lesson</a>. These calculation cases retain their own saved notes.</p>':''}
       ${lesson.intro.map(p=>'<p>'+escape(p)+'</p>').join('')}</header>
     <section class="value-trace" aria-labelledby="guided-title">
       <h2 id="guided-title" tabindex="-1">${escape(spec.heading)}</h2>
@@ -1085,7 +1202,7 @@ function download(name, content, type) {
 function route(moveFocus = false) {
   if (location.hash === "#main") return;
   const requested = location.hash.slice(1);
-  const diagnostics = ['investigate/vector-add','investigate/grid-stride',...memoryReviewSlugs.map(slug=>'investigate/'+slug),...parallelSlugs.map(slug=>'investigate/'+slug),...reuseSlugs.map(slug=>'investigate/'+slug),...designSlugs.map(slug=>'investigate/'+slug)].includes(requested);
+  const diagnostics = ['investigate/vector-add','investigate/grid-stride',...memoryReviewSlugs.map(slug=>'investigate/'+slug),...parallelSlugs.map(slug=>'investigate/'+slug),...reuseSlugs.map(slug=>'investigate/'+slug),...designSlugs.map(slug=>'investigate/'+slug),...Object.keys(calculationExperiments).map(slug=>'investigate/'+slug)].includes(requested);
   const slug = diagnostics ? requested.slice(12) : requested.startsWith("lesson/") ? requested.slice(7) : requested;
   const section = requested.startsWith("course/") ? requested.slice(7) : null;
   const page = section!==null || requested==='' ? "course" : slug === "course" || slug === "gpu" || slug === "compiler" || order.includes(slug) ? slug : order[0];
@@ -1117,6 +1234,7 @@ function route(moveFocus = false) {
     document.querySelector("#download-compiler-notebook").addEventListener("click",()=>download("first-launch-mlir.ipynb",JSON.stringify(sequential?firstLaunchNotebook(notebookRuntime):compilerNotebook(notebookRuntime),null,2),"application/json"));
     if(sequential)document.querySelector('#complete').onchange=event=>{work.change(['completed',page],event.target.checked);updateNav(page);};
   }
+  else if(isCalculationExperiment(page)&&!diagnostics)showCalculationExperiment(page);
   else if(page===benchmarkRoute||isAICalculated(page)||isJetson(page)||isDistributed(page)) showCalculatedLesson(page);
   else showLesson(page,diagnostics);
   // The status may have been placed outside the panel on a foundation page.

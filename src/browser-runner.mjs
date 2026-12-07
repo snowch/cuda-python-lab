@@ -6,11 +6,12 @@ const newRunId=()=>globalThis.crypto?.randomUUID?.()??`${Date.now()}-${++runSequ
 const manager = window.cudaPythonCodeRunner;
 
 // Lesson views own their saved results, while the reading window owns the worker.
-export function attachRunner(root, { getSource, getCase, filename, getResult=()=>null, saveResult=()=>{}, onDisplay=()=>{}, captureTrace=false, validate=()=>null }) {
+export function attachRunner(root, { getSource, getCase, filename, getResult=()=>null, saveResult=()=>{}, onDisplay=()=>{}, captureTrace=false, validate=()=>null, mode="cuda" }) {
   const run=root.querySelector('#run'), stop=root.querySelector('#stop');
   const output=root.querySelector('#run-output'), status=root.querySelector('#run-status');
   const ptx=root.querySelector('#ptx-output'), ptxPanel=root.querySelector('#ptx-panel'), empty=root.querySelector('#console-empty');
   const recovery=root.querySelector('#runtime-recovery'),reload=root.querySelector('#reload-runner-files');
+  manager.configure('',{mode});
   const client={};let busy=false,result=getResult(),loadFailure,cancelled,attempt,validationFailure;
   function display() {
     const saved=getResult();result=loadFailure??saved;
@@ -40,14 +41,14 @@ export function attachRunner(root, { getSource, getCase, filename, getResult=()=
     if(validationFailure){display();return;}
     const runId=newRunId();cancelled=null;attempt=null;loadFailure=null;recovery.hidden=true;run.classList.add('primary');setBusy(true);if(empty)empty.hidden=true;status.classList.remove('error');status.textContent='Starting…';onDisplay();
     const recorder=captureTrace?windowTrace(runId,caseId):null;
-    manager.execute(client,'',{source,filename,runId,...(recorder?{traceOriginUs:recorder.originUs}:{})},reply=>{
+    manager.execute(client,'',{source,filename,runId,mode,...(recorder?{traceOriginUs:recorder.originUs}:{})},reply=>{
       if(reply.traceEvent||reply.traceOverflow){recorder?.receive(reply);return;}
       if(reply.stage&&!reply.cancelled){status.textContent=reply.stage;return;}
       setBusy(false);
       if(reply.cancelled){cancelled={source,caseId};if(recorder)attempt={source,caseId,runId,executionTrace:recorder.finish('cancelled')};display();status.textContent=reply.stage;return;}
       const launchReport=bindLaunchReport(reply,runId);
       const executionTrace=recorder?.finish(reply.error?"failed":"completed",reply.runId===runId?reply.traceSummary:undefined);
-      result={source,caseId,runId,...(executionTrace?{executionTrace}:{}),...(launchReport?{launchReport}:{}),output:[reply.stdout?.trimEnd(),reply.error].filter(Boolean).join('\n\n'),ptx:reply.ptx??'',error:Boolean(reply.error),status:reply.runtimeLoad?'Code runner files could not be loaded.':reply.error?'Execution stopped with an error.':reply.launched?'Ran in GPGPU-Sim.':'Python finished without a CUDA launch.'};
+      result={source,caseId,runId,...(executionTrace?{executionTrace}:{}),...(launchReport?{launchReport}:{}),output:[reply.stdout?.trimEnd(),reply.error].filter(Boolean).join('\n\n'),ptx:reply.ptx??'',error:Boolean(reply.error),status:reply.runtimeLoad?'Code runner files could not be loaded.':reply.error?'Execution stopped with an error.':reply.launched?'Ran in GPGPU-Sim.':mode==='python'?'Python finished on the CPU.':'Python finished without a CUDA launch.'};
       if(reply.runtimeLoad)loadFailure=result;else saveResult(result);display();
     });
   }

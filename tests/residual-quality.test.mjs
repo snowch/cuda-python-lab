@@ -1,3 +1,4 @@
+import {modelLessonHash} from './browser-support.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
@@ -106,7 +107,7 @@ test('eight advanced and inference lessons teach visible notation, units and set
       await page.screenshot({path:join(evidence,'lesson1-'+width+'-'+theme+'.jpg'),type:'jpeg',quality:74,fullPage:true});
     }
     for(const [route,c] of Object.entries(models)){
-      await page.goto(base+'#lesson/'+route);
+      await page.goto(base+modelLessonHash(route));
       await page.getByRole('heading',{name:catalog[route].title,exact:true}).waitFor();
       const model=page.locator('#architecture-model'),choices=model.getByRole('group',{name:'Model case'});
       await choices.waitFor();

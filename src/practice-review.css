@@ -73,3 +73,5 @@
 .practice-matrix strong{align-self:center;text-align:left}
 .practice-model-boundary .practice-calculation-table:not(.practice-table-compact) th:first-child{width:24%!important}
 .practice-timing-row:last-of-type .practice-timing-track span:last-child{justify-content:end}
+/* Direct-edit instructions may contain a complete Python literal on a phone. */
+.calculation-editor-lesson .experiment code { white-space:normal; overflow-wrap:anywhere; }
