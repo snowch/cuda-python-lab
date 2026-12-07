@@ -88,3 +88,10 @@ export function practiceRelationship(slug){
  return '<figure class="practice-relationship"><figcaption>'+esc(e[0])+'</figcaption>'+visual+'<p>'+esc(e[2])+'</p></figure>';
 }
 export const practiceSlugs=Object.keys(examples);
+
+// A fixed, small example of the same ownership and communication as the editor.
+export function multiDeviceRelationship(slug){
+ if(slug==='distributed-partition')return '<figure class="practice-relationship"><figcaption>Data split · full weights on each device</figcaption>'+blocks([['Device 0','Rows 0–2 → 3 × 2 output'],['Device 1','Rows 3–4 → 2 × 2 output']])+'<p class="practice-equation">CPU concatenates → 5 × 2 output</p><h3>Tensor split · matching feature slices</h3>'+blocks([['Device 0','Features 0–1 → partial 5 × 2'],['Device 1','Feature 2 → partial 5 × 2']])+'<p class="practice-equation">CPU adds → 5 × 2 output</p></figure>';
+ if(slug==='distributed-collectives')return '<figure class="practice-relationship"><figcaption>Worked example · two chunks per device</figcaption>'+comparison('Reduce-scatter',['Device 0','Device 1'],[['[1, 2] | [3, 4]','[5, 6] | [7, 8]'],['Receives [7, 8] via CPU','Receives [1, 2] via CPU'],['[3, 4] + [7, 8] = [10, 12]','[5, 6] + [1, 2] = [6, 8]']])+'<p class="practice-equation">All-gather: exchange the completed chunks through CPU memory.</p>'+blocks([['Device 0','[6, 8, 10, 12]'],['Device 1','[6, 8, 10, 12]']])+'<p>Each device sends two chunks of two 32-bit integers: 16 bytes of message payload, excluding the host staging copies used by the browser.</p></figure>';
+ return '';
+}

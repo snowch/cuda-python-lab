@@ -31,6 +31,8 @@ has no remaining learning-design defects.
 | Independent mastery, architecture, performance, AI, inference, Jetson and distributed · remaining 36 routes | Fixed worked relationships, local complete calculations and checked independent problems; direct code path, retained recovery and notebook evidence | [Review and preservation map](../testing/issue-178/remaining-course-review.md). All canonical routes reviewed. |
 | Calculation-only lessons · editor value review | Six proposed runnable examples; seven retained as calculated or native-only to avoid learner tax | [Review and tested CPU reference prototypes](../testing/issue-178/calculated-lesson-editor-review.md). Six editor-based experiments implemented; original calculation cases retained separately. |
 
+| Distributed · two simulated GPUs (51, 53) | Direct CUDA Python device selection, isolated WASM instances, explicit host-staged collectives; preserve topology/scaling models | [Review and evidence](../testing/issue-178/multi-device-review.md) · [NVLink feasibility](../research/distributed-gpu/nvlink-feasibility.md) |
+
 The [interface review](../review.md) separately preserves the shared header
 and status-control design history. Other lesson-specific verification, model
 checks, recordings and native artifacts remain in `docs/testing/issue-*/`.

@@ -112,18 +112,18 @@ print("J/item:", energy / COMPLETED if COMPLETED else "undefined")
 `
   },
   'distributed-partition': {
-    mode:'cuda', title:'Reconstruct rank-local matrix products',
-    intro:'Data partitioning gives each logical rank different input rows and the full weights. Tensor partitioning gives each rank matching slices of the contracted feature dimension, producing partial output matrices that must be summed.',
-    assumptions:'Each rank-local multiplication runs on the same functional simulator, sequentially. No physical multi-GPU execution, parallel launch, transport or timing. Pipeline partitioning assigns successive layers instead; its calculation cases remain available for further study.',
-    steps:['With `RANKS = 2` and `MODE = "data"`, predict which input rows each logical rank owns, then Run. Change `RANKS` to `4` and compare ownership and reconstructed result.','Set `RANKS` back to `2` and `MODE` to `"tensor"`. Why do we sum the two partial matrices rather than concatenate them?'],
+    mode:'multi-cuda', title:'Reconstruct results from two GPUs',
+    intro:'A rank identifies one participant. Here one Python process controls ranks 0 and 1 on separate simulated GPUs. Data partitioning splits input rows; tensor partitioning splits input features and the matching weight rows.',
+    assumptions:'Each rank has its own GPGPU-Sim instance and memory. For example, `cuda.select_device(0)` selects device 0 for subsequent allocations and launches. `copy_to_host()` returns results to CPU memory. The browser launches sequentially; it does not measure parallel execution or network time.',
+    steps:['Run the starter. Check Owned rows, Local output and Matches CPU reference.','Change `MODE = "data"` to `MODE = "tensor"`. Predict the shape of each partial matrix, then Run. Why do we add the partials rather than concatenate them?'],
     question:'Which values belong to each rank, and how must the local results be combined?',
-    takeaway:'The split determines the reconstruction: concatenate independent row outputs, sum feature-wise partial products. Correct local arithmetic alone does not establish distributed communication or performance.',
+    takeaway:'The split determines the reconstruction: concatenate independent row outputs or sum feature-wise partial products. Pipeline partitioning instead assigns successive layers to devices and passes each layer’s output to the next.',
     source:`import numpy as np
 from numba_cuda_mlir import cuda
 
 RANKS = 2
 MODE = "data"  # or "tensor"
-assert RANKS in (1, 2, 4)
+assert RANKS == 2
 assert MODE in ("data", "tensor")
 
 @cuda.jit
@@ -157,6 +157,7 @@ w = np.array([[j+k+1 for k in range(2)] for j in range(3)],
 partials = []
 axis = 0 if MODE == "data" else 1
 for rank, part in enumerate(np.array_split(x, RANKS, axis=axis)):
+    cuda.select_device(rank)
     local_w = w if MODE == "data" else np.array_split(w, RANKS)[rank]
     result = local_product(part, local_w)
     partials.append(result)
@@ -171,43 +172,65 @@ print("Matches CPU reference:", bool(np.array_equal(out, x @ w)))
 `
   },
   'distributed-collectives': {
-    mode:'python', title:'Execute a logical ring all-reduce',
-    intro:'Reduce-scatter adds contributions to each chunk; all-gather circulates the completed chunks. Every rank sends to the next rank in the logical ring. Read every send from the previous step’s snapshot before updating receives.',
-    assumptions:'Exact small integers, four bytes per element, equally sized chunks. This is a Python computation of logical messages, not NCCL calls, physical timing or network transport. Floating-point reduction order can change numerical results.',
-    steps:['Predict and run the two-rank example. Compare every rank’s output with the independent sum.','Change the first value of the second rank from 5 to 15. Predict which final element changes. Then replace `RANK_INPUTS` with `[[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12], [13, 14, 15, 16]]`. Predict and compare sent bytes per rank.'],
+    mode:'multi-cuda', title:'Reduce and share chunks on two GPUs',
+    intro:'All-reduce adds the arrays from every rank and returns the same sum to each. We implement the two phases in one Python process, rather than calling NVIDIA’s collective communication library (NCCL). In a ring, each rank sends to the next; two ranks exchange with each other. Reduce-scatter completes a different chunk (two adjacent values here) on each device; all-gather shares those chunks.',
+    assumptions:'Each device first adds its four local values to zeros on the GPU. A send reads the device array into CPU memory and selects the intended chunk. The receiving device uploads the data. Host-staged copies and sequential kernels model the ring’s messages, not NCCL, peer access, network bandwidth or GPU timing.',
+    steps:['Run the starter. Compare Completed chunk, Every rank and Matches independent sum with the worked example.','Change the first element of the second array from 5 to 15. Predict which completed chunk changes, then Run. Why do both devices see the change?'],
     question:'Which contributions must be added, and which completed chunks must be copied?',
-    takeaway:'Each completed chunk must contain each rank’s contribution exactly once; all-gather then copies those completed chunks without summing them again.',
-    source:`RANK_INPUTS = [[1, 2, 3, 4], [5, 6, 7, 8]]
-p = len(RANK_INPUTS)
-assert p in (1, 2, 4)
-n = len(RANK_INPUTS[0])
-assert n % p == 0 and all(len(row) == n for row in RANK_INPUTS)
-width = n // p
-chunks = [[row[i*width:(i+1)*width] for i in range(p)]
-          for row in RANK_INPUTS]
+    takeaway:'Reduce-scatter includes each contribution once; all-gather copies completed chunks without adding them again. The same result is available in each device’s separate memory.',
+    source:`import numpy as np
+from numba_cuda_mlir import cuda
 
-for phase in ("reduce-scatter", "all-gather"):
-    for step in range(p - 1):
-        before = [[chunk[:] for chunk in rank] for rank in chunks]
-        for rank in range(p):
-            sender = (rank - 1) % p
-            # Reduce-scatter starts at the sender’s own chunk.
-            # All-gather starts at the completed chunk to its right.
-            first_chunk = sender if phase == "reduce-scatter" else sender + 1
-            index = (first_chunk - step) % p
-            sent = before[sender][index]
-            if phase == "reduce-scatter":
-                chunks[rank][index] = [
-                    a + b for a, b in zip(before[rank][index], sent)]
-            else:
-                chunks[rank][index] = sent[:]
-        print(phase, "step", step + 1, chunks)
+RANK_INPUTS = [[1, 2, 3, 4], [5, 6, 7, 8]]
+inputs = np.array(RANK_INPUTS, dtype=np.int32)
+assert inputs.shape == (2, 4)
+width = 2
 
-expected = [sum(column) for column in zip(*RANK_INPUTS)]
-outputs = [sum(rank, []) for rank in chunks]
+@cuda.jit
+def add_chunk(local, received, offset):
+    i = cuda.grid(1)
+    if i < received.size:
+        local[offset + i] += received[i]
+
+# Produce the local contributions on each device.
+local = []
+for rank in range(2):
+    cuda.select_device(rank)
+    values = cuda.to_device(inputs[rank])
+    out = cuda.to_device(np.zeros(4, dtype=np.int32))
+    add_chunk[1, 4](out, values, 0)
+    local.append(out)
+
+def send(rank, index):
+    cuda.select_device(rank)
+    return local[rank].copy_to_host()[index*width:(index+1)*width]
+
+# Reduce-scatter: exchange the original contributions.
+sent = [send(0, 0), send(1, 1)]
+for rank in range(2):
+    cuda.select_device(rank)
+    other = 1 - rank
+    received = cuda.to_device(sent[other])
+    add_chunk[1, width](local[rank], received, other * width)
+    print("Rank:", rank, "Completed chunk:", other,
+          send(rank, other).tolist())
+
+# All-gather: exchange the completed chunks.
+completed = [send(0, 1), send(1, 0)]
+for rank in range(2):
+    cuda.select_device(rank)
+    gathered = local[rank].copy_to_host()
+    gathered[rank*width:(rank+1)*width] = completed[1-rank]
+    local[rank].copy_to_device(gathered)
+
+outputs = []
+for rank in range(2):
+    cuda.select_device(rank)
+    outputs.append(local[rank].copy_to_host().tolist())
+expected = inputs.sum(axis=0).tolist()
 print("Every rank:", outputs)
 print("Matches independent sum:", all(row == expected for row in outputs))
-print("Sent bytes per rank:", 2 * (p - 1) * width * 4)
+print("Sent bytes per rank:", sent[0].nbytes + completed[0].nbytes)
 `
   },
   'distributed-scaling': {

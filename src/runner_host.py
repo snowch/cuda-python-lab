@@ -54,10 +54,11 @@ def kernel_source(tree, name):
 
 
 class DeviceArray:
-    def __init__(self, bridge, data, purpose="toDevice"):
+    def __init__(self, bridge, data, purpose="toDevice", rank=0):
         if data.dtype.name not in DTYPES or not data.dtype.isnative or not 1 <= data.ndim <= 3:
             raise TypeError("Use a one- to three-dimensional device array of a supported numeric dtype.")
         self.bridge = bridge
+        self.rank = rank
         self.handle = bridge.allocate(to_js(data.tobytes()), purpose)
         self.dtype, self.shape, self.size, self.strides = data.dtype, data.shape, data.size, data.strides
         self.ndim = data.ndim
@@ -95,8 +96,8 @@ def describe_argument(arg):
 
 
 class Kernel:
-    def __init__(self, bridge, name, source):
-        self.bridge, self.name, self.source = bridge, name, source
+    def __init__(self, current_device, name, source):
+        self.current_device, self.name, self.source = current_device, name, source
 
     def __getitem__(self, shape):
         if not isinstance(shape, tuple) or len(shape) != 2:
@@ -104,30 +105,50 @@ class Kernel:
         grid, block = map(dimensions, shape)
 
         def launch(*args):
+            rank, bridge = self.current_device()
+            if any(isinstance(arg, DeviceArray) and arg.rank != rank for arg in args):
+                raise ValueError("Kernel arguments must belong to the selected device. Copy through host memory to exchange data.")
             signature, values = zip(*map(describe_argument, args)) if args else ((), ())
-            self.bridge.launch(json.dumps({"source": self.source, "kernel": self.name, "signature": signature,
+            bridge.launch(json.dumps({"source": self.source, "kernel": self.name, "signature": signature,
                                            "args": values, "grid": grid, "block": block}))
 
         return launch
 
 
-def run_program(source, filename, bridge):
+def run_program(source, filename, bridge, second_bridge=None):
     console = Console()
     try:
         tree = ast.parse(source, filename=filename)
 
+        devices = [bridge] if second_bridge is None else [bridge, second_bridge]
+        active_rank = 0
+
+        def select_device(rank):
+            nonlocal active_rank
+            if type(rank) is not int or not 0 <= rank < len(devices):
+                raise ValueError(f"Select a device in the range 0–{len(devices)-1}.")
+            active_rank = rank
+
+        def current_device():
+            return active_rank, devices[active_rank]
+
+        def device_array(data, purpose="toDevice"):
+            rank, bridge = current_device()
+            return DeviceArray(bridge, data, purpose, rank)
+
         def jit(function=None):
             if function is None:
                 return jit
-            return Kernel(bridge, function.__name__, kernel_source(ast.parse(source), function.__name__))
+            return Kernel(current_device, function.__name__, kernel_source(ast.parse(source), function.__name__))
 
         # API bridge for the browser simulator, not the native MLIR compiler.
         # Keep the old namespace working for existing saved learner programs.
         numba = ModuleType("numba_cuda_mlir")
         numba.cuda = SimpleNamespace(
             jit=jit,
-            to_device=lambda array: DeviceArray(bridge, np.ascontiguousarray(array)),
-            device_array=lambda shape, dtype=np.float64: DeviceArray(bridge, np.empty(shape, dtype=dtype), "allocate"),
+            select_device=select_device,
+            to_device=lambda array: device_array(np.ascontiguousarray(array)),
+            device_array=lambda shape, dtype=np.float64: device_array(np.empty(shape, dtype=dtype), "allocate"),
             synchronize=lambda: None,
         )
         for name in DTYPES:

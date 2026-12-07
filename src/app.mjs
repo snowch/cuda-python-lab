@@ -1,5 +1,5 @@
 import {calculationExperiments,isCalculationExperiment} from './calculation-experiments.mjs';
-import {practiceRelationship} from './practice-relationships.mjs';
+import {multiDeviceRelationship,practiceRelationship} from './practice-relationships.mjs';
 import {syncDebugMarkup,syncDebugPractical,syncDebugConsole,mountSyncDebug} from './sync-debug-trace.mjs';
 import {timelineMarkup,mountTimeline} from "./execution-timeline.mjs";
 import {observedLaunchMarkup} from './cuda-inspector.mjs';
@@ -464,15 +464,15 @@ function formatLessonIntro(intro, program) {
 // Editor experiments keep their own source/result/notes case. The earlier
 // calculation scenarios remain unchanged on the investigation route.
 function showCalculationExperiment(slug) {
-  const lesson=lessons[slug],spec=calculationExperiments[slug],cpu=spec.mode==='python';
+  const lesson=lessons[slug],spec=calculationExperiments[slug],cpu=spec.mode==='python',multi=spec.mode==='multi-cuda';
   const index=lesson.editorExperiment.index,fixture=lesson.cases[index],position=order.indexOf(slug);
   const starter=fixture.program;
   main.innerHTML=`<article class="calculation-editor-lesson">
     <header class="lesson-heading"><h1>${escape(lesson.title)}</h1><p class="lead">${escape(lesson.summary)}</p><p>${escape(spec.intro)}</p></header>
     <section class="value-trace" aria-labelledby="worked-title">
       <h2 id="worked-title">${escape(spec.title)}</h2>
-      ${practiceRelationship(slug)}
-      <p>${escape(spec.assumptions)}</p>
+      ${multi?multiDeviceRelationship(slug):practiceRelationship(slug)}
+      <p>${spec.assumptions.split('`').map((part,i)=>i%2?'<code>'+escape(part)+'</code>':escape(part)).join('')}</p>
     </section>
     <section class="reading experiment" aria-labelledby="guided-title">
       <h2 id="guided-title">Try it yourself</h2>
@@ -501,7 +501,7 @@ function showCalculationExperiment(slug) {
         </div></div>
       </div>
       <section class="workbench-card run-console" aria-labelledby="console-title">
-        <h2 id="console-title">Console <span>${cpu?'Python · CPU':'GPGPU-Sim · single device'}</span></h2>
+        <h2 id="console-title">Console <span>${cpu?'Python · CPU':multi?'GPGPU-Sim · two devices':'GPGPU-Sim · single device'}</span></h2>
         <p class="editor-note" id="run-status" role="status"></p>
         <p id="console-empty" class="editor-note">Program output appears here after Run.</p>
         <p id="runtime-previous-note" class="editor-note" hidden>Previous program output is shown. The current program has not run.</p>
@@ -511,7 +511,8 @@ function showCalculationExperiment(slug) {
     </section>
     <section class="reading lesson-explanation"><h2>Key takeaway</h2><p>${escape(spec.takeaway)}</p></section>
     <section class="lesson-resources" aria-label="Lesson resources">
-      <div class="resource-row"><button id="download-notebook" class="resource-download" type="button">${materialSymbol("menu_book","resource-icon")}<span class="resource-copy"><strong>Download notebook</strong><span>${cpu?'Run the same calculation in Python':'Run the scalar reference on a compatible NVIDIA GPU'}</span></span><span class="resource-chevron" aria-hidden="true">↓</span></button></div>
+      <div class="resource-row"><button id="download-notebook" class="resource-download" type="button">${materialSymbol("menu_book","resource-icon")}<span class="resource-copy"><strong>Download notebook</strong><span>${cpu?'Run the same calculation in Python':multi?'Requires two compatible NVIDIA GPUs; native execution not verified':'Run the scalar reference on a compatible NVIDIA GPU'}</span></span><span class="resource-chevron" aria-hidden="true">↓</span></button></div>
+      ${multi?`<p>To run the same program in a terminal on a machine with two compatible CUDA GPUs, use <strong>Export .py</strong> in Editor tools, then <code>CUDA_VISIBLE_DEVICES=0,1 python ${slug}.py</code>. Use the notebook’s pinned environment.</p>`:''}
       <p><a href="#investigate/${slug}">Further calculation practice and saved case notes</a> · Includes the original independent problems.</p>
       ${isJetson(slug)||isDistributed(slug)?"":lessonReferences(slug)}
     </section>
@@ -541,7 +542,10 @@ function showCalculationExperiment(slug) {
     getResult:()=>state.results[slug]?.[index],
     saveResult:result=>work.change(['results',slug,String(index)],result),
   });
-  activeEditor=editor;activeRunner=runner;restoreStatus();
+  activeEditor=editor;activeRunner=runner;
+  const priorSingleDevice=multi&&shownSource!==starter&&!shownSource.includes('cuda.select_device(')&&
+    (slug==='distributed-partition'?shownSource.includes('def local_product('):shownSource.includes('RANK_INPUTS'));
+  restoreStatus(priorSingleDevice?'An earlier saved program is open. Use Restore starter in Editor tools for the two-device example; Undo restore recovers your edit.':'');
   prediction.oninput=()=>work.change(['caseAnswers',slug,fixture.id],prediction.value);
   lessonView={
     editorNotice:find('editor-review'),
@@ -570,6 +574,10 @@ function showCalculationExperiment(slug) {
       {cell_type:'markdown',metadata:{},source:'# '+lesson.title+'\n\n'+spec.assumptions+'\n\n'+spec.steps.join('\n\n')},
       {cell_type:'code',execution_count:null,metadata:{},outputs:[],source:editor.source}
     ]}:masteryNotebook({lesson,source:editor.source,fixture,runtime:notebookRuntime});
+    if(multi){
+      notebook.cells[0].source+='\n\nNative execution requires two compatible NVIDIA GPUs. The browser uses independent functional GPGPU-Sim instances instead. Native execution has not been verified.';
+      notebook.cells.splice(-1,0,{cell_type:'code',execution_count:null,metadata:{},outputs:[],source:'from numba_cuda_mlir import cuda\nassert len(cuda.gpus) >= 2, "Two CUDA devices are required."'});
+    }
     if(!cpu)notebook.cells[0].source+='\n\n'+spec.assumptions+'\n\n'+spec.steps.join('\n\n');
     download(slug+'.ipynb',JSON.stringify(notebook,null,2),'application/json');
   };
