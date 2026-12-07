@@ -175,6 +175,7 @@ export function openDevice(wasmModule, compile, status, createSimulator=createMo
               throw new Error("GPGPU-Sim could not launch this kernel.");
           })));
         launches.push(record);
+        return record;
       } catch (error) {
         if (!(error instanceof WebAssembly.RuntimeError)) throw error;
         const report = trace.filter((line) => line.trim()).slice(-6).join("\n").slice(0, 1800);

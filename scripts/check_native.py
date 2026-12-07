@@ -172,6 +172,40 @@ def validate_compiler_lab(compile_only):
         np.testing.assert_array_equal(scope["main"](), np.arange(1024, dtype=np.float32) + 1)
 
 
+def validate_multi_device_labs(compile_only):
+    """Compile the two new kernels, or execute them when two GPUs are present."""
+    from numba_cuda_mlir import cuda, types
+
+    sources = json.loads(subprocess.check_output(["node", "--input-type=module", "-e",
+        "import {calculationExperiments as e} from './src/calculation-experiments.mjs';"
+        "console.log(JSON.stringify([e['distributed-partition'].source,e['distributed-collectives'].source]))"],
+        cwd=ROOT, text=True))
+    matrix = types.Array(types.float32, 2, "C")
+    vector = types.Array(types.int32, 1, "C")
+    signatures = [
+        ("matmul", (matrix, matrix, matrix, types.int64, types.int64, types.int64)),
+        ("add_chunk", (vector, vector, types.int64)),
+    ]
+    for source, (name, signature) in zip(sources, signatures):
+        tree = ast.parse(source)
+        kernel = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == name)
+        scope = {"cuda": cuda}
+        exec(compile(ast.Module(body=[kernel], type_ignores=[]), name, "exec"), scope)
+        ptx, _ = cuda.compile_ptx(scope[name].py_func, signature, cc=(8, 0))
+        assert ".entry" in ptx
+    if compile_only:
+        print("Cross-compiled both multi-device kernels (no GPU execution).")
+        return
+    if len(cuda.gpus) < 2:
+        print("Two-device execution skipped: requires two compatible CUDA devices.")
+        return
+    for source, expected in zip(sources, ["Matches CPU reference: True", "Matches independent sum: True"]):
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            exec(source, {"__name__": "__main__"})
+        assert expected in output.getvalue()
+    print("Both multi-device starter programs matched their independent CPU references.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ptx", action="store_true", help="compile for SM 8.0 using the installed CUDA toolkit")
@@ -209,6 +243,7 @@ def main():
                 checked += 1
     validate_investigations(compile_only=args.ptx)
     validate_compiler_lab(compile_only=args.ptx)
+    validate_multi_device_labs(compile_only=args.ptx)
     additional = "native tile, fusion, and debugging kernels" if args.ptx else "native tile, stream, fusion, and debugging examples"
     print(f"Verified {checked} {'PTX kernels' if args.ptx else 'cases in both notebook and program exports'} and {additional}, plus the optional compiler lab.")
 

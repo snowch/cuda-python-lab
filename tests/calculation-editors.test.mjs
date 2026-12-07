@@ -19,12 +19,11 @@ const checks={
   [['Energy (J): 30.0','Items/s: 3.0','J/item: 2.5'],[['[(0, 4), (2, 8), (4, 4)]','[(0, 4), (1, 8), (4, 8)]']]]],
  'distributed-partition':[
   [['Owned rows: [0, 1, 2]','Owned rows: [3, 4]','Matches CPU reference: True'],[]],
-  [['Owned rows: [0, 1]','Owned rows: [4]','Matches CPU reference: True'],[['RANKS = 2','RANKS = 4']]],
   [['Local output: [[5.0, 8.0]','Local output: [[9.0, 12.0]','Matches CPU reference: True'],[['MODE = "data"','MODE = "tensor"']]]],
  'distributed-collectives':[
   [['Every rank: [[6, 8, 10, 12], [6, 8, 10, 12]]','Matches independent sum: True','Sent bytes per rank: 16'],[]],
   [['Every rank: [[16, 8, 10, 12], [16, 8, 10, 12]]','Matches independent sum: True'],[['[5, 6, 7, 8]','[15, 6, 7, 8]']]],
-  [['[28, 32, 36, 40]','Matches independent sum: True','Sent bytes per rank: 24'],[['[[1, 2, 3, 4], [5, 6, 7, 8]]','[[1,2,3,4],[5,6,7,8],[9,10,11,12],[13,14,15,16]]']]]],
+],
  'distributed-scaling':[
   [['Model time (us): 18 Max live bytes: 48','Model time (us): 14.0 Max live bytes: 32','Model time (us): 10.0 Max live bytes: 24'],[]],
   [['Model time (us): 30.0 Max live bytes: 32','Model time (us): 18.0 Max live bytes: 24','No feasible same-budget speedup comparison'],[['LAST_RANK_SLOWDOWN = 1','LAST_RANK_SLOWDOWN = 3'],['BUDGET = 64','BUDGET = 26']]]]
@@ -85,12 +84,16 @@ test('actual CPU and CUDA experiments, edits, saved programs and earlier case no
    await page.waitForFunction(({slug,index,source})=>JSON.parse(localStorage.getItem('cuda-python-lab-v1')||'{}').results?.[slug]?.[index]?.source===source,{slug,index:lessons[slug].editorExperiment.index,source:current});
    const result=await page.evaluate(({slug,index})=>JSON.parse(localStorage.getItem('cuda-python-lab-v1')).results[slug][index],{slug,index:lessons[slug].editorExperiment.index});
    assert.equal(result.source,current);assert.equal(result.caseId,'editor-experiment');
-   if(spec.mode==='cuda')assert.ok(result.launchReport?.launches?.length);else assert.ok(!result.launchReport);
+   if(spec.mode!=='python')assert.ok(result.launchReport?.launches?.length);else assert.ok(!result.launchReport);
+   if(spec.mode==='multi-cuda'){
+    assert.deepEqual(result.deviceReport,{runId:result.runId,launches:slug==="distributed-collectives"?[2,2]:[1,1],independentMemory:true});
+    assert.match(await id('run-status').textContent(),/Separate simulator memories/);
+   }
   }
   await id('prediction').fill('New program note '+slug);await id('work-status').filter({hasText:'Learner work saved'}).waitFor();
   const [nb]=await Promise.all([page.waitForEvent('download'),id('download-notebook').click()]);
   const book=JSON.parse(await readFile(await nb.path(),'utf8'));assert.equal(book.cells.at(-1).source,current);
-  assert.equal(book.metadata.accelerator,spec.mode==='cuda'?'GPU':undefined);
+  assert.equal(book.metadata.accelerator,spec.mode!=='python'?'GPU':undefined);
   await page.reload();await editor.waitFor();assert.equal(await id('prediction').inputValue(),'New program note '+slug);
   await id('editor-tools').evaluate(e=>e.open=true);
   await id('restore').click();await id('work-status').filter({hasText:'Learner work saved'}).waitFor();
@@ -130,4 +133,67 @@ test('downloaded release runs the six new experiments offline after reload',{tim
    const output=await id('run-output').textContent();for(const value of checks[slug][0][0])assert.ok(output.includes(value));
   }
  }finally{await context.setOffline(false);}
+});
+
+test('two devices isolate handles, reject cross-device kernel arguments, and recover',{timeout:120000},async t=>{
+ const base=await serveBuild(t),browser=await launchChromium(t),page=await browser.newPage({viewport:{width:390,height:900}});
+ await page.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
+ const slug='distributed-collectives',index=lessons[slug].editorExperiment.index;
+ await page.goto(base+'#lesson/'+slug);
+ const editor=page.getByRole('textbox',{name:'Python program source'}),status=page.locator('#run-status');
+ const program=`import numpy as np
+from numba_cuda_mlir import cuda
+
+@cuda.jit
+def write(a, value):
+    a[0] = value
+
+cuda.select_device(0)
+a = cuda.to_device(np.zeros(1, dtype=np.int32))
+write[1, 1](a, 11)
+cuda.select_device(1)
+b = cuda.to_device(np.zeros(1, dtype=np.int32))
+write[1, 1](b, 22)
+print(b.copy_to_host().tolist())
+cuda.select_device(0)
+print(a.copy_to_host().tolist())
+`;
+ async function run(source,expected){
+  await editor.press('Control+a');await page.keyboard.insertText(source);
+  await page.locator('#work-status').filter({hasText:'Learner work saved'}).waitFor();
+  await page.locator('#run').click();
+  await status.filter({hasText:expected}).waitFor({timeout:90000});
+  await page.waitForFunction(({slug,index,source})=>JSON.parse(localStorage.getItem('cuda-python-lab-v1')||'{}').results?.[slug]?.[index]?.source===source,{slug,index,source});
+  return page.evaluate(({slug,index})=>JSON.parse(localStorage.getItem('cuda-python-lab-v1')).results[slug][index],{slug,index});
+ }
+ const good=await run(program,'Ran in GPGPU-Sim.');
+ assert.equal(good.output,'[22]\n[11]');
+ assert.deepEqual(good.deviceReport,{runId:good.runId,launches:[1,1],independentMemory:true});
+ const bad=await run(program+'write[1, 1](b, 99)\n','Execution stopped with an error.');
+ assert.match(bad.output,/Kernel arguments must belong to the selected device/);
+ assert.equal(bad.deviceReport,undefined);
+ const invalid=await run(program+'cuda.select_device(2)\n','Execution stopped with an error.');
+ assert.match(invalid.output,/Select a device in the range 0–1/);
+ assert.equal(invalid.deviceReport,undefined);
+ const recovered=await run(program,'Ran in GPGPU-Sim.');
+ assert.equal(recovered.output,good.output);
+ assert.deepEqual(recovered.deviceReport,{runId:recovered.runId,launches:[1,1],independentMemory:true});
+ const previous='RANK_INPUTS = [[1, 2, 3, 4], [5, 6, 7, 8]]\nprint(RANK_INPUTS)\n';
+ await editor.press('Control+a');await page.keyboard.insertText(previous);
+ await page.locator('#work-status').filter({hasText:'Learner work saved'}).waitFor();
+ await page.reload();await page.locator('#draft-note').filter({hasText:'An earlier saved program is open'}).waitFor();
+ await page.locator('#editor-tools').evaluate(e=>e.open=true);
+ await page.locator('#restore').click();
+ await page.locator('#work-status').filter({hasText:'Learner work saved'}).waitFor();
+ await page.locator('#editor-tools').evaluate(e=>e.open=true);
+ await page.locator('#undo-restore').click();
+ await page.locator('#work-status').filter({hasText:'Learner work saved'}).waitFor();
+ await page.locator('#editor-tools').evaluate(e=>e.open=true);
+ const [saved]=await Promise.all([page.waitForEvent('download'),page.locator('#download-source').click()]);
+ assert.equal(await readFile(await saved.path(),'utf8'),previous);
+ await page.goto(base+'#lesson/first-value');
+ await page.locator('#run').click();
+ await status.filter({hasText:'Ran in GPGPU-Sim.'}).waitFor({timeout:90000});
+ assert.equal(await status.textContent(),'Ran in GPGPU-Sim.');
+ assert.equal(await page.locator('#run-output').textContent(),'out = [42.0]');
 });
