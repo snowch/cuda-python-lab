@@ -1,3 +1,4 @@
+import {modelLessonHash} from './browser-support.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile,readFile} from 'node:fs/promises';
@@ -32,7 +33,7 @@ test('AI notes survive reload, other gated routes remain non-executable offline,
  await id('download-update').filter({hasText:'Save offline copy'}).click();await id('version-status').filter({hasText:'Downloaded and ready to use offline'}).waitFor({timeout:90000});await id('app-status-close').click();
  const release=await page.locator('meta[name="gpu-release"]').getAttribute('content');
  for(const slug of ['mastery-attention','mastery-kv-cache']){
-   await page.goto(base+'#lesson/'+slug);await ready(page,slug);
+   await page.goto(base+modelLessonHash(slug));await ready(page,slug);
    const model=id('architecture-model');await model.getByRole('button',{name:'Model challenge',exact:true}).tap();
    const transient=model.getByRole('textbox');await transient.fill('unsaved model answer');
    await id('prediction').fill('Saved analysis '+slug);await saved();await page.reload();await ready(page,slug);
@@ -43,7 +44,7 @@ test('AI notes survive reload, other gated routes remain non-executable offline,
  try{
    const all={...core,...masteryLessons,...architectureLessons,...performanceLessons,...aiLessons,...advancedLessons,...inferenceLessons};
    for(const [slug,l] of Object.entries(all)){
-     await page.goto(base+'#lesson/'+slug);await page.getByRole('heading',{name:l.title,exact:true}).waitFor();
+     await page.goto(base+modelLessonHash(slug));await page.getByRole('heading',{name:l.title,exact:true}).waitFor();
      if(slug==='first-launch')await page.locator('#run').waitFor();else if(l.conceptual)await gate(page);else await page.getByRole('textbox',{name:'Python program source'}).waitFor();
      assert.equal(await page.locator('meta[name="gpu-release"]').getAttribute('content'),release);
      if(aiLessons[slug]?.conceptual){await gate(page);}

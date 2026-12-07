@@ -28,7 +28,7 @@ test('all lesson topic references and shared ending components are present',asyn
     assert.ok(await page.getByRole('checkbox',{name:'Mark lesson complete'}).isVisible());
     continue;
   }
-  if(allLessons[slug].conceptual)await page.locator("#architecture-model").waitFor();else await editor(page).waitFor();
+  if(allLessons[slug].conceptual&&!allLessons[slug].editorExperiment)await page.locator("#architecture-model").waitFor();else await editor(page).waitFor();
   const references=page.locator('#lesson-references');await references.locator('summary').click();
   assert.equal(await page.locator('#course-nav > summary').innerText(),'Course lessons');
   assert.ok(await references.locator('.topic-references li').count()>=2,slug);
@@ -38,7 +38,7 @@ test('all lesson topic references and shared ending components are present',asyn
   }
   assert.ok(!(await references.locator('summary').textContent()).includes('Official guides'));
   assert.equal(await page.locator('.lesson-footer .lesson-card').count(),2);
-  assert.ok(await page.getByRole('checkbox',{name:(masteryLessons[slug]||architectureLessons[slug]||performanceLessons[slug]||aiLessons[slug]||advancedLessons[slug]||inferenceLessons[slug])?'Mark reading complete':'Mark lesson complete'}).isVisible());
+  assert.ok(await page.getByRole('checkbox',{name:(!allLessons[slug].editorExperiment&&(masteryLessons[slug]||architectureLessons[slug]||performanceLessons[slug]||aiLessons[slug]||advancedLessons[slug]||inferenceLessons[slug]))?'Mark reading complete':'Mark lesson complete'}).isVisible());
   for(const summary of await page.locator('.resource-row > summary').all())assert.equal(await summary.locator('svg.material-symbol').count(),2);
  }
  for(const width of [390,820,1440])for(const theme of ['light','dark']){

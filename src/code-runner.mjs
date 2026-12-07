@@ -55,7 +55,7 @@ export class CodeRunner extends EventTarget {
     }
     if(this.busy) { emit({error:'Another compile or run is in progress. Wait for it to finish, then try again.'}); return; }
     this.configure(text,data); this.cancel(this.idleTimer); this.deadline=0;
-    this.job={client,emit,requestedAt,preparing:data.type==='prepare',runId:data.runId};
+    this.job={client,emit,requestedAt,preparing:data.type==='prepare',runId:data.runId,mode:data.mode};
     try {
       if(!this.worker) {
         const worker=this.makeWorker(text);this.worker=worker;this.boots++;
@@ -79,7 +79,7 @@ export class CodeRunner extends EventTarget {
             if(reply.runtimeLoad)this.dispatchEvent(new CustomEvent('runtime-load-error',{detail:reply}));return;
           }
           if(!job.preparing&&!reply.compileError&&!reply.error){this.lastRunMs=Math.max(0,this.now()-job.requestedAt);this.completedRuns++;}
-          this.set('ready',job.preparing?'Ready to compile and run your code.':'Ready for another run.');this.touch();job.emit(reply);
+          this.set('ready',job.preparing?(job.mode==='python'?'Ready to run Python.':'Ready to compile and run your code.'):'Ready for another run.');this.touch();job.emit(reply);
           if(pending)this.execute(pending.client,pending.text,pending.data,pending.emit,pending.requestedAt);
         };
         worker.onerror=event=>{

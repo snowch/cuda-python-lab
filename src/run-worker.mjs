@@ -3,10 +3,12 @@ import { workerTrace } from "./execution-trace.mjs";
 import { openDevice } from "./gpgpu-device.mjs";
 import { fetchAsset, loadCompiler } from "./wasm-compiler.mjs";
 
-let runtime, activeRuntime, device;
+let runtime, activeRuntime, device, pythonRuntime, activePython, cpuRuntime;
+function getPython(){return pythonRuntime ??= loadPyodide({indexURL:new URL("./runtime/",import.meta.url).href}).then(p=>activePython=p).catch(e=>{pythonRuntime=undefined;throw e;});}
 function memoryBytes() {
-  if (!activeRuntime) return null;
-  const buffers = [activeRuntime.python._module?.HEAPU8?.buffer, activeRuntime.compile.memoryBuffer()];
+  if (!activePython) return null;
+  const buffers = [activePython._module?.HEAPU8?.buffer];
+  if(activeRuntime)buffers.push(activeRuntime.compile.memoryBuffer());
   if (buffers.some(buffer => !buffer)) return null;
   if (device?.memoryBuffer()) buffers.push(device.memoryBuffer());
   return [...new Set(buffers)].reduce((bytes, buffer) => bytes + buffer.byteLength, 0);
@@ -14,16 +16,29 @@ function memoryBytes() {
 const status = stage => postMessage({stage, phase: stage.startsWith('Loading Python') ? 'starting' : stage.startsWith('Running') ? 'running' : 'compiling', wasmBytes:memoryBytes()});
 async function initialise() {
   const [[compile, python], host, wasmModule] = await Promise.all([
-    loadPyodide({ indexURL: new URL("./runtime/", import.meta.url).href, packages: ["numpy"] })
-      .then(async python => [await loadCompiler(python), python]),
+    getPython().then(async python => {await python.loadPackage("numpy");return [await loadCompiler(python),python];}),
     fetchAsset("./runner_host.py").then(response => response.text()),
     fetchAsset("./runtime/gpgpu-sim.wasm").then(async response => WebAssembly.compile(await response.arrayBuffer())),
   ]);
   return { execute: python.runPython(host + "\nrun_program"), compile, python, wasmModule };
 }
-self.onmessage = async ({data:{type,source,filename,runId,traceOriginUs}}) => {
+async function initialiseCPU(){
+  const [python,host]=await Promise.all([getPython(),fetchAsset("./cpu-runner.py").then(r=>r.text())]);
+  return {python,execute:python.runPython(host+"\nrun_cpu_program")};
+}
+self.onmessage = async ({data:{type,source,filename,runId,traceOriginUs,mode}}) => {
   const execution=workerTrace(type==="prepare"?undefined:runId,traceOriginUs,reply=>postMessage(reply));
   try {
+    if(mode==="python"){
+      status(cpuRuntime?"Preparing the Python program…":"Loading Python…");
+      const cpu=await (cpuRuntime??=initialiseCPU().catch(error=>{cpuRuntime=undefined;const failure=new Error(String(error.message??error));failure.runtimeLoad=true;throw failure;}));
+      if(type==="prepare"){postMessage({prepared:true,wasmBytes:memoryBytes()});return;}
+      status("Running Python on the CPU…");
+      const result=JSON.parse(cpu.execute(source,filename));
+      cpu.python.runPython('import gc\ngc.collect()');
+      postMessage({...result,runId,launched:false,programError:Boolean(result.error),wasmBytes:memoryBytes()});
+      return;
+    }
     status(runtime ? "Preparing the CUDA program…" : "Loading Python, the compiler, and GPGPU-Sim…");
     if(runtime){execution.mark("runtimeReuse");activeRuntime=await runtime;}
     else activeRuntime=await execution.spanAsync("runtimeLoad",()=>runtime ??= initialise().catch(error => {runtime=undefined;const failure=new Error(String(error.message??error));failure.runtimeLoad=true;throw failure;}));

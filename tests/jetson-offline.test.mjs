@@ -1,3 +1,4 @@
+import {modelLessonHash} from './browser-support.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -32,7 +33,7 @@ test('54 routes offline with per-case Jetson and distributed notes, completion a
  const release=await page.locator('meta[name="gpu-release"]').getAttribute('content');
  const saved=()=>id('work-status').filter({hasText:'Learner work saved'}).waitFor();
  for(const [slug,l] of Object.entries({...jetsonLessons,...distributedLessons})){
-  await page.goto(base+'#lesson/'+slug);await ready(slug,l);
+  await page.goto(base+modelLessonHash(slug));await ready(slug,l);
   const choices=id('architecture-model').getByRole('group',{name:'Model case'}).getByRole('button');
   await id('prediction').fill('Worked note '+slug);await saved();
   await choices.last().tap();await id('prediction').fill('Independent note '+slug);await saved();
@@ -49,7 +50,7 @@ test('54 routes offline with per-case Jetson and distributed notes, completion a
  const all={...core,...masteryLessons,...architectureLessons,...performanceLessons,...aiLessons,...advancedLessons,...inferenceLessons,...jetsonLessons,...distributedLessons};
  assert.equal(Object.keys(all).length,54);
  try{for(const [slug,l] of Object.entries(all)){
-  await page.goto(base+'#lesson/'+slug);await ready(slug,l);
+  await page.goto(base+modelLessonHash(slug));await ready(slug,l);
   assert.equal(await page.locator('meta[name="gpu-release"]').getAttribute('content'),release);
   if(l.conceptual)assert.equal(await page.locator('#run,#source,#run-output,#download-notebook').count(),0);
   if(jetsonLessons[slug]||distributedLessons[slug]){
@@ -67,7 +68,7 @@ test('Jetson and distributed reflow at 200% zoom-equivalent 720 CSS px, both the
  for(const theme of ['light','dark']){
   const page=await browser.newPage({viewport:{width:1440,height:1000},colorScheme:theme});
   for(const [slug,l] of Object.entries({...jetsonLessons,...distributedLessons})){
-   await page.goto(base+'#lesson/'+slug);await page.getByRole('heading',{name:l.title,exact:true}).waitFor();
+   await page.goto(base+modelLessonHash(slug));await page.getByRole('heading',{name:l.title,exact:true}).waitFor();
    // CSS zoom applies a 200% scale and reflows layout; this is not native OS magnification.
    await page.evaluate(()=>document.documentElement.style.zoom='2');
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth));
@@ -81,12 +82,12 @@ test('Jetson and distributed reflow at 200% zoom-equivalent 720 CSS px, both the
 
 test('Jetson prerequisite, chapter sequence and browser history links preserve saved notes',async t=>{
  const base=await serveBuild(t),browser=await launchChromium(t),page=await browser.newPage({viewport:{width:390,height:900},hasTouch:true});
- const ready=async slug=>{await page.getByRole('heading',{name:jetsonLessons[slug].title,exact:true}).waitFor();await page.locator('#architecture-model').waitFor();};
+ const ready=async slug=>{await page.getByRole('heading',{name:jetsonLessons[slug].title,exact:true}).waitFor();await page.locator(jetsonLessons[slug].editorExperiment?'#source':'#architecture-model').waitFor();};
  const slugs=jetsonModule.lessons;
  await page.goto(base+'#lesson/'+slugs[0]);await ready(slugs[0]);
  for(let i=0;i<slugs.length;i++){
   const slug=slugs[i],note=page.locator('#prediction');
-  for(const prereq of jetsonLessons[slug].prerequisites)assert.equal(await page.locator('.value-trace a[href="#lesson/'+prereq+'"]').count(),1);
+  if(jetsonLessons[slug].editorExperiment)assert.ok(await page.locator('a[href="#investigate/'+slug+'"]').isVisible());else for(const prereq of jetsonLessons[slug].prerequisites)assert.equal(await page.locator('.value-trace a[href="#lesson/'+prereq+'"]').count(),1);
   await note.fill('Sequence note '+slug);
   await page.locator('#work-status').filter({hasText:'Learner work saved'}).waitFor();
   const next=page.locator('.lesson-footer .lesson-next');

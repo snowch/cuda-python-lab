@@ -61,7 +61,7 @@ if(!embedded&&!window.cudaPythonCodeRunner) {
     addEventListener('storage',event=>{if(event.key===idlePreference||event.key===null){settingSaved=true;runner.setIdleMinutes(idleMinutes(event.newValue));}});
     const intro=document.createElement('dialog');intro.id='code-runner-intro-dialog';intro.setAttribute('aria-labelledby','runner-intro-title');intro.setAttribute('aria-describedby','runner-intro-purpose runner-intro-policy');
     intro.innerHTML=`<h2 id="runner-intro-title" tabindex="-1" autofocus>Code runs on your device</h2>
-<p id="runner-intro-purpose">The compiler and GPU simulator use this device’s CPU and memory. Keeping them ready avoids starting them again between lessons.</p>
+<p id="runner-intro-purpose">CUDA experiments load the compiler and GPU simulator. CPU calculations load Python only. Keeping the runner ready avoids starting it again between lessons.</p>
 <p id="runner-intro-policy">The runner stops after <span data-intro-minutes></span> minutes without a run. Use <strong>Code runner</strong> in the header to change the time or free memory sooner. Your code and results are kept.</p>
 <p class="runner-setting-note" data-intro-status role="status"></p>
 <div class="runner-actions"><button type="button" class="primary" data-intro-back>Back to lesson</button><button type="button" data-intro-settings>Runner settings</button></div>`;

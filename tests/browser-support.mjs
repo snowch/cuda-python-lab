@@ -111,3 +111,9 @@ export async function chooseMapperLaunch(page,label) {
   // Wait for the transactional preparation to settle before making another edit.
   await page.locator('#work-status').filter({hasText:'Learner work saved'}).waitFor();
 }
+
+// The six promoted lessons retain their original checked calculation cases
+// under the investigation route. Old model-specific tests target that route.
+export function modelLessonHash(slug){
+ return '#'+(['mastery-inference-accounting','mastery-inference-capstone','jetson-power','distributed-partition','distributed-collectives','distributed-scaling'].includes(slug)?'investigate/':'lesson/')+slug;
+}
