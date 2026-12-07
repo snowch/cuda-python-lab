@@ -1,5 +1,6 @@
 import { loadPyodide } from "./runtime/pyodide.mjs";
 import { workerTrace } from "./execution-trace.mjs";
+import { createPeerTransport, defaultTransport, transportProfiles } from "./peer-transport.mjs";
 import { snapshotLaunches } from "./launch-observation.mjs";
 import { openDevice } from "./gpgpu-device.mjs";
 import { fetchAsset, loadCompiler } from "./wasm-compiler.mjs";
@@ -27,7 +28,7 @@ async function initialiseCPU(){
   const [python,host]=await Promise.all([getPython(),fetchAsset("./cpu-runner.py").then(r=>r.text())]);
   return {python,execute:python.runPython(host+"\nrun_cpu_program")};
 }
-self.onmessage = async ({data:{type,source,filename,runId,traceOriginUs,mode}}) => {
+self.onmessage = async ({data:{type,source,filename,runId,traceOriginUs,mode,transportProfile}}) => {
   const execution=workerTrace(type==="prepare"?undefined:runId,traceOriginUs,reply=>postMessage(reply));
   try {
     if(mode==="python"){
@@ -54,7 +55,11 @@ self.onmessage = async ({data:{type,source,filename,runId,traceOriginUs,mode}}) 
         ordered.push({...record,ordinal:ordered.length+1});
       }
     })):devices;
-    const result=JSON.parse(execute(source,filename,...bridges));
+    const profile=transportProfile??defaultTransport;
+    if(multi&&!Object.hasOwn(transportProfiles,profile))throw Error("Unknown transport model.");
+    const transport=multi?createPeerTransport(devices,transportProfiles[profile]):null;
+    const result=JSON.parse(multi?execute(source,filename,...bridges,transport):execute(source,filename,...bridges));
+    const transportReport=transport&&Object.hasOwn(transportProfiles,profile)?{profile,...transport.report()}:undefined;
     const reports=devices.map(device=>device.report());
     const launchReport=multi?snapshotLaunches(ordered):reports[0].launchReport;
     const report={ptx:reports.map(r=>r.ptx).filter(Boolean).join("\n"),launched:launchReport.launches.length};
@@ -65,7 +70,7 @@ self.onmessage = async ({data:{type,source,filename,runId,traceOriginUs,mode}}) 
     // Release Python references to the finished program; the toolchain stays ready.
     python.runPython('import gc\ngc.collect()');
     execution.mark("finish",{outcome:result.error?"failed":"ok"});
-    postMessage({...result,...report,runId,traceSummary:execution.summary(),...(result.error?{}:{launchReport,...(deviceReport?{deviceReport}:{})}),programError:Boolean(result.error),wasmBytes:memoryBytes()});
+    postMessage({...result,...report,runId,traceSummary:execution.summary(),...(result.error?{}:{launchReport,...(deviceReport?{deviceReport}:{}),...(transportReport?{transportReport}:{})}),programError:Boolean(result.error),wasmBytes:memoryBytes()});
   } catch(error) {
     devices.forEach(device=>device.dispose());devices=[];
     execution.mark("finish",{outcome:"failed"});

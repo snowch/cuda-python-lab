@@ -171,6 +171,59 @@ print("Reconstructed:", out.tolist())
 print("Matches CPU reference:", bool(np.array_equal(out, x @ w)))
 `
   },
+  'distributed-topology': {
+    mode:'multi-cuda', transport:true, title:'Copy data directly between GPUs',
+    intro:'A topology describes which devices are connected. Peer access lets one GPU access memory on another GPU when the hardware and driver support it. NVLink and PCIe are possible connections; the same CUDA Python calls work with either.',
+    assumptions:'The browser runs two independent GPGPU-Sim instances. It models a peer connection using declared latency and bandwidth, not measured NVLink hardware. Declared inputs: NVLink — 1 µs startup, 50 GB/s; PCIe — 3 µs startup, 16 GB/s. Each int32 is 4 bytes. Model time (µs) = startup + bytes / (1000 × GB/s). Host-staged copies are not timed.',
+    steps:['Run the starter. Check Copied values, Source unchanged and the modeled peer time in Console.','Change `N = 4000` to `N = 2000`. Predict the payload bytes and modeled time, then Run.','To compare connections, keep the Python unchanged. In Editor tools, select PCIe peer model instead of NVLink model, then Run. Which output changes, and why?'],
+    question:'What changes when fewer bytes traverse the link? What changes when only the connection changes?',
+    takeaway:'The copied data and arithmetic do not depend on the connection speed. Peer capability determines the available route; latency and bandwidth determine the modeled transfer cost. Real hardware needs measurement.',
+    source:`import numpy as np
+from numba_cuda_mlir import cuda
+
+N = 4000
+
+@cuda.jit
+def multiply(a, factor):
+    i = cuda.grid(1)
+    if i < a.size:
+        a[i] *= factor
+
+values = np.arange(1, N + 1, dtype=np.int32)
+blocks = (N + 127) // 128
+
+# Produce data on GPU 0.
+cuda.select_device(0)
+sent = cuda.to_device(values)
+multiply[blocks, 128](sent, 2)
+cuda.synchronize()
+source_context = cuda.current_context()
+
+# Select GPU 1 and check whether it can access GPU 0.
+cuda.select_device(1)
+received = cuda.device_array(N, dtype=np.int32)
+target_context = cuda.current_context()
+if target_context.can_access_peer(0):
+    target_context.enable_peer_access(source_context.handle)
+    received.copy_to_device(sent)
+    print("Route: peer copy")
+else:
+    cuda.select_device(0)
+    host = sent.copy_to_host()
+    cuda.select_device(1)
+    received.copy_to_device(host)
+    print("Route: host staged")
+
+# Consume the copied data on GPU 1.
+multiply[blocks, 128](received, 3)
+out = received.copy_to_host()
+cuda.select_device(0)
+original = sent.copy_to_host()
+print("Payload bytes:", sent.nbytes)
+print("Copied values:", bool(np.array_equal(out, values * 6)))
+print("Source unchanged:", bool(np.array_equal(original, values * 2)))
+`
+  },
   'distributed-collectives': {
     mode:'multi-cuda', title:'Reduce and share chunks on two GPUs',
     intro:'All-reduce adds the arrays from every rank and returns the same sum to each. We implement the two phases in one Python process, rather than calling NVIDIA’s collective communication library (NCCL). In a ring, each rank sends to the next; two ranks exchange with each other. Reduce-scatter completes a different chunk (two adjacent values here) on each device; all-gather shares those chunks.',

@@ -16,6 +16,9 @@ sequencing and visual-review criteria to this course. This document retains
 the CUDA-specific implementation contracts, historic examples and verification
 evidence; do not use it to weaken or supersede the shared standard.
 
+Apply the shared [execution backend portability rule](https://github.com/snowch/course-and-lab-shared/blob/main/docs/course-design-guide.md#execution-backend-portability): keep supported learner Python unchanged across backends; configure transport outside the program and distinguish functional results from modeled timing.
+
+
 
 ## Teach the concept as simply as possible
 

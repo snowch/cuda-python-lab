@@ -87,3 +87,10 @@ the host/transport boundary first. Keep the functional GPGPU-Sim instances
 unchanged. If upstream Accel-Sim provides validated NVLink support, evaluate
 a pinned port and the required synchronization/cycle APIs. Do not advertise
 an NVLink simulator by simply re-labeling host copies or OS elapsed time.
+
+## Implementation follow-up
+
+Lesson 52 now implements the functional peer-copy subset and parameterized
+synchronous transport estimates from steps 2–3. See the [learner path and
+verification](../../testing/issue-178/peer-transport-review.md). Native calibration,
+full NVLink simulation and actual rank processes remain research work.

@@ -137,6 +137,10 @@ export function openDevice(wasmModule, compile, status, createSimulator=createMo
       mark(purpose==="allocate"?"allocate":"toDevice",{buffer:id,bytes:data.length});
       return buffers.length - 1;
     },
+    byteLength(id) {
+      if(!Number.isInteger(id)||!buffers[id])throw Error("Invalid device buffer.");
+      return buffers[id].data.length;
+    },
     upload(id, data) {
       const buffer = buffers[id];
       if (data.length !== buffer.data.length) throw new Error("The array sizes must match.");
