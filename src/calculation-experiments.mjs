@@ -173,7 +173,7 @@ print("Matches CPU reference:", bool(np.array_equal(out, x @ w)))
   },
   'distributed-collectives': {
     mode:'multi-cuda', title:'Reduce and share chunks on two GPUs',
-    intro:'All-reduce adds the arrays from every rank and returns the same sum to each. We implement the two phases in one Python process, rather than calling a collective library such as NCCL. In a ring, each rank sends to the next; two ranks exchange with each other. Reduce-scatter completes a different chunk (two adjacent values here) on each device; all-gather shares those chunks.',
+    intro:'All-reduce adds the arrays from every rank and returns the same sum to each. We implement the two phases in one Python process, rather than calling NVIDIA’s collective communication library (NCCL). In a ring, each rank sends to the next; two ranks exchange with each other. Reduce-scatter completes a different chunk (two adjacent values here) on each device; all-gather shares those chunks.',
     assumptions:'Each device first adds its four local values to zeros on the GPU. A send reads the device array into CPU memory and selects the intended chunk. The receiving device uploads the data. Host-staged copies and sequential kernels model the ring’s messages, not NCCL, peer access, network bandwidth or GPU timing.',
     steps:['Run the starter. Compare Completed chunk, Every rank and Matches independent sum with the worked example.','Change the first element of the second array from 5 to 15. Predict which completed chunk changes, then Run. Why do both devices see the change?'],
     question:'Which contributions must be added, and which completed chunks must be copied?',

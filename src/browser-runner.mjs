@@ -52,8 +52,9 @@ export function attachRunner(root, { getSource, getCase, filename, getResult=()=
         observed.launches.every(n=>Number.isSafeInteger(n)&&n>=0)&&
         observed.launches.reduce((a,b)=>a+b,0)===reply.launched&&typeof observed.independentMemory==='boolean'?
         {runId,launches:[...observed.launches],independentMemory:observed.independentMemory}:null;
+      const launchCount=n=>n+(n===1?' launch':' launches');
       const executionTrace=recorder?.finish(reply.error?"failed":"completed",reply.runId===runId?reply.traceSummary:undefined);
-      result={source,caseId,runId,...(executionTrace?{executionTrace}:{}),...(launchReport?{launchReport}:{}),...(deviceReport?{deviceReport}:{}),output:[reply.stdout?.trimEnd(),reply.error].filter(Boolean).join('\n\n'),ptx:reply.ptx??'',error:Boolean(reply.error),status:reply.runtimeLoad?'Code runner files could not be loaded.':reply.error?'Execution stopped with an error.':reply.launched?'Ran in GPGPU-Sim.'+(deviceReport?' Device 0: '+deviceReport.launches[0]+' launches; device 1: '+deviceReport.launches[1]+' launches.'+(deviceReport.independentMemory?' Separate simulator memories.':''):''):mode==='python'?'Python finished on the CPU.':'Python finished without a CUDA launch.'};
+      result={source,caseId,runId,...(executionTrace?{executionTrace}:{}),...(launchReport?{launchReport}:{}),...(deviceReport?{deviceReport}:{}),output:[reply.stdout?.trimEnd(),reply.error].filter(Boolean).join('\n\n'),ptx:reply.ptx??'',error:Boolean(reply.error),status:reply.runtimeLoad?'Code runner files could not be loaded.':reply.error?'Execution stopped with an error.':reply.launched?'Ran in GPGPU-Sim.'+(deviceReport?' Device 0: '+launchCount(deviceReport.launches[0])+'; device 1: '+launchCount(deviceReport.launches[1])+'.'+(deviceReport.independentMemory?' Separate simulator memories.':''):''):mode==='python'?'Python finished on the CPU.':'Python finished without a CUDA launch.'};
       if(reply.runtimeLoad)loadFailure=result;else saveResult(result);display();
     });
   }
