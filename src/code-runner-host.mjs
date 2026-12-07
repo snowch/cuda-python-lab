@@ -61,7 +61,7 @@ if(!embedded&&!window.cudaPythonCodeRunner) {
     addEventListener('storage',event=>{if(event.key===idlePreference||event.key===null){settingSaved=true;runner.setIdleMinutes(idleMinutes(event.newValue));}});
     const intro=document.createElement('dialog');intro.id='code-runner-intro-dialog';intro.setAttribute('aria-labelledby','runner-intro-title');intro.setAttribute('aria-describedby','runner-intro-purpose runner-intro-policy');
     intro.innerHTML=`<h2 id="runner-intro-title" tabindex="-1" autofocus>Code runs on your device</h2>
-<p id="runner-intro-purpose">CUDA experiments load the compiler and GPU simulator. CPU calculations load Python only. Keeping the runner ready avoids starting it again between lessons.</p>
+<p id="runner-intro-purpose">The runner uses your device’s CPU and memory. CUDA experiments load the compiler and GPU simulator; CPU calculations load Python only. Keeping it ready avoids restarting between lessons.</p>
 <p id="runner-intro-policy">The runner stops after <span data-intro-minutes></span> minutes without a run. Use <strong>Code runner</strong> in the header to change the time or free memory sooner. Your code and results are kept.</p>
 <p class="runner-setting-note" data-intro-status role="status"></p>
 <div class="runner-actions"><button type="button" class="primary" data-intro-back>Back to lesson</button><button type="button" data-intro-settings>Runner settings</button></div>`;
@@ -112,7 +112,7 @@ if(!embedded&&!window.cudaPythonCodeRunner) {
       panel.querySelector('[data-runner-free]').hidden=runner.state!=='ready';
       text(intro.querySelector('[data-intro-minutes]'),String(runner.idleMs/60_000));
       const introStatus=runner.busy
-        ? runner.job?.preparing&&!runner.pending?'Preparing the compiler and GPU simulator. This does not run your program.':'Your run continues while this dialog is open.'
+        ? runner.job?.preparing&&!runner.pending?(runner.job.mode==='python'?'Preparing Python. This does not run your program.':'Preparing the compiler and GPU simulator. This does not run your program.'):'Your run continues while this dialog is open.'
         : introPreparation&&!runner.completedRuns
           ? runner.state==='ready'?'The runner is ready. Choose Back to lesson, then Run in an editor.':runner.reason
           : 'Return to the lesson to inspect the result or execution message.';

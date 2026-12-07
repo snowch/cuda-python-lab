@@ -20,6 +20,7 @@ test('manual startup introduces the runner once, retains it between lessons, and
  await page.locator('#code-runner-open').click();await page.locator('[data-runner-start]').click();
  const intro=page.locator('#code-runner-intro-dialog');await intro.waitFor({state:'visible',timeout:2000});
  assert.match(await intro.textContent(),/CPU and memory/);
+ assert.match(await intro.textContent(),/CUDA experiments load the compiler and GPU simulator; CPU calculations load Python only/);
  assert.equal(await intro.evaluate(el=>el.matches(':modal')),true);
  await page.locator('[data-intro-back]').click();await ready(page);
  assert.equal(await page.locator('#run-output').textContent(),'');
@@ -47,6 +48,21 @@ test('manual startup introduces the runner once, retains it between lessons, and
   await page.locator('#app-status-open').click();assert.equal(await page.locator('#app-status-dialog').evaluate(el=>el.matches(':modal')),true);await page.keyboard.press('Escape');
  }
  assert.deepEqual(errors,[]);
+});
+
+test('manual startup in a CPU calculation introduces only the Python runtime',async t=>{
+ const url=await serveBuild(t),browser=await launchChromium(t);
+ const page=await browser.newPage({viewport:{width:390,height:850}});
+ const requests=[];page.on('request',request=>requests.push(request.url()));
+ await page.goto(url+'#lesson/mastery-inference-accounting');await editor(page).waitFor();
+ await page.locator('#code-runner-open').click();await page.locator('[data-runner-start]').click();
+ const intro=page.locator('#code-runner-intro-dialog');await intro.waitFor({state:'visible'});
+ assert.match(await intro.textContent(),/CPU and memory/);
+ assert.match(await intro.locator('[data-intro-status]').textContent(),/Preparing Python|The runner is ready/);
+ await page.locator('[data-intro-back]').click();await ready(page);
+ assert.equal(await page.locator('#run-output').textContent(),'');
+ assert.equal(await page.evaluate(()=>window.cudaPythonCodeRunner.completedRuns),0);
+ assert.ok(!requests.some(url=>/gpgpu-sim\.wasm|nvptx\.wasm|llvmlite\.zip|numba-.*\.whl|wasm-numba\.py|compile_kernel\.py/.test(url)));
 });
 
 test('a pending prediction raises a real unload warning and survives cancelled reload',async t=>{
