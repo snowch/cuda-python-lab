@@ -76,3 +76,5 @@
 .practice-timing-row:last-of-type .practice-timing-track span:last-child{justify-content:end}
 /* Direct-edit instructions may contain a complete Python literal on a phone. */
 .calculation-editor-lesson .experiment code { white-space:normal; overflow-wrap:anywhere; }
+
+#transport-report { white-space: pre-line; overflow-wrap: anywhere; margin-top:.75rem; }

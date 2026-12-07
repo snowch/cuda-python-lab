@@ -54,11 +54,13 @@ def kernel_source(tree, name):
 
 
 class DeviceArray:
-    def __init__(self, bridge, data, purpose="toDevice", rank=0):
+    def __init__(self, bridge, data, purpose="toDevice", rank=0, current_device=None, peer_transport=None):
         if data.dtype.name not in DTYPES or not data.dtype.isnative or not 1 <= data.ndim <= 3:
             raise TypeError("Use a one- to three-dimensional device array of a supported numeric dtype.")
         self.bridge = bridge
         self.rank = rank
+        self.current_device = current_device
+        self.peer_transport = peer_transport
         self.handle = bridge.allocate(to_js(data.tobytes()), purpose)
         self.dtype, self.shape, self.size, self.strides = data.dtype, data.shape, data.size, data.strides
         self.ndim = data.ndim
@@ -73,6 +75,20 @@ class DeviceArray:
         return target
 
     def copy_to_device(self, data):
+        if isinstance(data, DeviceArray):
+            if data.size == 0:
+                return
+            if data.dtype != self.dtype or data.shape != self.shape:
+                raise ValueError("The source and destination device arrays must have matching shape and dtype.")
+            if self.current_device()[0] != self.rank:
+                raise ValueError("Select the destination device before copying.")
+            if self.peer_transport is not None:
+                self.peer_transport.copy(self.rank, self.handle, data.rank, data.handle, self.nbytes)
+            elif self.rank == data.rank:
+                self.bridge.upload(self.handle, data.bridge.read(data.handle))
+            else:
+                raise ValueError("Peer access is unavailable.")
+            return
         data = np.asarray(data, dtype=self.dtype)
         if data.shape != self.shape:
             raise ValueError("The host and device array shapes must match.")
@@ -107,7 +123,7 @@ class Kernel:
         def launch(*args):
             rank, bridge = self.current_device()
             if any(isinstance(arg, DeviceArray) and arg.rank != rank for arg in args):
-                raise ValueError("Kernel arguments must belong to the selected device. Copy through host memory to exchange data.")
+                raise ValueError("Kernel arguments must belong to the selected device. Copy data into an array on that device before launching.")
             signature, values = zip(*map(describe_argument, args)) if args else ((), ())
             bridge.launch(json.dumps({"source": self.source, "kernel": self.name, "signature": signature,
                                            "args": values, "grid": grid, "block": block}))
@@ -115,7 +131,7 @@ class Kernel:
         return launch
 
 
-def run_program(source, filename, bridge, second_bridge=None):
+def run_program(source, filename, bridge, second_bridge=None, peer_transport=None):
     console = Console()
     try:
         tree = ast.parse(source, filename=filename)
@@ -134,7 +150,25 @@ def run_program(source, filename, bridge, second_bridge=None):
 
         def device_array(data, purpose="toDevice"):
             rank, bridge = current_device()
-            return DeviceArray(bridge, data, purpose, rank)
+            return DeviceArray(bridge, data, purpose, rank, current_device, peer_transport)
+
+        def current_context():
+            rank, _ = current_device()
+
+            def can_access_peer(peer_device):
+                return bool(peer_transport is not None and peer_transport.canAccess(rank, peer_device))
+
+            def enable_peer_access(peer_context, flags=0):
+                if flags != 0:
+                    raise ValueError("Peer access flags must be zero.")
+                if active_rank != rank or peer_transport is None:
+                    raise ValueError("Select the destination context before enabling peer access.")
+                peer_transport.enable(rank, peer_context)
+
+            # The browser uses rank as an opaque context handle. Native code
+            # uses the actual CUcontext handle returned by its context.
+            return SimpleNamespace(handle=rank, can_access_peer=can_access_peer,
+                                   enable_peer_access=enable_peer_access)
 
         def jit(function=None):
             if function is None:
@@ -147,6 +181,7 @@ def run_program(source, filename, bridge, second_bridge=None):
         numba.cuda = SimpleNamespace(
             jit=jit,
             select_device=select_device,
+            current_context=current_context,
             to_device=lambda array: device_array(np.ascontiguousarray(array)),
             device_array=lambda shape, dtype=np.float64: device_array(np.empty(shape, dtype=dtype), "allocate"),
             synchronize=lambda: None,

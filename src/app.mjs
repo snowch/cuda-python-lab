@@ -1,4 +1,5 @@
 import {calculationExperiments,isCalculationExperiment} from './calculation-experiments.mjs';
+import {defaultTransport,transportProfiles} from './peer-transport.mjs';
 import {multiDeviceRelationship,practiceRelationship} from './practice-relationships.mjs';
 import {syncDebugMarkup,syncDebugPractical,syncDebugConsole,mountSyncDebug} from './sync-debug-trace.mjs';
 import {timelineMarkup,mountTimeline} from "./execution-timeline.mjs";
@@ -464,7 +465,7 @@ function formatLessonIntro(intro, program) {
 // Editor experiments keep their own source/result/notes case. The earlier
 // calculation scenarios remain unchanged on the investigation route.
 function showCalculationExperiment(slug) {
-  const lesson=lessons[slug],spec=calculationExperiments[slug],cpu=spec.mode==='python',multi=spec.mode==='multi-cuda';
+  const lesson=lessons[slug],spec=calculationExperiments[slug],cpu=spec.mode==='python',multi=spec.mode==='multi-cuda',peer=Boolean(spec.transport);
   const index=lesson.editorExperiment.index,fixture=lesson.cases[index],position=order.indexOf(slug);
   const starter=fixture.program;
   main.innerHTML=`<article class="calculation-editor-lesson">
@@ -486,7 +487,7 @@ function showCalculationExperiment(slug) {
             <button class="button" id="restore" type="button">Restore starter</button>
             <button class="button" id="undo-restore" type="button" hidden>Undo restore</button>
             <button class="button" id="download-source" type="button">Export .py</button>
-          </div><div id="editor-work-home"></div></details>
+          </div>${peer?`<label class="case-control" for="transport-profile">Execution connection (model)</label><select id="transport-profile">${Object.entries(transportProfiles).map(([id,config])=>'<option value="'+id+'">'+escape(config.label)+'</option>').join('')}</select><p class="editor-note">Changes the backend, not your Python. Select Run to compare.</p>`:''}<div id="editor-work-home"></div></details>
         </div>
         <p class="editor-shortcuts" id="editor-shortcuts">Ctrl/⌘ + Enter to run · Esc then Tab to leave the editor</p>
         <p id="draft-note" class="editor-note" role="status" hidden></p>
@@ -498,7 +499,7 @@ function showCalculationExperiment(slug) {
         <div id="urgent-work-home" hidden></div>
         <div class="workbench-controls"><div class="actions">
           <button class="button primary" id="run" type="button">Run</button><button class="button" id="stop" type="button" hidden>Stop</button>
-        </div></div>
+        </div>${peer?'<p class="editor-note" id="active-transport"></p>':''}</div>
       </div>
       <section class="workbench-card run-console" aria-labelledby="console-title">
         <h2 id="console-title">Console <span>${cpu?'Python · CPU':multi?'GPGPU-Sim · two devices':'GPGPU-Sim · single device'}</span></h2>
@@ -506,6 +507,7 @@ function showCalculationExperiment(slug) {
         <p id="console-empty" class="editor-note">Program output appears here after Run.</p>
         <p id="runtime-previous-note" class="editor-note" hidden>Previous program output is shown. The current program has not run.</p>
         <pre id="run-output" tabindex="0" aria-label="Program output" hidden></pre>
+        ${peer?'<p class="editor-note" id="transport-report" hidden></p>':''}
         <div id="runtime-recovery" hidden><p class="editor-note">Choose Reload lesson while online to load current runner files. Your code and prediction are saved first.</p><button class="button primary" id="reload-runner-files" type="button">Reload lesson</button><details id="runtime-error-details"><summary>File download details</summary><pre id="runtime-error" tabindex="0" role="region" aria-label="Runner file error"></pre></details></div>
       </section>
     </section>
@@ -537,11 +539,24 @@ function showCalculationExperiment(slug) {
     work.change(['programs',slug,String(index)],editor.source,{displayed:shownSource,hostChanged:true,exactProgram:true});
     shownSource=editor.source;restoreStatus(message);runner.reset();
   }
+  const connection=peer?find('transport-profile'):null;
+  const connectionKey='cuda-python-lab:peer-transport';
+  if(connection){
+    let selected;
+    try{selected=localStorage.getItem(connectionKey);}catch{}
+    connection.value=Object.hasOwn(transportProfiles,selected)?selected:defaultTransport;
+    find('active-transport').textContent='Connection: '+transportProfiles[connection.value].label;
+  }
   runner=attachRunner(main,{
-    mode:spec.mode,getSource:()=>editor.source,getCase:()=>fixture.id,filename:slug+'.py',
+    mode:spec.mode,getTransport:()=>connection?.value,getSource:()=>editor.source,getCase:()=>fixture.id,filename:slug+'.py',
     getResult:()=>state.results[slug]?.[index],
     saveResult:result=>work.change(['results',slug,String(index)],result),
   });
+  if(connection)connection.onchange=()=>{
+    try{localStorage.setItem(connectionKey,connection.value);}catch{}
+    find('active-transport').textContent='Connection: '+transportProfiles[connection.value].label;
+    runner.refresh();
+  };
   activeEditor=editor;activeRunner=runner;
   const priorSingleDevice=multi&&shownSource!==starter&&!shownSource.includes('cuda.select_device(')&&
     (slug==='distributed-partition'?shownSource.includes('def local_product('):shownSource.includes('RANK_INPUTS'));
@@ -578,6 +593,7 @@ function showCalculationExperiment(slug) {
       notebook.cells[0].source+='\n\nNative execution requires two compatible NVIDIA GPUs. The browser uses independent functional GPGPU-Sim instances instead. Native execution has not been verified.';
       notebook.cells.splice(-1,0,{cell_type:'code',execution_count:null,metadata:{},outputs:[],source:'from numba_cuda_mlir import cuda\nassert len(cuda.gpus) >= 2, "Two CUDA devices are required."'});
     }
+    if(peer)notebook.cells[0].source+='\n\nRun the program in a fresh Python process, or restart the notebook kernel before repeating peer-access setup. Native peer capability depends on your platform. The browser transport estimate is not part of the Python program.';
     if(!cpu)notebook.cells[0].source+='\n\n'+spec.assumptions+'\n\n'+spec.steps.join('\n\n');
     download(slug+'.ipynb',JSON.stringify(notebook,null,2),'application/json');
   };

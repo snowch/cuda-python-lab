@@ -173,17 +173,18 @@ def validate_compiler_lab(compile_only):
 
 
 def validate_multi_device_labs(compile_only):
-    """Compile the two new kernels, or execute them when two GPUs are present."""
+    """Compile distributed kernels, or execute them when two GPUs are present."""
     from numba_cuda_mlir import cuda, types
 
     sources = json.loads(subprocess.check_output(["node", "--input-type=module", "-e",
         "import {calculationExperiments as e} from './src/calculation-experiments.mjs';"
-        "console.log(JSON.stringify([e['distributed-partition'].source,e['distributed-collectives'].source]))"],
+        "console.log(JSON.stringify([e['distributed-partition'].source,e['distributed-topology'].source,e['distributed-collectives'].source]))"],
         cwd=ROOT, text=True))
     matrix = types.Array(types.float32, 2, "C")
     vector = types.Array(types.int32, 1, "C")
     signatures = [
         ("matmul", (matrix, matrix, matrix, types.int64, types.int64, types.int64)),
+        ("multiply", (vector, types.int64)),
         ("add_chunk", (vector, vector, types.int64)),
     ]
     for source, (name, signature) in zip(sources, signatures):
@@ -194,16 +195,16 @@ def validate_multi_device_labs(compile_only):
         ptx, _ = cuda.compile_ptx(scope[name].py_func, signature, cc=(8, 0))
         assert ".entry" in ptx
     if compile_only:
-        print("Cross-compiled both multi-device kernels (no GPU execution).")
+        print("Cross-compiled the multi-device kernels (no GPU execution).")
         return
     if len(cuda.gpus) < 2:
         print("Two-device execution skipped: requires two compatible CUDA devices.")
         return
-    for source, expected in zip(sources, ["Matches CPU reference: True", "Matches independent sum: True"]):
+    for source, expected in zip(sources, [["Matches CPU reference: True"], ["Copied values: True", "Source unchanged: True"], ["Matches independent sum: True"]]):
         with contextlib.redirect_stdout(io.StringIO()) as output:
             exec(source, {"__name__": "__main__"})
-        assert expected in output.getvalue()
-    print("Both multi-device starter programs matched their independent CPU references.")
+        assert all(value in output.getvalue() for value in expected)
+    print("The multi-device starter programs matched their independent CPU references.")
 
 
 def main():

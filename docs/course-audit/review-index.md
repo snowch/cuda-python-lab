@@ -33,6 +33,8 @@ has no remaining learning-design defects.
 
 | Distributed · two simulated GPUs (51, 53) | Direct CUDA Python device selection, isolated WASM instances, explicit host-staged collectives; preserve topology/scaling models | [Review and evidence](../testing/issue-178/multi-device-review.md) · [NVLink feasibility](../research/distributed-gpu/nvlink-feasibility.md) |
 
+| Distributed · portable peer-copy experiment (52) | Standard CUDA Python peer-copy API, same-source backend comparison, run-bound model estimates and explicit host fallback | [Peer transport review](../testing/issue-178/peer-transport-review.md) |
+
 The [interface review](../review.md) separately preserves the shared header
 and status-control design history. Other lesson-specific verification, model
 checks, recordings and native artifacts remain in `docs/testing/issue-*/`.

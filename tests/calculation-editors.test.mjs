@@ -20,6 +20,9 @@ const checks={
  'distributed-partition':[
   [['Owned rows: [0, 1, 2]','Owned rows: [3, 4]','Matches CPU reference: True'],[]],
   [['Local output: [[5.0, 8.0]','Local output: [[9.0, 12.0]','Matches CPU reference: True'],[['MODE = "data"','MODE = "tensor"']]]],
+ 'distributed-topology':[
+  [['Route: peer copy','Payload bytes: 16000','Copied values: True','Source unchanged: True'],[]],
+  [['Route: peer copy','Payload bytes: 8000','Copied values: True','Source unchanged: True'],[['N = 4000','N = 2000']]]],
  'distributed-collectives':[
   [['Every rank: [[6, 8, 10, 12], [6, 8, 10, 12]]','Matches independent sum: True','Sent bytes per rank: 16'],[]],
   [['Every rank: [[16, 8, 10, 12], [16, 8, 10, 12]]','Matches independent sum: True'],[['[5, 6, 7, 8]','[15, 6, 7, 8]']]],
@@ -28,9 +31,9 @@ const checks={
   [['Model time (us): 18 Max live bytes: 48','Model time (us): 14.0 Max live bytes: 32','Model time (us): 10.0 Max live bytes: 24'],[]],
   [['Model time (us): 30.0 Max live bytes: 32','Model time (us): 18.0 Max live bytes: 24','No feasible same-budget speedup comparison'],[['LAST_RANK_SLOWDOWN = 1','LAST_RANK_SLOWDOWN = 3'],['BUDGET = 64','BUDGET = 26']]]]
 };
-test('six appended experiment identities preserve original model case indices and offline assets',async()=>{
+test('seven appended experiment identities preserve original model case indices and offline assets',async()=>{
  assert.equal(Object.keys(lessons).length,54);
- assert.equal(Object.values(lessons).filter(l=>!l.conceptual||l.editorExperiment).length,47);
+ assert.equal(Object.values(lessons).filter(l=>!l.conceptual||l.editorExperiment).length,48);
  for(const [slug,spec] of Object.entries(calculationExperiments)){
   const l=lessons[slug],index=l.editorExperiment.index;
   assert.equal(l.editorExperiment.mode,spec.mode);
@@ -39,9 +42,9 @@ test('six appended experiment identities preserve original model case indices an
   assert.equal(l.cases[index].id,'editor-experiment');assert.equal(l.cases[index].program,spec.source);
  }
  const release=JSON.parse(await readFile(new URL('../dist/release.json',import.meta.url),'utf8'));
- for(const path of ['calculation-experiments.mjs','cpu-runner.py'])assert.ok(release.files.some(f=>f.path===path));
+ for(const path of ['calculation-experiments.mjs','cpu-runner.py','peer-transport.mjs'])assert.ok(release.files.some(f=>f.path===path));
 });
-test('six editor paths reflow in both themes and retain the independent calculation route',{timeout:90000},async t=>{
+test('seven editor paths reflow in both themes and retain the independent calculation route',{timeout:90000},async t=>{
  const base=await serveBuild(t),browser=await launchChromium(t);
  for(const width of [320,390,820,1440])for(const theme of ['light','dark']){
   const page=await browser.newPage({viewport:{width,height:900},colorScheme:theme,hasTouch:true});
@@ -88,6 +91,11 @@ test('actual CPU and CUDA experiments, edits, saved programs and earlier case no
    if(spec.mode==='multi-cuda'){
     assert.deepEqual(result.deviceReport,{runId:result.runId,launches:slug==="distributed-collectives"?[2,2]:[1,1],independentMemory:true});
     assert.match(await id('run-status').textContent(),/Separate simulator memories/);
+    if(spec.transport){
+      const bytes=current.includes('N = 2000')?8000:16000;
+      assert.deepEqual(result.transportReport,{runId:result.runId,profile:'nvlink',links:[{from:0,to:1,transfers:1,bytes,latencyUs:1,bandwidthGBps:50,modeledUs:1+bytes/50000}],totalUs:1+bytes/50000});
+      assert.match(await id('transport-report').textContent(),/not measured GPU time/);
+    }
    }
   }
   await id('prediction').fill('New program note '+slug);await id('work-status').filter({hasText:'Learner work saved'}).waitFor();
@@ -114,10 +122,10 @@ test('canonical route inventory distinguishes the fixed first-launch program fro
   const editor=page.getByRole('textbox',{name:'Python program source'});
   if(await editor.count())editable++;else nonEditable.push(slug);
  }
- assert.equal(editable,46);
- assert.deepEqual(nonEditable.sort(),['first-launch','mastery-benchmark','mastery-atomic-ordering','mastery-graph-replay','jetson-memory','jetson-edge-inference','jetson-capstone','distributed-topology'].sort());
+ assert.equal(editable,47);
+ assert.deepEqual(nonEditable.sort(),['first-launch','mastery-benchmark','mastery-atomic-ordering','mastery-graph-replay','jetson-memory','jetson-edge-inference','jetson-capstone'].sort());
 });
-test('downloaded release runs the six new experiments offline after reload',{timeout:180000},async t=>{
+test('downloaded release runs the seven new experiments offline after reload',{timeout:180000},async t=>{
  const base=await serveBuild(t),browser=await launchChromium(t),context=await browser.newContext({viewport:{width:390,height:900}});
  await context.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
  const page=await context.newPage(),id=n=>page.locator('#'+n);
@@ -196,4 +204,68 @@ print(a.copy_to_host().tolist())
  await status.filter({hasText:'Ran in GPGPU-Sim.'}).waitFor({timeout:90000});
  assert.equal(await status.textContent(),'Ran in GPGPU-Sim.');
  assert.equal(await page.locator('#run-output').textContent(),'out = [42.0]');
+});
+
+test('same peer-copy client on NVLink, PCIe and disconnected profiles; directed access checks',{timeout:150000},async t=>{
+ const base=await serveBuild(t),browser=await launchChromium(t),page=await browser.newPage({viewport:{width:390,height:900}});
+ await page.addInitScript(()=>localStorage.setItem('cuda-python-lab:code-runner-intro:3','1'));
+ const slug='distributed-topology',index=lessons[slug].editorExperiment.index,source=calculationExperiments[slug].source;
+ await page.goto(base+'#lesson/'+slug);
+ const editor=page.getByRole('textbox',{name:'Python program source'}),status=page.locator('#run-status');
+ async function run(program,expected){
+  await page.locator('#run').click();
+  await status.filter({hasText:expected}).waitFor({timeout:90000});
+  await page.waitForFunction(({slug,index,program})=>JSON.parse(localStorage.getItem('cuda-python-lab-v1')||'{}').results?.[slug]?.[index]?.source===program,{slug,index,program});
+  return page.evaluate(({slug,index})=>JSON.parse(localStorage.getItem('cuda-python-lab-v1')).results[slug][index],{slug,index});
+ }
+ async function select(profile){
+  await page.locator('#editor-tools').evaluate(e=>e.open=true);
+  await page.locator('#transport-profile').selectOption(profile);
+ }
+ const nv=await run(source,'Ran in GPGPU-Sim.');
+ assert.equal(nv.transportReport.totalUs,1.32);
+ const old=nv.runId;
+ await select('pcie');
+ assert.match(await status.textContent(),/Previous connection result/);
+ assert.match(await page.locator('#transport-report').textContent(),/NVLink model/);
+ const pcie=await run(source,'Ran in GPGPU-Sim.');
+ assert.notEqual(pcie.runId,old);
+ assert.equal(pcie.output,nv.output);
+ assert.equal(pcie.transportReport.profile,'pcie');
+ assert.equal(pcie.transportReport.totalUs,4);
+ await select('disconnected');
+ const fallback=await run(source,'Ran in GPGPU-Sim.');
+ assert.match(fallback.output,/Route: host staged/);
+ assert.match(fallback.output,/Copied values: True/);
+ assert.match(fallback.output,/Source unchanged: True/);
+ assert.deepEqual(fallback.transportReport.links,[]);
+ assert.match(await page.locator('#transport-report').textContent(),/Host transfers are not timed/);
+ await page.reload();
+ assert.equal(await page.locator('#transport-profile').inputValue(),'disconnected');
+ await select('nvlink');
+ for(const [replacement,error] of [
+  [source.replace('    target_context.enable_peer_access(source_context.handle)\n',''),/Enable peer access/],
+  [source.replace('cuda.device_array(N, dtype=np.int32)','cuda.device_array(N-1, dtype=np.int32)'),/matching shape and dtype/],
+  [source.replace('cuda.device_array(N, dtype=np.int32)','cuda.device_array(N, dtype=np.float32)'),/matching shape and dtype/]
+ ]){
+  await editor.press('Control+a');await page.keyboard.insertText(replacement);
+  await page.locator('#work-status').filter({hasText:'Learner work saved'}).waitFor();
+  const bad=await run(replacement,'Execution stopped with an error.');
+  assert.match(bad.output,error);assert.equal(bad.transportReport,undefined);
+ }
+ await editor.press('Control+a');await page.keyboard.insertText(source);
+ await page.locator('#work-status').filter({hasText:'Learner work saved'}).waitFor();
+ const recovered=await run(source,'Ran in GPGPU-Sim.');
+ assert.equal(recovered.output,nv.output);assert.equal(recovered.transportReport.totalUs,1.32);
+ // Reverse direction, and materialize the destination in its actual WASM
+ // memory before copying, so upload overwrites an existing GPU allocation.
+ const reversed=source.replace(/select_device\((0|1)\)/g,(_,n)=>'select_device('+(1-Number(n))+')')
+  .replace('can_access_peer(0)','can_access_peer(1)')
+  .replace('received = cuda.device_array(N, dtype=np.int32)','received = cuda.to_device(np.zeros(N, dtype=np.int32))\nmultiply[blocks, 128](received, 1)');
+ await editor.press('Control+a');await page.keyboard.insertText(reversed);
+ await page.locator('#work-status').filter({hasText:'Learner work saved'}).waitFor();
+ const reverse=await run(reversed,'Ran in GPGPU-Sim.');
+ assert.equal(reverse.output,nv.output);
+ assert.deepEqual(reverse.deviceReport.launches,[2,1]);
+ assert.deepEqual(reverse.transportReport.links,[{from:1,to:0,transfers:1,bytes:16000,latencyUs:1,bandwidthGBps:50,modeledUs:1.32}]);
 });
