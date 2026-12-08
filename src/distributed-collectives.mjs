@@ -1,1 +1,1 @@
-export default {lab:'collectives',summary:'Follow rank and chunk values through collective operations.'};
+export default {lab:'collectives',intro:'Partitioning creates exchanges that every rank must agree on. This lesson follows chunks through ring all-reduce and the broadcast, all-gather and reduce-scatter pieces that compose it.',summary:'Follow rank and chunk values through collective operations.'};

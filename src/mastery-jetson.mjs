@@ -16,7 +16,7 @@ export const jetsonScenarios=slug=>chapters[jetsonContent[slug].lab].scenarios;
 export function buildJetsonCatalog(){
   return Object.fromEntries(specs.map(s=>{
     const c=chapters[s.lab];
-    return [routes[s.lab],{title:c.title,summary:s.summary,intro:[],prerequisites:c.prerequisite,
+    return [routes[s.lab],{title:c.title,summary:s.summary,intro:s.intro?[s.intro]:[],prerequisites:c.prerequisite,
       explain:jetsonContent[routes[s.lab]].explain,conceptual:true,
       sourceTarget:null,exercise:[],predict:'Predict before revealing the calculated model.',
       cases:c.scenarios.map((sc,i)=>({id:'model-'+i,label:sc.label}))}];
