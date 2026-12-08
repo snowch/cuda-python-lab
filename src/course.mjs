@@ -141,6 +141,7 @@ export const lessons = {
     title: "Write your first GPU value",
     summary: "Launch one GPU thread, write one value, and copy the result back to the CPU.",
     intro: [
+      "Every GPU program in this course follows the same three moves: copy data to the device, compute there, copy the result back. This lesson is the smallest complete version of that round trip.",
       "A GPU (graphics processing unit) can run many copies of the same function in parallel. A function launched on the GPU is called a kernel. Each thread executes one copy of the kernel.",
       "Numba-CUDA-MLIR is a library for writing GPU kernels in Python. On a native GPU, its compiler prepares the kernel for the device. Here the bundled compiler translates your kernel to PTX instructions and GPGPU-Sim executes them in your browser.",
       { label: "Import the CUDA tools", from: "from numba_cuda_mlir import cuda" },
@@ -170,7 +171,7 @@ export const lessons = {
     sourceTarget: "if i < n:",
     title: "One thread, one element",
     summary: "Map threads to array indices and skip threads beyond the end of the input.",
-    intro: ["In Lesson 1, one GPU thread ran the kernel. Here three independent additions can use three copies of the same kernel."],
+    intro: ["Lesson 1 ran one thread because there was one job. Three additions are three jobs, so this lesson launches several threads, and each thread now needs to know which element is its own."],
     predict: "Which three sums will the program print? Which launched thread has no valid element?",
     exercise: [
       "Run Three elements · 2 blocks of 2. Compare the three printed sums with your prediction.",
@@ -186,6 +187,7 @@ export const lessons = {
     title: "Grid-stride loops",
     summary: "Use a loop so each thread can visit more than one array index.",
     intro: [
+      "Lesson 3 left out[2] unwritten when kernel[1, 2] ran out of threads. The loop removes that limit: any launch can now cover any array length, because each thread keeps taking the next index nobody has visited.",
       "A grid is the collection of blocks in a launch. For a one-dimensional grid and block, cuda.gridDim.x counts blocks and cuda.blockDim.x counts threads per block.",
       { label: "Step by the total thread count", from: "first = cuda.grid(1)",
         through: "out[i] = values[i] * 2" },
