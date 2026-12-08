@@ -4,6 +4,7 @@ export default {
   lab:'cache',kernel:'pair_sum',length:f=>f.left.length,
   summary:'Compare direct-mapped and two-way reuse, then run real indexed reads.',
   intro:[
+    'The gather lesson let threads read any index they choose. This lesson follows those addresses into a cache and shows when a reuse survives and when a conflict evicts it.',
     'A byte address locates data. A sector is a transfer unit; a cache line is a unit held in a cache. This sequential teaching cache uses four-byte sectors and eight-byte lines, not NVIDIA hardware. Line = address divided by eight (round down). Line modulo set count selects a set; integer division by set count gives the tag.',
     'A set has one or more slots (ways). A hit finds a resident line; a miss loads it and evicts the least recently used line if full. Cold is the first reference; capacity means a miss also in a fully associative LRU cache of the same capacity; conflict means a non-cold miss that would hit there.'
   ],

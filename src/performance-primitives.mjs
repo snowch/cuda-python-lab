@@ -14,6 +14,7 @@ export default {
  lab:'primitives',kernel:'aggregate',block:1,launches:1,
  summary:'Predict participating lanes, ballot and reduction using a model, then run a single-thread masked reference.',
  intro:[
+  'Lanes in a warp execute together, so they can exchange values without shared memory or global traffic. This lesson models the operations that coordinate lanes: masks, ballots and lane reductions.',
   'A warp has 32 lanes on NVIDIA GPUs. A mask names participating lanes with bits: bit 0 names lane 0. A shuffle copies a value from a participating lane; a predicate is a true/false test, and a ballot collects its bits; votes test whether any or all participating lanes meet a predicate. Named lanes must execute the same synchronized operation with the same mask, and a shuffle source must participate.',
   'With [3, 0, 7, 2] and decimal mask 7 (binary 0111), lanes 0, 1, 2 participate. The positive ballot is 5 (bits 0 and 2). A calculated pair reduction adds lanes 0 and 1, carries lane 2, then adds that carry. In an actual synchronized exchange all named lanes must participate; a lane not combining can select itself. This model does not execute intrinsics.'
  ],
