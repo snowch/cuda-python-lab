@@ -721,8 +721,8 @@ function showLesson(slug, diagnostics=false) {
       ${memoryInvestigationMode?`<p>This investigation uses your saved Python and notes from <a href="${lessonURL(slug)}">${escape(lesson.title)}</a>. The worked comparison is fixed.</p>`:diagnostics ? `<p>This optional lab uses the same saved Python and notes as <a href="${lessonURL(slug)}">${escape(lesson.title)}</a>. Program, notes and completion are shared. Use Editor tools to restore the starter if needed.</p>` : ""}
 
       <div class="reading lesson-context">
-        ${firstValue ? `<p>The CPU (host) runs Python. A <strong>kernel</strong> is a function launched on the GPU (device); each thread runs one instance of that function.</p><p>Here GPGPU-Sim models GPU execution on your CPU, not on a physical GPU.</p>` : `
-          ${memoryReview || coalescing || vectorAdd || gridStride ? "" : formatLessonIntro(mastery ? lesson.intro : lesson.intro.slice(0,1), defaultProgram)}
+        ${firstValue ? `${formatLessonIntro(lesson.intro.slice(0,1), defaultProgram)}<p>The CPU (host) runs Python. A <strong>kernel</strong> is a function launched on the GPU (device); each thread runs one instance of that function.</p><p>Here GPGPU-Sim models GPU execution on your CPU, not on a physical GPU.</p>` : `
+          ${memoryReview || coalescing ? "" : formatLessonIntro(mastery ? lesson.intro : lesson.intro.slice(0,1), defaultProgram)}
 
           ${mastery || mapped || transfers || coalescing || localPrediction || softmax || gather || stencil || precision || syncDebug ? '' : `<details id="starter-notes"><summary>Read the starter program</summary>
             ${formatLessonIntro(lesson.intro.slice(1), defaultProgram)}</details>`}`}
