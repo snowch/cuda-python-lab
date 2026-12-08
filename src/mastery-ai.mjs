@@ -81,7 +81,7 @@ export function buildAICatalog(){
  const c=chapters[s.lab],conceptual=isAICalculated(slug);
  const fixtures=cases.filter(f=>f.lab===s.lab);
  const labels=s.labels||{};
- return [slug,{title:c.title,summary:s.summary,intro:c.explanation.split('\n\n'),prerequisites:s.prereqs.map(p=>p[0]),explain:s.explain,native:s.native,
+ return [slug,{title:c.title,summary:s.summary,intro:[...s.intro?[s.intro]:[],...c.explanation.split('\n\n')],prerequisites:s.prereqs.map(p=>p[0]),explain:s.explain,native:s.native,
   conceptual,sourceTarget:conceptual?null:'def '+s.kernel+'(',exercise:[],predict:conceptual?'Predict before revealing the calculated model.':s.question,
   cases:conceptual?c.scenarios.map((sc,i)=>({id:'model-'+i,label:sc.label})):fixtures.map(f=>{const challenge=f.id==='held-out';const other=f.id==='worked'&&['mma','routing'].includes(s.lab)?fixtures.find(x=>x.id==='guided'):null;return {...f,label:labels[f.id],challenge,program:challenge?blankProgram({...f,counterexample:false}):canonical(f),
     guided:f.counterexample?program(f):other?program(other):null,oracle:expected(f).oracle,observed:expected(f).observed};})}];

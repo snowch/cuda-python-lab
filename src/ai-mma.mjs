@@ -1,5 +1,6 @@
 export default {
  lab:'mma',kernel:'mma_scalar',summary:'Accumulate a matrix tile from a nonzero starting matrix, then run a scalar reference.',
+ intro:'The matmul lesson computed one output per thread with ordinary multiply and add. Hardware instead accumulates whole tiles; this lesson steps a 2 × 2 tile through the same D = A × B + C before running the scalar reference.',
  heading:'Predict the next accumulator',
  labels:{worked:'Worked · nonzero C',guided:'Guided · change C[0,0]', 'wrong-c':'Counterexample · ignore C','held-out':'Independent · rectangular operands'},
  modelCase:{worked:'Worked tile',guided:'Change C','wrong-c':'Worked tile'},
