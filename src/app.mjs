@@ -722,7 +722,7 @@ function showLesson(slug, diagnostics=false) {
 
       <div class="reading lesson-context">
         ${firstValue ? `${formatLessonIntro(lesson.intro.slice(0,1), defaultProgram)}<p>The CPU (host) runs Python. A <strong>kernel</strong> is a function launched on the GPU (device); each thread runs one instance of that function.</p><p>Here GPGPU-Sim models GPU execution on your CPU, not on a physical GPU.</p>` : `
-          ${memoryReview ? "" : formatLessonIntro(mastery ? lesson.intro : lesson.intro.slice(0,1), defaultProgram)}
+          ${memoryInvestigationMode ? "" : formatLessonIntro(mastery ? lesson.intro : lesson.intro.slice(0,1), defaultProgram)}
 
           ${mastery || mapped || transfers || coalescing || localPrediction || softmax || gather || stencil || precision || syncDebug ? '' : `<details id="starter-notes"><summary>Read the starter program</summary>
             ${formatLessonIntro(lesson.intro.slice(1), defaultProgram)}</details>`}`}
