@@ -124,9 +124,9 @@ export function makeNotebook({slug, lesson, kernel, source, fixture, selectedTas
     ? `**Starter case (reference only)** · ${fixture.label} · \`${fixture.id}\``
     : undefined;
   const exportIdentity = vectorExportIdentity ?? strideExport?.identity ?? transferIdentity ?? editedIdentity;
-  const vectorFoundations = slug === "vector-add" ? `## From Lesson 1 to three additions (fixed worked example)
+  const vectorFoundations = slug === "vector-add" ? `## From the first lesson to three additions (fixed worked example)
 
-In Lesson 1, one GPU thread ran the kernel. For three additions, use input arrays a = [1, 2, 3] and b = [10, 20, 30], output out initially [0, 0, 0], and array length n = 3. A block groups threads; the grid is all blocks in a launch. The first launch bracket counts blocks and the second counts threads per block: \`kernel[2, 2](a, b, out, 3)\` launches 2 blocks of 2 threads. The CPU launches the grid on the GPU. Logical indices do not depend on physical block placement.
+In the first lesson, one GPU thread ran the kernel. For three additions, use input arrays a = [1, 2, 3] and b = [10, 20, 30], output out initially [0, 0, 0], and array length n = 3. A block groups threads; the grid is all blocks in a launch. The first launch bracket counts blocks and the second counts threads per block: \`kernel[2, 2](a, b, out, 3)\` launches 2 blocks of 2 threads. The CPU launches the grid on the GPU. Logical indices do not depend on physical block placement.
 
 Block numbers start at zero; local thread numbers restart at zero in each block. Local thread 0 occurs twice, so using just its local number duplicates work on position 0. In this one-dimensional example (x direction), \`cuda.blockIdx.x\` is the block number, \`cuda.blockDim.x\` the threads per block, and \`cuda.threadIdx.x\` the local thread number. Count earlier threads and add the local number: \`i = cuda.blockIdx.x * cuda.blockDim.x + cuda.threadIdx.x\`. Block 1, local thread 0, gives 1 × 2 + 0 = 2. \`cuda.grid(1)\` calculates this index; 1 means one-dimensional indexing, not one thread or block.
 

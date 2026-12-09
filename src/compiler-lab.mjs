@@ -94,7 +94,7 @@ export function compilerNotebook(nativeSupport) {
 }
 export function compilerLabHTML(program) {
  return `<div class="lesson-page compiler-lesson">
- <header class="lesson-heading"><h1>What happens at the first launch?</h1><p class="lead">Compare how a Python kernel is prepared in the browser and on a native NVIDIA GPU. The browser repeats Lesson 1’s kernel; the native notebook uses array addition.</p></header>
+ <header class="lesson-heading"><h1>What happens at the first launch?</h1><p class="lead">Compare how a Python kernel is prepared in the browser and on a native NVIDIA GPU. The browser repeats the first lesson’s kernel; the native notebook uses array addition.</p></header>
  <section class="reading" aria-labelledby="compiler-browser-title">
    <h2 id="compiler-browser-title">1. Run CUDA Python in your browser</h2>
    <p>No NVIDIA GPU is needed for the browser experiments. <strong>WebAssembly (Wasm)</strong> is a portable executable format that lets the browser run programs such as Python, a compiler and a simulator on your device's CPU. A CUDA kernel is compiled to <strong>PTX</strong> (Parallel Thread Execution), a virtual GPU instruction format.</p>
@@ -177,7 +177,7 @@ export function firstLaunchLessonHTML(program,completed=false) {
   <header class="lesson-heading"><h1>What happens at the first launch?</h1><p class="lead">Find out why preparing a kernel can take longer than running it again.</p></header>
   <section class="reading rel-source first-launch-source">
     <h2>Prepare the kernel once</h2>
-    <p>Lesson 1 treated <code>kernel[1, 1](out)</code> as a single step. It is really several: on the first launch the compiler prepares the kernel, and every later launch reuses that work. That is why the first run of a program is the slow one. A GPU cannot execute Python source directly: a compiler translates the kernel into instructions, and the runtime prepares those instructions for execution.</p>
+    <p>The first lesson treated <code>kernel[1, 1](out)</code> as a single step. It is really several: on the first launch the compiler prepares the kernel, and every later launch reuses that work. That is why the first run of a program is the slow one. A GPU cannot execute Python source directly: a compiler translates the kernel into instructions, and the runtime prepares those instructions for execution.</p>
     <div class="rel-source-pair"><pre><code>${escapeCode(kernel)}</code></pre>
       <p>The decorator marks the function for compilation. When the host first launches it with an array, the compiler prepares code for that argument type. The next identical launch can reuse the prepared code.</p></div>
   </section>
@@ -293,7 +293,7 @@ actual = main()
 `;
 export function firstLaunchNotebook(nativeSupport) {
  const notebook=compilerNotebook(nativeSupport);
- notebook.cells=[markdown('# What happens at the first launch?\n\nOptional native experiment for Lesson 2. Use the same one-value kernel as Lesson 1. Compare the first launch with five repeated launches of the unchanged function and argument type. Use a new notebook kernel session for a cold compilation. Use a compatible NVIDIA GPU, Python 3.12 and CUDA 12 driver.'),
+ notebook.cells=[markdown('# What happens at the first launch?\n\nOptional native experiment for this lesson. Use the same one-value kernel as the first lesson. Compare the first launch with five repeated launches of the unchanged function and argument type. Use a new notebook kernel session for a cold compilation. Use a compatible NVIDIA GPU, Python 3.12 and CUDA 12 driver.'),
   notebook.cells[1],notebook.cells[2],
   markdown('## Predict and run\n\nThe code creates a device array once. Each timed interval includes Python overhead, a kernel launch, and waiting for it with cuda.synchronize(). Copies to and from the device are outside those intervals. Predict which interval may take longer.'),
   code('if not NATIVE_READY:\n    raise RuntimeError("Resolve the environment checks before measuring.")\n\n'+singleValueNativeProgram),

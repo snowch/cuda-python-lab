@@ -6,7 +6,7 @@ export function launchStatistics({blocks,width,n}) {
 }
 
 export const inspectorIntroduction=(diagnostics=false)=>`<div id="map-foundations" class="inspector-foundations">
-  <p>Lesson 1 wrote one value. Here each thread adds <code>a[i] + b[i]</code> and writes the sum to <code>out[i]</code>.</p>
+  <p>The first lesson wrote one value. Here each thread adds <code>a[i] + b[i]</code> and writes the sum to <code>out[i]</code>.</p>
   ${diagnostics?"":'<p class="editor-note">Fixed worked example · 2 blocks of 2 threads. Editing Python below does not change this diagram.</p>'}
   <p>A <strong>block</strong> groups threads; the <strong>grid</strong> is all blocks in a launch. In <code>kernel[2, 2]</code>, the first number counts blocks, the second counts threads per block. Each thread has a local number within its block and a unique global index across the grid.</p>
   <figure class="launch-architecture" aria-label="Logical CUDA launch hierarchy">

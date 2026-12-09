@@ -171,7 +171,7 @@ export const lessons = {
     sourceTarget: "if i < n:",
     title: "One thread, one element",
     summary: "Map threads to array indices and skip threads beyond the end of the input.",
-    intro: ["Lesson 1 ran one thread because there was one job. Three additions are three jobs, so this lesson launches several threads, and each thread now needs to know which element is its own."],
+    intro: ["The first lesson ran one thread because there was one job. Three additions are three jobs, so this lesson launches several threads, and each thread now needs to know which element is its own."],
     predict: "Which three sums will the program print? Which launched thread has no valid element?",
     exercise: [
       "Run Three elements · 2 blocks of 2. Compare the three printed sums with your prediction.",
@@ -187,7 +187,7 @@ export const lessons = {
     title: "Grid-stride loops",
     summary: "Use a loop so each thread can visit more than one array index.",
     intro: [
-      "Lesson 3 left out[2] unwritten when kernel[1, 2] ran out of threads. The loop removes that limit: any launch can now cover any array length, because each thread keeps taking the next index nobody has visited.",
+      "The previous lesson left out[2] unwritten when kernel[1, 2] ran out of threads. The loop removes that limit: any launch can now cover any array length, because each thread keeps taking the next index nobody has visited.",
       "A grid is the collection of blocks in a launch. For a one-dimensional grid and block, cuda.gridDim.x counts blocks and cuda.blockDim.x counts threads per block.",
       { label: "Step by the total thread count", from: "first = cuda.grid(1)",
         through: "out[i] = values[i] * 2" },
@@ -231,7 +231,7 @@ export const lessons = {
     title: "Group nearby memory accesses",
     summary: "See how transposing a matrix changes the grouping of memory addresses.",
     intro: [
-      "Lesson 5 counted the reads and writes of each thread individually. This lesson shows how a warp groups those addresses: consecutive reads are served together, while the scattered writes of a transpose turn the same values into many more memory transactions.",
+      "The transfers lesson counted the reads and writes of each thread individually. This lesson shows how a warp groups those addresses: consecutive reads are served together, while the scattered writes of a transpose turn the same values into many more memory transactions.",
       "A streaming multiprocessor (SM) executes the threads of a block in groups called warps. Each warp has 32 positions called lanes. A partial warp leaves some lanes unused. In a two-dimensional block, lanes are numbered across x before moving to the next y. The kernel uses x for the column and y for the row.",
       { label: "Read one matrix element and swap its coordinates", from: "col, row = cuda.grid(2)",
         through: "out[col, row] = values[row, col]" },
@@ -336,7 +336,7 @@ export const lessons = {
     title: "Transpose through a shared tile",
     summary: "Pass values through shared memory so neighboring threads can write neighboring output columns.",
     intro: [
-      "Lesson 6 showed a transpose whose reads group but whose writes scatter. This lesson routes each tile through shared memory so neighboring threads write neighboring output columns, then adds padding so those writes avoid bank conflicts.",
+      "The coalescing lesson showed a transpose whose reads group but whose writes scatter. This lesson routes each tile through shared memory so neighboring threads write neighboring output columns, then adds padding so those writes avoid bank conflicts.",
       "A tile is a small rectangular region of a matrix. Each block loads one tile into shared memory. After a barrier, threads read it with the coordinates swapped and write the transposed values.",
       { label: "Set the shared tile’s row width", from: "TILE = 8", through: "TILE_STRIDE = TILE + PADDING" },
       "GPU shared memory is divided into banks that can serve requests independently. In the 32-bank calculation for four-byte values, the bank is the word offset modulo 32. Padding adds an unused word to each row of the tile and changes where the next row starts.",
