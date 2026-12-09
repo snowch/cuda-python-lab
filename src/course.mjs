@@ -209,7 +209,7 @@ export const lessons = {
     defaultCaseId: "affine-8",
     summary: "Distinguish copying array data from reading and writing arrays already on the GPU.",
     intro: [
-      "In main(), cuda.to_device copies x and y to the GPU.",
+      "Every program so far has copied data between the CPU and the GPU without counting the cost. This lesson counts those bytes: in main(), cuda.to_device copies x and y to the GPU, while the reads and writes performed by the kernel stay on the device.",
       { label: "Allocate, launch, and copy back in the 33-element case", from: "out = cuda.device_array(33, dtype=np.float32)",
         through: "result = out.copy_to_host()" },
       "cuda.device_array reserves space for out on the GPU. After the kernel writes to out, copy_to_host copies its contents to the CPU.",
@@ -231,6 +231,7 @@ export const lessons = {
     title: "Group nearby memory accesses",
     summary: "See how transposing a matrix changes the grouping of memory addresses.",
     intro: [
+      "Lesson 5 counted the reads and writes of each thread individually. This lesson shows how a warp groups those addresses: consecutive reads are served together, while the scattered writes of a transpose turn the same values into many more memory transactions.",
       "A streaming multiprocessor (SM) executes the threads of a block in groups called warps. Each warp has 32 positions called lanes. A partial warp leaves some lanes unused. In a two-dimensional block, lanes are numbered across x before moving to the next y. The kernel uses x for the column and y for the row.",
       { label: "Read one matrix element and swap its coordinates", from: "col, row = cuda.grid(2)",
         through: "out[col, row] = values[row, col]" },
@@ -252,6 +253,7 @@ export const lessons = {
     title: "When threads take different branches",
     summary: "See how rearranging the same values changes which warps take different paths.",
     intro: [
+      "So far every thread has executed the same statements as its neighbors. This lesson shows what happens when lanes in one warp choose different paths, and how rearranging the input values changes which warps split their work.",
       "A warp is a group of 32 CUDA threads on NVIDIA GPUs. A lane is a thread’s position within its warp. Each 32-thread block in this example contains one warp. A branch chooses a path through code. Warp divergence occurs when lanes in the same warp choose different paths.",
       { label: "Choose a path for each input", from: "x = values[i]", through: "out[i] = x" },
       "The kernel multiplies negative inputs by positive 0.25, preserving their sign, and copies nonnegative inputs unchanged. Here the output sign tells you which path the lane took.",
@@ -294,6 +296,7 @@ export const lessons = {
     title: "Count inputs by category",
     summary: "Count how many inputs choose each category when several threads update the same counter.",
     intro: [
+      "The kernels so far have given each thread its own element to write. This lesson makes many threads update the same counter at once, and shows why a plain increment can lose updates while an atomic operation does not.",
       "A histogram counts how many inputs fall into each category. In this example the inputs are integers called tokens. Their values range from 0 to 3.",
       { label: "Increment the counter selected by this token", from: "cuda.atomic.add(counts, tokens[i], 1)" },
       "cuda.atomic.add reads a counter, adds one, and writes the new value as one update. Each increment is counted even when several threads choose the same counter.",
@@ -333,6 +336,7 @@ export const lessons = {
     title: "Transpose through a shared tile",
     summary: "Pass values through shared memory so neighboring threads can write neighboring output columns.",
     intro: [
+      "Lesson 6 showed a transpose whose reads group but whose writes scatter. This lesson routes each tile through shared memory so neighboring threads write neighboring output columns, then adds padding so those writes avoid bank conflicts.",
       "A tile is a small rectangular region of a matrix. Each block loads one tile into shared memory. After a barrier, threads read it with the coordinates swapped and write the transposed values.",
       { label: "Set the shared tile’s row width", from: "TILE = 8", through: "TILE_STRIDE = TILE + PADDING" },
       "GPU shared memory is divided into banks that can serve requests independently. In the 32-bank calculation for four-byte values, the bank is the word offset modulo 32. Padding adds an unused word to each row of the tile and changes where the next row starts.",
@@ -352,6 +356,7 @@ export const lessons = {
     title: "Reuse inputs in matrix multiplication",
     summary: "Reuse pieces of the two input matrices while computing a matrix product.",
     intro: [
+      "A matrix product re-reads the same inputs again and again: every value of a and b can serve several threads in a block. This lesson stages tiles of both matrices in shared memory so each loaded value is reused instead of fetched repeatedly.",
       "To compute out[row, col], take one row of a and one column of b. Multiply entries at the same inner index and add the products. This calculation is a dot product. The number of products is the inner dimension k, the number of columns in a and rows in b.",
       { label: "Choose which inputs to stage for this pass", from: "a_col = start + tx",
         through: "tile_b[ty, tx] = b[b_row, col] if b_row < k and col < n else 0" },
@@ -394,7 +399,7 @@ export const lessons = {
     sourceTarget: "indices[i]",
     title: "Read values through an index array",
     summary: "Trace a gather, where each output selects an input using a separate index array.",
-    intro: ["A gather uses the contents of indices[i] as a position in values. Thread i writes the value it finds to out[i]."],
+    intro: ["So far each thread has read the element at its own index. A gather lets the data choose: it uses the contents of indices[i] as a position in values, and thread i writes the value it finds to out[i], so the index array decides which addresses the lanes touch."],
     predict: "In Spaced positions, what number will the program print at out[1]? Use the second entry in indices_host to look up the value.",
     exercise: [
       "Run Consecutive positions and Spaced positions. In each case, find indices_host in main() and match its second index to the value printed at out[1].",
@@ -410,7 +415,7 @@ export const lessons = {
     sourceTarget: "tile[0] = values[i - 1] if i > 0 else 0.0",
     title: "Share neighboring values across threads",
     summary: "Sum each element and its neighbors while reusing inputs in shared memory.",
-    intro: ["A stencil applies the same rule to nearby inputs at each position. Here the rule adds the left neighbor, the center and the right neighbor. An input position outside the array contributes zero."],
+    intro: ["A thread and its neighbors need many of the same input values. A stencil applies the same rule to nearby inputs at each position; here the rule adds the left neighbor, the center and the right neighbor, and an input position outside the array contributes zero."],
     predict: "In 16 values · shared tile, what sum will the program print at out[8]? Use the three consecutive inputs around position 8.",
     exercise: [
       "Run 16 values · direct reads and 16 values · shared tile. Compare their output arrays. In the direct version, count the array accesses for the two endpoints and for the other fourteen elements.",
@@ -442,7 +447,7 @@ export const lessons = {
     title: "Keep edge threads at the barrier",
     summary: "Compare a full and partial block to see why every thread reaches the barrier.",
     intro: [
-      "The output bound limits which array positions can be written, not how many threads launch. Shared memory is scratch storage private to each block. Follow how the four threads cooperate before writing the output.",
+      "The output bound limits which array positions can be written, not how many threads launch. Shared memory is scratch storage private to each block. This lesson follows four cooperating threads before the output write, and shows why a thread with no valid output must still reach the barrier: another thread depends on the slot it fills.",
       { label: "Reach the barrier before checking the output bound", from: "slot[lane] = i if i < n else -1",
         through: "out[i] = slot[(lane + 1) % 4]" },
       "Every thread in a block must participate in the barrier in this program. In the partial-block case, one thread in Block 1 has an index outside the output but supplies a value to another thread.",
