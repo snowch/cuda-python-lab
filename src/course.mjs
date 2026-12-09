@@ -276,7 +276,7 @@ export const lessons = {
     title: "Add values across a block",
     summary: "Add values in pairs until each block has one partial sum.",
     intro: [
-      "A reduction combines many values into fewer results. A CPU could add the entire input array in a loop. This kernel divides that work into blocks. Each block adds its own portion of the input to make a partial sum. Threads in a block can share values through shared memory.",
+      "A reduction combines many values into fewer results. The kernels so far have written one output per thread; combining many values into one needs threads to share their work. A CPU could add the entire input array in a loop. This kernel divides that work into blocks. Each block adds its own portion of the input to make a partial sum. Threads in a block can share values through shared memory.",
       { label: "Fill scratch before any thread reads a neighbor", from: "scratch[lane] = values[i] if i < n else 0.0",
         through: "cuda.syncthreads()" },
       "In this reduction every launched thread must write its scratch slot and reach the same block barrier (cuda.syncthreads()). The first barrier orders those writes before the dependent reads. The block then adds pairs of values; a barrier orders each round of writes before the next round of reads. The barrier is local to the block. The starter uses a power-of-two block size of at most 32 threads, the size of scratch.",
@@ -431,7 +431,7 @@ export const lessons = {
     sourceTarget: "float32(a[i] + b[i])",
     title: "See how rounding changes a sum",
     summary: "Group the same three values in two orders and check their float32 results.",
-    intro: ["Float32 stores a finite set of representable numbers. When an exact sum falls between two representable numbers, the operation rounds it to one of them. Here the same three inputs can give different results when grouped in a different order."],
+    intro: ["Float32 stores a finite set of representable numbers. When an exact sum falls between two representable numbers, the operation rounds it to one of them. Here the same three inputs can give different results when grouped in a different order. The kernel returns to a plain addition on purpose: rounding is visible in the plainest operation, and a third input lets the same values be grouped in two orders."],
     predict: "In Near the precision limit, what values will the original grouping print at out[0] and out[1]?",
     exercise: [
       "Run Near the precision limit. Thread 0 starts with 16,777,216 and Thread 1 starts with 8,388,608. Both add 1 and then subtract their starting value. Compare the two outputs.",
@@ -467,7 +467,7 @@ export const lessons = {
     title: "Avoid temporary-array reads and writes",
     summary: "Keep a value inside a thread instead of writing it out and reading it back.",
     intro: [
-      "The first operation scales x and adds y. The second replaces negative results with zero. Putting both operations in one kernel is called fusion. A thread can keep an intermediate value locally and avoid reading or writing a temporary array.",
+      "The first operation is the affine kernel from the transfers lesson: it scales x and adds y. The second replaces negative results with zero. Putting both operations in one kernel is called fusion. A thread can keep an intermediate value locally and avoid reading or writing a temporary array.",
       { label: "Use the local value or take the temporary-array path", from: "value = float32(alpha * x[i] + y[i])",
         through: "out[i] = max(value, float32(0))" },
       "The two eight-value cases each launch one kernel. Store temporary writes temp and reads it back; Keep local skips those accesses. The host still allocates and copies temp in both cases. The profiling capstone separately compares two launches with one fused launch.",
