@@ -209,7 +209,7 @@ export const lessons = {
     defaultCaseId: "affine-8",
     summary: "Distinguish copying array data from reading and writing arrays already on the GPU.",
     intro: [
-      "Every program so far has copied data between the CPU and the GPU without counting the cost. This lesson counts those bytes: in main(), cuda.to_device copies x and y to the GPU, while the reads and writes performed by the kernel stay on the device.",
+      "Every program so far has copied data between the CPU and the GPU without counting the cost. This lesson counts those bytes: in main(), cuda.to_device copies x and y to the GPU, while the reads and writes performed by the kernel stay on the device. The kernel changes to out[i] = alpha * x[i] + y[i]: alpha is a single number that rides with the launch, so only the arrays x, y and out cross as bytes.",
       { label: "Allocate, launch, and copy back in the 33-element case", from: "out = cuda.device_array(33, dtype=np.float32)",
         through: "result = out.copy_to_host()" },
       "cuda.device_array reserves space for out on the GPU. After the kernel writes to out, copy_to_host copies its contents to the CPU.",
