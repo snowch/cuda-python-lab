@@ -1,1 +1,1 @@
-export default {lab:'topology',summary:'Compare directed transfer paths and hypothetical communication costs.'};
+export default {lab:'topology',intro:'Partitioned work still has to move between GPUs, and what a transfer costs depends on which links it crosses. This lesson traces a transfer through a topology of devices and links and compares the available paths.',summary:'Compare directed transfer paths and hypothetical communication costs.'};

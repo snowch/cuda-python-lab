@@ -1,5 +1,6 @@
 export default {
  lab:'attention',kernel:'online',summary:'Calculate stable online softmax and run a guarded scalar attention reference.',
+ intro:'The softmax lesson divided by a maximum it knew in advance. Attention computed in tiles does not: each new tile can raise the maximum, and the running numerator must be rescaled to stay stable. This lesson builds that online calculation, then runs a guarded scalar reference.',
  heading:'Predict, then check stable attention',
  labels:{worked:'Worked · maximum rises','wrong-rescale':'Counterexample · missing numerator rescale',extreme:'Guided · extreme and masked','held-out':'Independent · new widths and masked row'},
  modelCase:{worked:'Maximum rises','wrong-rescale':'Missing numerator rescale',extreme:'Extreme and masked'},

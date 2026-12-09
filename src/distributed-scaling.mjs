@@ -1,1 +1,1 @@
-export default {lab:'scaling',summary:'Choose a feasible distribution and plan a falsifiable benchmark.'};
+export default {lab:'scaling',intro:'More GPUs only pay off when the added communication does not eat the gain. This lesson compares distributions under strong- and weak-scaling definitions and plans a benchmark that could falsify the choice.',summary:'Choose a feasible distribution and plan a falsifiable benchmark.'};

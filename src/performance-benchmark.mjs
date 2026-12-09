@@ -2,6 +2,7 @@ export default {
  lab:'benchmark',conceptual:true,
  summary:'Predict distributions and reject mismatched timing boundaries without inventing hardware measurements.',
  intro:[
+  'Two kernels can produce the same output at different speeds, and an unfair timing can rank them backwards. This lesson fixes the boundaries, warmup and statistics that make a comparison mean something.',
   'Correctness comes first: compare complete outputs on the same inputs. Warmup runs let compilation and initialization finish; exclude them from steady-state measurements. A CUDA event before and after work in the same stream measures that device interval; wait for the ending event. A host monotonic clock (one that does not go backwards) measures elapsed wall time between defined boundaries, including synchronization when GPU work is asynchronous.',
   'Compare the same units, boundaries, work, correctness and sample count. Allocation, transfer and launch overhead may be inside or outside the host interval. A profiler may perturb execution. For samples [8, 10, 12] and [4, 5, 6] ms the medians are 10 and 5; speedup = baseline/candidate = 2. Median is the middle sorted value (mean of the middle pair for even counts); range is minimum to maximum.'
  ],

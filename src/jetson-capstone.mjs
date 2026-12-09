@@ -1,1 +1,1 @@
-export default {lab:'capstone',summary:'Choose a feasible configuration and identify evidence that could disprove it.'};
+export default {lab:'capstone',intro:'The three Jetson lessons each isolated one constraint. A deployment must satisfy capacity, power and correctness together, and a feasible calculation is only a hypothesis until something could disprove it. This lesson chooses a configuration and identifies that evidence.',summary:'Choose a feasible configuration and identify evidence that could disprove it.'};

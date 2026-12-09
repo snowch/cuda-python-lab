@@ -8,7 +8,7 @@ const details={
   rectangular:{
     title:'Own a rectangular output cell',
     summary:'Choose a launch, guard both axes, then write an independent kernel for a different rectangle.',
-    intro:['The global x coordinate identifies a column and y identifies a row. A ceiling launch rounds each block count up to cover the entire matrix. Threads outside either axis must skip the array access.'],
+    intro:['Every kernel so far has written a one-dimensional output. This lab gives each thread its own cell in a rectangular output, so a thread must work out both its column and its row.','The global x coordinate identifies a column and y identifies a row. A ceiling launch rounds each block count up to cover the entire matrix. Threads outside either axis must skip the array access.'],
     prerequisites:['vector-add','grid-stride','coalescing'],
     labels:{worked:'Worked · 3 rows × 5 columns','floor-grid':'Guided · floor division','held-out-tall':'Independent · 5 rows × 2 columns','held-out-thin':'Independent · 1 row × 3 columns'},
     explain:'The row-major array uses row, column indexing. Coverage depends on both launch dimensions; the final block may contain extra threads.',
@@ -26,7 +26,7 @@ const details={
   volume:{
     title:'Own a cell in a three-dimensional volume',
     summary:'Choose a covering three-axis launch, calculate a flat offset and detect an omitted slice.',
-    intro:['A voxel is one cell in a volume, at a depth (z), row (y) and column (x). C-contiguous order stores x fastest, then y, then z. A flat buffer has one dimension even when the logical shape has three. Each earlier slice holds height × width cells; each earlier row holds width cells. For depth z, row y and column x, the flat index is (z × height + y) × width + x. In the worked 3 × 2 × 5 volume, (z=1, y=1, x=2) has flat offset (1 × 2 + 1) × 5 + 2 = 17. cuda.grid(3) gives the global x, y and z coordinates.'],
+    intro:['A rectangle has two axes; many workloads, from volumes to stacked layers, have three. This lab extends cell ownership to a three-dimensional volume whose cells still live in one flat buffer.','A voxel is one cell in a volume, at a depth (z), row (y) and column (x). C-contiguous order stores x fastest, then y, then z. A flat buffer has one dimension even when the logical shape has three. Each earlier slice holds height × width cells; each earlier row holds width cells. For depth z, row y and column x, the flat index is (z × height + y) × width + x. In the worked 3 × 2 × 5 volume, (z=1, y=1, x=2) has flat offset (1 × 2 + 1) × 5 + 2 = 17. cuda.grid(3) gives the global x, y and z coordinates.'],
     prerequisites:['mastery-rectangular','vector-add','coalescing'],
     labels:{worked:'Worked · depth 3 × height 2 × width 5','skip-last-slice':'Guided · omit the last slice','held-out-noncubic':'Independent · 2 × 3 × 2 volume','held-out-single-depth':'Independent · 1 × 3 × 1 volume'},
     explain:'A three-axis guard skips extra threads on any axis. A covering launch alone cannot prove that every in-bounds thread wrote; the sentinel can reveal an omitted slice.',
@@ -44,7 +44,7 @@ const details={
   'block-choice':{
     title:'Choose a block width and reason about resource limits',
     summary:'Compare actual covering launches, then calculate hypothetical whole-block admission bounds.',
-    intro:['A block is a group of threads, not a streaming multiprocessor (SM). CUDA groups threads in warps of 32 lanes. A partial warp still needs a warp slot. A ceiling launch rounds the number of blocks up to cover an input; extra threads must skip their work under a bounds guard.'],
+    intro:['The launches so far chose the block size for you. A real program must choose it, and the choice consumes warp slots even when the output is unchanged. This lab compares widths and calculates hypothetical whole-block admission bounds.','A block is a group of threads, not a streaming multiprocessor (SM). CUDA groups threads in warps of 32 lanes. A partial warp still needs a warp slot. A ceiling launch rounds the number of blocks up to cover an input; extra threads must skip their work under a bounds guard.'],
     prerequisites:['vector-add','divergence','mastery-volume'],
     labels:{'worked-32':'Worked · 70 values, width 32','compare-64':'Compare · 70 values, width 64','held-out-129':'Independent · 129 values, choose width','omit-final-block':'Guided · omit the final block'},
     explain:'Different launch widths can produce the same output. Resource budgets constrain simultaneous resident blocks; actual placement, occupancy, and speed need other evidence. The hypothetical worksheet is not a measurement of this map kernel.',
@@ -53,7 +53,7 @@ const details={
   'hierarchical-reduction':{
     title:'Combine partial block sums',
     summary:'Reduce four lanes per block, then combine every partial in a separate kernel.',
-    intro:['A partial sum is the sum of one block’s inputs. Four threads load one value each into shared memory (scratch space for that block), using zero for a missing value. The worked seven-value input gives partials 7 and 6; the final sum is 13.',
+    intro:['The reduction lesson left one partial sum per block in the output array. A total for the whole input still needs those partials combined. This lab reduces the lanes of each block first, then sums every partial in a second kernel.','A partial sum is the sum of one block’s inputs. Four threads load one value each into shared memory (scratch space for that block), using zero for a missing value. The worked seven-value input gives partials 7 and 6; the final sum is 13.',
       'An ordinary block barrier (cuda.syncthreads()) waits for threads in that block, not other blocks. Add partners at distances 2 then 1; all four lanes reach each barrier, including padded lanes. Lane 0 stores the partial. A second kernel in the same stream (ordered GPU work queue) reads the completed partials and sums every one.'],
     prerequisites:['reduction','sync-debug','mastery-block-choice'],
     labels:{worked:'Worked · seven values','first-partial-only':'Guided · combine only the first partial','held-out-three-blocks':'Independent · nine values, three blocks','held-out-one':'Independent · one negative value'},

@@ -1,1 +1,1 @@
-export default {lab:'power',summary:'Calculate energy and throughput from hypothetical power samples.'};
+export default {lab:'power',intro:'An embedded module runs inside a power budget: clocks, heat and throughput trade against each other. This lesson separates a power mode from a measured watt reading and calculates energy and throughput from hypothetical samples.',summary:'Calculate energy and throughput from hypothetical power samples.'};

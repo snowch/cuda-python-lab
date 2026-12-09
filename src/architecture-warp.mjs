@@ -4,6 +4,7 @@ export default {
   lab:'warp',kernel:'packed_sum',length:f=>f.terms[0].length,
   summary:'Compare ready warps in a small scheduling model, then run two equivalent integer sums.',
   intro:[
+    'A GPU keeps its units busy while some warps wait: when one warp cannot issue, another ready warp takes the slot. This lesson models those issue slots and asks which additions depend on earlier results.',
     'An SM (streaming multiprocessor) holds blocks. A warp groups up to 32 threads for instruction execution. Resident warps have resources assigned; eligible warps have a next instruction ready. An issued warp has been selected; a waiting warp cannot issue yet, and a completed warp has finished its instructions.',
     'In the model, each warp issues a load, waits two intervening slots, then issues a dependent add. A load in slot 0 is ready in slot 3; round-robin chooses an eligible warp. Each row lists readiness at the start of a slot and that slot’s chosen instruction. One issue opportunity per slot is a teaching assumption, not a measured GPU cycle.'
   ],

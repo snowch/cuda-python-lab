@@ -3,6 +3,7 @@ export default {
  lab:'streams',kernel:'transform',block:8,launches:2,
  summary:'Predict ordering, overlap and event dependencies, then compare two safe synchronous launch orders.',
  intro:[
+  'Copy engines can move data while compute units run a kernel, but only if the program expresses the independence. Streams and events are how a CUDA program does that; this lesson models their ordering, then runs two safe launch orders.',
   'A stream is an ordered queue of GPU work. An event marks completion of preceding work; a second stream can wait before consuming the result. An upload copies data to device memory, a kernel reads it, and a download copies results back. Do not reuse or free a buffer before its last operation completes. Pinned host memory stays resident for direct memory access (DMA); actual overlap depends on hardware and runtime support.',
   'Assume one upload engine, one compute engine and one download engine, each serving one operation at a time. Each batch has its own buffer and takes 2/3/2 abstract ticks. One stream serializes work; two can overlap distinct engines. In the producer/consumer example A uploads 0–2 then produces in 3 ticks. B is ready at 0 but must wait for A’s event. Event record/wait cost no engine time here.'
  ],

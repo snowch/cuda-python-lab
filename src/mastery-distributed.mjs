@@ -16,7 +16,7 @@ export const distributedScenarios=slug=>chapters[distributedContent[slug].lab].s
 export function buildDistributedCatalog(){
   return Object.fromEntries(specs.map(s=>{
     const c=chapters[s.lab];
-    return [routes[s.lab],{title:c.title,summary:s.summary,intro:[],prerequisites:c.prerequisite,
+    return [routes[s.lab],{title:c.title,summary:s.summary,intro:s.intro?[s.intro]:[],prerequisites:c.prerequisite,
       explain:distributedContent[routes[s.lab]].explain,conceptual:true,
       sourceTarget:null,exercise:[],predict:'Predict before revealing the calculated model.',
       cases:c.scenarios.map((sc,i)=>({id:'model-'+i,label:sc.label}))}];

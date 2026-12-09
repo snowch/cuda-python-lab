@@ -1,1 +1,1 @@
-export default {lab:'memory',summary:'Compare shared physical capacity with separate host and device allocations.'};
+export default {lab:'memory',intro:'The transfers lesson counted copies between separate host and device memories. A Jetson module shares one physical DRAM between its CPU and GPU; this lesson asks what that sharing changes and which access rules it does not.',summary:'Compare shared physical capacity with separate host and device allocations.'};

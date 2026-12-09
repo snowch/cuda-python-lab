@@ -1,1 +1,1 @@
-export default {lab:'partition',summary:'Track work ownership and reconstruct the correct result.'};
+export default {lab:'partition',intro:'Every lesson so far ran on one GPU. Scaling past one device starts by deciding which rank owns which part of the work, then checking that the pieces reconstruct the correct result. This lesson partitions inputs, weights and layers across ranks.',summary:'Track work ownership and reconstruct the correct result.'};
