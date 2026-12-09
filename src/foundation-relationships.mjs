@@ -52,7 +52,7 @@ export const vectorRelationships = starter => `<section class="value-trace threa
     <table class="rel-thread-map" aria-label="Logical grid and array positions in the fixed example. Each column follows one thread to its array element.">
       <colgroup><col class="rel-label-col"></colgroup><colgroup span="2"></colgroup><colgroup span="2"></colgroup>
       <thead>
-        <tr class="rel-grid-title"><th colspan="5">GPU · Grid (2 blocks, 4 threads)</th></tr>
+        <tr class="rel-grid-title"><th colspan="5">GPU · Grid (2 blocks × 2 threads per block = 4 threads)</th></tr>
         <tr class="rel-block-row"><th scope="row">Block</th><th scope="colgroup" colspan="2">Block 0</th><th scope="colgroup" colspan="2">Block 1</th></tr>
         <tr class="rel-local-row"><th scope="row">Local thread</th>${vals(4,i=>cell(i%2))}</tr>
         <tr class="rel-global-row"><th scope="row">Global index</th>${vals(4,i=>`<th scope="col" class="${i===3?'rel-skipped':''}">${i}</th>`)}</tr>
@@ -90,6 +90,21 @@ export const strideRelationships = starter => `<section class="value-trace strid
     <p>A loop lets a thread cover several elements: start at its global index and advance by a <strong>stride</strong>, the jump to the next index.</p>
     <p>The <strong>grid stride</strong> is the total number of threads in the launch. Each thread starts at a different index but takes the same step.</p>
   </header>
+  <figure class="rel-figure">
+    <div class="rel-launch"><strong>CPU</strong> <code>kernel[2, 2]</code></div>
+    <div class="rel-launch-down"><span aria-hidden="true">↓</span> Launch</div>
+    <div class="rel-hierarchy" role="img" aria-label="The launch kernel[2, 2] sets the two values the kernel reads. The grid holds 2 blocks, so cuda.gridDim.x is 2. Each block holds 2 threads, so cuda.blockDim.x is 2. Their product, 2 × 2, is 4 threads total, and that total is the grid stride.">
+      <div class="rel-hierarchy-grid">
+        <strong>Grid · 2 blocks <small><code>cuda.gridDim.x</code> = 2</small></strong>
+        <div class="rel-hierarchy-blocks">
+          <div class="rel-hierarchy-block"><strong>Block 0 <small><code>cuda.blockDim.x</code> = 2 · threads per block</small></strong><div class="rel-hierarchy-threads"><span>Thread 0</span><span>Thread 1</span></div></div>
+          <div class="rel-hierarchy-block"><strong>Block 1 <small><code>cuda.blockDim.x</code> = 2 · threads per block</small></strong><div class="rel-hierarchy-threads"><span>Thread 0</span><span>Thread 1</span></div></div>
+        </div>
+      </div>
+      <div class="rel-hierarchy-total">2 × 2 = <strong>4 threads total</strong> = the grid stride</div>
+    </div>
+    <figcaption>Fixed starter · the first bracket number sets the block count, the second the threads per block. Every thread reads the same two values, unlike its per-thread global index.</figcaption>
+  </figure>
   <figure class="rel-figure">
     <div class="rel-stride-header"><strong>9 elements</strong> · 2 blocks × 2 threads per block = <strong>stride 4</strong></div>
     <table class="rel-stride" aria-label="Grid-stride index paths. Each column contains the indices visited by one thread; rows are loop iterations for that thread, not synchronized time steps.">
