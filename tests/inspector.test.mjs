@@ -101,7 +101,7 @@ test('fresh tiny lesson teaches before inspection; changing launch, notes and so
   await page.goto(url+'#investigate/vector-add');const get=id=>page.locator('#'+id);
   const editor=page.getByRole('textbox',{name:'Python program source'});await editor.waitFor();await get('map-foundations').waitFor();
   assert.equal(await get('case').inputValue(),'0');assert.equal(await get('map-blocks').locator('button').count(),4);
-  assert.match(await get('map-foundations').innerText(),/block.*groups threads[\s\S]*grid.*all blocks[\s\S]*local number[\s\S]*cuda\.grid\(1\)[\s\S]*one-dimensional indexing/);
+  assert.match(await get('map-foundations').innerText(),/block.*groups threads[\s\S]*grid.*all blocks[\s\S]*local number[\s\S]*cuda\.grid\(1\)[\s\S]*own number[\s\S]*whole launch: 0, 1, 2, 3[\s\S]*element index[\s\S]*block number × threads per block \+ local thread number/);
   assert.equal(await get('map-foundations').locator('details').count(),0);
   assert.equal(await get('map-diagnostic').evaluate(el=>el.open),false);
   await get('map-blocks').locator('[data-index="2"]').tap();assert.match(await get('map-equation').innerText(),/1 × 2 \+ 0 = 2/);

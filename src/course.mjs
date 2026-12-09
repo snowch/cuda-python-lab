@@ -171,7 +171,7 @@ export const lessons = {
     sourceTarget: "if i < n:",
     title: "One thread, one element",
     summary: "Map threads to array indices and skip threads beyond the end of the input.",
-    intro: ["The first lesson ran one thread because there was one job. Three additions are three jobs, so this lesson launches several threads, and each thread now needs to know which element is its own."],
+    intro: ["The first lesson ran one thread because there was one job. Three additions are three jobs, so this lesson launches several threads. Each thread needs to know which element is its own. Its job is one addition: out[i] = a[i] + b[i]."],
     predict: "Which three sums will the program print? Which launched thread has no valid element?",
     exercise: [
       "Run Three elements · 2 blocks of 2. Compare the three printed sums with your prediction.",

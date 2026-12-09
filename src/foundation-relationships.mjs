@@ -69,7 +69,7 @@ export const vectorRelationships = starter => `<section class="value-trace threa
   </figure>
   ${anchoredSource(starter,[
     ['kernel[2, 2](a, b, out, 3)','kernel[2, 2](a, b, out, 3)','In the host launch, 2 × 2 means two blocks of two threads. The final argument is the array length (3).'],
-    ['i = cuda.grid(1)','i = cuda.grid(1)','In one dimension (argument 1), the global index is block number × threads per block + local thread number. For block 1, local thread 0, that is 1 × 2 + 0 = 2.'],
+    ['i = cuda.grid(1)','i = cuda.grid(1)','Each launched thread gets its own number from cuda.grid(1), counted across the whole launch: 0, 1, 2, 3. The kernel stores it in i and uses it as the element index. The count is block number × threads per block + local thread number; for block 1, local thread 0, that is 1 × 2 + 0 = 2.'],
     ['if i < n:','out[i] = a[i] + b[i]','The array length is n. Only indices below 3 are valid. Thread 3 skips the addition; the first three threads write their own positions.']
   ])}
   <h3>Logical work and physical hardware</h3>
@@ -88,7 +88,7 @@ export const vectorRelationships = starter => `<section class="value-trace threa
 export const strideRelationships = starter => `<section class="value-trace stride-map relationship-example" aria-labelledby="trace-title">
   <header><h2 id="trace-title">One thread, several indices</h2>
     <p>A loop lets a thread cover several elements: start at its global index and advance by a <strong>stride</strong>, the jump to the next index.</p>
-    <p>The <strong>grid stride</strong> is the total number of threads in the launch. Each thread starts at a different index but takes the same step.</p>
+    <p>The <strong>grid stride</strong> is the total number of threads in the launch. Each thread starts at a different index but takes the same step. The <code>.x</code> in <code>cuda.gridDim.x</code> and <code>cuda.blockDim.x</code> names the first dimension; later lessons add <code>.y</code> for a second.</p>
   </header>
   <figure class="rel-figure">
     <div class="rel-launch"><strong>CPU</strong> <code>kernel[2, 2]</code></div>

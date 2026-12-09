@@ -36,7 +36,7 @@ export const inspectorIntroduction=(diagnostics=false)=>`<div id="map-foundation
     <tr><th scope="row"><code>b</code></th><td>10</td><td>20</td><td>30</td></tr>
     <tr><th scope="row"><code>out</code> before</th><td>0</td><td>0</td><td>0</td></tr>
     <tr class="fixed-addition-result"><th scope="row"><code>out</code> after</th><td>11</td><td>22</td><td>33</td></tr></tbody></table>`}
-  <p><code>cuda.grid(1)</code> gives the global index by one-dimensional indexing: block number × threads per block + local thread number. <code>n</code> is the array length. <code>if i &lt; n</code> skips indices outside it.</p>
+  <p><code>cuda.grid(1)</code> gives each launched thread its own number, counted across the whole launch: 0, 1, 2, 3. The kernel stores it in <code>i</code> and uses it as the element index. The count is block number × threads per block + local thread number. <code>n</code> is the array length; <code>if i &lt; n</code> skips numbers outside it.</p>
   ${diagnostics ? `<div id="map-inspection" class="addition-result" aria-live="polite" aria-atomic="true">
     <span id="map-architecture-focus"></span>
     <p id="map-equation"></p>
