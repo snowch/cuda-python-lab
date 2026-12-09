@@ -70,7 +70,7 @@ test('tiny notebook prerequisite order and single actual-source prediction cover
     assert.equal(book.cells.find(c=>c.metadata.cuda_lab?.task==='exported').source,'%%experiment vector-add three exported\n'+program);
     if(!variants.has(program))assert.match(first.slice(prediction),/outside the ownership model/);
     else {const v=variants.get(program);assert.ok(first.slice(prediction).includes(`${v.blocks} ${v.blocks===1?'block':'blocks'} × ${v.width} ${v.width===1?'thread':'threads'}`));assert.ok(first.slice(prediction).includes(`Output starts at ${v.initial}`));}
-    assert.equal(book.cells.filter(c=>c.cell_type==='markdown'&&c.source.includes('From Lesson 1 to three additions')).length,1);
+    assert.equal(book.cells.filter(c=>c.cell_type==='markdown'&&c.source.includes('From the first lesson to three additions')).length,1);
     const prose=book.cells.filter(c=>c.cell_type==='markdown').map(c=>c.source).join('\n');
     assert.doesNotMatch(prose,/To switch cases|Other saved case edits|Legacy extension|33-element case/);
     assert.match(prose,/Predict after the edit.*1 block × 4 threads/);
