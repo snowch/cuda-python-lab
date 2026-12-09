@@ -454,6 +454,7 @@ function formatTable(headers, rows) {
 function formatLessonIntro(intro, program) {
   return intro.map((part, index) => {
     if (typeof part === "string") return `<p>${escape(part)}</p>`;
+    if (part.formula !== undefined) return `<figure class="lesson-formula"><pre tabindex="0"><code>${escape(part.formula)}</code></pre></figure>`;
     const caption = `excerpt-caption-${index}`;
     return `<figure class="lesson-excerpt">
       <figcaption id="${caption}">${escape(part.label)} · Starter excerpt</figcaption>
