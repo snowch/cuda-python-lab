@@ -190,7 +190,7 @@ export const lessons = {
     title: "Grid-stride loops",
     summary: "Use a loop so each thread can visit more than one array index.",
     intro: [
-      "The previous lesson left out[2] unwritten when kernel[1, 2] ran out of threads. The loop removes that limit: any launch can now cover any array length, because each thread keeps taking the next index nobody has visited.",
+      "The previous lesson left out[2] unwritten when kernel[1, 2] ran out of threads. The loop removes that limit: any launch can now cover any array length, because each thread keeps taking the next index nobody has visited. The lessons that follow return to the simplest one-element-per-thread form so each new idea stands alone; the loop remains the tool whenever one launch must cover any array length.",
       "A grid is the collection of blocks in a launch. For a one-dimensional grid and block, cuda.gridDim.x counts blocks and cuda.blockDim.x counts threads per block.",
       { label: "Step by the total thread count", from: "first = cuda.grid(1)",
         through: "out[i] = values[i] * 2" },
