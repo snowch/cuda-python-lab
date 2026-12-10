@@ -463,6 +463,23 @@ function formatLessonIntro(intro, program) {
   }).join("");
 }
 
+// The visible header keeps the first intro part, any formula parts that
+// follow it, and one string part directly after those formulas. Excerpt
+// figures and later parts stay in the starter-notes details.
+function lessonHeaderParts(intro) {
+  const parts = intro.slice(0, 1);
+  let index = 1;
+  while (index < intro.length && intro[index] && intro[index].formula !== undefined) {
+    parts.push(intro[index]);
+    index += 1;
+  }
+  if (index > 1 && typeof intro[index] === "string") {
+    parts.push(intro[index]);
+    index += 1;
+  }
+  return [parts, intro.slice(index)];
+}
+
 // Editor experiments keep their own source/result/notes case. The earlier
 // calculation scenarios remain unchanged on the investigation route.
 function showCalculationExperiment(slug) {
@@ -723,10 +740,10 @@ function showLesson(slug, diagnostics=false) {
 
       <div class="reading lesson-context">
         ${firstValue ? `${formatLessonIntro(lesson.intro.slice(0,1), defaultProgram)}<p>The CPU (host) runs Python. A <strong>kernel</strong> is a function launched on the GPU (device); each thread runs one instance of that function.</p><p>Here GPGPU-Sim models GPU execution on your CPU, not on a physical GPU.</p>` : `
-          ${memoryInvestigationMode ? "" : formatLessonIntro(mastery ? lesson.intro : lesson.intro.slice(0,1), defaultProgram)}
+          ${memoryInvestigationMode ? "" : formatLessonIntro(mastery ? lesson.intro : lessonHeaderParts(lesson.intro)[0], defaultProgram)}
 
           ${mastery || mapped || transfers || coalescing || localPrediction || softmax || gather || stencil || precision || syncDebug ? '' : `<details id="starter-notes"><summary>Read the starter program</summary>
-            ${formatLessonIntro(lesson.intro.slice(1), defaultProgram)}</details>`}`}
+            ${formatLessonIntro(lessonHeaderParts(lesson.intro)[1], defaultProgram)}</details>`}`}
       </div>
     </header>
 
