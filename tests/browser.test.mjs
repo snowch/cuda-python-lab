@@ -108,6 +108,8 @@ test("every case exports a CUDA notebook containing its complete program", async
         continue;
       }
       assert.ok(await page.getByRole("button", { name: "Run", exact: true }).isVisible());
+      if (slug === "transfers" || slug === "vector-add") assert.equal(await page.locator(".lesson-formula pre code").textContent(), slug === "transfers" ? "out[i] = alpha * x[i] + y[i]" : "out[i] = a[i] + b[i]", slug);
+      if (slug === "transfers") assert.ok((await page.locator(".lesson-heading").innerText()).includes("plain values travel with the launch"), slug);
       const kernel = await readFile(new URL(`../src/kernels/${slug}.py`, import.meta.url), "utf8");
       const starter = standaloneProgram(kernel, lesson.cases.find(c=>c.id===lesson.defaultCaseId)??lesson.cases[0]);
       const excerpts = await page.locator(".lesson-excerpt code, .rel-source-pair pre code").allTextContents();
