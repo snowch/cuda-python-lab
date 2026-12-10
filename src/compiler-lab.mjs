@@ -1,5 +1,6 @@
 // Optional first-launch investigation: browser toolchain and native GPU path.
 import {timelineMarkup} from './execution-timeline.mjs';
+import { materialSymbol } from './material-symbols.mjs';
 import {traceState} from './execution-trace.mjs';
 import {programExcerpt} from './host-program.mjs';
 
@@ -243,13 +244,14 @@ export function firstLaunchLessonHTML(program,completed=false) {
   <section class="reading lesson-explanation">
     <h2>Key takeaway</h2><p>A first launch may prepare code as well as execute it. On a native GPU, the same function and argument types can reuse prepared code on later launches. Browser timings cannot measure how long native GPU execution takes.</p>
   </section>
-  <section class="reading lesson-resources first-launch-resources" aria-labelledby="first-launch-resources-title">
-    <h2 id="first-launch-resources-title">Optional native GPU experiment</h2>
-    <p>Time the same one-value kernel on compatible NVIDIA hardware.</p>
-    <p><button id="download-compiler-notebook" class="button" type="button">Download GPU notebook</button></p>
-    <p class="editor-note">Use Python 3.12, a CUDA 12-compatible driver, and an NVIDIA GPU with compute capability 7.0 or later. The notebook checks the environment before setup.</p>
-    <p><a href="#compiler">Further compiler investigation</a> · full timeline and advanced native experiment (after “One thread, one element”)</p>
-  </section>
+  <details id="first-launch-native" class="native-card resource-row">
+    <summary>${materialSymbol("science","resource-icon")}<span class="resource-copy"><strong>Optional native GPU experiment</strong><span>Time the same one-value kernel on compatible NVIDIA hardware.</span></span>${materialSymbol("chevron_right","resource-chevron")}</summary>
+    <div class="resource-body">
+      <p><button id="download-compiler-notebook" class="button" type="button">Download GPU notebook</button></p>
+      <p class="editor-note">Use Python 3.12, a CUDA 12-compatible driver, and an NVIDIA GPU with compute capability 7.0 or later. The notebook checks the environment before setup.</p>
+      <p><a href="#compiler">Further compiler investigation</a> · full timeline and advanced native experiment (after “One thread, one element”)</p>
+    </div>
+  </details>
   <section class="lesson-completion" aria-label="Lesson completion"><label class="completion-label"><input type="checkbox" id="complete" aria-describedby="completion-note" ${completed?'checked':''}> Mark lesson complete</label><p id="completion-note" role="status"></p></section>
   <nav class="lesson-footer" aria-label="Lesson sequence">
     <a class="lesson-card" href="#lesson/first-value"><span class="lesson-direction">← Previous lesson</span><strong>Write your first GPU value</strong></a>

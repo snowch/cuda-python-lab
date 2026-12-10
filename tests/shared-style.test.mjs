@@ -22,8 +22,9 @@ test('all lesson topic references and shared ending components are present',asyn
   if(slug==='first-launch'){
     await page.locator('#run').waitFor();
     assert.equal(await page.locator('#source').count(),0);
-    assert.ok(await page.locator('.first-launch-resources #download-compiler-notebook').isVisible());
-    assert.ok(await page.locator('.first-launch-resources a[href="#compiler"]').isVisible());
+    await page.locator('#first-launch-native summary').click();
+    assert.ok(await page.locator('#first-launch-native #download-compiler-notebook').isVisible());
+    assert.ok(await page.locator('#first-launch-native a[href="#compiler"]').isVisible());
     assert.equal(await page.locator('.lesson-footer .lesson-card').count(),2);
     assert.ok(await page.getByRole('checkbox',{name:'Mark lesson complete'}).isVisible());
     continue;

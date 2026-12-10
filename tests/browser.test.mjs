@@ -103,6 +103,7 @@ test("every case exports a CUDA notebook containing its complete program", async
       await openLesson(page, slug);
       if(!lesson.cases.length){
         assert.equal(slug,"first-launch");
+        await page.locator("#first-launch-native summary").click();
         const file = await downloadFile(page,page.locator("#download-compiler-notebook"));
         assert.ok(JSON.parse(file.contents).cells.some(c=>c.cell_type==="code"&&c.source.includes("first_launch_ms")));
         continue;
