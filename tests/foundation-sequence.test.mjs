@@ -46,8 +46,9 @@ test('canonical foundation order, local source/explanation pairs and diagrams fi
         assert.match(await page.locator('.compiler-path.native').innerText(),/CPU · native.*MLIR.*PTX.*CUDA driver.*GPU · hardware/s);
         assert.equal(await page.locator('.compiler-experiment-heading pre code').innerText(),'kernel[1, 1](out)\nkernel[1, 1](out)\nresult = out.copy_to_host()');
         assert.equal(await page.locator('#execution-timeline').count(),0);
-        const resources=page.locator('.first-launch-resources'), resourceHeading=resources.getByRole('heading');
+        const resources=page.locator('#first-launch-native'), resourceHeading=resources.locator('summary');
         assert.equal(await resourceHeading.isVisible(),true);
+        await resourceHeading.click();
         const r=await resources.boundingBox(),h=await resourceHeading.boundingBox(),button=await id(page,'download-compiler-notebook').boundingBox();
         assert.ok(button.y-r.y>=24 && h.y+h.height<=button.y,'native notebook button belongs below the section heading, not on its divider');
         assert.ok(await page.locator('.compiler-down').evaluateAll(arrows=>arrows.every(a=>{
@@ -130,6 +131,7 @@ test('four sequential lessons run their actual examples and observe a real repea
   await run('out = [42.0]');
   assert.match(await id(page,'compiler-runtime-observation').innerText(),/reused the already loaded toolchain/);
   assert.equal(await id(page,'compiler-first-operations').locator('li[data-operation=compile]').count(),1);
+  await page.locator('#first-launch-native summary').click();
   const [file]=await Promise.all([page.waitForEvent('download'),id(page,'download-compiler-notebook').click()]);
   const notebook=JSON.parse(await readFile(await file.path(),'utf8'));
   const codeCells=notebook.cells.filter(c=>c.cell_type==='code').map(c=>c.source);
