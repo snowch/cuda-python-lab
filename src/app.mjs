@@ -994,7 +994,7 @@ ${memoryReview&&!diagnostics?"":`<details id="native-investigation" class="nativ
 
   let viewTrace, timeline;
   let updateFirstValue;
-  const editor = mountProgramEditor(find("source"), caseSource(), () => saveEditor(), () => runner.start(), {wrap:firstValue||mapped||memoryReview});
+  const editor = mountProgramEditor(find("source"), caseSource(), () => saveEditor(), () => runner.start(), {wrap:firstValue||mapped||memoryReview||mastery});
   const runner = attachRunner(main, {
     onDisplay: () => { viewTrace?.update(); updateFirstValue?.(); timeline?.update(); },
     captureTrace:(vectorAdd && diagnostics) || (transfers&&memoryInvestigationMode),

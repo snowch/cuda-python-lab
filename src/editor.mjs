@@ -2,10 +2,29 @@ import { indentWithTab } from "@codemirror/commands";
 import { classHighlighter, highlightCode } from "@lezer/highlight";
 import { python, pythonLanguage } from "@codemirror/lang-python";
 import { indentUnit } from "@codemirror/language";
-import { EditorState } from "@codemirror/state";
+import { EditorState, RangeSetBuilder } from "@codemirror/state";
 import { oneDark } from "@codemirror/theme-one-dark";
-import { EditorView, keymap } from "@codemirror/view";
+import { Decoration, EditorView, ViewPlugin, keymap } from "@codemirror/view";
 import { basicSetup } from "codemirror";
+
+// When lines wrap, continuation rows start one indent level past the line's
+// own indentation, so a wrapped call never reads as a new, dedented line.
+function hangingIndents(view) {
+  const builder = new RangeSetBuilder();
+  for (const { from, to } of view.visibleRanges) {
+    for (let pos = from; pos <= to;) {
+      const line = view.state.doc.lineAt(pos);
+      const hang = /^ */.exec(line.text)[0].length + 4;
+      builder.add(line.from, line.from, Decoration.line({ attributes: { style: `padding-left:calc(${hang}ch + 6px);text-indent:-${hang}ch` } }));
+      pos = line.to + 1;
+    }
+  }
+  return builder.finish();
+}
+const hangingIndent = ViewPlugin.fromClass(class {
+  constructor(view) { this.decorations = hangingIndents(view); }
+  update(update) { if (update.docChanged || update.viewportChanged) this.decorations = hangingIndents(update.view); }
+}, { decorations: (plugin) => plugin.decorations });
 
 export function mountProgramEditor(parent, source, onEdit, onRun, {wrap=false}={}) {
   const extensions = [
@@ -17,7 +36,7 @@ export function mountProgramEditor(parent, source, onEdit, onRun, {wrap=false}={
       },
     }),
     basicSetup,
-    ...(wrap?[EditorView.lineWrapping]:[]),
+    ...(wrap?[EditorView.lineWrapping, hangingIndent]:[]),
     python(),
     oneDark,
     indentUnit.of("    "),
