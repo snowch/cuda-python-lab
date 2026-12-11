@@ -82,8 +82,8 @@ const sorted=(starter)=>countsOnly(starter).replace('    values = cuda.to_device
 export function memoryPractical(slug){
   const steps={
     transfers:[
-      ['Print the copied array sizes.','NumPy’s <code>.nbytes</code> gives an array’s size in bytes. In main(), add <code>print(x_host.nbytes, y_host.nbytes, result.nbytes)</code> just before <code>return result</code>. Predict the three byte counts and their sum. Run.'],
-      ['Launch twice, copy once.','Keep the print. Replace the single launch line with <code>for launch_index in range(2):</code>, the same launch indented four more spaces, and <code>print("launch", launch_index, "ran")</code> below it. Predict what the Console prints for each launch and the three byte counts. Run again.']
+      ['Print the copied array sizes.','NumPy’s <code>.nbytes</code> gives an array’s size in bytes. In main(), add this line just before <code>return result</code>, with the same indent:<pre>print(x_host.nbytes, y_host.nbytes, result.nbytes)</pre>Predict the three byte counts and their sum. Run.'],
+      ['Launch twice, copy once.','Keep the print. Wrap the existing <code>kernel[…](…)</code> launch line in a loop, so that part of main() reads:<pre>for launch_index in range(2):\n    kernel[…](…)  # existing launch line, indented\n    print("launch", launch_index, "ran")</pre>Predict what the Console prints for each launch and the three byte counts. Run again.']
     ],
     coalescing:[
       ['Check the transpose.','In main(), replace <code>print("out =", result.tolist())</code> with <code>print(result[:8, 0])</code>. Predict the eight values that moved from input row 0 to output column 0, then Run.'],
@@ -157,7 +157,15 @@ export function memoryReviewMount({slug,find,source,starter,fixture,runState}){
 export function memoryNotebook(book,{slug,lesson,fixture,source,starter,defaultFixture,plan}){
   const instructions=plan?.instructions??{
     transfers:`1. In main(), add \`print(x_host.nbytes, y_host.nbytes, result.nbytes)\` before \`return result\`. Predict each payload and the sum. Run.
-2. Replace the kernel launch with \`for launch_index in range(2):\` containing the same launch and \`print("launch", launch_index, "ran")\`, keeping the size print. Predict what each launch prints and whether the copied bytes and final array change. Run again.`,
+2. Keep the size print. Wrap the existing kernel launch in a loop, so that part of main() reads:
+
+\`\`\`python
+for launch_index in range(2):
+    kernel[…](…)  # existing launch line, indented
+    print("launch", launch_index, "ran")
+\`\`\`
+
+Predict what each launch prints and whether the copied bytes and final array change. Run again.`,
     coalescing:`1. In main(), replace \`print("out =", result.tolist())\` with \`print(result[:8, 0])\`. Predict the eight values; run.
 2. For the first eight lanes, compare input word offsets 0–7 with output word offsets 0, 8, …, 56. An aligned 32-byte sector holds eight four-byte words. Calculate the read and write sector numbers for lane 8. Why does a correct transpose not establish efficient address grouping?`,
     divergence:`1. In main(), replace the array print with the following line. Predict the negative output counts for the two blocks; run.
