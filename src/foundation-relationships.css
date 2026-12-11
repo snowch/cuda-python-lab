@@ -89,6 +89,7 @@
 .rel-source-pair pre code { color:inherit; background:none; font:inherit; padding:0; }
 .rel-source-pair .rel-line { display:block; padding-left:calc(var(--indent) * 1ch + 2ch); text-indent:calc(var(--indent) * -1ch - 2ch); }
 .rel-source-pair .rel-indent { white-space:pre; }
+.rel-source-pair .rel-nl { display:none; }
 .rel-source-pair dd { margin:0; }
 .rel-source-pair dd code { overflow-wrap:anywhere; }
 .rel-source-pair p:last-child { margin:0; }

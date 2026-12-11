@@ -4,7 +4,7 @@ import {programExcerpt} from './host-program.mjs';
 
 const escapeCode=text=>text.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 // One block per line, so a wrapped line hangs under its own indent; the text stays unchanged.
-const excerptLines=text=>text.split('\n').map((line,i,all)=>{const indent=line.match(/^ */)[0];return `<span class="rel-line" style="--indent:${indent.length}">${indent?`<span class="rel-indent">${indent}</span>`:''}${escapeCode(line.slice(indent.length))}${i<all.length-1?'\n':''}</span>`;}).join('');
+const excerptLines=text=>text.split('\n').map((line,i,all)=>{const indent=line.match(/^ */)[0];return `<span class="rel-line" style="--indent:${indent.length}">${indent?`<span class="rel-indent">${indent}</span>`:''}${escapeCode(line.slice(indent.length))}${i<all.length-1?'<span class="rel-nl">\n</span>':''}</span>`;}).join('');
 // Each explanation and its smallest accurate source excerpt form one reading unit.
 export const anchoredSource=(program,pairs,heading='Read the CUDA lines')=>`<section class="rel-source" aria-label="Worked source excerpts"><h3>${heading}</h3><p class="rel-source-note">Fixed starter excerpts · the full editable program follows.</p><dl>${pairs.map(([from,through,explanation])=>`<div class="rel-source-pair"><dt><pre><code>${excerptLines(programExcerpt(program,{from,through}))}</code></pre></dt><dd>${explanation}</dd></div>`).join('')}</dl></section>`;
 const arrow=(kind,row,label,direction='right')=>`<div class="rel-link ${kind} ${direction}" style="grid-row:${row}" aria-label="${label}"><span>${label}</span><i class="rel-shaft" aria-hidden="true"></i></div>`;
