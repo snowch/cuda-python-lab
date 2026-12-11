@@ -8,7 +8,7 @@ import {laneMasks,checkDivergence} from './divergence-model.mjs';
 export const memoryReviewSlugs=['transfers','coalescing','divergence'];
 export const memoryDefault={transfers:1,coalescing:0,divergence:0};
 export const memoryTakeaway={
-  transfers:'Copy arrays only when they need to move between host and device. Launching the same kernel again can reuse the device arrays; its reads and writes still happen on every launch.',
+  transfers:'Copy only the data the kernel reads: use to_device for inputs and starting values, and device_array for an output the kernel writes in full. Launching the same kernel again can reuse the device arrays; its reads and writes still happen on every launch.',
   coalescing:'Neighboring lanes can access different memory sectors even when the values are adjacent in the input. Count distinct aligned sectors per instruction, not array values or measured GPU traffic.',
   divergence:'The distribution of paths within each warp matters, not just the total number of negative inputs. Rearranging the same inputs can change mixed warps without changing the computation for any value.'
 };
