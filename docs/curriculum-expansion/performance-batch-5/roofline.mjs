@@ -12,7 +12,7 @@ export function ceiling(flops,bytes,bandwidth,peak){
 }
 export const scenarios=[
  {label:"Increase work",question:"8 useful bytes, 100 GB/s, 400 GFLOP/s. Predict ceilings at 8,32,64 FLOPs.",rows:()=>[8,32,64].map(f=>ceiling(f,8,100,400))},
- {label:"Double bandwidth",question:"8 useful bytes, 8 FLOPs, peak 400 GFLOP/s. Predict 100 vs 200 GB/s.",rows:()=>[100,200].map(b=>ceiling(8,8,b,400))},
+ {label:"Double bandwidth",question:"8 useful bytes, 16 FLOPs (intensity 2), peak 400 GFLOP/s. Predict the ceiling at 100 and 200 GB/s.",rows:()=>[100,200].map(b=>ceiling(16,8,b,400))},
  {label:"Held out",question:"80 GB/s, 240 GFLOP/s. Predict the ridge and ceiling at 12 and 24 FLOPs / 8 bytes.",rows:()=>[12,24].map(f=>ceiling(f,8,80,240))}
 ];
 const values=[-2,0,1,3];
