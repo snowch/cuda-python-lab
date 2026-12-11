@@ -149,7 +149,10 @@ h3 { font-size: 1rem; line-height: 1.35; font-weight: 650; }
 .codebox .cm-scroller { overflow: auto; font-family: var(--mono); line-height: 1.55; }
 .codebox .cm-content { padding-block: .6rem; }
 .codebox .cm-editor.cm-focused { outline: 2px solid var(--accent); outline-offset: -2px; }
-.editor-shortcuts { margin: .5rem 0 .65rem; color: var(--muted); font: .78rem/1.5 var(--mono); }
+.editor-shortcuts { margin: .5rem 0 .65rem; color: var(--muted); font-family:'IBM Plex Sans',system-ui,sans-serif; font-size:.82rem; line-height:1.45; }
+/* The shortcuts need a physical keyboard; touch-only devices have no Ctrl/⌘ or Esc key.
+   The text stays in the DOM because the editor references it with aria-describedby. */
+@media (hover: none) and (pointer: coarse) { .editor-shortcuts { display:none; } }
 .workbench-controls { margin-top:.65rem; justify-content:space-between; }
 #work-recovery-link:not([hidden]) { max-width:100%; margin-top:.7rem; border-color:var(--accent); white-space:normal; text-align:left; }
 .editor-note { margin: .5rem 0 0; color: var(--muted); font-size: .85rem; }
