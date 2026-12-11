@@ -55,6 +55,7 @@ import { gridStrideTranscript, walkthroughs } from "./walkthroughs.mjs";
 import { attachRunner } from "./browser-runner.mjs";
 
 import {courseStructure,courseProgress} from "./course-structure.mjs";
+import { mountPageToc, unmountPageToc } from "./page-toc.mjs";
 const {parts,order}=courseStructure(modules,lessons);
 const main = document.querySelector("main");
 const courseNav = document.querySelector("#course-nav");
@@ -270,6 +271,16 @@ themeControl.addEventListener("click", () => {
 });
 
 const outlineURL=id=>"#course/"+id;
+// Short "In this chapter" list for the wide-screen margin; the full course stays in Course lessons.
+function chapterNavHTML(page){
+  const topic=parts.flatMap(part=>part.topics).find(t=>t.lessons.includes(page));
+  if(!topic)return '';
+  return `<nav class="page-toc-chapter" aria-labelledby="page-toc-chapter-title">
+    <p class="page-toc-title" id="page-toc-chapter-title">In this chapter</p>
+    <p class="page-toc-chapter-name"><a href="${outlineURL(topic.sectionId)}">${escape(topic.title)}</a></p>
+    <ol>${topic.lessons.map(slug=>`<li><a data-progress-lesson="${slug}" href="${lessonURL(slug)}" ${location.hash===lessonURL(slug)?'aria-current="page"':''}><span class="lesson-index">${number(slug)}</span><span>${escape(lessons[slug].title)}</span><span class="lesson-done" role="img" aria-label="${practiceLessons[slug]?'Reading complete':'Complete'}" ${state.completed[slug]?'':'hidden'}>${materialSymbol('check')}</span></a></li>`).join('')}</ol>
+  </nav>`;
+}
 const partLabel=part=>`Part ${part.number} — ${escape(part.title)}`;
 const partLinks=(surface)=>parts.map(part=>`<li><a class="course-part-link" id="${part.id}-${surface}-jump" href="${outlineURL(part.id)}" ${surface==='contents'?`data-contents-target="contents-${part.id}-title"`:''}><span class="part-number">${part.number}</span><span class="part-link-title">${escape(part.title)}</span><span class="part-count">${part.lessons.length} lessons</span></a></li>`).join('');
 function updateCourseProgress(){
@@ -1249,6 +1260,7 @@ function route(moveFocus = false) {
   const section = requested.startsWith("course/") ? requested.slice(7) : null;
   const page = section!==null || requested==='' ? "course" : slug === "course" || slug === "gpu" || slug === "compiler" || order.includes(slug) ? slug : order[0];
   for (const video of main.querySelectorAll("video")) video.pause();
+  unmountPageToc(main);
   dispatchEvent(new Event("cuda-python-lab:lesson-changed"));
   latestReview.reset();
   lessonView = undefined;
@@ -1283,6 +1295,7 @@ function route(moveFocus = false) {
   if(workStatus.parentElement!==workPanel)workPanel.prepend(workStatus);
   (main.querySelector('#editor-work-home') ?? main.querySelector('.first-value-lesson .workbench-controls')?.parentElement ?? main.querySelector('.prediction') ?? main).append(workPanel);
   updateSaveStatus();
+  mountPageToc(main,{chapterHTML:chapterNavHTML(page)});
   document.title = page === "course" ? "CUDA Python Lab" : `${lessons[page]?.title ?? (page === "compiler" ? "First-launch compiler lab" : "Appendix A")} · CUDA Python Lab`;
   if (moveFocus) {
     courseNav.open = false;

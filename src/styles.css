@@ -1362,3 +1362,32 @@ main:has(> .foundation-lesson):focus-visible .lesson-heading h1 { box-shadow:-3p
 .fixed-addition-table :is(td,th) { white-space:normal; padding:.4rem .35rem; vertical-align:middle; font-size:.9rem; }
 .fixed-addition-table :is(td,th):not(:first-child) { text-align:center; }
 .fixed-addition-result td { background:var(--accent-soft); font-weight:650; }
+
+/* Wide screens: header, course row, footer and lesson share one shell edge,
+   and an "On this page" section list fills the margin column. Below the
+   breakpoint the list is not shown and the single-column layout is unchanged. */
+.page-toc { display:none; }
+@media (min-width: 1200px) {
+  body:has(main.has-page-toc) { --shell:1240px; --shell-pad:2.75rem; }
+  body:has(main.has-page-toc) .layout { width:min(100%, var(--shell)); }
+  body:has(main.has-page-toc) .site-header { padding-inline:max(var(--shell-pad), calc((100% - var(--shell)) / 2 + var(--shell-pad))); }
+  body:has(main.has-page-toc) .site-footer { max-width:var(--shell); padding-inline:var(--shell-pad); }
+  main.has-page-toc { display:grid; grid-template-columns:13.5rem minmax(0, 54rem); column-gap:3rem; justify-content:space-between; align-items:start; }
+  main.has-page-toc > article { min-width:0; max-width:none; margin-inline:0; }
+  .page-toc { display:block; position:sticky; top:1.5rem; max-height:calc(100vh - 3rem); overflow:auto; font-size:.875rem; line-height:1.35; }
+  body:not(:has(.lab-layout)) .page-toc { top:calc(74px + 1.5rem); max-height:calc(100vh - 74px - 3rem); }
+  .page-toc-title { margin:0 0 .5rem; color:var(--ink); font-weight:650; }
+  .page-toc ol { margin:0; padding:0; list-style:none; border-left:1px solid var(--line); }
+  .page-toc a { display:flex; align-items:center; min-height:44px; margin-left:-1px; padding:.3rem .75rem; border-left:2px solid transparent; border-radius:0 6px 6px 0; color:var(--muted); text-decoration:none; }
+  .page-toc a:hover { color:var(--accent); text-decoration:underline; }
+  .page-toc a[aria-current] { border-left-color:var(--accent); background:var(--accent-soft); color:var(--ink); font-weight:650; }
+}
+@media (min-width: 1200px) {
+  .page-toc-sections + .page-toc-chapter { margin-top:1.75rem; }
+  .page-toc-chapter-name { margin:-.25rem 0 .5rem; font-size:.8125rem; }
+  .page-toc-chapter-name a { display:inline; min-height:0; margin:0; padding:0; border:0; color:var(--accent); text-decoration:underline; }
+  .page-toc-chapter a[data-progress-lesson] { gap:.5rem; align-items:baseline; padding-block:.55rem; }
+  .page-toc-chapter .lesson-index { flex:0 0 auto; }
+  .page-toc-chapter .lesson-done { margin-left:auto; align-self:center; }
+  .page-toc-chapter .lesson-done svg, .page-toc-chapter .lesson-done .material-symbol { width:1rem; height:1rem; }
+}
