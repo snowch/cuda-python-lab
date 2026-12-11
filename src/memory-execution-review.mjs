@@ -26,7 +26,7 @@ function transfers(program){
       <figcaption>64 B to device + 32 B back = <strong>96 B copied</strong>. The output allocation reserves space; it copies no data. Reads and writes inside the GPU are separate from these copies. Fixed source-level calculation, not measured traffic.</figcaption>
     </figure>
     ${anchoredSource(program,[
-      [matchingLine(program,'out = cuda.device_array'),matchingLine(program,'out = cuda.device_array'),'This allocates the output on the GPU without copying an initial CPU array. The kernel fills it.'],
+      [matchingLine(program,'out = cuda.device_array'),matchingLine(program,'out = cuda.device_array'),'Earlier lessons made <code>out</code> by copying zeros with <code>cuda.to_device</code>. <code>cuda.device_array</code> only reserves GPU memory: no copy, and no guaranteed starting values. Use <code>to_device</code> when the kernel needs starting values, such as for elements it may leave unwritten. Use <code>device_array</code> when the kernel writes every element, as all eight threads do here; that saves a 32-byte copy.'],
       ['if i < n:','out[i] = alpha * x[i] + y[i]','Eight threads pass the guard; each reads two input values and writes one result. The coefficient alpha is 2.5.'],
       [matchingLine(program,'kernel['),'result = out.copy_to_host()','The launch uses the device arrays. The copy back is separate; a second launch can use the same arrays without another copy.']
     ])}
