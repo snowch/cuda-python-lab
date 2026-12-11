@@ -1016,8 +1016,7 @@ html:has(.value-trace),html:has(.transfer-trace) { overflow-anchor:none; }
    and one treatment for code, explanation, exploration and execution. */
 .foundation-lesson {
   --foundation-inset: clamp(.85rem,2vw,1.3rem);
-  max-width: 54rem;
-  margin-inline: auto;
+  max-width: var(--lesson-column);
   font-size: 1rem;
   line-height: 1.55;
 }
@@ -1367,17 +1366,23 @@ main:has(> .foundation-lesson):focus-visible .lesson-heading h1 { box-shadow:-3p
 .fixed-addition-table :is(td,th):not(:first-child) { text-align:center; }
 .fixed-addition-result td { background:var(--accent-soft); font-weight:650; }
 
-/* Wide screens: header, course row, footer and lesson share one shell edge,
-   and an "On this page" section list fills the margin column. Below the
-   breakpoint the list is not shown and the single-column layout is unchanged. */
+/* Wide screens (from 1024px, the narrowest width that fits the margin
+   column beside a full lesson column): header, course row, footer and lesson
+   share one shell edge, and the "On this page" and "In this chapter" lists
+   fill the margin column. Below that the lesson is a single column. */
 .page-toc { display:none; }
-@media (min-width: 1200px) {
-  body:has(main.has-page-toc) { --shell:1240px; --shell-pad:2.75rem; }
+/* A lesson is one column: prose, code, figures, the editor and the rules
+   between sections all end at the same right edge. The column is the
+   reading measure, so prose stays near 70 characters a line. */
+:root { --lesson-column:42rem; }
+main > article { max-width:var(--lesson-column); margin-inline:0; }
+@media (min-width: 1024px) {
+  body:has(main.has-page-toc) { --shell:calc(13.5rem + 3rem + var(--lesson-column) + 2 * 2.75rem); --shell-pad:2.75rem; }
   body:has(main.has-page-toc) .layout { width:min(100%, var(--shell)); }
   body:has(main.has-page-toc) .site-header { padding-inline:max(var(--shell-pad), calc((100% - var(--shell)) / 2 + var(--shell-pad))); }
   body:has(main.has-page-toc) .site-footer { max-width:var(--shell); padding-inline:var(--shell-pad); }
-  main.has-page-toc { display:grid; grid-template-columns:13.5rem minmax(0, 54rem); column-gap:3rem; justify-content:space-between; align-items:start; }
-  main.has-page-toc > article { min-width:0; max-width:none; margin-inline:0; }
+  main.has-page-toc { display:grid; grid-template-columns:13.5rem minmax(0, var(--lesson-column)); column-gap:3rem; justify-content:space-between; align-items:start; }
+  main.has-page-toc > article { min-width:0; margin-inline:0; }
   .page-toc { display:block; position:sticky; top:1.5rem; max-height:calc(100vh - 3rem); overflow:auto; font-size:.875rem; line-height:1.35; }
   body:not(:has(.lab-layout)) .page-toc { top:calc(74px + 1.5rem); max-height:calc(100vh - 74px - 3rem); }
   .page-toc-title { margin:0 0 .5rem; color:var(--ink); font-weight:650; }
@@ -1386,7 +1391,7 @@ main:has(> .foundation-lesson):focus-visible .lesson-heading h1 { box-shadow:-3p
   .page-toc a:hover { color:var(--accent); text-decoration:underline; }
   .page-toc a[aria-current] { border-left-color:var(--accent); background:var(--accent-soft); color:var(--ink); font-weight:650; }
 }
-@media (min-width: 1200px) {
+@media (min-width: 1024px) {
   .page-toc-sections + .page-toc-chapter { margin-top:1.75rem; }
   .page-toc-chapter-name { margin:-.25rem 0 .5rem; font-size:.8125rem; }
   .page-toc-chapter-name a { display:inline; min-height:0; margin:0; padding:0; border:0; color:var(--accent); text-decoration:underline; }
