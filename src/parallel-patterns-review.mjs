@@ -24,7 +24,7 @@ function reduction(program,investigation){
     ${pairRow(inputs,4)}${pairRow(a,2)}${pairRow(b,1)}
     <figcaption>Each box shows the two values added by that lane and the sum it writes. Every thread reaches the barrier between rounds. Lane 0 writes the partial sum. Fixed arithmetic, not a GPU instruction trace.</figcaption>
   </figure>
-  ${anchoredSource(program,[['scratch = cuda.shared.array(32, dtype=float32)','cuda.syncthreads()','The variable <code>lane</code> is the local thread number. Each thread writes its value to that scratch slot, or zero if outside the input. The barrier makes the writes available before another thread reads.'],['distance = cuda.blockDim.x // 2','distance //= 2','Eight threads start four positions apart. Only the first four lanes add; the barrier sits outside the condition so every thread participates. Halving the distance repeats the process with two, then one active addition.'],['if lane == 0:','out[cuda.blockIdx.x] = scratch[0]','Only lane 0 writes its block’s result to the output array. The blocks do not share scratch or wait for each other.']],'How the kernel reduces a block')}
+  ${anchoredSource(program,[['scratch = cuda.shared.array(32, dtype=float32)','cuda.syncthreads()','<code>cuda.shared.array</code> reserves 32 slots of memory shared by the block. Its <code>float32</code> is imported from <code>numba_cuda_mlir.types</code>: the compiler’s name for the same four-byte format as <code>np.float32</code>, used for arrays created inside a kernel. The variable <code>lane</code> is the local thread number. Each thread writes its value to that scratch slot, or zero if outside the input. The barrier makes the writes available before another thread reads.'],['distance = cuda.blockDim.x // 2','distance //= 2','Eight threads start four positions apart. Only the first four lanes add; the barrier sits outside the condition so every thread participates. Halving the distance repeats the process with two, then one active addition.'],['if lane == 0:','out[cuda.blockIdx.x] = scratch[0]','<code>cuda.blockIdx.x</code> is the block’s number, so lane 0 of each block writes that block’s result to its own output slot. The blocks do not share scratch or wait for each other.']],'How the kernel reduces a block')}
   <p>${investigation?'The last block starts with indices 16–18 (values 17–19); the other five lanes contribute zero.':'The same process runs separately for values 9–16 in block 1. Python receives two partial sums, rather than a single sum.'} The starter uses power-of-two block sizes up to 32, the allocated scratch length.</p>
   </section>`;
 }
@@ -41,7 +41,7 @@ function histogram(program,investigation){
     ${laneLabels(4)}${row(investigation?[0,0,32,0]:[8,8,8,8],'pp-values')}
     <figcaption>Each token selects a counter by its value, not its thread number. The four counters start at zero.</figcaption>
   </figure>
-  ${anchoredSource(program,[['if i < n:','cuda.atomic.add(counts, tokens[i], 1)','Each valid thread reads its token and atomically adds 1 to the selected counter.']],'Update one counter')}
+  ${anchoredSource(program,[['if i < n:','cuda.atomic.add(counts, tokens[i], 1)','Each valid thread reads its token and atomically adds 1 to the selected counter: the arguments are the array, the index and the amount. Tokens and counters use <code>np.int32</code>, whole numbers, because they are categories and counts rather than measurements.']],'Update one counter')}
   <figure class="pp-figure pp-atomic" aria-label="Two increments to one counter either produce two with atomic operations or may produce one with overlapping plain operations.">
     <h3>Two threads increment the same counter</h3>
     <div class="pp-compare"><div><h4>Atomic add</h4><p class="pp-state">0 → 1 → 2</p><p>Thread A: 0 + 1<br>Thread B: 1 + 1</p></div><div><h4>Plain increment</h4><p class="pp-state">0 → 1<br>0 → 1</p><p>Both read 0, both write 1. One update is lost.</p></div></div>
@@ -65,7 +65,7 @@ function scan(program,investigation){
     ${investigation?'<h3>Input → inclusive total</h3>':''}${scanFigure}
     <figcaption>${investigation?'Each card gives the input quantity and its inclusive total.':'Lane 3 reads lane 2, then lane 1. At distance 4 there is no earlier lane to read.'} Fixed single-block calculation, not an execution trace. ${investigation?'':'Only kept elements have destinations; the scan calculates positions, not data movement.'}</figcaption>
   </figure>
-  ${anchoredSource(program,[['scratch = cuda.shared.array(32, dtype=int32)','cuda.syncthreads()','Each thread in this single block writes its input (or zero outside the input), then waits for the others. Shared scratch holds the running totals.'],['distance = 1','cuda.syncthreads()','Read the old neighbor into a local variable, then wait until all lanes finish reading.'],['if lane >= distance:','distance *= 2','Add the saved value to the lane’s own entry; wait for every write before doubling the distance. Two barriers keep each round separate.'],['if lane < n:','out[lane] = scratch[lane]','Write only the valid input positions. Padded scratch slots do not become outputs.']],'Read, wait, add, wait')}
+  ${anchoredSource(program,[['scratch = cuda.shared.array(32, dtype=int32)','cuda.syncthreads()','Each thread in this single block writes its input (or zero outside the input), then waits for the others. Shared scratch holds the running totals; its <code>int32</code>, imported from <code>numba_cuda_mlir.types</code>, is the kernel-side name for whole numbers, matching <code>np.int32</code> on the host.'],['distance = 1','cuda.syncthreads()','Read the old neighbor into a local variable, then wait until all lanes finish reading.'],['if lane >= distance:','distance *= 2','Add the saved value to the lane’s own entry; wait for every write before doubling the distance. Two barriers keep each round separate.'],['if lane < n:','out[lane] = scratch[lane]','Write only the valid input positions. Padded scratch slots do not become outputs.']],'Read, wait, add, wait')}
   ${investigation?'<p>The final total is the sum of the input quantities. This single-block example does not compute a scan across multiple blocks.</p>':'<p>This example scans one block. The padded eighth lane has no output element.</p>'}
   </section>`;
 }
@@ -73,7 +73,7 @@ export const parallelWorked=(slug,program,investigation)=>({reduction,histogram,
 const tasks={
   reduction:[
     ['Run the two-block reduction.','Predict <code>out[0]</code> and <code>out[1]</code>, then Run. Compare the partial sums with the sum of inputs 1–8 and 9–16.'],
-    ['Combine the partial sums on the CPU.','In main(), add <code>print(result.sum())</code> before <code>return result</code>, with the same indent. Predict the total, then Run.']
+    ['Combine the partial sums on the CPU.','In main(), add <code>print(result.sum())</code> before <code>return result</code>, with the same indent; NumPy’s <code>sum()</code> adds every element of the array. Predict the total, then Run.']
   ],
   histogram:[
     ['Run the balanced input.','Predict the four counters for 32 tokens cycling through 0–3. Run and inspect <code>counts</code>.'],

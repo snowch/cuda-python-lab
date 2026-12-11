@@ -33,9 +33,9 @@ export const hostDevice = starter => `<section class="first-value-walkthrough re
   </figure>
   ${anchoredSource(starter,[
     ['from numba_cuda_mlir import cuda','out[0] = 42','The CUDA Python library supplies the CUDA tools. Its decorator marks this function as a GPU kernel. One thread writes 42 into the device array.'],
-    ['out_host = np.zeros(1, dtype=np.float32)','out = cuda.to_device(out_host)','NumPy creates the original CPU array; the CUDA call creates a separate device copy.'],
+    ['import numpy as np','out = cuda.to_device(out_host)','<code>main()</code> makes its own imports, so the host code stands alone. NumPy creates the original CPU array: one value with <code>dtype=np.float32</code>, a four-byte decimal number, which is why 42 later prints as 42.0. The CUDA call creates a separate device copy.'],
     ['kernel[1, 1](out)','kernel[1, 1](out)','The launch brackets specify one block (a group of threads) with one thread. The argument is the device array.'],
-    ['result = out.copy_to_host()','print("out =", result.tolist())','The copy waits for the device result and returns a new CPU array. Python prints that result.']
+    ['result = out.copy_to_host()','print("out =", result.tolist())','The copy waits for the device result and returns a new CPU array. <code>tolist()</code> turns it into a plain Python list for printing.']
   ])}
 </section>`;
 

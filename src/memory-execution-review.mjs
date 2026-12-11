@@ -27,7 +27,7 @@ function transfers(program){
     </figure>
     ${anchoredSource(program,[
       [matchingLine(program,'out = cuda.device_array'),matchingLine(program,'out = cuda.device_array'),'Earlier lessons made <code>out</code> by copying zeros with <code>cuda.to_device</code>. <code>cuda.device_array</code> only reserves GPU memory: no copy, and no guaranteed starting values. Use <code>to_device</code> when the kernel needs starting values, such as for elements it may leave unwritten. Use <code>device_array</code> when the kernel writes every element, as all eight threads do here; that saves a 32-byte copy.'],
-      ['if i < n:','out[i] = alpha * x[i] + y[i]','Eight threads pass the guard; each reads two input values and writes one result. The coefficient alpha is 2.5.'],
+      ['if i < n:','out[i] = alpha * x[i] + y[i]','Eight threads pass the guard; each reads two input values and writes one result. The launch passes alpha as <code>np.float32(2.5)</code>, the same four-byte type as the arrays.'],
       [matchingLine(program,'kernel['),'result = out.copy_to_host()','The launch uses the device arrays. The copy back is separate; a second launch can use the same arrays without another copy.']
     ])}
   </section>`;
@@ -47,8 +47,10 @@ function coalescing(program){
     <p>Word offset = row × row length + column. For lane 7 the read is row 0, column 7 → word 7; the write is row 7, column 0 → word 56. Each sector holds eight words, so their sector numbers are 0 and 7.</p>
     <p><strong>Across all 32 lanes:</strong> four read sectors, 32 write sectors. Coalescing groups nearby accesses into fewer sectors; these are calculated address counts, not measured transactions or time. Caching and compiled instructions affect actual traffic.</p>
     ${anchoredSource(program,[
+      ['], dtype=np.float32).reshape(8, 32)','], dtype=np.float32).reshape(8, 32)','<code>.reshape(8, 32)</code> arranges the 256 values as 8 rows of 32 columns, indexed <code>[row, col]</code>.'],
+      ['out_host = np.zeros((32, 8), dtype=np.float32)','out = cuda.to_device(out_host)','The output copies zeros instead of using <code>device_array</code>, so an element the kernel misses prints as 0, not leftover memory. Later lessons do the same.'],
       ['col, row = cuda.grid(2)','out[col, row] = values[row, col]','The two-dimensional grid returns global x and y. We use x as the column and y as the row. The bounds guard skips invalid positions; the assignment swaps row and column.'],
-      [matchingLine(program,'kernel['),matchingLine(program,'kernel['),'The grid (1, 8) has one block across x and eight along y. Each block (32, 1) has 32 threads across x. The first block covers input row 0.']
+      [matchingLine(program,'kernel['),matchingLine(program,'kernel['),'The first tuple counts blocks and the second threads per block, x before y: one block across and eight down, each block 32 threads wide. The first block covers input row 0.']
     ])}
   </section>`;
 }
@@ -90,11 +92,11 @@ export function memoryPractical(slug){
       ['Copy a starting array instead.','Replace the <code>out = cuda.device_array(…)</code> line with these two lines, with the same indent:<pre>out_host = np.zeros(8, dtype=np.float32)\nout = cuda.to_device(out_host)</pre>Then add <code>out_host.nbytes</code> to the size print:<pre>print(x_host.nbytes, y_host.nbytes, out_host.nbytes, result.nbytes)</pre>Predict the output values and the total bytes copied. Run again.']
     ],
     coalescing:[
-      ['Check the transpose.','In main(), replace the line that prints <code>out =</code> with:<pre>print(result[:8, 0])</pre>Predict the eight values that moved from input row 0 to output column 0, then Run.'],
+      ['Check the transpose.','In main(), replace the line that prints <code>out =</code> with:<pre>print(result[:8, 0])</pre>The slice takes rows 0–7 of column 0. Predict the eight values that moved from input row 0 to output column 0, then Run.'],
       ['Explain the address grouping.','Calculate the read and write sector numbers for lane 8 (not shown). Why does a correct transpose not prove that its memory accesses are well grouped?']
     ],
     divergence:[
-      ['Count the negative outputs per block.','In main(), replace the line that prints <code>out =</code> with the line below. The first slice is block 0’s output, the second is block 1’s. Count entries below zero in each slice. Predict both counts; Run.<pre>print(np.count_nonzero(result[:32] &lt; 0), np.count_nonzero(result[32:] &lt; 0))</pre>'],
+      ['Count the negative outputs per block.','In main(), replace the line that prints <code>out =</code> with the line below. The first slice is block 0’s output, the second is block 1’s. <code>result[:32] &lt; 0</code> is True for each negative entry, and <code>np.count_nonzero</code> counts the Trues. Predict both counts; Run.<pre>print(np.count_nonzero(result[:32] &lt; 0), np.count_nonzero(result[32:] &lt; 0))</pre>'],
       ['Group the same values by sign.','Keep the count print. Add this line just before <code>values_host</code> is copied to the GPU, with the same indent:<pre>values_host.sort()</pre>Sorting places negatives first without changing any value. Predict both counts and how many mixed warps remain; Run again.']
     ]
   }[slug];
