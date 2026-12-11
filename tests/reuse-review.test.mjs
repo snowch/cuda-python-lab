@@ -63,11 +63,11 @@ test('all suggested Python edits, actual simulator results and notebook exports'
   }
   await run(base,f.expected);let edited;
   if(s==='tiled-transpose'){
-   edited=add(base,extra?'print(result[12, 10])':'print(result[0, 2])');await edit(edited);await run(edited,f.expected,rest=>assert.equal(Number(rest[0]),extra?143:17));
+   edited=add(base,extra?'print(result[12, 10])':'print(result[2, 5])');await edit(edited);await run(edited,f.expected,rest=>assert.equal(Number(rest[0]),extra?143:43));
    if(extra){edited=edited.replace('PADDING = 1','PADDING = 0');await edit(edited);await run(edited,f.expected,rest=>assert.equal(Number(rest[0]),143));}
   }else if(s==='matmul'){
-   edited=extra?add(base,'a_host[0, 0] += 1','    a = cuda.to_device(a_host)'):add(base,'print(result[0, 0], a_host[0] @ b_host[:, 0])');
-   let expected=[...f.expected];if(extra)for(let i=0;i<f.scalars.n;i++)expected[i]+=f.buffers.b.values[i];await edit(edited);await run(edited,expected,extra?null:rest=>approx(rest[0].split(/\s+/).map(Number),[expected[0],expected[0]]));
+   edited=extra?add(base,'a_host[0, 0] += 1','    a = cuda.to_device(a_host)'):add(base,'print(result[0, 1], a_host[0] @ b_host[:, 1])');
+   let expected=[...f.expected];if(extra)for(let i=0;i<f.scalars.n;i++)expected[i]+=f.buffers.b.values[i];await edit(edited);await run(edited,expected,extra?null:rest=>approx(rest[0].split(/\s+/).map(Number),[expected[1],expected[1]]));
   }else{
    edited=add(base,extra?'print(np.isfinite(result).all())':'print(result.sum(axis=1))');await edit(edited);
    await run(edited,f.expected,rest=>extra?assert.equal(rest.at(-1),'True'):approx(rest[0].slice(1,-1).trim().split(/\s+/).map(Number),[1,1]));

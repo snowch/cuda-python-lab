@@ -79,6 +79,8 @@ test('simplified foundation path keeps fixed maps, direct tasks and secondary re
         }
       }else if(slug==='vector-add'){
         assert.equal(await page.locator('.map-exercises li').count(),3);
+        assert.equal(await page.locator('.rel-placement').isVisible(),false,'the hardware placement aside starts closed');
+        await page.locator('.rel-hardware > summary').click();
         assert.equal(await page.locator('.rel-placement').isVisible(),true);
         assert.deepEqual(await page.locator('.rel-global-row th').allTextContents(),['Global index','0','1','2','3']);
         assert.deepEqual(await page.locator('.rel-output-row td').allTextContents(),['11','22','33']);

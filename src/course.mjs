@@ -141,7 +141,7 @@ export const lessons = {
     title: "Write your first GPU value",
     summary: "Launch one GPU thread, write one value, and copy the result back to the CPU.",
     intro: [
-      "Every GPU program in this course follows the same three moves: copy data to the device, compute there, copy the result back. This lesson is the smallest complete version of that round trip.",
+      "Most GPU programs in this course follow the same three moves: copy data to the device, compute there, copy the result back. This lesson is the smallest complete version of that round trip.",
       "A GPU (graphics processing unit) can run many copies of the same function in parallel. A function launched on the GPU is called a kernel. Each thread executes one copy of the kernel.",
       "Numba-CUDA-MLIR is a library for writing GPU kernels in Python. On a native GPU, its compiler prepares the kernel for the device. Here the bundled compiler translates your kernel to PTX instructions and GPGPU-Sim executes them in your browser.",
       { label: "Import the CUDA tools", from: "from numba_cuda_mlir import cuda" },
@@ -190,7 +190,7 @@ export const lessons = {
     title: "Grid-stride loops",
     summary: "Use a loop so each thread can visit more than one array index.",
     intro: [
-      "The previous lesson left out[2] unwritten when kernel[1, 2] ran out of threads. The loop removes that limit: any launch can now cover any array length, because each thread keeps taking the next index nobody has visited. The lessons that follow return to the simplest one-element-per-thread form so each new idea stands alone; the loop remains the tool whenever one launch must cover any array length.",
+      "The previous lesson left out[2] unwritten when kernel[1, 2] ran out of threads. The loop removes that limit: any launch can now cover any array length, because each thread starts at its own index and jumps ahead by the total number of threads. The lessons that follow return to the simplest one-element-per-thread form so each new idea stands alone; the loop remains the tool whenever one launch must cover any array length.",
       "A grid is the collection of blocks in a launch. For a one-dimensional grid and block, cuda.gridDim.x counts blocks and cuda.blockDim.x counts threads per block.",
       { label: "Step by the total thread count", from: "first = cuda.grid(1)",
         through: "out[i] = values[i] * 2" },
@@ -236,7 +236,7 @@ export const lessons = {
     title: "Group nearby memory accesses",
     summary: "See how transposing a matrix changes the grouping of memory addresses.",
     intro: [
-      "The transfers lesson counted the reads and writes of each thread individually. This lesson shows how a warp groups those addresses: consecutive reads are served together, while the scattered writes of a transpose turn the same values into many more memory transactions.",
+      "The transfers lesson counted bytes copied between CPU and GPU. This lesson looks inside the GPU at how a warp groups the addresses its threads read and write. Consecutive reads fall in a few 32-byte sectors, while the scattered writes of a transpose touch many more.",
       "A streaming multiprocessor (SM) executes the threads of a block in groups called warps. Each warp has 32 positions called lanes. A partial warp leaves some lanes unused. In a two-dimensional block, lanes are numbered across x before moving to the next y. The kernel uses x for the column and y for the row.",
       { label: "Read one matrix element and swap its coordinates", from: "col, row = cuda.grid(2)",
         through: "out[col, row] = values[row, col]" },
@@ -299,9 +299,9 @@ export const lessons = {
   histogram: {
     sourceTarget: "cuda.atomic.add(counts, tokens[i], 1)",
     title: "Count inputs by category",
-    summary: "Count how many inputs choose each category when several threads update the same counter.",
+    summary: "Let many threads update shared counters safely with an atomic add.",
     intro: [
-      "The kernels so far have given each thread its own element to write. This lesson makes many threads update the same counter at once, and shows why a plain increment can lose updates while an atomic operation does not.",
+      "The kernels so far have given each thread its own element to write. This lesson makes many threads update the same counter at once, with an atomic add so that no update is lost.",
       "A histogram counts how many inputs fall into each category. In this example the inputs are integers called tokens. Their values range from 0 to 3.",
       { label: "Increment the counter selected by this token", from: "cuda.atomic.add(counts, tokens[i], 1)" },
       "cuda.atomic.add reads a counter, adds one, and writes the new value as one update. Each increment is counted even when several threads choose the same counter.",
@@ -321,7 +321,7 @@ export const lessons = {
     title: "Find positions with running totals",
     summary: "Build running totals and use them to find positions for values you keep.",
     intro: [
-      "A sum reduction combines inputs into one total. A scan gives a total at each index. An inclusive scan includes the current value, while an exclusive scan stops just before it. For [2, 3, 1], the inclusive sums are [2, 5, 6] and the exclusive sums are [0, 2, 5].",
+      "A scan keeps a running total at every index; an inclusive scan includes the current value: [2, 3, 1] → [2, 5, 6]. This lesson uses a scan to place kept values: mark each value 1 to keep or 0 to skip, then scan the marks. Each kept value’s total minus one is its position in a packed output.",
       { label: "Read, wait, and update one scan stage", from: "previous = scratch[lane - distance] if lane >= distance else 0",
         through: "distance *= 2" },
       "At each step, a thread looks back a fixed distance and saves the old value from scratch before changing its own entry. One barrier lets the threads finish reading. A second barrier lets them finish writing before the distance doubles.",
@@ -341,14 +341,14 @@ export const lessons = {
     title: "Transpose through a shared tile",
     summary: "Pass values through shared memory so neighboring threads can write neighboring output columns.",
     intro: [
-      "The coalescing lesson showed a transpose whose reads group but whose writes scatter. This lesson routes each tile through shared memory so neighboring threads write neighboring output columns, then adds padding so those writes avoid bank conflicts.",
+      "The coalescing lesson showed a transpose whose reads group but whose writes scatter. This lesson routes each tile through shared memory so neighboring threads write neighboring output columns, then pads the tile so the swapped reads from shared memory avoid bank conflicts (threads waiting on the same shared-memory bank).",
       "A tile is a small rectangular region of a matrix. Each block loads one tile into shared memory. After a barrier, threads read it with the coordinates swapped and write the transposed values.",
       { label: "Set the shared tile’s row width", from: "TILE = 8", through: "TILE_STRIDE = TILE + PADDING" },
       "GPU shared memory is divided into banks that can serve requests independently. In the 32-bank calculation for four-byte values, the bank is the word offset modulo 32. Padding adds an unused word to each row of the tile and changes where the next row starts.",
     ],
-    predict: "Which value will appear at out[0, 2]? If you add the print line, what value will its extra line show?",
+    predict: "Which input value will appear at out[2, 5]? If you add the print line, what value will its extra line show?",
     exercise: [
-      "Run 8 rows × 8 columns. In main(), add print(result[0, 2]) just before return result. Find the matching input in values_host and identify the thread that loaded it.",
+      "Run 8 rows × 8 columns. In main(), add print(result[2, 5]) just before return result. Find the matching input in values_host and identify the thread that loaded it.",
       "Find the shared read of tile[tx, ty] for Thread (2, 0). Its word offset is 2 × TILE_STRIDE. Record the offset and bank with PADDING = 1, then set PADDING = 0, rerun, and calculate them again. Compare the output check.",
       "Run 11 rows × 13 columns with the starter. Check the output and locate the last index (12, 10) in the transposed result.",
     ],
@@ -367,7 +367,7 @@ export const lessons = {
         through: "tile_b[ty, tx] = b[b_row, col] if b_row < k and col < n else 0" },
       "In each pass the block copies one 4 × 4 tile from each input into shared memory, using zero for positions outside the input. A barrier makes both tiles ready. Each thread adds four products to its own total. A second barrier waits for the threads to finish using both tiles before loading the next pair.",
     ],
-    predict: "What value will the first row of the printed matrix contain at out[0, 0]?",
+    predict: "What value will the first row of the printed matrix contain at out[0, 1]?",
     exercise: [
       "Run 5 × 6 times 6 × 7 and check the result. Find the range with step TILE in the kernel and list the inner indices in each pass.",
       "Trace the assignments to tile_a[0, 2] and tile_a[0, 3] for the first block. In the second pass, what values do these two positions get and why?",
@@ -382,13 +382,13 @@ export const lessons = {
     title: "Build a stable softmax",
     summary: "Turn scores into probabilities without overflowing the exponential.",
     intro: [
-      "Softmax converts a row of scores, also called logits, to probabilities that add to one. Use math.exp to raise e to the power of each score. Divide each result by the sum of those results. The exponential of a large score can be too large for the numeric format, which is called overflow.",
+      "Softmax converts a row of scores, also called logits, to probabilities that add to one: math.exp raises e to the power of each score, and each result is divided by their sum. The exponential of a large score can be too large for the numeric format, which is called overflow. This lesson subtracts the row maximum first, and finds both the maximum and the sum with the block reduction from the reduction lesson.",
       { label: "Write a probability from the shifted score", from: "out[row, col] = math.exp(values[row, col] - row_max) / scratch[0]" },
       "Subtracting the row maximum makes every shifted score zero or negative, so every exponential is at most one. The common shift preserves the probability ratios. One block handles each row and stores the sum of the shifted exponentials in scratch[0]. A thread with no column contributes −∞ to the maximum and zero to the sum.",
     ],
-    predict: "Row 0 begins with logits 1000, 999 and 1000. Which two of its printed probabilities will be equal?",
+    predict: "Row 1 holds logits −1002, −1001, −1000, −1000 and −1004. Which of its printed probabilities will be largest?",
     exercise: [
-      "Run Extreme and equal logits. Compare the first and third probabilities in row 0. In main(), add print(result.sum(axis=1)) just before return result and check how close both row sums are to 1.",
+      "Run Extreme and equal logits. Find the largest probabilities in row 1. In main(), add print(result.sum(axis=1)) just before return result and check how close both row sums are to 1.",
       "Replace both math.exp(values[row, col] - row_max) calls with math.exp(values[row, col]). In main(), add print(np.isfinite(result).all()) just before return result and rerun. Does the result still contain only finite values?",
       "Choose Two rows · 37 columns, then use Editor tools → Restore starter. In the final loop, list the columns where Lane 0 writes. How does the number of threads per block set their spacing?",
     ],
@@ -404,7 +404,7 @@ export const lessons = {
     sourceTarget: "indices[i]",
     title: "Read values through an index array",
     summary: "Trace a gather, where each output selects an input using a separate index array.",
-    intro: ["So far each thread has read the element at its own index. A gather lets the data choose: it uses the contents of indices[i] as a position in values, and thread i writes the value it finds to out[i], so the index array decides which addresses the lanes touch."],
+    intro: ["So far each thread has computed its read positions from its own coordinates. A gather lets the data choose: it uses the contents of indices[i] as a position in values, and thread i writes the value it finds to out[i], so the index array decides which addresses the lanes touch."],
     predict: "In Spaced positions, what number will the program print at out[1]? Use the second entry in indices_host to look up the value.",
     exercise: [
       "Run Consecutive positions and Spaced positions. In each case, find indices_host in main() and match its second index to the value printed at out[1].",
@@ -450,9 +450,9 @@ export const lessons = {
   "sync-debug": {
     sourceTarget: "slot[lane] = i if i < n else -1",
     title: "Keep edge threads at the barrier",
-    summary: "Compare a full and partial block to see why every thread reaches the barrier.",
+    summary: "Follow a partial block to see why a thread without an output still fills its slot and reaches the barrier.",
     intro: [
-      "The output bound limits which array positions can be written, not how many threads launch. Shared memory is scratch storage private to each block. This lesson follows four cooperating threads before the output write, and shows why a thread with no valid output must still reach the barrier: another thread depends on the slot it fills.",
+      "The output bound limits which array positions can be written, not how many threads launch. Shared memory is scratch storage private to each block. This lesson follows four cooperating threads before the output write. A thread with no valid output still has two jobs: it fills a shared slot another thread reads, and it reaches the same barrier as the others. The output guard limits only the final store.",
       { label: "Reach the barrier before checking the output bound", from: "slot[lane] = i if i < n else -1",
         through: "out[i] = slot[(lane + 1) % 4]" },
       "Every thread in a block must participate in the barrier in this program. In the partial-block case, one thread in Block 1 has an index outside the output but supplies a value to another thread.",
@@ -472,7 +472,7 @@ export const lessons = {
     title: "Avoid temporary-array reads and writes",
     summary: "Keep a value inside a thread instead of writing it out and reading it back.",
     intro: [
-      "The first operation is the affine kernel from the transfers lesson: it scales x and adds y. The second replaces negative results with zero. Putting both operations in one kernel is called fusion. A thread can keep an intermediate value locally and avoid reading or writing a temporary array.",
+      "The first operation is the scale-and-add kernel from the transfers lesson: it scales x and adds y. The second replaces negative results with zero. Putting both operations in one kernel is called fusion. A thread can keep an intermediate value locally and avoid reading or writing a temporary array.",
       { label: "Use the local value or take the temporary-array path", from: "value = float32(alpha * x[i] + y[i])",
         through: "out[i] = max(value, float32(0))" },
       "The two eight-value cases each launch one kernel. Store temporary writes temp and reads it back; Keep local skips those accesses. The host still allocates and copies temp in both cases. The profiling capstone separately compares two launches with one fused launch.",
