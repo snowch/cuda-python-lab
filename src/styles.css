@@ -273,6 +273,7 @@ button,summary,select,.button{min-height:44px}.codebox .cm-editor{font-size:16px
 #course-location a{display:inline-flex;align-items:center;min-height:44px}
 .course-module{scroll-margin-top:150px}
 .lesson-resources{margin-top:32px;border-top:1px solid var(--line)}
+.lesson-resources .resource-command{white-space:pre-wrap;overflow-wrap:anywhere;margin:.45rem 0;font:.9rem/1.4 var(--mono);background:var(--code);color:var(--code-ink);padding:.5rem;border-radius:5px}
 .resource-row,.lesson-resources .native-card{margin:0;border:0;border-bottom:1px solid var(--line);background:transparent}
 .resource-row>summary,.resource-row>a,.resource-row>.resource-download{display:grid;grid-template-columns:24px minmax(0,1fr) 20px;align-items:center;gap:18px;padding:20px 10px;min-height:90px;list-style:none;color:var(--ink)}
 .resource-row>summary::-webkit-details-marker{display:none}
