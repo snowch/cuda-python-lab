@@ -28,7 +28,7 @@ test('memory chapter has fixed diagrams, anchored source and local experiments a
       }));
       assert.ok(pairs.length>0);
       for(const pair of pairs)assert.ok(pair.adjacent>=0&&pair.adjacent<26&&pair.height<=pair.available,slug+JSON.stringify(pair));
-      assert.equal(await p.locator('.memory-exercises li').count(),2);
+      assert.equal(await p.locator('.memory-exercises li').count(),slug==='transfers'?3:2);
       assert.equal(await p.locator('.lesson-resources a[href="#investigate/'+slug+'"]').count(),1);
       assert.equal(await p.locator('#walkthrough,#native-investigation').count(),0);
       assert.equal(await p.locator('.lesson-next').getAttribute('href'),'#lesson/'+(slugs[slugs.indexOf(slug)+1]??'reduction'));
@@ -85,7 +85,11 @@ test('memory chapter edits run for real and retain exact source, results, export
   await p.goto(view(url,'transfers'));await editor.waitFor();
   const original=await code('transfers',1),sizes=original.replace('    return result','    print(x_host.nbytes, y_host.nbytes, result.nbytes)\n    return result'),launch=sizes.split('\n').find(l=>l.trim().startsWith('kernel[')),repeated=sizes.replace(launch,'    for launch_index in range(2):\n    '+launch+'\n        print("launch", launch_index, "ran")');
   const affine='out = [1.0, 1.75, 2.5, 3.25, 4.0, 4.75, 5.5, 6.25]\n32 32 32',twice='launch 0 ran\nlaunch 1 ran\n'+affine;
-  await edit(sizes);await run(affine,/96 bytes in total/);await edit(repeated);await run(twice,/two launches request 32 reads and 16 writes/);await notebook(repeated,'transfers');
+  await edit(sizes);await run(affine,/96 bytes in total/);await edit(repeated);await run(twice,/two launches request 32 reads and 16 writes/);
+  const zeroCopy=repeated.replace('    out = cuda.device_array(8, dtype=np.float32)','    out_host = np.zeros(8, dtype=np.float32)\n    out = cuda.to_device(out_host)').replace('print(x_host.nbytes, y_host.nbytes, result.nbytes)','print(x_host.nbytes, y_host.nbytes, out_host.nbytes, result.nbytes)');
+  assert.notEqual(zeroCopy,repeated);
+  await edit(zeroCopy);await run(twice.replace('32 32 32','32 32 32 32'),/128 bytes in total, 32 more than with device_array/);
+  await edit(repeated);await notebook(repeated,'transfers');
   await p.goto(view(url,'coalescing'));await editor.waitFor();
   const transpose=(await code('coalescing',0)).replace('print("out =", result.tolist())','print(result[:8, 0])');
   await edit(transpose);await run('[1. 2. 3. 4. 5. 6. 7. 8.]',/column matches/);await notebook(transpose,'coalescing');
