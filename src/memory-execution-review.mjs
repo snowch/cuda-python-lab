@@ -8,7 +8,7 @@ import {laneMasks,checkDivergence} from './divergence-model.mjs';
 export const memoryReviewSlugs=['transfers','coalescing','divergence'];
 export const memoryDefault={transfers:1,coalescing:0,divergence:0};
 export const memoryTakeaway={
-  transfers:'Copy arrays only when they need to move between host and device. Launching the same kernel again can reuse the device arrays; its reads and writes still happen on every launch.',
+  transfers:'Copy only the data the kernel reads: use to_device for inputs and starting values, and device_array for an output the kernel writes in full. Launching the same kernel again can reuse the device arrays; its reads and writes still happen on every launch.',
   coalescing:'Neighboring lanes can access different memory sectors even when the values are adjacent in the input. Count distinct aligned sectors per instruction, not array values or measured GPU traffic.',
   divergence:'The distribution of paths within each warp matters, not just the total number of negative inputs. Rearranging the same inputs can change mixed warps without changing the computation for any value.'
 };
@@ -26,7 +26,7 @@ function transfers(program){
       <figcaption>64 B to device + 32 B back = <strong>96 B copied</strong>. The output allocation reserves space; it copies no data. Reads and writes inside the GPU are separate from these copies. Fixed source-level calculation, not measured traffic.</figcaption>
     </figure>
     ${anchoredSource(program,[
-      [matchingLine(program,'out = cuda.device_array'),matchingLine(program,'out = cuda.device_array'),'This allocates the output on the GPU without copying an initial CPU array. The kernel fills it.'],
+      [matchingLine(program,'out = cuda.device_array'),matchingLine(program,'out = cuda.device_array'),'Earlier lessons made <code>out</code> by copying zeros with <code>cuda.to_device</code>. <code>cuda.device_array</code> only reserves GPU memory: no copy, and no guaranteed starting values. Use <code>to_device</code> when the kernel needs starting values, such as for elements it may leave unwritten. Use <code>device_array</code> when the kernel writes every element, as all eight threads do here; that saves a 32-byte copy.'],
       ['if i < n:','out[i] = alpha * x[i] + y[i]','Eight threads pass the guard; each reads two input values and writes one result. The coefficient alpha is 2.5.'],
       [matchingLine(program,'kernel['),'result = out.copy_to_host()','The launch uses the device arrays. The copy back is separate; a second launch can use the same arrays without another copy.']
     ])}
@@ -76,6 +76,9 @@ function divergence(program){
 export function memoryWorked(slug,program){return ({transfers,coalescing,divergence})[slug](program);}
 const transferEdits=(starter)=>variant(starter,['bytes']);
 const repeated=(starter)=>{const launch=starter.split('\n').find(l=>l.trim().startsWith('kernel['));return transferEdits(starter).replace(launch,'    for launch_index in range(2):\n    '+launch+'\n        print("launch", launch_index, "ran")');};
+// Step 3: copy a zero-filled starting array instead of reserving out.
+const zeroCopy=program=>{const line=program.split('\n').find(l=>l.trim().startsWith('out = cuda.device_array'));const n=line.match(/device_array\((\d+)/)[1];
+  return program.replace(line,`    out_host = np.zeros(${n}, dtype=np.float32)\n    out = cuda.to_device(out_host)`).replace('print(x_host.nbytes, y_host.nbytes, result.nbytes)','print(x_host.nbytes, y_host.nbytes, out_host.nbytes, result.nbytes)');};
 const columnOnly=base=>base.replace('print("out =", result.tolist())','print(result[:8, 0])');
 const countsOnly=base=>base.replace('print("out =", result.tolist())','print(np.count_nonzero(result[:32] < 0), np.count_nonzero(result[32:] < 0))');
 const sorted=(starter)=>countsOnly(starter).replace('    values = cuda.to_device(values_host)','    values_host.sort()\n    values = cuda.to_device(values_host)');
@@ -83,7 +86,8 @@ export function memoryPractical(slug){
   const steps={
     transfers:[
       ['Print the copied array sizes.','NumPy’s <code>.nbytes</code> gives an array’s size in bytes. In main(), add this line just before <code>return result</code>, with the same indent:<pre>print(x_host.nbytes, y_host.nbytes, result.nbytes)</pre>Predict the three byte counts and their sum. Run.'],
-      ['Launch twice, copy once.','Keep the print. Wrap the existing <code>kernel[…](…)</code> launch line in a loop, so that part of main() reads:<pre>for launch_index in range(2):\n    kernel[…](…)  # existing launch line, indented\n    print("launch", launch_index, "ran")</pre>Predict what the Console prints for each launch and the three byte counts. Run again.']
+      ['Launch twice, copy once.','Keep the print. Wrap the existing <code>kernel[…](…)</code> launch line in a loop, so that part of main() reads:<pre>for launch_index in range(2):\n    kernel[…](…)  # existing launch line, indented\n    print("launch", launch_index, "ran")</pre>Predict what the Console prints for each launch and the three byte counts. Run again.'],
+      ['Copy a starting array instead.','Replace the <code>out = cuda.device_array(…)</code> line with these two lines, with the same indent:<pre>out_host = np.zeros(8, dtype=np.float32)\nout = cuda.to_device(out_host)</pre>Then add <code>out_host.nbytes</code> to the size print:<pre>print(x_host.nbytes, y_host.nbytes, out_host.nbytes, result.nbytes)</pre>Predict the output values and the total bytes copied. Run again.']
     ],
     coalescing:[
       ['Check the transpose.','In main(), replace the line that prints <code>out =</code> with:<pre>print(result[:8, 0])</pre>Predict the eight values that moved from input row 0 to output column 0, then Run.'],
@@ -125,6 +129,13 @@ export function memoryReviewMount({slug,find,source,starter,fixture,runState}){
             `Both launches print, the output is unchanged, and the three sizes are still ${per.bytes} bytes each. That is the finding: the second launch reuses the same device arrays and copies no extra bytes. Only the kernel’s work doubles: one launch requests ${per.reads} reads and ${per.writes} writes, so two launches request ${twice.reads} reads and ${twice.writes} writes.`:
             'This run differs from the expected Console lines for the prepared source. Compare the launch lines, the output and the three sizes with the prediction.';
         }
+        if(code===zeroCopy(transferEdits(base))||code===zeroCopy(repeated(base))){
+          const lines=result.output.trim().split('\n'),loop=code===zeroCopy(repeated(base)),launches=loop?['launch 0 ran','launch 1 ran']:[];
+          const four=[per.bytes,per.bytes,per.bytes,per.bytes].join(' ');
+          message=launches.every((l,i)=>lines[i]===l)&&checked(lines[launches.length]??'')&&lines[launches.length+1]===four&&lines.length===launches.length+2?
+            `The output is unchanged: every thread passes the guard and overwrites its zero. The copies are not: x, y and out_host now cross to the device (${3*per.bytes} bytes) and result crosses back (${per.bytes} bytes), ${4*per.bytes} bytes in total, ${per.bytes} more than with device_array. The starting zeros were copied but never read.`:
+            'This run differs from the expected Console lines for the prepared source. Compare the output and the four sizes with the prediction.';
+        }
         const program=supportedTransfers(base,f).get(code);
         if(!message&&program)message=transferObservation(program,result.output,f).replace("affine calculation","kernel formula");
       }else if(slug==='coalescing'){
@@ -153,7 +164,7 @@ export function memoryReviewMount({slug,find,source,starter,fixture,runState}){
 }
 
 // Use the established notebook setup/runtime and exact saved-source cell, but
-// keep the normal notebook journey aligned with the two direct lesson tasks.
+// keep the normal notebook journey aligned with the direct lesson tasks.
 export function memoryNotebook(book,{slug,lesson,fixture,source,starter,defaultFixture,plan}){
   const instructions=plan?.instructions??{
     transfers:`1. In main(), add \`print(x_host.nbytes, y_host.nbytes, result.nbytes)\` before \`return result\`. Predict each payload and the sum. Run.
@@ -165,7 +176,19 @@ for launch_index in range(2):
     print("launch", launch_index, "ran")
 \`\`\`
 
-Predict what each launch prints and whether the copied bytes and final array change. Run again.`,
+Predict what each launch prints and whether the copied bytes and final array change. Run again.
+3. Replace the \`out = cuda.device_array(…)\` line with these two lines, with the same indent, and add \`out_host.nbytes\` to the size print:
+
+\`\`\`python
+out_host = np.zeros(8, dtype=np.float32)
+out = cuda.to_device(out_host)
+\`\`\`
+
+\`\`\`python
+print(x_host.nbytes, y_host.nbytes, out_host.nbytes, result.nbytes)
+\`\`\`
+
+Predict the output values and the total bytes copied. Run again.`,
     coalescing:`1. In main(), replace the line that prints \`out =\` with the following line. Predict the eight values; run.
 
 \`\`\`python
@@ -189,8 +212,8 @@ Predict both counts and how many mixed warps remain; run.`
   }[slug];
   const cells=book.cells.slice(0,5);
   const same=fixture.id===defaultFixture.id && source===starter;
-  cells[0].source=`# ${plan?.title??lesson.title}\n\n${plan?.summary??lesson.summary}\n\nRun **Set up this notebook** once. Your exported program preserves your open Python exactly. Run or edit the program cell with Shift+Enter. Leave its first line intact; it selects the experiment runner. An intentional custom edit may be labelled unassessed by the authored reference checker: inspect the printed evidence described in the task.\n\n${same?'Follow the two steps below.':'To replay the worked example, use the separate starter cell below.'}`;
-  cells[3].source=`## Your exported program\n\n${fixture.label}. This cell retains your open editor text. ${same?'Use it for these two tasks:\n\n'+instructions:'Predict its printed output before running.'}`;
+  cells[0].source=`# ${plan?.title??lesson.title}\n\n${plan?.summary??lesson.summary}\n\nRun **Set up this notebook** once. Your exported program preserves your open Python exactly. Run or edit the program cell with Shift+Enter. Leave its first line intact; it selects the experiment runner. An intentional custom edit may be labelled unassessed by the authored reference checker: inspect the printed evidence described in the task.\n\n${same?'Follow the steps below.':'To replay the worked example, use the separate starter cell below.'}`;
+  cells[3].source=`## Your exported program\n\n${fixture.label}. This cell retains your open editor text. ${same?'Use it for these tasks:\n\n'+instructions:'Predict its printed output before running.'}`;
   if(!same){
     cells.push({cell_type:'markdown',metadata:{},source:`## Replay the worked example\n\n${defaultFixture.label}. The exported program above stays unchanged.\n\n${instructions}`});
     cells.push({...cells[4],metadata:{cuda_lab:{case:defaultFixture.id,task:'starter'}},source:`%%experiment ${slug} ${defaultFixture.id} starter\n${starter}`,execution_count:null,outputs:[]});
