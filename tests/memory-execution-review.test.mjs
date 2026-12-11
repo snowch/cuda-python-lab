@@ -83,9 +83,9 @@ test('memory chapter edits run for real and retain exact source, results, export
     assert.match(book.cells[6].source,/^%%experiment .* starter/);
   }
   await p.goto(view(url,'transfers'));await editor.waitFor();
-  const original=await code('transfers',1),sizes=original.replace('    return result','    print(x_host.nbytes, y_host.nbytes, result.nbytes)\n    return result'),launch=sizes.split('\n').find(l=>l.trim().startsWith('kernel[')),repeated=sizes.replace(launch,launch+'\n'+launch);
-  const affine='out = [1.0, 1.75, 2.5, 3.25, 4.0, 4.75, 5.5, 6.25]\n32 32 32';
-  await edit(sizes);await run(affine,/96 total/);await edit(repeated);await run(affine,/2 launches request 32 source-level reads and 16 writes/);await notebook(repeated,'transfers');
+  const original=await code('transfers',1),sizes=original.replace('    return result','    print(x_host.nbytes, y_host.nbytes, result.nbytes)\n    return result'),launch=sizes.split('\n').find(l=>l.trim().startsWith('kernel[')),repeated=sizes.replace(launch,'    for launch_index in range(2):\n    '+launch+'\n        print("launch", launch_index, "ran")');
+  const affine='out = [1.0, 1.75, 2.5, 3.25, 4.0, 4.75, 5.5, 6.25]\n32 32 32',twice='launch 0 ran\nlaunch 1 ran\n'+affine;
+  await edit(sizes);await run(affine,/96 bytes in total/);await edit(repeated);await run(twice,/two launches request 32 reads and 16 writes/);await notebook(repeated,'transfers');
   await p.goto(view(url,'coalescing'));await editor.waitFor();
   const transpose=(await code('coalescing',0)).replace('print("out =", result.tolist())','print(result[:8, 0])');
   await edit(transpose);await run('[1. 2. 3. 4. 5. 6. 7. 8.]',/column matches/);await notebook(transpose,'coalescing');

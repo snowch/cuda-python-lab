@@ -75,7 +75,7 @@ function divergence(program){
 }
 export function memoryWorked(slug,program){return ({transfers,coalescing,divergence})[slug](program);}
 const transferEdits=(starter)=>variant(starter,['bytes']);
-const repeated=(starter)=>{const launch=starter.split('\n').find(l=>l.trim().startsWith('kernel['));return transferEdits(starter).replace(launch,launch+'\n'+launch);};
+const repeated=(starter)=>{const launch=starter.split('\n').find(l=>l.trim().startsWith('kernel['));return transferEdits(starter).replace(launch,'    for launch_index in range(2):\n    '+launch+'\n        print("launch", launch_index, "ran")');};
 const columnOnly=base=>base.replace('print("out =", result.tolist())','print(result[:8, 0])');
 const countsOnly=base=>base.replace('print("out =", result.tolist())','print(np.count_nonzero(result[:32] < 0), np.count_nonzero(result[32:] < 0))');
 const sorted=(starter)=>countsOnly(starter).replace('    values = cuda.to_device(values_host)','    values_host.sort()\n    values = cuda.to_device(values_host)');
@@ -83,7 +83,7 @@ export function memoryPractical(slug){
   const steps={
     transfers:[
       ['Print the copied array sizes.','NumPy’s <code>.nbytes</code> gives an array’s size in bytes. In main(), add <code>print(x_host.nbytes, y_host.nbytes, result.nbytes)</code> just before <code>return result</code>. Predict the three byte counts and their sum. Run.'],
-      ['Launch twice, copy once.','Keep the print. Duplicate the line beginning <code>kernel[</code> immediately before <code>result = out.copy_to_host()</code>. Predict what happens to the three byte counts and the output. Run again.']
+      ['Launch twice, copy once.','Keep the print. Replace the single launch line with <code>for launch_index in range(2):</code>, the same launch indented four more spaces, and <code>print("launch", launch_index, "ran")</code> below it. Predict what the Console prints for each launch and the three byte counts. Run again.']
     ],
     coalescing:[
       ['Check the transpose.','In main(), replace <code>print("out =", result.tolist())</code> with <code>print(result[:8, 0])</code>. Predict the eight values that moved from input row 0 to output column 0, then Run.'],
@@ -102,7 +102,7 @@ export function memoryReviewMount({slug,find,source,starter,fixture,runState}){
   function update(){
     const code=source(),base=starter(),f=fixture(),{busy,failure,cancelled,result}=runState();
     const questions={
-      transfers:'Predict the three array sizes and their sum. Does duplicating the launch change these copied bytes?',
+      transfers:'Predict the three array sizes and their sum. Does running the kernel twice change these copied bytes?',
       coalescing:'Which eight values should the column print? Which access pattern touches more sectors?',
       divergence:'Predict the negative output counts for blocks 0 and 1 before and after grouping by sign. Which warps are mixed?'
     };
@@ -110,9 +110,23 @@ export function memoryReviewMount({slug,find,source,starter,fixture,runState}){
     let message='';
     if(!busy&&!failure&&!cancelled&&!result?.error&&result?.source===code&&result.caseId===f.id&&result.status==='Ran in GPGPU-Sim.'){
       if(slug==='transfers'){
-        let program=supportedTransfers(base,f).get(code);
-        if(code===repeated(base))program={...supportedTransfers(base,f).get(transferEdits(base)),launches:2,counts:transferCounts(f.scalars.n,2,1)};
-        if(program)message=transferObservation(program,result.output,f).replace("affine calculation","kernel formula");
+        const per=transferCounts(f.scalars.n,1,1),twice=transferCounts(f.scalars.n,2,1);
+        const expected=f.buffers.x.values.map((x,i)=>Math.fround(f.scalars.alpha*x+f.buffers.y.values[i]));
+        const checked=list=>{let values;try{values=JSON.parse(list.replace(/^out = /,''));}catch{return false;}return list.startsWith('out = ')&&Array.isArray(values)&&values.length===expected.length&&values.every((value,i)=>value===expected[i]);};
+        if(code===transferEdits(base)){
+          const lines=result.output.trim().split('\n');
+          message=checked(lines[0]??'')&&lines[1]===per.bytes+' '+per.bytes+' '+per.bytes&&lines.length===2?
+            `The final array matches the kernel formula. The printed sizes are x, y and result: ${per.bytes} bytes each. x and y cross to the device (${per.upload} bytes) and result crosses back (${per.download} bytes), ${per.total} bytes in total. One launch requests ${per.reads} source-level reads and ${per.writes} writes.`:
+            'This run differs from the expected final array or printed counts for the prepared source. Compare the exact Console lines with the prediction before interpreting the result.';
+        }
+        if(code===repeated(base)){
+          const lines=result.output.trim().split('\n');
+          message=lines[0]==='launch 0 ran'&&lines[1]==='launch 1 ran'&&checked(lines[2]??'')&&lines[3]===per.bytes+' '+per.bytes+' '+per.bytes&&lines.length===4?
+            `Both launches print, the output is unchanged, and the three sizes are still ${per.bytes} bytes each. That is the finding: the second launch reuses the same device arrays and copies no extra bytes. Only the kernel’s work doubles: one launch requests ${per.reads} reads and ${per.writes} writes, so two launches request ${twice.reads} reads and ${twice.writes} writes.`:
+            'This run differs from the expected Console lines for the prepared source. Compare the launch lines, the output and the three sizes with the prediction.';
+        }
+        const program=supportedTransfers(base,f).get(code);
+        if(!message&&program)message=transferObservation(program,result.output,f).replace("affine calculation","kernel formula");
       }else if(slug==='coalescing'){
         if(code===base||code===variant(base,['column']))message=transposeObservation(result.output,f.scalars.rows,f.scalars.cols,code!==base);
         else if(code===columnOnly(base)){
@@ -143,7 +157,7 @@ export function memoryReviewMount({slug,find,source,starter,fixture,runState}){
 export function memoryNotebook(book,{slug,lesson,fixture,source,starter,defaultFixture,plan}){
   const instructions=plan?.instructions??{
     transfers:`1. In main(), add \`print(x_host.nbytes, y_host.nbytes, result.nbytes)\` before \`return result\`. Predict each payload and the sum. Run.
-2. Duplicate the kernel launch before the copy back, keeping the print. Predict whether the copied bytes and final array change. Run again.`,
+2. Replace the kernel launch with \`for launch_index in range(2):\` containing the same launch and \`print("launch", launch_index, "ran")\`, keeping the size print. Predict what each launch prints and whether the copied bytes and final array change. Run again.`,
     coalescing:`1. In main(), replace \`print("out =", result.tolist())\` with \`print(result[:8, 0])\`. Predict the eight values; run.
 2. For the first eight lanes, compare input word offsets 0–7 with output word offsets 0, 8, …, 56. An aligned 32-byte sector holds eight four-byte words. Calculate the read and write sector numbers for lane 8. Why does a correct transpose not establish efficient address grouping?`,
     divergence:`1. In main(), replace the array print with the following line. Predict the negative output counts for the two blocks; run.
