@@ -70,7 +70,7 @@ function fusion(program,extra){
  <figcaption>Both paths read x and y, apply max(value,0) and write the same output. Keeping the value local removes one source-level read and one write per valid thread.</figcaption></figure>
  <figure class="des-figure"><h3>${n} valid elements${extra?' · 16 launched threads':''}</h3><table class="des-table"><thead><tr><th>Access</th><th>Temporary</th><th>Local</th></tr></thead><tbody><tr><th>Reads</th><td>${3*n}</td><td>${2*n}</td></tr><tr><th>Writes</th><td>${2*n}</td><td>${n}</td></tr></tbody></table>
  <figcaption>${extra?'Three out-of-range threads do no array accesses. ':''}The host still allocates and copies temp in both versions. Counts exclude those transfers; compiler transformations and caches can change actual memory traffic.</figcaption></figure>
- ${anchoredSource(program,[['value = float32(alpha * x[i] + y[i])','out[i] = max(value, float32(0))','The temporary branch adds a store and a read; skipping it leaves the computed local value for the final max.']],'One intermediate, two paths')}
+ ${anchoredSource(program,[['value = float32(alpha * x[i] + y[i])','out[i] = max(value, float32(0))','The temporary branch adds a store and a read; skipping it leaves the computed local value for the final max. <code>max(value, float32(0))</code> turns negatives into zero; the zero is typed so both values are float32. When <code>use_temp</code> is 0 the kernel never writes <code>temp</code>, so <code>main()</code> still copies it a starting array of zeros.']],'One intermediate, two paths')}
  </section>`;
 }
 export const designWorked=(slug,program,extra)=>({gather,stencil,precision,'sync-debug':syncDebug,fusion})[slug](program,extra);

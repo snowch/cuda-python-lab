@@ -18,6 +18,7 @@ import {strideMarkup,stridePractical,mountGridStride} from './grid-stride-map.mj
 import {mapperMarkup,mapperPractical,debugConsole,mountThreadMapper} from './thread-mapper.mjs';
 import {firstValueExercises, firstValueRunNote} from './first-value-trace.mjs';
 import {hostDevice,vectorRelationships,strideRelationships} from './foundation-relationships.mjs';
+import {codeNotesHTML} from './code-notes.mjs';
 import {memoryReviewSlugs,memoryDefault,memoryTakeaway,memoryWorked,memoryPractical,memoryReviewMount,memoryNotebook} from './memory-execution-review.mjs';
 import {investigationDefault,investigationTitle,investigationTakeaway,investigationWorked,investigationPractical,investigationConsole,mountMemoryInvestigation,investigationNotebookPlan} from './memory-investigations.mjs';
 import {parallelSlugs,parallelInvestigationTitle,parallelWorked,parallelPractical,parallelTakeaway,mountParallel,parallelNotebookPlan} from './parallel-patterns-review.mjs';
@@ -503,6 +504,7 @@ function showCalculationExperiment(slug) {
       <h2 id="worked-title">${escape(spec.title)}</h2>
       ${multi?multiDeviceRelationship(slug):practiceRelationship(slug)}
       <p>${spec.assumptions.split('`').map((part,i)=>i%2?'<code>'+escape(part)+'</code>':escape(part)).join('')}</p>
+      ${codeNotesHTML(slug,spec.source,escape,spec.excerpts)}
     </section>
     <section class="reading experiment" aria-labelledby="guided-title">
       <h2 id="guided-title">Try it yourself</h2>
@@ -751,7 +753,7 @@ function showLesson(slug, diagnostics=false) {
 
       <div class="reading lesson-context">
         ${firstValue ? `${formatLessonIntro(lesson.intro.slice(0,1), defaultProgram)}<p>The CPU (host) runs Python. A <strong>kernel</strong> is a function launched on the GPU (device); each thread runs one instance of that function.</p><p>Here GPGPU-Sim models GPU execution on your CPU, not on a physical GPU.</p>` : `
-          ${memoryInvestigationMode ? "" : formatLessonIntro(mastery ? lesson.intro : lessonHeaderParts(lesson.intro)[0], defaultProgram)}
+          ${memoryInvestigationMode ? "" : formatLessonIntro(mastery ? lesson.intro : lessonHeaderParts(lesson.intro)[0], defaultProgram)}${mastery && !diagnostics ? codeNotesHTML(slug, defaultProgram, escape) : ""}
 
           ${mastery || mapped || transfers || coalescing || localPrediction || softmax || gather || stencil || precision || syncDebug ? '' : `<details id="starter-notes"><summary>Read the starter program</summary>
             ${formatLessonIntro(lessonHeaderParts(lesson.intro)[1], defaultProgram)}</details>`}`}

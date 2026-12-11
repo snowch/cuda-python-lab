@@ -3,6 +3,9 @@
 export const calculationExperiments = {
   'mastery-inference-accounting': {
     mode:'python', title:'Count attention work and KV storage',
+    excerpts:[
+      ['flops = pairs * 4 * DIM + positions * 2 * WEIGHT_PARAMS','flops = pairs * 4 * DIM + positions * 2 * WEIGHT_PARAMS','Each query/key pair costs two dot products of length `DIM` (one for the score, one for the weighted value), each a multiply and an add per element: 4 × DIM. Each position applies every weight once as a multiply-add: 2 × WEIGHT_PARAMS.']
+    ],
     intro:'Prefill processes all prompt positions. Decode processes one new position, attending to the stored context. Count query/key pairs for each query head; stored keys and values are shared by groups of query heads.',
     assumptions:'One layer, four query heads and two KV heads, dimension 2, two-byte KV elements, 32 weight parameters of two bytes. Logical reads assume no KV reuse and ideal weight reuse within each step. Omit softmax, other layers, workspaces and allocator overhead. These are counts, not measured GPU traffic or time.',
     steps:['Predict and run `PROMPT = 4`. Compare Query/key pairs and KV after (B).','Change `PROMPT` to `8`. Predict both pair counts, then run again. Which grows faster with prompt length?'],
@@ -41,6 +44,11 @@ account("Decode", 1, QUERY_HEADS * (PROMPT + 1), PROMPT)
   },
   'mastery-inference-capstone': {
     mode:'cuda', title:'Compare projection accuracy and storage',
+    excerpts:[
+      ['reference = inputs @ weights','reference = inputs @ weights','`@` is NumPy’s matrix product. This CPU result is the reference every scale is checked against.'],
+      ['for scale in SCALES:','weight_bytes = weights.size + 4','A scale of `None` means no quantisation: the original float32 weights and their `.nbytes`, the array’s size in bytes. Otherwise `np.rint` rounds each scaled weight to the nearest whole number (exact halves go to the even neighbour) and `np.clip` limits it to −127…127, so one byte per weight plus a 4-byte scale is stored.'],
+      ['error = float(np.max(np.abs(actual - reference)))','error = float(np.max(np.abs(actual - reference)))','Subtracting the arrays compares every output with the reference; `np.abs` drops the sign and `np.max` keeps the largest difference, the worst-case error.']
+    ],
     intro:'Choose a configuration that satisfies both the capacity and error limits. The GPU computes a tiny scalar dot product for each input. Python reconstructs quantised weights before copying them to the simulated GPU.',
     assumptions:'This tests actual scalar arithmetic in GPGPU-Sim, not an INT8 backend or LLM. The storage calculation assumes packed INT8 weights plus a four-byte scale, input/output FP32 payloads and a 16-byte workspace; the actual scalar program uses reconstructed float32 values. Compare both outputs with a CPU reference.',
     steps:['Predict and run the three configurations with `BUDGET = 64`. Which meet both limits?','Change `BUDGET` to `63` and run. Then restore 64 and try changing the coarse scale from `0.5` to `0.0625` in `SCALES`. Explain the changed error and feasibility.'],
@@ -89,6 +97,9 @@ for scale in SCALES:
   },
   'jetson-power': {
     mode:'python', title:'Integrate uneven power samples',
+    excerpts:[
+      ['for (t0, w0), (t1, w1) in zip(SAMPLES, SAMPLES[1:]):','for (t0, w0), (t1, w1) in zip(SAMPLES, SAMPLES[1:]):','Each sample is (seconds, watts). `zip(SAMPLES, SAMPLES[1:])` pairs each sample with the next one, so the loop sees every interval once.']
+    ],
     intro:'Module power in watts is energy per second. For adjacent readings, assume power changes linearly; the average of the two endpoint powers times the elapsed seconds gives the interval energy.',
     assumptions:'Hypothetical module readings, warmup excluded. No interpolation across missing readings, no extrapolation, no native Jetson measurements. Throughput counts completed items in the window; it is not per-request latency.',
     steps:['Predict and run the three samples over four seconds. Compare total joules, items/s and J/item.','Replace `SAMPLES` with `[(0, 4), (1, 8), (4, 8)]`. Keep `COMPLETED = 12`. Predict how energy changes despite the same window and throughput.'],
@@ -113,6 +124,11 @@ print("J/item:", energy / COMPLETED if COMPLETED else "undefined")
   },
   'distributed-partition': {
     mode:'multi-cuda', title:'Reconstruct results from two GPUs',
+    excerpts:[
+      ['axis = 0 if MODE == "data" else 1','local_w = w if MODE == "data" else np.array_split(w, RANKS)[rank]','`np.array_split(x, RANKS, axis=axis)` cuts `x` into `RANKS` nearly equal pieces along one axis: `axis=0` splits rows (data partitioning) and `axis=1` splits columns, the input features (tensor partitioning). Five rows become pieces of 3 and 2. `enumerate` numbers the pieces, so each piece’s number is its rank. In tensor mode each rank also takes the matching rows of `w`.'],
+      ['owned = np.array_split(np.arange(x.shape[axis]), RANKS)[rank]','owned = np.array_split(np.arange(x.shape[axis]), RANKS)[rank]','`np.arange(k)` makes the numbers 0 to k − 1. Splitting those the same way shows which row or feature numbers each rank owns.'],
+      ['out = np.concatenate(partials, axis=0) if MODE == "data" else sum(partials)','out = np.concatenate(partials, axis=0) if MODE == "data" else sum(partials)','In data mode `np.concatenate(partials, axis=0)` stacks the row results back in order. In tensor mode each rank’s result is a full-size partial product, so `sum(partials)` adds them element by element. The check compares with `x @ w`, NumPy’s matrix product on the CPU; `np.array_equal` is True only if every element matches.']
+    ],
     intro:'A rank identifies one participant. Here one Python process controls ranks 0 and 1 on separate simulated GPUs. Data partitioning splits input rows; tensor partitioning splits input features and the matching weight rows.',
     assumptions:'Each rank has its own GPGPU-Sim instance and memory. For example, `cuda.select_device(0)` selects device 0 for subsequent allocations and launches. `copy_to_host()` returns results to CPU memory. The browser launches sequentially; it does not measure parallel execution or network time.',
     steps:['Run the starter. Check Owned rows, Local output and Matches CPU reference.','Change `MODE = "data"` to `MODE = "tensor"`. Predict the shape of each partial matrix, then Run. Why do we add the partials rather than concatenate them?'],
@@ -173,6 +189,12 @@ print("Matches CPU reference:", bool(np.array_equal(out, x @ w)))
   },
   'distributed-topology': {
     mode:'multi-cuda', transport:true, title:'Copy data directly between GPUs',
+    excerpts:[
+      ['values = np.arange(1, N + 1, dtype=np.int32)','values = np.arange(1, N + 1, dtype=np.int32)','`np.arange(1, N + 1)` makes the numbers 1 to N. In the kernel, `a.size` is the array’s element count.'],
+      ['cuda.select_device(0)','source_context = cuda.current_context()','`cuda.select_device(0)` makes GPU 0 the current device: later allocations, copies and launches go to it. Launches on one GPU run in order, but nothing orders GPU 1’s work after GPU 0’s, so `cuda.synchronize()` waits until GPU 0 has finished and `sent` holds its final values. A context is CUDA’s state for one device, including its memory; `cuda.current_context()` returns the current device’s context, saved as `source_context`.'],
+      ['cuda.select_device(1)','print("Route: peer copy")','With GPU 1 selected, `device_array` reserves `received` in GPU 1’s memory. `can_access_peer(0)` asks whether GPU 1 can reach GPU 0’s memory directly. If it can, `enable_peer_access(source_context.handle)` lets the current context (GPU 1) access GPU 0’s memory; `.handle` identifies GPU 0’s context. `received.copy_to_device(sent)` then copies into `received` from `sent`, GPU to GPU.'],
+      ['else:','print("Route: host staged")','Without peer access the data passes through the CPU. The program selects GPU 0 to copy `sent` to the host, then selects GPU 1 and copies that host array into `received`: `copy_to_device` accepts a device or a host array as its source. Each array is copied with its own device selected.']
+    ],
     intro:'A topology describes which devices are connected. Peer access lets one GPU access memory on another GPU when the hardware and driver support it. NVLink and PCIe are possible connections; the same CUDA Python calls work with either.',
     assumptions:'The browser runs two independent GPGPU-Sim instances. It models a peer connection using declared latency and bandwidth, not measured NVLink hardware. Declared inputs: NVLink — 1 µs startup, 50 GB/s; PCIe — 3 µs startup, 16 GB/s. Each int32 is 4 bytes. Model time (µs) = startup + bytes / (1000 × GB/s). Host-staged copies are not timed.',
     steps:['Run the starter. Check Copied values, Source unchanged and the modeled peer time in Console.','Change `N = 4000` to `N = 2000`. Predict the payload bytes and modeled time, then Run.','To compare connections, keep the Python unchanged. In Editor tools, select PCIe peer model instead of NVLink model, then Run. Which output changes, and why?'],
@@ -226,6 +248,13 @@ print("Source unchanged:", bool(np.array_equal(original, values * 2)))
   },
   'distributed-collectives': {
     mode:'multi-cuda', title:'Reduce and share chunks on two GPUs',
+    excerpts:[
+      ['local = []','local.append(out)','`local` is an ordinary Python list holding one device array per rank; each array lives on the GPU that was selected when it was created.'],
+      ['def send(rank, index):','return local[rank].copy_to_host()[index*width:(index+1)*width]','`send` selects the array’s own GPU before copying it to the host, then slices out one chunk.'],
+      ['other = 1 - rank','other = 1 - rank','With two ranks, `1 - rank` is the other one: 1 for rank 0 and 0 for rank 1.'],
+      ['gathered = local[rank].copy_to_host()','local[rank].copy_to_device(gathered)','The rank copies its array to the host, fills in the chunk completed by the other rank, and `copy_to_device` overwrites the existing device array with the result.'],
+      ['expected = inputs.sum(axis=0).tolist()','expected = inputs.sum(axis=0).tolist()','`sum(axis=0)` adds down the rows, giving one total per column: the sum every rank should end with.']
+    ],
     intro:'All-reduce adds the arrays from every rank and returns the same sum to each. We implement the two phases in one Python process, rather than calling NVIDIA’s collective communication library (NCCL). In a ring, each rank sends to the next; two ranks exchange with each other. Reduce-scatter completes a different chunk (two adjacent values here) on each device; all-gather shares those chunks.',
     assumptions:'Each device first adds its four local values to zeros on the GPU. A send reads the device array into CPU memory and selects the intended chunk. The receiving device uploads the data. Host-staged copies and sequential kernels model the ring’s messages, not NCCL, peer access, network bandwidth or GPU timing.',
     steps:['Run the starter. Compare Completed chunk, Every rank and Matches independent sum with the worked example.','Change the first element of the second array from 5 to 15. Predict which completed chunk changes, then Run. Why do both devices see the change?'],
@@ -288,6 +317,10 @@ print("Sent bytes per rank:", sent[0].nbytes + completed[0].nbytes)
   },
   'distributed-scaling': {
     mode:'python', title:'Compare feasible rank counts',
+    excerpts:[
+      ['quotient, extra = divmod(WORK, ranks)','counts = [quotient + (r < extra) for r in range(ranks)]','`divmod` returns the whole quotient and the remainder together. `(r < extra)` is True (1) for the first `extra` ranks and False (0) otherwise, so those ranks take one leftover item each.'],
+      ['compute[-1] *= LAST_RANK_SLOWDOWN','compute[-1] *= LAST_RANK_SLOWDOWN','`[-1]` is the last element, so only the last rank is slowed down.']
+    ],
     intro:'Strong scaling fixes total work. Divide it across ranks, then add serial setup, the slowest rank’s compute time and communication. Check the per-rank storage budget before interpreting the speedup.',
     assumptions:'Hypothetical costs: serial 2 µs, compute 2 µs per work unit, parallel communication 2 startups of 1 µs plus 8000 bytes at 4 GB/s. No overlap. Replicated weights use 16 B/rank and work buffers 4 B/unit. Costs are declared inputs, not device measurements.',
     steps:['Predict and run the 1, 2 and 4 rank comparisons with `WORK = 8`. Which is fastest and which uses least live storage?','Change `LAST_RANK_SLOWDOWN` to `3` and `BUDGET` to `26`. Which designs fit? Explain why a single-rank speedup comparison is not feasible under this budget.'],
