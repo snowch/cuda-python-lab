@@ -87,6 +87,8 @@
 .rel-source-pair dt { font-weight:400; }
 .rel-source-pair pre { margin:0 0 .35rem; padding:.55rem .65rem; background:var(--code); color:var(--code-ink); border-radius:5px; font:.9rem/1.5 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; max-width:100%; }
 .rel-source-pair pre code { color:inherit; background:none; font:inherit; padding:0; }
+.rel-source-pair .rel-line { display:block; padding-left:calc(var(--indent) * 1ch + 2ch); text-indent:calc(var(--indent) * -1ch - 2ch); }
+.rel-source-pair .rel-indent { white-space:pre; }
 .rel-source-pair dd { margin:0; }
 .rel-source-pair dd code { overflow-wrap:anywhere; }
 .rel-source-pair p:last-child { margin:0; }
