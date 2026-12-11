@@ -532,7 +532,7 @@ function showCalculationExperiment(slug) {
     <section class="reading lesson-explanation"><h2>Key takeaway</h2><p>${escape(spec.takeaway)}</p></section>
     <section class="lesson-resources" aria-label="Lesson resources">
       <div class="resource-row"><button id="download-notebook" class="resource-download" type="button">${materialSymbol("menu_book","resource-icon")}<span class="resource-copy"><strong>Download notebook</strong><span>${cpu?'Run the same calculation in Python':multi?'Requires two compatible NVIDIA GPUs; native execution not verified':'Run the scalar reference on a compatible NVIDIA GPU'}</span></span><span class="resource-chevron" aria-hidden="true">↓</span></button></div>
-      ${multi?`<p>To run the same program in a terminal on a machine with two compatible CUDA GPUs, use <strong>Export .py</strong> in Editor tools, then <code>CUDA_VISIBLE_DEVICES=0,1 python ${slug}.py</code>. Use the notebook’s pinned environment.</p>`:''}
+      ${multi?`<p>To run the same program in a terminal on a machine with two compatible CUDA GPUs, use <strong>Export .py</strong> in Editor tools, then run:</p><pre class="resource-command">CUDA_VISIBLE_DEVICES=0,1 python ${slug}.py</pre><p>Use the notebook’s pinned environment.</p>`:''}
       <p><a href="#investigate/${slug}">Further calculation practice and saved case notes</a> · Includes the original independent problems.</p>
       ${isJetson(slug)||isDistributed(slug)?"":lessonReferences(slug)}
     </section>

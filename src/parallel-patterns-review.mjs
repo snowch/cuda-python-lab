@@ -77,25 +77,25 @@ const tasks={
   ],
   histogram:[
     ['Run the balanced input.','Predict the four counters for 32 tokens cycling through 0–3. Run and inspect <code>counts</code>.'],
-    ['Send every token to counter 2.','In main(), add <code>tokens_host.fill(2)</code> before <code>tokens = cuda.to_device(tokens_host)</code>, with the same indent. Predict the four counts and their sum, then Run.']
+    ['Send every token to counter 2.','In main(), add this line just before <code>tokens_host</code> is copied to the GPU, with the same indent:<pre>tokens_host.fill(2)</pre>Predict the four counts and their sum, then Run.']
   ],
   scan:[
     ['Run the scan.','Run and compare the seven printed values in <code>out</code> with the final totals in the worked diagram.'],
-    ['Print the destinations of kept elements.','In main(), add <code>print(result[values_host == 1] - 1)</code> before <code>return result</code>, with the same indent. The Boolean mask selects only the totals for flags equal to 1. Run and compare the four printed positions with the destination row.']
+    ['Print the destinations of kept elements.','In main(), add this line just before <code>return result</code>, with the same indent:<pre>print(result[values_host == 1] - 1)</pre>The Boolean mask selects only the totals for flags equal to 1. Run and compare the four printed positions with the destination row.']
   ]
 };
 const investigationTasks={
  reduction:[
   ['Run the partial block.','Predict the three block sums for inputs 1–19, then Run. Inspect the third partial sum.'],
-  ['Process one fewer input.','In main(), change <code>kernel[3, 8](values, out, 19)</code> to <code>kernel[3, 8](values, out, 18)</code>. The array still contains 19 values, but the kernel only processes the first 18. Predict the third partial sum and Run again.']
+  ['Process one fewer input.','In main(), change the launch’s last argument from 19 to 18, so the line reads:<pre>kernel[3, 8](values, out, 18)</pre>The array still contains 19 values, but the kernel only processes the first 18. Predict the third partial sum and Run again.']
  ],
  histogram:[
   ['Run the atomic version.','Predict all four counters for the 32 tokens equal to 2. Run and inspect <code>counts[2]</code>.'],
-  ['Compare the plain increment in the functional runner.','Replace <code>cuda.atomic.add(counts, tokens[i], 1)</code> with <code>counts[tokens[i]] += 1</code>. Run several times and compare <code>counts[2]</code> with 32. A correct count does not prove the update is safe. Restore the atomic line and rerun before using native GPU timing.']
+  ['Compare the plain increment in the functional runner.','In the kernel, replace the <code>cuda.atomic.add</code> line with a plain increment, keeping the same indent:<pre>counts[tokens[i]] += 1</pre>Run several times and compare <code>counts[2]</code> with 32. A correct count does not prove the update is safe. Restore the atomic line and rerun before using native GPU timing.']
  ],
  scan:[
   ['Check the weighted scan.','Predict the final total by adding the 13 input values, then Run and inspect <code>out[12]</code>.'],
-  ['Change only the first quantity.','In main(), add <code>values_host[0] += 1</code> before <code>values = cuda.to_device(values_host)</code>, with the same indent. Predict which output positions increase, then Run again.']
+  ['Change only the first quantity.','In main(), add this line just before <code>values_host</code> is copied to the GPU, with the same indent:<pre>values_host[0] += 1</pre>Predict which output positions increase, then Run again.']
  ]
 };
 export function parallelPractical(slug,investigation){return `<ol class="memory-exercises">${(investigation?investigationTasks:tasks)[slug].map(([title,body])=>`<li><strong>${title}</strong><div>${body}</div></li>`).join('')}</ol>`;}
@@ -145,7 +145,7 @@ export function mountParallel({slug,find,source,starter,fixture,runState,investi
  }
  update();return {update};
 }
-const plainText=html=>html.replace(/<code>(.*?)<\/code>/g,'`$1`').replace(/<[^>]+>/g,'');
+const plainText=html=>html.replace(/<pre>([\s\S]*?)<\/pre>/g,'\n\n```python\n$1\n```\n\n').replace(/<code>(.*?)<\/code>/g,'`$1`').replace(/<[^>]+>/g,'');
 export function parallelNotebookPlan(slug,lesson,investigation){
  const nativeHistogram=investigation&&slug==='histogram';
  const notebookTasks=nativeHistogram?[
