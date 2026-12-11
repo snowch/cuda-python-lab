@@ -3,7 +3,7 @@ export default {
  heading:'Trace one token to its stable output slot',
  labels:{worked:'Worked · four experts',guided:'Guided · change last assignment','wrong-order':'Counterexample · original order','held-out':'Independent · skew and empty experts'},
  modelCase:{worked:'Worked',guided:'Change last token','wrong-order':'Worked'},
- question:'Predict permutation, counts and exclusive starts, including empty experts. Compare all three arrays.',
+ question:'Predict the packed permutation from the counts and exclusive starts. Compare all three arrays, including empty experts.',
  challenge:'Implement the scatter body for the unseen seven-token assignment. Keep the count and prefix kernels and launch host unchanged.',
  domain:'Keep the supplied small assignment array and expert count, auxiliary kernels and three launches. Only the named last-assignment edit may change input.',
  constraints:'Guard i < n, read expert=a[i], count earlier equal expert IDs, form starts[expert]+rank and write one unique slot. The original-ID order variant writes out[i] = i.',

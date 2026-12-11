@@ -1,5 +1,5 @@
 import {matchesNumericAnswer} from "./numeric-answer.mjs";
-export const title="Power, clocks and sustained throughput";
+export const title="Integrate power into energy per item";
 export const prerequisite=["mastery-benchmark","mastery-roofline"];
 export const intro="A power mode is a configuration, not a watt reading. Module power is not wall power. Watts are joules per second; energy is power integrated over a time window. Clock frequency describes cycles per second, not work completed. Temperature and clock changes can motivate a throttling hypothesis, not establish causation.";
 export const domain="Hypothetical samples: time in seconds, module power in watts, completed items in the stated window. Trapezoidal integration assumes linear interpolation between adjacent readings: average of endpoint powers times elapsed seconds. No extrapolation or missing-reading interpolation. Throughput is items/window seconds; latency is not its reciprocal unless serial non-overlapped work. Warmup is outside the window; compare equal workload, mode, boundary and thermal state.";

@@ -7,7 +7,7 @@ export const calculationExperiments = {
       ['flops = pairs * 4 * DIM + positions * 2 * WEIGHT_PARAMS','flops = pairs * 4 * DIM + positions * 2 * WEIGHT_PARAMS','Each query/key pair costs two dot products of length `DIM` (one for the score, one for the weighted value), each a multiply and an add per element: 4 × DIM. Each position applies every weight once as a multiply-add: 2 × WEIGHT_PARAMS.']
     ],
     intro:'Prefill processes all prompt positions. Decode processes one new position, attending to the stored context. Count query/key pairs for each query head; stored keys and values are shared by groups of query heads.',
-    assumptions:'One layer, four query heads and two KV heads, dimension 2, two-byte KV elements, 32 weight parameters of two bytes. Logical reads assume no KV reuse and ideal weight reuse within each step. Omit softmax, other layers, workspaces and allocator overhead. These are counts, not measured GPU traffic or time.',
+    assumptions:'One layer, four query heads and two KV heads, dimension 2, two-byte KV elements, 32 weight parameters of two bytes. Logical reads assume each query head reads its group’s keys and values separately, and ideal weight reuse within each step. `BUDGET = 128` B is a hypothetical limit on weights plus stored KV. Omit softmax, other layers, workspaces and allocator overhead. These are counts, not measured GPU traffic or time.',
     steps:['Predict and run `PROMPT = 4`. Compare Query/key pairs and KV after (B).','Change `PROMPT` to `8`. Predict both pair counts, then run again. Which grows faster with prompt length?'],
     question:'How do the prefill and decode counts change when the prompt doubles?',
     takeaway:'Causal prefill counts a triangular set of query/key pairs; one decode position reads a linearly growing context. KV capacity grows with stored tokens, not query heads.',
@@ -50,7 +50,7 @@ account("Decode", 1, QUERY_HEADS * (PROMPT + 1), PROMPT)
       ['error = float(np.max(np.abs(actual - reference)))','error = float(np.max(np.abs(actual - reference)))','Subtracting the arrays compares every output with the reference; `np.abs` drops the sign and `np.max` keeps the largest difference, the worst-case error.']
     ],
     intro:'Choose a configuration that satisfies both the capacity and error limits. The GPU computes a tiny scalar dot product for each input. Python reconstructs quantised weights before copying them to the simulated GPU.',
-    assumptions:'This tests actual scalar arithmetic in GPGPU-Sim, not an INT8 backend or LLM. The storage calculation assumes packed INT8 weights plus a four-byte scale, input/output FP32 payloads and a 16-byte workspace; the actual scalar program uses reconstructed float32 values. Compare both outputs with a CPU reference.',
+    assumptions:'This tests actual scalar arithmetic in GPGPU-Sim, not an INT8 backend or LLM. The storage calculation assumes packed INT8 weights plus a four-byte scale, input/output FP32 payloads and a 16-byte workspace; the actual scalar program uses reconstructed float32 values. Compare each configuration’s two outputs with the CPU reference.',
     steps:['Predict and run the three configurations with `BUDGET = 64`. Which meet both limits?','Change `BUDGET` to `63` and run. Then restore 64 and try changing the coarse scale from `0.5` to `0.0625` in `SCALES`. Explain the changed error and feasibility.'],
     question:'Which configurations fit both limits, and why?',
     takeaway:'A smaller representation is useful only if its output remains accurate enough. Logical storage estimates do not establish actual GPU allocation or speed.',
@@ -129,11 +129,11 @@ print("J/item:", energy / COMPLETED if COMPLETED else "undefined")
       ['owned = np.array_split(np.arange(x.shape[axis]), RANKS)[rank]','owned = np.array_split(np.arange(x.shape[axis]), RANKS)[rank]','`np.arange(k)` makes the numbers 0 to k − 1. Splitting those the same way shows which row or feature numbers each rank owns.'],
       ['out = np.concatenate(partials, axis=0) if MODE == "data" else sum(partials)','out = np.concatenate(partials, axis=0) if MODE == "data" else sum(partials)','In data mode `np.concatenate(partials, axis=0)` stacks the row results back in order. In tensor mode each rank’s result is a full-size partial product, so `sum(partials)` adds them element by element. The check compares with `x @ w`, NumPy’s matrix product on the CPU; `np.array_equal` is True only if every element matches.']
     ],
-    intro:'A rank identifies one participant. Here one Python process controls ranks 0 and 1 on separate simulated GPUs. Data partitioning splits input rows; tensor partitioning splits input features and the matching weight rows.',
+    intro:'A rank identifies one participant. Here one Python process controls ranks 0 and 1 on separate simulated GPUs. Data partitioning splits input rows; tensor partitioning splits input features and the matching weight rows. Pipeline partitioning, not run here, assigns successive layers to devices.',
     assumptions:'Each rank has its own GPGPU-Sim instance and memory. For example, `cuda.select_device(0)` selects device 0 for subsequent allocations and launches. `copy_to_host()` returns results to CPU memory. The browser launches sequentially; it does not measure parallel execution or network time.',
     steps:['Run the starter. Check Owned rows, Local output and Matches CPU reference.','Change `MODE = "data"` to `MODE = "tensor"`. Predict the shape of each partial matrix, then Run. Why do we add the partials rather than concatenate them?'],
     question:'Which values belong to each rank, and how must the local results be combined?',
-    takeaway:'The split determines the reconstruction: concatenate independent row outputs or sum feature-wise partial products. Pipeline partitioning instead assigns successive layers to devices and passes each layer’s output to the next.',
+    takeaway:'The split determines the reconstruction: concatenate independent row outputs or sum feature-wise partial products. A pipeline split would instead pass each layer’s output to the device that holds the next layer.',
     source:`import numpy as np
 from numba_cuda_mlir import cuda
 
