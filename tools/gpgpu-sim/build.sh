@@ -60,7 +60,8 @@ emsdk_for() {  # emsdk_for VERSION: a separate emsdk per version
 
 build_variant() {  # build_variant NAME FLAGS...
   local name=$1; shift
-  local flags="$*"
+  # Keep the build directory out of assert() messages: same input, same bytes.
+  local flags="$* -ffile-prefix-map=$WORK=/build"
   mkdir -p "zlib-$name"
   for f in adler32 compress crc32 deflate gzclose gzlib gzread gzwrite infback \
            inffast inflate inftrees trees uncompr zutil; do

@@ -56,7 +56,7 @@ const numpy = lock.packages.numpy;
 const numbaWheel = "numba-0.68.1-cp312-cp312-pyodide_2024_0_wasm32.whl";
 const [simulatorJS, simulatorWasm, numpyWheel, numba, llvmlite, nvptxJS, nvptxWasm, binding] = await Promise.all([
   checkedAsset("gpgpu-sim.js.gz", "2925fb8756c4fa474af4b52c62895b424e11e4dfe81e1dcdc5a86026003f73d2", true),
-  checkedAsset("gpgpu-sim.wasm.gz", "a4e905853b2a595204c743e11344dcf13f192d9c23692682ddeaeb9bfeed4526", true),
+  checkedAsset("gpgpu-sim.wasm.gz", "8d8acb7f2d3ae145f9675a81456500da9f9479cb587bd21a023591b0ec0f642f", true),
   checkedAsset(numpy.file_name, numpy.sha256),
   checkedAsset(numbaWheel, "918de23b33f1afffefe3ac47fd01eb91579709e6bec92c343a3f182710ecd893"),
   checkedAsset("llvmlite-ir.zip", "7c1ba9d86b05da3e6c9961662acb1ec8453901fea5f0168c6a2e6c157aa3a402"),
