@@ -138,7 +138,7 @@ export const cooperativeContent={
     heading:'Explore local ranks and block totals',prereqs:[['scan','Inclusive scan'],[reductionRoute,'Partial sums'],['mastery-scatter','Scatter']],
     question:'Predict local ranks, block totals, global prefix and the capacity buffer, including unused slots.',
     model:'<p>Choose a block to inspect its flags, local ranks, preceding total and global prefix. This is source-derived reference arithmetic, not a measured trace.</p><div id="mastery-coordinates" role="group" aria-label="Select a block"></div><p id="mastery-coordinate" role="status"></p><p id="mastery-launch-model"></p>',
-    challenge:'Write local_scan, fixup and scatter. Keep all lanes at each barrier, carry preceding block totals into the prefix, and write only kept values at rank minus one if the rank is in range.',
+    challenge:'Write local_scan, fixup and scatter. Keep all lanes at each barrier, carry preceding block totals into the prefix, and write each kept value at index global prefix − 1 if that index is in range.',
     domain:'The fixed equal-length arrays have 1–16 signed values from −100 to 100 and flags 0 or 1. Every launch uses four threads per block and the fixed ceiling grid. Keep the inputs, allocations, launches and host unchanged.',
     constraints:'Keep the signatures; use a four-element int32 shared array and a distance-doubling scan with unconditional read/update barriers. Compute ranks from preceding totals in a bounded loop; scatter only kept values with an in-range rank.',
     patterns:[
@@ -166,7 +166,7 @@ export function mountCooperativeModel({slug,find}){
       find('mastery-coordinate').textContent=`Block ${block}: slots [${slots.join(', ')}]${pads?' ('+pads+' padding zero'+(pads===1?'':'s')+')':''}. Distance 2: lanes 0/1 hold ${slots[0]+slots[2]} and ${slots[1]+slots[3]}; distance 1: lane 0 writes ${f.oracle.partials[block]}.`;
     }else{
       const flags=f.flags.slice(start,start+4),preceding=f.oracle.totals.slice(0,block).reduce((s,v)=>s+v,0);
-      find('mastery-coordinate').textContent=`Block ${block}: values [${values.join(', ')}], flags [${flags.join(', ')}]${pads?' (pad '+pads+' absent lanes with zero)':''}; local ranks [${f.oracle.local.slice(start,start+4).join(', ')}]; total ${f.oracle.totals[block]}; preceding total ${preceding}; global prefix [${f.oracle.prefix.slice(start,start+4).join(', ')}]. ${a.skip&&block>0?'Named fixup omits this block; ranks stay poisoned.':'Each kept rank maps to its rank minus one.'}`;
+      find('mastery-coordinate').textContent=`Block ${block}: values [${values.join(', ')}], flags [${flags.join(', ')}]${pads?' (pad '+pads+' absent lanes with zero)':''}; local ranks [${f.oracle.local.slice(start,start+4).join(', ')}]; total ${f.oracle.totals[block]}; preceding total ${preceding}; global prefix [${f.oracle.prefix.slice(start,start+4).join(', ')}]. ${a.skip&&block>0?'Named fixup omits this block; ranks stay poisoned.':'Each kept value goes to index global prefix − 1.'}`;
     }
   }
   return (admitted,fixture)=>{
