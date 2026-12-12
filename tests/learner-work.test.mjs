@@ -536,7 +536,7 @@ test('case answers remain separate and an ambiguous legacy answer stays availabl
   await selectStarterCase(b,1);
   assert.equal(await b.locator('#case').inputValue(),'1');
   assert.match(await b.locator('#prediction-prompt').innerText(),/finite/);
-  assert.match(await a.locator('#prediction-prompt').innerText(),/probabilities/);
+  assert.match(await a.locator('#prediction-prompt').innerText(),/largest probability/);
   assert.equal(await answer(b).inputValue(),'');
   await a.locator('#earlier-prediction summary').click();
   assert.equal(await a.locator('#legacy-answer').inputValue(),'My original row question');
