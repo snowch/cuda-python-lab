@@ -20,7 +20,7 @@ function rows(f){const x=compare(f);return [
  {"First strict win repetition":x.breakEven??"Never","Decision at selected repeats":x.decision,"Arithmetic and copies":"Unchanged"}
  ];}
 export const scenarios=[
- {label:"Four repeats",question:"Copy in → kernel → copy out. Each individual submission costs 2 hypothetical units, graph setup costs 12, replay costs 2. Four repetitions: predict which is cheaper.",rows:()=>rows(base)},
+ {label:"Four repeats",question:"Copy in → kernel → copy out. Each individual submission costs 2 hypothetical units, graph setup costs 12, replay costs 2. Predict the first repetition count at which the graph is strictly cheaper. Which is cheaper at four repetitions?",rows:()=>rows(base)},
  {label:"Three repeats",question:"Same DAG and costs, only 3 repetitions. Is the graph cheaper or tied?",rows:()=>rows({...base,repeats:3})},
  {label:"Higher setup",question:"At four repeats, increase setup from 12 to 20. Predict whether the decision changes.",rows:()=>rows({...base,setup:20})},
  {label:"No break-even",question:"Replay costs 6, equal to three individual submissions. Setup still costs 12. Can more repetitions recover setup?",rows:()=>rows({...base,replay:6,repeats:100})},
