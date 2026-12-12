@@ -10,7 +10,7 @@ export const codeNotes={
     ['print("shape =", list(result.shape))','print("dtype =", str(result.dtype))','The labs also print the output’s shape and element type, so the check confirms the rows, columns and dtype as well as the values.']
   ],
   'mastery-block-choice':[
-    ['blocks = (N + WIDTH - 1) // WIDTH','blocks = (N + WIDTH - 1) // WIDTH','Adding `WIDTH - 1` before dividing rounds up, so 70 values at width 32 need 3 blocks, not 2.'],
+    ['blocks = (N + WIDTH - 1) // WIDTH','blocks = (N + WIDTH - 1) // WIDTH','Adding `WIDTH - 1` before dividing rounds up: for example, 90 values at width 32 need 3 blocks, not 2.'],
     ['values = cuda.to_device(np.array([i % 11 - 5 for i in range(N)], dtype=np.int32))','values = cuda.to_device(np.array([i % 11 - 5 for i in range(N)], dtype=np.int32))','The list comprehension builds one input per index i: `i % 11 - 5` counts −5, −4, …, 5 and then repeats.']
   ],
   'mastery-stable-compaction':[
