@@ -48,7 +48,12 @@ bodies = {
    '  CUctx_st *context = GPGPUSim_Context(GPGPU_Context());\n'
    '  char *key = strdup(name);\n'
    '  context->register_function((unsigned)(size_t)hmod, key, name);\n'
-   '  if (!context->get_kernel(key)) return CUDA_ERROR_NOT_FOUND;\n'
+   '  function_info *entry = context->get_kernel(key);\n'
+   '  if (!entry) return CUDA_ERROR_NOT_FOUND;\n'
+   '  // ptxas normally supplies registers and memory use; functional\n'
+   '  // simulation needs only a consistent record.\n'
+   '  gpgpu_ptx_sim_info info = {};\n'
+   '  entry->set_kernel_info(info);\n'
    '  *hfunc = (CUfunction)key;\n'
    '  return CUDA_SUCCESS;\n'),
 }
@@ -277,3 +282,89 @@ rt.write_text(s)
 # the lexer drops the keyword.
 patch('src/cuda-sim/ptx.l', '\\.weak TC; return WEAK_DIRECTIVE;\n',
       '\\.weak TC; return WEAK_DIRECTIVE;\n\\.common TC; /* linkage only */\n')
+
+# Double literals are scanned with %Lx, which glibc reads as %llx but musl
+# (Emscripten) treats as long double and stores nothing: every 0d... constant
+# became 0.0.
+patch('src/cuda-sim/ptx.l', 'sscanf(yytext+2,"%Lx", (unsigned long long*)',
+      'sscanf(yytext+2,"%llx", (unsigned long long*)')
+
+# LLVM lowers llvm.copysign to the PTX copysign instruction, which the
+# simulator did not know. copysign.type d, a, b gives b with the sign of a.
+patch('src/cuda-sim/opcodes.def', 'OP_DEF(MIN_OP,min_impl,"min",1,1)\n',
+      'OP_DEF(MIN_OP,min_impl,"min",1,1)\nOP_DEF(COPYSIGN_OP,copysign_impl,"copysign",1,1)\n')
+patch('src/cuda-sim/ptx.l', 'cos\tTC; yylval->int_value = COS_OP; return OPCODE;\n',
+      'cos\tTC; yylval->int_value = COS_OP; return OPCODE;\n'
+      'copysign\tTC; yylval->int_value = COPYSIGN_OP; return OPCODE;\n')
+patch('src/cuda-sim/cuda-sim.cc', '    case MAX_OP:\n', '    case COPYSIGN_OP:\n    case MAX_OP:\n')
+patch('src/cuda-sim/instructions.cc', 'void cos_impl(const ptx_instruction *pI, ptx_thread_info *thread) {',
+      'void copysign_impl(const ptx_instruction *pI, ptx_thread_info *thread) {\n'
+      '  const operand_info &dst = pI->dst();\n'
+      '  unsigned type = pI->get_type();\n'
+      '  ptx_reg_t a = thread->get_operand_value(pI->src1(), dst, type, thread, 1);\n'
+      '  ptx_reg_t b = thread->get_operand_value(pI->src2(), dst, type, thread, 1);\n'
+      '  ptx_reg_t d;\n'
+      '  if (type == F32_TYPE)\n'
+      '    d.f32 = copysignf(b.f32, a.f32);\n'
+      '  else if (type == F64_TYPE)\n'
+      '    d.f64 = copysign(b.f64, a.f64);\n'
+      '  else\n'
+      '    assert(0);\n'
+      '  thread->set_operand_value(dst, d, type, thread, pI);\n'
+      '}\n\n'
+      'void cos_impl(const ptx_instruction *pI, ptx_thread_info *thread) {')
+
+# neg.f32/f64 computed 0 - x, which gives +0 for neg(+0); LLVM's fneg
+# lowers to neg and relies on the sign flip.
+patch('src/cuda-sim/instructions.cc', '      data.f32 = 0.0f - src1_data.f32;\n',
+      '      data.f32 = -src1_data.f32;\n')
+patch('src/cuda-sim/instructions.cc', '      data.f64 = 0.0f - src1_data.f64;\n',
+      '      data.f64 = -src1_data.f64;\n')
+
+# CmpOp's .b16 and .b32 cases fall through to the .b64 case, so
+# setp.eq.b32/setp.ne.b32 compared all 64 bits of the registers, including
+# stale upper bits. LLVM emits setp.eq.b32 for every 32-bit equality test.
+patch('src/cuda-sim/instructions.cc',
+      '          t = (a.u16 != b.u16);\n          break;\n        default:\n          assert(0);\n      }\n\n    case B32_TYPE:',
+      '          t = (a.u16 != b.u16);\n          break;\n        default:\n          assert(0);\n      }\n      break;\n\n    case B32_TYPE:')
+patch('src/cuda-sim/instructions.cc',
+      '          t = (a.u32 != b.u32);\n          break;\n        default:\n          assert(0);\n      }\n    case B64_TYPE:',
+      '          t = (a.u32 != b.u32);\n          break;\n        default:\n          assert(0);\n      }\n      break;\n    case B64_TYPE:')
+
+# arg_buffer_t owns a malloc'd parameter value but has no real copy
+# constructor (the "copy" constructor takes an extra argument), so container
+# copies are shallow and free the buffer twice. Calls with many parameters
+# crash or corrupt memory.
+patch('src/cuda-sim/ptx_ir.h',
+      '  void operator=(const arg_buffer_t &another) { make_copy(another); }\n',
+      '  arg_buffer_t(const arg_buffer_t &another) : m_src_op(another.m_src_op) {\n'
+      '    make_copy(another);\n  }\n'
+      '  arg_buffer_t &operator=(const arg_buffer_t &another) {\n'
+      '    if (this != &another) {\n'
+      '      if (m_is_param) free(m_param_value);\n'
+      '      make_copy(another);\n    }\n    return *this;\n  }\n')
+
+# Occupancy queries (used by kernel.forall and launch-size helpers), from the
+# A100 limits: 2,048 resident threads per SM, 1,024 per block, 108 SMs.
+def implement(functions):
+    t = rt.read_text()
+    for name, body in functions.items():
+        pat = re.compile(r'(\nCUresult CUDAAPI ' + name + r'\([^)]*\)\s*\{\n)(.*?)(\n\}\n)', re.S)
+        found = [m for m in pat.finditer(t) if 'has not been implemented yet' in m.group(2)]
+        if not found:
+            sys.exit(f'no stub found for {name}')
+        m = found[0]
+        t = t[:m.start(2)] + body.rstrip('\n') + t[m.end(2):]
+    rt.write_text(t)
+    print(f'implemented {len(functions)} more driver functions')
+
+ACTIVE = ('  if (blockSize <= 0) return CUDA_ERROR_INVALID_VALUE;\n'
+          '  *numBlocks = 2048 / blockSize;\n  if (*numBlocks > 32) *numBlocks = 32;\n' + OK)
+POTENTIAL = ('  int limit = blockSizeLimit > 0 && blockSizeLimit < 1024 ? blockSizeLimit : 1024;\n'
+             '  *blockSize = limit;\n  *minGridSize = 108 * (2048 / limit);\n' + OK)
+implement({
+    'cuOccupancyMaxActiveBlocksPerMultiprocessor': ACTIVE,
+    'cuOccupancyMaxActiveBlocksPerMultiprocessorWithFlags': ACTIVE,
+    'cuOccupancyMaxPotentialBlockSize': POTENTIAL,
+    'cuOccupancyMaxPotentialBlockSizeWithFlags': POTENTIAL,
+})
