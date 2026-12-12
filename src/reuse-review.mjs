@@ -63,7 +63,7 @@ function softmax(program,extra){
  <p>The row's scores range from 800 to 804. In float32, exp(800) overflows. Subtracting the maximum, 804, gives shifted scores −4 to 0; their exponentials are finite and at most one.</p>
  ${anchoredSource(program,[['local_max = -math.inf','cuda.syncthreads()','Each lane scans its columns and writes its local maximum; the shared reduction finds the row maximum.'],['row_max = scratch[0]','scratch[lane] = local_sum','Save the maximum before reusing scratch. Each lane sums its own shifted exponentials; the following reduction combines these into the denominator.'],['out[row, col] = math.exp(values[row, col] - row_max) / scratch[0]','out[row, col] = math.exp(values[row, col] - row_max) / scratch[0]','The same column stride is used for the maximum, sum and final store. Divide by the row sum, not one lane’s local sum.']],'A stride within one row')}</section>`;
  const row=f.buffers.values.values.slice(0,cols),max=Math.max(...row),shifted=row.map(x=>x-max),exp=shifted.map(Math.exp),sum=exp.reduce((a,b)=>a+b,0);
- return `<section class="relationship-example memory-worked reuse-worked" aria-labelledby="memory-title"><h2 id="memory-title">Shift the scores before taking exponentials</h2><p>Softmax turns a row of scores (logits) into probabilities by taking exponentials and dividing each by their sum. A large positive score can produce an exponential too large for the floating-point format (overflow). Subtract the row maximum first: all shifted scores are zero or negative.</p>
+ return `<section class="relationship-example memory-worked reuse-worked" aria-labelledby="memory-title"><h2 id="memory-title">Shift the scores before taking exponentials</h2><p>Subtract the row maximum first: every shifted score is then zero or negative, so no exponential exceeds one.</p>
  <figure class="rr-figure"><h3>Row 0 · five scores</h3>
  ${[['Scores',row],['Subtract maximum (1000)',shifted],['Exponentials',exp.map(fmt)],['Divide by sum ≈ '+fmt(sum),exp.map(x=>fmt(x/sum))]].map(([label,values],i)=>`<p class="rr-label">${label}</p>${matrix(values,5,i===3?-1:-1)}`).join('')}
  <figcaption>Rounded values; the very small exponential of −2000 underflows to zero in float32. Equal scores have equal probabilities; the sum is approximately one. This is a calculated example, not a timing measurement.</figcaption></figure>
@@ -73,9 +73,9 @@ function softmax(program,extra){
 }
 export const reuseWorked=(slug,program,extra)=>({'tiled-transpose':tiled,matmul,softmax})[slug](program,extra);
 const tasks={
- 'tiled-transpose':[['Run the transpose.','Run the starter and compare the input’s first column with the first output row.'],['Check a value moved by another thread.','In main(), add <code>print(result[0, 2])</code> before <code>return result</code>, with the same indent. Predict the printed value and Run.']],
- matmul:[['Run the matrix product.','Predict <code>out[0, 0]</code> using the two pass totals above. Run and inspect the first output value.'],['Check one dot product on the CPU.','In main(), add this line just before <code>return result</code>, with the same indent:<pre>print(result[0, 0], a_host[0] @ b_host[:, 0])</pre><code>a_host[0]</code> is row 0 of A; <code>b_host[:, 0]</code> is column 0 of B, since <code>:</code> takes every row. <code>@</code> multiplies them as a dot product. Run and compare the GPU value with NumPy’s.']],
- softmax:[['Run the stable version.','Predict which two probabilities in row 0 are equal, then Run. Compare the first and third entries.'],['Check normalization.','In main(), add <code>print(result.sum(axis=1))</code> before <code>return result</code>, with the same indent. NumPy sums each row across columns. Run and check how close the two sums are to one.']]
+ 'tiled-transpose':[['Run the transpose.','Run the starter and compare the input’s first column with the first output row.'],['Check a value outside the diagram.','In main(), add <code>print(result[2, 5])</code> before <code>return result</code>, with the same indent. Which input position does it come from? Predict the printed value and Run.']],
+ matmul:[['Run the matrix product.','The diagram works out <code>out[0, 0]</code>. Predict <code>out[0, 1]</code> from row 0 of A and column 1 of B in main(). Run and inspect the second value of the first output row.'],['Check one dot product on the CPU.','In main(), add this line just before <code>return result</code>, with the same indent:<pre>print(result[0, 1], a_host[0] @ b_host[:, 1])</pre><code>a_host[0]</code> is row 0 of A; <code>b_host[:, 1]</code> is column 1 of B, since <code>:</code> takes every row. <code>@</code> multiplies them as a dot product. Run and compare the GPU value with NumPy’s.']],
+ softmax:[['Run the stable version.','Row 1 of <code>values_host</code> holds −1002, −1001, −1000, −1000 and −1004. Predict which of its entries get the largest probability, then Run and inspect the second row of <code>out</code>.'],['Check normalization.','In main(), add <code>print(result.sum(axis=1))</code> before <code>return result</code>, with the same indent. NumPy sums each row across columns. Run and check how close the two sums are to one.']]
 };
 const extraTasks={
  'tiled-transpose':[['Check the incomplete tile.','In main(), add <code>print(result[12, 10])</code> before <code>return result</code>, with the same indent. Predict, then Run.'],['Change the shared row stride.','Keep the print and change <code>PADDING = 1</code> to <code>PADDING = 0</code> above the kernel. Predict whether the last value changes, then Run. Compare the calculated bank patterns above; output equality is not a performance measurement.']],
@@ -89,7 +89,7 @@ export const reuseTakeaway=(slug,extra)=>(extra?extraTakeaway:takeaway)[slug];
 const add=(s,line,before='    return result')=>s.replace(before,'    '+line+'\n'+before);
 export function mountReuse({slug,find,source,starter,fixture,runState,investigation}){
  const note=find('memory-observed'),prompt=find('prediction-prompt');
- const prompts={'tiled-transpose':investigation?'Predict the last element before and after padding changes.':'Which output position receives input[2, 0]?','matmul':investigation?'Which output row changes, and by how much?':'Predict the result at out[0, 0].','softmax':investigation?'Will all output values be finite with and without the shift?':'Which probabilities are equal? What should the row sums be?'};
+ const prompts={'tiled-transpose':investigation?'Predict the last element before and after padding changes.':'Which input value appears at out[2, 5]?','matmul':investigation?'Which output row changes, and by how much?':'Predict the result at out[0, 1].','softmax':investigation?'Will all output values be finite with and without the shift?':'Which entries of row 1 get the largest probability? What should the row sums be?'};
  function update(){
   prompt.textContent=prompts[slug];let message='';const base=starter(),code=source(),f=fixture(),{busy,failure,cancelled,result}=runState();
   if(!busy&&!failure&&!cancelled&&!result?.error&&result?.source===code&&result.caseId===f.id&&result.status==='Ran in GPGPU-Sim.'){
@@ -97,17 +97,17 @@ export function mountReuse({slug,find,source,starter,fixture,runState,investigat
    const compare=(actual,expected)=>Array.isArray(actual)&&actual.length===expected.length&&actual.every((v,i)=>Math.abs(v-expected[i])<=1e-5*Math.max(1,Math.abs(expected[i])));
    let expected=[...f.expected];
    if(slug==='tiled-transpose'){
-    const printed=add(base,investigation?'print(result[12, 10])':'print(result[0, 2])');
+    const printed=add(base,investigation?'print(result[12, 10])':'print(result[2, 5])');
     if([base,printed,printed.replace('PADDING = 1','PADDING = 0')].includes(code)){
-     const val=investigation?143:17;
+     const val=investigation?143:43;
      message=compare(values,expected)&&(code===base||Number(rest[0])===val)?'The matrix matches the transpose.'+(code!==base?' The printed coordinate is '+val+'.':'')+' Correct values do not measure memory traffic.':'The printed matrix or coordinate differs from the reference.';
     }
    }else if(slug==='matmul'){
-    const edit=investigation?add(base,'a_host[0, 0] += 1','    a = cuda.to_device(a_host)'):add(base,'print(result[0, 0], a_host[0] @ b_host[:, 0])');
+    const edit=investigation?add(base,'a_host[0, 0] += 1','    a = cuda.to_device(a_host)'):add(base,'print(result[0, 1], a_host[0] @ b_host[:, 1])');
     if(code===base||code===edit){
      if(investigation&&code===edit)for(let i=0;i<f.scalars.n;i++)expected[i]+=f.buffers.b.values[i];
      const dots=rest[0]?.split(/\s+/).map(Number);
-     message=compare(values,expected)&&(investigation||code===base||compare(dots,[expected[0],expected[0]]))?'The matrix matches the reference.'+(code===edit?(investigation?' Only row 0 changes, by B row 0.':' The GPU and CPU dot products agree.'):''):'The result differs from the reference.';
+     message=compare(values,expected)&&(investigation||code===base||compare(dots,[expected[1],expected[1]]))?'The matrix matches the reference.'+(code===edit?(investigation?' Only row 0 changes, by B row 0.':' The GPU and CPU dot products agree.'):''):'The result differs from the reference.';
     }
    }else{
     const edit=add(base,investigation?'print(np.isfinite(result).all())':'print(result.sum(axis=1))'),raw=edit.replaceAll('math.exp(values[row, col] - row_max)','math.exp(values[row, col])');

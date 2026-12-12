@@ -48,7 +48,7 @@ function coalescing(program){
     <p><strong>Across all 32 lanes:</strong> four read sectors, 32 write sectors. Coalescing groups nearby accesses into fewer sectors; these are calculated address counts, not measured transactions or time. Caching and compiled instructions affect actual traffic.</p>
     ${anchoredSource(program,[
       ['], dtype=np.float32).reshape(8, 32)','], dtype=np.float32).reshape(8, 32)','<code>.reshape(8, 32)</code> arranges the 256 values as 8 rows of 32 columns, indexed <code>[row, col]</code>.'],
-      ['out_host = np.zeros((32, 8), dtype=np.float32)','out = cuda.to_device(out_host)','The output copies zeros instead of using <code>device_array</code>, so an element the kernel misses prints as 0, not leftover memory. Later lessons do the same.'],
+      ['out_host = np.zeros((32, 8), dtype=np.float32)','out = cuda.to_device(out_host)','This kernel writes every element, so <code>device_array</code> would work. The output copies zeros instead, so an element missed after an edit prints as 0, not leftover memory. Later lessons do the same.'],
       ['col, row = cuda.grid(2)','out[col, row] = values[row, col]','The two-dimensional grid returns global x and y. We use x as the column and y as the row. The bounds guard skips invalid positions; the assignment swaps row and column.'],
       [matchingLine(program,'kernel['),matchingLine(program,'kernel['),'The first tuple counts blocks and the second threads per block, x before y: one block across and eight down, each block 32 threads wide. The first block covers input row 0.']
     ])}
@@ -97,7 +97,7 @@ export function memoryPractical(slug){
     ],
     divergence:[
       ['Count the negative outputs per block.','In main(), replace the line that prints <code>out =</code> with the line below. The first slice is block 0’s output, the second is block 1’s. <code>result[:32] &lt; 0</code> is True for each negative entry, and <code>np.count_nonzero</code> counts the Trues. Predict both counts; Run.<pre>print(np.count_nonzero(result[:32] &lt; 0), np.count_nonzero(result[32:] &lt; 0))</pre>'],
-      ['Group the same values by sign.','Keep the count print. Add this line just before <code>values_host</code> is copied to the GPU, with the same indent:<pre>values_host.sort()</pre>Sorting places negatives first without changing any value. Predict both counts and how many mixed warps remain; Run again.']
+      ['Group the same values by sign.','Keep the count print. Add this line just before <code>values_host</code> is copied to the GPU, with the same indent:<pre>values_host.sort()</pre>Sorting places negatives first without changing any value. Predict both counts; Run again. Then explain why no warp stays mixed after sorting.']
     ]
   }[slug];
   return `<ol class="memory-exercises">${steps.map(([title,body])=>`<li><strong>${title}</strong><div>${body}</div></li>`).join('')}</ol>`;
@@ -110,7 +110,7 @@ export function memoryReviewMount({slug,find,source,starter,fixture,runState}){
     const questions={
       transfers:'Predict the three array sizes and their sum. Does running the kernel twice change these copied bytes?',
       coalescing:'Which eight values should the column print? Which access pattern touches more sectors?',
-      divergence:'Predict the negative output counts for blocks 0 and 1 before and after grouping by sign. Which warps are mixed?'
+      divergence:'Predict the negative output counts for blocks 0 and 1 before and after grouping by sign. Why does grouping change which warps are mixed?'
     };
     prompt.textContent=questions[slug];
     let message='';
@@ -155,7 +155,7 @@ export function memoryReviewMount({slug,find,source,starter,fixture,runState}){
           const m=laneMasks(values);
           const verified=code===countsOnly(base)||code===sorted(base)?result.output.trim()===m.warps.map(w=>w.negative).join(' '):checkDivergence(result.output,values,code!==base);
           message=verified?
-            (code===base?'The array matches the per-element reference. Replace the array print with the count print to compare the warps.':`Block 0 has ${m.warps[0].negative} negative outputs; Block 1 has ${m.warps[1].negative}. The source-level paths give ${m.mixedWarps} mixed warps; no GPU timing is measured.`):
+            (code===base?'The array matches the per-element reference. Replace the array print with the count print to compare the warps.':`Block 0 has ${m.warps[0].negative} negative outputs; Block 1 has ${m.warps[1].negative}. The source-level paths give ${m.mixedWarps} mixed warps${m.mixedWarps?'':': each warp now holds one sign, so all its lanes take the same path'}; no GPU timing is measured.`):
             'The result differs from the independent reference for this exact program. Inspect the printed output.';
         }
       }
@@ -210,7 +210,7 @@ print(np.count_nonzero(result[:32] < 0), np.count_nonzero(result[32:] < 0))
 values_host.sort()
 \`\`\`
 
-Predict both counts and how many mixed warps remain; run.`
+Predict both counts; run. Then explain why no warp stays mixed after sorting.`
   }[slug];
   const cells=book.cells.slice(0,5);
   const same=fixture.id===defaultFixture.id && source===starter;

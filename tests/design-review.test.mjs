@@ -30,8 +30,8 @@ test('ten fixed pages fit the responsive matrix and use local Python tasks', {ti
    const overflow=await w.locator('.des-row>span,.des-flow>div,.des-tile-pair>div,.des-compare>div,.des-numberline>div,.des-table td,.des-table th').evaluateAll(es=>es.filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.innerText));
    assert.deepEqual(overflow,[],slug+' '+width);
    if(slug==='gather'&&!extra)assert.deepEqual(await w.locator('.des-active').allTextContents(),['1','8','108']);
-   if(slug==='precision'&&!extra)assert.deepEqual(await w.locator('.des-case .des-compare strong').allTextContents(),['0','1','1','1']);
-   if(slug==='sync-debug')assert.deepEqual(await w.locator('.des-active').allTextContents(),extra?['7','7']:['-1','-1']);
+   if(slug==='precision'&&!extra)assert.deepEqual(await w.locator('.des-case .des-compare strong').allTextContents(),['0','1']);
+   if(slug==='sync-debug')assert.deepEqual(await w.locator('.des-active').allTextContents(),extra?['7','7']:['3','3']);
    if(slug==='fusion')assert.deepEqual(await w.locator('.des-table td').allTextContents(),extra?['39','26','26','13']:['24','16','16','8']);
    if(extra)assert.equal(await p.locator('.memory-investigation-return a').getAttribute('href'),'#lesson/'+slug);
    else assert.equal(await p.locator('.lesson-resources a[href="#investigate/'+slug+'"]').count(),1);

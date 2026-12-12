@@ -178,7 +178,7 @@ export function firstLaunchLessonHTML(program,completed=false) {
   <header class="lesson-heading"><h1>What happens at the first launch?</h1><p class="lead">Find out why preparing a kernel can take longer than running it again.</p></header>
   <section class="reading rel-source first-launch-source">
     <h2>Prepare the kernel once</h2>
-    <p>The first lesson treated <code>kernel[1, 1](out)</code> as a single step. It is really several: on the first launch the compiler prepares the kernel, and every later launch reuses that work. That is why the first run of a program is the slow one. A GPU cannot execute Python source directly: a compiler translates the kernel into instructions, and the runtime prepares those instructions for execution.</p>
+    <p>The first lesson treated <code>kernel[1, 1](out)</code> as a single step. It is really several: on the first launch the compiler prepares the kernel, and every later launch reuses that work. That is why the first launch in a program is the slow one. A GPU cannot execute Python source directly: a compiler translates the kernel into instructions, and the runtime prepares those instructions for execution.</p>
     <div class="rel-source-pair"><pre><code>${escapeCode(kernel)}</code></pre>
       <p>The decorator marks the function for compilation. When the host first launches it with an array, the compiler prepares code for that argument type. The next identical launch can reuse the prepared code.</p></div>
   </section>

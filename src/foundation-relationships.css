@@ -126,3 +126,5 @@
   .compiler-host-boundary > strong,.compiler-device-boundary > strong { font-size:.74rem; }
   .first-launch-lesson .compiler-launch-comparison li { font-size:.82rem; }
 }
+.rel-hardware { margin-top:1rem; }
+.rel-hardware > summary { cursor:pointer; color:var(--accent); font-weight:600; }

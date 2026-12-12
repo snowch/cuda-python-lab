@@ -17,7 +17,7 @@ function reduction(program,investigation){
   const a=inputs.slice(0,4).map((v,i)=>v+inputs[i+4]),b=a.slice(0,2).map((v,i)=>v+a[i+2]);
   return `<section class="relationship-example memory-worked parallel-worked" aria-labelledby="memory-title">
   <h2 id="memory-title">${investigation?'Every thread participates, even at the end':'Eight values become one partial sum'}</h2>
-  <p>A <strong>reduction</strong> combines many values into fewer results. Each block adds its own group of inputs. <strong>Shared memory</strong> is storage shared by threads in one block. Each block gets a separate scratch array indexed by local thread number. A <strong>barrier</strong> makes every thread in the block wait for the others.</p>
+  <p>Each block adds its own group of inputs. <strong>Shared memory</strong> is storage shared by threads in one block. Each block gets a separate scratch array indexed by local thread number. A <strong>barrier</strong> makes every thread in the block wait for the others.</p>
   <figure class="pp-figure pp-reduction" aria-label="Eight scratch slots are reduced by adding pairs at distances four, two and one.">
     <h3>${investigation?'Block 2 · three inputs, five zeros':'Block 0 · eight inputs'}</h3>
     <p>Combine slots four positions apart, then two, then one.</p><p class="pp-label">Shared scratch index (lane)</p>${laneLabels(8)}${row(inputs,'pp-values')}
@@ -37,8 +37,8 @@ function histogram(program,investigation){
   <figure class="pp-figure" aria-label="Tokens route to counters by category.">
     <h3>${investigation?'First four threads':'First eight threads'}</h3>
     ${routes}
-    <p class="pp-label">Counters after all 32 tokens</p>
-    ${laneLabels(4)}${row(investigation?[0,0,32,0]:[8,8,8,8],'pp-values')}
+    <p class="pp-label">Counters after ${investigation?'these four':'these eight'} tokens</p>
+    ${laneLabels(4)}${row(investigation?[0,0,4,0]:[2,2,2,2],'pp-values')}
     <figcaption>Each token selects a counter by its value, not its thread number. The four counters start at zero.</figcaption>
   </figure>
   ${anchoredSource(program,[['if i < n:','cuda.atomic.add(counts, tokens[i], 1)','Each valid thread reads its token and atomically adds 1 to the selected counter: the arguments are the array, the index and the amount. Tokens and counters use <code>np.int32</code>, whole numbers, because they are categories and counts rather than measurements.']],'Update one counter')}
@@ -60,7 +60,7 @@ function scan(program,investigation){
     `<p class="pp-label">Shared index (lane)</p>${laneLabels(8)}<p class="pp-label">Initial values (lane 7 padded with zero)</p>${row(padded)}${stages.map(([d,vs])=>`<p class="pp-label">Distance ${d} · lane 3 ${d===1?'adds 1 + 1':d===2?'adds 2 + 1':'stays 3'}</p>${row(vs,d===4?'pp-values':'')}`).join('')}<p class="pp-label">Destination (kept only)</p>${row(padded.map((v,i)=>i<7&&v?values[i]-1:'—'),'pp-values')}`;
   return `<section class="relationship-example memory-worked parallel-worked" aria-labelledby="memory-title">
   <h2 id="memory-title">${investigation?'Running totals of quantities':'A running total at every position'}</h2>
-  <p>An <strong>inclusive scan</strong> adds the input values up to and including the current index. An exclusive scan stops just before it. Unlike a reduction, the scan keeps a result for every input. ${investigation?'This example uses quantities.':'Here 1 is a keep flag and 0 means skip. A kept element’s zero-based destination is its inclusive total minus one. In each round, a lane adds the previous round’s value from a position to its left, at distances 1, 2 and 4.'}</p>
+  <p>${investigation?'An <strong>inclusive scan</strong> adds the input values up to and including the current index. ':''}Unlike a reduction, the scan keeps a result for every input. ${investigation?'This example uses quantities.':'Here the inputs are keep flags, so a kept element’s zero-based destination is its total minus one. In each round, a lane adds the previous round’s value from a position to its left, at distances 1, 2 and 4.'}</p>
   <figure class="pp-figure pp-scan" aria-label="The scan produces each inclusive running total by combining values at increasing distances.">
     ${investigation?'<h3>Input → inclusive total</h3>':''}${scanFigure}
     <figcaption>${investigation?'Each card gives the input quantity and its inclusive total.':'Lane 3 reads lane 2, then lane 1. At distance 4 there is no earlier lane to read.'} Fixed single-block calculation, not an execution trace. ${investigation?'':'Only kept elements have destinations; the scan calculates positions, not data movement.'}</figcaption>
@@ -72,7 +72,7 @@ function scan(program,investigation){
 export const parallelWorked=(slug,program,investigation)=>({reduction,histogram,scan})[slug](program,investigation);
 const tasks={
   reduction:[
-    ['Run the two-block reduction.','Predict <code>out[0]</code> and <code>out[1]</code>, then Run. Compare the partial sums with the sum of inputs 1–8 and 9–16.'],
+    ['Run the two-block reduction.','The diagram gives <code>out[0]</code> = 36, block 0’s sum of inputs 1–8. Predict <code>out[1]</code>, block 1’s sum of inputs 9–16, then Run.'],
     ['Combine the partial sums on the CPU.','In main(), add <code>print(result.sum())</code> before <code>return result</code>, with the same indent; NumPy’s <code>sum()</code> adds every element of the array. Predict the total, then Run.']
   ],
   histogram:[
@@ -119,7 +119,7 @@ const editFor=(slug,base,investigation)=>{
 export function mountParallel({slug,find,source,starter,fixture,runState,investigation}){
  const note=find('memory-observed'),prompt=find('prediction-prompt');
  const prompts={
-  reduction:investigation?'Predict the three partial sums before and after reducing the logical length.':'Predict the two partial sums and their combined total.',
+  reduction:investigation?'Predict the three partial sums before and after reducing the logical length.':'Predict block 1’s partial sum, out[1], and the combined total.',
   histogram:investigation?'Predict the atomic counts; record the actual plain-increment counts on each run.':'Predict the four counts before and after sending all tokens to counter 2.',
   scan:investigation?'Predict the final total and which prefixes change after increasing the first quantity.':'How do the final running totals determine the four destinations?'
  };

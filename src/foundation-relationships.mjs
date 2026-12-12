@@ -11,9 +11,9 @@ const arrow=(kind,row,label,direction='right')=>`<div class="rel-link ${kind} ${
 
 export const hostDevice = starter => `<section class="first-value-walkthrough relationship-example" aria-labelledby="trace-title">
   <h2 id="trace-title">Where code runs and data live</h2>
-  <p>The host copies its array to the device, one GPU thread changes it, and the host copies the result back. Only the device copy changes.</p>
+  <p>The host copies its array to the device, one GPU thread changes the device copy, and the host copies the result back into a new array.</p>
   <figure class="rel-figure">
-    <div class="rel-host-device" role="img" aria-label="Fixed example. CPU host launches one GPU thread. The original host array out_host contains zero; copying it creates a separate device array out. The thread writes 42 to out. Copying the result back creates a third array result containing 42; out_host remains zero.">
+    <div class="rel-host-device" role="img" aria-label="Fixed example. CPU host launches one GPU thread. The original host array out_host contains zero; copying it creates a separate device array out. The thread writes 42 to out. Copying the result back creates a third array result containing 42. The value of out_host after the run is left as a question.">
       <div class="rel-domain host" aria-hidden="true"></div><div class="rel-domain device" aria-hidden="true"></div>
       <strong class="rel-domain-title host">CPU <small>Host</small></strong>
       <strong class="rel-domain-title device">GPU <small>Device</small></strong>
@@ -24,7 +24,7 @@ export const hostDevice = starter => `<section class="first-value-walkthrough re
       <div class="rel-memory host" aria-hidden="true"></div><div class="rel-memory device" aria-hidden="true"></div>
       <strong class="rel-memory-title host">Host memory</strong>
       <strong class="rel-memory-title device">Device memory <small>One array: <code>out</code></small></strong>
-      <div class="rel-array host" style="grid-row:6"><code>out_host</code><strong>[0.0]</strong><small>Unchanged</small></div>
+      <div class="rel-array host" style="grid-row:6"><code>out_host</code><strong>[0.0]</strong><small>After: ?</small></div>
       ${arrow('data-transfer',6,'Copy data')}
       <div class="rel-array device" style="grid-row:6"><small>Before</small><strong>[0.0]</strong></div>
       <div class="rel-array host" style="grid-row:7"><code>result</code><strong>[42.0]</strong></div>
@@ -74,7 +74,7 @@ export const vectorRelationships = starter => `<section class="value-trace threa
     ['i = cuda.grid(1)','i = cuda.grid(1)','Each launched thread gets its own number from cuda.grid(1), counted across the whole launch: 0, 1, 2, 3. The kernel stores it in i and uses it as the element index. The count is block number × threads per block + local thread number; for block 1, local thread 0, that is 1 × 2 + 0 = 2.'],
     ['if i < n:','out[i] = a[i] + b[i]','The array length is n. Only indices below 3 are valid. Thread 3 skips the addition; the first three threads write their own positions.']
   ])}
-  <h3>Logical work and physical hardware</h3>
+  <details class="rel-hardware"><summary>Optional: where blocks run on the GPU</summary>
   <p>A <strong>streaming multiprocessor (SM)</strong> is a hardware unit that executes threads. Each block runs on one SM; multiple blocks may share it if resources allow.</p>
   <figure class="rel-figure">
     <table class="rel-placement" aria-label="Two possible placements of the same logical blocks on two physical streaming multiprocessors">
@@ -85,6 +85,7 @@ export const vectorRelationships = starter => `<section class="value-trace threa
     </table>
     <figcaption>Illustrative alternatives, not measured scheduling. The global indices stay the same. Blocks may run at different times; a logical thread is not a dedicated physical CUDA core.</figcaption>
   </figure>
+  </details>
 </section>`;
 
 export const strideRelationships = starter => `<section class="value-trace stride-map relationship-example" aria-labelledby="trace-title">
